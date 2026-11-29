@@ -11,6 +11,11 @@ fn alone() -> std::sync::MutexGuard<'static, ()> {
     ONE_AT_A_TIME.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
+fn skipped(why: &str) {
+    assert!(std::env::var_os("REIWAND_REQUIRE_VIDEO").is_none(), "GStreamer required: {why}");
+    eprintln!("skipped: {why} (set REIWAND_REQUIRE_VIDEO=1 to fail instead)");
+}
+
 fn stuck_for(hold: Duration) -> mpsc::Receiver<()> {
     let (taken, rx) = mpsc::channel();
     std::thread::spawn(move || {
@@ -28,7 +33,7 @@ fn stuck_for(hold: Duration) -> mpsc::Receiver<()> {
 fn a_stuck_audio_output_neither_blocks_the_caller_nor_the_changes_after_it() {
     let _alone = alone();
     if gst::init().is_err() {
-        return;
+        return skipped("no GStreamer");
     }
     let pipeline = gst::Pipeline::new().upcast::<gst::Element>();
     let stuck = stuck_for(Duration::from_millis(600));
@@ -47,7 +52,7 @@ fn a_stuck_audio_output_neither_blocks_the_caller_nor_the_changes_after_it() {
 fn an_audio_output_that_starts_while_another_is_stuck_still_starts() {
     let _alone = alone();
     let dir = tempfile::tempdir().expect("a temporary folder");
-    let Some(line) = tone(dir.path()) else { return };
+    let Some(line) = tone(dir.path()) else { return skipped("no playbin or fakesink") };
     let stuck = stuck_for(SETTLE + Duration::from_millis(500));
     let pipe = Pipe::start(line.clone(), (String::new(), Shared::default()), Arc::new(|_| {}), true);
     let pipe = pipe.expect("starting does not wait");
@@ -61,7 +66,7 @@ fn an_audio_output_that_starts_while_another_is_stuck_still_starts() {
 fn an_audio_output_that_closes_while_another_is_stuck_still_reaches_null() {
     let _alone = alone();
     let dir = tempfile::tempdir().expect("a temporary folder");
-    let Some(line) = tone(dir.path()) else { return };
+    let Some(line) = tone(dir.path()) else { return skipped("no playbin or fakesink") };
     let pipe = Pipe::start(line.clone(), (String::new(), Shared::default()), Arc::new(|_| {}), true);
     assert!(reaches(&line, gst::State::Paused, SETTLE * 2));
     let stuck = stuck_for(SETTLE + Duration::from_millis(500));
