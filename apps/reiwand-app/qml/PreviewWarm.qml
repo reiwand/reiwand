@@ -45,6 +45,7 @@ QtObject {
 
     function wake(state) {
         resting = false;
+        preview.panel.reel.refresh();
         preview.take(state);
     }
 

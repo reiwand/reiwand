@@ -53,6 +53,11 @@ Item {
         stepped();
     }
 
+    function refresh() {
+        for (let at = 0; at < strip.children.length; at++)
+            strip.children[at].fetch?.();
+    }
+
     function answer(state) {
         if (guard.running && state.steps !== undefined && state.steps !== planned)
             return;

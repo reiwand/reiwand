@@ -9,7 +9,7 @@ QtObject {
     readonly property var empty: check.empty
     readonly property var calm: check.calm
     property real since: 0
-    property int loaded: 0
+    property string loaded: ""
     property int logged: 0
     property bool keyed: false
     property string moved: ""
@@ -107,7 +107,7 @@ QtObject {
     }
 
     function loads() {
-        return [-2, -1, 0, 1, 2].map(at => shown.panel.reel.card(at)).reduce((sum, card) => sum + (card ? card.loads : 0), 0);
+        return [-2, -1, 0, 1, 2].map(at => shown.panel.reel.card(at)).filter(card => card).map(card => card.uid + " " + card.picture.source + " " + card.picture.sourceSize.width).sort().join(", ");
     }
 
     function fail(problem) {

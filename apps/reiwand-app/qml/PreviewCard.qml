@@ -24,7 +24,8 @@ Item {
     readonly property real span: Math.round(unit * (reach === 0 ? PreviewLook.focusWidth : reach === 1 ? PreviewLook.nearWidth : PreviewLook.farWidth))
     readonly property real centre: reach === 0 ? 0 : sign * Math.round(unit * (PreviewLook.focusWidth / 2 + PreviewLook.gap + (reach === 1 ? PreviewLook.nearWidth / 2 : PreviewLook.nearWidth + PreviewLook.gap + PreviewLook.farWidth / 2 + (reach === 3 ? PreviewLook.farWidth / 2 : 0))))
     readonly property int edge: PreviewLook.edge(PreviewLook.focusWidth * unit * Screen.devicePixelRatio)
-    property int loads: 0
+    readonly property string thumb: item.thumb ?? ""
+    readonly property alias picture: picture
     readonly property bool hovered: grip.containsMouse
     readonly property bool staying: animated === "" && playUid === "" || calm
     property real home: 0
@@ -46,6 +47,7 @@ Item {
     Accessible.name: item.title ?? ""
     Accessible.onPressAction: card.clicked(offset)
     onEdgeChanged: fetch()
+    onThumbChanged: fetch()
     Component.onCompleted: {
         fetch();
         shown = true;
@@ -105,8 +107,6 @@ Item {
         mipmap: true
         smooth: true
         opacity: status === Image.Ready ? 1 : 0
-        onSourceChanged: card.loads++
-        onSourceSizeChanged: card.loads++
 
         Behavior on opacity {
             NumberAnimation {
