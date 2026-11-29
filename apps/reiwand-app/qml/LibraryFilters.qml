@@ -6,28 +6,26 @@ SmallPanel {
     id: panel
 
     required property var bar
-    readonly property var tagged: chips.terms.filter(term => term.startsWith("tag:"))
-    readonly property real room: {
-        const window = opener ? opener.Window.window : null;
-        if (!window)
-            return Look.smallPanel;
-        const top = opener.mapToItem(null, 0, 0).y;
-        const free = Math.max(top, window.height - top - opener.height);
-        return Math.max(Look.buttonHeight * 2, free - Look.buttonHeight * 3 - Look.e4 * 6 - Look.tFoot * 3);
-    }
+    readonly property var tagged: box.chips.terms.filter(term => term.startsWith("tag:"))
 
     title: App.tr("Filters in %1", bar.names[bar.word])
     primary: App.tr("Close")
-    first: chips
+    first: box.chips
     width: Look.smallPanel * 1.6
     onAccepted: close()
+    onAboutToShow: {
+        box.measure();
+        Qt.callLater(place);
+    }
 
     Connections {
         target: panel.opener
 
         function onYChanged() {
-            if (panel.opened)
+            if (panel.opened) {
+                box.measure();
                 Qt.callLater(panel.place);
+            }
         }
     }
 
@@ -35,13 +33,17 @@ SmallPanel {
         target: panel.bar
 
         function onHeightChanged() {
-            if (panel.opened)
+            if (panel.opened) {
+                box.measure();
                 Qt.callLater(panel.place);
+            }
         }
 
         function onYChanged() {
-            if (panel.opened)
+            if (panel.opened) {
+                box.measure();
                 Qt.callLater(panel.place);
+            }
         }
     }
     foot: [
@@ -61,26 +63,16 @@ SmallPanel {
         }
     ]
 
-    Flickable {
+    FilterChipsBox {
+        id: box
+
         width: parent.width - 2 * parent.padding
-        height: Math.min(chips.implicitHeight, panel.room)
-        contentHeight: chips.implicitHeight
-        clip: true
-        boundsBehavior: Flickable.StopAtBounds
-        QQC2.ScrollBar.vertical: QQC2.ScrollBar {
-            policy: chips.implicitHeight > panel.room ? QQC2.ScrollBar.AlwaysOn : QQC2.ScrollBar.AsNeeded
-        }
-
-        FilterChips {
-            id: chips
-
-            width: parent.width - Look.e3
-            keys: panel.bar.keys
-            tags: panel.bar.tags
-            kinds: panel.bar.word === 0 ? ["package", "assets"] : []
-            query: panel.bar.chips
-            onPicked: query => panel.bar.setChips(query)
-        }
+        opener: panel.opener
+        keys: panel.bar.keys
+        tags: panel.bar.tags
+        kinds: panel.bar.word === 0 ? ["package", "assets"] : []
+        query: panel.bar.chips
+        onPicked: query => panel.bar.setChips(query)
     }
 
     Text {

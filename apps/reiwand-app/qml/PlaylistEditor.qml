@@ -12,7 +12,10 @@ FocusScope {
     readonly property var presets: ["10m", "30m", "1h", "1d"]
     readonly property int preset: presets.indexOf(String(playlist.rules ? playlist.rules.interval : ""))
     readonly property var running: (playlist.outputs ?? []).length > 0
-    readonly property bool manual: playlist.query === null || playlist.query === undefined
+    readonly property var sources: playlist.sources ?? []
+    readonly property int handAt: sources.findIndex(source => source.kind === "hand")
+    readonly property int first: sources.slice(0, Math.max(0, handAt)).reduce((sum, source) => sum + source.count, 0)
+    readonly property bool manual: sources.length > 0 ? handAt >= 0 : playlist.query === null || playlist.query === undefined
     readonly property var shownNow: (playlist.outputs ?? []).map(output => (editor.page.screens[output] ?? {}).item ?? "")
     property var items: []
     readonly property alias rows: rows
@@ -52,7 +55,7 @@ FocusScope {
 
     function load() {
         if (uid !== "")
-            App.query("Get", [uid, 0, 500], "Playlists1", reply => editor && reply.playlist.uid === editor.uid && editor.fill(reply.items));
+            App.query("Get", [uid, first, 500], "Playlists1", reply => editor && reply.playlist.uid === editor.uid && editor.fill(reply.items.slice(0, editor.handAt < 0 ? reply.items.length : editor.sources[editor.handAt].count)));
     }
 
     function fill(list) {
@@ -135,12 +138,18 @@ FocusScope {
                 onChosen: index => App.act("Start", [editor.uid, App.outputs[index]], "Playlists1")
             }
 
+            PlaylistSources {
+                width: parent.width
+                editor: editor
+            }
+
             ListRow {
                 id: wallpapers
 
-                text: App.tr("Wallpapers")
+                visible: editor.manual
+                text: editor.sources.length > 1 ? App.tr("Chosen by hand") : App.tr("Wallpapers")
                 kind: "expand"
-                note: String(editor.playlist.count ?? 0) + " · " + (editor.manual ? App.tr("Drag to change the order") : App.tr("Chosen by its search"))
+                note: String(editor.handAt >= 0 ? editor.sources[editor.handAt].count : (editor.playlist.count ?? 0)) + " · " + (editor.manual ? App.tr("Drag to change the order") : App.tr("Chosen by its search"))
             }
 
             PlaylistWallpapers {
@@ -148,7 +157,7 @@ FocusScope {
 
                 editor: editor
                 width: parent.width
-                visible: wallpapers.open
+                visible: wallpapers.open && editor.manual
                 onOtherAdded: folder.open()
             }
 

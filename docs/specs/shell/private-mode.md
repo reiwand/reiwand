@@ -89,6 +89,20 @@ wallpapers with Remove, "Add wallpapers…" and "Add a folder…", and More (his
 remove the list). At the top are "Changes in", "Pause the list" and "Stop". Removing a list offers
 Undo in the notice, which creates it again with its wallpapers and its rules.
 
+"New playlist…" asks only for the name (a list made from a library search takes that search); the
+sources are chosen on the list's page. "What it shows", after Screen, lists the sources of the list
+(`Playlist.sources`), up to 8, each as a card: an icon by kind, its name (the provider id, "From your
+library", the folder name or "Chosen by hand"), a line with its chips or path, its number of
+wallpapers and, with several sources, "N % of the changes" (its weight over the weights of the sources
+that have wallpapers), "Weight N" with − and + (1 to 10), "Edit" for a library source, ↑ and ✕. A
+source with nothing to show has an amber edge and says "Nothing to show: its turns go to the other
+sources until it has wallpapers." "Add" (off at 8) opens a menu attached to the button: "Provider…"
+(then the providers set up), "From my library…" (a panel with the shared FilterChips, Type, Tags and
+Only, and how many match; it adds or saves the search), "Folder…" (a folder chooser) and "Chosen by
+hand" (off when the list has one). Each change goes through `AddSource`, `SetSource`,
+`RemoveSource` and `MoveSource`. "Wallpapers" (named "Chosen by hand" with several sources) shows
+only the hand-chosen entries and only when the list has that source.
+
 "Wallpapers" unfolds at the same level: each wallpaper brings its thumbnail, "on screen now" if it
 is being shown and Remove. In a manual list the order is changed by dragging the handle of the row
 (it is dropped where it is wanted; when brought near the top or bottom edge the view scrolls by
@@ -99,7 +113,8 @@ the wallpapers of the folder once; following it so that new files come in by the
 "Follow a folder…". Up to 500 wallpapers are shown.
 
 More is built with rows: Search (empty is a manual list; with text it says how many wallpapers
-match), "Make manual" in a list with a search, "Follow a folder…", one row per rule of the list
+match), "Make manual" in a list with a search, "Follow a folder…" (these three only for a list of
+one source), one row per rule of the list
 (switch, choice or field depending on the rule), History (a fold with what it showed recently, the
 most recent first, and the screen when there are several) and "Remove the list". At the bottom the
 keys Move around, Change and Back are seen.

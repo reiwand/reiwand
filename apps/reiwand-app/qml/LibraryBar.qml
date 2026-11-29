@@ -12,7 +12,7 @@ Flow {
     property int word: App.libraryFilter.word ?? 0
     property string chips: App.libraryFilter.chips ?? ""
     property var tags: []
-    property var keys: []
+    readonly property var keys: (App.schema.query ?? []).map(entry => entry.key)
     property var counts: queries.map(() => 0)
     readonly property bool favorite: word === 6
     readonly property var queries: ["", "kind:scene", "kind:image provider:no", "kind:video", "kind:web", "provider:yes", "fav:yes", "local:yes"]
@@ -67,7 +67,6 @@ Flow {
     Component.onCompleted: {
         tagsLoad();
         countFavorites();
-        App.query("GetSchema", [], "Daemon1", reply => bar && (bar.keys = (reply.query ?? []).map(entry => entry.key)));
     }
 
     FilterChips {

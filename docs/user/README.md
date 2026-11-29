@@ -39,8 +39,8 @@ A list is a group of wallpapers that take turns. In Lists, "New playlist…" cre
 in the Library and use "Rotate these every…". "Start" turns it on.
 
 A list can also mix up to 8 sources, each with its share of the turns: the photos of a provider, a
-search of your library, a folder and wallpapers chosen by hand. For now this is done with
-`reiwand-ctl playlist source` (see [Library, lists and packages](command-line/library-lists-and-packages.md)).
+search of your library, a folder and wallpapers chosen by hand. Choose them in "What it shows" on the
+list's page, or with `reiwand-ctl playlist source` (see [Library, lists and packages](command-line/library-lists-and-packages.md)).
 
 ## Pausing
 

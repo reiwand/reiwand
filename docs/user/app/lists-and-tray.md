@@ -20,8 +20,15 @@ The card says how many wallpapers it has, how often it changes and whether it is
 | Name | The name of the list. |
 | "Changes every" | 10 min, 30 min, 1 h, Every day or "Other…". |
 | Screen | The screen it runs on. |
-| The wallpapers | Each with Remove and the handle for ordering. |
-| "Add wallpapers…" and "Add a folder…" | Add more. |
+| "What it shows" | Its sources, up to 8, each with its weight (− and +), its share of the changes and how many wallpapers it has; ✕ removes one and ↑ moves it up. |
+| "Add" | Opens, attached to the button: "Provider…" (the photos of a provider, at random), "From my library…" (filters as chips, without writing anything), "Folder…" (and what arrives in it later) and "Chosen by hand". |
+| The wallpapers chosen by hand | Each with Remove and the handle for ordering, with "Add wallpapers…" and "Add a folder…". |
+
+A source shows all its wallpapers before repeating one, and the weight decides how many of the
+changes are its own: weights 3 and 1 give three of every four changes to the first. A source with
+nothing to show says so and gives its turns to the others until it has wallpapers. "New playlist…"
+asks only for the name; the sources are chosen on the list's page. The same is done from the
+terminal with `reiwand-ctl playlist source`.
 
 At the top are "Changes in", "Pause the list" and "Stop".
 
@@ -29,9 +36,8 @@ Ctrl+↑ and Ctrl+↓ move the chosen wallpaper.
 
 ### More
 
-- Search (a list with a search fills itself).
-- "Make manual".
-- "Follow a folder…".
+- Search (a list with a search fills itself), "Make manual" and "Follow a folder…", for a list of
+  one source; with several, the sources are changed in "What it shows".
 - The rules.
 - The History.
 - "Remove the list" (with "Undo" in the notice).

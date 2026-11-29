@@ -10,6 +10,7 @@ QQC2.ScrollView {
     readonly property string uid: playlist.uid ?? ""
     readonly property bool manual: playlist.query === null || playlist.query === undefined
     readonly property var query: playlist.query ?? null
+    readonly property bool mixed: (playlist.sources ?? []).length > 1
     property int matches: -1
     readonly property alias rows: rows
     readonly property alias rules: rules
@@ -34,6 +35,7 @@ QQC2.ScrollView {
         id: rows
 
         ListRow {
+            visible: !more.mixed
             text: App.tr("Search")
             kind: "field"
             fieldText: more.playlist.query ?? ""
@@ -43,13 +45,14 @@ QQC2.ScrollView {
         }
 
         ListRow {
-            visible: !more.manual
+            visible: !more.manual && !more.mixed
             text: App.tr("Make manual")
             kind: "page"
             onOpened: App.act("SetQuery", [more.uid, ""], "Playlists1")
         }
 
         ListRow {
+            visible: !more.mixed
             text: App.tr("Follow a folder…")
             note: App.tr("Keep following it: new files join the playlist")
             kind: "page"

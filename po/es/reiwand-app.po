@@ -23111,3 +23111,91 @@ msgstr "Lista «%1» · %2"
 #: apps/reiwand-app/qml/NowControls.qml
 msgid "The wallpaper"
 msgstr "El fondo"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Provider…"
+msgstr "Proveedor…"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "at random"
+msgstr "al azar"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "From my library…"
+msgstr "De mi biblioteca…"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "with filters"
+msgstr "con filtros"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Folder…"
+msgstr "Carpeta…"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "and what arrives later"
+msgstr "y lo que entre después"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Chosen by hand"
+msgstr "Elegidos a mano"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "one by one"
+msgstr "uno por uno"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Which provider"
+msgstr "Qué proveedor"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "From my library"
+msgstr "De mi biblioteca"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Choose which wallpapers come in, without writing anything."
+msgstr "Elige qué fondos entran, sin escribir nada."
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Choose at least one chip."
+msgstr "Elige al menos una ficha."
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "%1 % of the changes"
+msgstr "%1 % de los cambios"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Less weight"
+msgstr "Menos peso"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Weight %1"
+msgstr "Peso %1"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "More weight"
+msgstr "Más peso"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "From your library"
+msgstr "De tu biblioteca"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Provider, at random"
+msgstr "Proveedor, al azar"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "What it shows"
+msgstr "Qué muestra"
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Then, on its page, choose what it shows: a provider, your library, a folder or wallpapers chosen by hand."
+msgstr "Luego, en su página, elige qué muestra: un proveedor, tu biblioteca, una carpeta o fondos elegidos a mano."
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "Nothing to show: its turns go to the other sources until it has wallpapers."
+msgstr "Sin nada para mostrar: sus turnos pasan a las demás fuentes hasta que tenga fondos."
+
+#: apps/reiwand-app/qml/PlaylistSources.qml
+msgid "%1 of %2 sources. Each source shows all its wallpapers before repeating one; the weight is its share of the changes."
+msgstr "%1 de %2 fuentes. Cada fuente muestra todos sus fondos antes de repetir uno; el peso es su parte de los cambios."

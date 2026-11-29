@@ -1,0 +1,101 @@
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls as QQC2
+import io.github.reiwand.app
+
+ColumnLayout {
+    id: section
+
+    required property var editor
+    readonly property var list: editor.playlist.sources ?? []
+    readonly property int lit: list.filter(source => source.count > 0).reduce((sum, source) => sum + source.weight, 0)
+    readonly property alias adder: adder
+    readonly property alias menu: menu
+    readonly property alias library: library
+    readonly property int most: 8
+
+    function share(source) {
+        return source.count > 0 && lit > 0 ? Math.round(100 * source.weight / lit) : 0;
+    }
+
+    function name(source) {
+        switch (source.kind) {
+        case "provider":
+            return source.value;
+        case "library":
+            return App.tr("From your library");
+        case "folder":
+            return source.value.split("/").filter(part => part !== "").pop() ?? source.value;
+        }
+        return App.tr("Chosen by hand");
+    }
+
+    function detail(source) {
+        const what = source.kind === "library" ? library.chips.split(source.value).map(term => library.chips.label(term)).join(" · ") : source.kind === "folder" ? source.value : source.kind === "provider" ? App.tr("Provider, at random") : "";
+        const count = App.tr("%1 wallpapers", source.count);
+        return [what, count].filter(part => part !== "").join(" · ");
+    }
+
+    function weigh(index, by) {
+        const source = list[index];
+        const weight = Math.max(1, Math.min(10, source.weight + by));
+        if (weight !== source.weight)
+            editor.edit("SetSource", [index, source.value, weight]);
+    }
+
+    spacing: Look.e2
+
+    RowLayout {
+        Layout.fillWidth: true
+        Layout.leftMargin: Look.rowSide
+        Layout.rightMargin: Look.rowSide
+
+        Section {
+            Layout.fillWidth: true
+            leftPadding: 0
+            text: App.tr("What it shows")
+        }
+
+        QQC2.Button {
+            id: adder
+
+            icon.name: "plus"
+            text: App.tr("Add")
+            enabled: section.list.length < section.most
+            onClicked: menu.open()
+        }
+    }
+
+    Repeater {
+        model: section.list
+
+        delegate: PlaylistSourceRow {
+            Layout.fillWidth: true
+            sources: section
+        }
+    }
+
+    Text {
+        Layout.leftMargin: Look.rowSide
+        text: App.tr("%1 of %2 sources. Each source shows all its wallpapers before repeating one; the weight is its share of the changes.", section.list.length, section.most)
+        font.family: Look.textFont
+        font.pixelSize: Look.tFoot
+        color: Look.mist
+        wrapMode: Text.Wrap
+        Layout.fillWidth: true
+        Layout.rightMargin: Look.rowSide
+    }
+
+    PlaylistAddSource {
+        id: menu
+
+        sources: section
+        opener: adder
+    }
+
+    PlaylistLibrarySource {
+        id: library
+
+        sources: section
+    }
+}
