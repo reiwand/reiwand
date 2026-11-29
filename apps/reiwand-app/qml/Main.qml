@@ -9,6 +9,7 @@ Kirigami.ApplicationWindow {
     property var inputs: ({})
     property int from: 0
     property int waiting: 0
+    property var held: []
     readonly property var names: ["library", "playlists", "profiles", "providers", "repos", "settings", "account", "scenes", "repositories"]
     readonly property alias shell: shell
     readonly property MainLeave leaving: MainLeave {

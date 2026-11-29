@@ -34,6 +34,8 @@ Timer {
         must(admin.charter.opened || admin.charter.visible, "its button for a new repository opens nothing");
         admin.charter.close();
         opened.actions[0].trigger();
+        host.leaving.stop();
+        host.leaving.triggered();
         must(host.current === host.names.indexOf("repos"), "its way back to Explore does nothing");
     }
 }
