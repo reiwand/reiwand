@@ -68,13 +68,14 @@ Timer {
                 shown.left = -1;
                 shown.closing = false;
                 shown.take(stepping);
-            }, () => check.settled()], [() => {
+            }, () => [-1, 0, 1].every(at => shown.panel.reel.card(at) !== null)], [() => {
                 check.loaded = check.loads();
                 check.since = Date.now();
                 shown.take(stepped);
-            }, () => Date.now() - check.since > PreviewLook.pace * 3 && shown.candidate.title === "T2" && (check.loads() === check.loaded || check.fail("a step loaded the thumbnails again: " + check.loaded + " → " + check.loads()))], [() => shown.take(stepping), () => check.settled() && shown.candidate.title === "T1"], [() => {
+            }, () => Date.now() - check.since > PreviewLook.pace * 3 && shown.candidate.title === "T2" && (check.loads() === check.loaded || check.fail("a step loaded the thumbnails again: " + check.loaded + " → " + check.loads()))], [() => shown.take(stepping), () => [-1, 0, 1].every(at => shown.panel.reel.card(at) !== null) && shown.candidate.title === "T1"], [() => {
+                shown.playUid = "01J9Z0X9Z6Q7X4F3K5E1V0R1T1";
                 shown.press(Qt.Key_Right);
-                check.moved = shown.panel.reel.card(0)?.item.title ?? "";
+                check.moved = (shown.panel.reel.card(0)?.item.title ?? "") + (shown.playUid === "" ? "" : " still playing T1");
             }, () => check.moved === "T2" || check.fail("the reel waits for the service before it moves: " + check.moved)], [() => check.apply(true), () => !shown.closing && shown.mode === "error" && shown.failure === "refused" && (Date.now() - check.since < 2000 || shown.left === -1)], [() => {}, () => Date.now() - check.since > 2000 && (shown.left === -1 || check.fail("a refused apply closed the window"))], [() => check.apply(false), () => !shown.closing && shown.mode === "error" && shown.failure !== "", 400], [() => {}, () => shown.left === 0]]
     readonly property var all: steps.concat(timing)
     readonly property var steps: [[() => {}, () => shown.began && shown.live && shown.mode === "normal" && shown.candidate.title === "Aurora" && shown.panel.reel.cards.count === 3 && shown.position === App.tr("%1 of %2", 2, 3) && shown.panel.hints.model.length === 3], [() => shown.press(Qt.Key_Right), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",1]' && shown.candidate.title === "Waves" && shown.panel.reel.card(0).item.title === "Waves"], [() => shown.press(Qt.Key_Left), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",-1]'], [() => {
@@ -156,10 +157,6 @@ Timer {
 
     function loads() {
         return [-2, -1, 0, 1, 2].map(at => shown.panel.reel.card(at)).reduce((sum, card) => sum + (card ? card.loads : 0), 0);
-    }
-
-    function settled() {
-        return [-1, 0, 1].every(at => shown.panel.reel.card(at) !== null);
     }
 
     function fail(problem) {

@@ -8,6 +8,14 @@ QtObject {
     property string animated: ""
     property string playUid: ""
 
+    readonly property Connections stepping: Connections {
+        function onStepped() {
+            motion.clear();
+        }
+
+        target: motion.preview.panel.reel
+    }
+
     function clear() {
         animated = "";
         playUid = "";
@@ -18,7 +26,7 @@ QtObject {
         clear();
         if (uid === "")
             return;
-        App.query("GetItem", [uid], "Library1", reply => motion && preview.candidate && preview.candidate.uid === uid && !(App.state.on_battery ?? false) && reply.about?.photosensitive !== true && motion.play(reply), () => {});
+        App.query("GetItem", [uid], "Library1", reply => motion && (preview.panel.reel.last?.candidate?.uid ?? preview.candidate?.uid) === uid && !(App.state.on_battery ?? false) && reply.about?.photosensitive !== true && motion.play(reply), () => {});
     }
 
     function play(reply) {

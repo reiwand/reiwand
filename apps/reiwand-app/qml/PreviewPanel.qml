@@ -75,7 +75,7 @@ Kirigami.ShadowedRectangle {
         y: reel.y + reel.height + Math.round(26 * panel.unit)
         width: parent.width - 2 * PreviewLook.panelSide * panel.unit
         visible: panel.working
-        title: panel.preview.candidate ? panel.preview.candidate.title : ""
+        title: reel.last?.candidate?.title ?? (panel.preview.candidate ? panel.preview.candidate.title : "")
         detail: panel.preview.position
     }
 

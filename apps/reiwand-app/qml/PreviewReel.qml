@@ -13,6 +13,7 @@ Item {
     property alias cards: cards
     property var last: null
     signal chosen(int offset)
+    signal stepped
 
     function slots(state) {
         const found = [];
@@ -43,8 +44,10 @@ Item {
                 "behind": steps > 0 ? [state.candidate].concat(behind) : behind.slice(1)
             }) : null;
         }
-        if (state)
-            sync(state);
+        if (!state)
+            return;
+        sync(state);
+        stepped();
     }
 
     function sync(state) {
@@ -117,7 +120,7 @@ Item {
                 home: strip.width / 2
                 current: uid === reel.nowUid
                 animated: offset === 0 ? reel.animated : ""
-                playUid: offset === 0 ? reel.playUid : ""
+                playUid: offset === 0 && reel.playUid === uid ? reel.playUid : ""
                 onClicked: offset => reel.chosen(offset)
             }
         }
