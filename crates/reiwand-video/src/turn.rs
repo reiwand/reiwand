@@ -86,11 +86,11 @@ pub(crate) fn change_within(
     let muted = (state == gst::State::Null).then(|| prime(playbin, within)).flatten();
     let changed = playbin.set_state(state);
     restore(playbin, muted);
-    if changed.is_ok() && matches!(state, gst::State::Playing | gst::State::Null) {
-        mark(playbin, state == gst::State::Playing);
-    }
     if changed == Ok(gst::StateChangeSuccess::Async) && !settle(playbin, within) {
         tracing::warn!(?state, "the audio output did not reach its state within {within:?}");
+    }
+    if changed.is_ok() && matches!(state, gst::State::Playing | gst::State::Null) {
+        mark(playbin, playbin.current_state() == gst::State::Playing);
     }
     changed
 }

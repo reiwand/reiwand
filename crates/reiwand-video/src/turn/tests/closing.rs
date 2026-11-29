@@ -72,3 +72,22 @@ fn an_output_through_pulseaudio_is_closed_as_it_is() {
     line.set_property("audio-sink", pulse);
     assert!(pulsed(&line), "pulsesink mirrors the mute of its stream later, so the close must not mute it");
 }
+
+#[test]
+fn an_output_that_never_reached_playing_is_not_taken_for_one_that_played() {
+    let _alone = alone();
+    if gst::init().is_err() {
+        return skipped("no GStreamer");
+    }
+    let dir = tempfile::tempdir().expect("a temporary folder");
+    let slow = dir.path().join("slow");
+    assert!(std::process::Command::new("mkfifo").arg(&slow).status().unwrap().success());
+    let line = format!("filesrc location=\"{}\" ! fakesink", slow.display());
+    let Ok(line) = gst::parse::launch(&line) else { return skipped("no filesrc or fakesink") };
+    let (opened, writer) = mpsc::channel();
+    std::thread::spawn(move || drop(opened.send(std::fs::OpenOptions::new().write(true).open(&slow))));
+    let _ = change_within(&line, gst::State::Playing, Duration::from_millis(300));
+    assert!(!played(&line), "an output still on its way to PLAYING was marked as played");
+    drop(writer.recv());
+    let _ = line.set_state(gst::State::Null);
+}
