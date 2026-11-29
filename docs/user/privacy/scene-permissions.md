@@ -25,6 +25,10 @@ list or `reiwand-ctl`):
   *Details*, which shows the full explanation; several entries scroll on their own);
 - their settings show a notice with the *Allow* button until you decide;
 - *Not now* is remembered and does not ask again;
+- later, the settings of a screen in the tray list *Permissions of this wallpaper*, one switch for
+  each input its wallpaper asked for, given and taken back as on the scene page of the app (off is
+  remembered like *Not now*); *Sound, with network* and *Media playing, with network* show only
+  once both their input and the network are on, and start off;
 - a question you have not answered goes away when its wallpaper is no longer on any screen, also
   its desktop notification, and comes back if you put that wallpaper on again.
 

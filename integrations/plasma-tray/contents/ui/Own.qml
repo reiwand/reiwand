@@ -77,6 +77,14 @@ ColumnLayout {
         }
     }
 
+    Permits {
+        Layout.fillWidth: true
+        Layout.bottomMargin: Look.e2
+        daemon: own.daemon
+        inputs: own.daemon.inputs
+        output: own.name
+    }
+
     Option {
         Layout.fillWidth: true
         visible: !own.blank

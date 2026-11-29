@@ -10,15 +10,10 @@ ColumnLayout {
     property string output: ""
     property bool open: false
     readonly property alias logic: logic
-    readonly property var labels: ({
-            "audio": daemon.tr("Sound"),
-            "pointer": daemon.tr("Pointer"),
-            "clicks": daemon.tr("Clicks"),
-            "media": daemon.tr("Media playing"),
-            "media_network": daemon.tr("Media playing, with network"),
-            "audio_network": daemon.tr("Sound, with network"),
-            "rgb": daemon.tr("RGB lighting")
-        })
+    readonly property var labels: names.of
+    readonly property Names names: Names {
+        daemon: ask.daemon
+    }
     readonly property string said: logic.problem || (logic.pending ? daemon.tr("Confirm it in the desktop notification.") : logic.quiet ? daemon.tr("The notification was closed without an answer; try again in a few minutes.") : "")
 
     visible: logic.ask.inputs.length > 0

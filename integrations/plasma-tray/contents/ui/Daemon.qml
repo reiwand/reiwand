@@ -42,6 +42,7 @@ QtObject {
             "Inputs1.Grant": "(ss)",
             "Inputs1.GrantPackage": "(sss)",
             "Inputs1.Revoke": "(ss)",
+            "Inputs1.Decide": "(ssasas)",
             "Inputs1.GetInputs": "()",
             "Inputs1.SetClicks": "(sb)",
             "Library1.Thumbnail": "(su)",
