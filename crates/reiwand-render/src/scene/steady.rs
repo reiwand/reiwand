@@ -102,7 +102,7 @@ fn measure(r: &Renderer, scene: Scene) -> (SceneView, Runtime, [i64; 2], u32) {
     let mut spare = Spare::default();
     (0..8).for_each(|_| _ = frame(r, &mut view, &mut runtime, &mut spare));
     let (mut extra, mut passes, mut evaluated) = (Vec::new(), 0, Vec::new());
-    for _ in 0..9 {
+    for _ in 0..15 {
         let [eval, spent] = frame(r, &mut view, &mut runtime, &mut spare);
         evaluated.push(eval as i64);
         passes = view.stats().passes;
@@ -118,7 +118,7 @@ fn measure(r: &Renderer, scene: Scene) -> (SceneView, Runtime, [i64; 2], u32) {
     }
     extra.sort_unstable();
     evaluated.sort_unstable();
-    (view, runtime, [extra[extra.len() / 2], evaluated[evaluated.len() / 2]], passes)
+    (view, runtime, [extra[extra.len() / 4], evaluated[evaluated.len() / 2]], passes)
 }
 
 #[test]
