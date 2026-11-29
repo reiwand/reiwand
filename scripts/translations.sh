@@ -58,8 +58,6 @@ for pkg in integrations/*/; do
   catalog "$domain" "$OUT/${pkg#integrations/}/contents/locale"
 done
 
-# xgettext reads Rust as C++: raw strings (r#"…"#), strings over several lines and lifetimes ('a)
-# would look like unterminated literals, so a copy without them is read, at the same paths.
 rusty() {
   mkdir -p "$2/$(dirname "$1")"
   perl -0pe 's/\bb?r(#*)"(.*?)"\1/""/gs; s/\x27"\x27/\x27q\x27/g;

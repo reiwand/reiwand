@@ -1,11 +1,4 @@
 #!/usr/bin/env bash
-# reiwand --update [--check | --auto]: looks for a newer release on GitHub, checks the signature of
-# its SHA256SUMS with the release key carried in this AppImage and the AppImage's checksum against
-# it, and installs that version over this one. Never installs an older or equal version. With
-# private mode on it contacts nothing (`reiwand-ctl update allowed` reads the configuration).
-#   --check  only says whether a newer version exists
-#   --auto   what the daily timer runs: nothing while its setting is off (`reiwand-ctl update auto
-#            off`), and waits while on battery or on a metered connection
 set -euo pipefail
 
 HERE=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
@@ -30,7 +23,6 @@ command -v gpgv >/dev/null 2>&1 || fail "gpgv (GnuPG) is needed to check the sig
 allowed=(update allowed)
 [ "$MODE" != auto ] || allowed+=(--auto)
 if ! why=$("$HERE/bin/reiwand-ctl" "${allowed[@]}" 2>&1); then
-  # The timer ends quietly when stopped on purpose (private mode or the setting); asked by hand, it fails.
   [ "$MODE" = auto ] || fail "${why#Error: }"
   echo "${why#Error: }"
   exit 0
@@ -70,14 +62,12 @@ echo "Downloading Reiwand $NEW"
 for name in SHA256SUMS SHA256SUMS.asc "$FILE"; do
   curl -fsSL --retry 2 -o "$T/$name" "$RELEASES/download/$tag/$name" || fail "could not download $name of $tag"
 done
-# gpgv reads only binary keyrings: the carried key is armored, so take its base64 body.
 sed '1,/^$/d; /^=/d; /^-----END/d' "$HERE/release-key.asc" | base64 -d >"$T/release-key.gpg"
 gpgv --keyring "$T/release-key.gpg" "$T/SHA256SUMS.asc" "$T/SHA256SUMS" 2>/dev/null ||
   fail "the signature of SHA256SUMS of $tag is not the Reiwand release key: nothing installed"
 grep -E "^[0-9a-f]{64}  $FILE\$" "$T/SHA256SUMS" >"$T/sum" || fail "SHA256SUMS of $tag does not list $FILE"
 (cd "$T" && sha256sum -c --status sum) || fail "$FILE of $tag does not match its signed checksum: nothing installed"
 chmod 755 "$T/$FILE"
-# Extracting instead of mounting: no FUSE needed, also from the timer.
 got=$(APPIMAGE_EXTRACT_AND_RUN=1 "$T/$FILE" --version)
 [ "${got%%+*}" = "reiwand $NEW" ] || fail "$FILE of $tag says it is '$got', not $NEW: nothing installed"
 
@@ -85,7 +75,6 @@ args=()
 [ -d "$DATA_HOME/reiwand/examples" ] || args+=(--no-examples)
 APPIMAGE_EXTRACT_AND_RUN=1 "$T/$FILE" --install "${args[@]}"
 said="Reiwand was updated from $VERSION to $NEW."
-# Plasma keeps the tray icon and the wallpaper plugin it already loaded until it starts again.
 if command -v kpackagetool6 >/dev/null 2>&1 && pgrep -u "$(id -u)" -x plasmashell >/dev/null 2>&1; then
   said="$said Restart Plasma (or sign out and in) so the tray icon and the wallpaper plugin use it."
 fi

@@ -64,7 +64,6 @@ ln -sfn "$HERE/AppRun" "$BINDIR/reiwand"
 echo "Installing the user service and the daily update check"
 mkdir -p "$UNIT_DIR" "$DBUS_DIR"
 sed "s|@BINDIR@|$BINDIR|g" "$HERE/packaging/systemd/reiwandd.service" >"$UNIT_DIR/reiwandd.service"
-# The check is on from the first install; one switched off stays off across upgrades.
 [ -e "$UNIT_DIR/reiwand-update.timer" ] || first_update=1
 sed "s|@BINDIR@|$BINDIR|g" "$HERE/reiwand-update.service" >"$UNIT_DIR/reiwand-update.service"
 install -m644 "$HERE/reiwand-update.timer" "$UNIT_DIR/reiwand-update.timer"

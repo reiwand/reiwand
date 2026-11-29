@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# A screen that Plasma shows again at another size or scale, then loses, gives its stream back:
-# the plugin releases every claim it took, so the daemon closes the stream of the removed screen.
-# After a daemon restart the plugin asks again without giving back the claim the old daemon held.
 set -euo pipefail
 
 OUT=$1
@@ -46,8 +43,6 @@ sleep 5
 streamed "$main" >/dev/null || fail "the plugin gave back the new stream of $main after the daemon restarted: $(streams)"
 
 echo "===== a second screen turned on without a priority"
-# Plasma may make it the primary one and swap the desktops of the two screens; each wallpaper then
-# asks for its new screen before giving back the old one, so the first screen keeps its stream.
 ready() { grep "stream ready" "$OUT/reiwandd-again.log" | grep -c "$main" || true; }
 before=$(ready)
 screens "output.$second.enable"
