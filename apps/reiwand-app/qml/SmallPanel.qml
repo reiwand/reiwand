@@ -23,16 +23,25 @@ QQC2.Popup {
     property alias foot: extra.data
     readonly property real footWidth: width - 2 * Look.e4 - (main.visible ? main.implicitWidth + Look.e2 : 0) - (calm.visible ? calm.implicitWidth + Look.e2 : 0)
 
+    // An accepted handler that could not finish (a refusal it shows inside the panel) sets this so the panel stays.
+    property bool keepOpen: false
+
     signal accepted
     signal rejected
+
+    function accept() {
+        keepOpen = false;
+        accepted();
+        if (!keepOpen)
+            close();
+    }
 
     function pressEnter() {
         if (body.Window.activeFocusItem === calm) {
             rejected();
             close();
         } else if (main.visible && !destructive && ready) {
-            accepted();
-            close();
+            accept();
         }
     }
 
@@ -178,10 +187,7 @@ QQC2.Popup {
                     palette.highlight: panel.destructive ? Look.coral : Look.moon
                     text: panel.primary
                     icon.name: panel.primaryIcon
-                    onClicked: {
-                        panel.accepted();
-                        panel.close();
-                    }
+                    onClicked: panel.accept()
                 }
             }
         }

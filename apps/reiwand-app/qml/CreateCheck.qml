@@ -97,6 +97,21 @@ QtObject {
         real.destroy();
     }
 
+    function stays() {
+        const page = build([], []);
+        const panel = Qt.createQmlObject('import io.github.reiwand.app\nSmallPanel { primary: "Go"; property bool refuse: false; onAccepted: keepOpen = refuse }', page);
+        panel.parent = page;
+        panel.open();
+        panel.refuse = true;
+        panel.accept();
+        expect(panel.visible, "a panel whose handler kept it open stays open to show the refusal");
+        panel.refuse = false;
+        panel.accept();
+        expect(!panel.visible, "a panel whose handler finished closes");
+        panel.destroy();
+        page.destroy();
+    }
+
     function exercise() {
         const empty = build([], []);
         empty.reset();
@@ -111,6 +126,7 @@ QtObject {
         expect(first.learn && first.atExamples, "a first visit with examples opens on the examples");
         expect(first.facts.learnModel.length === 1, "the examples are listed");
         builtIn();
+        stays();
         wheel(empty);
         const tiles = empty.focused;
         tiles.currentIndex = 1;

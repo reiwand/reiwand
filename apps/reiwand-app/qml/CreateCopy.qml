@@ -40,7 +40,8 @@ SmallPanel {
         const reply = JSON.parse(helper.copyInto(file, folder.text, newId.text, mine.checked));
         if (reply.error !== undefined) {
             problem = reply.error;
-            return open();
+            keepOpen = true;
+            return;
         }
         App.compose(reply.folder, "", "");
     }
@@ -94,6 +95,8 @@ SmallPanel {
     }
 
     Note {
+        width: Look.smallPanel - 2 * Look.e4
+        wraps: true
         visible: copying.problem !== ""
         tone: "coral"
         text: copying.problem
