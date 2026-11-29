@@ -1,31 +1,50 @@
 use gstreamer as gst;
 use gstreamer::prelude::*;
 use std::sync::{Condvar, Mutex, PoisonError};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 pub(crate) const SETTLE: Duration = Duration::from_secs(3);
+const PRIMED: Duration = Duration::from_millis(200);
 
-static BUSY: Mutex<bool> = Mutex::new(false);
+const STUCK: Duration = Duration::from_secs(6);
+
+type Holder = (u64, Instant, String);
+
+static BUSY: Mutex<(u64, Option<Holder>)> = Mutex::new((0, None));
 static FREED: Condvar = Condvar::new();
 
-struct Turn;
+struct Turn(u64);
 
 impl Turn {
-    fn take(within: Duration) -> Option<Turn> {
+    fn take(within: Duration, stuck: Duration) -> Option<Turn> {
         let busy = BUSY.lock().unwrap_or_else(PoisonError::into_inner);
-        let waited = FREED.wait_timeout_while(busy, within, |busy| *busy);
+        let waited = FREED.wait_timeout_while(busy, within, |(_, holder)| holder.is_some());
         let (mut busy, _) = waited.unwrap_or_else(PoisonError::into_inner);
-        (!*busy).then(|| {
-            *busy = true;
-            Turn
-        })
+        if let Some((_, since, who)) = busy.1.as_ref().filter(|(_, since, _)| since.elapsed() >= stuck) {
+            tracing::warn!(
+                thread = who,
+                "an audio output change never returned after {:?}, the others go on without it",
+                since.elapsed()
+            );
+            busy.1 = None;
+        }
+        if busy.1.is_some() {
+            return None;
+        }
+        busy.0 += 1;
+        let who = std::thread::current().name().unwrap_or("unnamed").to_string();
+        busy.1 = Some((busy.0, Instant::now(), who));
+        Some(Turn(busy.0))
     }
 }
 
 impl Drop for Turn {
     fn drop(&mut self) {
-        *BUSY.lock().unwrap_or_else(PoisonError::into_inner) = false;
-        FREED.notify_one();
+        let mut busy = BUSY.lock().unwrap_or_else(PoisonError::into_inner);
+        if busy.1.as_ref().is_some_and(|(id, ..)| *id == self.0) {
+            busy.1 = None;
+            FREED.notify_one();
+        }
     }
 }
 
@@ -50,18 +69,38 @@ pub(crate) fn change_within(
     state: gst::State,
     within: Duration,
 ) -> Result<gst::StateChangeSuccess, gst::StateChangeError> {
-    let Some(_turn) = Turn::take(within) else {
-        tracing::warn!("another audio output is still changing its state after {within:?}, this one waits");
-        return Err(gst::StateChangeError);
-    };
+    let turn = Turn::take(within, STUCK);
+    if turn.is_none() {
+        tracing::warn!("another audio output is still changing its state after {within:?}, going on");
+    }
     if !settle(playbin, within) {
         tracing::warn!("the audio output did not finish its last change within {within:?}");
+    }
+    if state == gst::State::Null {
+        prime(playbin, within);
     }
     let changed = playbin.set_state(state);
     if changed == Ok(gst::StateChangeSuccess::Async) && !settle(playbin, within) {
         tracing::warn!(?state, "the audio output did not reach its state within {within:?}");
     }
     changed
+}
+
+fn prime(playbin: &gst::Element, within: Duration) {
+    if playbin.current_state() != gst::State::Paused {
+        return;
+    }
+    if playbin.find_property("mute").is_some() {
+        playbin.set_property("mute", true);
+    }
+    let from = playbin.query_position::<gst::ClockTime>();
+    if playbin.set_state(gst::State::Playing).is_err() || !settle(playbin, within) {
+        return tracing::warn!("the audio output could not play before it closes");
+    }
+    let ends = Instant::now() + PRIMED;
+    while Instant::now() < ends && playbin.query_position::<gst::ClockTime>() == from {
+        std::thread::sleep(Duration::from_millis(5));
+    }
 }
 
 #[cfg(test)]

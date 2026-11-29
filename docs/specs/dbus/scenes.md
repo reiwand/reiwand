@@ -73,8 +73,10 @@ package up to 180.5 s; a sound that goes on longer is not played.
   GStreamer plugin older than 1.2), the scene and the videos go on silent, and the output is tried
   again once a PipeWire or PulseAudio device provider lists an audio sink, after 1 s and then twice
   as long each time up to 60 s. Pipelines with an audio output change state one at a time and never
-  on the thread that draws: each change first waits up to 3 s for the last one to settle, and an
-  output that stays stuck longer is logged and left as it is while the picture goes on.
+  on the thread that draws: each change waits up to 3 s for the one before and for its own last
+  change to settle, then goes on with a warning; a change that never returns gives up its turn
+  after 6 s. A pipeline that closes without having played plays muted for a moment first, so the
+  PipeWire sink has started its buffers, and it always reaches `NULL` before it is let go.
 - `GetState().outputs[x].sound` is `""` for content without sound layers, `"off"` while the sound
   is muted, has not started or every layer has stopped, `"playing"`, `"paused"`, or `"elsewhere"`
   when another output plays it.

@@ -74,8 +74,11 @@ impl Drop for Pipe {
         self.wake();
         let (stopped, playbin) = (self.stopped.take(), self.playbin.clone());
         let reaper = std::thread::Builder::new().name("reiwand-video-reap".into()).spawn(move || {
-            if let Some(Err(RecvTimeoutError::Timeout)) = stopped.map(|s| s.recv_timeout(STOP_WAIT)) {
-                tracing::warn!("playback did not stop within {STOP_WAIT:?}, leaving it behind");
+            if let Some(stopped) = stopped
+                && let Err(RecvTimeoutError::Timeout) = stopped.recv_timeout(STOP_WAIT)
+            {
+                tracing::warn!("playback did not stop within {STOP_WAIT:?}, waiting for it");
+                let _ = stopped.recv();
             }
             drop(playbin);
         });
