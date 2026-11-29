@@ -23,7 +23,6 @@ QQC2.Popup {
     property alias foot: extra.data
     readonly property real footWidth: width - 2 * Look.e4 - (main.visible ? main.implicitWidth + Look.e2 : 0) - (calm.visible ? calm.implicitWidth + Look.e2 : 0)
 
-    // An accepted handler that could not finish (a refusal it shows inside the panel) sets this so the panel stays.
     property bool keepOpen: false
 
     signal accepted
