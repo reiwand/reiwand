@@ -30,6 +30,8 @@ ColumnLayout {
     }
 
     Option {
+        id: pausing
+
         Layout.fillWidth: true
         text: i18n("Pause on battery")
         hint: menu.batteries.find(entry => entry[0] === menu.battery)?.[1]
@@ -41,6 +43,7 @@ ColumnLayout {
     Choices {
         Layout.fillWidth: true
         visible: menu.choosing
+        opener: pausing
         model: menu.batteries
         current: menu.battery
         onPicked: value => menu.daemon.act("SetOption", ["pause.on_battery", value])

@@ -32,6 +32,8 @@ ColumnLayout {
     }
 
     Option {
+        id: fit
+
         Layout.fillWidth: true
         text: i18n("Fit")
         hint: own.label(own.fits, own.info.fit)
@@ -43,12 +45,15 @@ ColumnLayout {
     Choices {
         Layout.fillWidth: true
         visible: own.open === "fit"
+        opener: fit
         model: own.fits
         current: own.info.fit
         onPicked: value => own.daemon.act("SetWallpaper", ["", own.name, value])
     }
 
     Option {
+        id: filter
+
         Layout.fillWidth: true
         text: i18n("Filter")
         hint: own.label(own.looks, (own.info.filter ?? {}).look ?? "none")
@@ -60,6 +65,7 @@ ColumnLayout {
     Choices {
         Layout.fillWidth: true
         visible: own.open === "filter"
+        opener: filter
         model: own.looks
         current: (own.info.filter ?? {}).look ?? "none"
         onPicked: value => own.daemon.act("SetFilter", [value === "none" ? "" : JSON.stringify({
