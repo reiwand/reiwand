@@ -121,7 +121,6 @@ fun customInterval(text: String): String? = text.trim().toIntOrNull()?.takeIf { 
 
 private val UNITS = mapOf("d" to 1440, "h" to 60, "m" to 1)
 
-/** The minutes of a stored interval such as "45m", "1h30m" or "2d", or null when it is not one. */
 fun intervalMinutes(interval: String): Int? {
     if (!Regex("(\\d+[dhm])+").matches(interval)) return null
     return Regex("(\\d+)([dhm])").findAll(interval).sumOf { it.groupValues[1].toInt() * UNITS.getValue(it.groupValues[2]) }
@@ -129,7 +128,6 @@ fun intervalMinutes(interval: String): Int? {
 
 fun customMinutes(interval: String): String = intervalMinutes(interval)?.toString().orEmpty()
 
-/** Days, hours and minutes of an interval, largest first, each with its count. */
 fun intervalParts(minutes: Int): List<Pair<String, Int>> =
     listOf("d" to minutes / 1440, "h" to minutes % 1440 / 60, "m" to minutes % 60).filter { it.second > 0 }
 

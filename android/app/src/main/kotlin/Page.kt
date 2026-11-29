@@ -48,7 +48,6 @@ class Page(private val context: Context, private val handle: Long, spec: JSONObj
             domStorageEnabled = true
             allowFileAccess = false
             allowContentAccess = false
-            // Without a proxy override WebSocket and WebRTC would skip the request filter: no network then.
             blockNetworkLoads = !spec.getBoolean("network") || !Net.open() || !Reach.enforced
             cacheMode = WebSettings.LOAD_NO_CACHE
             mediaPlaybackRequiresUserGesture = false
@@ -69,7 +68,6 @@ class Page(private val context: Context, private val handle: Long, spec: JSONObj
         web.setDownloadListener { _, _, _, _, _ -> }
         web.webViewClient = Client()
         web.webChromeClient = Refusing()
-        // Only the package's own frames talk to the app: frames of other origins do not get the bridge.
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             WebViewCompat.addWebMessageListener(web, BRIDGE, setOf(origin)) { _, message, _, _, _ -> message.data?.let(::told) }
         } else {

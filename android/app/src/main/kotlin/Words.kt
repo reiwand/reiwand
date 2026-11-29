@@ -28,5 +28,4 @@ fun Context.told(error: Throwable): String {
     return if (found == 0) refused.message.orEmpty() else getString(found, *refused.args.toTypedArray())
 }
 
-/** A daemon message in the app's wording: its first line, starting with a capital letter. */
 fun sentence(message: String): String = message.lineSequence().first().trim().replaceFirstChar { it.titlecase() }

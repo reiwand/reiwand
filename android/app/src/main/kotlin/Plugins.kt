@@ -23,10 +23,8 @@ import org.json.JSONObject
 
 const val PLUGIN = "plugin:"
 
-/** One line of what a plugin's consent says, as a string and its arguments. */
 data class Said(@StringRes val id: Int, val args: List<String> = emptyList())
 
-/** What the phone tells before a plugin is installed or updated: the same facts as the desktop's consent. */
 fun consent(version: String, license: String, hosts: List<String>, installed: String?, added: List<String>, key: Triple<String, Boolean, List<String>>?, keyChanged: Boolean, step: String = "new"): List<Said> = buildList {
     add(Said(R.string.plugin_version, listOf(version, license)))
     add(Said(R.string.plugin_contacts, listOf(hosts.joinToString(", "))))
@@ -52,7 +50,6 @@ private fun JSONObject.uses() = optJSONArray("sources").strings()
 @Composable
 private fun Said.text() = stringResource(id, *args.toTypedArray())
 
-/** The installed provider plugins, how to install one from a zip file and how to remove one. */
 @Composable
 fun Plugins(main: Main, changes: Int, run: Run) {
     val context = LocalContext.current
@@ -74,7 +71,6 @@ fun Plugins(main: Main, changes: Int, run: Run) {
     open?.let { Opened(it, run) { open = null } }
 }
 
-/** The installed plugins with what uses each, and the button that installs one (no state of its own). */
 @Composable
 internal fun PluginRows(plugins: JSONArray, install: () -> Unit, open: (JSONObject) -> Unit) {
     Group(stringResource(R.string.plugins))

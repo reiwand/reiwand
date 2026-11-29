@@ -19,7 +19,6 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
-/** The daily check of the Android app's own releases, while the automatic switch in About is on. */
 class AppCheck(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): ListenableWorker.Result {
         if (!AppUpdate.auto(applicationContext) || !Net.open()) return ListenableWorker.Result.success()
@@ -48,7 +47,6 @@ class AppCheck(context: Context, params: WorkerParameters) : Worker(context, par
     }
 }
 
-/** Hands the checked APK to the system installer, which asks the person before replacing the app. */
 object AppInstall {
     const val ACTION = "io.github.reiwand.INSTALL_UPDATE"
     private const val CHANNEL = "app_update"
@@ -71,7 +69,6 @@ object AppInstall {
         )
     }
 
-    /** Called by Main for every intent it gets: only the notification's own action installs. */
     fun opened(context: Context, intent: Intent?) {
         if (intent?.action == ACTION) start(context)
     }
@@ -102,7 +99,6 @@ object AppInstall {
     }
 }
 
-/** The installer's answer: the system's confirmation to show, or why it did not install. */
 class Installed : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
