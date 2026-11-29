@@ -16,6 +16,10 @@ Rectangle {
     Accessible.role: Accessible.Grouping
     Accessible.name: label
 
+    function forceLayout() {
+        row.forceLayout();
+    }
+
     Row {
         id: row
 

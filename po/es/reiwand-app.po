@@ -23107,3 +23107,7 @@ msgstr "Lista «%1»"
 #: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/PlaylistsCheck.qml
 msgid "List “%1” · %2"
 msgstr "Lista «%1» · %2"
+
+#: apps/reiwand-app/qml/NowControls.qml
+msgid "The wallpaper"
+msgstr "El fondo"

@@ -23,8 +23,9 @@ Column {
     readonly property string title: none ? stocked > 0 ? App.tr("You have not set any wallpaper yet") : App.tr("You have no wallpapers yet") : details.uid !== undefined ? Names.of(details) : ""
     property var details: ({})
     property bool fresh: false
-    readonly property alias controls: controls
-    readonly property alias rotating: rotating
+    readonly property alias controls: groups.controls
+    readonly property alias playback: groups.playback
+    readonly property alias groups: groups
     readonly property alias tasks: tasks
     readonly property alias asks: asks
     readonly property string kindWord: info.kind ? Labels.value(info.kind) : ""
@@ -155,26 +156,11 @@ Column {
         visible: !nowBlock.none
     }
 
-    NowControls {
-        id: controls
+    NowGroups {
+        id: groups
 
         anchors.right: parent.right
-        visible: !nowBlock.none && !(nowBlock.compact && rotating.visible)
-        screen: nowBlock.screen
-        info: nowBlock.info
-        item: nowBlock.item
-        page: nowBlock.page
-        favorite: nowBlock.details.favorite === true
-    }
-
-    NowPlaylist {
-        id: rotating
-
-        anchors.right: parent.right
-        topPadding: Look.e3
-        screen: nowBlock.screen
-        playlist: nowBlock.none ? null : nowBlock.playlist
-        steering: nowBlock.page?.steersRotation === true
+        block: nowBlock
     }
 
     NowAsk {

@@ -46,17 +46,18 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
   one and its name, and choosing one changes the screen of the page (`target`) or of the block.
 - Title of the wallpaper, its type and who provides it; "Set a moment ago" for a minute after changing
   it with the window visible.
-- Controls: pause or resume, master volume with mute (only if the wallpaper has sound), favorite,
-  fit and filter of that screen, and on every page "Options ›", which opens the Library with the
-  same options as the shelf for the wallpaper of that screen (hidden while they are open).
-- If the screen is rotating a list: a button alone in its row, "List "Evening" · 7 min" (read in full
-  as "Rotating on your desktop: the list "Evening" · next in 7 min"; a press opens the list in Lists);
-  in the Library and in Lists, also Previous, Next and "Pause the list". The clock updates once a
-  minute and only with the window visible. "Pause the list" stops the rotation and offers Resume in
-  the notice; with the `resume` rule it returns to the same wallpaper.
-- If the wallpaper of a screen asks for permissions not answered yet: a row of its own, "“name” asks
-  for:" with chips and *Allow*, *Without this*, *Details* (see the permission question in
-  `library/see-all.md`).
+- Rows, the same on every page, nothing beside a row. If the screen is rotating a list: a button alone
+  in its row, "List "Evening" · 7 min" (read in full as "Rotating on your desktop: the list "Evening"
+  · next in 7 min"; a press opens the list in Lists). Playback: Previous, pause or resume, Next and
+  "Pause the list" (the three list buttons only with a list), then the master volume with mute (only
+  if the wallpaper has sound). The wallpaper: favorite, fit and filter of that screen and "Options ›",
+  which opens the Library with the same options as the shelf for the wallpaper of that screen
+  (hidden while they are open). The clock updates once a minute and only with the window visible.
+  "Pause the list" stops the rotation and offers Resume in the notice; with the `resume` rule it
+  returns to the same wallpaper.
+- If the wallpaper of a screen asks for permissions not answered yet: a row of its own under the
+  groups, "“name” asks for:" with chips and *Allow*, *Without this*, *Details* (see the permission
+  question in `library/see-all.md`).
 - Setting a wallpaper by hand on a screen that rotates warns "The rotation of "Evening" stopped
   because you set "Northern lights"." with Resume.
 - Jobs in progress ("Making the thumbnails: 9 of 12") with Cancel, and failed ones with their reason.

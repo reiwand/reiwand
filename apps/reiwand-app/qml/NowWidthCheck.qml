@@ -26,24 +26,31 @@ QtObject {
                     "message": words
                 }
             }]);
-        block.rotating.playlist = {
+        block.groups.playlist = {
             "uid": "probe",
             "name": words,
             "next_at": Date.now() / 1000 + 1500
         };
         try {
-            block.rotating.forceLayout();
+            block.groups.forceLayout();
             block.tasks.forceLayout();
             block.forceLayout();
             const left = Look.margin + Look.menuWidth;
-            must(block.tasks.room > 0 && block.rotating.room > 0, "the lines do not know their room");
-            for (const [name, item] of [["the failed job", block.tasks], ["the list", block.rotating.list]]) {
+            must(block.tasks.room > 0 && block.groups.room > 0, "the lines do not know their room");
+            for (const [name, item] of [["the failed job", block.tasks], ["the list", block.groups.list.list]]) {
                 const x = item.mapToItem(frame, 0, 0).x;
                 must(item.visible && x >= left - 1, name + " runs over the menu: starts at " + Math.round(x) + ", the menu ends at " + left);
             }
+            const edge = item => item.mapToItem(frame, item.width, 0).x;
+            const list = block.groups.list;
+            const playback = block.playback;
+            const controls = block.controls;
+            must(list.y + list.height <= playback.y && playback.y + playback.height <= controls.y, "the list, the playback group and the wallpaper group do not stand in rows of their own");
+            must(Math.abs(edge(list) - edge(controls)) < 1 && Math.abs(edge(playback) - edge(controls)) < 1, "the rows of the header do not end at one edge");
+            must(list.list.height === playback.height && playback.height === controls.height, "the rows of the header are not as tall as each other");
         } finally {
             App.backend.jobs = before;
-            block.rotating.playlist = Qt.binding(() => block.none ? null : block.playlist);
+            block.groups.playlist = Qt.binding(() => block.none ? null : block.playlist);
         }
     }
 }

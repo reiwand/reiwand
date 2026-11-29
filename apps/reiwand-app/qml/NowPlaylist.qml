@@ -6,12 +6,10 @@ Column {
 
     required property string screen
     required property var playlist
-    property bool steering: false
     property real room: parent && parent.room !== undefined ? parent.room : 0
     property real now: Date.now() / 1000
     readonly property real remaining: playlist && playlist.next_at ? playlist.next_at - now : -1
     readonly property alias list: list
-    readonly property alias steer: steer
 
     function span() {
         const minutes = Math.max(1, Math.ceil(remaining / 60));
@@ -41,13 +39,6 @@ Column {
             });
     }
 
-    function stop() {
-        const was = playlist;
-        const output = screen;
-        App.act("Stop", [output], "Playlists1", () => applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped.", was.name), "long", App.tr("Resume"), () => App.act("Start", [was.uid, output], "Playlists1")));
-    }
-
-    spacing: Look.e3
     visible: !!playlist
 
     Timer {
@@ -78,33 +69,6 @@ Column {
                 font.weight: Font.Medium
                 color: Look.frost
             }
-        }
-    }
-
-    ControlButtons {
-        id: steer
-
-        anchors.right: parent.right
-        visible: line.steering
-        label: App.tr("The list that rotates")
-
-        ControlButton {
-            first: true
-            icon: "skip-back"
-            text: App.tr("Previous")
-            onClicked: App.act("Previous", [line.screen], "Playlists1")
-        }
-
-        ControlButton {
-            icon: "skip-forward"
-            text: App.tr("Next")
-            onClicked: App.act("Next", [line.screen], "Playlists1")
-        }
-
-        ControlButton {
-            icon: "pause-fill"
-            text: App.tr("Pause the list")
-            onClicked: line.stop()
         }
     }
 }

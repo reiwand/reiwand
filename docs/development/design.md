@@ -377,6 +377,11 @@ every layout and package page.
   note. Permission questions sit in a band at the foot (`Asks.qml`), never above the content: one
   entry per wallpaper with its name, the inputs as short chips, *Allow*, *Not now* and *Details*
   for the long text; the band stops growing at four and a half rows and scrolls on its own.
+- Head of the app's pages (`Now.qml`), the same on every page, in rows and nothing beside a row: the
+  list that rotates, when there is one, alone in its row ("List “…” · 25 min", which opens it); a
+  *playback* group (*Previous*, *Pause*, *Next* together and in that order, *Pause the list*, the
+  volume); a group for *the wallpaper* (*Favorite*, *Fit setting*, *Filter*, *Options ›*). The
+  pause of the list has an icon of its own so the two pauses never look alike.
 
 ### Keys and fields
 

@@ -10,13 +10,10 @@ ControlButtons {
     required property string item
     property var page: null
     property bool favorite: false
-    readonly property bool paused: App.state.paused === true
-    readonly property bool muted: App.state.muted === true
     readonly property var fits: App.schema.fits ?? []
-    readonly property alias pause: pause
     readonly property alias options: options
 
-    label: App.tr("What is on your desktop")
+    label: App.tr("The wallpaper")
 
     function open() {
         const uid = item;
@@ -28,42 +25,7 @@ ControlButtons {
     }
 
     ControlButton {
-        id: pause
-
         first: true
-        icon: bar.paused ? "play-fill" : "pause-fill"
-        text: bar.paused ? App.tr("Resume") : App.tr("Pause")
-        onClicked: App.act("SetPaused", [!bar.paused])
-    }
-
-    ControlButton {
-        visible: (bar.info.sound ?? "") !== ""
-        activeFocusOnTab: false
-        text: App.tr("Volume")
-
-        VolumeSlider {
-            id: volume
-
-            railWidth: Look.e8 + Look.e7
-            speaker: bar.muted ? "speaker-slash" : "speaker-high"
-            speakerText: App.tr("Mute everything")
-            name: App.tr("Overall volume")
-            from: 0
-            to: 1
-            onSpeakerClicked: App.act("SetMuted", [!bar.muted])
-            onMoved: debounce.restart()
-
-            // While it is held, or what it sent is still on its way back, a state that comes in does not
-            // move it under the pointer.
-            Binding on value {
-                value: App.state.volume ?? 0
-                when: !volume.pressed && !debounce.running && !settle.running
-                restoreMode: Binding.RestoreNone
-            }
-        }
-    }
-
-    ControlButton {
         visible: bar.item !== ""
         icon: bar.favorite ? "heart-fill" : "heart"
         active: bar.favorite
@@ -74,6 +36,7 @@ ControlButtons {
     ControlButton {
         id: fit
 
+        first: bar.item === ""
         icon: "frame-corners"
         text: App.tr("Fit setting")
         onClicked: fitMenu.open()
@@ -96,23 +59,6 @@ ControlButtons {
         trailing: true
         text: App.tr("Options")
         onClicked: bar.open()
-    }
-
-    Timer {
-        id: settle
-
-        interval: 600
-    }
-
-    Timer {
-        id: debounce
-
-        interval: 200
-        onTriggered: {
-            App.act("SetVolume", [volume.value]);
-            App.act("SetMuted", [false]);
-            settle.restart();
-        }
     }
 
     OptionMenu {

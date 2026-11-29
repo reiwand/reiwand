@@ -21,29 +21,38 @@ QtObject {
     }
 
     function rotating() {
+        const sea = {
+            "uid": "x",
+            "name": "Sea",
+            "next_at": Date.now() / 1000 + 400
+        };
         const line = Qt.createComponent("NowPlaylist.qml").createObject(page, {
             "screen": "DP-1",
-            "playlist": {
-                "uid": "x",
-                "name": "Sea",
-                "next_at": Date.now() / 1000 + 400
-            }
+            "playlist": sea
         });
         const text = line.when();
         const brief = line.brief();
-        const away = line.steer.visible;
-        line.steering = true;
-        line.forceLayout();
-        const here = line.steer.visible;
-        const row = line.list.parent;
-        const alone = Array.from(row.children).filter(item => item.visible).length === 1;
-        const apart = line.list.mapToItem(line, 0, line.list.height).y <= line.steer.y;
+        const alone = Array.from(line.list.parent.children).filter(item => item.visible).length === 1;
         const loose = CheckKit.find(line, item => item.wrap !== undefined && item.align !== undefined);
         line.destroy();
+        const bar = Qt.createComponent("NowPlayback.qml").createObject(page, {
+            "screen": "DP-1",
+            "info": {},
+            "playlist": sea
+        });
+        const shown = () => Array.from(bar.children[0].children).filter(item => item.visible && item.text !== undefined).map(item => item.text);
+        const steered = shown();
+        const stopIcon = bar.stopper.icon;
+        bar.playlist = null;
+        const bare = shown();
+        const pauseFirst = bar.pause.first === true;
+        bar.destroy();
         must(text === App.tr("Rotating on your desktop: the list “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the list in the header is not named in full for screen readers: " + text);
         must(brief === App.tr("List “%1” · %2", "Sea", App.tr("%1 min", 7)), "the list in the header does not say which list and when it changes: " + brief);
-        must(alone && apart && !loose, "the rotating list shares its row with something else, or is a loose sentence again");
-        must(away === false && here === true, "Previous, Next and Pause show outside the library and the lists, or not in them: " + away + " " + here);
+        must(alone && !loose, "the rotating list shares its row with something else, or is a loose sentence again");
+        must(steered.join("|") === [App.tr("Previous"), App.tr("Pause"), App.tr("Next"), App.tr("Pause the list")].join("|"), "the playback group is not Previous, Pause, Next, Pause the list: " + steered.join("|"));
+        must(stopIcon !== "pause-fill", "the pause of the list looks like the pause of the wallpaper");
+        must(bare.join("|") === App.tr("Pause") && pauseFirst, "without a list the playback group holds more than the pause: " + bare.join("|"));
     }
 
     function creating() {

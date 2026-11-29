@@ -58,7 +58,7 @@ Item {
 
     function probe() {
         const block = frame.nowBlock;
-        const line = block.rotating;
+        const line = block.groups;
         line.playlist = {
             "uid": "probe",
             "name": "probe"

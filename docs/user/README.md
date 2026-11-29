@@ -44,9 +44,11 @@ search of your library, a folder and wallpapers chosen by hand. For now this is 
 
 ## Pausing
 
-At the top right, the pause button stops the wallpaper and resumes it. If the screen is rotating a
-list, a row of its own under it names it ("List “…” · 25 min", when the next wallpaper comes; a
-press opens the list), and in the library and in Lists "Pause the list" stops only the changing. In Settings › Screens, the "Pause" row decides
+At the top right, on every page: if the screen is rotating a list, a row of its own names it ("List
+“…” · 25 min", when the next wallpaper comes; a press opens the list). Then the playback controls:
+"Previous", "Pause" (it stops the wallpaper and resumes it), "Next", "Pause the list" (it stops only
+the changing) and the volume; "Previous", "Next" and "Pause the list" only while a list rotates.
+Below them are the controls of the wallpaper: "Favorite", "Fit setting", "Filter" and "Options ›". In Settings › Screens, the "Pause" row decides
 whether the wallpaper stops by itself when a full-screen window covers it, on battery or with the
 screen locked.
 
