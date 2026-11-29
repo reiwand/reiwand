@@ -185,7 +185,6 @@ ColumnLayout {
 
     Loader {
         Layout.fillWidth: true
-        Layout.leftMargin: Look.e4
         active: row.below !== null
         visible: active
         sourceComponent: row.below

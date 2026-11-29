@@ -72,8 +72,16 @@ PlasmaExtras.Representation {
     Component {
         id: controls
 
-        Head {
-            daemon: panel.daemon
+        Item {
+            implicitHeight: head.implicitHeight
+
+            Head {
+                id: head
+
+                x: Look.e4
+                width: parent.width - 2 * Look.e4
+                daemon: panel.daemon
+            }
         }
     }
 
