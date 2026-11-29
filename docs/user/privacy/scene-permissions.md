@@ -20,7 +20,8 @@ When a scene that asks for them is applied without permission, from anywhere (th
 list or `reiwand-ctl`):
 
 - the app and the tray ask once per scene what to allow, explaining what is captured and that
-  nothing is kept or sent (the tray asks at the foot of its panel, below everything else so nothing
+  nothing is kept or sent (the tray never opens its panel by itself: its icon asks for attention, and the question is at the
+  foot of the panel when you open it, below everything else so nothing
   moves: one entry per wallpaper with the short names of what it asks for, *Allow*, *Not now* and
   *Details*, which shows the full explanation; several entries scroll on their own);
 - their settings show a notice with the *Allow* button until you decide;

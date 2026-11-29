@@ -11,7 +11,6 @@ PlasmoidItem {
         daemon: root.daemon
     }
     readonly property bool paused: daemon.current.paused === true
-    property var asked: ({})
 
     Plasmoid.icon: paused ? "io.github.reiwand-paused-symbolic" : "io.github.reiwand-symbolic"
     Plasmoid.status: consent.ask.inputs.length > 0 || ((daemon.stale || daemon.flatpakNewer) && !daemon.later) ? PlasmaCore.Types.NeedsAttentionStatus : PlasmaCore.Types.ActiveStatus
@@ -98,12 +97,6 @@ PlasmoidItem {
         opacity: 0
         daemon: root.daemon
         inputs: root.daemon.inputs
-        onAskChanged: {
-            if (ask.scene === "" || root.asked[ask.scene])
-                return;
-            root.asked[ask.scene] = true;
-            root.expanded = true;
-        }
     }
 
     Timer {
