@@ -67,9 +67,21 @@ QtObject {
     }
 
     function apply() {
+        const at = preview.warm.round;
         applying = true;
         answer.restart();
-        preview.ask("BrowseApply", [preview.output, ""]);
+        preview.log = preview.log.concat(['BrowseApply ["' + preview.output + '",""]']);
+        App.query("BrowseApply", [preview.output, ""], "Playlists1", reply => {
+            if (fades && preview.warm.round === at) {
+                fades.settle();
+                preview.take(reply);
+            }
+        }, error => {
+            if (fades && preview.warm.round === at) {
+                fades.settle();
+                preview.fail(error);
+            }
+        });
     }
 
     function drop() {
@@ -109,10 +121,6 @@ QtObject {
     }
 
     readonly property Connections answered: Connections {
-        function onSessionChanged() {
-            fades.settle();
-        }
-
         function onClosingChanged() {
             fades.settle();
         }
