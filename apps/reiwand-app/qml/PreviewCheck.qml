@@ -76,7 +76,11 @@ Timer {
                 shown.playUid = "01J9Z0X9Z6Q7X4F3K5E1V0R1T1";
                 shown.press(Qt.Key_Right);
                 check.moved = (shown.panel.reel.card(0)?.item.title ?? "") + (shown.playUid === "" ? "" : " still playing T1");
-            }, () => check.moved === "T2" || check.fail("the reel waits for the service before it moves: " + check.moved)], [() => check.apply(true), () => !shown.closing && shown.mode === "error" && shown.failure === "refused" && (Date.now() - check.since < 2000 || shown.left === -1)], [() => {}, () => Date.now() - check.since > 2000 && (shown.left === -1 || check.fail("a refused apply closed the window"))], [() => check.apply(false), () => !shown.closing && shown.mode === "error" && shown.failure !== "", 400], [() => {}, () => shown.left === 0]]
+            }, () => check.moved === "T2" || check.fail("the reel waits for the service before it moves: " + check.moved)], [() => check.apply(true), () => !shown.closing && shown.mode === "error" && shown.failure === "refused" && (Date.now() - check.since < 2000 || shown.left === -1)], [() => {}, () => Date.now() - check.since > 2000 && (shown.left === -1 || check.fail("a refused apply closed the window"))], [() => check.apply(false), () => !shown.closing && shown.mode === "error" && shown.failure !== "", 400], [() => {}, () => shown.left === 0], [() => {
+                check.again(calm);
+                shown.fail(new Error("no service"));
+                shown.press(Qt.Key_Escape);
+            }, () => shown.left === 0 || check.fail("Esc does not close the window while the service fails")]]
     readonly property var all: steps.concat(timing)
     readonly property var steps: [[() => {}, () => shown.began && shown.live && shown.mode === "normal" && shown.candidate.title === "Aurora" && shown.panel.reel.cards.count === 3 && shown.position === App.tr("%1 of %2", 2, 3) && shown.panel.hints.model.length === 3], [() => shown.press(Qt.Key_Right), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",1]' && shown.candidate.title === "Waves" && shown.panel.reel.card(0).item.title === "Waves"], [() => shown.press(Qt.Key_Left), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",-1]'], [() => {
                 shown.scroll(-60);
@@ -161,7 +165,6 @@ Timer {
 
     function fail(problem) {
         finish(problem);
-        return false;
     }
 
     function start() {

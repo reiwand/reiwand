@@ -126,7 +126,7 @@ Window {
     function press(key) {
         rest();
         if (key === Qt.Key_Escape)
-            live ? ask("BrowseCancel", [output]) : finish(0);
+            mode === "error" ? fades.drop() : live ? ask("BrowseCancel", [output]) : finish(0);
         else if (key === Qt.Key_Return || key === Qt.Key_Enter)
             mode === "empty" ? finish(3) : mode === "error" ? load() : choose(0);
         else if (working && (key === Qt.Key_Left || key === Qt.Key_Right))

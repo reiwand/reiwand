@@ -64,6 +64,11 @@ QtObject {
         preview.ask("BrowseApply", [preview.output, ""]);
     }
 
+    function drop() {
+        App.query("BrowseCancel", [preview.output], "Playlists1", () => {}, () => {});
+        preview.finish(0);
+    }
+
     function settle() {
         applying = false;
         answer.stop();
