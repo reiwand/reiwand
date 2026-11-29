@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# discard DIR...: removes the folders a test made for itself. A folder that still has something
-# mounted in it stays where it is, and the removal never crosses into another file system.
 discard() {
   local dir
   for dir in "$@"; do

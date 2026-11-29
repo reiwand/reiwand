@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Finishes the draft that scripts/release.sh made: adds the Flatpak bundles to it when they were
-# built, signs SHA256SUMS once (cosign and the release key) and publishes the version. Updaters only
-# see published versions, so none ever finds checksums without their signature or the other way round.
-#   VERSION=<semver> scripts/release-finish.sh [<bundles-dir>]
 set -euo pipefail
 IN=${1:-}
 TAG=v${VERSION:?usage: VERSION=<semver> $0 [<bundles-dir>]}
@@ -25,8 +21,6 @@ if [ -n "$IN" ]; then
 else
   echo "No Flatpak bundles: $TAG is published without them"
 fi
-# What gets signed must be what the release holds: every file of the draft is listed in SHA256SUMS
-# with the SHA-256 that GitHub computed on upload (bundles about to be added are checked above).
 own=$(gh api "repos/$GH_REPO/releases" --paginate --jq ".[] | select(.tag_name == \"$TAG\") | .assets[] |
   select(.name | test(\"^SHA256SUMS\") | not) | \"\(.digest | ltrimstr(\"sha256:\"))  \(.name)\"")
 while read -r sum name; do

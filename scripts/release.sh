@@ -19,8 +19,6 @@ cp "$IN"/reiwand-android.apk "$IN"/reiwand-android-arm64-v8a.apk "$IN"/reiwand-a
 mkdir "$OUT/src" && git archive HEAD | tar -x -C "$OUT/src"
 "$("$(dirname "$0")"/tools.sh syft "$OUT/tools")" scan "dir:$OUT/src" -q --source-name reiwand --source-version "$VERSION" \
   -o "spdx-json=$OUT/files/reiwand.spdx.json"
-# The checksums are signed once, by scripts/release-finish.sh, after the Flatpak bundles join them:
-# until then the version is a draft that no updater sees.
 (cd "$OUT/files" && sha256sum -- * > SHA256SUMS)
 ID=https://github.com/${GH_REPO:?}/.github/workflows/ci.yml@refs/heads/master
 

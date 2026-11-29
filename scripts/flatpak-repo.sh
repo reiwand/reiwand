@@ -1,13 +1,4 @@
 #!/usr/bin/env bash
-# Adds the release's Flatpak bundles to the signed Flatpak repository published on GitHub Pages and
-# writes the bundles again so that a bundle installed by hand also updates from that repository with
-# `flatpak update`. Each architecture keeps only its newest commit plus a static delta from the
-# previous one (a bundle is about 140 MB and Pages serves at most 1 GB); older installations pull
-# the objects one by one.
-#   FLATPAK_GPG_PRIVATE_KEY=<armored key> PAGES_URL=https://<owner>.github.io/<repo> \
-#     scripts/flatpak-repo.sh <bundles-dir> <pages-dir> <out-dir>
-# The repository lands in <pages-dir>/flatpak/repo, next to reiwand.flatpakrepo and
-# io.github.reiwand.Reiwand.flatpakref; nothing else in <pages-dir> is touched.
 set -euo pipefail
 IN=${1:?usage: $0 <bundles-dir> <pages-dir> <out-dir>} SITE=${2:?} OUT=${3:?}
 APP=io.github.reiwand.Reiwand
@@ -16,7 +7,6 @@ KEY=$(dirname "$0")/../packaging/flatpak/repo-key.asc
 URL=${PAGES_URL:?}/flatpak
 REPO=$SITE/flatpak/repo
 FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
-# Pages serves at most 1 GB and git refuses files over 100 MB.
 MAX_SITE_MB=${MAX_SITE_MB:-900} MAX_FILE_MB=95
 BUNDLES=(x86_64:reiwand.flatpak aarch64:reiwand-aarch64.flatpak)
 
@@ -35,7 +25,6 @@ SIGN=(--gpg-sign="$FPR" --gpg-homedir="$GNUPGHOME")
 
 mkdir -p "$REPO" "$OUT"
 [ -f "$REPO/config" ] || ostree init --mode=archive-z2 --repo="$REPO"
-# Git keeps no empty folders, and OSTree fails without these in a repository checked out from Pages.
 mkdir -p "$REPO"/{extensions,objects,state,tmp/cache,refs/heads,refs/mirrors,refs/remotes}
 declare -A before
 for pair in "${BUNDLES[@]}"; do
@@ -48,7 +37,6 @@ for pair in "${BUNDLES[@]}"; do
   test -s "$IN/$bundle" || fail "$IN/$bundle is missing"
   flatpak build-import-bundle --no-update-summary "${SIGN[@]}" "$REPO" "$IN/$bundle"
 done
-# The bundles keep the branch the builder gave them; existing installations follow that branch.
 for pair in "${BUNDLES[@]}"; do
   arch=${pair%%:*}
   mapfile -t refs < <(ostree refs --repo="$REPO" | grep "^app/$APP/$arch/")
