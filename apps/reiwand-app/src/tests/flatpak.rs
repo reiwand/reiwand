@@ -55,3 +55,17 @@ fn the_tray_restarts_the_service_through_the_service_and_never_through_a_unit_al
     }
     assert!(!restart.contains("error.message"), "the tray restart shows the service's raw text");
 }
+
+#[test]
+fn every_permission_of_the_flatpak_has_its_reason_on_the_flatpak_page() {
+    let manifest = read("../../packaging/flatpak/io.github.reiwand.Reiwand.yml");
+    let page = read("../../docs/user/flatpak.md");
+    let args = manifest.lines().skip_while(|line| *line != "finish-args:").skip(1);
+    let args: Vec<&str> = args.map_while(|line| line.strip_prefix("  - ")).collect();
+    assert!(args.len() > 10, "the finish-args of the manifest were not found");
+    for arg in args {
+        let row = page.lines().find(|line| line.starts_with(&format!("| `{arg}` | ")));
+        let reason = row.map(|row| row.trim_end_matches('|').rsplit('|').next().unwrap_or("").trim());
+        assert!(reason.is_some_and(|r| r.len() > 10), "docs/user/flatpak.md gives no reason for {arg}");
+    }
+}

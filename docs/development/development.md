@@ -203,6 +203,11 @@ the sandbox is tested by another job on the runner without a container, with the
 built: `scripts/private-audio.sh packaging/flatpak/serve-check.sh` (the build image has no sound
 server, and the daemon always needs one).
 
+Every permission in the `finish-args` of the manifest has a row with its reason in the table of
+`docs/user/flatpak.md`, written for the user: what it gives, when it is used and that nothing read
+is kept or sent unless it says so. A permission without its row fails the test
+`every_permission_of_the_flatpak_has_its_reason_on_the_flatpak_page` of `reiwand-app`.
+
 When a version is published, the *Flatpak repository on Pages* job adds both bundles to the
 Flatpak (OSTree) repository on the `gh-pages` branch with `scripts/flatpak-repo.sh`: it signs the
 commits and the summary with the key in the `FLATPAK_GPG_PRIVATE_KEY` secret (it refuses any key

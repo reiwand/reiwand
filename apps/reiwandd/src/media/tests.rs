@@ -109,9 +109,14 @@ fn the_flatpak_may_talk_to_every_media_player_the_daemon_follows() {
     let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../packaging/flatpak/io.github.reiwand.Reiwand.yml");
     let manifest = std::fs::read_to_string(manifest).unwrap();
+    let granted = |wanted: &str| manifest.lines().any(|line| line.strip_prefix("  - ") == Some(wanted));
     let wanted = format!("--talk-name={}.*", super::listen::SPACE);
     assert!(
-        manifest.lines().any(|line| line.strip_prefix("  - ") == Some(wanted.as_str())),
+        granted(&wanted),
         "without {wanted} the sandbox hides the players and the wallpapers get no title, album or colors"
+    );
+    assert!(
+        granted("--filesystem=/tmp:ro"),
+        "without --filesystem=/tmp:ro the covers that players save in /tmp and their colors never show"
     );
 }

@@ -22,7 +22,7 @@ this track is playing here; covers only live in memory. When it is turned on, th
 playing is downloaded right away and when it is turned off, those that came from the internet are
 removed. Each address is downloaded only once: the last eight covers from the internet are
 remembered in memory while the switch stays on, so going back to a track does not ask for it
-again. In the Flatpak, a cover file outside the folders it sees does not show (see
+again. In the Flatpak, a cover file is read from `/tmp` and from the folders it sees (see
 [Installation with Flatpak](flatpak.md)).
 
 In the editor, the link menu of each field has *Follow the media player* with the data that fit:

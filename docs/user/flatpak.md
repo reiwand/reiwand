@@ -72,29 +72,43 @@ whether it can create user, process and network namespaces; if the Flatpak does 
 starts Qt WebEngine with its sandbox off (`QTWEBENGINE_DISABLE_SANDBOX`) and `reiwand-ctl state`
 shows `reduced`: then the page is isolated only by the Flatpak itself.
 
-Permissions: the GPU, the PipeWire socket, which publishes the streams and allows capturing sound
-only for scenes with permission, the PulseAudio socket, which carries the sound of videos and
-scenes to PipeWire's PulseAudio service (the runtime's direct PipeWire output can lock up when
-wallpapers change quickly), the Wayland socket, for the windows of the app and, in the daemon,
-only to read the resolution of each screen (the daemon opens no windows), X11 only in an X11 session and for
-the app, the D-Bus names of the app and the daemon, screen locking and battery, the system
-keyring (Secret Service) for the passwords and keys of the providers, KWin to load the pointer
-script only while a scene with permission or a parallax that follows the pointer uses it, desktop
-notifications (inside the Flatpak the daemon cannot see which program asks, so you give a scene
-the sound, the pointer, the network or the lights, and let clicks reach a screen, from the app or
-the tray as with the AppImage, with no desktop question; another Flatpak with the permission to talk
-to the daemon, shown when you install it, could do that too, and send clicks to a screen that takes
-them; the pointer position is only accepted from the KWin script), the media players
-(`org.mpris.MediaPlayer2.*`, followed only while a wallpaper with permission shows what plays), read
-access to Pictures, Videos and Downloads, write access only to `~/.local/share/reiwand/edits/`,
-and network. The network is only used for the wallpaper providers, the repositories and the server
-of your own that you add, and for the depth model and ONNX Runtime when you ask for them. Time
-zone changes arrive without permissions, through the file that Flatpak updates in the sandbox. To
-use wallpapers from another folder:
-`flatpak override --user --filesystem=/path:ro io.github.reiwand.Reiwand`. A cover that the player
-saves as a file in a folder the Flatpak does not see (for example `/tmp`) does not show, and its
-colors do not either; the title, the album and the progress still arrive. Covers from the internet
-are not affected. To allow it: `flatpak override --user --filesystem=/tmp:ro io.github.reiwand.Reiwand`.
+Every permission the Flatpak asks for, and why. Nothing it reads is sent anywhere unless the row says so.
+
+| Permission | Why |
+| --- | --- |
+| `--device=dri` | the GPU, which renders the wallpapers |
+| `--share=network` | the wallpaper providers, the repositories and the server of your own that you add, the depth model and ONNX Runtime when you ask for them, and covers from the internet only with *Fetch covers from the internet* on |
+| `--share=ipc` | shared memory for X11 and Qt WebEngine (web wallpapers) |
+| `--env=QTWEBENGINEPROCESS_PATH=/app/bin/QtWebEngineProcess` | not a permission: tells Qt WebEngine where its helper is inside the Flatpak |
+| `--filesystem=xdg-run/pipewire-0:ro` | the PipeWire socket, which publishes the streams that Plasma shows and captures sound only for scenes with permission |
+| `--socket=pulseaudio` | carries the sound of videos and scenes to PipeWire's PulseAudio service (the runtime's direct PipeWire output can lock up when wallpapers change quickly) |
+| `--socket=wayland` | the windows of the app and, in the daemon, only the resolution of each screen (the daemon opens no windows) |
+| `--socket=fallback-x11` | X11, only in an X11 session and for the app |
+| `--own-name=io.github.reiwand` | the D-Bus name of the app |
+| `--own-name=io.github.reiwand.Daemon` | the D-Bus name of the daemon, which the app, the tray, the plugin and `reiwand-ctl` talk to |
+| `--own-name=io.github.reiwand.Switcher` | the D-Bus name of the wallpaper switcher, so only one opens |
+| `--talk-name=org.freedesktop.ScreenSaver` | knowing when the screen is locked, to pause |
+| `--talk-name=org.freedesktop.secrets` | the system keyring (Secret Service), for the passwords and keys of the providers |
+| `--talk-name=org.kde.KWin` | loading the pointer script only while a scene with permission or a parallax that follows the pointer uses it |
+| `--talk-name=org.freedesktop.Notifications` | desktop notifications |
+| `--talk-name=org.mpris.MediaPlayer2.*` | the media players: title, artist, album and progress, followed only while a wallpaper with permission shows what plays; never kept, logged or sent |
+| `--system-talk-name=org.freedesktop.UPower` | the battery and its level, to pause or lower the quality on battery as you choose |
+| `--system-talk-name=org.freedesktop.login1` | waking from sleep, to resume the rotations and the online sources |
+| `--filesystem=xdg-pictures:ro` | read-only: wallpapers in Pictures |
+| `--filesystem=xdg-videos:ro` | read-only: wallpapers in Videos |
+| `--filesystem=xdg-download:ro` | read-only: wallpapers in Downloads |
+| `--filesystem=xdg-data/reiwand/edits:create` | write access only to `~/.local/share/reiwand/edits/`, for the edits of images the Flatpak can only read (see below) |
+| `--filesystem=/tmp:ro` | read-only: the cover that a media player saves as a file in `/tmp` for the track it plays, so the wallpaper shows it and its colors as with the AppImage. It is read only while a wallpaper with permission shows what plays, only the file the player names, only to be shown; it is never kept, logged or sent. Nothing is written there |
+
+Inside the Flatpak the daemon cannot see which program asks, so you give a scene the sound, the
+pointer, the network or the lights, and let clicks reach a screen, from the app or the tray as with
+the AppImage, with no desktop question; another Flatpak with the permission to talk to the daemon,
+shown when you install it, could do that too, and send clicks to a screen that takes them; the
+pointer position is only accepted from the KWin script. Time zone changes arrive without
+permissions, through the file that Flatpak updates in the sandbox. To use wallpapers from another
+folder: `flatpak override --user --filesystem=/path:ro io.github.reiwand.Reiwand`. To stop the
+covers from `/tmp`: `flatpak override --user --nofilesystem=/tmp io.github.reiwand.Reiwand` (the
+title, the album and the progress still arrive).
 
 Paths, with `~/.var/app/io.github.reiwand.Reiwand` abbreviated as `APP`: the configuration lives
 in `APP/config/reiwand/`, the library, your own scenes and the depth maps in
