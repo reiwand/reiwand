@@ -159,6 +159,11 @@ Timer {
                 must(tasks.shown.length === 0 || tasks.height > 0 || frame.nowBlock.compact, "the job line is hidden on a page with the band");
                 notice();
                 options();
+                const widths = Qt.createComponent("NowWidthCheck.qml").createObject(frame, {
+                    "frame": frame
+                });
+                widths.exercise();
+                widths.destroy();
             }
             empty();
             const volumes = Qt.createComponent("VolumeCheck.qml").createObject(frame, {
