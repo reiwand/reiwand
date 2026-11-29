@@ -110,6 +110,7 @@ impl Player {
             None => {
                 self.pipe.playbin.set_property("volume", volume.clamp(0.0, 1.0));
                 self.pipe.playbin.set_property("mute", muted);
+                crate::turn::ask(&self.pipe.playbin);
             }
         }
     }

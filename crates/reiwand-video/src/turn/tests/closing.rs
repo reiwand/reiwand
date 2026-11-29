@@ -48,10 +48,27 @@ fn an_audio_output_that_played_closes_from_a_pause_without_playing_again() {
 fn a_mute_the_user_changed_while_closing_is_kept() {
     let dir = tempfile::tempdir().expect("a temporary folder");
     let Some(line) = tone(dir.path()) else { return skipped("no playbin or fakesink") };
-    line.set_property("mute", true);
-    restore(&line, Some(false));
+    restore(&line, hush(&line));
     assert!(!line.property::<bool>("mute"), "the mute put on to close was not taken off");
+    let closing = hush(&line);
     line.set_property("mute", false);
-    restore(&line, Some(true));
+    ask(&line);
+    restore(&line, closing);
     assert!(!line.property::<bool>("mute"), "an unmute during the close was overwritten");
+    line.set_property("mute", false);
+    let closing = hush(&line);
+    line.set_property("mute", true);
+    ask(&line);
+    restore(&line, closing);
+    assert!(line.property::<bool>("mute"), "a mute during the close was overwritten");
+}
+
+#[test]
+fn an_output_through_pulseaudio_is_closed_as_it_is() {
+    let dir = tempfile::tempdir().expect("a temporary folder");
+    let Some(line) = tone(dir.path()) else { return skipped("no playbin or fakesink") };
+    assert!(!pulsed(&line), "a fakesink was taken for PulseAudio");
+    let Ok(pulse) = gst::ElementFactory::make("pulsesink").build() else { return skipped("no pulsesink") };
+    line.set_property("audio-sink", pulse);
+    assert!(pulsed(&line), "pulsesink mirrors the mute of its stream later, so the close must not mute it");
 }
