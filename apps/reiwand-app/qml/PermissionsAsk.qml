@@ -11,12 +11,12 @@ Item {
 
     onOpenChanged: {
         if (question.opened && (!open || open.scene !== question.scene || open.key !== question.key)) {
-            delete asked[question.scene + "/" + question.inputs.join(",")];
+            delete asked[question.scene + "/" + question.key + "/" + question.inputs.join(",")];
             question.close();
         }
-        if (!open || asked[open.scene + "/" + open.inputs.join(",")])
+        if (!open || asked[open.scene + "/" + open.key + "/" + open.inputs.join(",")])
             return;
-        asked[open.scene + "/" + open.inputs.join(",")] = true;
+        asked[open.scene + "/" + open.key + "/" + open.inputs.join(",")] = true;
         question.ask(open.scene, open.key, open.name, open.inputs);
     }
 
