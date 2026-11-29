@@ -2,10 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import "../look"
 
-// The master volume of the tray: the mute button and the slider. While either has the focus, from a
-// click or the keyboard, the two sit in one lit pill, as in the app, which stands for their focus rings. The wheel moves it by
-// the same step as the arrows while the pointer is over it; when the panel scrolls, only while it also
-// has the focus, so it never steals the panel's scroll from a pointer passing over it.
 Item {
     id: volume
 
@@ -14,21 +10,36 @@ Item {
     property alias pressed: level.pressed
     property alias level: level
     property alias speaker: speaker
-    readonly property bool lit: level.activeFocus || speaker.activeFocus
+    readonly property bool lit: hover.hovered || level.visualFocus || speaker.visualFocus
     readonly property alias pill: pill
-    readonly property Flickable scroller: {
-        for (let up = volume.parent; up; up = up.parent)
-            if (up instanceof Flickable)
-                return up;
-        return null;
+    property real turned: 0
+
+    function turn(delta) {
+        turned += delta;
+        for (; Math.abs(turned) >= 120; turned -= Math.sign(turned) * 120)
+            turned > 0 ? level.increase() : level.decrease();
+        level.moved();
     }
-    readonly property bool scrolled: !!scroller && scroller.interactive && (scroller.contentHeight > scroller.height || scroller.contentWidth > scroller.width)
 
     signal moved
     signal speakerClicked
 
     implicitWidth: row.implicitWidth + pill.pad * 2
     implicitHeight: Look.controlHeight
+
+    HoverHandler {
+        id: hover
+    }
+
+    WheelHandler {
+        target: null
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: event => {
+            const delta = event.angleDelta.y !== 0 ? event.angleDelta.y : -event.angleDelta.x;
+            volume.turn(event.inverted ? -delta : delta);
+            event.accepted = true;
+        }
+    }
 
     Rectangle {
         id: pill
@@ -71,7 +82,7 @@ Item {
             ringed: false
             from: 0
             to: 1
-            wheelEnabled: activeFocus || !volume.scrolled
+            wheelEnabled: false
             Accessible.name: i18n("Master volume")
             onMoved: volume.moved()
         }

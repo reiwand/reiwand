@@ -2,10 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// Every volume slider of the app: an optional speaker button and the slider. While either has the
-// focus, from a click or the keyboard, the two sit in one lit pill, which stands for the focus ring of both. The wheel moves
-// it by the same step as the arrows while the pointer is over it; on a page that scrolls, only while it
-// also has the focus, so it never steals the page's scroll from a pointer passing over it.
 Item {
     id: volume
 
@@ -19,45 +15,34 @@ Item {
     property alias value: level.value
     property alias pressed: level.pressed
     property alias slider: level
-    property real railWidth: 0 // 0: the style's own width
+    property real railWidth: 0
     property string name: ""
-    readonly property bool lit: level.activeFocus || button.activeFocus
-    readonly property alias pill: pill
-    readonly property Flickable scroller: {
-        for (let up = volume.parent; up; up = up.parent)
-            if (up instanceof Flickable)
-                return up;
-        return null;
-    }
-    readonly property bool scrolled: !!scroller && scroller.interactive && (scroller.contentHeight > scroller.height || scroller.contentWidth > scroller.width)
+    readonly property int pad: Look.e2
+    readonly property bool lit: light.lit
+    readonly property alias pill: light.pill
+    readonly property alias light: light
+    readonly property alias button: button
 
     signal moved
     signal speakerClicked
 
-    implicitWidth: row.implicitWidth + pill.pad * 2
+    implicitWidth: row.implicitWidth + pad * 2
     implicitHeight: Math.max(row.implicitHeight, Look.controlHeight)
     Accessible.role: Accessible.Grouping
     Accessible.name: name
 
-    Rectangle {
-        id: pill
-
-        readonly property int pad: Look.e2
+    VolumeLight {
+        id: light
 
         anchors.fill: parent
-        anchors.topMargin: Look.line * 2
-        anchors.bottomMargin: Look.line * 2
-        visible: volume.lit
-        radius: height / 2
-        color: Qt.rgba(Look.frost.r, Look.frost.g, Look.frost.b, 0.1)
-        border.width: Look.ring
-        border.color: Look.night
+        slider: level
+        keys: level.visualFocus || button.visualFocus
     }
 
     Row {
         id: row
 
-        x: pill.pad
+        x: volume.pad
         anchors.verticalCenter: parent.verticalCenter
         spacing: Look.e1
 
@@ -88,11 +73,10 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             editor: volume.editor
             width: volume.railWidth > 0 ? volume.railWidth : implicitWidth
-            wheelEnabled: activeFocus || !volume.scrolled
+            wheelEnabled: false
             Accessible.name: volume.name
             onMoved: volume.moved()
 
-            // The pill is the focus ring: the knob's own ring stays off.
             Binding {
                 target: level.handle
                 property: "lit"

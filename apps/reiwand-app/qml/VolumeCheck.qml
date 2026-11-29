@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The shared volume slider: lit as one pill only with the focus, the arrows and the wheel move it by the
-// same step, and on a page that scrolls the wheel is taken only with the focus.
 QtObject {
     id: check
 
@@ -29,31 +27,67 @@ QtObject {
         const page = Qt.createQmlObject("import QtQuick; Flickable { z: 100; x: 500; y: 250; width: 400; height: 100; contentHeight: 400 }", frame);
         const deep = make(page.contentItem, {});
         try {
-            must(!knob.lit && !knob.pill.visible, "without the focus is lit");
-            knob.slider.forceActiveFocus(Qt.MouseFocusReason);
-            must(knob.lit && knob.pill.visible, "a click on it does not light it");
-            check.frame.forceActiveFocus();
-            must(!knob.pill.visible, "it stays lit after the focus left");
+            const centre = item => item.mapToItem(null, item.width / 2, item.height / 2);
+            const at = centre(knob.slider);
+            App.backend.pointer(3, 5, 5);
+            must(!knob.lit && !knob.pill.visible, "it is lit at rest");
+            App.backend.pointer(3, at.x, at.y);
+            must(knob.lit && knob.pill.visible, "the pointer over it does not light it");
+            const speaker = centre(knob.button);
+            App.backend.pointer(3, speaker.x, speaker.y);
+            must(knob.pill.visible, "the pointer over its speaker does not light it");
+            App.backend.pointer(3, 5, 5);
+            must(!knob.pill.visible, "it stays lit after the pointer left");
+            App.backend.wheel(at.x, at.y, 120);
+            must(knob.value > 0.5, "the wheel needs a click first");
+            knob.value = 0.5;
             knob.slider.forceActiveFocus(Qt.TabFocusReason);
-            must(knob.lit && knob.pill.visible && knob.pill.radius === knob.pill.height / 2, "with the focus is not one lit pill");
+            must(knob.lit && knob.pill.visible && knob.pill.radius === knob.pill.height / 2, "the keyboard focus does not light one pill");
             must(!knob.slider.handle.lit, "its knob draws a second focus ring inside the pill");
             App.backend.press(Qt.Key_Right, 0);
             const step = knob.value - 0.5;
             must(step > 0, "the arrows do not move a volume slider");
-            const at = knob.slider.mapToItem(null, knob.slider.width / 2, knob.slider.height / 2);
             App.backend.wheel(at.x, at.y, 120);
-            must(Math.abs(knob.value - (0.5 + 2 * step)) < 1e-6, "the wheel does not move a volume slider by the step of the arrows: " + knob.value);
-            App.backend.wheel(at.x, at.y, -240);
-            must(Math.abs(knob.value - 0.5) < 1e-6, "the wheel does not move a volume slider down: " + knob.value);
-            const off = deep.slider.mapToItem(null, deep.slider.width / 2, deep.slider.height / 2);
+            must(Math.abs(knob.value - (0.5 + 2 * step)) < 1e-6, "the wheel does not move it by the step of the arrows: " + knob.value);
+            App.backend.wheel(speaker.x, speaker.y, -240);
+            must(Math.abs(knob.value - 0.5) < 1e-6, "the wheel over its speaker does not move it down: " + knob.value);
+            check.frame.forceActiveFocus();
+            const off = centre(deep.slider);
             App.backend.wheel(off.x, off.y, 120);
-            must(deep.value === 0.5, "without the focus takes the wheel from a page that scrolls");
-            deep.slider.forceActiveFocus();
-            App.backend.wheel(off.x, off.y, 120);
-            must(deep.value > 0.5, "with the focus does not take the wheel on a page that scrolls");
+            must(deep.value > 0.5 && page.contentY === 0, "on a page that scrolls the wheel over it does not move it alone: " + deep.value + " " + page.contentY);
+            row();
         } finally {
             knob.destroy();
             page.destroy();
+        }
+    }
+
+    function row() {
+        const field = value => ({
+                "key": "volume",
+                "kind": "slider",
+                "label": "Volume",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "value": value
+            });
+        const option = Qt.createComponent("SceneOption.qml").createObject(check.frame, {
+            "modelData": field(20)
+        });
+        try {
+            must(option.volume && option.at === 20, "a scene's volume row is not a volume slider");
+            option.at = 80;
+            option.moved(80);
+            option.modelData = field(20);
+            must(option.at === 80, "a scene's volume jumps back to its old value after it is let go: " + option.at);
+            const other = Object.assign(field(5), {
+                "key": "speed"
+            });
+            option.modelData = other;
+            must(!option.volume, "another slider of the scene lights as a volume");
+        } finally {
+            option.destroy();
         }
     }
 }

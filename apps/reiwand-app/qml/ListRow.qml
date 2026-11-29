@@ -23,6 +23,7 @@ FocusScope {
     property real to: 1
     property real stepSize: 0.1
     property real at: 0
+    property bool volume: false
     property string fieldText
     property string placeholder
     property var keys: []

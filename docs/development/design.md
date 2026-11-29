@@ -352,10 +352,12 @@ every layout and package page.
 - `Failure` and `Details`: what happened, what to do, one button that fixes it, the technical
   part behind "Details". Server `.more` (`.more.fix` for a fixing step).
 - `Progress`: words, a rail, and "Stop" when it can be stopped.
-- `VolumeSlider` (`VolumeSlider.qml`; the tray's `Volume.qml`): every volume slider, with its
-  speaker button when it mutes. With the focus on either, from a click or the keyboard, both sit in
-  one pill (a Frost tint at 0.1, a 2 px Night ring, fully round) that stands for their focus rings. The wheel moves it by the step of the arrows while the pointer is over it; on a page that
-  scrolls, only while it also has the focus.
+- `VolumeSlider` (`VolumeSlider.qml`; the tray's `Volume.qml`; a scene's own volume row through
+  `ListRow.volume`): every volume slider, with its speaker button when it mutes. Its pointer rules
+  live in `VolumeLight`: a round pill (a Frost tint at 0.1, a 2 px Night ring) lights while the pointer
+  is over it, which says that the wheel works there, or while it has the keyboard focus, and stands
+  for the focus rings of its pieces; the wheel over it moves it by the step of the arrows with no
+  click first, and the page under it does not scroll at the same time.
 - Tray panel: the controls of the wallpaper (*Next*, *Choose…*, then pause and volume) come right
   after its one-line title, and its notes come after them, so they never move with the length of a
   note. Permission questions sit in a band at the foot (`Asks.qml`), never above the content: one

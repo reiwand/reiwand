@@ -28,6 +28,7 @@ ListRow {
     }
 
     enabled: field.enabled !== false
+    volume: field.kind === "slider" && field.key === "volume"
     off: !enabled
     text: field.label ?? ""
     note: field.help ?? ""
@@ -49,13 +50,23 @@ ListRow {
         id: settle
 
         interval: 150
-        onTriggered: option.tuned(option.field.key, option.real(option.pending))
+        onTriggered: {
+            option.tuned(option.field.key, option.real(option.pending));
+            sent.restart();
+        }
+    }
+
+    Timer {
+        id: sent
+
+        interval: 600
     }
 
     Binding {
         target: option
         property: "at"
         value: option.spot(Number(option.field.value ?? option.low))
+        when: !settle.running && !sent.running
         restoreMode: Binding.RestoreNone
     }
 

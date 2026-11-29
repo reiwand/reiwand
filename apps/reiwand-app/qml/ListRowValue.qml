@@ -76,6 +76,17 @@ RowLayout {
             valueBox.row.at = value;
             valueBox.row.moved(value);
         }
+
+        VolumeLight {
+            z: -1
+            anchors.fill: parent
+            anchors.leftMargin: -Look.e2
+            anchors.rightMargin: -Look.e2
+            visible: valueBox.row.volume
+            enabled: visible
+            slider: parent
+            keys: valueBox.lit
+        }
     }
 
     Words {
