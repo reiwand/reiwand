@@ -25,11 +25,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Phone screens drawn on the JVM, for captures without an emulator:
- * `./gradlew -p android testDebugUnitTest --tests '*PhoneShots*' -Pshots=DIR -x :app:cargo`.
- * Without `-Pshots` the tests are skipped.
- */
 @OptIn(ExperimentalRoborazziApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -43,7 +38,6 @@ class PhoneShots {
     fun only() = assumeTrue("set -Pshots=DIR to draw the screens", dir != null)
 
     private fun shot(name: String, content: @Composable () -> Unit) {
-        // A text field's cursor blinks for ever: the clock is moved by hand instead of waiting for idle.
         compose.mainClock.autoAdvance = false
         compose.setContent { Theme { Column(Modifier.fillMaxSize().background(tones.night)) { content() } } }
         compose.mainClock.advanceTimeBy(2_000)
@@ -103,8 +97,6 @@ class PhoneShots {
         val main = Robolectric.buildActivity(Main::class.java).get()
         compose.setContent { Theme { Column(Modifier.fillMaxSize().background(tones.night)) { ProviderForm(main, kind, null, idle) {} } } }
         compose.mainClock.advanceTimeBy(2_000)
-        // Under Robolectric a text field never lets the main loop go idle, so this form is drawn
-        // with choices and switches only, and its dialog on its own.
         compose.onNode(isDialog()).captureRoboImage("$dir/plugins-source.png")
     }
 }

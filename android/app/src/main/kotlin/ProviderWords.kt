@@ -7,7 +7,6 @@ import org.json.JSONObject
 
 fun plugged(kind: String) = kind.startsWith(PLUGIN)
 
-/** The name of a kind of source: the phone's own words, or the title a provider plugin gives. */
 @Composable
 fun kindName(kind: String, described: JSONObject?) =
     if (plugged(kind)) described?.optString("title")?.ifEmpty { null } ?: kind.removePrefix(PLUGIN) else stringResource(kindTitle(kind))
@@ -19,7 +18,6 @@ fun kindAbout(kind: String, described: JSONObject?) =
 @StringRes
 fun kindSentWords(kind: String) = if (plugged(kind)) R.string.sent_plugin else kindSent(kind)
 
-/** The label of a setting: a provider plugin's own label, else the phone's words for its key. */
 @Composable
 fun fieldLabel(field: JSONObject): String {
     val key = field.getString("key")

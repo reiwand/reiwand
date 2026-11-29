@@ -12,24 +12,20 @@ import java.security.MessageDigest
 private val RELEASE = Regex("""^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$""")
 private val INSTALLED = Regex("""^(\d+)\.(\d+)\.(\d+)""")
 
-/** The release tag `vX.Y.Z` is newer than the installed version name (build data after `+` ignored). */
 fun newerRelease(installed: String?, tag: String): Boolean {
     val new = RELEASE.find(tag)?.groupValues?.drop(1)?.map(String::toLong) ?: return false
     val old = installed?.let(INSTALLED::find)?.groupValues?.drop(1)?.map(String::toLong) ?: return true
     return new.zip(old).firstOrNull { (a, b) -> a != b }?.let { (a, b) -> a > b } ?: false
 }
 
-/** The version name is the release of that tag (build data after `+` ignored). */
 fun sameRelease(name: String?, tag: String): Boolean =
     name?.let(INSTALLED::find)?.groupValues?.drop(1) == RELEASE.find(tag)?.groupValues?.drop(1) && RELEASE.matches(tag)
 
-/** The APK of the release made for the first ABI of the device that has one of its own. */
 fun apkFor(abis: List<String>): String = when (val abi = abis.firstOrNull { it == "arm64-v8a" || it == "x86_64" }) {
     null -> "reiwand-android.apk"
     else -> "reiwand-android-$abi.apk"
 }
 
-/** The checksum that SHA256SUMS lists for exactly that file name, if any. */
 fun listedSum(sums: String, name: String): String? =
     sums.lineSequence().firstNotNullOfOrNull { Regex("^([0-9a-f]{64})  (.+)$").find(it)?.takeIf { m -> m.groupValues[2] == name }?.groupValues?.get(1) }
 
@@ -64,7 +60,6 @@ object AppUpdate {
 
     fun apk(context: Context) = File(context.noBackupFilesDir, "update/reiwand.apk")
 
-    /** The version downloaded and checked earlier, while it is still newer than the installed one. */
     fun ready(context: Context): String? {
         val tag = kept(context).getString(READY, null)?.takeIf { apk(context).isFile && newerRelease(installed(context), it) }
         if (tag == null) forget(context)
@@ -76,7 +71,6 @@ object AppUpdate {
         apk(context).parentFile?.deleteRecursively()
     }
 
-    /** Looks for a newer release and, if there is one, downloads its APK and checks it. Blocking. */
     fun check(context: Context): Found {
         if (!Net.open()) return Found.Failed(R.string.app_update_private)
         val tag = latest()
@@ -147,7 +141,6 @@ object AppUpdate {
     private fun archive(context: Context, file: File): PackageInfo? =
         context.packageManager.getPackageArchiveInfo(file.path, PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES)
 
-    /** The download is signed with the very certificates of the installed app (Android refuses anything else). */
     @Suppress("DEPRECATION")
     private fun sameSigner(context: Context, archive: PackageInfo): Boolean {
         val own = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo

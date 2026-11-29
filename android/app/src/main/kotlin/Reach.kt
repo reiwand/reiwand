@@ -8,7 +8,6 @@ import androidx.webkit.WebViewFeature
 import java.util.concurrent.Executor
 
 object Reach {
-    /** Whether the declared sites can be enforced; without it pages run without network. */
     val enforced get() = WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)
 
     private const val NOWHERE = "127.0.0.1:9"
