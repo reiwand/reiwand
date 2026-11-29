@@ -16,7 +16,8 @@ The shortcuts are global: nothing needs to have focus.
 - **Cancel** (`LOGO+ALT+Escape`): closes the window; the real wallpaper stays as it was.
 - It closes by itself, changing nothing, 1.5 seconds after the last thing you did in it (a key, a
   shortcut, the wheel, moving the pointer over the window or pressing a button): each of those
-  starts the 1.5 seconds again, so it never stays open on its own. If the window disappears
+  starts the 1.5 seconds again. While you hold a button down on it, it does not close; the
+  1.5 seconds start when you let go. If the window disappears
   suddenly, the daemon discards the selection after about 30 seconds.
 
 With the window open: the ← and → arrows and the mouse wheel move the selection; Enter, a click on

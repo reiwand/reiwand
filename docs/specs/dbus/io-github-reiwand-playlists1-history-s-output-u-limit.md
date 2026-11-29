@@ -12,8 +12,9 @@ there is one; with several screens and an empty `output`, the daemon asks KWin (
 candidate, never changes the wallpaper (the switcher panel and the tray read the
 `BrowseState` data), and ends by itself after 30 s without input when no switcher panel holds it: while the panel
 is open the daemon checks every 30 s that the panel still holds its bus name and keeps the session,
-and the panel itself closes (like Esc, changing nothing) after 5 s without a key, wheel turn,
-shortcut or pointer movement over it, never while a button is held on it. Nothing runs while nobody browses:
+and the panel itself closes (like Esc, changing nothing) 1.5 s after the last key, wheel turn,
+shortcut, pointer movement or press over it, counted again from each one, never while a button is
+held on it (the 1.5 s start again when it is let go). Nothing runs while nobody browses:
 one timer per open session.
 
 `source` is `playlist` (the playlist the screen plays: the candidate is exactly the item `Next`
