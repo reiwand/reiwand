@@ -106,3 +106,24 @@ fn a_glide_lasts_20_ms_of_real_time_at_any_rate() {
     assert!((38.0..42.0).contains(&stream), "{stream} ms of stream time; 20 ms of real time is 40 at rate 2");
     feed.pipeline.set_state(gst::State::Null).unwrap();
 }
+
+#[test]
+fn a_new_glide_starts_where_the_last_one_has_got_to() {
+    if crate::init().is_err() || gst::ElementFactory::find("volume").is_none() {
+        return eprintln!("skipped: no GStreamer volume element");
+    }
+    let (filter, glide) = Glide::new(1.0).unwrap();
+    let mut feed = Feed::new(&filter);
+    feed.play(10);
+    glide.set(0.0);
+    let mut heard = feed.play(1);
+    glide.set(0.6);
+    heard.extend(feed.play(2));
+    glide.set(0.4);
+    heard.extend(feed.play(1));
+    glide.set(1.0);
+    heard.extend(feed.play(4));
+    let jump = heard.windows(2).map(|w| (w[1] - w[0]).abs()).fold(0.0f32, f32::max);
+    assert!(jump < 0.01, "the volume jumped by {jump} when a glide started during another one");
+    feed.pipeline.set_state(gst::State::Null).unwrap();
+}

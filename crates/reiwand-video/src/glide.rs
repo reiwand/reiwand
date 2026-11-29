@@ -18,7 +18,7 @@ const GLIDE: gst::ClockTime = gst::ClockTime::from_mseconds(20);
 #[derive(Default)]
 struct Course {
     seen: Option<gst::ClockTime>,
-    glide: Option<(gst::ClockTime, gst::ClockTime, f64)>,
+    glide: Option<(gst::ClockTime, gst::ClockTime, f64, f64)>,
     pace: Option<f64>,
 }
 
@@ -58,7 +58,13 @@ impl Glide {
     pub(crate) fn set(&self, volume: f64) {
         let aim = volume.clamp(0.0, 1.0);
         let mut course = crate::lock(&self.course);
-        let now = self.volume.property::<f64>("volume");
+        let now = match (course.glide, course.seen) {
+            (Some((from, to, was, aim)), Some(at)) if at >= from => {
+                let done = (at - from).nseconds() as f64 / (to - from).nseconds().max(1) as f64;
+                was + (aim - was) * done.min(1.0)
+            }
+            _ => self.volume.property::<f64>("volume"),
+        };
         self.source.unset_all();
         course.glide = None;
         match course.seen {
@@ -68,7 +74,7 @@ impl Glide {
                 let end = at + gst::ClockTime::from_nseconds((GLIDE.nseconds() as f64 * pace) as u64);
                 self.source.set(at, now);
                 self.source.set(end, aim);
-                course.glide = Some((at, end, aim));
+                course.glide = Some((at, end, now, aim));
             }
         }
     }
@@ -96,7 +102,7 @@ impl Glide {
                 |at: Option<gst::ClockTime>| time.as_ref().zip(at).and_then(|(s, at)| s.to_stream_time(at));
             let start = stream(buffer.pts());
             let end = stream(buffer.pts().map(|pts| pts + buffer.duration().unwrap_or_default()));
-            if let (Some(at), Some((from, to, aim))) = (start, course.glide)
+            if let (Some(at), Some((from, to, _, aim))) = (start, course.glide)
                 && !(from..to).contains(&at)
             {
                 source.unset_all();
