@@ -35,6 +35,11 @@ whether it is playing and cover) so you can design without music playing; only t
 it, without asking for permission or reading the players. From the terminal, `reiwand-ctl scene
 preview FOLDER --media track.json` does the same with a JSON of those fields.
 
+The preview of the editor is silent when a scene opens. When the scene has sound layers, the
+*Sound* button of the canvas bar (off at first) turns their sound on and off; listening to a single
+sound from the Sounds panel plays it even with the button off. The scene shown on a screen keeps
+its sound. From the terminal, `reiwand-ctl scene preview FOLDER --listen` plays it with its sound.
+
 The *Preview quality* button of the canvas bar draws the preview as the daemon draws it at Q0, Q1,
 Q2 or Q3, on battery and with less motion, and for each effect says what is left out and how much
 it costs at that level. There too it is compared with another level or without the glow of the

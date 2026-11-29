@@ -23027,3 +23027,11 @@ msgid ""
 msgstr ""
 "El servicio de fondos no respondió, así que puede que el fondo no haya "
 "cambiado."
+
+#: apps/reiwand-app/qml/SceneCanvasBar.qml
+msgid "Silence the preview"
+msgstr "Silenciar la vista previa"
+
+#: apps/reiwand-app/qml/SceneCanvasBar.qml
+msgid "Hear the sound of the scene"
+msgstr "Oír el sonido de la escena"

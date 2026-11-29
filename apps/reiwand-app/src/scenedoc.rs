@@ -21,3 +21,12 @@ pub(crate) fn document(doc: &Value, dir: &Path, look: &Value) -> Value {
         document
     }
 }
+
+/// The service keeps the stream of the canvas silent unless the document asks to be heard.
+pub(crate) fn heard(document: &Value, on: bool) -> String {
+    let mut document = document.clone();
+    if on {
+        document["preview"]["listen"] = json!(true);
+    }
+    document.to_string()
+}

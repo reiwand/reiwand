@@ -141,6 +141,13 @@ whose quality level the preview draws, on battery, reduced motion, the two level
 …" (and View › "See as…") brings it into view and focuses it; without it, the button opens the same
 panel under it, as before.
 
+The *Sound* button of the canvas bar is a state of the view, like "Test the pointer": it is not an
+`Action`, changes no document and is not undone or saved. It is off when a scene opens, and the preview
+of the canvas is silent until it is on: the editor sends `preview.listen` to the stream of the canvas
+(`PreviewScene` in `dbus/io-github-reiwand-daemon1.md`; `reiwand-ctl scene preview DIR --listen`), and
+listening to one sound from the Sounds panel plays it with the button off. The button shows only when
+the scene has sound layers.
+
 The Inputs panel gathers what the scene would get from its user while it is tried here: "Test the
 pointer" (the same state as the button of the canvas bar: the mouse over the canvas acts as the
 pointer and its clicks reach the scene), "Try the parallax" when the canvas has parallax, the bands

@@ -73,13 +73,15 @@ impl SceneEditor {
         }
         let look: Value = serde_json::from_str(&self.look.to_string()).unwrap_or_default();
         let document = crate::scenedoc::document(&project.doc, &project.dir, &look);
+        let heard = self.listening || look.get(reiwand_editor::sounds::LISTEN).is_some_and(|w| !w.is_null());
         let plain =
             self.halved().map(|output| (output, crate::scenesplit::without_glow(&document).to_string()));
+        let loud = crate::scenedoc::heard(&document, heard);
         let document = document.to_string();
         let dir = project.dir.to_string_lossy().into_owned();
         let time = if self.playing { -1.0 } else { self.time };
         let mut targets: Vec<(String, String)> = Vec::new();
-        targets.extend(streamed.then(|| (self.output.to_string(), document.clone())));
+        targets.extend(streamed.then(|| (self.output.to_string(), loud.clone())));
         targets.extend(plain);
         match (self.live, self.shown) {
             (true, _) => targets.push((self.desk.clone(), document)),

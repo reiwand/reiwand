@@ -49,6 +49,8 @@ pub enum Folder {
         calm: bool,
         #[arg(long, help = "Show it without the glow of the canvas, to compare it with the glow")]
         without_bloom: bool,
+        #[arg(long, help = "Play the sound layers of the scene; the preview is silent otherwise")]
+        listen: bool,
         #[arg(long, value_name = "FILE", help = crate::media::MEDIA)]
         media: Option<PathBuf>,
         #[arg(long, value_name = "FILE", help = VALUES)]
@@ -132,6 +134,7 @@ pub(crate) fn run(command: Folder) -> Result<()> {
             battery,
             calm,
             without_bloom,
+            listen,
             media,
             console,
             values,
@@ -139,7 +142,7 @@ pub(crate) fn run(command: Folder) -> Result<()> {
             ..
         } => {
             let project = Project::open(&dir)?;
-            let document = crate::media::preview_document(
+            let mut document = crate::media::preview_document(
                 &project.dir,
                 &project.doc,
                 quality,
@@ -147,8 +150,11 @@ pub(crate) fn run(command: Folder) -> Result<()> {
                 media,
                 [battery, calm, without_bloom],
                 (values, preset),
-            )?
-            .to_string();
+            )?;
+            if listen {
+                document["preview"]["listen"] = serde_json::json!(true);
+            }
+            let document = document.to_string();
             let (dir, document) = (fs::canonicalize(&dir)?, if stop { String::new() } else { document });
             let path = dir.to_str().context(tr(told("the path is not UTF-8")))?.to_owned();
             runtime()?.block_on(async {

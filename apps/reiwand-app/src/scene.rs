@@ -27,6 +27,7 @@ pub mod qobject {
         #[qproperty(bool, ready)]
         #[qproperty(bool, dirty)]
         #[qproperty(bool, live)]
+        #[qproperty(bool, listening)]
         #[qproperty(bool, busy)]
         #[qproperty(bool, sweeping)]
         type SceneEditor = super::SceneEditorRust;
@@ -160,6 +161,7 @@ pub struct SceneEditorRust {
     pub ready: bool,
     pub dirty: bool,
     pub live: bool,
+    pub listening: bool,
     pub busy: bool,
     pub project: Option<Project>,
     pub imports: Vec<Action>,

@@ -12,6 +12,10 @@ ColumnLayout {
     readonly property alias guides: guides
     readonly property alias seeAs: seeAs
     readonly property alias capture: capture
+    readonly property bool sounding: page.view !== null && (JSON.parse(page.editor.rig("", JSON.stringify({
+                        "sounds": {}
+                    })) || "{}").layers ?? []).length > 0
+    readonly property alias sound: sound
 
     spacing: 0
 
@@ -58,6 +62,23 @@ ColumnLayout {
 
                     SceneZoomMenu {
                         canvas: bar.canvas
+                    }
+
+                    QQC2.ToolButton {
+                        id: sound
+
+                        visible: bar.sounding
+                        icon.name: checked ? "speaker-high" : "speaker-slash"
+                        text: App.tr("Sound")
+                        display: bar.width < Look.smallPanel * 2 ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
+                        checkable: true
+                        checked: bar.page.editor.listening
+                        QQC2.ToolTip.text: checked ? App.tr("Silence the preview") : App.tr("Hear the sound of the scene")
+                        QQC2.ToolTip.visible: hovered
+                        onToggled: {
+                            bar.page.editor.listening = checked;
+                            bar.page.editor.seek(bar.page.editor.time, bar.page.editor.playing);
+                        }
                     }
 
                     QQC2.ToolButton {

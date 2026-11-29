@@ -98,7 +98,8 @@ folder) and shows it like a library page; `preview.quality` (`q0` to `q2`) runs 
 made-up track for `window.reiwand.onMedia`. For a scene or a page, `preview.values` is a map of user
 property values (property id to JSON value) that the preview uses instead of the values saved for the
 package: properties it leaves out take their defaults, and an unknown or invalid value is treated as
-in the saved settings. Nothing of it is saved, and a call with another map shows the package again
+in the saved settings. The preview on a `preview:` output is silent: the sound layers of a scene
+play on it only when `preview.listen` is `true` (a screen that shows the draft keeps its sound). Nothing of it is saved, and a call with another map shows the package again
 without building it again. The lines the page writes to `console` and its errors are
 in `GetState().previews[x].console` of a `preview:` output. A `time` of 0 or more
 made-up track for `window.reiwand.onMedia`. For a scene, `preview.quality` caps its level the same way and `preview.shift` set to

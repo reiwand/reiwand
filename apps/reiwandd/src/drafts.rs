@@ -65,6 +65,7 @@ pub(crate) struct Draft {
     pub(crate) pack: Drawn,
     pub(crate) hold: Option<f64>,
     pub(crate) values: Option<crate::sceneprops::Stored>,
+    pub(crate) listen: bool,
     document: String,
     trusted: bool,
     at: Instant,
@@ -87,7 +88,8 @@ impl Daemon {
             name => vec![output_name(name)?],
         };
         ensure!(document.len() <= MAX_DOCUMENT, invalid("the scene is too large"));
-        let (document, simulated) = media::split(document);
+        let (document, listen) = media::listening(document);
+        let (document, simulated) = media::split(&document);
         let (document, tried) = media::values(document);
         let document = document.as_str();
         let simulated = simulated.map(|m| media::frame(dir, m).map(Arc::new)).transpose()?;
@@ -123,13 +125,15 @@ impl Daemon {
                 match &pack {
                     Some(pack) => {
                         let old = st.drafts.get(output);
-                        let kept =
-                            old.is_some_and(|d| d.pack.same(pack) && d.hold == hold && d.values == tried);
+                        let kept = old.is_some_and(|d| {
+                            d.pack.same(pack) && d.hold == hold && d.values == tried && d.listen == listen
+                        });
                         if kept && old.is_some_and(|d| again::restarted(&d.document, document)) {
                             again.push(output.clone());
                         }
                         let (pack, document, at) = (pack.clone(), document.into(), Instant::now());
-                        let draft = Draft { pack, hold, values: tried.clone(), document, trusted, at };
+                        let draft =
+                            Draft { pack, hold, values: tried.clone(), listen, document, trusted, at };
                         started |= st.drafts.insert(output.clone(), draft).is_none();
                     }
                     None => drop(st.drafts.remove(output)),

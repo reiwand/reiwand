@@ -43,7 +43,8 @@ impl Daemon {
             Some((d, _, _)) => Some(Ok(d.media())),
             None => image.clone().map(|image| self.media(image)),
         };
-        let heard = self.heard(output, image.as_deref());
+        let quiet = crate::hearing::silent(output, self.state().drafts.get(output).map(|d| d.listen));
+        let heard = if quiet { 0.0 } else { self.heard(output, image.as_deref()) };
         let (mut shown_scene, mut shown_video, mut turn, mut fit) = (None, None, None, resolved.fit);
         let mut failed = None;
         let (content, upload) = match media {

@@ -13,6 +13,18 @@ fn inside(path: &str) -> bool {
     !path.is_empty() && p.components().all(|c| matches!(c, Component::Normal(_)))
 }
 
+/// A preview is silent unless its document asks `preview.listen`.
+pub(crate) fn listening(document: &str) -> (String, bool) {
+    if !document.contains("\"listen\"") {
+        return (document.to_owned(), false);
+    }
+    let Ok(mut doc) = serde_json::from_str::<Value>(document) else { return (document.to_owned(), false) };
+    match doc["preview"].as_object_mut().and_then(|p| p.remove("listen")) {
+        Some(on) => (doc.to_string(), on.as_bool().unwrap_or(false)),
+        None => (document.to_owned(), false),
+    }
+}
+
 pub(crate) fn split(document: &str) -> (String, Option<Value>) {
     if !document.contains("\"media\"") {
         return (document.to_owned(), None);

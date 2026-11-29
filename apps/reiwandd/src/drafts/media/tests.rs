@@ -1,4 +1,4 @@
-use super::{frame, split};
+use super::{frame, listening, split};
 use serde_json::json;
 use std::path::Path;
 
@@ -69,4 +69,16 @@ fn tried_values_leave_the_document_and_drop_the_empty_ones() {
     assert_eq!(tried["speed"].as_float(), Some(2.5));
     let plain = r#"{"scene": {}}"#.to_owned();
     assert_eq!(super::values(plain.clone()), (plain, None));
+}
+
+#[test]
+fn a_preview_is_silent_unless_its_document_asks_to_be_heard() {
+    let (plain, heard) = listening(r#"{"scene":{}}"#);
+    assert_eq!((plain.as_str(), heard), (r#"{"scene":{}}"#, false));
+    let (kept, heard) = listening(r#"{"preview":{"listen":true,"values":{"a":1}},"scene":{}}"#);
+    assert!(heard);
+    assert!(!kept.contains("listen") && kept.contains("values"), "the ask stays in the document: {kept}");
+    let (_, heard) = listening(r#"{"preview":{"listen":false},"scene":{}}"#);
+    assert!(!heard);
+    assert!(!listening("not json").1);
 }

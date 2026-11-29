@@ -17,6 +17,12 @@ impl Daemon {
     }
 }
 
+/// The stream of a preview shows a draft and stays silent until the draft asks to be heard; a screen
+/// that shows a draft keeps its sound.
+pub(crate) fn silent(output: &str, draft: Option<bool>) -> bool {
+    output.starts_with("preview:") && draft == Some(false)
+}
+
 const CARD: &str = "preview:card-";
 
 fn level(output: &str, (muted, volume): (Option<bool>, Option<u8>)) -> f64 {
@@ -41,6 +47,14 @@ fn word<T: std::str::FromStr>(text: &str) -> Result<Option<Option<T>>> {
 mod tests {
     use super::*;
     use crate::compositor::Movie;
+
+    #[test]
+    fn the_stream_of_a_draft_is_silent_until_it_asks_to_be_heard() {
+        assert!(silent("preview:7-1", Some(false)));
+        assert!(!silent("preview:7-1", Some(true)));
+        assert!(!silent("preview:7-1", None), "a stream with no draft shows a library item");
+        assert!(!silent("DP-1", Some(false)), "a screen that shows a draft keeps its sound");
+    }
 
     #[test]
     fn a_library_card_plays_without_sound_and_every_other_output_keeps_its_own() {

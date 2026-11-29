@@ -2054,6 +2054,10 @@ msgid "Show it without the glow of the canvas, to compare it with the glow"
 msgstr "Mostrarla sin el brillo del lienzo, para compararla con el brillo"
 
 #: apps/reiwand-ctl/src/folder.rs
+msgid "Play the sound layers of the scene; the preview is silent otherwise"
+msgstr "Reproducir las capas de sonido de la escena; la vista previa es silenciosa si no"
+
+#: apps/reiwand-ctl/src/folder.rs
 msgid "Start from this preset of the package before --values"
 msgstr "Partir de este preajuste del paquete antes de aplicar --values"
 
