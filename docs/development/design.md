@@ -256,7 +256,11 @@ Use the piece, not a copy of its look. The properties named here are the real on
 
 `MenuWord`: Red Hat Display, Mist at rest, Frost and bold when current, with the accent mark on
 its left; Settings and Account sit apart. `Filter`: words with a small count, the current one with
-the mark under it. Phone `Tabs`: three tabs, the current one with the mark and a filled icon.
+the mark under it; the words are a scope, and what narrows inside it are chips. `FilterChips`:
+the one set of filter chips (Type, Tags, Only), toggle buttons with a check when on, offered from
+the keys of `GetSchema().query` and read and written as a plain query; the library's "Filters" panel
+and the lists' "From my library…" both use it. Active chips repeat in a "Searching in …" line with
+their ✕ and "Clear the filters". Phone `Tabs`: three tabs, the current one with the mark and a filled icon.
 Server `.nav`: the same words, with the mark under `.current`; "Sign out" is a form button.
 
 ### Cover

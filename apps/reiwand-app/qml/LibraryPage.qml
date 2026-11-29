@@ -34,7 +34,7 @@ Kirigami.Page {
     readonly property var route: opened !== "" ? [App.tr("Library"), Names.of(host.item)].concat(level !== "" ? [panel.levelName] : []) : []
 
     function search() {
-        library.search([page.all ? order.term : "", bar.term, bar.text].join(" "), "", false, bar.tag);
+        library.search([page.all ? order.term : "", bar.term, bar.chips, bar.text].join(" "), "", false, "");
     }
 
     function sync() {

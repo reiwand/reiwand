@@ -64,9 +64,17 @@
   word carries its number of wallpapers and only the classes that have any are seen (All and
   Favorites always, even at 0). "From sources" are the photos that a photo source brought;
   "Images" are the other images, so a source with hundreds of photos does not cover what is your
-  own. "More" opens Packages, Assets, the tags and "Rename tag…". The search box searches inside
-  the chosen filter: it says "Search Scenes" and, when typing, "3 of 34" next to the field. The
-  chosen filter is kept when going to another page and coming back. The answers of a search never
+  own. The words are the scope: the search box searches inside the chosen one and says "Search in
+  Scenes". "Filters" (with the number of active filters, "Filters · 2") opens a panel attached to
+  the button with chips grouped as Type (Packages and Assets, under All only), Tags and Only (4
+  stars or more, Landscape, Portrait, 4K or more), offered only for the query keys the service lists
+  in `GetSchema().query`; one tag chosen adds "Rename tag…", and "Clear the filters" empties them.
+  A Type chip sets the scope to All, and choosing a word drops the Type chip. While anything filters,
+  a line under the bar says "Searching in Scenes", shows each active chip with its ✕, "Clear the
+  filters" and "37 of 58". The chips make plain search terms (`tag:`, `kind:`, `rating:>=4`,
+  `orient:`, `res:4k`), the same as `reiwand-ctl lib search`, built by the shared FilterChips
+  component that the lists use too. The chosen word and chips are kept when going to another page
+  and coming back. The answers of a search never
   take focus away from the search box. The search box accepts `tag:`, `kind:`, `fav:`, `provider:`
   and `sort:` (also `reiwand-ctl lib search`).
 - Marking a favorite (on the card, in its options or on the wallpaper in use) shows "Added to your

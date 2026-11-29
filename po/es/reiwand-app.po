@@ -23059,3 +23059,43 @@ msgstr "Oír el sonido de la escena"
 #: apps/reiwand-app/qml/MainLeave.qml
 msgid "Going back to %1…"
 msgstr "Volviendo a %1…"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "Only"
+msgstr "Solo"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "4 stars or more"
+msgstr "4 estrellas o más"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "4K or more"
+msgstr "4K o más"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "Filters · %1"
+msgstr "Filtros · %1"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "Filters in %1"
+msgstr "Filtros en %1"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "%1 match"
+msgstr "%1 coinciden"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "Searching in"
+msgstr "Buscando en"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "Remove %1"
+msgstr "Quitar %1"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "Horizontal"
+msgstr "Horizontales"
+
+#: apps/reiwand-app/qml/FilterChips.qml
+msgid "Vertical"
+msgstr "Verticales"

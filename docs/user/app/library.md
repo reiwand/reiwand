@@ -74,11 +74,15 @@ with *Remove from the library*.
 
 ### Filters and search
 
-The **Filters** of the bar are All, Scenes, Images, Videos, Web, From sources and Favorites, each
-with its count. "More" opens Packages, Assets and the tags.
+The words of the bar are All, Scenes, Images, Videos, Web, From sources and Favorites, each with
+its count. They say where you search: the search box says "Search in Scenes" (or the chosen word)
+and accepts `tag:`, `kind:`, `fav:`, `provider:`, `rating:`, `orient:`, `res:` and `sort:`.
 
-The search box says "Search Scenes" (or the chosen filter) and accepts `tag:`, `kind:`, `fav:`,
-`provider:` and `sort:`.
+**Filters** opens chips under the button: Type (Packages, Assets), Tags and Only (4 stars or more,
+Landscape, Portrait, 4K or more). While something filters, a line under the bar says "Searching in
+…" with each active chip and its ✕, "Clear the filters" and how many of how many are shown. The
+same filters work from the terminal with `reiwand-ctl lib search`, for example
+`reiwand-ctl lib search 'kind:scene tag:sky rating:>=4'`.
 
 ### Adding wallpapers
 

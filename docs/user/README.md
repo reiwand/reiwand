@@ -22,8 +22,8 @@ offers "Undo".
 2. Press Enter, or the "Set as wallpaper" button. It is set at once.
 3. With the pointer resting on the cover of a scene you see it move, without changing your desktop.
 
-The filters at the top (All, Scenes, Images, Videos, Web, From sources and Favorites) and the
-search box help when you have many.
+The words at the top (All, Scenes, Images, Videos, Web, From sources and Favorites) say where you
+search, and "Filters" adds tags, ratings, orientation and size as chips you remove with their ✕.
 
 ## One wallpaper per screen
 

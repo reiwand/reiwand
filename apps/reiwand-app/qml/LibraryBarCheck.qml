@@ -53,6 +53,29 @@ QtObject {
         const found = [bar.term, bar.shown.includes(5), App.libraryFilter.word, bar.find.placeholder === App.tr("Search in %1", App.tr("From sources"))];
         bar.word = kept;
         must(found.join() === "provider:yes,true,5,true", "the source filter is not a word of the bar, or the bar forgets it: " + found.join());
+        chips();
+    }
+
+    function chips() {
+        const bar = page.bar;
+        const model = bar.model;
+        const set = text => model.split(text).sort().join(" ");
+        bar.clear();
+        model.toggle("tag:\"blue sky\"");
+        model.toggle("orient:portrait");
+        model.toggle("orient:landscape");
+        const picked = [set(bar.chips), bar.filters.text === App.tr("Filters · %1", 2), App.libraryFilter.chips === bar.chips, bar.filtered];
+        must(picked.join() === "orient:landscape tag:\"blue sky\",true,true,true", "the chips do not make one search, or two orientations stay: " + picked.join());
+        bar.word = 1;
+        model.toggle("kind:package");
+        const kinded = [bar.word, bar.term, set(bar.chips)];
+        bar.words.picked(bar.shown.indexOf(0));
+        kinded.push(set(bar.chips));
+        must(kinded.join("|") === "0||kind:package orient:landscape tag:\"blue sky\"|orient:landscape tag:\"blue sky\"", "a kind chip and a tab both decide the kind: " + kinded.join("|"));
+        model.drop("tag:\"blue sky\"");
+        const dropped = bar.chips;
+        bar.clear();
+        must(dropped === "orient:landscape" && bar.chips === "" && !bar.filtered, "a chip is not removed by its ✕ or the bar does not clear: " + dropped);
     }
 
     function order() {

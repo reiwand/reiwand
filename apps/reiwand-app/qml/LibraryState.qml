@@ -31,7 +31,7 @@ Item {
     Empty {
         id: none
 
-        readonly property bool hearts: state.bar.favorite === true && state.bar.text === "" && state.bar.kind === "" && state.bar.tag === ""
+        readonly property bool hearts: state.bar.favorite === true && state.bar.text === "" && state.bar.chips === ""
 
         visible: !state.failed && state.unmatched
         title: none.hearts ? App.tr("No favorites yet") : state.bar.text !== "" ? App.tr("Nothing matches “%1”", state.bar.text) : App.tr("Nothing matches these filters")
