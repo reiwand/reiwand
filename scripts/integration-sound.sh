@@ -47,10 +47,11 @@ pulsed() { if [ -n "$bridge" ]; then exec pipewire-pulse; else exec pipewire -c 
 if [ -n "$bridge" ]; then pulse=$bridge; else pulsed >"$WORK/pulse.log" 2>&1 & pulse=$!; pids+=("$pulse"); fi
 wait_for 10 test -S "$XDG_RUNTIME_DIR/pulse/native" || fail "no PulseAudio server for the default audio output"
 streams() {
-  pw-dump 2>/dev/null | python3 -c "import json, sys; nodes = [o['info']['props'] for o in json.load(sys.stdin) if o['type'].endswith('Node')]
-print(sum(p.get('media.class') == 'Stream/Output/Audio' and p.get('application.process.binary') == 'reiwandd' for p in nodes))"
+  pw-dump 2>/dev/null | python3 -c "import json, sys; props = [(o['id'], o['info']['props']) for o in json.load(sys.stdin) if o['type'].endswith('Node')]
+ids = [i for i, p in props if p.get('media.class') == 'Stream/Output/Audio' and p.get('application.process.binary') == 'reiwandd']
+print(len(ids), *ids)"
 }
-heard() { [ "$(streams)" = "$1" ]; }
+heard() { [ "$(streams | cut -d' ' -f1)" = "$1" ]; }
 speakers() { expect "s['outputs']['TEST-15']['sound'], s['outputs']['TEST-16']['sound']" "$1"; }
 pond=$(example pond) && lilies=io.github.reiwand.example.pond
 read -r _ _ _ s15 < <(ctl stream TEST-15 160 90)
@@ -72,8 +73,8 @@ wait_for 10 heard 1 || fail "the scene sound did not come back when it was allow
 ctl pause && speakers "('paused', '')"
 heard 1 || fail "a paused scene closed its audio stream"
 ctl resume && speakers "('playing', '')"
-ctl prop set volume 0 -o TEST-15 && speakers "('off', '')"
-wait_for 10 heard 0 || fail "a scene turned down to 0 kept its audio stream"
+was=$(streams) && ctl prop set volume 0 -o TEST-15 && speakers "('off', '')" && sleep 1
+[ "$(streams)" = "$was" ] || fail "a scene turned down to 0 lost its audio stream: $was, then $(streams)"
 ctl prop reset -o TEST-15 && speakers "('playing', '')"
 ctl prop set wind calm -o TEST-15
 wait_for 10 heard 0 || fail "a scene whose sound layers all stopped kept its audio stream"
@@ -84,10 +85,9 @@ wait_for 10 heard 1 || fail "a scene on two outputs played twice: $(streams)"
 ctl covered TEST-15 true && speakers "('elsewhere', 'playing')"
 ctl covered TEST-15 false
 heard 1 || fail "the sound did not move to the other output: $(streams)"
-ctl mute && speakers "('off', 'off')"
-wait_for 10 heard 0 || fail "muting kept the audio stream"
-ctl unmute
-wait_for 10 heard 1 || fail "unmuting did not bring the sound back"
+was=$(streams) && ctl mute && speakers "('off', 'off')" && sleep 1
+[ "$(streams)" = "$was" ] || fail "muting closed or replaced the audio stream: $was, then $(streams)"
+ctl unmute && sleep 1 && [ "$(streams)" = "$was" ] || fail "unmuting did not play the same stream: $(streams)"
 kill "$pulse" && { wait "$pulse" 2>/dev/null || true; }
 wait_for 10 heard 0 || fail "the sound stream outlived its audio output"
 expect "s['outputs']['TEST-15']['error'], s['outputs']['TEST-15']['playing']" "(None, True)"

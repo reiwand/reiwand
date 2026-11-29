@@ -49,8 +49,9 @@ package up to 180.5 s; a sound that goes on longer is not played.
 - The pipeline is created only while the scene is shown on an active output (not paused, covered
   or paused on battery, and with a consumer for a stream) and the screen is unlocked. It pauses
   exactly when the scene pauses, together with the scene clock, and goes on from the same place;
-  it is destroyed when the scene leaves the output and when the sound is muted or turned down to
-  0. Once every sound layer has stopped and faded out it pauses, and 5 s later it is destroyed; a
+  it is destroyed when the scene leaves the output. Muting the sound or turning it down to 0 glides
+  it to silence and pauses the pipeline 0.3 s later, keeping its stream, so unmuting resumes it at
+  once; a scene that is muted when it starts creates none until it is heard. Once every sound layer has stopped and faded out it pauses, and 5 s later it is destroyed; a
   layer that starts again within these 5 s resumes it, and one that starts later creates it again.
   Nothing plays while the screen is locked or the output is covered, whatever `pause.when_locked`
   and `pause.when_covered` say; videos are muted while the screen is locked too.
