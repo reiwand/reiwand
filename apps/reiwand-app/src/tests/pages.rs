@@ -40,7 +40,7 @@ fn pages_match_the_window_the_launcher_and_the_tray() {
             .contains("<name>Reiwand</name>")
     );
     assert!(desktop.contains("\nExec=@BINDIR@/reiwand-app --page settings\n"));
-    assert!(read("../../integrations/plasma-tray/contents/ui/Foot.qml").contains("openApp(\"settings\")"));
+    assert!(read("../../integrations/plasma-tray/contents/ui/Actions.qml").contains("openApp(\"settings\")"));
     assert_eq!([page(Some("settings")), page(Some("Settings")), page(None)], [Some("settings"), None, None]);
 }
 
@@ -80,9 +80,13 @@ fn the_tray_offers_the_app_only_where_it_is_installed() {
     assert!(read(&format!("../../packaging/dbus/{APP_ID}.service")).contains("Exec=@BINDIR@/reiwand-app"));
     let tray = read("../../integrations/plasma-tray/contents/ui/Daemon.qml");
     assert!(tray.contains(&format!("const app = \"{APP_ID}\"")) && tray.contains("\"ListActivatableNames\""));
-    let foot = read("../../integrations/plasma-tray/contents/ui/Foot.qml");
-    assert_eq!(foot.matches("visible: foot.daemon.hasApp\n").count(), 2);
-    assert!(foot.contains("visible: !foot.daemon.hasApp && foot.note\n"));
+    let actions = read("../../integrations/plasma-tray/contents/ui/Actions.qml");
+    assert_eq!(actions.matches("visible: actions.daemon.hasApp\n").count(), 2);
+    assert!(actions.contains("openApp(\"\")") && actions.contains("openApp(\"settings\")"));
+    assert!(
+        read("../../integrations/plasma-tray/contents/ui/Foot.qml")
+            .contains("visible: !foot.daemon.hasApp\n")
+    );
     let notes = read("../../integrations/plasma-tray/contents/ui/Notes.qml");
     assert!(notes.contains("daemon.act(\"RetryEffects\", [])") && notes.contains("i18n(\"Try again\")"));
 }
