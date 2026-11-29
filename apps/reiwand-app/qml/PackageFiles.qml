@@ -67,6 +67,9 @@ ColumnLayout {
         ListView {
             id: list
 
+            QQC2.ScrollBar.vertical: QQC2.ScrollBar {
+            }
+
             clip: true
             model: panel.files
 

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
@@ -86,9 +87,6 @@ Kirigami.Page {
 
     function exercise() {
         Qt.createComponent("SettingsCheck.qml").createObject(page).exercise();
-        Qt.createComponent("CarryCheck.qml").createObject(page, {
-            "page": page
-        }).exercise();
         Qt.createComponent("SettingsTabsCheck.qml").createObject(page, {
             "page": page
         }).exercise();
@@ -127,6 +125,8 @@ Kirigami.Page {
     Flickable {
         id: scroll
 
+        QQC2.ScrollBar.vertical: AlwaysBar {
+        }
         y: bar.visible ? bar.height + Look.e5 : 0
         width: parent.width
         height: parent.height - y

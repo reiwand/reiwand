@@ -44,6 +44,9 @@ FocusScope {
     Flickable {
         id: flick
 
+        QQC2.ScrollBar.vertical: AlwaysBar {
+        }
+
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top

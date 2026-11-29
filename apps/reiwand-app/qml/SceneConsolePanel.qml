@@ -83,6 +83,9 @@ FocusScope {
             ListView {
                 id: list
 
+                QQC2.ScrollBar.vertical: QQC2.ScrollBar {
+                }
+
                 objectName: "consoleLines"
                 model: panel.shown
                 clip: true

@@ -1,8 +1,12 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 
 ListView {
     id: list
+
+    QQC2.ScrollBar.vertical: AlwaysBar {
+    }
 
     readonly property bool focusList: true
 

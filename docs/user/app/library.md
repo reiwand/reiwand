@@ -90,7 +90,8 @@ leave them where they are.
 
 ### See all
 
-**See all** shows the collection in a grid. The wallpapers set now come first. "Show shelf" goes
+**See all** shows the collection in a grid, with a scroll bar at its right edge that you can drag
+when there is more than fits. The wallpapers set now come first. "Show shelf" goes
 back.
 
 ### Several wallpapers

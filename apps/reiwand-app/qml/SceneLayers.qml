@@ -160,6 +160,9 @@ ColumnLayout {
         ListView {
             id: list
 
+            QQC2.ScrollBar.vertical: QQC2.ScrollBar {
+            }
+
             model: panel.shown
             clip: true
             readonly property bool focusList: true

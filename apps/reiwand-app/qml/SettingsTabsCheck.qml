@@ -162,6 +162,9 @@ QtObject {
     function exercise() {
         const tab = page.tab;
         const place = page.place;
+        Qt.createComponent("CarryCheck.qml").createObject(page, {
+                "page": page
+            }).exercise();
         checkWallpapers();
         checkLock();
         checkMore();

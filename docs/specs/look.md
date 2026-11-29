@@ -120,7 +120,10 @@ style and prints the error of each component that does not load (file, line and 
   in Moon.
 - Rail (`Slider`, `RangeSlider`, `ProgressBar`, `Dial`): 4 px rail in Night line, filled in Frost,
   14 px dot.
-- Thin scroll bars in Night line, which appear only when moving.
+- Thin scroll bars in Night line, which appear only when moving; on a page or a grid that scrolls
+  (the grid of the library, the lists, Settings, Sources) the bar stays visible while there is more
+  to see, so that it shows where you are and can be dragged. The same bar is in the lists of the
+  editor, which show it when they move.
 - Pop-up notice (`ToolTip`), pop-up window (`Popup`) and dialog (`Dialog`): panel in Night with a
   line; in the button row of a dialog, OK or Yes is the main action.
 - Bar (`ToolBar`): High night with a line toward the content.

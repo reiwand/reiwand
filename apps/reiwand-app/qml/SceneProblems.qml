@@ -83,6 +83,9 @@ ColumnLayout {
         contentWidth: availableWidth
 
         ListView {
+
+            QQC2.ScrollBar.vertical: QQC2.ScrollBar {
+            }
             model: panel.problems
             clip: true
             spacing: Look.e1

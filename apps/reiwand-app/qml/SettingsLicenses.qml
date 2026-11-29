@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 FocusScope {
@@ -11,6 +12,9 @@ FocusScope {
 
     ListView {
         id: view
+
+        QQC2.ScrollBar.vertical: AlwaysBar {
+        }
 
         property string kind: "text"
         property string explain

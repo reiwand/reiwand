@@ -56,6 +56,9 @@ Item {
             ListView {
                 id: list
 
+                QQC2.ScrollBar.vertical: QQC2.ScrollBar {
+                }
+
                 leftMargin: Look.ringRoom
                 rightMargin: Look.ringRoom
                 topMargin: Look.ringRoom

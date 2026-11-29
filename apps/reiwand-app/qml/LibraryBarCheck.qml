@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 QtObject {
@@ -113,5 +114,10 @@ QtObject {
         bar.clear();
         covers.view.view.forceActiveFocus(Qt.TabFocusReason);
         must(kept, "a reply of the search takes the focus away from the search box");
+    }
+
+    function scrolling() {
+        const bar = page.covers.grid.view.QQC2.ScrollBar.vertical;
+        must(bar !== null && bar.policy === QQC2.ScrollBar.AlwaysOn && bar.interactive, "the full grid of the library has no scroll bar to drag");
     }
 }

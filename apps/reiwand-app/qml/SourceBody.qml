@@ -1,8 +1,12 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 Flickable {
     id: scroll
+
+    QQC2.ScrollBar.vertical: AlwaysBar {
+    }
 
     required property var host
     required property var dialogs

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 Collection {
@@ -30,6 +31,9 @@ Collection {
 
     GridView {
         id: grid
+
+        QQC2.ScrollBar.vertical: AlwaysBar {
+        }
 
         anchors.fill: parent
         anchors.rightMargin: -Look.shelfGap

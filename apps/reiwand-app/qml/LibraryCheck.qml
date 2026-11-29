@@ -76,6 +76,7 @@ QtObject {
     }
 
     function exercise() {
+        bars.scrolling();
         screens();
         ring();
         several();
