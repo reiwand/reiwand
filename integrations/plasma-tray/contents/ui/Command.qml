@@ -9,6 +9,7 @@ T.AbstractButton {
     property string glyph
     property bool quiet: false
     property bool danger: false
+    property bool ringed: true
 
     implicitWidth: row.implicitWidth + leftPadding + rightPadding
     implicitHeight: Look.controlHeight
@@ -22,10 +23,10 @@ T.AbstractButton {
         radius: Look.radius
         border.width: command.quiet ? 0 : Look.line
         border.color: Look.nightLine
-        color: !command.enabled ? "transparent" : command.down ? Look.night : command.hovered || command.visualFocus ? Look.nightLine : command.quiet ? "transparent" : Look.nightHigh
+        color: !command.enabled ? "transparent" : command.down ? Look.night : command.hovered || command.visualFocus && command.ringed ? Look.nightLine : command.quiet ? "transparent" : Look.nightHigh
 
         Ring {
-            visible: command.visualFocus
+            visible: command.visualFocus && command.ringed
             corner: Look.radius
         }
     }

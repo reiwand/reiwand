@@ -2,10 +2,10 @@ import QtQuick
 import QtQuick.Layouts
 import "../look"
 
-// The master volume of the tray: the mute button and the slider. While either has the focus, the two
-// sit in one lit pill, as in the app. The wheel moves it by the same step as the arrows while it has the
-// focus or the pointer is over it, but when the panel scrolls it only takes the wheel with the focus, so
-// it never steals the panel's scroll from a pointer passing over it.
+// The master volume of the tray: the mute button and the slider. While either has the focus, from a
+// click or the keyboard, the two sit in one lit pill, as in the app, which stands for their focus rings. The wheel moves it by
+// the same step as the arrows while the pointer is over it; when the panel scrolls, only while it also
+// has the focus, so it never steals the panel's scroll from a pointer passing over it.
 Item {
     id: volume
 
@@ -57,6 +57,7 @@ Item {
 
             Layout.fillHeight: true
             quiet: true
+            ringed: false
             glyph: volume.muted ? "speaker-slash" : "speaker-high"
             text: ""
             Accessible.name: volume.muted ? i18n("Unmute") : i18n("Mute all")
@@ -67,7 +68,7 @@ Item {
             id: level
 
             Layout.preferredWidth: 84
-            Layout.rightMargin: Look.e3
+            ringed: false
             from: 0
             to: 1
             wheelEnabled: activeFocus || !volume.scrolled

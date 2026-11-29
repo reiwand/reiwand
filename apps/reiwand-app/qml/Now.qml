@@ -9,6 +9,7 @@ Column {
     property bool none: false
     property int stocked: -1
     property bool compact: false
+    property real room: 0 // the width of the content column: the lines wrap inside it
     readonly property var screens: App.state.outputs ?? {}
     readonly property bool several: App.outputs.length > 1
     readonly property bool strip: several && !none && !compact

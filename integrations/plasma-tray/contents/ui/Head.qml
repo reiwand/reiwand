@@ -89,6 +89,7 @@ ColumnLayout {
                 id: volume
 
                 Layout.fillHeight: true
+                Layout.rightMargin: Look.e3
                 muted: head.muted
                 onSpeakerClicked: head.daemon.act("SetMuted", [!head.muted])
                 onMoved: debounce.restart()

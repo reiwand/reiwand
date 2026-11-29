@@ -8,8 +8,9 @@ Row {
     required property var playlist
     // Previous, Next and Pause only where lists are chosen and steered: the library and the lists.
     property bool steering: false
-    // The width its lines may take from the right edge: they wrap there and never reach the menu.
-    property real room: Window.width - Look.margin * 2 - Look.menuWidth
+    // The width its lines may take from the right edge, the content column's (from the now block): they
+    // wrap there and never reach the menu.
+    property real room: parent && parent.room !== undefined ? parent.room : 0
     property real now: Date.now() / 1000
     readonly property real remaining: playlist && playlist.next_at ? playlist.next_at - now : -1
 
@@ -69,6 +70,7 @@ Row {
     StatusLine {
         anchors.verticalCenter: parent.verticalCenter
         wrap: line.room > 0 ? line.room - (steer.visible ? steer.implicitWidth + line.spacing : 0) : 0
+        align: Text.AlignRight
         icon: "playlist"
         text: line.when()
     }

@@ -353,9 +353,9 @@ every layout and package page.
   part behind "Details". Server `.more` (`.more.fix` for a fixing step).
 - `Progress`: words, a rail, and "Stop" when it can be stopped.
 - `VolumeSlider` (`VolumeSlider.qml`; the tray's `Volume.qml`): every volume slider, with its
-  speaker button when it mutes. With the focus on either, both sit in one pill (a Frost tint at
-  0.1, a 2 px Night ring, fully round). The wheel moves it by the step of the arrows while it has the
-  focus or the pointer is over it; on a page that scrolls it takes the wheel only with the focus.
+  speaker button when it mutes. With the focus on either, from a click or the keyboard, both sit in
+  one pill (a Frost tint at 0.1, a 2 px Night ring, fully round) that stands for their focus rings. The wheel moves it by the step of the arrows while the pointer is over it; on a page that
+  scrolls, only while it also has the focus.
 - Tray panel: the controls of the wallpaper (*Next*, *Choose…*, then pause and volume) come right
   after its one-line title, and its notes come after them, so they never move with the length of a
   note. Permission questions sit in a band at the foot (`Asks.qml`), never above the content: one

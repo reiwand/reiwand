@@ -7,6 +7,8 @@ T.Slider {
 
     implicitWidth: Look.railWidth
     implicitHeight: Look.optionHeight
+    property bool ringed: true
+
     focusPolicy: Qt.StrongFocus
 
     background: Rectangle {
@@ -34,7 +36,7 @@ T.Slider {
         color: Look.frost
 
         Ring {
-            visible: level.visualFocus
+            visible: level.visualFocus && level.ringed
             corner: width / 2
         }
     }

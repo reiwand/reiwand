@@ -30,8 +30,13 @@ QtObject {
         const deep = make(page.contentItem, {});
         try {
             must(!knob.lit && !knob.pill.visible, "without the focus is lit");
-            knob.slider.forceActiveFocus();
+            knob.slider.forceActiveFocus(Qt.MouseFocusReason);
+            must(knob.lit && knob.pill.visible, "a click on it does not light it");
+            check.frame.forceActiveFocus();
+            must(!knob.pill.visible, "it stays lit after the focus left");
+            knob.slider.forceActiveFocus(Qt.TabFocusReason);
             must(knob.lit && knob.pill.visible && knob.pill.radius === knob.pill.height / 2, "with the focus is not one lit pill");
+            must(!knob.slider.handle.lit, "its knob draws a second focus ring inside the pill");
             App.backend.press(Qt.Key_Right, 0);
             const step = knob.value - 0.5;
             must(step > 0, "the arrows do not move a volume slider");

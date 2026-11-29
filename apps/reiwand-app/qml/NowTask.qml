@@ -6,8 +6,9 @@ Column {
     id: tasks
 
     property var dismissed: []
-    // The width its lines may take from the right edge: they wrap there and never reach the menu.
-    property real room: Window.width - Look.margin * 2 - Look.menuWidth
+    // The width its lines may take from the right edge, the content column's (from the now block): they
+    // wrap there and never reach the menu.
+    property real room: parent && parent.room !== undefined ? parent.room : 0
     readonly property var all: pick(App.jobs)
     readonly property var shown: rows(all)
     readonly property int more: all.length - shown.length
@@ -42,6 +43,7 @@ Column {
             StatusLine {
                 anchors.verticalCenter: parent.verticalCenter
                 wrap: tasks.room > 0 ? tasks.room - button.implicitWidth - task.spacing : 0
+                align: Text.AlignRight
                 icon: task.failed ? "warning-circle" : "images"
                 tone: task.failed ? "coral" : ""
                 text: task.failed ? task.what + ": " + (task.unreachable ? App.tr("Could not reach the server. Check its address and that it is on, then try again.") : task.said || App.tr("The job failed without giving a reason")) : task.modelData.total > 0 ? App.tr("%1: %2 of %3", task.what, task.modelData.done, task.modelData.total) : task.what

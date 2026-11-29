@@ -3,9 +3,9 @@ import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 // Every volume slider of the app: an optional speaker button and the slider. While either has the
-// focus, the two sit in one lit pill. The wheel moves it by the same step as the arrows while it has the
-// focus or the pointer is over it, but on a page that scrolls it only takes the wheel with the focus, so
-// it never steals the page's scroll from a pointer passing over it.
+// focus, from a click or the keyboard, the two sit in one lit pill, which stands for the focus ring of both. The wheel moves
+// it by the same step as the arrows while the pointer is over it; on a page that scrolls, only while it
+// also has the focus, so it never steals the page's scroll from a pointer passing over it.
 Item {
     id: volume
 
@@ -19,7 +19,7 @@ Item {
     property alias value: level.value
     property alias pressed: level.pressed
     property alias slider: level
-    property real railWidth: Look.e8 + Look.e7
+    property real railWidth: 0 // 0: the style's own width
     property string name: ""
     readonly property bool lit: level.activeFocus || button.activeFocus
     readonly property alias pill: pill
@@ -73,6 +73,13 @@ Item {
             QQC2.ToolTip.text: volume.speakerTip
             QQC2.ToolTip.visible: hovered && volume.speakerTip !== ""
             onClicked: volume.speakerClicked()
+
+            background: Rectangle {
+                implicitWidth: Look.toolHeight
+                implicitHeight: Look.toolHeight
+                radius: Look.radiusSmall
+                color: button.down ? Look.night : button.hovered ? Look.nightLine : "transparent"
+            }
         }
 
         SceneSlider {
@@ -80,10 +87,17 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             editor: volume.editor
-            width: volume.railWidth
+            width: volume.railWidth > 0 ? volume.railWidth : implicitWidth
             wheelEnabled: activeFocus || !volume.scrolled
             Accessible.name: volume.name
             onMoved: volume.moved()
+
+            // The pill is the focus ring: the knob's own ring stays off.
+            Binding {
+                target: level.handle
+                property: "lit"
+                value: false
+            }
         }
     }
 }

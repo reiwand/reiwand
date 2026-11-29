@@ -35,6 +35,7 @@ ControlButtons {
         VolumeSlider {
             id: volume
 
+            railWidth: Look.e8 + Look.e7
             speaker: bar.muted ? "speaker-slash" : "speaker-high"
             speakerText: App.tr("Mute everything")
             name: App.tr("Overall volume")

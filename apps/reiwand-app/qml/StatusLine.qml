@@ -10,6 +10,7 @@ Row {
     property string icon: Tone.icon(tone)
     property bool lit: false
     property real wrap: 0
+    property int align: Text.AlignLeft
     property real size: Look.statusIcon
     property real pixels: Look.tBody
     property color ink: Look.frost
@@ -30,6 +31,7 @@ Row {
         width: status.wrap > 0 ? Math.min(implicitWidth, status.wrap - status.size - Look.statusGap) : implicitWidth
         text: status.text
         wrapMode: Text.WordWrap
+        horizontalAlignment: status.align
         font.family: Look.textFont
         font.pixelSize: status.pixels
         font.weight: Font.Medium

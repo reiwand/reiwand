@@ -77,7 +77,7 @@ Timer {
         App.backend.press(Qt.Key_Return, 0);
         must(page.opened === block.item, "Enter on Options does not open the options of the wallpaper on the desktop");
         must(!button.visible, "Options stays in the header while the options are open");
-        page.routeBack();
+        App.backend.press(Qt.Key_Escape, 0);
         must(page.opened === "", "Escape does not close the options opened from the header");
     }
 
