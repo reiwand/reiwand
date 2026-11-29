@@ -7,6 +7,7 @@ ColumnLayout {
 
     required property var daemon
     required property var names
+    property Component below: null
     signal more(string name)
 
     function rowOf(name) {
@@ -31,6 +32,7 @@ ColumnLayout {
             daemon: rows.daemon
             name: modelData
             single: rows.names.length === 1
+            below: rows.below
             info: (rows.daemon.current.outputs ?? {})[modelData] ?? {}
             onMore: name => rows.more(name)
         }

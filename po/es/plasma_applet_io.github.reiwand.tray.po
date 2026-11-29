@@ -853,3 +853,31 @@ msgstr "Más tarde"
 #, kde-format
 msgid "Reiwand could not be restarted; log out and in again"
 msgstr "Reiwand no se pudo reiniciar; cierra la sesión y vuelve a entrar"
+
+#: integrations/plasma-tray/contents/ui/Ask.qml
+msgid "Sound"
+msgstr "Sonido"
+
+#: integrations/plasma-tray/contents/ui/Ask.qml
+msgid "Pointer"
+msgstr "Puntero"
+
+#: integrations/plasma-tray/contents/ui/Ask.qml
+msgid "Clicks"
+msgstr "Clics"
+
+#: integrations/plasma-tray/contents/ui/Ask.qml
+msgid "Media playing"
+msgstr "Lo que suena"
+
+#: integrations/plasma-tray/contents/ui/Ask.qml
+msgid "Media playing, with network"
+msgstr "Lo que suena, con red"
+
+#: integrations/plasma-tray/contents/ui/Ask.qml
+msgid "Sound, with network"
+msgstr "Sonido, con red"
+
+#: integrations/plasma-tray/contents/ui/Ask.qml
+msgid "RGB lighting"
+msgstr "Iluminación RGB"

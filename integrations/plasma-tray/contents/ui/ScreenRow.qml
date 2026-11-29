@@ -8,6 +8,7 @@ ColumnLayout {
     required property var daemon
     required property int index
     property bool single: false
+    property Component below: null
     signal more(string name)
     required property string name
     required property var info
@@ -148,13 +149,6 @@ ColumnLayout {
         }
     }
 
-    Notes {
-        Layout.fillWidth: true
-        Layout.leftMargin: row.single ? Look.e4 : Look.e1
-        Layout.rightMargin: row.single ? Look.e4 : 0
-        host: row
-    }
-
     RowLayout {
         Layout.fillWidth: true
         Layout.topMargin: Look.e1
@@ -187,5 +181,20 @@ ColumnLayout {
             Accessible.name: i18n("Favorite, Fit, Filter and remove")
             onClicked: row.more(row.name)
         }
+    }
+
+    Loader {
+        Layout.fillWidth: true
+        Layout.leftMargin: Look.e4
+        active: row.below !== null
+        visible: active
+        sourceComponent: row.below
+    }
+
+    Notes {
+        Layout.fillWidth: true
+        Layout.leftMargin: row.single ? Look.e4 : Look.e1
+        Layout.rightMargin: row.single ? Look.e4 : 0
+        host: row
     }
 }

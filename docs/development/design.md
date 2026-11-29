@@ -356,6 +356,11 @@ every layout and package page.
   speaker button when it mutes. With the focus on either, both sit in one pill (a Frost tint at
   0.1, a 2 px Night ring, fully round). The wheel moves it by the step of the arrows while it has the
   focus or the pointer is over it; on a page that scrolls it takes the wheel only with the focus.
+- Tray panel: the controls of the wallpaper (*Next*, *Choose…*, then pause and volume) come right
+  after its one-line title, and its notes come after them, so they never move with the length of a
+  note. Permission questions sit in a band at the foot (`Asks.qml`), never above the content: one
+  entry per wallpaper with its name, the inputs as short chips, *Allow*, *Not now* and *Details*
+  for the long text; the band stops growing at four and a half rows and scrolls on its own.
 
 ### Keys and fields
 

@@ -64,6 +64,19 @@ PlasmaExtras.Representation {
         daemon: panel.daemon
     }
 
+    footer: Asks {
+        daemon: panel.daemon
+        inputs: panel.daemon.inputs
+    }
+
+    Component {
+        id: controls
+
+        Head {
+            daemon: panel.daemon
+        }
+    }
+
     contentItem: Flickable {
         id: scroll
 
@@ -96,14 +109,6 @@ PlasmaExtras.Representation {
                 onClicked: panel.view = "main"
             }
 
-            Ask {
-                Layout.fillWidth: true
-                Layout.margins: Look.e4
-                Layout.topMargin: 0
-                daemon: panel.daemon
-                inputs: panel.daemon.inputs
-            }
-
             Updated {
                 Layout.fillWidth: true
                 Layout.margins: Look.e4
@@ -127,18 +132,11 @@ PlasmaExtras.Representation {
                 visible: panel.view === "main"
                 daemon: panel.daemon
                 names: panel.names
+                below: panel.single ? controls : null
                 onMore: name => {
                     panel.target = name;
                     panel.view = "screen";
                 }
-            }
-
-            Head {
-                Layout.fillWidth: true
-                Layout.leftMargin: Look.e4
-                Layout.rightMargin: Look.e4
-                visible: panel.view === "main" && panel.single
-                daemon: panel.daemon
             }
 
             ColumnLayout {
