@@ -10,6 +10,8 @@ T.Menu {
     margins: 0
     overlap: 6
     padding: 6
+    topPadding: 6 + callout.topBeak
+    bottomPadding: 6 + callout.bottomBeak
     font.family: Look.textFont
     font.pixelSize: Look.tBody
 
@@ -27,8 +29,12 @@ T.Menu {
         }
     }
 
-    background: Panel {
+    background: Callout {
+        id: callout
+
         implicitWidth: 220
+        implicitHeight: Look.optionHeight
+        target: control.parent
     }
 
     T.Overlay.modal: Rectangle {

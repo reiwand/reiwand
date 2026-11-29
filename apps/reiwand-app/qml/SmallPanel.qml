@@ -48,19 +48,23 @@ QQC2.Popup {
         if (!parent)
             return;
         if (!opener) {
+            callout.side = "";
             x = (parent.width - width) / 2;
             y = Math.max(Look.e4, (parent.height - implicitHeight) / 2);
             return;
         }
-        const below = opener.mapToItem(parent, 0, opener.height + Look.e2);
-        const above = opener.mapToItem(parent, 0, -Look.e2).y - implicitHeight;
+        const below = opener.mapToItem(parent, 0, opener.height);
+        const up = below.y + implicitHeight + Look.e4 > parent.height && opener.mapToItem(parent, 0, 0).y - implicitHeight >= Look.e4;
+        callout.side = up ? "bottom" : "top";
         x = below.x;
-        y = below.y + implicitHeight + Look.e4 > parent.height && above >= Look.e4 ? above : below.y;
+        y = up ? opener.mapToItem(parent, 0, 0).y - implicitHeight : below.y;
     }
 
     parent: QQC2.Overlay.overlay
     width: Look.smallPanel
     padding: 0
+    topPadding: callout.topBeak
+    bottomPadding: callout.bottomBeak
     margins: Look.e4
     focus: true
     closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutside
@@ -81,13 +85,15 @@ QQC2.Popup {
         });
     }
 
-    background: Rectangle {
-        radius: Look.panelRadius
-        color: Look.night
-        border.width: Look.line
-        border.color: Look.nightLine
+    background: Callout {
+        id: callout
+
+        target: panel.opener
+        aiming: false
 
         Shadow {
+            anchors.topMargin: callout.topBeak
+            anchors.bottomMargin: callout.bottomBeak
             corner: Look.panelRadius
             kind: "panel"
         }

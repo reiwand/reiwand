@@ -287,6 +287,14 @@ child turns Night, except `.button.danger` (stays coral) and `pre.fact` (stays M
 
 ### Panels and small surfaces
 
+Whatever a button opens (Add, +, More, Choose…, a menu, a list) appears next to that button and
+carries a beak: a small triangle on its near edge, like the tail of a speech bubble, pointing at the
+centre of the button that opened it, above or below as room allows (`Callout`; in the tray,
+`Callout` in `contents/ui`). That beak is the visual link; a box that appears far from its button,
+or without one, breaks it. A question the app asks by itself, or a panel opened from a menu entry
+or from a button that closes on the way (a drawer, another panel), stays centred: there is no
+button left on screen to point at.
+
 Opaque Night, 1 px line, `Shadow { kind: "panel" }`. `SmallPanel` has a cover header (`cover`),
 `title`, `text`, `primary` and `quiet` buttons and a `foot`. Menus and drop-downs use the style's
 `Menu` and `ComboBox` (38 px options, Night line, radius 10). On the phone use `Sheet` (handle,

@@ -92,7 +92,7 @@ T.ComboBox {
             font.weight: Font.DemiBold
         }
 
-        y: control.height + Look.e1
+        y: control.height
         width: Math.min(Math.max(control.width, widest + leftPadding + rightPadding), control.Window.width - leftMargin - rightMargin)
         leftMargin: Look.e2
         rightMargin: Look.e2
@@ -100,6 +100,8 @@ T.ComboBox {
         topMargin: Look.e2
         bottomMargin: Look.e2
         padding: 6
+        topPadding: 6 + callout.topBeak
+        bottomPadding: 6 + callout.bottomBeak
         font: control.font
         onAboutToShow: {
             let wide = 0;
@@ -119,7 +121,10 @@ T.ComboBox {
             }
         }
 
-        background: Panel {
+        background: Callout {
+            id: callout
+
+            target: control
         }
     }
 }
