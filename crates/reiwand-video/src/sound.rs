@@ -11,8 +11,8 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 const CHUNK: usize = 480;
-const QUEUED: Duration = Duration::from_millis(20);
-const SINK_BUFFER: i64 = 40_000;
+const QUEUED: Duration = Duration::from_millis(10);
+const SINK_BUFFER: i64 = 20_000;
 const SINK_PERIOD: i64 = 10_000;
 const LATENCY: &str = "960/48000";
 const QUANTUM: Duration = Duration::from_millis(20);
