@@ -18,8 +18,8 @@ passes its own `XDG_ACTIVATION_TOKEN` and `DESKTOP_STARTUP_ID` that way.
 
 A request for the page already shown keeps it as it is, and while the image editor has unsaved
 changes a page request only raises the window. `reiwand-app --page <name>` and the launcher action
-*Settings* (`settings`) make the same request. The tray offers *Open reiwand* (`Activate`)
-and *Settings…* (`ActivateAction("settings")`) unless `ListActivatableNames` lists the daemon but
+*Settings* (`settings`) make the same request. The tray offers *Open reiwand* (`Activate`; an icon in the header of its panel and an entry of the
+menu of the right click) and *Settings…* (`ActivateAction("settings")`; an entry of that menu) unless `ListActivatableNames` lists the daemon but
 not the app and the app is not running; there the tray says that the other settings are changed
 with `reiwand-ctl`. The Flatpak owns the app's name through `--own-name` too and exports its
 activation file, so the tray offers the app there as well. When the bus answers that it does not know the app

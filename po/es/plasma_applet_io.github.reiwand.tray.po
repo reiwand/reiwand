@@ -178,12 +178,12 @@ msgstr "Monitor %1"
 msgid "Monitor"
 msgstr "Monitor"
 
-#: integrations/plasma-tray/contents/ui/Foot.qml
+#: integrations/plasma-tray/contents/ui/Actions.qml
 #, kde-format
 msgid "Open Reiwand"
 msgstr "Abrir Reiwand"
 
-#: integrations/plasma-tray/contents/ui/Foot.qml
+#: integrations/plasma-tray/contents/ui/Actions.qml
 #, kde-format
 msgid "Settings…"
 msgstr "Ajustes…"

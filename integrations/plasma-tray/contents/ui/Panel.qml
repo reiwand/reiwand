@@ -190,9 +190,8 @@ PlasmaExtras.Representation {
                 Layout.fillWidth: true
                 Layout.margins: Look.e4
                 Layout.topMargin: 0
-                visible: panel.view === "main" || panel.view === "more"
+                visible: panel.view === "main" && !panel.daemon.hasApp
                 daemon: panel.daemon
-                note: panel.view === "main"
             }
         }
     }

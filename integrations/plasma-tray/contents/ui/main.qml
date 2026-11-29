@@ -7,11 +7,15 @@ PlasmoidItem {
     id: root
 
     readonly property Daemon daemon: Daemon {}
+    readonly property Actions actions: Actions {
+        daemon: root.daemon
+    }
     readonly property bool paused: daemon.current.paused === true
     property var asked: ({})
 
     Plasmoid.icon: paused ? "io.github.reiwand-paused-symbolic" : "io.github.reiwand-symbolic"
     Plasmoid.status: consent.ask.inputs.length > 0 || ((daemon.stale || daemon.flatpakNewer) && !daemon.later) ? PlasmaCore.Types.NeedsAttentionStatus : PlasmaCore.Types.ActiveStatus
+    Plasmoid.contextualActions: actions.list
     toolTipMainText: "Reiwand"
     toolTipSubText: daemon.lastError || (paused ? i18n("Paused") : i18n("Playing"))
     fullRepresentation: Panel {

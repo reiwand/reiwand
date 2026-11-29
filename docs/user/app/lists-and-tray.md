@@ -63,7 +63,7 @@ On Plasma, the tray icon opens a panel with:
 - "Mute all";
 - per screen, "Choose…" and "Change with preview…".
 
-"More" brings favorite, adjust, filter and remove. "Open Reiwand" and "Settings…" open the app.
+"More" brings favorite, adjust, filter and remove. The Reiwand icon in the header of the panel and the right-click menu of the tray icon ("Open Reiwand" and "Settings…") open the app.
 
 If the service is not running, the panel says so.
 

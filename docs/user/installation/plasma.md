@@ -51,7 +51,7 @@ that asks for something.
 
 Everything else is in the app:
 
-- *Open Reiwand* opens it.
+- *Open Reiwand* opens it (the Reiwand icon in the header of the panel, or the right-click menu of the tray icon).
 - *Settings…* opens it directly on its *Settings* page, with the fit mode, the background color,
   the filter and the list of each screen or of all at once, the settings of each scene, the frames
   per second, the pauses and the transitions.

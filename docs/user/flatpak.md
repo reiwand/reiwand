@@ -45,8 +45,8 @@ Do not install the Flatpak and the AppImage at the same time, because both regis
 D-Bus services: run `reiwand --uninstall` first.
 
 The app shows up in the applications menu (`flatpak run io.github.reiwand.Reiwand` opens it from
-the terminal) and the tray icon opens it with *Open Reiwand* and *Settings…*, as in the
-installation without Flatpak.
+the terminal) and the tray opens it: the *Reiwand* icon in the header of its panel and the right-click menu of the
+tray icon (*Open Reiwand* and *Settings…*), as in the installation without Flatpak.
 
 The service runs with no window, so the desktop lists it among the apps running in the
 background: in Plasma, a second Reiwand entry in the tray that says *Renders your wallpapers*.
