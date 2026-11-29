@@ -51,7 +51,7 @@ QtObject {
             must(Math.abs(knob.value - (0.5 + 2 * step)) < 1e-6, "the wheel does not move it by the step of the arrows: " + knob.value);
             App.backend.wheel(speaker.x, speaker.y, -240);
             must(Math.abs(knob.value - 0.5) < 1e-6, "the wheel over its speaker does not move it down: " + knob.value);
-            check.frame.forceActiveFocus();
+            knob.slider.focus = false;
             const off = centre(deep.slider);
             App.backend.wheel(off.x, off.y, 120);
             must(deep.value > 0.5 && page.contentY === 0, "on a page that scrolls the wheel over it does not move it alone: " + deep.value + " " + page.contentY);
@@ -91,7 +91,7 @@ QtObject {
             must(!!slider && !slider.inverted, "an options slider is drawn for a light ground at rest");
             option.forceActiveFocus(Qt.TabFocusReason);
             must(slider.inverted && Qt.colorEqual(slider.handle.color, Look.night), "the slider of a focused options row vanishes on its light ground");
-            check.frame.forceActiveFocus();
+            option.focus = false;
             must(!slider.inverted, "the slider stays dark after its row lost the focus");
         } finally {
             option.destroy();

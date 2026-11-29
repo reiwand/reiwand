@@ -146,6 +146,10 @@ Timer {
     onTriggered: {
         if (host.kind !== "title" && host.waiting > 1 && ++tries < 200)
             return restart();
+        if (!host.active && ++tries < 200) {
+            host.requestActivate();
+            return restart();
+        }
         if (host.kind === "options" && !moved) {
             moved = true;
             host.showPage(0);
@@ -174,7 +178,7 @@ Timer {
             }
             empty();
             const volumes = Qt.createComponent("VolumeCheck.qml").createObject(frame, {
-                "frame": frame
+                "frame": host.shell
             });
             volumes.exercise();
             volumes.destroy();

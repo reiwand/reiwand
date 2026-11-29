@@ -92,6 +92,7 @@ Timer {
         running = false;
         host.waiting--;
         shown.destroy();
+        host.requestActivate();
         host.held = host.held.filter(c => c !== check);
         if (problem)
             throw new Error("preview window: " + problem);

@@ -126,8 +126,10 @@ inline void installKeys()
 
 inline QQuickWindow* keyWindow()
 {
+    if (auto focused = qobject_cast<QQuickWindow*>(QGuiApplication::focusWindow()))
+        return focused;
     for (auto window : QGuiApplication::topLevelWindows()) {
-        if (auto quick = qobject_cast<QQuickWindow*>(window))
+        if (auto quick = qobject_cast<QQuickWindow*>(window); quick && quick->isVisible())
             return quick;
     }
     return nullptr;
