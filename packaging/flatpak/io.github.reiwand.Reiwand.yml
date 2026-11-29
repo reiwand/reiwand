@@ -80,7 +80,7 @@ modules:
       - cp -r integrations/plasma-wallpaper /app/share/plasma/wallpapers/io.github.reiwand
       - cp -r integrations/plasma-tray /app/share/plasma/plasmoids/io.github.reiwand.tray
       - scripts/plasma-assets.sh /app/share/plasma/plasmoids/io.github.reiwand.tray
-      - for f in packaging/dbus/*.service; do sed 's|@BINDIR@|/app/bin|' "$f" > "/app/share/dbus-1/services/${f##*/}"; done
+      - for f in packaging/dbus/*.service; do sed -e 's|@BINDIR@|/app/bin|' -e '/^SystemdService=/d' "$f" > "/app/share/dbus-1/services/${f##*/}"; done
       - sed -e 's|@BINDIR@|/app/bin|' -e '/^DBusActivatable=/d' packaging/desktop/io.github.reiwand.desktop > /app/share/applications/io.github.reiwand.desktop
       - install -Dm644 packaging/mime/io.github.reiwand.xml /app/share/mime/packages/io.github.reiwand.Reiwand.xml
       - install -Dm644 -t /app/share/icons/hicolor/scalable/apps packaging/icons/io.github.reiwand.svg

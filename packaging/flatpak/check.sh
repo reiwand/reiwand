@@ -32,6 +32,7 @@ grep -qF "\"Version\": \"${version%%+*}\"" "$files/share/reiwand/kwin-pointer/me
 for name in .Daemon:reiwandd :reiwand-app; do
   grep -x "Exec=.* --command=/app/bin/${name#*:} $app" "$exports/dbus-1/services/io.github.reiwand${name%%:*}.service"
 done
+if grep -l '^SystemdService=' "$exports"/dbus-1/services/io.github.reiwand*.service; then exit 1; fi
 desktop=$exports/applications/$app.desktop
 grep -x "Exec=.* --command=/app/bin/reiwand-app --file-forwarding $app @@u %U @@" "$desktop"
 grep -x "Icon=$app" "$desktop"
