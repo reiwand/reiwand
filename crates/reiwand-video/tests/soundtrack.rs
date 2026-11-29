@@ -50,6 +50,7 @@ fn mp3(dir: &Path) -> Option<PathBuf> {
 
 fn required(e: impl std::fmt::Display) {
     assert!(std::env::var_os("REIWAND_REQUIRE_VIDEO").is_none(), "sound required: {e}");
+    eprintln!("skipped: {e} (set REIWAND_REQUIRE_VIDEO=1 to fail instead)");
 }
 
 fn wait(done: impl FnMut() -> bool) -> bool {
