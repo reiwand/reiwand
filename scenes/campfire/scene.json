@@ -13,6 +13,20 @@
       "rects": [],
       "shapes": {},
       "wrap": "clamp"
+    },
+    "flame_tex": {
+      "animated": false,
+      "durations": [],
+      "face": null,
+      "filter": "linear",
+      "fps": null,
+      "frames": null,
+      "linear": false,
+      "mipmaps": null,
+      "path": "assets/flame.png",
+      "rects": [],
+      "shapes": {},
+      "wrap": "clamp"
     }
   },
   "camera3d": {
@@ -437,28 +451,20 @@
           "delay": 0,
           "duration": null,
           "inherit": 0,
-          "rate": {
-            "invert": false,
-            "kind": "relative",
-            "unit": "db",
-            "audio": "level",
-            "scale": 260,
-            "offset": 240,
-            "smooth": 0.25
-          },
+          "rate": 30,
           "shape": {
             "box": {
               "from": [
-                895,
-                606
+                905,
+                540
               ],
               "inner": [
                 0,
                 0
               ],
               "to": [
-                1005,
-                640
+                995,
+                575
               ]
             }
           }
@@ -507,8 +513,8 @@
       ],
       "init": {
         "angle": [
-          255,
-          285,
+          262,
+          278,
           1
         ],
         "color": [
@@ -523,8 +529,8 @@
         ],
         "gradient": [],
         "life": [
-          0.35,
-          0.95,
+          0.5,
+          1.1,
           1
         ],
         "remap": [],
@@ -534,13 +540,13 @@
           1
         ],
         "size": [
-          22,
-          62,
+          260,
+          520,
           1
         ],
         "speed": [
-          90,
-          300,
+          80,
+          210,
           1
         ],
         "spin": [
@@ -583,20 +589,20 @@
             "#fff3c400"
           ],
           [
-            0.07,
-            "#ffedb055"
+            0.1,
+            "#fff0b8ff"
           ],
           [
-            0.28,
-            "#ffab4055"
+            0.35,
+            "#ffa63aff"
           ],
           [
-            0.6,
-            "#e84a1e38"
+            0.7,
+            "#e8481ecc"
           ],
           [
             1,
-            "#40100000"
+            "#50140000"
           ]
         ],
         "cycles": null,
@@ -606,17 +612,28 @@
         "size_over_life": [
           [
             0,
-            0.7
+            0.5
           ],
           [
-            0.25,
+            0.3,
             1.0
           ],
           [
             1,
-            0.15
+            0.45
           ]
-        ]
+        ],
+        "texture": "flame_tex",
+        "orient": "screen",
+        "brightness": {
+          "invert": false,
+          "kind": "relative",
+          "unit": "db",
+          "audio": "level",
+          "scale": 0.9,
+          "offset": 1.0,
+          "smooth": 0.2
+        }
       },
       "seed": 3,
       "space": "local"
@@ -647,19 +664,18 @@
       "emitters": [
         {
           "audio_gate": false,
-          "bursts": [],
+          "bursts": [
+            {
+              "count": 45,
+              "on": "beat",
+              "at": 0,
+              "every": null
+            }
+          ],
           "delay": 0,
           "duration": null,
           "inherit": 0,
-          "rate": {
-            "invert": false,
-            "kind": "relative",
-            "unit": "db",
-            "audio": "bass",
-            "scale": 140,
-            "offset": 40,
-            "smooth": 0.15
-          },
+          "rate": 40,
           "shape": {
             "box": {
               "from": [
