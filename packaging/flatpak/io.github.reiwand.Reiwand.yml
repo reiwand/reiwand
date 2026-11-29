@@ -16,6 +16,7 @@ finish-args:
   - --share=ipc
   - --env=QTWEBENGINEPROCESS_PATH=/app/bin/QtWebEngineProcess
   - --filesystem=xdg-run/pipewire-0:ro
+  - --socket=pulseaudio
   - --socket=wayland
   - --socket=fallback-x11
   - --own-name=io.github.reiwand

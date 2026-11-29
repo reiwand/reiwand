@@ -78,8 +78,8 @@ Sets the volume of video wallpapers and scenes with sound, `0.0` to `1.0`. Their
 PipeWire through its PulseAudio interface (`pulsesink`, stream `reiwand` with `media.role = Movie`,
 `latency-time` from the 20 ms cycle) when a PulseAudio server is reachable (`PULSE_SERVER` or
 `$XDG_RUNTIME_DIR/pulse/native`; the PipeWire plugin can deadlock its own stop against its loop
-thread), otherwise directly (`pipewiresink`, same stream) when the
-GStreamer PipeWire plugin 1.2 or newer is installed; without it, with an older one (whose buffer
+thread, so the Flatpak has the PulseAudio socket), otherwise directly (`pipewiresink`, same
+stream) when the GStreamer PipeWire plugin 1.2 or newer is installed; without it, with an older one (whose buffer
 pool can deadlock), or when PipeWire cannot be reached outside the Flatpak, it goes to the default
 audio output of GStreamer. While PipeWire has no audio output (and in the Flatpak while PipeWire
 cannot be reached) the video plays without sound and its sound goes back to PipeWire, at the same

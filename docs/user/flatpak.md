@@ -72,10 +72,11 @@ whether it can create user, process and network namespaces; if the Flatpak does 
 starts Qt WebEngine with its sandbox off (`QTWEBENGINE_DISABLE_SANDBOX`) and `reiwand-ctl state`
 shows `reduced`: then the page is isolated only by the Flatpak itself.
 
-Permissions: the GPU, the PipeWire socket, which publishes the streams, carries the sound of
-videos and scenes and allows capturing sound only for scenes with permission (the PulseAudio one
-is not needed), the Wayland socket, for the windows of the app and, in the daemon, only to read
-the resolution of each screen (the daemon opens no windows), X11 only in an X11 session and for
+Permissions: the GPU, the PipeWire socket, which publishes the streams and allows capturing sound
+only for scenes with permission, the PulseAudio socket, which carries the sound of videos and
+scenes to PipeWire's PulseAudio service (the runtime's direct PipeWire output can lock up when
+wallpapers change quickly), the Wayland socket, for the windows of the app and, in the daemon,
+only to read the resolution of each screen (the daemon opens no windows), X11 only in an X11 session and for
 the app, the D-Bus names of the app and the daemon, screen locking and battery, the system
 keyring (Secret Service) for the passwords and keys of the providers, KWin to load the pointer
 script only while a scene with permission or a parallax that follows the pointer uses it, desktop
