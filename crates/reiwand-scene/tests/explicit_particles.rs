@@ -22,7 +22,8 @@ const TAGS: [&str; 13] = [
     "drag",
     "noise_field",
 ];
-const ALLOWED: [(&str, &str); 4] = [
+const ALLOWED: [(&str, &str); 5] = [
+    ("particles/ops.rs", "pub ramp: Option<Ramp>,"),
     ("particles/spread.rs", "pub bound: Option<"),
     ("particles/seed.rs", "audio: Option<Band>,"),
     ("particles/place.rs", "points.get(i).copied().unwrap_or_default()"),

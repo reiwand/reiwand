@@ -100,6 +100,7 @@ particles/flock.rs	4	field of runtime type Part, not part of a saved format (and
 particles/hatch.rs	2	runtime type, not serialized as a format (and 1 more kinds)
 particles/kept.rs	2	runtime type, not serialized as a format (and 1 more kinds)
 particles/lend.rs	1	internal computation over runtime values
+particles/ops.rs	1	field of runtime type Operator, not part of a saved format (an absent block and null both mean the smooth ramp)
 particles/pack.rs	3	runtime type, not serialized as a format (and 1 more kinds); an absent sphere `push` is the documented no push
 particles/paths.rs	1	lookup or text computation over runtime values
 particles/place.rs	1	lookup or text computation over runtime values
