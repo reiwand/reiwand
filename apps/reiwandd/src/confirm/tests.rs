@@ -51,7 +51,9 @@ impl Fake {
         7
     }
 
-    async fn close_notification(&self, _id: u32) {}
+    async fn close_notification(&self, id: u32) {
+        let _ = self.0.send((format!("closed {id}"), None));
+    }
 }
 
 pub(super) async fn notifications(
@@ -78,7 +80,8 @@ async fn only_the_notification_service_answers_for_the_user() {
     let (server, mut asked) = notifications(&bus.1).await;
     for real in ["deny", "allow"] {
         let (client, spoofer) = (connect(&bus.1).await, connect(&bus.1).await);
-        let asking = tokio::spawn(async move { ask(&client, ("A".into(), "B".into())).await.unwrap() });
+        let (_kept, gone) = tokio::sync::watch::channel(false);
+        let asking = tokio::spawn(async move { ask(&client, ("A".into(), "B".into()), gone).await.unwrap() });
         let (icon, entry) = asked.recv().await.unwrap();
         assert_eq!((icon.as_str(), entry.as_deref()), (APP, Some(APP)), "the question hides who asks");
         emit(&spoofer, "ActionInvoked", &(7, "allow")).await;

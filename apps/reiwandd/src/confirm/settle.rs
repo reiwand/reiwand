@@ -3,9 +3,19 @@ use crate::compositor::lock;
 use crate::error::Result;
 use crate::inputs::Hub;
 use reiwand_core::model::Input;
+use std::collections::BTreeMap;
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock, Mutex};
 use std::time::Instant;
+use tokio::sync::watch;
+
+static ASKING: LazyLock<Mutex<BTreeMap<String, watch::Sender<bool>>>> = LazyLock::new(Default::default);
+
+pub(crate) fn withdraw(scene: &str) {
+    if let Some(asking) = lock(&ASKING).remove(scene) {
+        asking.send_replace(true);
+    }
+}
 
 /// Whether the question goes quiet for a while: after anything but an allow. A question the desktop
 /// refused to show (too many notifications at once) waits too, instead of being asked again at once.
@@ -20,7 +30,16 @@ pub(super) async fn ask_group(
     (scene, key, title): (String, String, String),
     group: Vec<Input>,
 ) {
-    let answer = ask(&bus, crate::words::request_group(&title, &group)).await;
+    let gone = lock(&ASKING).entry(scene.clone()).or_insert_with(|| watch::channel(false).0).subscribe();
+    let answer = ask(&bus, crate::words::request_group(&title, &group), gone.clone()).await;
+    if *gone.borrow() {
+        let mut all = lock(&ASKED);
+        for input in &group {
+            all.remove(&(scene.clone(), *input));
+        }
+        drop(all);
+        return hub.changed();
+    }
     let answer = answer.inspect_err(|e| tracing::warn!("cannot ask the user: {e}"));
     let quiet = rests(&answer);
     if let Ok(Some(allowed)) = answer {

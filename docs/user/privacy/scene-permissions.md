@@ -24,7 +24,9 @@ list or `reiwand-ctl`):
   moves: one entry per wallpaper with the short names of what it asks for, *Allow*, *Not now* and
   *Details*, which shows the full explanation; several entries scroll on their own);
 - their settings show a notice with the *Allow* button until you decide;
-- *Not now* is remembered and does not ask again.
+- *Not now* is remembered and does not ask again;
+- a question you have not answered goes away when its wallpaper is no longer on any screen, also
+  its desktop notification, and comes back if you put that wallpaper on again.
 
 `reiwand-ctl lib apply`, `playlist start`, `next` and `prev` print the exact command to grant it.
 

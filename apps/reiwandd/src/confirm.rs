@@ -51,6 +51,7 @@ trait Notifications {
 pub(crate) async fn ask(
     bus: &zbus::Connection,
     (summary, body): (String, String),
+    mut gone: tokio::sync::watch::Receiver<bool>,
 ) -> zbus::Result<Option<bool>> {
     let notes = NotificationsProxy::new(bus).await?;
     let (mut actions, mut closed) =
@@ -84,11 +85,14 @@ pub(crate) async fn ask(
             }
         }
     };
-    let answer = tokio::time::timeout(WAIT, answer).await;
-    if answer.is_err() {
+    let answer = tokio::select! {
+        answer = tokio::time::timeout(WAIT, answer) => answer.ok(),
+        _ = gone.wait_for(|gone| *gone) => None,
+    };
+    if answer.is_none() {
         let _ = notes.close_notification(id).await;
     }
-    Ok(answer.ok().flatten())
+    Ok(answer.flatten())
 }
 
 fn open(asked: &Asked, now: Instant) -> Result<bool> {
@@ -181,6 +185,8 @@ async fn notifications(bus: &zbus::Connection) -> bool {
 #[cfg(test)]
 mod decided;
 mod settle;
-pub(crate) use settle::decide;
+pub(crate) use settle::{decide, withdraw};
 #[cfg(test)]
 pub(crate) mod tests;
+#[cfg(test)]
+mod withdrawn;

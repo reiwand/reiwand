@@ -1,6 +1,6 @@
 use super::{SceneInputs, hub};
 use crate::compositor::lock;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub(crate) fn needs(
     output: &str,
@@ -24,14 +24,30 @@ pub(crate) fn needs(
         without,
         undecided,
     };
-    let mut control = lock(&hub.control);
-    let changed = match audio || pointer || clicks || network || rgb || media {
-        true => control.shown.insert(output.into(), need.clone()) != Some(need),
-        false => control.shown.remove(output).is_some(),
-    };
-    drop(control);
+    let wants = audio || pointer || clicks || network || rgb || media;
+    let (changed, left) = record(&mut lock(&hub.control).shown, output, wants.then_some(need));
+    left.inspect(|scene| crate::confirm::withdraw(scene));
     if changed {
         hub.poke.notify_one();
         (hub.changed)();
     }
+}
+
+pub(crate) fn record(
+    shown: &mut BTreeMap<String, SceneInputs>,
+    output: &str,
+    need: Option<SceneInputs>,
+) -> (bool, Option<String>) {
+    let (changed, before) = match need {
+        Some(need) => {
+            let old = shown.insert(output.into(), need.clone());
+            (old.as_ref() != Some(&need), old)
+        }
+        None => {
+            let old = shown.remove(output);
+            (old.is_some(), old)
+        }
+    };
+    let left = before.map(|old| old.scene).filter(|old| shown.values().all(|s| s.scene != *old));
+    (changed, left)
 }

@@ -10,6 +10,9 @@ QtObject {
     property SceneDailyCheck daily: SceneDailyCheck {
         page: check.page
     }
+    property PermissionsAskCheck asks: PermissionsAskCheck {
+        page: check.page
+    }
     property Timer later: Timer {
         interval: 150
         onTriggered: check.close()
@@ -82,6 +85,7 @@ QtObject {
         damaged();
         menus.exercise();
         daily.exercise();
+        asks.exercise();
         page.tools.shown();
     }
 
