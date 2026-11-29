@@ -14,6 +14,20 @@
       "rects": [],
       "shapes": {},
       "wrap": "clamp"
+    },
+    "title_font": {
+      "animated": false,
+      "durations": [],
+      "face": null,
+      "filter": "linear",
+      "fps": null,
+      "frames": null,
+      "linear": false,
+      "mipmaps": null,
+      "path": "assets/Fraunces-SemiBold.ttf",
+      "rects": [],
+      "shapes": {},
+      "wrap": "clamp"
     }
   },
   "canvas": {
@@ -341,7 +355,9 @@
       "color": "#f4efe6",
       "depth_test": false,
       "effects": [],
-      "fallback": [],
+      "fallback": [
+        "serif"
+      ],
       "id": "title",
       "line_height": null,
       "opacity": {
@@ -394,7 +410,7 @@
         "lines": 2,
         "ellipsis": true
       },
-      "font": "serif"
+      "font": "title_font"
     },
     {
       "align": "left",
@@ -404,7 +420,9 @@
       "color": "#f4efe6",
       "depth_test": false,
       "effects": [],
-      "fallback": [],
+      "fallback": [
+        "serif"
+      ],
       "id": "artist",
       "line_height": null,
       "opacity": {
@@ -457,7 +475,7 @@
         "lines": 1,
         "ellipsis": true
       },
-      "font": "serif"
+      "font": "title_font"
     },
     {
       "blend": "normal",

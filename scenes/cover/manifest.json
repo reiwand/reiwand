@@ -10,7 +10,17 @@
     "descriptors": [],
     "rating": "general"
   },
-  "credits": [],
+  "credits": [
+    {
+      "paths": [
+        "assets/Fraunces-SemiBold.ttf",
+        "assets/Fraunces-OFL.txt"
+      ],
+      "license": "OFL-1.1",
+      "attribution": "Fraunces, by The Fraunces Project Authors",
+      "url": "https://github.com/undercasetype/Fraunces"
+    }
+  ],
   "default_locale": "en",
   "description": {
     "en": "What the media player plays, large and calm: the cover, the title and the artist, how far the track is, and the sound drawn in the colors of the cover. With nothing playing it stays dark and quiet.\n\nAllow the media player to show the track, and the audio to draw the sound.",
@@ -93,6 +103,7 @@
   "requires": {
     "engine": null,
     "features": [
+      "fonts2",
       "inputs.audio",
       "inputs.media",
       "media_info",
