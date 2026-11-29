@@ -54,20 +54,43 @@ QtObject {
         return "";
     }
 
-    function open(inputs) {
+    function chip(input) {
+        switch (input) {
+        case "pointer":
+            return App.tr("Pointer");
+        case "audio":
+            return App.tr("Sound");
+        case "clicks":
+            return App.tr("Clicks");
+        case "media":
+            return App.tr("Media playing");
+        case "media_network":
+            return App.tr("Media playing, with network");
+        case "audio_network":
+            return App.tr("Sound, with network");
+        }
+        return input;
+    }
+
+    function all(inputs) {
         const shown = inputs.shown ?? {};
+        const found = [];
         for (const output of Object.keys(shown).filter(name => !name.startsWith("preview:"))) {
             const s = shown[output];
             const list = (s.undecided ?? []).filter(input => asked.includes(input));
-            if (list.length > 0)
-                return {
+            if (list.length > 0 && !found.some(f => f.scene === s.scene && f.key === (s.key ?? "")))
+                found.push({
                     "output": output,
                     "scene": s.scene,
                     "key": s.key ?? "",
                     "name": s.title || s.scene,
                     "inputs": list
-                };
+                });
         }
-        return null;
+        return found;
+    }
+
+    function open(inputs) {
+        return all(inputs)[0] ?? null;
     }
 }

@@ -9,7 +9,7 @@ Column {
     property bool none: false
     property int stocked: -1
     property bool compact: false
-    property real room: 0 // the width of the content column: the lines wrap inside it
+    property real room: 0
     readonly property var screens: App.state.outputs ?? {}
     readonly property bool several: App.outputs.length > 1
     readonly property bool strip: several && !none && !compact
@@ -26,12 +26,8 @@ Column {
     readonly property alias controls: controls
     readonly property alias rotating: rotating
     readonly property alias tasks: tasks
-    readonly property string kindWord: ({
-            "scene": App.tr("Scene"),
-            "image": App.tr("Image"),
-            "video": App.tr("Video"),
-            "web": App.tr("Web page")
-        })[info.kind ?? ""] ?? ""
+    readonly property alias asks: asks
+    readonly property string kindWord: info.kind ? Labels.value(info.kind) : ""
 
     function choose(name) {
         if (page && page.target !== undefined)
@@ -135,17 +131,10 @@ Column {
         info: nowBlock.none ? ({}) : nowBlock.info
     }
 
-    Text {
+    NowEmpty {
         anchors.right: parent.right
-        topPadding: Look.e3
         visible: nowBlock.none
-        width: Math.min(implicitWidth, Look.coverFocus * 2)
-        wrapMode: Text.WordWrap
-        horizontalAlignment: Text.AlignRight
-        text: nowBlock.stocked > 0 ? App.tr("Choose one in your library to put it on your desktop.") : App.tr("Choose where to start: the first thing that enters your library becomes your wallpaper.")
-        font.family: Look.textFont
-        font.pixelSize: Look.tName
-        color: Look.mist
+        stocked: nowBlock.stocked
     }
 
     Item {
@@ -186,6 +175,15 @@ Column {
         screen: nowBlock.screen
         playlist: nowBlock.none ? null : nowBlock.playlist
         steering: nowBlock.page?.steersRotation === true
+    }
+
+    NowAsk {
+        id: asks
+
+        anchors.right: parent.right
+        topPadding: Look.e3
+        room: nowBlock.room
+        inputs: nowBlock.Window.window?.inputs ?? ({})
     }
 
     NowTask {

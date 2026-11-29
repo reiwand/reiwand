@@ -104,10 +104,6 @@ Kirigami.ApplicationWindow {
         host: root
     }
 
-    PermissionsAsk {
-        host: root
-    }
-
     StillAsk {
     }
 

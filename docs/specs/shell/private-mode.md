@@ -53,6 +53,9 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
   in the Library and in Lists, also Previous, Next and "Pause the list". The clock updates once a
   minute and only with the window visible. "Pause the list" stops the rotation and offers Resume in
   the notice; with the `resume` rule it returns to the same wallpaper.
+- If the wallpaper of a screen asks for permissions not answered yet: a row of its own, "“name” asks
+  for:" with chips and *Allow*, *Without this*, *Details* (see the permission question in
+  `library/see-all.md`).
 - Setting a wallpaper by hand on a screen that rotates warns "The rotation of "Evening" stopped
   because you set "Northern lights"." with Resume.
 - Jobs in progress ("Making the thumbnails: 9 of 12") with Cancel, and failed ones with their reason.

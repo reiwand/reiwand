@@ -53,11 +53,8 @@ QtObject {
         }) === null, "the grouped question opens for lights alone");
         const previews = { "preview:card-1": { "scene": "pond", "undecided": ["pointer", "audio"] }, "preview:7-1": { "scene": "pond", "undecided": ["clicks"] } };
         must(Permissions.open({ "shown": previews }) === null, "a preview asks for permissions as a screen would");
-        const question = make("PermissionsQuestion.qml", {
-            "scene": open.scene,
-            "key": open.key,
-            "name": open.name,
-            "inputs": open.inputs
+        const question = make("NowAskLine.qml", {
+            "ask": open
         });
         const all = question.allowed.join();
         const pick = question.rows.itemAt(1).pick;
@@ -66,9 +63,9 @@ QtObject {
         pick.toggle();
         pick.toggled();
         must(!pick.checked && !words.includes(pick.text), "a row of the grouped question turned off reads like one of its buttons: " + pick.text);
-        const found = [all, question.allowed.join(), question.left.join(), question.title, question.quiet, question.primary];
+        const found = [all, question.allowed.join(), question.leftOut.join(), question.title, question.quiet, question.primary];
         question.destroy();
-        must(found.join("|") === ["pointer,audio,clicks", "pointer,clicks", "audio", App.tr("“%1” asks for permission to use", "Pond"), App.tr("Without this"), App.tr("Allow")].join("|"), "the grouped question does not split what is allowed from what is left out: " + found.join("|"));
+        must(found.join("|") === ["pointer,audio,clicks", "pointer,clicks", "audio", App.tr("“%1” asks for:", "Pond"), App.tr("Without this"), App.tr("Allow")].join("|"), "the grouped question does not split what is allowed from what is left out: " + found.join("|"));
     }
 
     function checkStill() {

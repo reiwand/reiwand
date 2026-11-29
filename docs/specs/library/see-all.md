@@ -108,17 +108,19 @@ an empty item).
 ## Permission question
 
 When a screen shows a scene that asks for things the person has not yet answered (the `undecided`
-field of `GetInputs().shown`), the app asks a single question, ""name" asks for permission to use",
-with one line per thing (pointer, the computer's sound, clicks and taps, what plays, and what plays
-or the sound with network), its explanation and a switch on each, on from the start: on is allow
-and off is leave it out, without words that get confused with the buttons at the bottom. "Allow" at
-the bottom applies what was chosen and "Without this" leaves everything out, with `Inputs1.Decide`;
-the scene already works meanwhile without those permissions, and if something was left out a notice
-says where to change it. Network and lights are not asked here. A preview (the running cover, the
-preview window or the editor, `preview:` outputs) does not ask: the scene is seen without those
-permissions until it is set as the wallpaper on a screen. It is asked once per scene in each app
-session; what was answered is remembered in the service. The piece is `PermissionsQuestion` and other
-screens use it with `ask(scene, key, name, things)`.
+field of `GetInputs().shown`), the app asks in its own row of the "now" block at the top right of the
+title screens, under the line of the rotating list and alone on its line: ""name" asks for:" with the
+short name of each thing as a chip (pointer, sound, clicks, what plays, and what plays or the sound
+with network), and the group *Allow*, *Without this* and *Details*, right-aligned with the rest of the
+block; when the row is too narrow the buttons go under the words. With a thing that can reach the
+network the words turn amber: ""name" also asks to reach the network:". *Details* unfolds, in the
+same block, one line per thing with its explanation and a switch, on from the start (on is allow, off
+is leave it out). *Allow* applies what was chosen and *Without this* leaves everything out, with
+`Inputs1.Decide`; the scene already works meanwhile without those permissions, and if something was
+left out a notice says where to change it. Several screens get one row each (one per scene). Network
+alone and lights are not asked here. A preview (`preview:` outputs) does not ask. The row stays while
+the question is open and goes when it is answered or its wallpaper is no longer shown; it never takes
+the focus and never opens the tray. The pieces are `NowAsk` and `NowAskLine`.
 
 ## Still on its poster
 

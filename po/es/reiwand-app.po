@@ -4034,7 +4034,7 @@ msgstr "Imagen"
 msgid "On your desktop"
 msgstr "En tu escritorio"
 
-#: apps/reiwand-app/qml/Now.qml
+#: apps/reiwand-app/qml/NowEmpty.qml
 msgid "Choose one in your library to put it on your desktop."
 msgstr "Elige uno de tu biblioteca para ponerlo en tu escritorio."
 
@@ -5508,6 +5508,26 @@ msgstr ""
 #: apps/reiwand-app/qml/ScenePermissions.qml
 msgid "Confirm it in the desktop notification."
 msgstr "Confírmalo en la notificación del escritorio."
+
+#: apps/reiwand-app/qml/NowAskLine.qml
+msgid "“%1” asks for:"
+msgstr "«%1» pide:"
+
+#: apps/reiwand-app/qml/NowAskLine.qml
+msgid "“%1” also asks to reach the network:"
+msgstr "«%1» pide además salir a la red:"
+
+#: apps/reiwand-app/qml/facade/Permissions.qml
+msgid "Media playing"
+msgstr "Lo que suena"
+
+#: apps/reiwand-app/qml/facade/Permissions.qml
+msgid "Media playing, with network"
+msgstr "Lo que suena, con red"
+
+#: apps/reiwand-app/qml/facade/Permissions.qml
+msgid "Sound, with network"
+msgstr "Sonido, con red"
 
 #: apps/reiwand-app/qml/PermissionsQuestion.qml
 #: apps/reiwand-app/qml/SceneDailyCheck.qml

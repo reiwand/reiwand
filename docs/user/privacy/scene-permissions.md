@@ -19,8 +19,9 @@ Asking for a permission that is already granted asks nothing.
 When a scene that asks for them is applied without permission, from anywhere (the app, the tray, a
 list or `reiwand-ctl`):
 
-- the app and the tray ask once per scene what to allow, explaining what is captured and that
-  nothing is kept or sent (the tray never opens its panel by itself: its icon asks for attention, and the question is at the
+- the app asks in the "On your desktop" block at the top right, on a row of its own: what the
+  wallpaper asks for, *Allow*, *Without this* and *Details* with the explanation of each (nothing is
+  kept or sent); the tray asks too (the tray never opens its panel by itself: its icon asks for attention, and the question is at the
   foot of the panel when you open it, below everything else so nothing
   moves: one entry per wallpaper with the short names of what it asks for, *Allow*, *Not now* and
   *Details*, which shows the full explanation; several entries scroll on their own);
