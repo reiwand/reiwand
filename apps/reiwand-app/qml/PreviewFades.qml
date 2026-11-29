@@ -128,6 +128,8 @@ QtObject {
         function onFailureChanged() {
             if (fades.preview.failure === "")
                 return;
+            if (fades.applying)
+                fades.settle();
             fades.rest();
         }
 
