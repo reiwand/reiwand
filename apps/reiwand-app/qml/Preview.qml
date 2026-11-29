@@ -97,7 +97,7 @@ Window {
     }
 
     function choose(offset) {
-        if (!working)
+        if (!working || fades.applying)
             return;
         if (offset === 0)
             return fades.apply();
@@ -113,7 +113,7 @@ Window {
         rest();
         wheel += delta;
         const notches = Math.trunc(Math.abs(wheel) / PreviewLook.wheelStep);
-        if (notches === 0 || !working)
+        if (notches === 0 || !working || fades.applying)
             return;
         const steps = (wheel < 0 ? 1 : -1) * notches;
         wheel = 0;

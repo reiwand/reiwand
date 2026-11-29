@@ -83,14 +83,19 @@ QtObject {
         shown.failure = "";
         shown.take(calm);
         timing.since = Date.now();
+        const applied = shown.log.filter(line => line.startsWith("BrowseApply")).length;
         shown.press(Qt.Key_Return);
         shown.warm.round++;
         if (shown.closing)
             return timing.fail("Enter closed the window before the service answered");
+        shown.press(Qt.Key_Return);
+        shown.press(Qt.Key_Right);
+        if (shown.log.filter(line => line.startsWith("BrowseApply")).length !== applied + 1 || shown.log.slice(-1)[0].startsWith("Browse "))
+            return timing.fail("Enter or an arrow while Apply waits sent more: " + shown.log.slice(-2));
         if (refused)
             shown.fail(new Error("refused"));
         else
-            shown.heard("DP-1", calm);
+            shown.heard("DP-1", Object.assign({}, calm));
     }
 
     function cancelled() {
