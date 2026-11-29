@@ -7,6 +7,11 @@ SmallPanel {
 
     required property var page
 
+    function start(from) {
+        opener = from;
+        open();
+    }
+
     title: App.tr("New playlist")
     text: App.tr("Leave the search empty to choose its wallpapers by hand.")
     quiet: App.tr("Cancel")

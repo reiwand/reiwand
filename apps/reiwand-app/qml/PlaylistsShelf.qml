@@ -93,11 +93,13 @@ FocusScope {
         }
 
         QQC2.Button {
+            id: newList
+
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             icon.name: "plus"
             text: App.tr("New playlist…")
-            onClicked: shelf.page.creator.open()
+            onClicked: shelf.page.creator.start(newList)
         }
     }
 
@@ -179,10 +181,12 @@ FocusScope {
             }
 
             QQC2.Button {
+                id: firstList
+
                 flat: true
                 anchors.verticalCenter: parent.verticalCenter
                 text: App.tr("New playlist…")
-                onClicked: shelf.page.creator.open()
+                onClicked: shelf.page.creator.start(firstList)
             }
         }
     }
