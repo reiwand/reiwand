@@ -77,7 +77,7 @@ Timer {
                     "output": "DP-1",
                     "active": false,
                     "ended": "expired"
-                }), () => shown.warm.resting && !shown.visible], [() => shown.heard("DP-1", calm), () => !shown.warm.resting && shown.visible && shown.live && shown.candidate.title === "Waves"]]
+                }), () => shown.warm.resting && !shown.visible], [() => shown.heard("DP-1", calm), () => !shown.warm.resting && shown.visible && shown.live && shown.candidate.title === "Waves"], [() => shown.warm.rest(), () => shown.warm.resting && !shown.visible && shown.visibility === Window.Hidden || check.finish("the window woken from rest stays on screen and in the task bar after it closes: " + shown.visibility)], [() => shown.heard("DP-1", calm), () => shown.visibility === Window.FullScreen && shown.live]]
 
     function start() {
         host.waiting++;

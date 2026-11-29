@@ -134,7 +134,6 @@ Window {
         return true;
     }
 
-    visible: false
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     title: App.tr("Change wallpaper")

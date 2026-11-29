@@ -11,7 +11,7 @@ QtObject {
     function rest() {
         resting = true;
         round++;
-        preview.visible = false;
+        preview.visibility = Window.Hidden;
         preview.session = ({});
         preview.began = false;
         preview.failure = "";
@@ -29,10 +29,9 @@ QtObject {
         const found = Qt.application.screens.find(s => s.name === preview.output);
         if (found)
             preview.screen = found;
-        preview.visible = true;
+        preview.visibility = Window.FullScreen;
         if (found)
             preview.screen = found;
-        preview.visibility = Window.FullScreen;
     }
 
     function show() {
