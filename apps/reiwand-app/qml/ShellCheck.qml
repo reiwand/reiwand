@@ -131,6 +131,10 @@ QtObject {
             fail("a notice does not reach the notice place");
         shell.notices.hide();
         shell.workFrame.backButton.clicked();
+        if (host.current !== -1 || shell.notices.text !== App.tr("Going back to %1…", App.tr("Library")))
+            fail("the way back does not say at once that it is going back: " + host.current + " " + shell.notices.text);
+        host.leaving.stop();
+        host.leaving.triggered();
         if (host.current !== 0)
             fail("the way back opened page " + host.current);
     }

@@ -1,7 +1,9 @@
 # Create page
 
 It is where an author starts: a new project, a recent one, a copy of an installed wallpaper or a
-folder. It uses the title skeleton; the editor opens as always, with `host.work`.
+folder. It uses the title skeleton; the editor opens as always, with `host.work`. The way back ("< Create", `host.leave`) says "Going
+back to Create…" at once, hides the editor and then shows the page, so the click is answered before the
+editor is taken down (a real editor takes about a second to leave in a debug build).
 
 ## What it shows
 

@@ -23035,3 +23035,7 @@ msgstr "Silenciar la vista previa"
 #: apps/reiwand-app/qml/SceneCanvasBar.qml
 msgid "Hear the sound of the scene"
 msgstr "Oír el sonido de la escena"
+
+#: apps/reiwand-app/qml/MainLeave.qml
+msgid "Going back to %1…"
+msgstr "Volviendo a %1…"
