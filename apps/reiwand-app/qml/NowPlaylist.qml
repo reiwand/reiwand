@@ -6,15 +6,18 @@ Row {
 
     required property string screen
     required property var playlist
+    // Previous, Next and Pause only where lists are chosen and steered: the library and the lists.
+    property bool steering: false
     property real now: Date.now() / 1000
     readonly property real remaining: playlist && playlist.next_at ? playlist.next_at - now : -1
 
     function when() {
+        // It says what it is: the list that rotates the wallpapers on the desktop.
         if (remaining < 0)
-            return App.tr("List “%1”", playlist ? playlist.name : "");
+            return App.tr("Rotating on your desktop: the list “%1”", playlist ? playlist.name : "");
         const minutes = Math.max(1, Math.ceil(remaining / 60));
         const span = minutes < 90 ? App.tr("%1 min", minutes) : App.tr("%1 h", Math.round(minutes / 60));
-        return App.tr("List “%1” · changes in %2", playlist.name, span);
+        return App.tr("Rotating on your desktop: the list “%1” · next in %2", playlist.name, span);
     }
 
     function stop() {
@@ -36,6 +39,7 @@ Row {
     }
 
     ControlButtons {
+        visible: line.steering
         label: App.tr("The list that rotates")
 
         ControlButton {

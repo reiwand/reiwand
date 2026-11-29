@@ -30,19 +30,27 @@ QtObject {
             }
         });
         const text = line.when();
+        const buttons = () => CheckKit.find(line, item => item.label === App.tr("The list that rotates"));
+        const away = buttons()?.visible;
+        line.steering = true;
+        const here = buttons()?.visible;
         line.destroy();
-        must(text === App.tr("List “%1” · changes in %2", "Sea", App.tr("%1 min", 7)), "the rotating line does not say when the list changes: " + text);
+        must(text === App.tr("Rotating on your desktop: the list “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the rotating line does not say what it is and when it changes: " + text);
+        must(away === false && here === true, "Previous, Next and Pause show outside the library and the lists, or not in them: " + away + " " + here);
     }
 
     function ordering() {
         const list = page.editor.list;
-        page.editor.items = [{
+        page.editor.items = [
+            {
                 "uid": "a",
                 "title": "A"
-            }, {
+            },
+            {
                 "uid": "b",
                 "title": "B"
-            }];
+            }
+        ];
         must(list.movable && list.otherText !== "" && list.addText !== "", "a manual playlist cannot be ordered or filled at level one");
         let moved = [];
         const seen = (from, to) => moved = [from, to];

@@ -23,6 +23,8 @@ Kirigami.Page {
     readonly property string skeleton: opened !== "" ? "options" : ""
     readonly property bool full: all && opened === ""
     readonly property bool tellsService: opened === "" && state.failed
+    // The header steers the list that rotates on the desktop from here.
+    readonly property bool steersRotation: true
     readonly property real bandLow: opened !== "" ? 0 : state.alone ? state.low : all ? 0 : bar.height + Look.e4 + covers.implicitHeight
     readonly property real bandHigh: bandLow
     readonly property real bandFrom: state.alone ? lower.y : lower.y + bar.y

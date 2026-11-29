@@ -4091,8 +4091,8 @@ msgid "Still at its poster"
 msgstr "Quieta en su póster"
 
 #: apps/reiwand-app/qml/NowPlaylist.qml
-msgid "List “%1”"
-msgstr "Lista «%1»"
+msgid "Rotating on your desktop: the list “%1”"
+msgstr "Rotando en tu escritorio: la lista «%1»"
 
 #: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/PlaylistsCheck.qml
 msgid "%1 min"
@@ -4103,8 +4103,8 @@ msgid "%1 h"
 msgstr "%1 h"
 
 #: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/PlaylistsCheck.qml
-msgid "List “%1” · changes in %2"
-msgstr "Lista «%1» · cambia en %2"
+msgid "Rotating on your desktop: the list “%1” · next in %2"
+msgstr "Rotando en tu escritorio: la lista «%1» · el próximo en %2"
 
 #: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/PlaylistEditor.qml
 msgid "The rotation of “%1” stopped."

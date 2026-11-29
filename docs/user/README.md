@@ -41,7 +41,8 @@ in the Library and use "Rotate these every…". "Start" turns it on.
 ## Pausing
 
 At the top right, the pause button stops the wallpaper and resumes it. If the screen is rotating a
-list, "Pause the list" stops only the changing. In Settings › Screens, the "Pause" row decides
+list, the line under it says which ("Rotating on your desktop: the list …" and when the next
+wallpaper comes), and in the library and in Lists "Pause the list" stops only the changing. In Settings › Screens, the "Pause" row decides
 whether the wallpaper stops by itself when a full-screen window covers it, on battery or with the
 screen locked.
 

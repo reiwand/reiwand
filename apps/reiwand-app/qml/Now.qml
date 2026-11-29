@@ -183,6 +183,7 @@ Column {
         topPadding: Look.e3
         screen: nowBlock.screen
         playlist: nowBlock.none ? null : nowBlock.playlist
+        steering: nowBlock.page?.steersRotation === true
     }
 
     NowTask {
