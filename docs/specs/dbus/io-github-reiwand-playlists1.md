@@ -30,6 +30,20 @@ daemon and needs no client:
 - Adding, removing or reordering items, or a scan, never changes the item shown; if that item
   is gone, the item at its position is shown. Shuffled playlists never repeat an item within a
   cycle.
+- A playlist is made of 1 to 8 sources, each with a weight from 1 to 10: `provider` (the photos
+  of one provider, by its id), `library` (a search, as in `Library1.Search`), `folder` (the
+  pictures and videos inside an absolute folder path, followed as it changes) and `hand` (the
+  items chosen one by one; at most one such source). With two or more sources holding playable
+  items, the turns go to them in proportion to their weights, spread evenly (weights 3 and 1:
+  three turns of the first in every four). Each source walks its own items, in order or shuffled
+  as `order` says, and shows all of them before it repeats one. A source with nothing playable
+  gives its turns to the others. `Previous` retraces the same turns. A playlist whose sources
+  were never set is one source: its search (`library`), or its chosen items (`hand`).
+- The sources are kept beside the playlist, in a table of their own that appears the first time
+  sources are set; the library keeps its schema version and Reiwand 1.1 still opens it. A build
+  of 1.1 shows a playlist of one search as that search and any other playlist as its items chosen
+  by hand (none when it has no `hand` source). A search set on it from such a build wins: the
+  playlist is that search again.
 - While an output is not active (paused, covered, locked or paused on battery) its playlist does
   not switch unless `advance_while_paused` is set; when it becomes active and a switch is
   overdue, it switches once. Disconnected outputs do not switch either, and switch once when

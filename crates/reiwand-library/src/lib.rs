@@ -19,6 +19,7 @@ mod rotation;
 mod rules;
 mod scan;
 mod settings;
+mod sources;
 mod tags;
 mod timing;
 mod variants;
@@ -35,6 +36,7 @@ pub use resolve::Resolved;
 pub use rotation::{Rotation, Used};
 pub use rules::Rules;
 pub use scan::{ScanReport, Source};
+pub use sources::{MAX_SOURCES, MAX_WEIGHT, PlaylistSource, SourceKind};
 pub use timing::{Turn, rotate};
 
 use rusqlite::Connection;

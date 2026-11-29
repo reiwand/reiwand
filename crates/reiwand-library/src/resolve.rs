@@ -2,7 +2,7 @@ use crate::db::{ensure, rows};
 use crate::query::{Term, compile, terms};
 use crate::{Error, Item, Kind, Library, PlaylistInfo, Result};
 use reiwand_core::message::said;
-use reiwand_schedule::Playlist;
+use reiwand_schedule::{Playlist, Share};
 use std::collections::HashSet;
 use std::fs;
 use std::path::Path;
@@ -32,13 +32,20 @@ impl Library {
                 && !exclude.contains(&item.uid)
                 && !(skip_videos && video(item))
         };
-        let items = self.playlist_items(&uid, now)?.into_iter().filter(playable);
-        let (items, uids) = items.map(|item| (item.path, item.uid)).unzip();
+        let (mut items, mut uids, mut shares) = (Vec::new(), Vec::new(), Vec::new());
+        for (source, found) in self.playlist_parts(&uid, now)? {
+            let before = items.len();
+            for item in found.into_iter().filter(playable) {
+                items.push(item.path);
+                uids.push(item.uid);
+            }
+            shares.push(Share { len: items.len() - before, weight: source.weight });
+        }
+        if shares.len() < 2 {
+            shares.clear();
+        }
         let (order, interval, per_output) = (rules.order, rules.interval, !rules.synced);
-        Ok(Resolved {
-            playlist: Playlist { id: uid, items, order, interval, per_output, shares: Vec::new() },
-            uids,
-        })
+        Ok(Resolved { playlist: Playlist { id: uid, items, order, interval, per_output, shares }, uids })
     }
 
     pub fn resolve_item(&self, reference: &str) -> Result<String> {
