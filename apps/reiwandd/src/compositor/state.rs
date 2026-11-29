@@ -15,6 +15,9 @@ use std::time::Instant;
 
 mod configure;
 mod handle;
+mod watch;
+
+use watch::{Beat, Step};
 
 pub(super) struct State {
     pub(super) renderer: &'static Renderer,
@@ -36,6 +39,7 @@ pub(super) struct State {
     pictures: Pictures,
     settling: Vec<mpsc::Sender<()>>,
     scripts: super::scripts::Scripts,
+    beat: Beat,
 }
 
 impl State {
@@ -71,10 +75,18 @@ impl State {
             pictures: Pictures::default(),
             settling: Vec::new(),
             scripts: Default::default(),
+            beat: Beat::new(),
         }
     }
 
     pub(super) fn run(&mut self, rx: &mpsc::Receiver<Command>) {
+        let limit = watch::limit(self.renderer.gpu_timeout());
+        let stuck = |held: std::time::Duration, step| {
+            let held = held.as_secs();
+            crate::fatal(&format!("the render thread has been stuck in {step} for {held} s"))
+        };
+        watch::watch(&self.beat, limit, stuck)
+            .unwrap_or_else(|e| tracing::warn!("cannot watch the render thread: {e}"));
         self.serve(rx);
         self.pages.clear();
         super::pages::settle();
@@ -82,6 +94,7 @@ impl State {
 
     fn serve(&mut self, rx: &mpsc::Receiver<Command>) {
         loop {
+            self.beat.idle();
             let first = match self.next_deadline() {
                 Some(deadline) => match rx.recv_timeout(deadline.saturating_duration_since(Instant::now())) {
                     Err(mpsc::RecvTimeoutError::Disconnected) => return,
@@ -92,6 +105,8 @@ impl State {
                     Err(_) => return,
                 },
             };
+            self.beat.busy();
+            self.beat.at(Step::Commands);
             let batch: Vec<Command> =
                 first.into_iter().chain(std::iter::from_fn(|| rx.try_recv().ok())).collect();
             let later = |i: usize, name: &String| {
@@ -108,9 +123,12 @@ impl State {
                 }
             }
             self.want_lights();
+            self.beat.at(Step::Players);
             self.sync_players();
             self.feed_inputs();
+            self.beat.at(Step::Frames);
             self.take_video_frames();
+            self.beat.at(Step::Pages);
             self.sync_pages();
             self.feed_pages();
             self.take_page_frames();
@@ -118,7 +136,9 @@ impl State {
             self.check_starvation();
             self.move_reliefs();
             self.feel(Instant::now());
+            self.beat.at(Step::Drawing);
             self.render_due();
+            self.beat.at(Step::Sounds);
             self.sync_sounds();
             self.publish_status();
             self.settling.drain(..).for_each(|done| {
