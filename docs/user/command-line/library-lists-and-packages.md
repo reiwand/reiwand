@@ -27,6 +27,20 @@ reiwand-ctl playlist start Sea && reiwand-ctl next    # rotate a list and advanc
 reiwand-ctl profile save Desktop                   # save what each screen shows
 ```
 
+A list can mix up to 8 sources, each with a weight from 1 to 10 that gives it its share of the
+turns: the photos of a provider, a search of the library, a folder, and the items you add by hand.
+Each source shows all its items before repeating one. A source with nothing to show gives its
+turns to the others.
+
+```sh
+reiwand-ctl playlist new Mornings                  # a list of items added by hand
+reiwand-ctl playlist source add Mornings provider unsplash --weight 3
+reiwand-ctl playlist source add Mornings library 'tag:sky -kind:video'
+reiwand-ctl playlist source rm Mornings 0          # remove the items-by-hand source (position 0)
+reiwand-ctl playlist source ls Mornings            # each source: kind, weight, items, value
+reiwand-ctl playlist source set Mornings 0 --weight 4   # source set changes --value or --weight; source move reorders
+```
+
 ## Providers, repositories and accounts
 
 ```sh

@@ -18,7 +18,12 @@ pub fn rules(rules: &Rules) -> Vec<(&'static str, String)> {
 
 pub fn playlists(reply: PlaylistsReply) -> String {
     let rows = reply.playlists.into_iter().map(|p| {
-        let kind = if p.query.is_some() { "smart" } else { "manual" }.into();
+        let kind = match (p.sources.len(), p.query.is_some()) {
+            (2.., _) => "mixed",
+            (_, true) => "smart",
+            _ => "manual",
+        }
+        .into();
         let (count, order) = (p.count.to_string(), text(&p.rules.order));
         vec![short(&p.uid), p.name, kind, count, order, p.rules.interval, list(&p.outputs)]
     });

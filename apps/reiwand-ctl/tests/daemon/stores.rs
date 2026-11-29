@@ -8,8 +8,13 @@ impl Playlists {
         self.0.push(format!("Get {playlist} {offset} {limit}"));
         let rules = json!({"order": "sequential", "interval": "30m", "at": [], "days": [], "synced": false,
             "resume": true, "advance_while_paused": false, "skip_videos_on_battery": false, "transition_ms": null});
+        let source = |kind: &str, value: &str, weight: u32, count: u32| json!({"kind": kind, "value": value, "weight": weight, "count": count});
+        let sources = match playlist.as_str() {
+            "Mixed" => json!([source("library", "tag:sea", 3, 100), source("hand", "", 1, 500)]),
+            _ => json!([source("hand", "", 1, 600)]),
+        };
         let info = json!({"uid": UIDS[4], "name": playlist, "query": null, "rules": rules, "count": 600,
-            "outputs": []});
+            "outputs": [], "sources": sources});
         let item = |i: u32| {
             json!({"uid": UIDS[i as usize % 5], "kind": "image", "title": "Sea", "width": null, "height": null,
             "duration_ms": null, "color": null, "tags": [], "rating": 0, "favorite": false, "missing": false,
@@ -22,6 +27,15 @@ impl Playlists {
 
     fn remove_entries(&self, playlist: String, indexes: Vec<u32>, expected: Vec<String>) {
         self.0.push(format!("RemoveEntries {playlist} {indexes:?} {expected:?}"));
+    }
+
+    fn add_source(&self, playlist: String, kind: String, value: String, weight: u32) -> u32 {
+        self.0.push(format!("AddSource {playlist} {kind} {value} {weight}"));
+        2
+    }
+
+    fn set_source(&self, playlist: String, index: u32, value: String, weight: u32) {
+        self.0.push(format!("SetSource {playlist} {index} {value} {weight}"));
     }
 }
 

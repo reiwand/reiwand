@@ -76,6 +76,27 @@ async fn playlist_rows_far_apart_are_read_before_removal() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+async fn the_entries_of_a_mixed_playlist_start_after_the_sources_before_its_hand_source() {
+    let bus = Bus::start().await;
+    let (code, _, err) = bus.ctl(&["playlist", "remove-at", "Mixed", "3"]);
+    assert_eq!(code, 0, "{err}");
+    assert!(bus.log.has("Get Mixed 103 500"), "the hand entries were read from the start of the list");
+    assert!(bus.log.has(&format!("RemoveEntries Mixed [3] {:?}", [UIDS[3]])));
+    let (code, out, err) =
+        bus.ctl(&["playlist", "source", "add", "Mixed", "provider", "unsplash", "--weight", "3"]);
+    assert_eq!((code, out.as_str()), (0, "2\n"), "{err}");
+    assert!(bus.log.has("AddSource Mixed provider unsplash 3"));
+    let (code, _, err) = bus.ctl(&["playlist", "source", "set", "Mixed", "0", "--weight", "5"]);
+    assert_eq!(code, 0, "{err}");
+    assert!(bus.log.has("SetSource Mixed 0 tag:sea 5"), "the value left out did not stay");
+    let (code, out, _) = bus.ctl(&["playlist", "source", "ls", "Mixed"]);
+    assert_eq!(code, 0);
+    assert!(out.contains("library") && out.contains("tag:sea") && out.contains("100"), "{out}");
+    let (code, _, err) = bus.ctl(&["playlist", "source", "set", "Mixed", "7", "--weight", "2"]);
+    assert_eq!((code, err.as_str()), (2, "Error: the playlist has no source 7\n"));
+}
+
+#[tokio::test(flavor = "multi_thread")]
 async fn an_upgrade_tries_every_repository_before_failing_on_stale_ones() {
     let bus = Bus::start().await;
     let (code, out, _) = bus.ctl(&["pkg", "upgrade"]);

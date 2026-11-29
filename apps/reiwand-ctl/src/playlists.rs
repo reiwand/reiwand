@@ -3,12 +3,14 @@ use clap::Subcommand;
 
 mod act;
 mod shown;
+mod sources;
 
 pub use act::run;
 pub use shown::history;
 pub use shown::page;
 pub use shown::playlists;
 pub use shown::rules;
+pub use sources::{Sourcing, said as source_said, sources};
 
 const PL: &str = "Playlist uid or name";
 const FOLDER: &str = "Add every picture and video inside this folder and its subfolders";
@@ -114,6 +116,8 @@ pub enum Playlist {
         #[arg(help = "Position it moves to, from 0")]
         to: u32,
     },
+    #[command(subcommand, about = "List, add, change, remove or move the sources of a playlist")]
+    Source(Sourcing),
     #[command(about = "Print the rotation rules, one rule, or change a rule")]
     Rule {
         #[arg(value_name = "PL", help = PL)]

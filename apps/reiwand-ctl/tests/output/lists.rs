@@ -2,15 +2,26 @@ use super::*;
 
 #[test]
 fn playlists_show_their_rules_and_numbered_entries() {
+    let source = |kind: &str, value: &str, weight: u32, count: u32| json!({"kind": kind, "value": value, "weight": weight, "count": count});
     let manual = json!({"uid": "01J9Z0X9Z6Q7X4F3K5E1V0L001", "name": "Mornings", "query": null, "rules": rules(),
-        "count": 2, "outputs": ["DP-1"]});
+        "count": 2, "outputs": ["DP-1"], "sources": [source("hand", "", 1, 2)]});
     let smart = json!({"uid": "01J9Z0X9Z6Q7X4F3K5E1V0L002", "name": "Sea", "query": "tag:sea", "rules": rules(),
-        "count": 40, "outputs": []});
+        "count": 40, "outputs": [], "sources": [source("library", "tag:sea", 1, 40)]});
+    let mixed = json!({"uid": "01J9Z0X9Z6Q7X4F3K5E1V0L003", "name": "Mix", "query": null, "rules": rules(),
+        "count": 277, "outputs": [], "sources": [source("provider", "unsplash", 3, 240), source("library", "tag:sky", 1, 37)]});
     assert_eq!(
-        playlists::playlists(parse(&reply(json!({"playlists": [manual, smart]}))).unwrap()),
+        playlists::playlists(parse(&reply(json!({"playlists": [manual, smart, mixed.clone()]}))).unwrap()),
         "PLAYLIST  NAME      TYPE    COUNT  ORDER    INTERVAL  OUTPUTS\n\
          E1V0L001  Mornings  manual  2      shuffle  30m       DP-1\n\
-         E1V0L002  Sea       smart   40     shuffle  30m\n"
+         E1V0L002  Sea       smart   40     shuffle  30m\n\
+         E1V0L003  Mix       mixed   277    shuffle  30m\n"
+    );
+    let page = reply(json!({"playlist": mixed, "total": 277, "offset": 0, "items": []}));
+    assert_eq!(
+        playlists::sources(parse(&page).unwrap()),
+        "#  KIND      WEIGHT  COUNT  VALUE\n\
+         0  provider  3       240    unsplash\n\
+         1  library   1       37     tag:sky\n"
     );
     let items = [summary("01J9Z0X9Z6Q7X4F3K5E1V0R1AB", "Harbour")];
     let page = reply(json!({"playlist": manual, "total": 2, "offset": 1, "items": items}));

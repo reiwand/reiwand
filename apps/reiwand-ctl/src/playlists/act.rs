@@ -45,10 +45,10 @@ pub async fn run(client: &Client, command: Playlist) -> Result<()> {
             pl.remove_items(&playlist, &strs(&resolve(client, &items).await?)).await?
         }
         Playlist::RemoveAt { playlist, indexes } => {
-            let mut uids = BTreeMap::new();
+            let (mut uids, first) = (BTreeMap::new(), super::sources::hand_offset(client, &playlist).await?);
             for &index in indexes.iter().collect::<BTreeSet<_>>() {
                 if !uids.contains_key(&index) {
-                    let page: PlaylistPage = parse(&pl.get(&playlist, index, 500).await?)?;
+                    let page: PlaylistPage = parse(&pl.get(&playlist, first + index, 500).await?)?;
                     uids.extend((index..).zip(page.items.into_iter().map(|item| item.uid)));
                 }
             }
@@ -59,7 +59,8 @@ pub async fn run(client: &Client, command: Playlist) -> Result<()> {
             pl.remove_entries(&playlist, &indexes, &expected.collect::<Result<Vec<_>>>()?).await?
         }
         Playlist::Move { playlist, from, to } => {
-            let page: PlaylistPage = parse(&pl.get(&playlist, from, 1).await?)?;
+            let first = super::sources::hand_offset(client, &playlist).await?;
+            let page: PlaylistPage = parse(&pl.get(&playlist, first + from, 1).await?)?;
             let expected = page
                 .items
                 .first()
@@ -77,6 +78,7 @@ pub async fn run(client: &Client, command: Playlist) -> Result<()> {
             };
             print!("{text}")
         }
+        Playlist::Source(command) => super::sources::run(client, command).await?,
         Playlist::Start { playlist, out } => {
             crate::inputs::asking(client, &out.output, pl.start(&playlist, &out.output)).await?
         }

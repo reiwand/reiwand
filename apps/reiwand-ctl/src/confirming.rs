@@ -44,6 +44,7 @@ fn lists(command: &Playlist) -> Option<String> {
             fill(told("playlist %1 now follows the query %2"), &[playlist, query])
         }
         Playlist::Rm { playlist } => fill(told("playlist %1 deleted"), &[playlist]),
+        Playlist::Source(command) => return crate::playlists::source_said(command),
         Playlist::Add { playlist, items, folder: None, .. } => {
             fill(told("%1 items added to playlist %2"), &[&count(items), playlist])
         }

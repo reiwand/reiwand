@@ -35,6 +35,9 @@ impl Daemon {
 
     pub fn set_query(&self, key: &str, query: &str) -> Result<()> {
         self.edit_playlist(key, |lib, info| {
+            if info.sources.len() > 1 {
+                return Err(invalid("this playlist has several sources: change them one by one"));
+            }
             lib.update_playlist(&PlaylistInfo { query: normalized(lib, query)?, ..info })?;
             Ok(Vec::new())
         })

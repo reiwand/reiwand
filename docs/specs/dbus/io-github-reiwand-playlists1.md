@@ -70,6 +70,12 @@ A `PlaylistPage`: the playlist and a page of its items. Manual playlists list th
 stored order (missing items included); smart playlists list the current result of their query.
 The item at `items[i]` is entry `offset + i`. `limit` is `0..=500`.
 
+`Playlist.sources` lists the sources in their order, each with its `kind`, `value` (the provider
+id, the search, the folder path, `""` for `hand`), `weight` and `count` (its items, playable or
+not); `count` of the playlist is their sum. A playlist of several sources lists the items of each
+source in turn, in source order; the entries of its `hand` source, which `RemoveEntries` and
+`MoveItem` number from 0, start after the items of the sources before it.
+
 ## `Create(s name, s query) → (s uid)`
 
 Creates a manual playlist (`query = ""`) or a smart one. The query is validated and normalized
@@ -126,6 +132,31 @@ otherwise nothing changes and `Conflict` is returned.
 ## `MoveItem(s playlist, u from, u to, s expected)`
 
 Moves the entry at `from` to `to` when the entry at `from` is `expected`; otherwise `Conflict`.
+
+## `AddSource(s playlist, s kind, s value, u weight) → (u index)`
+
+Adds a source at the end and returns its position. `kind` is `provider` (`value` names a provider
+set up in `Providers1`), `library` (`value` is a search, normalized as in `Library1.Search`),
+`folder` (an absolute local path; a folder the library does not cover yet becomes a source and is
+scanned first, as in `AddFolder`) or `hand` (`value` empty; at most one). `weight` is `1..=10`. A
+playlist has at most 8 sources. `InvalidArgs` names what is wrong.
+
+## `SetSource(s playlist, u index, s value, u weight)`
+
+Changes the value and the weight of the source at `index`, with the checks of `AddSource`; its
+kind stays.
+
+## `RemoveSource(s playlist, u index)`
+
+Removes the source at `index`; the last source cannot be removed. The entries of a removed `hand`
+source stay stored and come back with a new `hand` source.
+
+## `MoveSource(s playlist, u from, u to)`
+
+Moves the source at `from` to `to`.
+
+`AddItems`, `RemoveItems`, `RemoveEntries` and `MoveItem` need a `hand` source (`InvalidArgs`
+otherwise); `SetQuery` is `InvalidArgs` for a playlist of several sources.
 
 ## `SetRule(s playlist, s key, s value)`
 

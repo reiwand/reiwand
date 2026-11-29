@@ -31,7 +31,7 @@ fn taken(names: &[String], name: &str) -> String {
 }
 
 impl Daemon {
-    fn folder_known(self: &Arc<Self>, path: &str) -> Result<PathBuf> {
+    pub(crate) fn folder_known(self: &Arc<Self>, path: &str) -> Result<PathBuf> {
         let given = local(path)?;
         let dir = std::fs::canonicalize(&given).ok().filter(|dir| dir.is_dir());
         let dir = dir.ok_or_else(|| invalid(format!("{path} is not an existing folder")))?;

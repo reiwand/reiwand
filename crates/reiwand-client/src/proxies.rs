@@ -68,6 +68,10 @@ pub trait Playlists1 {
     fn remove_entries(&self, playlist: &str, indexes: &[u32], expected: &[&str]) -> Result<()>;
     fn move_item(&self, playlist: &str, from: u32, to: u32, expected: &str) -> Result<()>;
     fn set_rule(&self, playlist: &str, key: &str, value: &str) -> Result<()>;
+    fn add_source(&self, playlist: &str, kind: &str, value: &str, weight: u32) -> Result<u32>;
+    fn set_source(&self, playlist: &str, index: u32, value: &str, weight: u32) -> Result<()>;
+    fn remove_source(&self, playlist: &str, index: u32) -> Result<()>;
+    fn move_source(&self, playlist: &str, from: u32, to: u32) -> Result<()>;
     fn add_folder(&self, playlist: &str, path: &str, follow: bool) -> Result<u32>;
     fn rotate(
         &self,

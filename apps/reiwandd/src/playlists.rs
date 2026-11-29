@@ -4,12 +4,13 @@ use crate::items::{merged, reply};
 use crate::jobs::now;
 use crate::rotation::seed;
 use reiwand_core::model::{MODEL, Playlist, PlaylistPage, PlaylistsReply};
-use reiwand_library::{Library, PlaylistInfo, Rules};
+use reiwand_library::{Library, PlaylistInfo, PlaylistSource, Rules};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 
 mod edit;
 mod rules;
+mod sources;
 
 const MAX_PAGE: u32 = 500;
 const FLAGS: [&str; 4] = ["synced", "resume", "advance_while_paused", "skip_videos_on_battery"];
@@ -19,13 +20,24 @@ fn normalized(lib: &Library, query: &str) -> Result<Option<String>> {
     Ok((!query.is_empty()).then(|| lib.normalize_query(query, seed() % 2_147_483_646 + 1)).transpose()?)
 }
 
+fn counted(lib: &Library, info: &PlaylistInfo) -> Result<(u32, Vec<Value>)> {
+    let entry = |s: &PlaylistSource, count: u32| json!({"kind": s.kind, "value": s.value, "weight": s.weight, "count": count});
+    if let [one] = info.sources.as_slice() {
+        let count = match &info.query {
+            Some(query) => lib.count(query, now())?,
+            None => lib.playlist_items(&info.uid, now())?.len() as u32,
+        };
+        return Ok((count, vec![entry(one, count)]));
+    }
+    let parts = lib.playlist_parts(&info.uid, now())?;
+    let sources = parts.iter().map(|(s, items)| entry(s, items.len() as u32)).collect();
+    Ok((parts.iter().map(|(_, items)| items.len() as u32).sum(), sources))
+}
+
 fn model(lib: &Library, info: PlaylistInfo, showing: &HashMap<String, Vec<String>>) -> Result<Playlist> {
-    let count = match &info.query {
-        Some(query) => lib.count(query, now())?,
-        None => lib.playlist_items(&info.uid, now())?.len() as u32,
-    };
+    let (count, sources) = counted(lib, &info)?;
     let outputs = showing.get(&info.uid).cloned().unwrap_or_default();
-    merged(info, json!({"count": count, "outputs": outputs}))
+    merged(info, json!({"count": count, "outputs": outputs, "sources": sources}))
 }
 
 pub fn set_rule(rules: &Rules, key: &str, value: &str) -> Result<Rules> {

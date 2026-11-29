@@ -11,7 +11,12 @@ struct Rules {
     resume: bool, advance_while_paused: bool, skip_videos_on_battery: bool,
     transition_ms: Option<u32>,
 }
-struct Playlist { uid: Uid, name: String, query: Option<String>, rules: Rules, count: u32, outputs: Vec<String> }
+struct Playlist {
+    uid: Uid, name: String, query: Option<String>, rules: Rules, count: u32, outputs: Vec<String>,
+    sources: Vec<PlaylistSource>,
+}
+enum SourceKind { Provider, Library, Folder, Hand }
+struct PlaylistSource { kind: SourceKind, value: String, weight: u32, count: u32 }
 struct PlaylistsReply { model: u32, serial: u64, playlists: Vec<Playlist> }
 struct PlaylistPage {
     model: u32, serial: u64, playlist: Playlist, total: u32, offset: u32, items: Vec<ItemSummary>, away: Vec<Away>,

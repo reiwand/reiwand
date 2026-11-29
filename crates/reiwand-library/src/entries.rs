@@ -1,4 +1,5 @@
 use crate::db::{ensure, item_ids, row_id, rows};
+use crate::sources::{self, SourceKind};
 use crate::{Error, Library, Result};
 use rusqlite::{Connection, params};
 
@@ -83,11 +84,15 @@ impl Library {
     ) -> Result<()> {
         let tx = self.db.transaction()?;
         let id = row_id(&tx, "playlist", key)?;
-        let sql = "SELECT query IS NOT NULL FROM playlists WHERE id = ?1";
-        let smart: bool = tx.query_row(sql, [id], |r| r.get(0))?;
+        let query: Option<String> =
+            tx.query_row("SELECT query FROM playlists WHERE id = ?1", [id], |r| r.get(0))?;
         let smart_error =
             || Error::Invalid("playlist", format!("{key:?} is smart, its items come from its query"));
-        ensure(!smart, smart_error)?;
+        ensure(query.is_none(), smart_error)?;
+        let held = sources::load(&tx, id, None)?.iter().any(|source| source.kind == SourceKind::Hand);
+        let unheld =
+            || Error::Invalid("playlist", format!("{key:?} has no source chosen by hand; add one first"));
+        ensure(held, unheld)?;
         let sql = "SELECT item_id FROM playlist_items WHERE playlist_id = ?1 ORDER BY pos";
         let mut ids = rows(&tx, sql, [id], |r| r.get(0))?;
         change(&tx, &mut ids)?;

@@ -6721,3 +6721,67 @@ msgstr "aviso: es la versión que ya está instalada"
 #: apps/reiwand-ctl/src/plugins.rs
 msgid "warning: it is older than the installed %1: it goes back"
 msgstr "aviso: es más antigua que la instalada %1: vuelve atrás"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "List, add, change, remove or move the sources of a playlist"
+msgstr "Listar, añadir, cambiar, quitar o mover las fuentes de una lista"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "provider (its id), library (a search), folder (a path) or hand (items you add)"
+msgstr "provider (su id), library (una búsqueda), folder (una ruta) o hand (elementos que añades)"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "Share of the turns, from 1 to 10"
+msgstr "Parte de los turnos, de 1 a 10"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "Position of the source, from 0"
+msgstr "Posición de la fuente, desde 0"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "List the sources of a playlist, with their weight and how many items each has"
+msgstr "Listar las fuentes de una lista, con su peso y cuántos elementos tiene cada una"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "Add a source to a playlist and print its position"
+msgstr "Añadir una fuente a una lista e imprimir su posición"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "Provider id, search or folder; nothing for hand"
+msgstr "Id del proveedor, búsqueda o carpeta; nada para hand"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "Change the value or the weight of a source; what is left out stays"
+msgstr "Cambiar el valor o el peso de una fuente; lo que se omite queda igual"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "New provider id, search or folder"
+msgstr "Nuevo id de proveedor, búsqueda o carpeta"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "Remove a source from a playlist (it keeps at least one)"
+msgstr "Quitar una fuente de una lista (siempre le queda al menos una)"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "Move a source of a playlist to another position"
+msgstr "Mover una fuente de una lista a otra posición"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "Position of the source to move, from 0"
+msgstr "Posición de la fuente que se mueve, desde 0"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "the playlist has no source %1"
+msgstr "la lista no tiene la fuente %1"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "source %1 of playlist %2 changed"
+msgstr "la fuente %1 de la lista %2 cambió"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "source %1 removed from playlist %2"
+msgstr "fuente %1 quitada de la lista %2"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "source %1 of playlist %2 moved to %3"
+msgstr "la fuente %1 de la lista %2 pasó a la posición %3"

@@ -94,6 +94,10 @@ pub const CALLS: &[(&str, &str, &str, &[&str])] = &[
     ("Playlists1", "RemoveEntries", "playlist remove-at", &["PL", "INDEX", "=uids read with Get"]),
     ("Playlists1", "MoveItem", "playlist move", &["PL", "FROM", "TO", "=uid read with Get"]),
     ("Playlists1", "SetRule", "playlist rule", &["PL", "KEY", "VALUE"]),
+    ("Playlists1", "AddSource", "playlist source add", &["PL", "KIND", "VALUE", "--weight"]),
+    ("Playlists1", "SetSource", "playlist source set", &["PL", "INDEX", "--value", "--weight"]),
+    ("Playlists1", "RemoveSource", "playlist source rm", &["PL", "INDEX"]),
+    ("Playlists1", "MoveSource", "playlist source move", &["PL", "FROM", "TO"]),
     ("Library1", "SetSound", "sound", &["--item", "STATE", "--volume"]),
     ("Playlists1", "AddFolder", "playlist add", &["PL", "--folder", "--follow"]),
     (

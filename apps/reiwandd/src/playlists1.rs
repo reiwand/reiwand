@@ -74,6 +74,23 @@ impl Playlists {
         library(&self.0)?.run(edit).await
     }
 
+    #[zbus(out_args("index"))]
+    async fn add_source(&self, playlist: String, kind: String, value: String, weight: u32) -> Result<u32> {
+        library(&self.0)?.run(move |d| d.add_playlist_source(&playlist, &kind, &value, weight)).await
+    }
+
+    async fn set_source(&self, playlist: String, index: u32, value: String, weight: u32) -> Result<()> {
+        library(&self.0)?.run(move |d| d.set_playlist_source(&playlist, index, &value, weight)).await
+    }
+
+    async fn remove_source(&self, playlist: String, index: u32) -> Result<()> {
+        library(&self.0)?.run(move |d| d.remove_playlist_source(&playlist, index)).await
+    }
+
+    async fn move_source(&self, playlist: String, from: u32, to: u32) -> Result<()> {
+        library(&self.0)?.run(move |d| d.move_playlist_source(&playlist, from, to)).await
+    }
+
     async fn set_rule(&self, playlist: String, key: String, value: String) -> Result<()> {
         library(&self.0)?.run(move |d| d.set_playlist_rule(&playlist, &key, &value)).await
     }

@@ -28,6 +28,17 @@ model! {
         pub rules: Rules,
         pub count: u32,
         pub outputs: Vec<String>,
+        pub sources: Vec<PlaylistSource>,
+    }
+
+    #[derive(Copy, Eq, Hash)]
+    pub enum SourceKind { Provider, Library, Folder, Hand, #[serde(other)] Unknown }
+
+    pub struct PlaylistSource {
+        pub kind: SourceKind,
+        pub value: String,
+        pub weight: u32,
+        pub count: u32,
     }
 
     pub struct PlaylistsReply { pub model: u32, pub serial: u64, pub playlists: Vec<Playlist> }
