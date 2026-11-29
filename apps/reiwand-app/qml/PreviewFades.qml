@@ -72,15 +72,15 @@ QtObject {
         answer.restart();
         preview.log = preview.log.concat(['BrowseApply ["' + preview.output + '",""]']);
         App.query("BrowseApply", [preview.output, ""], "Playlists1", reply => {
-            if (fades && preview.warm.round === at) {
-                fades.settle();
-                preview.take(reply);
-            }
+            if (!fades || preview.warm.round !== at)
+                return;
+            fades.settle();
+            preview.take(reply);
         }, error => {
-            if (fades && preview.warm.round === at) {
-                fades.settle();
-                preview.fail(error);
-            }
+            if (!fades || preview.warm.round !== at)
+                return;
+            fades.settle();
+            preview.fail(error);
         });
     }
 
