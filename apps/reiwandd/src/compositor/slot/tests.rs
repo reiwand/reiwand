@@ -96,3 +96,12 @@ fn rate(seen: &[(Instant, Duration)], lap: Duration, expected: f64) -> f64 {
     let (Some(a), Some(b)) = ends else { return 0.0 };
     (b.1 - a.1) / (b.0 - a.0).as_secs_f64()
 }
+
+#[test]
+fn a_video_with_sound_that_waits_for_its_audio_turn_is_not_failed_for_lack_of_a_frame() {
+    assert!(
+        FIRST_FRAME > reiwand_video::LONGEST_START,
+        "a start that waits {:?} for the audio turn fails at {FIRST_FRAME:?}",
+        reiwand_video::LONGEST_START
+    );
+}

@@ -7,6 +7,7 @@ pub(crate) const SETTLE: Duration = Duration::from_secs(3);
 const PRIMED: Duration = Duration::from_millis(200);
 
 const STUCK: Duration = Duration::from_secs(10);
+pub const LONGEST_START: Duration = Duration::from_secs(STUCK.as_secs() + SETTLE.as_secs());
 
 type Holder = (u64, Instant, String);
 

@@ -29,9 +29,9 @@ pub use pipewire::stream_owner;
 pub use player::Player;
 pub use probe::probe;
 pub use reiwand_mix::{Clip, Mix, RATE, Source, Track};
-pub use sound::Soundtrack;
 pub use still::{Still, still, still_at, still_within};
 pub use strip::{MAX_STRIP, strip};
+pub use {sound::Soundtrack, turn::LONGEST_START};
 
 use gstreamer as gst;
 use std::path::{Path, PathBuf};

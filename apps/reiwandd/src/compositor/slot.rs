@@ -11,7 +11,7 @@ fn loudness(volume: f64, own: u32) -> f64 {
 
 const RETRIES: u32 = 3;
 const FIRST_RETRY: Duration = Duration::from_secs(2);
-const FIRST_FRAME: Duration = Duration::from_secs(10);
+const FIRST_FRAME: Duration = Duration::from_secs(reiwand_video::LONGEST_START.as_secs() + 2);
 
 pub(super) type Demand = ((u32, u32), bool, u32, u32);
 
