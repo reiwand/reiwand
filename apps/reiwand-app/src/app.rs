@@ -126,7 +126,8 @@ async fn forward(conn: Connection) -> zbus::Result<()> {
     let (mut changed, mut progress) = (daemon.receive_changed().await?, daemon.receive_job_progress().await?);
     let (mut finished, mut thumbs) =
         (daemon.receive_job_finished().await?, library.receive_thumbnail_ready().await?);
-    let mut previews = repos.receive_preview_ready().await?;
+    let (mut previews, mut streams) =
+        (repos.receive_preview_ready().await?, daemon.receive_stream_changed().await?);
     let playlists = Playlists1Proxy::builder(&conn).cache_properties(CacheProperties::No).build().await?;
     let mut browsed = playlists.receive_browse_changed().await?;
     loop {
@@ -141,6 +142,7 @@ async fn forward(conn: Connection) -> zbus::Result<()> {
             }
             Some(s) = thumbs.next() => s.args().map(|a| Event::Thumb(a.uid.into(), a.size, a.path.into())),
             Some(s) = previews.next() => s.args().map(|a| Event::Preview(a.spec.into(), a.path.into())),
+            Some(s) = streams.next() => s.args().map(|a| Event::Changed("stream".into(), vec![a.output.into(), a.node_id.to_string(), a.serial.to_string()], 0)),
             Some(s) = browsed.next() => s.args().map(|a| Event::Changed("browse".into(), vec![a.output.into(), a.json.into()], 0)),
             else => return Ok(()),
         };

@@ -73,6 +73,8 @@ pub trait Daemon1 {
     fn job_progress(&self, job: u64, done: u64, total: u64) -> Result<()>;
     #[zbus(signal)]
     fn job_finished(&self, job: u64, state: &str, error_name: &str, message: &str) -> Result<()>;
+    #[zbus(signal)]
+    fn stream_changed(&self, output: &str, node_id: u32, serial: u64) -> Result<()>;
     #[zbus(property)]
     fn paused(&self) -> Result<bool>;
     #[zbus(property)]
