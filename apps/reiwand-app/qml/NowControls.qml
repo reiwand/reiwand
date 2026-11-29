@@ -18,6 +18,15 @@ ControlButtons {
 
     label: App.tr("What is on your desktop")
 
+    function open() {
+        const uid = item;
+        if (page?.showsOptions === true)
+            return page.open(uid);
+        const host = applicationWindow();
+        host.reach(0);
+        host.pageStack.currentItem?.open(uid);
+    }
+
     ControlButton {
         id: pause
 
@@ -82,11 +91,11 @@ ControlButtons {
     ControlButton {
         id: options
 
-        visible: bar.item !== "" && bar.page?.showsOptions === true
+        visible: bar.item !== "" && bar.page?.showsOptions !== false
         icon: "caret-right"
         trailing: true
         text: App.tr("Options")
-        onClicked: bar.page.open(bar.item)
+        onClicked: bar.open()
     }
 
     Timer {

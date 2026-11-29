@@ -126,7 +126,8 @@ flashes, remove).
 ## Options of a wallpaper
 
 To open the options of the wallpaper on your desktop without looking for it on the shelf, use
-**Options ›** in the controls at the top right of the Library (Tab reaches them, Enter opens).
+**Options ›** in the controls of the wallpaper at the top right, on any page (Tab reaches them,
+Enter opens them in the Library).
 
 The path is "Library › name" (Esc goes back). At the top are "Favorite" and "Set as wallpaper".
 

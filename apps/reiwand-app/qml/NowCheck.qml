@@ -68,7 +68,7 @@ Timer {
             "info": block.info,
             "item": "probe"
         });
-        must(!loose.options.visible, "Options shows on a page that cannot open them");
+        must(loose.options.visible, "Options of the wallpaper on the desktop is missing outside the library");
         loose.destroy();
         if (block.item === "")
             return;
@@ -79,6 +79,13 @@ Timer {
         must(!button.visible, "Options stays in the header while the options are open");
         App.backend.press(Qt.Key_Escape, 0);
         must(page.opened === "", "Escape does not close the options opened from the header");
+        host.showPage(1);
+        const away = frame.nowBlock.controls.options;
+        must(away.visible, "Options of the wallpaper on the desktop is missing on the Lists page");
+        away.clicked();
+        const library = host.pageStack.currentItem;
+        must(host.current === 0 && library.opened === block.item, "Options on the Lists page does not open the options of the wallpaper on the desktop");
+        library.opened = "";
     }
 
     function notice() {
