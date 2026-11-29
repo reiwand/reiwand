@@ -32,23 +32,15 @@ ControlButtons {
         activeFocusOnTab: false
         text: App.tr("Volume")
 
-        QQC2.ToolButton {
-            icon.name: bar.muted ? "speaker-slash" : "speaker-high"
-            text: App.tr("Mute everything")
-            display: QQC2.AbstractButton.IconOnly
-            Accessible.name: text
-            QQC2.ToolTip.text: text
-            QQC2.ToolTip.visible: hovered
-            onClicked: App.act("SetMuted", [!bar.muted])
-        }
-
-        QQC2.Slider {
+        VolumeSlider {
             id: volume
 
-            width: Look.e8 + Look.e7
+            speaker: bar.muted ? "speaker-slash" : "speaker-high"
+            speakerText: App.tr("Mute everything")
+            name: App.tr("Overall volume")
             from: 0
             to: 1
-            Accessible.name: App.tr("Overall volume")
+            onSpeakerClicked: App.act("SetMuted", [!bar.muted])
             onMoved: debounce.restart()
 
             // While it is held, or what it sent is still on its way back, a state that comes in does not

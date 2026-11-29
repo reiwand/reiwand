@@ -30,10 +30,11 @@ Kirigami.FormLayout {
     RowLayout {
         Kirigami.FormData.label: App.tr("Volume:")
 
-        SceneSlider {
+        VolumeSlider {
             id: volume
 
-            Layout.preferredWidth: Kirigami.Units.gridUnit * 12
+            railWidth: Kirigami.Units.gridUnit * 12
+            name: App.tr("Volume")
             editor: playback.page.editor
             from: 0
             to: 1

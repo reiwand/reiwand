@@ -352,6 +352,10 @@ every layout and package page.
 - `Failure` and `Details`: what happened, what to do, one button that fixes it, the technical
   part behind "Details". Server `.more` (`.more.fix` for a fixing step).
 - `Progress`: words, a rail, and "Stop" when it can be stopped.
+- `VolumeSlider` (`VolumeSlider.qml`; the tray's `Volume.qml`): every volume slider, with its
+  speaker button when it mutes. With the focus on either, both sit in one pill (a Frost tint at
+  0.1, a 2 px Night ring, fully round). The wheel moves it by the step of the arrows while it has the
+  focus or the pointer is over it; on a page that scrolls it takes the wheel only with the focus.
 
 ### Keys and fields
 

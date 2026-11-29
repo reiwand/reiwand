@@ -45,14 +45,14 @@ RowLayout {
         onToggled: picker.save(checked ? "false" : "true", "")
     }
 
-    QQC2.Slider {
+    VolumeSlider {
         id: level
 
         enabled: !picker.silenced
         from: 0
         to: 100
         stepSize: 5
-        Accessible.name: picker.daemon.tr("Volume of this wallpaper")
+        name: picker.daemon.tr("Volume of this wallpaper")
         onMoved: debounce.restart()
 
         // While it is held, or what it sent is still on its way back, a reload of the item does not

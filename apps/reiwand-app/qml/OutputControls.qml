@@ -102,16 +102,6 @@ ColumnLayout {
             text: host.daemon.tr("Filter")
         }
 
-        QQC2.ToolButton {
-            visible: host.sound !== ""
-            icon.name: host.muted ? "audio-volume-muted" : "audio-volume-high"
-            text: host.muted ? host.daemon.tr("Unmute") : host.daemon.tr("Mute")
-            display: QQC2.AbstractButton.IconOnly
-            QQC2.ToolTip.text: host.sound === "elsewhere" ? host.daemon.tr("Another screen plays the sound of this scene") : text
-            QQC2.ToolTip.visible: hovered
-            onClicked: host.daemon.act("SetMuted", [!host.muted])
-        }
-
         OutputLoudness {
             host: controls.host
         }

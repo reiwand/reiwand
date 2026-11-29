@@ -16,7 +16,8 @@ The line at the bottom right shows only the keys that work where you are.
 
 > **Note:** In the editors, Esc does not leave: the back word at the top does.
 
-Focus is shown with a light ring.
+Focus is shown with a light ring. A volume slider with the focus is lit as one pill with its
+speaker; the arrows and the mouse wheel move it.
 
 A button that changes function in place ignores the mouse for half a second, so that a double
 click does not do what you did not ask for.

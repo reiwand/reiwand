@@ -161,6 +161,11 @@ Timer {
                 options();
             }
             empty();
+            const volumes = Qt.createComponent("VolumeCheck.qml").createObject(frame, {
+                "frame": frame
+            });
+            volumes.exercise();
+            volumes.destroy();
             if (host.kind === "title")
                 Qt.createComponent("NowTapCheck.qml").createObject(host, {
                     "host": host

@@ -85,23 +85,12 @@ ColumnLayout {
                 color: Look.nightLine
             }
 
-            Command {
-                Layout.fillHeight: true
-                quiet: true
-                glyph: head.muted ? "speaker-slash" : "speaker-high"
-                text: ""
-                Accessible.name: head.muted ? i18n("Unmute") : i18n("Mute all")
-                onClicked: head.daemon.act("SetMuted", [!head.muted])
-            }
-
-            Level {
+            Volume {
                 id: volume
 
-                Layout.preferredWidth: 84
-                Layout.rightMargin: Look.e3
-                from: 0
-                to: 1
-                Accessible.name: i18n("Master volume")
+                Layout.fillHeight: true
+                muted: head.muted
+                onSpeakerClicked: head.daemon.act("SetMuted", [!head.muted])
                 onMoved: debounce.restart()
 
                 // While it is held, or what it sent is still on its way back, a state that comes in does
