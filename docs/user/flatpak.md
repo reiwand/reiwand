@@ -84,13 +84,17 @@ notifications (inside the Flatpak the daemon cannot see which program asks, so y
 the sound, the pointer, the network or the lights, and let clicks reach a screen, from the app or
 the tray as with the AppImage, with no desktop question; another Flatpak with the permission to talk
 to the daemon, shown when you install it, could do that too, and send clicks to a screen that takes
-them; the pointer position is only accepted from the KWin script), read
+them; the pointer position is only accepted from the KWin script), the media players
+(`org.mpris.MediaPlayer2.*`, followed only while a wallpaper with permission shows what plays), read
 access to Pictures, Videos and Downloads, write access only to `~/.local/share/reiwand/edits/`,
 and network. The network is only used for the wallpaper providers, the repositories and the server
 of your own that you add, and for the depth model and ONNX Runtime when you ask for them. Time
 zone changes arrive without permissions, through the file that Flatpak updates in the sandbox. To
 use wallpapers from another folder:
-`flatpak override --user --filesystem=/path:ro io.github.reiwand.Reiwand`.
+`flatpak override --user --filesystem=/path:ro io.github.reiwand.Reiwand`. A cover that the player
+saves as a file in a folder the Flatpak does not see (for example `/tmp`) does not show, and its
+colors do not either; the title, the album and the progress still arrive. Covers from the internet
+are not affected. To allow it: `flatpak override --user --filesystem=/tmp:ro io.github.reiwand.Reiwand`.
 
 Paths, with `~/.var/app/io.github.reiwand.Reiwand` abbreviated as `APP`: the configuration lives
 in `APP/config/reiwand/`, the library, your own scenes and the depth maps in

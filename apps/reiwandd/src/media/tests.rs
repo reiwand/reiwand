@@ -103,3 +103,15 @@ fn frames_extrapolate_only_while_playing() {
     assert_eq!(paused.at(read + Duration::from_secs(9)).position, 3.0);
     assert!(Frame::new(MediaState::default()).serial > frame.serial);
 }
+
+#[test]
+fn the_flatpak_may_talk_to_every_media_player_the_daemon_follows() {
+    let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../packaging/flatpak/io.github.reiwand.Reiwand.yml");
+    let manifest = std::fs::read_to_string(manifest).unwrap();
+    let wanted = format!("--talk-name={}.*", super::listen::SPACE);
+    assert!(
+        manifest.lines().any(|line| line.strip_prefix("  - ") == Some(wanted.as_str())),
+        "without {wanted} the sandbox hides the players and the wallpapers get no title, album or colors"
+    );
+}
