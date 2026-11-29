@@ -78,7 +78,7 @@ Window {
     function fail(error) {
         began = true;
         warm.show();
-        failure = error.message || App.tr("The wallpaper service does not answer.");
+        failure = Faults.said(error) || App.tr("The wallpaper service does not answer.");
     }
 
     function heard(where, state) {

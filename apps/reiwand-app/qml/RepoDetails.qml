@@ -35,7 +35,7 @@ Column {
 
         StatusLine {
             visible: details.broken
-            text: details.repo.broken ? App.tr("The stored copy cannot be read: check for news to fetch it again.") : details.repo.last_error ?? ""
+            text: details.repo.broken ? App.tr("The stored copy cannot be read: check for news to fetch it again.") : Faults.told(details.repo.last_error_name, details.repo.last_error)
             tone: "coral"
             icon: "warning"
         }

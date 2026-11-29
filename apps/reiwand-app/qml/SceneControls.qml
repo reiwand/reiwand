@@ -73,7 +73,7 @@ ColumnLayout {
         onToggled: scene.daemon.act("SetClicks", [scene.output, checked], "Inputs1", () => scene && scene.load(), error => {
             if (!scene)
                 return;
-            scene.problem = error.message;
+            scene.problem = Faults.said(error);
             scene.load();
         })
 

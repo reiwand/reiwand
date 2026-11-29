@@ -23,7 +23,7 @@ Item {
     function restart() {
         restarting = true;
         refused = "";
-        App.act("Restart", [], "Service", () => state && (state.restarting = false, state.page.search()), error => state && (state.restarting = false, state.refused = error.name === "io.github.reiwand.Error.NoAnswer" ? App.tr("The service does not answer. It starts again by itself within a minute.") : error.message));
+        App.act("Restart", [], "Service", () => state && (state.restarting = false, state.page.search()), error => state && (state.restarting = false, state.refused = error.name === "io.github.reiwand.Error.NoAnswer" ? App.tr("The service does not answer. It starts again by itself within a minute.") : Faults.said(error)));
     }
 
     visible: empty

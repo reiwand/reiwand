@@ -30,7 +30,7 @@ Row {
                 return;
             votes.lost = String(error.name).endsWith(".SignedOut");
             if (!votes.lost)
-                App.backend.lastError = error.message;
+                App.backend.lastError = Faults.said(error);
         });
     }
 

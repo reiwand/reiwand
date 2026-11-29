@@ -44,7 +44,7 @@ FocusScope {
         }, e => {
             if (add) {
                 add.errorName = e.name;
-                add.error = e.message;
+                add.error = Faults.said(e);
             }
         });
     }

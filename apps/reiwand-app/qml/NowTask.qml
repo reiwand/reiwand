@@ -34,7 +34,7 @@ Column {
             required property var modelData
             readonly property bool failed: modelData.state === "failed"
             readonly property string what: modelData.kind === "analyze" ? App.tr("Making the thumbnails") : Labels.value(modelData.kind)
-            readonly property string said: (modelData.error && modelData.error.message) || ""
+            readonly property string said: (modelData.error && Faults.said(modelData.error)) || ""
             readonly property bool unreachable: ["account", "upload"].includes(modelData.kind) && Publishing.upload(said) === "red"
 
             anchors.right: parent ? parent.right : undefined

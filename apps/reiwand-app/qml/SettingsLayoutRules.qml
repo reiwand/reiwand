@@ -21,7 +21,7 @@ SmallPanel {
         trouble = "";
         profile && App.act("SetAuto", [profile.uid, key, value], "Profiles1", () => {}, failed => {
             asked = null;
-            trouble = failed.message;
+            trouble = Faults.said(failed);
         });
     }
 

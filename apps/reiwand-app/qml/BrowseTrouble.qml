@@ -23,8 +23,6 @@ Failure {
     text: kind === "signature" ? App.tr("“%1” is not signed by %2, who published it, so nothing was installed and your library is the same. It may be a damaged download or a change made by someone who is not %2. Try again; if it happens again, tell whoever keeps “%3”.", failure.title, author, failure.repoName) : kind === "offline" ? App.tr("Could not reach %1. What you already installed stays in your library, and the bundled examples need no connection.", host) : App.tr("Its list of wallpapers arrived damaged or incomplete. What you already installed from it keeps working.")
     action: kind === "signature" ? App.tr("Download again") : App.tr("Try again")
     other: kind === "signature" ? App.tr("Not now") : kind === "offline" ? App.tr("See the examples") : App.tr("Repositories…")
-    details: kind === "signature" ? failure.message : repo ? repo.broken || repo.last_error || "" : ""
-    detailsOpen: kind === "signature"
     onActed: {
         if (kind === "signature")
             installer.install(failure.pkg, failure.version, failure.apply, button, false, false);

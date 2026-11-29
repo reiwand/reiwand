@@ -29,7 +29,7 @@ Kirigami.ScrollablePage {
             page.accounts = reply.accounts;
             page.error = "";
             page.loaded = true;
-        }, failure => page && (page.error = failure.message));
+        }, failure => page && (page.error = Faults.said(failure)));
     }
 
     function repoNames(account) {

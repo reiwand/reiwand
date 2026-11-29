@@ -37,7 +37,7 @@ SmallPanel {
 
     function refused(name, message) {
         const exists = String(name).endsWith("Exists");
-        applicationWindow().showPassiveNotification(exists ? App.tr("That file already exists: choose another name.") : App.tr("The configuration was not saved: %1", message), "long");
+        applicationWindow().showPassiveNotification(exists ? App.tr("That file already exists: choose another name.") : App.tr("The configuration was not saved: %1", Faults.told(name, message)), "long");
     }
 
     title: App.tr("Export my configuration")

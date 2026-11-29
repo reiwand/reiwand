@@ -65,7 +65,7 @@ QtObject {
         expect(adder.stage === "working" && adder.kind === "add", "an approved sign-in must add again");
         adder.approving(["ABCD-EFGH", "https://repo.example.org/link", 22]);
         adder.ended(22, "failed", error + "Failed", "denied");
-        expect(adder.stage === "failed" && adder.reply.detail === "denied", "a refused sign-in must say so");
+        expect(adder.stage === "failed" && adder.reply.detail === Faults.told(error + "Failed", "denied"), "a refused sign-in must say so, without its raw text");
         fail("CertificateChanged", "the certificate of home.example is not the one you trusted");
         expect(adder.stage === "warning", "a changed certificate must warn");
         fail("SignatureChanged", "the signature changed");

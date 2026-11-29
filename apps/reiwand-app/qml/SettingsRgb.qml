@@ -16,7 +16,7 @@ FocusScope {
     readonly property alias coveredRow: coveredRow
 
     function load() {
-        App.query("GetStatus", [], "Rgb1", reply => lights && (lights.status = reply ?? {}), error => lights && (lights.problem = error.message));
+        App.query("GetStatus", [], "Rgb1", reply => lights && (lights.status = reply ?? {}), error => lights && (lights.problem = Faults.said(error)));
     }
 
     function ask(member, args) {
@@ -25,12 +25,12 @@ FocusScope {
     }
 
     function failed(error) {
-        problem = error.message;
+        problem = Faults.said(error);
         load();
     }
 
     function set(key, value) {
-        App.act("SetOption", [key, value], "Daemon1", () => lights && lights.load(), error => lights && (lights.problem = error.message));
+        App.act("SetOption", [key, value], "Daemon1", () => lights && lights.load(), error => lights && (lights.problem = Faults.said(error)));
     }
 
     implicitHeight: rows.height + board.height + Look.e4
@@ -61,7 +61,7 @@ FocusScope {
             fieldText: lights.server
             placeholder: "127.0.0.1:6742"
             explain: lights.status.local === false ? App.tr("The colors of your wallpaper go over the network to %1. Anyone who can watch that network could see them; use an address on this computer to keep them here.", lights.server) : ""
-            status: lights.problem || lights.status.error || (lights.status.connected ? App.tr("Connected; %1 sends the colors now.", lights.status.source ?? App.tr("nothing")) : App.tr("Not connected."))
+            status: lights.problem || (lights.status.error ? Faults.told("", lights.status.error) : "") || (lights.status.connected ? App.tr("Connected; %1 sends the colors now.", lights.status.source ?? App.tr("nothing")) : App.tr("Not connected."))
             statusTone: lights.problem || lights.status.error ? "coral" : lights.status.local === false ? "amber" : ""
             onEdited: text => {
                 if (text !== lights.server)

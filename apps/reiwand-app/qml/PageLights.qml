@@ -21,12 +21,12 @@ SmallPanel {
         missing = false;
         open();
         const asked = output;
-        App.query("RequestStream", [asked, 640, 360], "Daemon1", reply => trial && trial.output === asked && trial.attach(reply), error => trial && (trial.problem = error.message));
+        App.query("RequestStream", [asked, 640, 360], "Daemon1", reply => trial && trial.output === asked && trial.attach(reply), error => trial && (trial.problem = Faults.said(error)));
     }
 
     function attach(reply) {
         const found = typeof reply === "string" ? JSON.parse(reply) : reply;
-        App.act("Apply", [uid, output, "", ""], "Library1", () => {}, error => trial && (trial.problem = error.message));
+        App.act("Apply", [uid, output, "", ""], "Library1", () => {}, error => trial && (trial.problem = Faults.said(error)));
         if (App.checking)
             return;
         try {

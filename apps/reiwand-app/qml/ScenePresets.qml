@@ -29,11 +29,11 @@ ColumnLayout {
     }
 
     function imported(text) {
-        daemon.query("ImportSceneValues", [output, text, ""], "Daemon1", reply => presets && (presets.notice = (reply[0] ?? []).join("\n")), error => presets && (presets.notice = error.message));
+        daemon.query("ImportSceneValues", [output, text, ""], "Daemon1", reply => presets && (presets.notice = (reply[0] ?? []).join("\n")), error => presets && (presets.notice = Faults.said(error)));
     }
 
     function exported(done) {
-        daemon.query("ExportSceneValues", [output, ""], "Daemon1", reply => done(reply[0]), error => presets && (presets.notice = error.message));
+        daemon.query("ExportSceneValues", [output, ""], "Daemon1", reply => done(reply[0]), error => presets && (presets.notice = Faults.said(error)));
     }
 
     TextEdit {

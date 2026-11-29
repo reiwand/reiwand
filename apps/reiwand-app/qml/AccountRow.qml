@@ -24,7 +24,7 @@ Column {
                 return;
             details.code = result[0];
             details.link = result[1];
-        }, failure => details && applicationWindow().showPassiveNotification(failure.message, "long"));
+        }, failure => details && applicationWindow().showPassiveNotification(Faults.said(failure), "long"));
     }
 
     spacing: Look.e3

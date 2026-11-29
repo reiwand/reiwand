@@ -36,7 +36,7 @@ ColumnLayout {
             problem = "";
             return;
         }
-        daemon.query("CheckShortcut", [candidate()], "Daemon1", () => shortcut && shortcut.wanted === asked && (shortcut.problem = ""), error => shortcut && shortcut.wanted === asked && (shortcut.problem = error.message ?? ""));
+        daemon.query("CheckShortcut", [candidate()], "Daemon1", () => shortcut && shortcut.wanted === asked && (shortcut.problem = ""), error => shortcut && shortcut.wanted === asked && (shortcut.problem = Faults.said(error) ?? ""));
     }
 
     function listApplications() {

@@ -25,8 +25,8 @@ Column {
                     return;
                 again.code = result[0];
                 again.link = result[1];
-            }, failure => again && applicationWindow().showPassiveNotification(failure.message, "long"));
-        }, failure => again && applicationWindow().showPassiveNotification(failure.message, "long"));
+            }, failure => again && applicationWindow().showPassiveNotification(Faults.said(failure), "long"));
+        }, failure => again && applicationWindow().showPassiveNotification(Faults.said(failure), "long"));
     }
 
     spacing: Look.e2

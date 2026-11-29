@@ -76,7 +76,7 @@ SmallPanel {
 
     function told(name, message, found = []) {
         const reason = String(name).split(".").pop();
-        reply.detail = message;
+        reply.detail = Faults.told(name, message);
         if (reason === "CertificateUnknown" && /fingerprint is ([0-9a-f]+)/.test(message)) {
             fingerprint = /fingerprint is ([0-9a-f]+)/.exec(message)[1];
             reply.digest = fingerprint;

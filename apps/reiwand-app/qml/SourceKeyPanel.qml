@@ -23,7 +23,7 @@ SmallPanel {
             entry.clear();
             panel.close();
         }
-    }, e => panel && (panel.error = e.message))
+    }, e => panel && (panel.error = Faults.said(e)))
     onRejected: {
         entry.clear();
         close();

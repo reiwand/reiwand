@@ -141,7 +141,7 @@ Item {
     }
 
     function load() {
-        App.query("List", [], "Repos1", reply => catalog && (catalog.repos = reply.repos, catalog.error = ""), failed => catalog && (catalog.error = failed.message));
+        App.query("List", [], "Repos1", reply => catalog && (catalog.repos = reply.repos, catalog.error = ""), failed => catalog && (catalog.error = Faults.said(failed)));
         App.query("ListInstalled", [], "Repos1", reply => catalog && (catalog.installed = reply.packages));
         search();
     }

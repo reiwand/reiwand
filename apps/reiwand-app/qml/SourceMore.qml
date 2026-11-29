@@ -36,7 +36,7 @@ FocusScope {
             if (!more)
                 return;
             more.values = {};
-            more.error = e.message;
+            more.error = Faults.said(e);
         });
     }
 
@@ -70,7 +70,7 @@ FocusScope {
             more.found = reply.collections;
             more.error = "";
             more.deeper("collections");
-        }, e => more && (more.error = e.message));
+        }, e => more && (more.error = Faults.said(e)));
     }
 
     function collect(id) {

@@ -26,7 +26,7 @@ Kirigami.Dialog {
         App.act("GrantPackage", [uses.scene, uses.key, "audio"], "Inputs1", () => dialog && dialog.look(), error => {
             if (!dialog)
                 return;
-            dialog.asked = String(error.name).endsWith(".Unconfirmed") ? App.tr("Confirm it in the desktop notification.") : error.message;
+            dialog.asked = String(error.name).endsWith(".Unconfirmed") ? App.tr("Confirm it in the desktop notification.") : Faults.said(error);
             dialog.look();
         });
     }

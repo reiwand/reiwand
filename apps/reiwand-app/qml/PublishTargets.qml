@@ -60,11 +60,11 @@ QtObject {
     }
 
     function use(id) {
-        App.act("Use", [repo.url, id], "Accounts1", () => targets && targets.load(), error => targets && (targets.detail = error.message));
+        App.act("Use", [repo.url, id], "Accounts1", () => targets && targets.load(), error => targets && (targets.detail = Faults.said(error)));
     }
 
     function signIn() {
-        App.query("SignIn", [repo.url], "Accounts1", result => targets && targets.approving(result), error => targets && (targets.detail = error.message));
+        App.query("SignIn", [repo.url], "Accounts1", result => targets && targets.approving(result), error => targets && (targets.detail = Faults.said(error)));
     }
 
     function approving(result) {

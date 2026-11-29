@@ -18,7 +18,7 @@ Column {
     function failed(error) {
         if (!keys)
             return;
-        keys.problem = error.message;
+        keys.problem = Faults.said(error);
         if (String(error.name).endsWith(".SignedOut"))
             keys.signedOut();
     }

@@ -20,7 +20,7 @@ ColumnLayout {
     signal edited(string key, var value)
 
     function keep(text) {
-        daemon.sceneSecret(output, modelData.key, text, () => entry.notice = "", error => entry.notice = error.message);
+        daemon.sceneSecret(output, modelData.key, text, () => entry.notice = "", error => entry.notice = Faults.said(error));
     }
 
     QQC2.TextField {

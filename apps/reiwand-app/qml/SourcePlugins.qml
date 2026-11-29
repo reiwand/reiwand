@@ -22,7 +22,7 @@ FocusScope {
 
     function inspect(chosen) {
         path = chosen;
-        App.query("InspectPlugin", [chosen], "Providers1", reply => plugged && plugged.offered(reply), e => applicationWindow().showPassiveNotification(e.message));
+        App.query("InspectPlugin", [chosen], "Providers1", reply => plugged && plugged.offered(reply), e => applicationWindow().showPassiveNotification(Faults.said(e)));
     }
 
     function offered(reply) {
@@ -32,7 +32,7 @@ FocusScope {
 
     function install() {
         const title = offer.plugin.title;
-        App.act("InstallPlugin", [path, offer.token], "Providers1", () => plugged && plugged.installed(title), e => applicationWindow().showPassiveNotification(e.message));
+        App.act("InstallPlugin", [path, offer.token], "Providers1", () => plugged && plugged.installed(title), e => applicationWindow().showPassiveNotification(Faults.said(e)));
         ask.close();
     }
 
@@ -179,7 +179,7 @@ FocusScope {
         quiet: plugged.leaving && plugged.leaving.sources.length === 0 ? App.tr("Cancel") : App.tr("Close")
         destructive: true
         onAccepted: {
-            App.act("RemovePlugin", [plugged.leaving.id], "Providers1", () => plugged && plugged.changed(), e => applicationWindow().showPassiveNotification(e.message));
+            App.act("RemovePlugin", [plugged.leaving.id], "Providers1", () => plugged && plugged.changed(), e => applicationWindow().showPassiveNotification(Faults.said(e)));
             close();
         }
         onRejected: close()

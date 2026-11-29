@@ -22,7 +22,7 @@ Column {
     function failed(error) {
         if (!uploads)
             return;
-        uploads.problem = error.message;
+        uploads.problem = Faults.said(error);
         if (String(error.name).endsWith(".SignedOut")) {
             uploads.lost = true;
             uploads.signedOut();

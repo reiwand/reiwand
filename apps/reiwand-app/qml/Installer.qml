@@ -34,10 +34,10 @@ Item {
                 return w.apply ? installer.apply(w) : installer.tell(App.tr("“%1” is installed.", w.title), w, false);
             if (job.state === "failed" && installer.signed(job.error))
                 installer.failure = Object.assign({}, w, {
-                    "message": job.error.message
+                    "message": Faults.said(job.error)
                 });
             else if (job.state === "failed")
-                installer.tell(job.error ? job.error.message : App.tr("Could not install “%1”.", w.title), w, false);
+                installer.tell(job.error ? Faults.said(job.error) : App.tr("Could not install “%1”.", w.title), w, false);
         });
     }
 
@@ -57,7 +57,7 @@ Item {
             const found = reply.packages.filter(p => p.repo_id === entry.repo && p.id === entry.id && p.item);
             if (found.length === 0)
                 return installer.tell(App.tr("“%1” is installed.", entry.title), entry, false);
-            App.act("Apply", [found[found.length - 1].item, "", "", ""], "Library1", () => installer && installer.tell(App.tr("“%1” is now your wallpaper.", entry.title), entry, true), failed => installer && installer.tell(failed.message, entry, false));
+            App.act("Apply", [found[found.length - 1].item, "", "", ""], "Library1", () => installer && installer.tell(App.tr("“%1” is now your wallpaper.", entry.title), entry, true), failed => installer && installer.tell(Faults.said(failed), entry, false));
         });
     }
 
@@ -85,7 +85,7 @@ Item {
             else if (error.name === App.invalidArgs && error.message.includes("downgrade"))
                 installer.ask(older, entry, opener, [stale, downgrade], stale, true);
             else
-                installer.tell(error.message, entry, false);
+                installer.tell(Faults.said(error), entry, false);
         });
     }
 
@@ -111,7 +111,7 @@ Item {
     }
 
     function uninstall(id, version) {
-        App.act("Uninstall", [id, version], "Repos1", () => {}, failed => installer && applicationWindow().showPassiveNotification(failed.message, "short"));
+        App.act("Uninstall", [id, version], "Repos1", () => {}, failed => installer && applicationWindow().showPassiveNotification(Faults.said(failed), "short"));
     }
 
     Connections {

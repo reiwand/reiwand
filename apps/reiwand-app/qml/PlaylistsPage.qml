@@ -38,7 +38,7 @@ Kirigami.Page {
             page.error = "";
             page.loaded = true;
             reply.playlists.forEach(p => page.cover(p.uid));
-        }, error => page && (page.error = error.message));
+        }, error => page && (page.error = Faults.said(error)));
     }
 
     function cover(uid) {

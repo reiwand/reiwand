@@ -94,7 +94,7 @@ Column {
     Details {
         width: Math.max(said.implicitWidth, deeds.implicitWidth, Math.min(sixty.width + 2 * Look.e3, card.Window.width / 2))
         visible: card.hurt && String(card.entry.broken ?? "") !== ""
-        details: String(card.entry ? card.entry.broken ?? "" : "")
+        details: Faults.told("", card.entry ? card.entry.broken ?? "" : "")
     }
 
     SmallPanel {

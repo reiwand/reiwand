@@ -10,7 +10,7 @@ SmallPanel {
     property var added: []
     readonly property var rows: failed.map(one => ({
                     "path": one.path,
-                    "why": one.error
+                    "why": Faults.told("", one.error)
                 })).concat(newer.map(one => ({
                         "path": one.path,
                         "why": App.tr("Your library has the newer version %1.", one.version)

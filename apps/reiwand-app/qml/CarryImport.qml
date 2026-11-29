@@ -47,7 +47,7 @@ SmallPanel {
             password.selectAll();
             password.forceActiveFocus(Qt.TabFocusReason);
         } else {
-            applicationWindow().showPassiveNotification(App.tr("The configuration was not imported: %1", message), "long");
+            applicationWindow().showPassiveNotification(App.tr("The configuration was not imported: %1", Faults.told(name, message)), "long");
             if (stage === "working")
                 stage = "choose";
         }

@@ -36,7 +36,7 @@ Column {
         if (String(error.name).endsWith(".Unconfirmed"))
             applicationWindow().showPassiveNotification(App.tr("Confirm it in the desktop notification."));
         else
-            App.backend.lastError = error.message;
+            App.backend.lastError = Faults.said(error);
     }
 
     spacing: Look.e2

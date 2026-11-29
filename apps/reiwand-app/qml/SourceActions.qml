@@ -32,7 +32,7 @@ QtObject {
             return host.open("plugins");
         host.kind = chosenKind;
         if (SourceKinds.of(chosenKind).quick)
-            return App.addProvider(SourceKinds.fresh(chosenKind, host.providers.map(p => p.id)), chosenKind, {}, "", () => host && host.open("list"), e => applicationWindow().showPassiveNotification(e.message));
+            return App.addProvider(SourceKinds.fresh(chosenKind, host.providers.map(p => p.id)), chosenKind, {}, "", () => host && host.open("list"), e => applicationWindow().showPassiveNotification(Faults.said(e)));
         host.open("add");
     }
 }

@@ -18,7 +18,7 @@ Kirigami.ScrollablePage {
                 return;
             page.repos = reply.repos;
             page.error = "";
-        }, error => page && (page.error = error.message));
+        }, error => page && (page.error = Faults.said(error)));
         App.query("List", [], "Accounts1", reply => page && (page.accounts = reply.accounts), () => page && (page.accounts = []));
     }
 

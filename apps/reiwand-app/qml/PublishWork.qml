@@ -54,7 +54,7 @@ Item {
                 "kind": "output",
                 "title": App.tr("Sign in again at %1", host),
                 "text": App.tr("The server no longer accepts your account. Sign in again to keep publishing; nothing was lost."),
-                "details": String(error.message ?? "")
+                "logged": Faults.said(error)
             });
         refused(String(error.message ?? error));
     }
@@ -83,6 +83,9 @@ Item {
 
     function refused(message) {
         const found = Publishing.upload(message);
+        const told = found ? "" : Faults.said({
+            "message": message
+        });
         if (found === "register" && !registered && publish.sign.current !== null)
             return register(true);
         const kind = found === "register" && registered ? "listed" : found;
@@ -100,8 +103,7 @@ Item {
                     "register": App.tr("It is registered once in your account and afterwards it is not needed."),
                     "listed": App.tr("Your signature is in your account, but this server does not take signatures from accounts. Ask its administrator to add it, or save it as a file."),
                     "red": App.tr("Nothing was lost. Try again, or save it as a file and upload it later.")
-                })[kind] ?? App.tr("Nothing was lost. Try again, or save it as a file."),
-            "details": message
+                })[kind] ?? told + " " + App.tr("Nothing was lost. Try again, or save it as a file.")
         });
     }
 
