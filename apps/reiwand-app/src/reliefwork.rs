@@ -1,5 +1,5 @@
 use crate::depthwork::sha;
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result};
 use image::{DynamicImage, RgbaImage};
 use reiwand_core::Fill;
 use reiwand_core::edit::{Depth, Edit, Parallax};
@@ -27,7 +27,7 @@ pub struct Target {
 
 impl Target {
     pub fn new(image: &Path, edit: &str) -> Result<Target> {
-        let edit = Edit::parse(edit).map_err(|e| anyhow::anyhow!(e.local()))?;
+        let edit = Edit::parse(edit).map_err(|e| crate::tr::faults::Said(e.local()))?;
         let sha = sha(image, &edit)?;
         Ok(Target { image: image.to_owned(), edit, sha })
     }
@@ -89,7 +89,10 @@ pub fn build(
 ) -> Result<PathBuf> {
     let set = settings(places, &target.edit, fill);
     if let Some(wanted) = fill.filter(|f| *f != set.fill) {
-        bail!("{}", reiwand_core::travel::fill_missing(wanted == Fill::Lama).local());
+        return Err(crate::tr::faults::Said(
+            reiwand_core::travel::fill_missing(wanted == Fill::Lama).local(),
+        )
+        .into());
     }
     let sets = (&target.depth(), &set);
     places.ensure_layers((&target.image, &target.sha), sets, (Device::Auto, false), progress, stop)

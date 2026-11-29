@@ -174,7 +174,13 @@ pub trait Shown {
 
 impl Shown for anyhow::Error {
     fn shown(&self) -> String {
-        reiwand_editor::told(self)
+        crate::tr::faults::local(self)
+    }
+}
+
+impl Shown for serde_json::Error {
+    fn shown(&self) -> String {
+        crate::tr::faults::said("", &self.to_string())
     }
 }
 
@@ -182,7 +188,7 @@ macro_rules! shown {
     ($($t:ty),*) => {$(impl Shown for $t { fn shown(&self) -> String { self.to_string() } })*};
 }
 
-shown!(String, &str, serde_json::Error);
+shown!(String, &str);
 
 pub fn unshow(output: String, dir: Option<PathBuf>) {
     let dir = dir.map(|d| d.to_string_lossy().into_owned()).unwrap_or_default();

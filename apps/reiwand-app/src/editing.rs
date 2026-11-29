@@ -99,7 +99,7 @@ impl Editor {
             qt.queue(move |mut editor| {
                 editor.as_mut().rust_mut().sending = false;
                 if let Err(e) = reply {
-                    editor.as_mut().set_error(QString::from(&e.message));
+                    editor.as_mut().set_error(QString::from(&crate::tr::faults::said(&e.name, &e.message)));
                 }
                 match std::mem::take(&mut editor.as_mut().rust_mut().queued) {
                     true => editor.send(),

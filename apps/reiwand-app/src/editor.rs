@@ -114,8 +114,9 @@ impl Editor {
                 (crate::editsteps::load(&file, [width, height]), History::load(&file))
             })
             .await;
-            let ((edit, result), history) =
-                loaded.unwrap_or_else(|e| ((Edit::default(), Err(e.to_string())), History::default()));
+            let ((edit, result), history) = loaded.unwrap_or_else(|e| {
+                ((Edit::default(), Err(crate::tr::faults::said("", &e.to_string()))), History::default())
+            });
             qt.queue(move |mut editor| {
                 let mut this = editor.as_mut().rust_mut();
                 (this.saved, this.edit, this.history) = (edit.clone(), edit, history);

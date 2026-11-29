@@ -82,14 +82,14 @@ pub fn told(error: &anyhow::Error) -> String {
     told_with(error, &reiwand_core::message::tr)
 }
 
+pub fn known(e: &(dyn std::error::Error + 'static)) -> Option<Message> {
+    let message = e.downcast_ref::<Message>().cloned();
+    let message = message.or_else(|| e.downcast_ref::<Error>().map(Error::message));
+    message.or_else(|| e.downcast_ref::<reiwand_scene::Issue>().map(reiwand_scene::Issue::message))
+}
+
 pub fn told_with(error: &anyhow::Error, tr: &dyn Fn(&str) -> String) -> String {
-    let one = |e: &(dyn std::error::Error + 'static)| {
-        let message = e.downcast_ref::<Message>().cloned();
-        let message = message.or_else(|| e.downcast_ref::<Error>().map(Error::message));
-        let message =
-            message.or_else(|| e.downcast_ref::<reiwand_scene::Issue>().map(reiwand_scene::Issue::message));
-        message.map_or_else(|| e.to_string(), |m| m.told(tr))
-    };
+    let one = |e: &(dyn std::error::Error + 'static)| known(e).map_or_else(|| e.to_string(), |m| m.told(tr));
     // A message often holds its cause already ("I/O error: X" over X): each text shows once.
     error.chain().map(one).fold(String::new(), |all, next| match all.is_empty() {
         true => next,

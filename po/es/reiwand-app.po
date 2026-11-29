@@ -23259,3 +23259,7 @@ msgstr "No funcionó. Los detalles están en el registro del sistema (%1)."
 #: apps/reiwand-app/qml/facade/Faults.qml
 msgid "There is no connection with %1. Try again later or check the network."
 msgstr "No hay conexión con %1. Probá más tarde o revisá la red."
+
+#: apps/reiwand-app/src/scenework.rs
+msgid "Save the scene first."
+msgstr "Guardá la escena primero."

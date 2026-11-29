@@ -16,8 +16,8 @@ pub fn kept(folder: &Path) -> anyhow::Result<()> {
     let mounts = std::fs::read_to_string("/proc/self/mountinfo").unwrap_or_default();
     anyhow::ensure!(
         lasting(&mounts, &resolved(folder)),
-        tr("Inside the Flatpak this folder is lost when the app closes and the service cannot see it. Choose a folder in %1 or one you shared with the Flatpak.")
-            .replace("%1", &shared().to_string_lossy())
+        crate::tr::faults::Said(tr("Inside the Flatpak this folder is lost when the app closes and the service cannot see it. Choose a folder in %1 or one you shared with the Flatpak.")
+            .replace("%1", &shared().to_string_lossy()))
     );
     Ok(())
 }

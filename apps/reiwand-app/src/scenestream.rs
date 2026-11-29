@@ -82,7 +82,7 @@ impl SceneEditor {
                     editor.as_mut().let_go();
                     editor.as_mut().rust_mut().attached = (0, 0);
                     editor.as_mut().rust_mut().stream_failed = true;
-                    editor.as_mut().fail(e.message);
+                    editor.as_mut().fail(crate::tr::faults::said(&e.name, &e.message));
                     let qt = editor.qt_thread();
                     bus::spawn(async move {
                         tokio::time::sleep(RETRY).await;

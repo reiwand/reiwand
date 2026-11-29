@@ -91,7 +91,7 @@ impl SceneEditor {
         }
         let project = self.as_mut().rust_mut().project.as_mut().map(|p| (p.dirty(), p.settle()));
         match project? {
-            (true, _) => self.as_mut().fail("save the scene first"),
+            (true, _) => self.as_mut().fail(crate::tr::tr("Save the scene first.")),
             (_, Err(e)) => self.as_mut().fail(e),
             (_, Ok(settled)) => {
                 if settled {
