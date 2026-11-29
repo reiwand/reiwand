@@ -19,6 +19,7 @@ const GLIDE: gst::ClockTime = gst::ClockTime::from_mseconds(20);
 struct Course {
     seen: Option<gst::ClockTime>,
     glide: Option<(gst::ClockTime, gst::ClockTime, f64)>,
+    pace: Option<f64>,
 }
 
 pub(crate) struct Glide {
@@ -63,9 +64,11 @@ impl Glide {
         match course.seen {
             None => self.volume.set_property("volume", aim),
             Some(at) => {
+                let pace = course.pace.unwrap_or(1.0).abs().max(f64::EPSILON);
+                let end = at + gst::ClockTime::from_nseconds((GLIDE.nseconds() as f64 * pace) as u64);
                 self.source.set(at, now);
-                self.source.set(at + GLIDE, aim);
-                course.glide = Some((at, at + GLIDE, aim));
+                self.source.set(end, aim);
+                course.glide = Some((at, end, aim));
             }
         }
     }
@@ -88,6 +91,7 @@ impl Glide {
             let segment = pad.sticky_event::<gst::event::Segment>(0);
             let time =
                 segment.as_ref().and_then(|s| s.segment().downcast_ref::<gst::format::Time>().cloned());
+            course.pace = time.as_ref().map(|s| s.rate() * s.applied_rate());
             let stream =
                 |at: Option<gst::ClockTime>| time.as_ref().zip(at).and_then(|(s, at)| s.to_stream_time(at));
             let start = stream(buffer.pts());

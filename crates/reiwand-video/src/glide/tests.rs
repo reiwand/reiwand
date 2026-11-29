@@ -35,9 +35,16 @@ impl Feed {
 
     /// Starts again from 0, as a loop of the video does: a flush and a new segment.
     fn restart(&mut self) {
+        self.restart_at(1.0);
+    }
+
+    /// Starts again from 0 with a segment that plays at `rate`.
+    fn restart_at(&mut self, rate: f64) {
         self.input.send_event(gst::event::FlushStart::new());
         self.input.send_event(gst::event::FlushStop::new(true));
-        self.input.send_event(gst::event::Segment::new(&gst::FormattedSegment::<gst::ClockTime>::new()));
+        let mut segment = gst::FormattedSegment::<gst::ClockTime>::new();
+        segment.set_rate(rate);
+        self.input.send_event(gst::event::Segment::new(&segment));
         self.at = 0;
     }
 
@@ -79,5 +86,23 @@ fn a_muted_video_stays_silent_when_it_loops_past_where_it_was_muted() {
         let loud = again.iter().filter(|&&v| v != 0.0).count();
         assert_eq!(loud, 0, "a loop came back to the old volume where it was muted");
     }
+    feed.pipeline.set_state(gst::State::Null).unwrap();
+}
+
+#[test]
+fn a_glide_lasts_20_ms_of_real_time_at_any_rate() {
+    if crate::init().is_err() || gst::ElementFactory::find("volume").is_none() {
+        return eprintln!("skipped: no GStreamer volume element");
+    }
+    let (filter, glide) = Glide::new(1.0).unwrap();
+    let mut feed = Feed::new(&filter);
+    feed.restart_at(2.0);
+    feed.play(10);
+    glide.set(0.0);
+    let heard = [feed.play(8), feed.play(2)].concat();
+    let starts = heard.iter().position(|&v| v < 0.999).expect("it glides");
+    let step = f64::from(heard[starts] - heard[starts + 240]) / 240.0;
+    let stream = (1.0 / step) * 1000.0 / RATE as f64;
+    assert!((38.0..42.0).contains(&stream), "{stream} ms of stream time; 20 ms of real time is 40 at rate 2");
     feed.pipeline.set_state(gst::State::Null).unwrap();
 }
