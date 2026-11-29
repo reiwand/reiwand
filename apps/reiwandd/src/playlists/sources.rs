@@ -94,6 +94,19 @@ impl Daemon {
         })
     }
 
+    pub fn forget_playlist_source(&self, key: &str, index: u32) -> Result<Vec<String>> {
+        let mut forgotten = Vec::new();
+        self.change_sources(key, |lib, sources| {
+            let index = at(sources, index)?;
+            if sources[index].kind == SourceKind::Hand {
+                forgotten = lib.clear_entries(key)?;
+            }
+            sources.remove(index);
+            Ok(())
+        })?;
+        Ok(forgotten)
+    }
+
     pub fn move_playlist_source(&self, key: &str, from: u32, to: u32) -> Result<()> {
         self.change_sources(key, |_, sources| {
             let (from, to) = (at(sources, from)?, at(sources, to)?);

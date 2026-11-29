@@ -57,6 +57,9 @@ fn lists(command: &Playlist) -> Option<String> {
         Playlist::RemoveAt { playlist, indexes } => {
             fill(told("%1 entries removed from playlist %2"), &[&indexes.len(), playlist])
         }
+        Playlist::InsertAt { playlist, index, items } => {
+            fill(told("%1 items put in playlist %2 at %3"), &[&count(items), playlist, index])
+        }
         Playlist::Move { playlist, from, to } => {
             fill(told("entry %1 of playlist %2 moved to %3"), &[from, playlist, to])
         }

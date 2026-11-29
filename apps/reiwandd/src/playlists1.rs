@@ -1,7 +1,6 @@
 use crate::daemon::Daemon;
 use crate::error::{Result, failed};
 use crate::items::{MAX_UIDS, limited};
-use reiwand_library::EntryEdit;
 use std::sync::{Arc, Weak};
 use zbus::object_server::SignalEmitter;
 
@@ -55,23 +54,24 @@ impl Playlists {
     }
 
     async fn remove_items(&self, playlist: String, uids: Vec<String>) -> Result<()> {
-        let edit = move |d: &Arc<Daemon>| {
-            let uids = refs(&uids)?;
-            d.edit_entries(&playlist, |lib, uid| lib.remove_from_playlist_many(uid, &uids))
-        };
-        library(&self.0)?.run(edit).await
+        library(&self.0)?.run(move |d| d.remove_playlist_items(&playlist, &refs(&uids)?)).await
     }
 
     async fn remove_entries(&self, playlist: String, indexes: Vec<u32>, expected: Vec<String>) -> Result<()> {
         library(&self.0)?.run(move |d| d.remove_entries(&playlist, &indexes, &expected)).await
     }
 
+    async fn insert_entries(&self, playlist: String, indexes: Vec<u32>, uids: Vec<String>) -> Result<()> {
+        library(&self.0)?.run(move |d| d.insert_entries(&playlist, &indexes, &uids)).await
+    }
+
+    #[zbus(out_args("uids"))]
+    async fn clear_entries(&self, playlist: String) -> Result<Vec<String>> {
+        library(&self.0)?.run(move |d| d.clear_entries(&playlist)).await
+    }
+
     async fn move_item(&self, playlist: String, from: u32, to: u32, expected: String) -> Result<()> {
-        let edit = move |d: &Arc<Daemon>| {
-            let edit = EntryEdit::Move { from, to, expected: &expected };
-            d.edit_entries(&playlist, |lib, uid| lib.edit_entries(uid, edit))
-        };
-        library(&self.0)?.run(edit).await
+        library(&self.0)?.run(move |d| d.move_entry(&playlist, from, to, &expected)).await
     }
 
     #[zbus(out_args("index"))]
@@ -85,6 +85,11 @@ impl Playlists {
 
     async fn remove_source(&self, playlist: String, index: u32) -> Result<()> {
         library(&self.0)?.run(move |d| d.remove_playlist_source(&playlist, index)).await
+    }
+
+    #[zbus(out_args("uids"))]
+    async fn forget_source(&self, playlist: String, index: u32) -> Result<Vec<String>> {
+        library(&self.0)?.run(move |d| d.forget_playlist_source(&playlist, index)).await
     }
 
     async fn move_source(&self, playlist: String, from: u32, to: u32) -> Result<()> {

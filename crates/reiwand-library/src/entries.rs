@@ -6,6 +6,7 @@ use rusqlite::{Connection, params};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EntryEdit<'a> {
     Remove(&'a [(u32, &'a str)]),
+    Insert(&'a [(u32, &'a str)]),
     Move { from: u32, to: u32, expected: &'a str },
 }
 
@@ -45,6 +46,20 @@ impl Library {
         })
     }
 
+    pub fn clear_entries(&mut self, playlist: &str) -> Result<Vec<String>> {
+        let mut cleared = Vec::new();
+        self.edit(playlist, |db, ids| {
+            let sql = "SELECT uid FROM items WHERE id = ?1";
+            cleared = ids
+                .iter()
+                .map(|id| db.query_row(sql, [id], |r| r.get(0)))
+                .collect::<rusqlite::Result<_>>()?;
+            ids.clear();
+            Ok(())
+        })?;
+        Ok(cleared)
+    }
+
     pub fn edit_entries(&mut self, playlist: &str, edit: EntryEdit<'_>) -> Result<()> {
         self.edit(playlist, |db, ids| {
             let holds = |index: usize, expected: &str| -> Result<()> {
@@ -63,6 +78,14 @@ impl Library {
                     entries.iter().try_for_each(|(index, expected)| holds(*index as usize, expected))?;
                     for index in indexes.into_iter().rev() {
                         ids.remove(index);
+                    }
+                }
+                EntryEdit::Insert(entries) => {
+                    let mut entries = entries.to_vec();
+                    entries.sort_by_key(|(index, _)| *index);
+                    for (index, uid) in entries {
+                        within(ids.len() + 1, &[index as usize])?;
+                        ids.insert(index as usize, item_ids(db, &[uid])?[0]);
                     }
                 }
                 EntryEdit::Move { from, to, expected } => {

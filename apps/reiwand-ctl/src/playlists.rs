@@ -107,6 +107,20 @@ pub enum Playlist {
         #[arg(required = true, value_name = "INDEX", help = "Position in the playlist, from 0")]
         indexes: Vec<u32>,
     },
+    #[command(about = "Put items back at a 0-based position of a manual playlist, one after the other")]
+    InsertAt {
+        #[arg(value_name = "PL", help = PL)]
+        playlist: String,
+        #[arg(value_name = "INDEX", help = "Position of the first item, from 0")]
+        index: u32,
+        #[arg(required = true, value_name = "ITEM", help = ITEM)]
+        items: Vec<String>,
+    },
+    #[command(about = "Remove every entry chosen by hand from a playlist and print their uids, in order")]
+    Clear {
+        #[arg(value_name = "PL", help = PL)]
+        playlist: String,
+    },
     #[command(about = "Move an entry of a manual playlist from one 0-based position to another")]
     Move {
         #[arg(value_name = "PL", help = PL)]

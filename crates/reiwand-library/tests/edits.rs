@@ -135,3 +135,21 @@ fn resolving_leaves_out_excluded_broken_and_missing_items() {
     library.scan(&source, NOW).unwrap();
     assert_eq!(resolved(&library, &list, &[]), ["a", "a"]);
 }
+
+#[test]
+fn clearing_gives_back_the_entries_and_inserting_puts_them_back_in_place() {
+    let (_dir, mut library, _, [a, b, c]) = three_items();
+    let list = library.create_playlist("Hand", None, &Rules::default()).unwrap();
+    library.add_to_playlist(&list, &[&a.uid, &b.uid, &c.uid, &a.uid]).unwrap();
+    let taken = [(1, b.uid.as_str()), (3, a.uid.as_str())];
+    library.edit_entries(&list, EntryEdit::Remove(&taken)).unwrap();
+    library.edit_entries(&list, EntryEdit::Insert(&[(3, &a.uid), (1, &b.uid)])).unwrap();
+    assert_eq!(titles(library.playlist_items(&list, NOW).unwrap()), ["a", "b", "c", "a"]);
+    let error = library.edit_entries(&list, EntryEdit::Insert(&[(6, &a.uid)])).unwrap_err();
+    assert_eq!(error.to_string(), "invalid position: 6 is not below 5");
+    let cleared = library.clear_entries(&list).unwrap();
+    assert_eq!(cleared, [&a.uid, &b.uid, &c.uid, &a.uid].map(String::clone));
+    assert!(library.playlist_items(&list, NOW).unwrap().is_empty());
+    library.create_playlist("Smart", Some("kind:image"), &Rules::default()).unwrap();
+    assert!(matches!(library.clear_entries("smart"), Err(Error::Invalid("playlist", _))));
+}

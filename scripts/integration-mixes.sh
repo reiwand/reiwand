@@ -29,5 +29,12 @@ refused add Mix "$green"
 refused source rm Mix 0
 [ "$(ctl playlist show Mix --json | js "r['playlist']['query']")" = "uid:$blue" ] ||
   fail "a playlist of one search is not that search: $(ctl playlist show Mix --json)"
+ctl playlist source add Mix hand >/dev/null && ctl playlist add Mix "$green" "$red"
+ctl playlist remove-at Mix 0 2 && ctl playlist insert-at Mix 0 "$red" "$red"
+hand() { ctl playlist show Mix --json | js "[x['count'] for x in r['playlist']['sources'] if x['kind'] == 'hand']"; }
+[ "$(ctl playlist clear Mix | tr '\n' ' ')" = "$red $red $green " ] || fail "clear does not give the entries back"
+[ "$(hand)" = "[0]" ] || fail "clear left entries: $(hand)"
+ctl playlist add Mix "$blue" && [ "$(ctl playlist source rm Mix 1 --forget)" = "$blue" ] || fail "rm --forget"
+ctl playlist source add Mix hand >/dev/null && [ "$(hand)" = "[0]" ] || fail "forgotten entries came back"
 ctl release TEST-32 && ctl playlist rm Mix
 echo "mixed playlist checks passed"

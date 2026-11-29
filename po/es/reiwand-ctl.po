@@ -6785,3 +6785,23 @@ msgstr "fuente %1 quitada de la lista %2"
 #: apps/reiwand-ctl/src/playlists/sources.rs
 msgid "source %1 of playlist %2 moved to %3"
 msgstr "la fuente %1 de la lista %2 pasó a la posición %3"
+
+#: apps/reiwand-ctl/src/confirming.rs
+msgid "%1 items put in playlist %2 at %3"
+msgstr "%1 elementos puestos en la lista %2 en %3"
+
+#: apps/reiwand-ctl/src/playlists.rs
+msgid "Put items back at a 0-based position of a manual playlist, one after the other"
+msgstr "Volver a poner elementos en una posición (desde 0) de una lista manual, uno tras otro"
+
+#: apps/reiwand-ctl/src/playlists.rs
+msgid "Position of the first item, from 0"
+msgstr "Posición del primer elemento, desde 0"
+
+#: apps/reiwand-ctl/src/playlists.rs
+msgid "Remove every entry chosen by hand from a playlist and print their uids, in order"
+msgstr "Quitar de una lista todas las entradas elegidas a mano e imprimir sus uid, en orden"
+
+#: apps/reiwand-ctl/src/playlists/sources.rs
+msgid "With the source chosen by hand, also forget its items and print their uids"
+msgstr "Con la fuente elegida a mano, olvidar también sus elementos e imprimir sus uid"

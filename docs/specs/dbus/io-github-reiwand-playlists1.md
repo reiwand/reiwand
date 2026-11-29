@@ -129,6 +129,17 @@ Removes every occurrence of each item from a manual playlist.
 Removes the entries at `indexes` when `expected[i]` is the uid stored at `indexes[i]`;
 otherwise nothing changes and `Conflict` is returned.
 
+## `InsertEntries(s playlist, au indexes, as uids)`
+
+Puts `uids[i]` back at `indexes[i]`, from the lowest index up, so the entries that
+`RemoveEntries` took come back where they were. An index past the end is `InvalidArgs` and nothing
+changes.
+
+## `ClearEntries(s playlist) → (as uids)`
+
+Removes every entry of the `hand` source and returns their uids, in order; `AddItems` with them
+puts them back.
+
 ## `MoveItem(s playlist, u from, u to, s expected)`
 
 Moves the entry at `from` to `to` when the entry at `from` is `expected`; otherwise `Conflict`.
@@ -151,11 +162,16 @@ kind stays.
 Removes the source at `index`; the last source cannot be removed. The entries of a removed `hand`
 source stay stored and come back with a new `hand` source.
 
+## `ForgetSource(s playlist, u index) → (as uids)`
+
+Removes the source at `index` as `RemoveSource` does; when it is the `hand` source its entries are
+removed too, and their uids are returned in order (empty for any other source).
+
 ## `MoveSource(s playlist, u from, u to)`
 
 Moves the source at `from` to `to`.
 
-`AddItems`, `RemoveItems`, `RemoveEntries` and `MoveItem` need a `hand` source (`InvalidArgs`
+`AddItems`, `RemoveItems`, `RemoveEntries`, `InsertEntries`, `ClearEntries` and `MoveItem` need a `hand` source (`InvalidArgs`
 otherwise); `SetQuery` is `InvalidArgs` for a playlist of several sources.
 
 ## `SetRule(s playlist, s key, s value)`

@@ -41,6 +41,19 @@ reiwand-ctl playlist source ls Mornings            # each source: kind, weight, 
 reiwand-ctl playlist source set Mornings 0 --weight 4   # source set changes --value or --weight; source move reorders
 ```
 
+The items added by hand are removed in bulk, and every command that removes them prints what it
+took, so it can be put back:
+
+```sh
+reiwand-ctl playlist remove-at Mornings 0 3 4      # the entries at those positions (from 0)
+reiwand-ctl playlist insert-at Mornings 3 ITEM...  # put items back from position 3, one after the other
+reiwand-ctl playlist clear Mornings > kept.txt     # every item added by hand; prints their uids in order
+reiwand-ctl playlist add Mornings $(cat kept.txt)  # and back
+reiwand-ctl playlist source rm Mornings 2 --forget # remove the items-by-hand source and forget its items
+```
+
+Without `--forget`, a removed items-by-hand source keeps its items for when it is added again.
+
 ## Providers, repositories and accounts
 
 ```sh

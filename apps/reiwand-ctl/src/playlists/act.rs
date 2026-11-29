@@ -58,6 +58,14 @@ pub async fn run(client: &Client, command: Playlist) -> Result<()> {
                 .map(|i| at(i).ok_or_else(|| usage(fill(told("the playlist has no entry %1"), &[&i]))));
             pl.remove_entries(&playlist, &indexes, &expected.collect::<Result<Vec<_>>>()?).await?
         }
+        Playlist::InsertAt { playlist, index, items } => {
+            let uids = resolve(client, &items).await?;
+            let indexes: Vec<u32> = (index..).take(uids.len()).collect();
+            pl.insert_entries(&playlist, &indexes, &strs(&uids)).await?
+        }
+        Playlist::Clear { playlist } => {
+            pl.clear_entries(&playlist).await?.iter().for_each(|uid| println!("{uid}"))
+        }
         Playlist::Move { playlist, from, to } => {
             let first = super::sources::hand_offset(client, &playlist).await?;
             let page: PlaylistPage = parse(&pl.get(&playlist, first + from, 1).await?)?;

@@ -53,6 +53,8 @@ pub enum Sourcing {
         playlist: String,
         #[arg(value_name = "INDEX", help = INDEX)]
         index: u32,
+        #[arg(long, help = "With the source chosen by hand, also forget its items and print their uids")]
+        forget: bool,
     },
     #[command(about = "Move a source of a playlist to another position")]
     Move {
@@ -101,7 +103,10 @@ pub async fn run(client: &Client, command: Sourcing) -> Result<()> {
             };
             pl.set_source(&playlist, index, &value, weight.unwrap_or(old.weight)).await?
         }
-        Sourcing::Rm { playlist, index } => pl.remove_source(&playlist, index).await?,
+        Sourcing::Rm { playlist, index, forget: false } => pl.remove_source(&playlist, index).await?,
+        Sourcing::Rm { playlist, index, forget: true } => {
+            pl.forget_source(&playlist, index).await?.iter().for_each(|uid| println!("{uid}"))
+        }
         Sourcing::Move { playlist, from, to } => pl.move_source(&playlist, from, to).await?,
     }
     Ok(())
@@ -112,12 +117,12 @@ pub fn said(command: &Sourcing) -> Option<String> {
         Sourcing::Set { playlist, index, .. } => {
             fill(told("source %1 of playlist %2 changed"), &[index, playlist])
         }
-        Sourcing::Rm { playlist, index } => {
+        Sourcing::Rm { playlist, index, forget: false } => {
             fill(told("source %1 removed from playlist %2"), &[index, playlist])
         }
         Sourcing::Move { playlist, from, to } => {
             fill(told("source %1 of playlist %2 moved to %3"), &[from, playlist, to])
         }
-        Sourcing::Ls { .. } | Sourcing::Add { .. } => return None,
+        Sourcing::Ls { .. } | Sourcing::Add { .. } | Sourcing::Rm { forget: true, .. } => return None,
     })
 }

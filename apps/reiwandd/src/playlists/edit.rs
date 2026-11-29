@@ -63,4 +63,31 @@ impl Daemon {
             indexes.iter().copied().zip(expected.iter().map(String::as_str)).collect();
         self.edit_entries(key, |lib, uid| lib.edit_entries(uid, EntryEdit::Remove(&entries)))
     }
+
+    pub fn insert_entries(&self, key: &str, indexes: &[u32], uids: &[String]) -> Result<()> {
+        limited(indexes, MAX_UIDS)?;
+        if indexes.len() != uids.len() {
+            return Err(invalid("indexes and uids must have the same length"));
+        }
+        let entries: Vec<(u32, &str)> =
+            indexes.iter().copied().zip(uids.iter().map(String::as_str)).collect();
+        self.edit_entries(key, |lib, uid| lib.edit_entries(uid, EntryEdit::Insert(&entries)))
+    }
+
+    pub fn clear_entries(&self, key: &str) -> Result<Vec<String>> {
+        let mut cleared = Vec::new();
+        self.edit_entries(key, |lib, uid| {
+            cleared = lib.clear_entries(uid)?;
+            Ok(())
+        })?;
+        Ok(cleared)
+    }
+
+    pub fn remove_playlist_items(&self, key: &str, uids: &[&str]) -> Result<()> {
+        self.edit_entries(key, |lib, uid| lib.remove_from_playlist_many(uid, uids))
+    }
+
+    pub fn move_entry(&self, key: &str, from: u32, to: u32, expected: &str) -> Result<()> {
+        self.edit_entries(key, |lib, uid| lib.edit_entries(uid, EntryEdit::Move { from, to, expected }))
+    }
 }
