@@ -53,6 +53,9 @@ pub(crate) async fn ask(
     (summary, body): (String, String),
     mut gone: tokio::sync::watch::Receiver<bool>,
 ) -> zbus::Result<Option<bool>> {
+    if *gone.borrow() {
+        return Ok(None);
+    }
     let notes = NotificationsProxy::new(bus).await?;
     let (mut actions, mut closed) =
         (notes.receive_action_invoked().await?, notes.receive_notification_closed().await?);
@@ -154,7 +157,8 @@ fn start(
 ) {
     group.sort();
     hub.changed();
-    tokio::spawn(settle::ask_group(bus.clone(), hub, path, package, group));
+    let gone = settle::listen(&package.0);
+    tokio::spawn(settle::ask_group(bus.clone(), hub, path, package, group, gone));
 }
 
 pub(crate) fn lights() -> Error {

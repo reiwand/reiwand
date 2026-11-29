@@ -35,3 +35,22 @@ async fn a_question_whose_scene_is_no_longer_shown_is_taken_back_and_asked_again
     let _ = grant(&client, hub.clone(), path.clone(), package(), Input::Audio).await;
     asked.recv().await.expect("the scene shown again is not asked about again");
 }
+
+#[tokio::test]
+async fn a_question_taken_back_before_it_is_shown_never_opens() {
+    let Some(bus) = private_bus() else { return };
+    let ((_server, mut asked), client) = (notifications(&bus.1).await, connect(&bus.1).await);
+    let dir = tempfile::tempdir().unwrap();
+    let (scene, hub, path) = ("org.example.early", hub(), dir.path().join("inputs.json"));
+    let package = (scene.to_owned(), "sha256:aa".to_owned(), "Early".to_owned());
+    show(&hub, scene, "DP-1", "sha256:aa");
+    let _ = grant(&client, hub.clone(), path.clone(), package, Input::Audio).await;
+    withdraw(scene);
+    let start = Instant::now();
+    while lock(&ASKED).contains_key(&(scene.to_owned(), Input::Audio)) {
+        assert!(start.elapsed() < Duration::from_secs(10), "the question taken back early stays open");
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+    let opened = tokio::time::timeout(Duration::from_millis(300), asked.recv()).await;
+    assert!(opened.is_err(), "a notification opened for a scene no longer shown: {opened:?}");
+}

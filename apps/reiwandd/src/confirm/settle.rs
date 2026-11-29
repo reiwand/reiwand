@@ -11,6 +11,11 @@ use tokio::sync::watch;
 
 static ASKING: LazyLock<Mutex<BTreeMap<String, watch::Sender<bool>>>> = LazyLock::new(Default::default);
 
+pub(super) fn listen(scene: &str) -> watch::Receiver<bool> {
+    let mut asking = lock(&ASKING);
+    asking.entry(scene.to_owned()).or_insert_with(|| watch::channel(false).0).subscribe()
+}
+
 pub(crate) fn withdraw(scene: &str) {
     if let Some(asking) = lock(&ASKING).remove(scene) {
         asking.send_replace(true);
@@ -29,8 +34,8 @@ pub(super) async fn ask_group(
     path: PathBuf,
     (scene, key, title): (String, String, String),
     group: Vec<Input>,
+    gone: watch::Receiver<bool>,
 ) {
-    let gone = lock(&ASKING).entry(scene.clone()).or_insert_with(|| watch::channel(false).0).subscribe();
     let answer = ask(&bus, crate::words::request_group(&title, &group), gone.clone()).await;
     if *gone.borrow() {
         let mut all = lock(&ASKED);
