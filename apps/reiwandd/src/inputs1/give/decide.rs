@@ -1,4 +1,3 @@
-use crate::callers::caller;
 use crate::compositor::lock;
 use crate::error::{Error, Result, invalid};
 use crate::inputs::grants_path;
@@ -19,7 +18,7 @@ impl crate::inputs1::Inputs {
         let scene = crate::inputs1::ids::scene_id(scene)?.to_owned();
         let answers = answers(&allow, &deny)?;
         let (key, title) = lock(&hub.control).package(&scene, (!key.is_empty()).then_some(key))?;
-        let (now, asked) = split(caller(call.0, call.1).await.trusted(), answers);
+        let (now, asked) = split(crate::callers::gives(call.0, call.1).await, answers);
         let (kept, scene_id, key_id) = (hub.clone(), scene.clone(), key.clone());
         d.run(move |d| {
             for (input, on) in now {

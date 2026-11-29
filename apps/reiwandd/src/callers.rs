@@ -36,6 +36,17 @@ pub(crate) async fn caller(bus: &zbus::Connection, header: &Header<'_>) -> Calle
     found
 }
 
+/// Who may give and decide permissions. Outside the Flatpak, a trusted caller. Inside it the service
+/// cannot tell its callers apart (it sees no process outside its sandbox), so every caller may, as the
+/// app, the tray and reiwand-ctl do outside it: the user gives permissions from Reiwand the same way.
+pub(crate) async fn gives(bus: &zbus::Connection, header: &Header<'_>) -> bool {
+    grants(crate::flatpak::app_id().is_some(), caller(bus, header).await)
+}
+
+fn grants(flatpak: bool, caller: Caller) -> bool {
+    flatpak || caller.trusted()
+}
+
 pub(crate) fn forget(name: &str) {
     lock(&KNOWN).remove(name);
 }
@@ -136,6 +147,21 @@ mod tests {
         assert!(!privileged("Name:\tkwin_wayland\n", identity, "kwin_wayland\n"));
         assert!(!privileged(status, "         0       1000          1\n", "kwin_wayland\n"));
         assert!(!privileged(status, "", "kwin_wayland\n"));
+    }
+
+    #[test]
+    fn in_the_flatpak_every_caller_gives_permissions_and_outside_only_a_known_one() {
+        let all = [Caller::Ctl, Caller::Ours, Caller::Shell, Caller::Compositor, Caller::Other];
+        assert!(
+            all.iter().all(|c| grants(true, *c)),
+            "a caller of the Flatpak's service cannot give permissions"
+        );
+        let outside: Vec<Caller> = all.into_iter().filter(|c| grants(false, *c)).collect();
+        assert_eq!(
+            outside,
+            [Caller::Ctl, Caller::Ours, Caller::Shell],
+            "outside the Flatpak the rule changed"
+        );
     }
 
     #[tokio::test]

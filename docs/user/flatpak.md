@@ -80,10 +80,10 @@ only to read the resolution of each screen (the daemon opens no windows), X11 on
 the app, the D-Bus names of the app and the daemon, screen locking and battery, the system
 keyring (Secret Service) for the passwords and keys of the providers, KWin to load the pointer
 script only while a scene with permission or a parallax that follows the pointer uses it, desktop
-notifications, only to ask you before giving a scene the sound or the pointer (inside the Flatpak
-the daemon cannot see which program asks, so it always asks this way: the app, the tray and
-`reiwand-ctl input grant` say that the question is in the notification, also when tapping "Allow"
-on a scene's question, and the pointer position is only accepted from the KWin script), read
+notifications (inside the Flatpak the daemon cannot see which program asks, so you give a scene
+the sound, the pointer, the network or the lights from the app or the tray as with the AppImage,
+with no desktop question; another Flatpak with the permission to talk to the daemon, shown when you
+install it, could give them too; the pointer position is only accepted from the KWin script), read
 access to Pictures, Videos and Downloads, write access only to `~/.local/share/reiwand/edits/`,
 and network. The network is only used for the wallpaper providers, the repositories and the server
 of your own that you add, and for the depth model and ONNX Runtime when you ask for them. Time

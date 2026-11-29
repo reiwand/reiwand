@@ -85,7 +85,8 @@ Permissions saved by earlier versions, which only had the id, are asked again.
 
 ## Requests from other programs
 
-If another program asks for it over D-Bus, the daemon does not grant it.
+If another program asks for it over D-Bus, the daemon does not grant it (outside the Flatpak; inside
+it, see [Flatpak](../flatpak.md)).
 
 1. It asks you with a Reiwand desktop notification that names the scene.
 2. Only your answer in it counts, and it only applies it to that package. *Not now* does not remove

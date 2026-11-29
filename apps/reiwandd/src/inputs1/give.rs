@@ -1,4 +1,3 @@
-use crate::callers::caller;
 use crate::compositor::lock;
 use crate::daemon::Daemon;
 use crate::error::Result;
@@ -24,7 +23,7 @@ impl super::Inputs {
         let (d, hub) = self.parts()?;
         let (input, scene) = (super::ids::parse(input)?, super::ids::scene_id(scene)?.to_owned());
         let (key, title) = lock(&hub.control).package(&scene, key)?;
-        let trusted = caller(call.0, call.1).await.trusted();
+        let trusted = crate::callers::gives(call.0, call.1).await;
         if !crate::confirm::askable(input) && !trusted {
             return Err(crate::confirm::lights());
         }

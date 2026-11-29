@@ -24,8 +24,8 @@ starts it again. `playback.scene_capture = false` turns audio off for every scen
 
 Web pages (`web.md`) take the same `audio`, `pointer` and `clicks` grants; `network` is a fourth
 input that only web pages that list origins in `permissions.network.allow` declare. Only the app,
-the tray and `reiwand-ctl` grant it (`AccessDenied` for other callers, which cannot ask the user for
-it), and granting or revoking it starts the shown page again with or without those origins.
+the tray and `reiwand-ctl` grant it (in the Flatpak, every caller; `AccessDenied` for other callers,
+which cannot ask the user for it), and granting or revoking it starts the shown page again with or without those origins.
 `rgb` is a fifth input, declared by packages that set `permissions.rgb` (`package.md`): a scene with
 an `adjustment` layer that sets `rgb: true` or a web page that calls `window.reiwand.rgb.setImage`.
 Only the app, the tray and `reiwand-ctl` grant it, as `network`; the colors reach the lights only while
@@ -87,9 +87,12 @@ scene with that id. Granting twice changes nothing.
 
 Only the app, the tray and `reiwand-ctl` grant at once: the daemon reads the executable of the calling
 process (from the process id that the bus gives) and accepts the `reiwand-ctl` and `reiwand-app` next to
-its own executable and the Plasma shell that runs the tray, a system file found on `PATH`. For any
-other caller, and for every caller of the Flatpak, where the daemon cannot see the processes outside
-its sandbox, it asks the user in a desktop notification (`org.freedesktop.Notifications`) with
+its own executable and the Plasma shell that runs the tray, a system file found on `PATH`. In the
+Flatpak the daemon cannot see the processes outside its sandbox and cannot tell its callers apart, so
+every caller grants and decides at once there, as the app, the tray and `reiwand-ctl` do outside it
+(`Grant`, `GrantPackage` and `Decide` only). Limit: another Flatpak that has the permission to talk to
+`io.github.reiwand.Daemon`, shown when it is installed, could give a wallpaper the network or the
+lights. For any other caller outside the Flatpak it asks the user in a desktop notification (`org.freedesktop.Notifications`) with
 *Allow* and *Not now*, returns `Unconfirmed` (`the user is asked in a notification; the input is
 granted once allowed`) and applies the answer when it comes to the package the notification named:
 *Allow* grants it while an output still shows it, *Not now* records the decline as `Revoke` does
