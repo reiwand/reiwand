@@ -43,7 +43,6 @@ fn fs_tonemap(in: Out) -> @location(0) vec4<f32> {
     if in.uv.x < item.mode.w {
         return vec4<f32>(rgb * c.a, c.a);
     }
-    // srgb_to_linear: the color the screen would show, glow included, read once more as sRGB.
     if item.mode.z > 2.5 {
         rgb = decode(max(rgb, vec3<f32>(0.0)));
         if item.mode.x <= 1.0 {
