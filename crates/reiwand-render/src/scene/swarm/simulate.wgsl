@@ -28,7 +28,6 @@ fn up(a: f32, b: f32, t: f32, linear: bool) -> f32 {
     return select(0.0, 1.0, t >= a);
 }
 
-// Bit k of sim.remap.y: force k's window ramps in a straight line instead of easing.
 fn window(k: u32, t: f32) -> f32 {
     let w = sim.forces[k * 4u + 3u];
     let linear = ((sim.remap.y >> k) & 1u) == 1u;
@@ -52,7 +51,6 @@ fn wobble(p: Particle, k: u32, a: f32) -> vec4<f32> {
     let u = rand(p.id, key);
     let freq = lerp(f.x, f.y, u);
     let fade = window(k, clamp(a / p.life, 0.0, 1.0));
-    // A shared draw takes the frequency's random number for the scale and the phase too.
     let tied = sim.forces[k * 4u].w > 0.5;
     let ra = select(rand(p.id, key + 1u), u, tied);
     let phase = select(lerp(g.x, g.y, rand(p.id, key + 2u)), lerp(g.x, g.y, u) * freq / TAU, tied);

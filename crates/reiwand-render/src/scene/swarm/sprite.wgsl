@@ -129,7 +129,6 @@ fn vs_particle(
     let mid = select(vec2<f32>(-0.5 * tail, 0.0), vec2<f32>(0.0, 0.5 * tail), upright) * squash;
     q = mid + (q - mid) * grow.xy;
     let off = select(q, vec2<f32>(-q.y, q.x), upright);
-    // A segment, or a stretch anchored at its centre (look.turn.w), is centred on the particle.
     let lead = select(0.0, 0.5 * tail, spanned || look.turn.w > 0.5);
     let p = vec3<f32>(s.position + turn * (off.x + lead) + vec2<f32>(-turn.y, turn.x) * off.y, 1.0);
     out.position = vec4<f32>(dot(look.m0.xyz, p), dot(look.m1.xyz, p), 0.0, 1.0);

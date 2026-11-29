@@ -1,5 +1,3 @@
-// 3D simplex noise of the `noise_field` force: the same numbers as `simplex.rs` of the scene crate
-// (one octave, within -1..1; the last corner takes its gradient from perm[i+1+perm[j+1+perm[k]]]).
 var<private> PERM: array<u32, 256> = array<u32, 256>(
     151u, 160u, 137u, 91u, 90u, 15u, 131u, 13u, 201u, 95u, 96u, 53u, 194u, 233u, 7u, 225u,
     140u, 36u, 103u, 30u, 69u, 142u, 8u, 99u, 37u, 240u, 21u, 10u, 23u, 190u, 6u, 148u,
