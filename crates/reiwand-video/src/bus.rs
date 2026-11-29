@@ -5,13 +5,15 @@ use gstreamer as gst;
 use gstreamer::glib::WeakRef;
 use gstreamer::prelude::*;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 const LOG_PERIOD: Duration = Duration::from_secs(5);
 const STOP_WAIT: Duration = Duration::from_secs(2);
 const STUCK: Duration = Duration::from_secs(1);
+
+static STOPPING: AtomicUsize = AtomicUsize::new(0);
 
 pub(crate) struct Pipe {
     pub(crate) playbin: gst::Element,
@@ -77,8 +79,11 @@ impl Drop for Pipe {
             if let Some(stopped) = stopped
                 && let Err(RecvTimeoutError::Timeout) = stopped.recv_timeout(STOP_WAIT)
             {
-                tracing::warn!("playback did not stop within {STOP_WAIT:?}, waiting for it");
+                let stuck = STOPPING.fetch_add(1, Ordering::Relaxed) + 1;
+                tracing::warn!(stuck, "playback did not stop within {STOP_WAIT:?}, waiting for it");
                 let _ = stopped.recv();
+                STOPPING.fetch_sub(1, Ordering::Relaxed);
+                tracing::info!("a playback that was slow to stop has stopped");
             }
             drop(playbin);
         });
