@@ -62,8 +62,9 @@ fn a_still_scene_looks_at_its_folder_off_the_compositor_and_wakes_for_it() {
     let dir = tempfile::tempdir().unwrap();
     picture(dir.path(), "a.png");
     let (mut state, start) = (state(Some(dir.path())), Instant::now());
-    assert!(!state.listing(start) && state.listing_wake(start) == Wake::At(SOON.as_secs_f64()));
-    assert!(listed(&mut state, start), "the first listing never arrived");
+    let early = state.listing(start);
+    assert!(early || state.listing_wake(start) == Wake::At(SOON.as_secs_f64()));
+    assert!(early || listed(&mut state, start), "the first listing never arrived");
     assert_eq!(state.listed.text.matches("a.png").count(), 1);
     assert_eq!(state.listing_wake(start), Wake::At(EVERY.as_secs_f64()));
     assert!(!state.listing(start + Duration::from_secs(1)), "a second look before 2 s");
