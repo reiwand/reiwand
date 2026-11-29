@@ -1,6 +1,6 @@
 use crate::audio::{Audio, from_output};
 use crate::wish::{Change, Gate, Wish};
-use crate::{Error, Event, Shared, Sink};
+use crate::{Error, Event, Shared, Sink, turn};
 use gstreamer as gst;
 use gstreamer::glib::WeakRef;
 use gstreamer::prelude::*;
@@ -35,15 +35,12 @@ impl Pipe {
             .name("reiwand-video-bus".into())
             .spawn(move || {
                 let _done = done;
-                watch_bus(&bus, (&weak, uri, shared), &flags.0, &flags.1, &*sink);
+                if begin(&weak, audible, &*sink) {
+                    watch_bus(&bus, (&weak, uri, shared, audible), &flags.0, &flags.1, &*sink);
+                }
             })
             .map_err(Error::state)?;
-        let pipe = Pipe { playbin, wish, stop, stopped: Some(stopped) };
-        match pipe.playbin.set_state(gst::State::Paused) {
-            Err(_) if audible => {}
-            started => drop(started.map_err(Error::state)?),
-        }
-        Ok(pipe)
+        Ok(Pipe { playbin, wish, stop, stopped: Some(stopped) })
     }
 
     pub(crate) fn set_playing(&self, playing: bool) {
@@ -90,12 +87,12 @@ impl Drop for Pipe {
 
 pub(crate) fn watch_bus(
     bus: &gst::Bus,
-    (weak, uri, shared): (&WeakRef<gst::Element>, String, Shared),
+    (weak, uri, shared, audible): (&WeakRef<gst::Element>, String, Shared, bool),
     stop: &AtomicBool,
     wish: &Wish,
     sink: &dyn Fn(Event),
 ) {
-    let mut gate = Gate::new(shared.seen.clone());
+    let mut gate = Gate::new(shared.seen.clone(), audible);
     let (mut warned, mut audio, mut pausing) = (None::<Instant>, Audio::new(uri, shared), None::<Instant>);
     while !stop.load(Ordering::Relaxed) {
         let (asked, wanted) = wish.read();
@@ -148,7 +145,19 @@ pub(crate) fn watch_bus(
         }
     }
     if let Some(playbin) = weak.upgrade() {
-        let _ = playbin.set_state(gst::State::Null);
+        let _ = turn::change(&playbin, gst::State::Null, audible);
+    }
+}
+
+fn begin(weak: &WeakRef<gst::Element>, audible: bool, sink: &dyn Fn(Event)) -> bool {
+    let Some(playbin) = weak.upgrade() else { return false };
+    match turn::change(&playbin, gst::State::Paused, audible) {
+        Err(e) if !audible => {
+            sink(Event::Error(Error::state(e).to_string()));
+            let _ = playbin.set_state(gst::State::Null);
+            false
+        }
+        _ => true,
     }
 }
 
@@ -164,3 +173,6 @@ fn unstick(playbin: &gst::Element, audio: &mut Audio) {
 fn remaining(at: Instant) -> u64 {
     at.saturating_duration_since(Instant::now()).as_millis() as u64
 }
+
+#[cfg(test)]
+mod tests;

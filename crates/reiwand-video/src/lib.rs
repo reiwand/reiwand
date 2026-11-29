@@ -14,6 +14,7 @@ mod probe;
 mod sound;
 mod still;
 mod strip;
+mod turn;
 mod video_sink;
 mod wish;
 

@@ -47,11 +47,12 @@ pub(crate) enum Change {
 pub(crate) struct Gate {
     seen: Arc<AtomicU64>,
     played: Option<(u64, Instant)>,
+    heard: bool,
 }
 
 impl Gate {
-    pub(crate) fn new(seen: Arc<AtomicU64>) -> Gate {
-        Gate { seen, played: None }
+    pub(crate) fn new(seen: Arc<AtomicU64>, heard: bool) -> Gate {
+        Gate { seen, played: None, heard }
     }
 
     fn early(&self) -> bool {
@@ -78,7 +79,7 @@ impl Gate {
         let change = match current == wanted {
             true => Change::Kept,
             false => {
-                playbin.set_state(wanted)?;
+                crate::turn::change(playbin, wanted, self.heard)?;
                 if playing { Change::Played } else { Change::Paused }
             }
         };

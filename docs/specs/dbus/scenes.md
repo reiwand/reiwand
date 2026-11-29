@@ -72,7 +72,9 @@ package up to 180.5 s; a sound that goes on longer is not played.
 - When the audio output fails (no device, a sound server that went away, also with a PipeWire
   GStreamer plugin older than 1.2), the scene and the videos go on silent, and the output is tried
   again once a PipeWire or PulseAudio device provider lists an audio sink, after 1 s and then twice
-  as long each time up to 60 s.
+  as long each time up to 60 s. Pipelines with an audio output change state one at a time and never
+  on the thread that draws: each change first waits up to 3 s for the last one to settle, and an
+  output that stays stuck longer is logged and left as it is while the picture goes on.
 - `GetState().outputs[x].sound` is `""` for content without sound layers, `"off"` while the sound
   is muted, has not started or every layer has stopped, `"playing"`, `"paused"`, or `"elsewhere"`
   when another output plays it.

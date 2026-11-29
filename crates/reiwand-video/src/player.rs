@@ -106,6 +106,7 @@ impl Player {
     pub fn set_volume(&self, volume: f64, muted: bool) {
         match &self.glide {
             Some(glide) => glide.set(if muted { 0.0 } else { volume }),
+            None if !self.audio => {}
             None => {
                 self.pipe.playbin.set_property("volume", volume.clamp(0.0, 1.0));
                 self.pipe.playbin.set_property("mute", muted);

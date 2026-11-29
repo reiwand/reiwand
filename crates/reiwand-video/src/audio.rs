@@ -171,12 +171,12 @@ impl Audio {
         let piped = sink.as_ref().is_some_and(|s| s.name() == SINK);
         self.restart = playbin.query_position::<gst::ClockTime>().filter(|at| !at.is_zero() && !piped);
         self.fresh = true;
-        let _ = playbin.set_state(gst::State::Null);
+        let _ = crate::turn::change(playbin, gst::State::Null, true);
         bus.set_flushing(true);
         bus.set_flushing(false);
         playbin.set_property("audio-sink", sink);
         playbin.set_property("uri", &self.uri);
-        let _ = playbin.set_state(gst::State::Paused);
+        let _ = crate::turn::change(playbin, gst::State::Paused, true);
     }
 }
 
