@@ -145,3 +145,17 @@ fn a_turn_that_is_never_given_back_is_taken_back() {
     drop(next);
     assert!(Turn::take(SETTLE, STUCK).is_some(), "the turn was not free after the taken-back one");
 }
+
+#[test]
+fn an_audio_output_closed_from_a_pause_is_not_left_muted() {
+    let _alone = alone();
+    let dir = tempfile::tempdir().expect("a temporary folder");
+    let Some(line) = tone(dir.path()) else { return };
+    assert!(change(&line, gst::State::Paused, true).is_ok());
+    assert!(change(&line, gst::State::Null, true).is_ok());
+    assert!(!line.property::<bool>("mute"), "a rebuilt output would stay silent");
+    line.set_property("mute", true);
+    assert!(change(&line, gst::State::Paused, true).is_ok());
+    assert!(change(&line, gst::State::Null, true).is_ok());
+    assert!(line.property::<bool>("mute"), "a muted output came back unmuted");
+}

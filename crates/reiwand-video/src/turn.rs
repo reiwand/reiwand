@@ -76,31 +76,31 @@ pub(crate) fn change_within(
     if !settle(playbin, within) {
         tracing::warn!("the audio output did not finish its last change within {within:?}");
     }
-    if state == gst::State::Null {
-        prime(playbin, within);
-    }
+    let muted = (state == gst::State::Null).then(|| prime(playbin, within)).flatten();
     let changed = playbin.set_state(state);
+    muted.into_iter().for_each(|muted| playbin.set_property("mute", muted));
     if changed == Ok(gst::StateChangeSuccess::Async) && !settle(playbin, within) {
         tracing::warn!(?state, "the audio output did not reach its state within {within:?}");
     }
     changed
 }
 
-fn prime(playbin: &gst::Element, within: Duration) {
+fn prime(playbin: &gst::Element, within: Duration) -> Option<bool> {
     if playbin.current_state() != gst::State::Paused {
-        return;
+        return None;
     }
-    if playbin.find_property("mute").is_some() {
-        playbin.set_property("mute", true);
-    }
+    let muted = playbin.find_property("mute").map(|_| playbin.property::<bool>("mute"));
+    muted.is_some().then(|| playbin.set_property("mute", true));
     let from = playbin.query_position::<gst::ClockTime>();
     if playbin.set_state(gst::State::Playing).is_err() || !settle(playbin, within) {
-        return tracing::warn!("the audio output could not play before it closes");
+        tracing::warn!("the audio output could not play before it closes");
+        return muted;
     }
     let ends = Instant::now() + PRIMED;
     while Instant::now() < ends && playbin.query_position::<gst::ClockTime>() == from {
         std::thread::sleep(Duration::from_millis(5));
     }
+    muted
 }
 
 #[cfg(test)]
