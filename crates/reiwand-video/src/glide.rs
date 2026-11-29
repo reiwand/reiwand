@@ -20,6 +20,7 @@ struct Course {
     seen: Option<gst::ClockTime>,
     glide: Option<(gst::ClockTime, gst::ClockTime, f64, f64)>,
     pace: Option<f64>,
+    instant: Option<f64>,
 }
 
 pub(crate) struct Glide {
@@ -89,7 +90,10 @@ impl Glide {
             let mut course = crate::lock(&course);
             if let Some(event) = info.event() {
                 if matches!(event.type_(), gst::EventType::FlushStop | gst::EventType::Segment) {
-                    course.seen = None;
+                    (course.seen, course.instant) = (None, None);
+                }
+                if let gst::EventView::InstantRateChange(change) = event.view() {
+                    course.instant = Some(change.multiplier());
                 }
                 return gst::PadProbeReturn::Ok;
             }
@@ -97,7 +101,7 @@ impl Glide {
             let segment = pad.sticky_event::<gst::event::Segment>(0);
             let time =
                 segment.as_ref().and_then(|s| s.segment().downcast_ref::<gst::format::Time>().cloned());
-            course.pace = time.as_ref().map(|s| s.rate() * s.applied_rate());
+            course.pace = time.as_ref().map(|s| s.rate() * s.applied_rate() * course.instant.unwrap_or(1.0));
             let stream =
                 |at: Option<gst::ClockTime>| time.as_ref().zip(at).and_then(|(s, at)| s.to_stream_time(at));
             let start = stream(buffer.pts());
