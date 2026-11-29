@@ -39,6 +39,24 @@ QtObject {
         must(away === false && here === true, "Previous, Next and Pause show outside the library and the lists, or not in them: " + away + " " + here);
     }
 
+    function creating() {
+        page.creator.open();
+        const fields = CheckKit.find(page.creator.contentItem, item => item instanceof TextInput || item.placeholderText !== undefined);
+        const create = CheckKit.find(page.creator.contentItem, item => item.text === App.tr("Create") && item.visible);
+        must(fields !== null && create !== null, "the new playlist panel lacks its fields or its Create button");
+        const column = fields.parent;
+        const boxes = column.children.filter(item => item.placeholderText !== undefined);
+        const labels = column.children.filter(item => item.text !== undefined && item.placeholderText === undefined && item.text !== "");
+        must(boxes.length === 2 && labels.length >= 3, "the new playlist panel does not label its name and search fields: " + boxes.length + " " + labels.length);
+        must(boxes[1].y > boxes[0].y + boxes[0].height - 1 && boxes[0].width === boxes[1].width, "the name and search fields are not stacked at one width");
+        must(boxes[0].width > page.creator.width * 0.8, "the fields of the new playlist panel are not as wide as the panel: " + boxes[0].width + " of " + page.creator.width);
+        const where = create.mapToItem(page.creator.contentItem, 0, 0);
+        const field = boxes[1].mapToItem(page.creator.contentItem, 0, 0);
+        must(where.y > field.y + boxes[1].height, "the Create button of the new playlist panel is not below the fields");
+        must(labels.every(item => item.implicitWidth <= boxes[0].width), "a line of the new playlist panel is wider than its fields");
+        page.creator.close();
+    }
+
     function ordering() {
         const list = page.editor.list;
         page.editor.items = [
@@ -121,6 +139,7 @@ QtObject {
         must(page.shown.length === page.running.length, "the filter Running still shows stopped playlists");
         page.kind = 0;
         rotating();
+        creating();
         const first = page.playlists[0];
         page.opened = first.uid;
         must(page.skeleton === "options" && page.route.length === 2, "editing a playlist does not open its options");

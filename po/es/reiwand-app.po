@@ -5689,8 +5689,8 @@ msgid "Leave the search empty to choose its wallpapers by hand."
 msgstr "Deja la búsqueda vacía para elegir sus fondos a mano."
 
 #: apps/reiwand-app/qml/PlaylistNew.qml
-msgid "Search, for example fav:yes"
-msgstr "Búsqueda, por ejemplo fav:yes"
+msgid "For example fav:yes"
+msgstr "Por ejemplo fav:yes"
 
 #: apps/reiwand-app/qml/PlaylistOther.qml
 #: apps/reiwand-app/qml/facade/Labels.qml
