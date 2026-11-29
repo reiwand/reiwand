@@ -6,6 +6,7 @@ mod benchplace;
 mod benchplan;
 mod benchstore;
 mod choices;
+mod corners;
 mod covered;
 mod depth;
 mod details;

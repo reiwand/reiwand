@@ -115,13 +115,12 @@ Item {
         }
     }
 
-    AnimatedImage {
+    Moving {
         anchors.fill: parent
+        corner: PreviewLook.cardRadius
         visible: card.middle && !card.staying && status === AnimatedImage.Ready
         source: card.middle && !card.staying ? card.animated : ""
         playing: visible && card.Window.visibility !== Window.Hidden
-        fillMode: Image.PreserveAspectCrop
-        cache: false
     }
 
     LiveCover {

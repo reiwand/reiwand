@@ -91,13 +91,11 @@ Item {
             icon: cover.icon
         }
 
-        AnimatedImage {
+        Moving {
             anchors.fill: parent
             visible: cover.moving.toString() !== "" && status === AnimatedImage.Ready
             source: cover.moving
             playing: visible && cover.Window.visibility !== Window.Hidden
-            cache: false
-            fillMode: Image.PreserveAspectCrop
             opacity: cover.off ? Look.coverDimmed : 1
         }
 
@@ -105,6 +103,7 @@ Item {
             anchors.fill: parent
             uid: cover.liveUid
             wanted: cover.live && cover.hovered && cover.visible && cover.Window.active
+            corner: Look.radius
         }
 
         Rectangle {

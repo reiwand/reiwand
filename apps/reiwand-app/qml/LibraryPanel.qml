@@ -38,15 +38,13 @@ QQC2.ScrollView {
                 cache: false
             }
 
-            AnimatedImage {
+            Moving {
                 id: moving
 
                 anchors.fill: parent
                 visible: panel.host.animated !== "" && status === AnimatedImage.Ready
                 source: panel.host.animated
                 playing: visible && !(App.state.on_battery ?? false)
-                fillMode: Image.PreserveAspectCrop
-                cache: false
             }
         }
     }

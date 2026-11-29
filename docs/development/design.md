@@ -210,7 +210,9 @@ are soft and dark, never coloured, never hard-offset.
 - Use the `Shadow` piece (`qml/Shadow.qml`) as a child of an opaque background. Its `kind` is
   `cover` (every cover), `focus` (the lit cover), `row` (the lit row) or `panel` (small panel,
   menu, notice). It exists only when the window draws with the graphics card, so the surface
-  must look right without it. `Photo` rounds covers (`corner`, `lowCorner`).
+  must look right without it. `Photo` rounds covers (`corner`, `lowCorner`), `Moving` rounds their
+  animated previews and `LiveCover` its live ones (`corner`): every layer of a card keeps its radius,
+  also while its preview plays.
 - On the server use `--shadow` (covers, notes, images) and `--shadow-row` (the lit row).
 
 Shapes are quiet and rectangular. `Look.radius` and `--radius` (6 px) for covers, buttons, rows,
