@@ -101,8 +101,7 @@ Window {
     function choose(offset) {
         if (!working)
             return;
-        if (offset === 0)
-            finish(0);
+        offset === 0 ? finish(0) : panel.reel.step(offset);
         ask(offset === 0 ? "BrowseApply" : "Browse", offset === 0 ? [output, ""] : [output, session.source ?? "", offset]);
     }
 
@@ -120,6 +119,7 @@ Window {
             return;
         const steps = (wheel < 0 ? 1 : -1) * notches;
         wheel = 0;
+        panel.reel.step(steps);
         ask("Browse", [output, session.source ?? "", steps]);
     }
 

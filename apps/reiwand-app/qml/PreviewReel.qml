@@ -11,6 +11,7 @@ Item {
     property string animated: ""
     property string playUid: ""
     property alias cards: cards
+    property var last: null
     signal chosen(int offset)
 
     function slots(state) {
@@ -30,7 +31,24 @@ Item {
         return false;
     }
 
+    function step(steps) {
+        let state = last;
+        for (let left = Math.abs(steps); left > 0 && state && state.candidate; left--) {
+            const ahead = state.ahead ?? [];
+            const behind = state.behind ?? [];
+            const next = steps > 0 ? ahead[0] : behind[0];
+            state = next ? Object.assign({}, state, {
+                "candidate": next,
+                "ahead": steps > 0 ? ahead.slice(1) : [state.candidate].concat(ahead),
+                "behind": steps > 0 ? [state.candidate].concat(behind) : behind.slice(1)
+            }) : null;
+        }
+        if (state)
+            sync(state);
+    }
+
     function sync(state) {
+        last = state;
         const wanted = slots(state);
         for (let at = cards.count - 1; at >= 0; at--) {
             const row = cards.get(at);

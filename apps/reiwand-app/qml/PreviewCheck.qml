@@ -44,6 +44,7 @@ Timer {
     property int loaded: 0
     property int logged: 0
     property bool keyed: false
+    property string moved: ""
     readonly property var stepping: Object.assign({}, empty, {
         "active": true,
         "count": 3,
@@ -71,7 +72,10 @@ Timer {
                 check.loaded = check.loads();
                 check.since = Date.now();
                 shown.take(stepped);
-            }, () => Date.now() - check.since > PreviewLook.pace * 3 && shown.candidate.title === "T2" && (check.loads() === check.loaded || check.fail("a step loaded the thumbnails again: " + check.loaded + " → " + check.loads()))]]
+            }, () => Date.now() - check.since > PreviewLook.pace * 3 && shown.candidate.title === "T2" && (check.loads() === check.loaded || check.fail("a step loaded the thumbnails again: " + check.loaded + " → " + check.loads()))], [() => shown.take(stepping), () => check.settled() && shown.candidate.title === "T1"], [() => {
+                shown.press(Qt.Key_Right);
+                check.moved = shown.panel.reel.card(0)?.item.title ?? "";
+            }, () => check.moved === "T2" || check.fail("the reel waits for the service before it moves: " + check.moved)]]
     readonly property var all: steps.concat(timing)
     readonly property var steps: [[() => {}, () => shown.began && shown.live && shown.mode === "normal" && shown.candidate.title === "Aurora" && shown.panel.reel.cards.count === 3 && shown.position === App.tr("%1 of %2", 2, 3) && shown.panel.hints.model.length === 3], [() => shown.press(Qt.Key_Right), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",1]' && shown.candidate.title === "Waves" && shown.panel.reel.card(0).item.title === "Waves"], [() => shown.press(Qt.Key_Left), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",-1]'], [() => {
                 shown.scroll(-60);
