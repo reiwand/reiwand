@@ -113,7 +113,7 @@ Item {
 
     Shortcut {
         sequence: "Esc"
-        enabled: keys.area.visible && keys.view.unfolded !== ""
+        enabled: keys.area.visible && keys.view.unfolded !== "" && keys.area.focusUnit !== "canvas"
         onActivated: keys.view.unfold("")
     }
 }

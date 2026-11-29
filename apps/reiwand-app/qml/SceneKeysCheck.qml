@@ -63,9 +63,12 @@ Timer {
         const after = JSON.stringify(page.gizmos.find(gizmo => gizmo.pointer === chosen.pointer));
         if (after === before || page.view.history.done.length !== steps + 2)
             throw new Error("the arrow keys on the canvas do not move the chosen layer");
+        page.layout.view.unfold("check");
         walk.press(Qt.Key_Escape, 0);
-        if (overlays.activeFocus)
-            throw new Error("the Escape key does not leave the canvas");
+        const kept = page.layout.view.unfolded === "check";
+        page.layout.view.unfold("");
+        if (overlays.activeFocus || !kept)
+            throw new Error("the Escape key does not leave the canvas while a rail panel is unfolded");
     }
 
     // Each of the six layouts, chosen on one tick and walked with Tab on the next, once its groups
