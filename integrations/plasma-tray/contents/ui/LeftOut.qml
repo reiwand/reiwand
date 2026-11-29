@@ -26,7 +26,9 @@ QtObject {
         return [used, sandbox === "reduced" ? i18n("Its web engine runs without part of its sandbox on this computer.") : ""].filter(t => t).join(" ");
     }
 
-    function level(info, state) {
+    function stats(info, state) {
+        if (!info.quality)
+            return [];
         const reasons = {
             "device": i18n("the most this graphics card allows"),
             "cost": i18n("lowered because the scene is heavy for this graphics card"),
@@ -36,30 +38,21 @@ QtObject {
             "slow": i18n("lowered because its frames took too long on the graphics card"),
             "user": i18n("chosen by you")
         };
-        const quality = info.quality_pace > 1 ? i18n("Quality %1 of 3 at %2 frames a second", info.quality.slice(1), info.fps) : i18n("Quality %1 of 3", info.quality.slice(1));
-        const tier = String(state?.tier ?? "").slice(1);
-        const card = !tier ? "" : state.tier_measured ? i18n("graphics card class %1 of 3, measured", tier) : i18n("graphics card class %1 of 3, from its model", tier);
-        return [[reasons[info.quality_reason] ? quality + ": " + reasons[info.quality_reason] : quality, card].filter(t => t).join(" · "), timing(info), note(info)].filter(t => t).join("\n");
-    }
-
-    function timing(info) {
         const steps = {
-            "model": i18n("The level comes from the estimate until frames are measured."),
-            "steady": i18n("The level holds: frames fit, without enough room for the next level."),
-            "climbed": i18n("The level went up: frames had time to spare."),
-            "dropped": i18n("The level went down: frames took longer than the target."),
-            "top": i18n("This is the highest level allowed now."),
-            "held": i18n("The next level was measured and does not fit."),
-            "still": i18n("Even the lowest level is far too slow, so the scene stays still at its poster."),
-            "halved": i18n("The frame rate was halved: frames took longer than the target and the level stays."),
-            "doubled": i18n("The frame rate went back up: frames had time to spare.")
+            "model": i18n("Estimated, not measured yet"),
+            "steady": i18n("Holds"),
+            "climbed": i18n("Went up"),
+            "dropped": i18n("Went down"),
+            "top": i18n("The highest allowed now"),
+            "held": i18n("The next one does not fit"),
+            "still": i18n("Still, at its poster"),
+            "halved": i18n("Frame rate halved"),
+            "doubled": i18n("Frame rate back up")
         };
-        const step = steps[info.quality_step ?? ""];
-        if (!step)
-            return "";
-        if (info.quality_frame_ms === null || info.quality_frame_ms === undefined)
-            return i18n("GPU time not measured yet. %1", step);
-        return i18n("Measured GPU time: %1 ms a frame, for a target of %2 ms. %3", Number(info.quality_frame_ms).toFixed(1), Number(info.quality_period_ms).toFixed(1), step);
+        const level = info.quality.slice(1);
+        const tier = String(state?.tier ?? "").slice(1);
+        const timed = info.quality_frame_ms !== null && info.quality_frame_ms !== undefined;
+        return [[i18n("Quality"), info.quality_pace > 1 ? i18n("%1 of 3 at %2 frames a second", level, info.fps) : i18n("%1 of 3", level)], [i18n("Why"), reasons[info.quality_reason] ?? ""], [i18n("Graphics card"), !tier ? "" : state.tier_measured ? i18n("class %1 of 3 (measured)", tier) : i18n("class %1 of 3 (from its model)", tier)], [i18n("GPU time"), steps[info.quality_step ?? ""] === undefined ? "" : timed ? i18n("%1 ms a frame (target %2 ms)", Number(info.quality_frame_ms).toFixed(1), Number(info.quality_period_ms).toFixed(1)) : i18n("not measured yet")], [i18n("Level"), steps[info.quality_step ?? ""] ?? ""]].filter(pair => pair[1] !== "");
     }
 
     function note(info) {

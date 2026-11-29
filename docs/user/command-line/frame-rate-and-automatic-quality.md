@@ -136,7 +136,7 @@ It presents with three images so that the GPU draws one frame while the next is 
 
 ## Where to see it
 
-`reiwand-ctl state`, the app and the tray show the measured class, the level and why it dropped.
+`reiwand-ctl state`, the app and the tray (in its closed "Statistics" section) show the measured class, the level and why it dropped.
 They also show the GPU time measured per frame against the interval, the pace and the last decision
 of the pilot.
 

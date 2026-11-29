@@ -53,7 +53,7 @@ TestCase {
         compare(reasons.note(shown({})), "");
     }
 
-    function test_level_lines() {
+    function test_stats_are_label_and_value_pairs() {
         const timed = shown({
             "quality_frame_ms": 25,
             "quality_period_ms": 33.3,
@@ -61,13 +61,21 @@ TestCase {
             "quality_pace": 2,
             "fps": 30
         });
-        compare(reasons.level(timed, {}).split("\n"), ["Quality 2 of 3 at 30 frames a second: chosen by you", "Measured GPU time: 25.0 ms a frame, for a target of 33.3 ms. The frame rate was halved: frames took longer than the target and the level stays."]);
-        compare(reasons.timing(shown({
+        compare(reasons.stats(timed, {
+            "tier": "t2",
+            "tier_measured": true
+        }), [["Quality", "2 of 3 at 30 frames a second"], ["Why", "chosen by you"], ["Graphics card", "class 2 of 3 (measured)"], ["GPU time", "25.0 ms a frame (target 33.3 ms)"], ["Level", "Frame rate halved"]]);
+        compare(reasons.stats(shown({
             "quality_step": "model"
-        })), "GPU time not measured yet. The level comes from the estimate until frames are measured.");
-        compare(reasons.level(shown({
+        }), {}), [["Quality", "2 of 3"], ["Why", "chosen by you"], ["GPU time", "not measured yet"], ["Level", "Estimated, not measured yet"]]);
+        compare(reasons.stats({}, {}), []);
+    }
+
+    function test_the_note_of_a_slow_scene_is_not_a_statistic() {
+        compare(reasons.note(shown({
             "quality_auto": "still"
-        }), {}).split("\n").length, 2);
+        })).startsWith("This scene is too heavy for this device"), true);
+        verify(typeof reasons.level === "undefined", "the sentence of the level is gone from the view");
     }
 
     LeftOut {

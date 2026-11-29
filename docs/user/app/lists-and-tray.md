@@ -65,6 +65,11 @@ On Plasma, the tray icon opens a panel with:
 
 "More" brings favorite, adjust, filter and remove. The Reiwand icon in the header of the panel and the right-click menu of the tray icon ("Open Reiwand" and "Settings…") open the app.
 
+Under each screen, "Statistics" is closed until you click it; it then lists short pairs: the
+quality level and why, the class of the graphics card (measured or from its model), the GPU time
+per frame against its target, and what the level did last. A warning about a heavy scene stays
+in view.
+
 If the service is not running, the panel says so.
 
 After Reiwand is updated, Plasma keeps running the tray it loaded when it started. When the

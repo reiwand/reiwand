@@ -62,7 +62,7 @@ temperature, so a heavy scene shows fewer frames a second instead of fewer detai
 the automatic choice and the GPU time of the frames move the level as usual. The reason is then
 `user`, and when the frames measured at the chosen level take more than 85 % of their interval
 (before 12 frames are measured: when the level costs more than the budget of the tier) the app
-(next to the quality choice in the settings and on each screen that shows the scene), the tray, the
+(next to the quality choice in the settings and on each screen that shows the scene), the tray (which keeps the level, the class, the GPU time and the last decision as label and value pairs in a closed "Statistics" section, and shows the warning outside it), the
 phone (under its quality setting) and `reiwand-ctl quality` and `reiwand-ctl state` warn: the measured
 time against the interval and the rate it allows (or the cost against the budget), that frames may
 drop and battery use rise, and whether the automatic choice would lower the level or keep the scene
