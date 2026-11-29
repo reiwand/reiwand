@@ -75,7 +75,7 @@ Timer {
             }, () => Date.now() - check.since > PreviewLook.pace * 3 && shown.candidate.title === "T2" && (check.loads() === check.loaded || check.fail("a step loaded the thumbnails again: " + check.loaded + " → " + check.loads()))], [() => shown.take(stepping), () => check.settled() && shown.candidate.title === "T1"], [() => {
                 shown.press(Qt.Key_Right);
                 check.moved = shown.panel.reel.card(0)?.item.title ?? "";
-            }, () => check.moved === "T2" || check.fail("the reel waits for the service before it moves: " + check.moved)]]
+            }, () => check.moved === "T2" || check.fail("the reel waits for the service before it moves: " + check.moved)], [() => check.apply(true), () => !shown.closing && shown.mode === "error" && shown.failure === "refused" && (Date.now() - check.since < 2000 || shown.left === -1)], [() => {}, () => Date.now() - check.since > 2000 && (shown.left === -1 || check.fail("a refused apply closed the window"))], [() => check.apply(false), () => !shown.closing && shown.mode === "error" && shown.failure !== "", 400], [() => {}, () => shown.left === 0]]
     readonly property var all: steps.concat(timing)
     readonly property var steps: [[() => {}, () => shown.began && shown.live && shown.mode === "normal" && shown.candidate.title === "Aurora" && shown.panel.reel.cards.count === 3 && shown.position === App.tr("%1 of %2", 2, 3) && shown.panel.hints.model.length === 3], [() => shown.press(Qt.Key_Right), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",1]' && shown.candidate.title === "Waves" && shown.panel.reel.card(0).item.title === "Waves"], [() => shown.press(Qt.Key_Left), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",-1]'], [() => {
                 shown.scroll(-60);
@@ -136,6 +136,20 @@ Timer {
         return took >= low && took <= high || fail("closed " + what + " after " + took + " ms, not between " + low + " and " + high);
     }
 
+    function apply(refused) {
+        shown.left = -1;
+        shown.closing = false;
+        shown.failure = "";
+        shown.take(calm);
+        check.since = Date.now();
+        shown.press(Qt.Key_Return);
+        shown.warm.round++;
+        if (shown.closing)
+            return check.fail("Enter closed the window before the service answered");
+        if (refused)
+            shown.fail(new Error("refused"));
+    }
+
     function cancelled() {
         return shown.log.length > logged && shown.log.slice(-1)[0] === 'BrowseCancel ["DP-1"]';
     }
@@ -177,7 +191,7 @@ Timer {
         if (!shown)
             return finish("the window did not load");
         if (!all[step][1]())
-            return ++check.tries > 200 ? finish("step " + step + " (" + shown.mode + ") did not settle") : undefined;
+            return ++check.tries > (all[step][2] ?? 200) ? finish("step " + step + " (" + shown.mode + ") did not settle") : undefined;
         check.tries = 0;
         if (++step < all.length)
             return all[step][0]();

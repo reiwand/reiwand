@@ -10,6 +10,8 @@ QtObject {
     property alias leaving: leaving
     property alias ending: ending
     property alias idle: idleTimer
+    property alias answer: answer
+    property bool applying: false
 
     readonly property Timer idleTimer: Timer {
         id: idleTimer
@@ -54,6 +56,56 @@ QtObject {
 
         interval: PreviewLook.leave + 100
         onTriggered: fades.end()
+    }
+
+    function apply() {
+        applying = true;
+        answer.restart();
+        preview.ask("BrowseApply", [preview.output, ""]);
+    }
+
+    function settle() {
+        applying = false;
+        answer.stop();
+        gone.stop();
+    }
+
+    readonly property Timer answerTimer: Timer {
+        id: answer
+
+        interval: PreviewLook.wait
+        onTriggered: {
+            fades.applying = false;
+            fades.preview.failure = App.tr("The wallpaper service did not answer, so the wallpaper may not have changed.");
+            gone.restart();
+        }
+    }
+
+    readonly property Timer goneTimer: Timer {
+        id: gone
+
+        interval: PreviewLook.rest
+        onTriggered: fades.preview.finish(0)
+    }
+
+    readonly property Connections answered: Connections {
+        function onSessionChanged() {
+            fades.settle();
+        }
+
+        function onClosingChanged() {
+            fades.settle();
+        }
+
+        function onFailureChanged() {
+            if (fades.preview.failure === "")
+                return;
+            fades.idle.stop();
+            if (fades.applying)
+                fades.settle();
+        }
+
+        target: fades.preview
     }
 
     function end() {

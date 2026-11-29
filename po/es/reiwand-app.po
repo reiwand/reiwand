@@ -23020,3 +23020,10 @@ msgstr ""
 
 msgid "The service does not answer. It starts again by itself within a minute."
 msgstr "El servicio no responde. Vuelve a arrancar solo en menos de un minuto."
+
+#: apps/reiwand-app/qml/PreviewFades.qml
+msgid ""
+"The wallpaper service did not answer, so the wallpaper may not have changed."
+msgstr ""
+"El servicio de fondos no respondió, así que puede que el fondo no haya "
+"cambiado."

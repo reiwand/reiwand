@@ -28,8 +28,7 @@ Window {
     readonly property bool live: session.active === true
     readonly property var candidate: session.candidate ?? null
     readonly property var current: session.now ?? null
-    readonly property var plays: session.plays ?? ({})
-    readonly property bool calm: plays.why === "calm" || plays.why === "still"
+    readonly property bool calm: ["calm", "still"].includes(session.plays?.why)
     readonly property bool alone: !candidate || session.count <= 1 && current !== null && candidate.uid === current.uid
     readonly property var screens: App.outputs
     readonly property real unit: PreviewLook.unit(width)
@@ -71,10 +70,9 @@ Window {
 
     function retarget() {
         retargeted = true;
-        const was = output;
+        App.query("BrowseCancel", [output], "Playlists1", () => {}, () => {});
         output = screen.name;
         ask("Browse", [output, "", 1]);
-        App.query("BrowseCancel", [was], "Playlists1", () => {}, () => {});
     }
 
     function fail(error) {
@@ -101,8 +99,10 @@ Window {
     function choose(offset) {
         if (!working)
             return;
-        offset === 0 ? finish(0) : panel.reel.step(offset);
-        ask(offset === 0 ? "BrowseApply" : "Browse", offset === 0 ? [output, ""] : [output, session.source ?? "", offset]);
+        if (offset === 0)
+            return fades.apply();
+        panel.reel.step(offset);
+        ask("Browse", [output, session.source ?? "", offset]);
     }
 
     function rest() {
