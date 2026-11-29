@@ -10,7 +10,7 @@ Item {
     readonly property alias question: question
 
     onOpenChanged: {
-        if (question.opened && (!open || open.scene !== question.scene)) {
+        if (question.opened && (!open || open.scene !== question.scene || open.key !== question.key)) {
             delete asked[question.scene + "/" + question.inputs.join(",")];
             question.close();
         }

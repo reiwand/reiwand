@@ -16,11 +16,11 @@ QtObject {
             "host": host
         });
         must(asking !== null, "the permission question does not load");
-        const showing = scene => ({
+        const showing = (scene, key) => ({
                     "shown": {
                         "DP-1": {
                             "scene": scene,
-                            "key": "",
+                            "key": key ?? "",
                             "title": scene,
                             "undecided": scene === "plain" ? [] : ["pointer"]
                         }
@@ -34,6 +34,8 @@ QtObject {
         must(asking.question.visible && asking.question.scene === "sea", "the question does not follow the wallpaper now shown");
         host.inputs = showing("pond");
         must(asking.question.visible && asking.question.scene === "pond", "a question withdrawn without an answer is not asked again when its wallpaper comes back");
+        host.inputs = showing("pond", "sha256:bb");
+        must(asking.question.visible && asking.question.key === "sha256:bb", "the question of another package with the same id stays on the one no longer shown");
         asking.question.close();
         asking.destroy();
         host.destroy();
