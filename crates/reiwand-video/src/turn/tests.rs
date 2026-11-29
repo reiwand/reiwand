@@ -14,7 +14,7 @@ fn alone() -> std::sync::MutexGuard<'static, ()> {
 fn stuck_for(hold: Duration) -> mpsc::Receiver<()> {
     let (taken, rx) = mpsc::channel();
     std::thread::spawn(move || {
-        let turn = Turn::take(SETTLE, STUCK).expect("a free turn");
+        let turn = Turn::take(STUCK);
         let _ = taken.send(());
         std::thread::sleep(hold);
         drop(turn);
@@ -37,7 +37,7 @@ fn a_stuck_audio_output_neither_blocks_the_caller_nor_the_changes_after_it() {
     assert!(start.elapsed() < Duration::from_millis(300), "opening a sound waited for another output");
     let waited = Instant::now();
     assert!(change_within(&pipeline, gst::State::Ready, Duration::from_millis(100)).is_ok());
-    assert!(waited.elapsed() < Duration::from_millis(400), "a change waited past its limit");
+    assert!(waited.elapsed() >= Duration::from_millis(500), "a change ran beside the stuck one");
     assert!(change(&pipeline, gst::State::Null, true).is_ok(), "the outputs stayed blocked");
     drop(sound);
     let _ = stuck.recv();
@@ -135,15 +135,41 @@ fn a_turn_that_is_never_given_back_is_taken_back() {
     let _alone = alone();
     let (taken, rx) = mpsc::channel();
     std::thread::spawn(move || {
-        std::mem::forget(Turn::take(SETTLE, STUCK).expect("a free turn"));
+        std::mem::forget(Turn::take(STUCK));
         let _ = taken.send(());
     });
     rx.recv().expect("the stuck change started");
     std::thread::sleep(Duration::from_millis(60));
-    let next = Turn::take(Duration::from_millis(100), Duration::from_millis(50));
-    assert!(next.is_some(), "the turn stayed with a change that never returned");
+    let next = Turn::take(Duration::from_millis(50));
     drop(next);
-    assert!(Turn::take(SETTLE, STUCK).is_some(), "the turn was not free after the taken-back one");
+    let free = Instant::now();
+    drop(Turn::take(STUCK));
+    assert!(free.elapsed() < Duration::from_millis(50), "the turn was not free after the taken-back one");
+}
+
+#[test]
+fn a_slow_change_keeps_the_turn_until_it_returns() {
+    let _alone = alone();
+    let slow = SETTLE + Duration::from_millis(800);
+    let released = std::sync::Arc::new(Mutex::new(None::<Instant>));
+    let (taken, rx) = mpsc::channel();
+    let mark = released.clone();
+    std::thread::spawn(move || {
+        let turn = Turn::take(STUCK);
+        let _ = taken.send(());
+        std::thread::sleep(slow);
+        *mark.lock().unwrap() = Some(Instant::now());
+        drop(turn);
+    });
+    rx.recv().expect("the slow change started");
+    drop(Turn::take(STUCK));
+    let started = Instant::now();
+    let released = released.lock().unwrap().expect("the slow change gave the turn back");
+    assert!(
+        started >= released,
+        "a second change started {:?} before the slow one returned",
+        released - started
+    );
 }
 
 #[test]

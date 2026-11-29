@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 pub(crate) const SETTLE: Duration = Duration::from_secs(3);
 const PRIMED: Duration = Duration::from_millis(200);
 
-const STUCK: Duration = Duration::from_secs(6);
+const STUCK: Duration = Duration::from_secs(10);
 
 type Holder = (u64, Instant, String);
 
@@ -16,25 +16,23 @@ static FREED: Condvar = Condvar::new();
 struct Turn(u64);
 
 impl Turn {
-    fn take(within: Duration, stuck: Duration) -> Option<Turn> {
-        let busy = BUSY.lock().unwrap_or_else(PoisonError::into_inner);
-        let waited = FREED.wait_timeout_while(busy, within, |(_, holder)| holder.is_some());
-        let (mut busy, _) = waited.unwrap_or_else(PoisonError::into_inner);
-        if let Some((_, since, who)) = busy.1.as_ref().filter(|(_, since, _)| since.elapsed() >= stuck) {
-            tracing::warn!(
-                thread = who,
-                "an audio output change never returned after {:?}, the others go on without it",
-                since.elapsed()
-            );
-            busy.1 = None;
-        }
-        if busy.1.is_some() {
-            return None;
+    fn take(stuck: Duration) -> Turn {
+        let mut busy = BUSY.lock().unwrap_or_else(PoisonError::into_inner);
+        while let Some((_, since, who)) = busy.1.as_ref() {
+            let age = since.elapsed();
+            if age >= stuck {
+                tracing::warn!(
+                    thread = who,
+                    "an audio output change never returned after {age:?}, the others go on"
+                );
+                break;
+            }
+            busy = FREED.wait_timeout(busy, stuck - age).unwrap_or_else(PoisonError::into_inner).0;
         }
         busy.0 += 1;
         let who = std::thread::current().name().unwrap_or("unnamed").to_string();
         busy.1 = Some((busy.0, Instant::now(), who));
-        Some(Turn(busy.0))
+        Turn(busy.0)
     }
 }
 
@@ -69,10 +67,7 @@ pub(crate) fn change_within(
     state: gst::State,
     within: Duration,
 ) -> Result<gst::StateChangeSuccess, gst::StateChangeError> {
-    let turn = Turn::take(within, STUCK);
-    if turn.is_none() {
-        tracing::warn!("another audio output is still changing its state after {within:?}, going on");
-    }
+    let _turn = Turn::take(STUCK);
     if !settle(playbin, within) {
         tracing::warn!("the audio output did not finish its last change within {within:?}");
     }
