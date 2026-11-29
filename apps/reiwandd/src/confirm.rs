@@ -158,6 +158,9 @@ fn start(
     group.sort();
     hub.changed();
     let gone = settle::listen(&package.0);
+    if !lock(&hub.control).shown.values().any(|s| s.scene == package.0) {
+        settle::withdraw(&package.0);
+    }
     tokio::spawn(settle::ask_group(bus.clone(), hub, path, package, group, gone));
 }
 
