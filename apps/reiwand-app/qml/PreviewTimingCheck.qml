@@ -51,7 +51,7 @@ QtObject {
                     "steps": 0
                 }));
                 timing.moved += shown.panel.reel.card(0)?.item.title === "T2" ? "" : " bounced back";
-            }, () => timing.moved === "T2" || timing.fail("the reel waits for the service before it moves: " + timing.moved)], [() => timing.apply(true), () => !shown.closing && shown.mode === "error" && shown.failure === "refused" && (Date.now() - timing.since < 2000 || shown.left === -1)], [() => {}, () => Date.now() - timing.since > 2000 && (shown.left === -1 || timing.fail("a refused apply closed the window"))], [() => timing.apply(false), () => !shown.closing && shown.mode === "error" && shown.failure !== "", 400], [() => {}, () => shown.left === 0], [() => {
+            }, () => timing.moved === "T2" || timing.fail("the reel waits for the service before it moves: " + timing.moved)], [() => timing.apply(true), () => !shown.closing && shown.mode === "error" && shown.failure === Faults.told("", "refused") && (Date.now() - timing.since < 2000 || shown.left === -1)], [() => {}, () => Date.now() - timing.since > 2000 && (shown.left === -1 || timing.fail("a refused apply closed the window"))], [() => timing.apply(false), () => !shown.closing && shown.mode === "error" && shown.failure !== "", 400], [() => {}, () => shown.left === 0], [() => {
                 timing.again(calm);
                 shown.fail(new Error("no service"));
                 shown.press(Qt.Key_Escape);

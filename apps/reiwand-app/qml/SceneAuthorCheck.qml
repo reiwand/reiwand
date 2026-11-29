@@ -40,7 +40,7 @@ QtObject {
         expect(Publishing.nextVersion("1.2.0") === "1.2.1", "the next version is wrong");
         publish.where.pick("server");
         publish.work.refused("connect: network is unreachable (os error 101)");
-        expect(publish.fault.kind === "red" && publish.fault.details.includes("os error"), "a network error is not shown with its details");
+        expect(publish.fault.kind === "red" && !String(publish.fault.details ?? "").includes("os error") && !publish.fault.text.includes("os error"), "a network error shows its raw text");
         publish.where.pick("repo");
         publish.where.repo.choose("/missing/repository");
         expect(!publish.where.repo.ready, "a folder that is no repository can be published to");

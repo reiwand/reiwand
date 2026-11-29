@@ -63,7 +63,7 @@ Timer {
                 shown.take(empty);
             }, () => shown.mode === "empty" && shown.panel.hints.model[0].text === App.tr("Open the library") && !shown.press(Qt.Key_Left) && shown.press(Qt.Key_Return) && shown.left === 3], [() => shown.fail({
                     "message": "no answer"
-                }), () => shown.mode === "error" && shown.failure === "no answer" && shown.panel.hints.model.length === 2], [() => shown.press(Qt.Key_Return), () => shown.failure === "" && shown.live && shown.candidate.title === "Aurora" && shown.log.slice(-1)[0] === 'GetBrowse ["DP-1"]'], [() => {
+                }), () => shown.mode === "error" && shown.failure === Faults.told("", "no answer") && shown.panel.hints.model.length === 2], [() => shown.press(Qt.Key_Return), () => shown.failure === "" && shown.live && shown.candidate.title === "Aurora" && shown.log.slice(-1)[0] === 'GetBrowse ["DP-1"]'], [() => {
                 shown.left = -1;
                 shown.press(Qt.Key_Return);
             }, () => shown.log.slice(-1)[0] === 'BrowseApply ["DP-1",""]' && shown.left === 0], [() => {
