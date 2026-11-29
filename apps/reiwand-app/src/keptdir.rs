@@ -33,6 +33,9 @@ fn unescaped(field: &str) -> String {
 }
 
 fn lasting(mountinfo: &str, path: &Path) -> bool {
+    if path.components().any(|c| c == std::path::Component::ParentDir) {
+        return false;
+    }
     let mounts = mountinfo.lines().filter_map(|line| {
         let (head, tail) = line.split_once(" - ")?;
         let fields: Vec<&str> = head.split(' ').collect();
@@ -76,5 +79,7 @@ mod tests {
         assert!(!lasting(BOX, Path::new("/tmp/copy")));
         assert!(!lasting(BOX, Path::new("/u/Pictures/copy")));
         assert!(!lasting("", Path::new("/u/x")));
+        let back = "/u/.local/share/reiwand/edits/new/../../../../reiwand/x";
+        assert!(!lasting(BOX, Path::new(back)), "a folder that climbs out of the kept one is taken as kept");
     }
 }
