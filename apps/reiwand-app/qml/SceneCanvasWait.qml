@@ -21,13 +21,13 @@ Timer {
     }
 
     function follow(topic, ids) {
-        const [output, node, serial] = topic === "stream" ? JSON.parse(ids) : [];
+        const moved = topic === "stream" ? JSON.parse(ids) : [];
         const editor = canvas.page.editor;
-        if (output === undefined || output !== editor.output)
+        if (moved.length < 3 || moved[0] !== editor.output)
             return;
-        console.warn("the service made the stream of the canvas again; following it to node " + node);
-        editor.node = Number(node);
-        editor.serial = Number(serial);
+        console.warn("the service made the stream of the canvas again; following it to node " + moved[1]);
+        editor.node = Number(moved[1]);
+        editor.serial = Number(moved[2]);
     }
 
     onWatchedChanged: watched && restart()
