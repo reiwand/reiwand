@@ -14,11 +14,11 @@ QtObject {
     readonly property int cardRadius: 9
     readonly property int ringGap: 4
     readonly property int ring: 3
-    readonly property int pace: 190
-    readonly property int appear: 170
-    readonly property int leave: 150
+    readonly property int pace: 140
+    readonly property int appear: 140
+    readonly property int leave: 120
     readonly property int wait: 5000
-    readonly property int rest: 5000
+    readonly property int rest: 1500
     readonly property int warm: 300000
     readonly property real veil: 0.55
     readonly property real nearOpacity: 0.78

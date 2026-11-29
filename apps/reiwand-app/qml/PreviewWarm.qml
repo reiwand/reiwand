@@ -6,9 +6,11 @@ QtObject {
 
     required property var preview
     property bool resting: false
+    property int round: 0
 
     function rest() {
         resting = true;
+        round++;
         preview.visible = false;
         preview.session = ({});
         preview.began = false;

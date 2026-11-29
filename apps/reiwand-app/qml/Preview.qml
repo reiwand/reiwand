@@ -34,6 +34,7 @@ Window {
     readonly property var screens: App.outputs
     readonly property real unit: PreviewLook.unit(width)
     readonly property real aspect: width > 0 && height > 0 ? width / height : 16 / 9
+    readonly property bool working: mode !== "empty" && mode !== "error"
     readonly property string mode: failure !== "" ? "error" : began && (!live || alone) ? "empty" : "normal"
     readonly property string heading: screens.length > 1 && output !== "" ? App.tr("Change wallpaper · %1", App.state.outputs[output]?.screen?.identity || output) : App.tr("Change wallpaper")
     readonly property string origin: session.source === "playlist" ? App.tr("List «%1»", session.playlist_name ?? "") : App.tr("Your library")
@@ -41,7 +42,8 @@ Window {
 
     function ask(member, values) {
         log = log.concat([member + " " + JSON.stringify(values)]);
-        App.query(member, values, "Playlists1", reply => preview && preview.take(reply), error => preview && preview.fail(error));
+        const at = warm.round;
+        App.query(member, values, "Playlists1", reply => preview && warm.round === at && preview.take(reply), error => preview && warm.round === at && preview.fail(error));
     }
 
     function load() {
@@ -97,18 +99,16 @@ Window {
     }
 
     function choose(offset) {
-        if (!working())
+        if (!working)
             return;
-        offset === 0 ? ask("BrowseApply", [output, ""]) : ask("Browse", [output, session.source ?? "", offset]);
-    }
-
-    function working() {
-        return mode !== "empty" && mode !== "error";
+        if (offset === 0)
+            finish(0);
+        ask(offset === 0 ? "BrowseApply" : "Browse", offset === 0 ? [output, ""] : [output, session.source ?? "", offset]);
     }
 
     function rest() {
         fades.idle.stop();
-        if (quiet > 0 && live && !closing && !touching)
+        if (quiet > 0 && !closing && !warm.resting)
             fades.idle.start();
     }
 
@@ -116,7 +116,7 @@ Window {
         rest();
         wheel += delta;
         const notches = Math.trunc(Math.abs(wheel) / PreviewLook.wheelStep);
-        if (notches === 0 || !working())
+        if (notches === 0 || !working)
             return;
         const steps = (wheel < 0 ? 1 : -1) * notches;
         wheel = 0;
@@ -129,7 +129,7 @@ Window {
             live ? ask("BrowseCancel", [output]) : finish(0);
         else if (key === Qt.Key_Return || key === Qt.Key_Enter)
             mode === "empty" ? finish(3) : mode === "error" ? load() : choose(0);
-        else if (working() && (key === Qt.Key_Left || key === Qt.Key_Right))
+        else if (working && (key === Qt.Key_Left || key === Qt.Key_Right))
             choose(key === Qt.Key_Left ? -1 : 1);
         else
             return false;

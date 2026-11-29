@@ -40,6 +40,39 @@ Timer {
             "duration_ms": 600
         }
     })
+    property real since: 0
+    property int loaded: 0
+    property int logged: 0
+    property bool keyed: false
+    readonly property var stepping: Object.assign({}, empty, {
+        "active": true,
+        "count": 3,
+        "behind": [check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T0")],
+        "candidate": check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T1"),
+        "ahead": [check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T2")]
+    })
+    readonly property var stepped: Object.assign({}, stepping, {
+        "behind": [check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T1"), check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T0")],
+        "candidate": check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T2"),
+        "ahead": []
+    })
+    readonly property var timing: [[() => check.again(calm), () => check.cancelled() && check.within(1400, 1900, "untouched")], [() => check.again(calm), () => {
+                if (!check.keyed && Date.now() - check.since >= 1000) {
+                    check.keyed = true;
+                    shown.press(Qt.Key_Shift);
+                }
+                return check.cancelled() && check.within(2400, 2900, "with a key at 1 s");
+            }], [() => {
+                shown.quiet = 0;
+                shown.left = -1;
+                shown.closing = false;
+                shown.take(stepping);
+            }, () => check.settled()], [() => {
+                check.loaded = check.loads();
+                check.since = Date.now();
+                shown.take(stepped);
+            }, () => Date.now() - check.since > PreviewLook.pace * 3 && shown.candidate.title === "T2" && (check.loads() === check.loaded || check.fail("a step loaded the thumbnails again: " + check.loaded + " → " + check.loads()))]]
+    readonly property var all: steps.concat(timing)
     readonly property var steps: [[() => {}, () => shown.began && shown.live && shown.mode === "normal" && shown.candidate.title === "Aurora" && shown.panel.reel.cards.count === 3 && shown.position === App.tr("%1 of %2", 2, 3) && shown.panel.hints.model.length === 3], [() => shown.press(Qt.Key_Right), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",1]' && shown.candidate.title === "Waves" && shown.panel.reel.card(0).item.title === "Waves"], [() => shown.press(Qt.Key_Left), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",-1]'], [() => {
                 shown.scroll(-60);
                 shown.scroll(-60);
@@ -75,6 +108,47 @@ Timer {
                     "ended": "expired"
                 }), () => shown.warm.resting && !shown.visible], [() => shown.heard("DP-1", calm), () => !shown.warm.resting && shown.visible && shown.live && shown.candidate.title === "Waves"]]
 
+    function thumb(uid) {
+        return {
+            "uid": uid,
+            "kind": "image",
+            "title": "T" + uid.slice(-1),
+            "thumb": null
+        };
+    }
+
+    function again(state) {
+        check.keyed = false;
+        shown.left = -1;
+        shown.closing = false;
+        shown.quiet = PreviewLook.rest;
+        check.since = Date.now();
+        check.logged = shown.log.length;
+        shown.take(state);
+    }
+
+    function within(low, high, what) {
+        const took = Date.now() - since;
+        return took >= low && took <= high || fail("closed " + what + " after " + took + " ms, not between " + low + " and " + high);
+    }
+
+    function cancelled() {
+        return shown.log.length > logged && shown.log.slice(-1)[0] === 'BrowseCancel ["DP-1"]';
+    }
+
+    function loads() {
+        return [-2, -1, 0, 1, 2].map(at => shown.panel.reel.card(at)).reduce((sum, card) => sum + (card ? card.loads : 0), 0);
+    }
+
+    function settled() {
+        return [-1, 0, 1].every(at => shown.panel.reel.card(at) !== null);
+    }
+
+    function fail(problem) {
+        finish(problem);
+        return false;
+    }
+
     function start() {
         host.waiting++;
         shown = Qt.createComponent("Preview.qml").createObject(null, {
@@ -98,11 +172,11 @@ Timer {
     onTriggered: {
         if (!shown)
             return finish("the window did not load");
-        if (!steps[step][1]())
+        if (!all[step][1]())
             return ++check.tries > 200 ? finish("step " + step + " (" + shown.mode + ") did not settle") : undefined;
         check.tries = 0;
-        if (++step < steps.length)
-            return steps[step][0]();
+        if (++step < all.length)
+            return all[step][0]();
         finish("");
     }
 }

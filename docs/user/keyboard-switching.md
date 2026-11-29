@@ -14,10 +14,10 @@ The shortcuts are global: nothing needs to have focus.
   selection.
 - **Apply** (`LOGO+ALT+Return`): keeps the one in the center, with the corresponding transition.
 - **Cancel** (`LOGO+ALT+Escape`): closes the window; the real wallpaper stays as it was.
-- If you touch nothing for 5 seconds (no keys, no shortcuts, no wheel, no moving the pointer over
-  the window) it closes by itself and changes nothing; while you hold a button down on a
-  thumbnail it does not close. If the window disappears suddenly, the daemon discards the
-  selection after about 30 seconds.
+- It closes by itself, changing nothing, 1.5 seconds after the last thing you did in it (a key, a
+  shortcut, the wheel, moving the pointer over the window or pressing a button): each of those
+  starts the 1.5 seconds again, so it never stays open on its own. If the window disappears
+  suddenly, the daemon discards the selection after about 30 seconds.
 
 With the window open: the ← and → arrows and the mouse wheel move the selection; Enter, a click on
 the central one or the apply shortcut apply and close; Esc, a click outside or the cancel shortcut

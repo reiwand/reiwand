@@ -8,6 +8,7 @@ QtObject {
     required property var dim
     property alias opening: opening
     property alias leaving: leaving
+    property alias ending: ending
     property alias idle: idleTimer
 
     readonly property Timer idleTimer: Timer {
@@ -44,6 +45,21 @@ QtObject {
         to: 0
         duration: fades.preview.calm ? 0 : PreviewLook.leave
         easing.type: Easing.OutCubic
-        onFinished: fades.preview.left === 0 ? fades.preview.warm.rest() : Qt.exit(fades.preview.left)
+        onStarted: ending.restart()
+        onFinished: fades.end()
+    }
+
+    readonly property Timer endTimer: Timer {
+        id: ending
+
+        interval: PreviewLook.leave + 100
+        onTriggered: fades.end()
+    }
+
+    function end() {
+        ending.stop();
+        if (!preview.closing)
+            return;
+        preview.left === 0 ? preview.warm.rest() : Qt.exit(preview.left);
     }
 }
