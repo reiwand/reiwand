@@ -44,6 +44,10 @@ QtObject {
                 shown.playUid = "01J9Z0X9Z6Q7X4F3K5E1V0R1T1";
                 shown.press(Qt.Key_Right);
                 timing.moved = (shown.panel.reel.card(0)?.item.title ?? "") + (shown.playUid === "" ? "" : " still playing T1");
+                shown.take(Object.assign({}, timing.stepping, {
+                    "steps": 0
+                }));
+                timing.moved += shown.panel.reel.card(0)?.item.title === "T2" ? "" : " bounced back";
             }, () => timing.moved === "T2" || timing.fail("the reel waits for the service before it moves: " + timing.moved)], [() => timing.apply(true), () => !shown.closing && shown.mode === "error" && shown.failure === "refused" && (Date.now() - timing.since < 2000 || shown.left === -1)], [() => {}, () => Date.now() - timing.since > 2000 && (shown.left === -1 || timing.fail("a refused apply closed the window"))], [() => timing.apply(false), () => !shown.closing && shown.mode === "error" && shown.failure !== "", 400], [() => {}, () => shown.left === 0], [() => {
                 timing.again(calm);
                 shown.fail(new Error("no service"));

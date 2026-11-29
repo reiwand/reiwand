@@ -61,7 +61,7 @@ Window {
         const was = candidate ? candidate.uid : "";
         session = state;
         rest();
-        panel.reel.sync(state);
+        panel.reel.answer(state);
         if (candidate && candidate.uid !== was)
             motion.look();
         if (state.active && output === "" && !retargeted && screens.length > 1 && screen.name !== "")

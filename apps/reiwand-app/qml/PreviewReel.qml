@@ -12,6 +12,7 @@ Item {
     property string playUid: ""
     property alias cards: cards
     property var last: null
+    property var planned: null
     signal chosen(int offset)
     signal stepped
 
@@ -46,8 +47,18 @@ Item {
         }
         if (!state)
             return;
+        planned = (planned ?? last?.steps ?? 0) + steps;
+        guard.restart();
         sync(state);
         stepped();
+    }
+
+    function answer(state) {
+        if (guard.running && state.steps !== undefined && state.steps !== planned)
+            return;
+        planned = null;
+        guard.stop();
+        sync(state);
     }
 
     function sync(state) {
@@ -92,6 +103,12 @@ Item {
 
     ListModel {
         id: cards
+    }
+
+    Timer {
+        id: guard
+
+        interval: PreviewLook.wait / 2
     }
 
     Timer {
