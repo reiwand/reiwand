@@ -46,7 +46,7 @@ Steps:
 
 1. Choose the package. The **Edit a copy** dialog opens. It explains that the copy is unpacked into a folder of its own with an id of its own, that the installed package does not change, that it keeps its license and its credits and that it cites the original as the work it comes from.
 2. Look at the **Package:** line (title, type and version).
-3. In **Folder:** leave the one it proposes or click **Choose…**.
+3. In **Folder:** leave the one it proposes or click **Choose…**. In the Flatpak it proposes `~/.local/share/reiwand/edits/<title>`: the sandbox keeps only that folder and those you share with it (`flatpak override --user --filesystem=DIR io.github.reiwand.Reiwand`); any other is refused with a message, because the copy would be lost when the app closes and the service could not find it.
 4. In **Id of the copy:** leave the one it proposes (the original's id with `.copy` after it) or type another.
 5. If the license asks for something, the dialog says so: **The license … asks for: …**.
 6. If the license does not allow derivative works, a notice appears: **The license … allows no derived works. Edit a copy only if you made this package or its author allows it.** Check **I made this package or its author allows a copy** only if it is true. Without the check, the button is not enabled.

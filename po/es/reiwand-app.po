@@ -23009,3 +23009,11 @@ msgstr "Ninguna capa dibuja %1 todavía."
 #: apps/reiwand-app/qml/NowTask.qml
 msgid "%1 more"
 msgstr "%1 más"
+
+#: apps/reiwand-app/src/keptdir.rs
+msgid ""
+"Inside the Flatpak this folder is lost when the app closes and the service "
+"cannot see it. Choose a folder in %1 or one you shared with the Flatpak."
+msgstr ""
+"Dentro del Flatpak esta carpeta se pierde al cerrar la app y el servicio no "
+"la ve. Elige una carpeta en %1 o una que hayas compartido con el Flatpak."

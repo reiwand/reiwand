@@ -99,6 +99,10 @@ the write permission on it makes Flatpak mount it also at `APP/data/reiwand/edit
 that folder exists (`reiwand-plasma` creates it), so the daemon, the app and any `reiwand-ctl` see
 the same edits. Those saved by a version of the Flatpak without that permission stay hidden in
 `APP/data/reiwand/edits/` (only inside the Flatpak; outside they are visible) and are recovered
-with `mv -n APP/data/reiwand/edits/*.json ~/.local/share/reiwand/edits/`. To uninstall:
+with `mv -n APP/data/reiwand/edits/*.json ~/.local/share/reiwand/edits/`. The scenes you create
+and the copies you edit go by default to `~/.local/share/reiwand/edits/<title>`, which the sandbox
+keeps and the daemon sees; another folder has to be shared with write access first
+(`flatpak override --user --filesystem=/path io.github.reiwand.Reiwand`), and the app refuses, with a
+message, one the sandbox would lose when it closes. To uninstall:
 `flatpak run --command=reiwand-plasma io.github.reiwand.Reiwand remove | sh` and
 `flatpak uninstall --user io.github.reiwand.Reiwand`.

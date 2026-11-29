@@ -44,6 +44,7 @@ mod events;
 mod fetch;
 mod grid;
 mod items;
+mod keptdir;
 mod keyboard;
 mod landing;
 mod library;

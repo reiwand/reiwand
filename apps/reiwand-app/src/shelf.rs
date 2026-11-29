@@ -55,6 +55,7 @@ fn answer(result: anyhow::Result<Value>) -> QString {
 
 fn offered(folder: &Path, asked: Asked) -> anyhow::Result<Value> {
     let picks = asked.parts.iter().map(|p| Pick::parse(p)).collect::<anyhow::Result<Vec<_>>>()?;
+    crate::keptdir::kept(&asked.out)?;
     let source = Project::open(folder)?;
     anyhow::ensure!(!source.dirty(), "save the scene first");
     let thumbnails = asked.thumbnails.into_iter().filter(|(_, f)| !f.as_os_str().is_empty()).collect();

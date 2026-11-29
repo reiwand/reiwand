@@ -28,12 +28,15 @@ impl SceneEditor {
 
     pub fn copy_into(&self, package: &QString, folder: &QString, id: &QString, mine: bool) -> QString {
         let id = Some(id.to_string()).filter(|i| !i.is_empty());
-        let made = reiwand_editor::copying::extract(
-            Path::new(&package.to_string()),
-            Path::new(&folder.to_string()),
-            id.as_deref(),
-            mine,
-        );
+        let dir = folder.to_string();
+        let made = crate::keptdir::kept(Path::new(&dir)).and_then(|_| {
+            reiwand_editor::copying::extract(
+                Path::new(&package.to_string()),
+                Path::new(&dir),
+                id.as_deref(),
+                mine,
+            )
+        });
         answer(made.map(|id| json!({ "id": id, "folder": folder.to_string() })))
     }
 }

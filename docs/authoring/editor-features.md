@@ -2,7 +2,8 @@
 
 The *Scenes* page of the app creates a scene from a starting point (empty, particles, layered
 parallax or text clock), opens a scene folder, or edits a copy of a scene from the library, in a new
-folder inside the documents folder (`reiwand/<title>`) or in the one you choose. A scene being
+folder inside the documents folder (`reiwand/<title>`; in the Flatpak, `~/.local/share/reiwand/edits/<title>`,
+the one folder the sandbox keeps and the service sees) or in the one you choose. A scene being
 edited is a folder with `manifest.json`, `scene.json` and its assets in `assets/`: the editor has no
 format of its own and changes the same files the engine reads. New scenes use the second version of
 the manifest and are born valid: for all audiences, no flashes, an original work and with the inputs

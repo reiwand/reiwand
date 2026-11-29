@@ -13,6 +13,9 @@ pub fn projects_dir() -> PathBuf {
     if bus::checking() {
         return std::env::temp_dir().join(format!("reiwand-app-check-{}", std::process::id()));
     }
+    if crate::keptdir::boxed() {
+        return crate::keptdir::shared();
+    }
     dirs::document_dir().or_else(dirs::home_dir).unwrap_or_default().join("reiwand")
 }
 
@@ -45,7 +48,8 @@ impl SceneEditor {
         let dir = PathBuf::from(folder.to_string());
         let name = dir.file_name().unwrap_or_default().to_string_lossy().into_owned();
         let title = Some(title.to_string()).filter(|t| !t.trim().is_empty()).unwrap_or_else(|| name.clone());
-        let made = starter(&starter_name.to_string(), &default_id(&name), &title, &locale());
+        let made = crate::keptdir::kept(&dir)
+            .and_then(|_| starter(&starter_name.to_string(), &default_id(&name), &title, &locale()));
         self.loaded(made.and_then(|doc| Project::create(&dir, doc)));
     }
 
