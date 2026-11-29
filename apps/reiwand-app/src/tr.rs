@@ -1,3 +1,6 @@
+#[path = "faults.rs"]
+pub mod faults;
+
 use std::collections::HashMap;
 use std::sync::LazyLock;
 

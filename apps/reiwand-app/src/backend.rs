@@ -72,6 +72,8 @@ pub mod qobject {
         #[qinvokable]
         fn tr(self: &Backend, text: &QString) -> QString;
         #[qinvokable]
+        fn said(self: &Backend, name: &QString, message: &QString) -> QString;
+        #[qinvokable]
         fn prefill(self: &Backend) -> QString;
         #[qinvokable]
         fn url(self: &Backend, path: &QString) -> QString;
@@ -121,9 +123,9 @@ pub mod qobject {
     impl cxx_qt::Initialize for Backend {}
 }
 
+use crate::app;
 use crate::args::{carries_secret, invalid};
 use crate::bus;
-use crate::{app, tr};
 use cxx_qt::Threading;
 use cxx_qt_lib::QString;
 use qobject::Backend;
@@ -168,10 +170,6 @@ impl Backend {
             }
             bus::call(&iface, &member, args).await
         });
-    }
-
-    pub fn tr(&self, text: &QString) -> QString {
-        QString::from(&tr::tr(&text.to_string()))
     }
 
     pub fn prefill(&self) -> QString {

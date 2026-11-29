@@ -359,6 +359,13 @@ every layout and package page.
 
 ### Notices, state, empty and error
 
+Raw errors go to the log, never in front of the person. A known failure shows a translated
+sentence that says what happened and what to do; one that is not handled shows a translated
+generic sentence that says it failed and where the log is (`journalctl --user -e`). The app does
+it with `Faults` (`Faults.said(error)`, `Faults.told(name, message)`, `Faults.source(name, error)`
+for a source; the sentences live in `src/faults.rs`), the tray with `Faults.qml` in
+`contents/ui`; both write the raw text to the log. "Details" never holds a raw error.
+
 - `Toast` (`Toast.qml`): High night ground with a line, an icon in the state tone (`tone`), one
   line, an optional `action`, a close button. One visible at a time, never blocking. Phone:
   `NoticeAsk` in `Notice.kt`. Server `.note` with `.good`, `.notice`, `.bad`.
@@ -366,7 +373,7 @@ every layout and package page.
 - `Note`, `SmallNote`: a quiet line under a row or a panel.
 - `Empty`: one big sentence and the first step as an action. Server `.empty`.
 - `Failure` and `Details`: what happened, what to do, one button that fixes it, the technical
-  part behind "Details". Server `.more` (`.more.fix` for a fixing step).
+  part behind "Details" (never a raw error: that goes to the log). Server `.more` (`.more.fix` for a fixing step).
 - `Progress`: words, a rail, and "Stop" when it can be stopped.
 - `VolumeSlider` (`VolumeSlider.qml`; the tray's `Volume.qml`; a scene's own volume row through
   `ListRow.volume`): every volume slider, with its speaker button when it mutes. Its pointer rules

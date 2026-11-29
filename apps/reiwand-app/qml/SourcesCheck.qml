@@ -49,8 +49,8 @@ QtObject {
                 "state": "error",
                 "last_error": "the plugin failed: Error: fetch failed\n    at fetch (eval_script:11:50)"
             })]));
-        if (page.cards.card("gallery").problem !== "the plugin failed: Error: fetch failed")
-            fail("a source card shows more than the first line of its error: " + page.cards.card("gallery").problem);
+        if (page.cards.card("gallery").problem.includes("fetch failed"))
+            fail("a source card shows the raw error of its plugin: " + page.cards.card("gallery").problem);
         detail("gallery");
         page.open("list");
         page.apply(kept);

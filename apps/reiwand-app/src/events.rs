@@ -64,7 +64,7 @@ impl Backend {
             Event::Finished(job, state, name, message) => {
                 let message = if state == "failed" { told(message, crate::tr::tr) } else { message };
                 if state == "failed" {
-                    self.as_mut().set_last_error(q(&message));
+                    self.as_mut().set_last_error(q(&crate::tr::faults::said(&name, &message)));
                 }
                 if state == "done" && !message.is_empty() {
                     self.as_mut().set_last_error(q(&message));
@@ -99,7 +99,7 @@ impl Backend {
                 }
                 ("GetSchema", Ok(json)) => this.set_schema(q(&json)),
                 ("GetState", Ok(json)) => this.set_state(q(&json)),
-                ("GetState", Err(e)) => this.set_last_error(q(&e.message)),
+                ("GetState", Err(e)) => this.set_last_error(q(&crate::tr::faults::said(&e.name, &e.message))),
                 _ => {}
             })
             .ok();
@@ -135,7 +135,8 @@ impl Backend {
                         eprintln!("call failed: {}", e.message);
                     }
                     if !absent(&e.name) {
-                        this.as_mut().set_last_error(QString::from(&e.message));
+                        this.as_mut()
+                            .set_last_error(QString::from(&crate::tr::faults::said(&e.name, &e.message)));
                     }
                     this.failed(QString::from(&tag), QString::from(&e.name), QString::from(&e.message));
                 }

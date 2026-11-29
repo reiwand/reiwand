@@ -122,7 +122,7 @@ FocusScope {
         Note {
             visible: !!detail.provider.last_error
             tone: "amber"
-            text: detail.provider.last_error || ""
+            text: Faults.source(SourceKinds.of(detail.provider.kind).name, detail.provider.last_error)
         }
     }
 

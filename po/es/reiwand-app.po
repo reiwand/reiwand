@@ -23199,3 +23199,63 @@ msgstr "Sin nada para mostrar: sus turnos pasan a las demás fuentes hasta que t
 #: apps/reiwand-app/qml/PlaylistSources.qml
 msgid "%1 of %2 sources. Each source shows all its wallpapers before repeating one; the weight is its share of the changes."
 msgstr "%1 de %2 fuentes. Cada fuente muestra todos sus fondos antes de repetir uno; el peso es su parte de los cambios."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "It is no longer there. Refresh the list and try again."
+msgstr "Ya no está. Actualizá la lista y probá de nuevo."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "Something with that name is already there. Choose another name."
+msgstr "Ya hay algo con ese nombre. Elegí otro nombre."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "There is no network connection. Connect and try again."
+msgstr "No hay conexión a la red. Conectate y probá de nuevo."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "The account is signed out. Sign in again in Account and try again."
+msgstr "La sesión de la cuenta se cerró. Volvé a entrar en Cuenta y probá de nuevo."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "This needs an account. Add one in Account and try again."
+msgstr "Esto necesita una cuenta. Agregá una en Cuenta y probá de nuevo."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "This needs its password or key. Enter it and try again."
+msgstr "Esto necesita su contraseña o clave. Escribila y probá de nuevo."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "The system keyring is locked or missing. Unlock or install it and try again."
+msgstr "El llavero del sistema está bloqueado o no está. Desbloquealo o instalalo y probá de nuevo."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "It changed in the meantime. Look at it again and repeat."
+msgstr "Cambió mientras tanto. Miralo de nuevo y repetí."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "This needs a newer Reiwand. Update it and try again."
+msgstr "Esto necesita un Reiwand más nuevo. Actualizalo y probá de nuevo."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "Wallpapers that flash are not allowed. Allow them in Settings to use this one."
+msgstr "Los fondos que destellan no están permitidos. Permitilos en Ajustes para usar este."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "The repository could not be verified, so nothing changed. Check its address and fingerprint."
+msgstr "No se pudo verificar el repositorio, así que no cambió nada. Revisá su dirección y su huella."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "There is no repository at that address. Check it and try again."
+msgstr "No hay un repositorio en esa dirección. Revisala y probá de nuevo."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "The wallpaper service does not answer. It starts again by itself within a minute."
+msgstr "El servicio de fondos no responde. Vuelve a arrancar solo en menos de un minuto."
+
+#: apps/reiwand-app/src/faults.rs
+msgid "That did not work. The details are in the system log (%1)."
+msgstr "No funcionó. Los detalles están en el registro del sistema (%1)."
+
+#: apps/reiwand-app/qml/facade/Faults.qml
+msgid "There is no connection with %1. Try again later or check the network."
+msgstr "No hay conexión con %1. Probá más tarde o revisá la red."

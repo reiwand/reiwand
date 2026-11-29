@@ -24,11 +24,7 @@ FocusScope {
     signal down
 
     function said(error) {
-        const code = /status (?:client|server) error \((\d+)/.exec(error || "");
-        if (code)
-            return App.tr("%1 answered with error %2", kind.name, code[1]);
-        // the first line only: the rest (a plugin's stack, for one) is shown whole under Details
-        return (error || "").split("\n")[0] || App.tr("It could not reach %1", kind.name);
+        return Faults.source(kind.name, error);
     }
 
     function enter() {
