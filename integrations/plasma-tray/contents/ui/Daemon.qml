@@ -11,6 +11,8 @@ QtObject {
     property string pollError: ""
     property string actionError: ""
     property bool hasApp: true
+    readonly property Faults faults: Faults {
+    }
     // The version of the tray Plasma loaded, and whether the service runs another one: after an
     // update the tray keeps its old code until Plasma starts again. A build of one's own
     // ("-local") is not compared. "Later" hides the notice until Plasma starts again.
@@ -71,7 +73,7 @@ QtObject {
             "member": "RestartUnit",
             "signature": "(ss)",
             "arguments": ["plasma-plasmashell.service", "replace"]
-        }, () => {}, reply => daemon.actionError = reply?.error?.message || i18n("Plasma could not be restarted; log out and in again"));
+        }, () => {}, reply => daemon.actionError = faults.logged(reply, i18n("Plasma could not be restarted; log out and in again")));
     }
 
     function browse(output) {
@@ -90,7 +92,7 @@ QtObject {
             "member": member,
             "signature": signatures[iface + "." + member] ?? "()",
             "arguments": args
-        }, onReply, reply => onError(reply?.error?.message || i18n("The Reiwand daemon is not running"), String(reply?.error?.name ?? "")));
+        }, onReply, reply => onError(reply?.error ? faults.said(reply.error.name, reply.error.message) : i18n("The Reiwand daemon is not running"), String(reply?.error?.name ?? "")));
     }
 
     function query(member, args, iface, onReply, onError) {
@@ -163,7 +165,7 @@ QtObject {
                 {}
             ]
         }, () => {}, reply => {
-            const failed = () => daemon.actionError = reply?.error?.message || i18n("Reiwand could not be opened");
+            const failed = () => daemon.actionError = faults.logged(reply, i18n("Reiwand could not be opened"));
             if (!again && String(reply?.error?.name ?? "").endsWith(".ServiceUnknown"))
                 bus("ReloadConfig", [], () => daemon.openApp(page, true), failed);
             else
