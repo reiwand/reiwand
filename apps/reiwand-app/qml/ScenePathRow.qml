@@ -42,6 +42,11 @@ ColumnLayout {
 
         QQC2.ToolButton {
             icon.name: "edit-delete"
+            text: App.tr("Remove")
+            display: QQC2.AbstractButton.IconOnly
+            Accessible.name: text
+            QQC2.ToolTip.text: text
+            QQC2.ToolTip.visible: hovered
             onClicked: row.flight.path("remove", {
                 "path": row.id_
             })

@@ -53,6 +53,11 @@ RowLayout {
 
     QQC2.ToolButton {
         icon.name: "edit-delete"
+        text: App.tr("Remove")
+        display: QQC2.AbstractButton.IconOnly
+        Accessible.name: text
+        QQC2.ToolTip.text: text
+        QQC2.ToolTip.visible: hovered
         onClicked: row.form.pass(row.index, {
                 "remove": true
             }, row.lighter)

@@ -119,6 +119,11 @@ RowLayout {
 
     QQC2.ToolButton {
         icon.name: "go-up"
+        text: App.tr("Move up")
+        display: QQC2.AbstractButton.IconOnly
+        Accessible.name: text
+        QQC2.ToolTip.text: text
+        QQC2.ToolTip.visible: hovered
         enabled: row.index > 0
         onClicked: row.form.param(row.param.id, {
                 "at": row.index - 1
@@ -127,6 +132,11 @@ RowLayout {
 
     QQC2.ToolButton {
         icon.name: "edit-delete"
+        text: App.tr("Remove")
+        display: QQC2.AbstractButton.IconOnly
+        Accessible.name: text
+        QQC2.ToolTip.text: text
+        QQC2.ToolTip.visible: hovered
         onClicked: row.form.param(row.param.id, {
                 "remove": true
             })

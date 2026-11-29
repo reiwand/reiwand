@@ -96,6 +96,11 @@ ColumnLayout {
 
                 QQC2.ToolButton {
                     icon.name: "go-up"
+                    text: App.tr("Move up")
+                    display: QQC2.AbstractButton.IconOnly
+                    Accessible.name: text
+                    QQC2.ToolTip.text: text
+                    QQC2.ToolTip.visible: hovered
                     enabled: one.modelData.index > 0
                     onClicked: plays.play({
                         "index": one.modelData.index,
@@ -105,6 +110,11 @@ ColumnLayout {
 
                 QQC2.ToolButton {
                     icon.name: "edit-delete"
+                    text: App.tr("Remove")
+                    display: QQC2.AbstractButton.IconOnly
+                    Accessible.name: text
+                    QQC2.ToolTip.text: text
+                    QQC2.ToolTip.visible: hovered
                     onClicked: plays.play({
                         "index": one.modelData.index,
                         "remove": true

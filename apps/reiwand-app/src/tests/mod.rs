@@ -20,6 +20,7 @@ mod ifaces;
 mod keys;
 mod labels;
 mod landing;
+mod named;
 mod notes;
 mod pages;
 mod paths;
