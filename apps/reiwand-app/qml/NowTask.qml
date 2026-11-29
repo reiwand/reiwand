@@ -6,14 +6,11 @@ Column {
     id: tasks
 
     property var dismissed: []
-    // The width its lines may take from the right edge, the content column's (from the now block): they
-    // wrap there and never reach the menu.
     property real room: parent && parent.room !== undefined ? parent.room : 0
     readonly property var all: pick(App.jobs)
     readonly property var shown: rows(all)
     readonly property int more: all.length - shown.length
 
-    // A few rows at most, so a burst of jobs never runs off the window; the rest are counted.
     function rows(jobs) {
         return jobs.slice(0, 4);
     }

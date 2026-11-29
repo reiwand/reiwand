@@ -12,7 +12,6 @@ QQC2.ScrollView {
     readonly property var fields: (form.fields ?? []).filter(field => field.visible)
     readonly property var presets: form.presets ?? []
     readonly property bool trying: SceneLook.values !== null || SceneLook.preset !== ""
-    // With nothing to try, the panel itself takes the keyboard (F6, Tab) and reads why.
     readonly property bool keyTarget: presets.length === 0 && fields.length === 0 && !trying
 
     function ask(view, values, preset) {

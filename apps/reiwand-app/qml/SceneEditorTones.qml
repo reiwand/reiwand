@@ -2,9 +2,6 @@ import QtQuick
 import QtCore as Core
 import io.github.reiwand.app
 
-// The tones of the editor: taken from the thumbnail of the scene being edited (the app's own set
-// when it has none), dark or, as an editor preference, light. Leaving the editor gives back the
-// tones the app had.
 QtObject {
     id: tones
 

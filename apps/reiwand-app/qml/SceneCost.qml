@@ -3,10 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The Cost panel: what the scene costs to draw, gathered from where each cost was shown before.
-// Scene: the quality levels and the scene's budget; Particles: the budget of each system; Lights:
-// the lights and lit layers per level; 3D: the models; Effects: the effects of the layer in hand.
-// The number of a single layer stays in the Inspector.
 ColumnLayout {
     id: cost
 
@@ -26,7 +22,6 @@ ColumnLayout {
     QQC2.TabBar {
         id: tabs
 
-        // The tabs scroll in a narrow panel instead of widening it.
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         Layout.preferredWidth: 0
@@ -140,7 +135,6 @@ ColumnLayout {
         }
     }
 
-    // One tab of the panel: its pieces in a column that scrolls.
     component CostPage: QQC2.ScrollView {
         id: scroll
 

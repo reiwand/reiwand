@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The lines of the now block wrap inside the content column: a failed job with a long reason, or a list
-// with a long name, never runs over the menu on the left.
 QtObject {
     id: check
 

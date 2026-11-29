@@ -2,9 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The menus as words of the editor's top bar: File, Edit, Layer, View and Window, each opened with
-// a click, Alt and its underlined letter, or Alt alone and the arrows; in a window narrower than
-// DeskLook.folds they fold into one "Menu".
 Row {
     id: menus
 

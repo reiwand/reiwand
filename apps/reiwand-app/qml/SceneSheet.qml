@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The Wallpaper sheet: the package's own data (what the inspector shows for the package) in
-// sections, with their names on the left to jump to each one.
 Rectangle {
     id: sheet
 
@@ -14,8 +12,6 @@ Rectangle {
         sheet.page.fields;
         return JSON.parse(page.editor.inspect("/manifest") || "[]");
     }
-    // A package that is not a scene puts its own settings (kind, entry page, framing, playback)
-    // first.
     readonly property bool packaged: page.packagePage !== undefined
     readonly property var sections: (packaged ? [["package", App.tr("Package"), ""]] : []).concat([["data", App.tr("Data"), "identification-card"], ["rating", App.tr("Rating and flashes"), "lightning"], ["inputs", App.tr("Inputs and permissions"), "cursor-click"], ["device", App.tr("Device and platforms"), "monitor"], ["credits", App.tr("Credits and license"), "signature"], ["deps", App.tr("Dependencies"), "package"], ["advanced", App.tr("Advanced"), "gear-six"]])
     readonly property var places: ({
@@ -66,7 +62,6 @@ Rectangle {
             Layout.preferredWidth: Math.min(Look.sideLeft * 0.8, sheet.width * 0.3)
             color: DeskLook.stripTone
 
-            // One Tab stop: the arrows move through the sections, Enter or Space goes to one.
             FocusList {
                 id: nav
 

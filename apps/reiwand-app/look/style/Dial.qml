@@ -5,7 +5,6 @@ import io.github.reiwand.app
 T.Dial {
     id: control
 
-    // Its focus ring is drawn over the neighbours that touch it.
     z: visualFocus ? 1 : 0
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding) || Look.e7
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding) || Look.e7

@@ -6,7 +6,6 @@ import io.github.reiwand.app
 FocusScope {
     id: code
 
-    // Empty, the panel itself takes the keyboard (F6, Tab) and reads its hint; with a file, its controls do.
     readonly property bool keyTarget: file === null
     required property var page
     property var files: []
@@ -90,7 +89,6 @@ FocusScope {
     activeFocusOnTab: file === null
     Accessible.role: Accessible.Pane
     Accessible.name: file === null ? App.tr("Open a script from Scripts, or the shader of an effect from Effects, to see its code here.") : ""
-    // Ctrl+S anywhere in the panel (the file list, a button) saves the open file, not the scene.
     Keys.onShortcutOverride: event => event.accepted = code.file !== null && event.matches(StandardKey.Save)
     Keys.onPressed: event => {
         if (code.file !== null && event.matches(StandardKey.Save)) {

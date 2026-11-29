@@ -2,8 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The ruler over the lanes of the timeline: a tick every half second, the seconds written every
-// second, and the playhead; a click or a drag on it moves the playhead.
 Item {
     id: ruler
 

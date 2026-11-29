@@ -1,9 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The Window menu reached with the keys, as a person reaches it: from a panel, Alt takes the
-// keyboard to the menus, the arrows go to Window and open it, and Enter chooses. "Detach into a
-// window", "Maximize" and "Next panel" then act on the panel that had the keyboard before.
 QtObject {
     required property var page
 
@@ -15,7 +12,6 @@ QtObject {
         App.backend.press(key, 0);
     }
 
-    // Alt from the panel of `unit`, then Right to Window, Down to open it.
     function openWindow(unit) {
         page.layout.reveal(unit);
         page.docks.focusTab(unit);
@@ -31,7 +27,6 @@ QtObject {
         return menus.popup;
     }
 
-    // Down until the entry named `text` is current, then Enter.
     function choose(popup, text) {
         const at = popup.options.findIndex(option => option.text === text);
         if (at < 0)
@@ -53,7 +48,6 @@ QtObject {
             fail("Detach into a window did not detach Layers: " + JSON.stringify(view.detached));
         view.attach("layers");
         const popup = openWindow("layers");
-        // The key shows once, beside the name, not in it as well.
         const big = popup.options.find(option => option.text === App.tr("Maximize"));
         if (!big || big.note !== "F11" || popup.options.some(option => !option.separator && option.text?.includes("F11")))
             fail("Maximize shows F11 other than once beside it: " + JSON.stringify(big));

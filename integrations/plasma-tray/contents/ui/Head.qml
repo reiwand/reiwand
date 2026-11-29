@@ -71,7 +71,6 @@ ColumnLayout {
                 id: pausing
 
                 Layout.fillHeight: true
-                // As wide as the longer of its two labels, so the volume beside it stays put on a pause.
                 Layout.preferredWidth: Math.max(pauseProbe.implicitWidth, resumeProbe.implicitWidth)
                 quiet: true
                 glyph: head.paused ? "play-fill" : "pause-fill"
@@ -94,8 +93,6 @@ ColumnLayout {
                 onSpeakerClicked: head.daemon.act("SetMuted", [!head.muted])
                 onMoved: debounce.restart()
 
-                // While it is held, or what it sent is still on its way back, a state that comes in does
-                // not move it under the pointer.
                 Binding on value {
                     value: head.current.volume
                     when: !volume.pressed && !debounce.running && !settle.running

@@ -1,11 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The keys of the workbench, each taken from the shortcut that holds it in the page: F6 and
-// Shift+F6 move the keyboard between groups, Ctrl+Tab and Ctrl+Shift+Tab between the tabs of a group,
-// F11 enlarges the focused panel and gives it back, Ctrl+1 … Ctrl+6 choose the factory layouts and
-// the arrows move a focused edge, ten times as far with Shift; the menu key opens a tab's menu.
-// After F6 in every layout, the keys of the panel work at once.
 QtObject {
     required property var page
 
@@ -15,8 +10,6 @@ QtObject {
 
     property var keys: null
 
-    // Every shortcut that is on in what the window shows, by its sequence (the top bar is drawn
-    // outside the page); an instantiator gives the ones it made.
     function gather(item, out) {
         const list = item.data ?? [];
         for (let at = 0; at < list.length; at++) {
@@ -50,7 +43,6 @@ QtObject {
         const first = area.focusUnit;
         if (first === "")
             fail("F6 did not take the keyboard to a group");
-        // F6 lands in the panel, where its keys work, not on its tab.
         const landed = String(page.Window.activeFocusItem);
         if (landed.startsWith("SceneGroupTab") || landed.startsWith("QQuickToolButton"))
             fail("F6 left the keyboard on the tab of " + first + ": " + landed);
@@ -107,8 +99,6 @@ QtObject {
         return Array.from(node?.children ?? []).some(child => child.visible && (child.focusList === true || listed(child)));
     }
 
-    // In each of the six layouts, F6 lands in every group where the keys of the status bar work:
-    // the canvas, Layers and Assets take the arrows, and Space plays the timeline.
     function panels(area) {
         const layout = page.layout;
         for (let at = 0; at < layout.kits.length; at++) {
@@ -141,7 +131,6 @@ QtObject {
         }
     }
 
-    // The menu key and Shift+F10 on a tab open the tab's menu, not the menu of a panel's own shortcut.
     function tabMenu(area) {
         for (const unit of ["canvas", "layers"]) {
             for (const [key, mods] of [[Qt.Key_Menu, 0], [Qt.Key_F10, Qt.ShiftModifier]]) {

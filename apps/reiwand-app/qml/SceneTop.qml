@@ -11,11 +11,7 @@ RowLayout {
     readonly property bool dirty: page.editor.dirty
     readonly property bool filled: (page.view.layers ?? []).length > 0
     property real roomy: 0
-    // The room Save now takes while it is shown; the words are measured without it.
     readonly property real saving: saveNow.visible ? saveNow.implicitWidth + spacing : 0
-    // Short of room the bar gives up, in turn, the words of Undo and Redo, the names of the layouts
-    // not in use and the words of the buttons on the right.
-    // Undo and Redo are not on a folded bar, so their words free no room there.
     readonly property real undoWords: folded ? 0 : undoText.advanceWidth + redoText.advanceWidth + 2 * DeskLook.gap
     readonly property real layoutWords: layouts.item?.names ?? 0
     readonly property real free: width - saving

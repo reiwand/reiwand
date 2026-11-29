@@ -4,7 +4,6 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
-// One animated value in the timeline: its name, the line that drives it and its lane of keys.
 RowLayout {
     id: track
 

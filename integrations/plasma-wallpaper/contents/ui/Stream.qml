@@ -69,9 +69,6 @@ Item {
             resize.restart();
             return;
         }
-        // The stream of the screen this wallpaper showed before goes back only now that the new one is
-        // here: when Plasma swaps the desktops of two screens, the other wallpaper asks for it first
-        // and the stream stays open instead of closing and starting again.
         if (owned === target)
             send("ReleaseStream", [target]);
         else
@@ -94,7 +91,6 @@ Item {
         view.active = true;
     }
 
-    // Connects again to the stream already given, as when the service announces it changed.
     function reconnect() {
         show(view.node, view.serial, true);
     }

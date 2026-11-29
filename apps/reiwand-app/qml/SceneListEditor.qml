@@ -10,8 +10,6 @@ RowLayout {
     readonly property var rows: Array.isArray(input.value) ? input.value : []
     readonly property var owner: input.field.key === "effects" ? (input.page.view.layers ?? []).find(layer => layer.pointer === input.field.pointer.replace(/\/effects$/, "")) : undefined
 
-    // In a narrow row the count gives way (it elides) and Add keeps only its icon, so nothing is
-    // drawn under the buttons.
     QQC2.Label {
         Layout.fillWidth: true
         Layout.minimumWidth: 0

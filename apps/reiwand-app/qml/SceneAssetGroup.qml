@@ -4,8 +4,6 @@ import QtQuick.Controls as QQC2
 import QtQuick.Controls.impl
 import io.github.reiwand.app
 
-// The head of a group of assets of one kind: a caret, the kind and how many; a click folds or
-// opens the group.
 QQC2.ItemDelegate {
     id: head
 

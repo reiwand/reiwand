@@ -2,9 +2,6 @@ import QtQuick
 import QtQml
 import io.github.reiwand.app
 
-// The workbench of a package that is not a scene (web, image, video, preset): the same groups and
-// layouts as the scene editor, in the Wallpaper layout, with the panels such a package has. The
-// panels of a scene (layers, effects, timeline…) are left out of its tree.
 Item {
     id: area
 
@@ -12,8 +9,6 @@ Item {
     readonly property alias layout: layout
     readonly property alias drop: drop
     readonly property var owned: ["canvas", "assets", "try", "properties", "inputs", "problems", "sheet", "texts", "cover", "review"].concat(page.kind === "web" || page.kind === "video" ? ["options"] : [], page.kind === "web" ? ["console"] : [])
-    // The panel that had the keyboard last: the Window menu and its keys act on it while the
-    // keyboard is in the menus.
     property string lastUnit: ""
     readonly property string focusUnit: {
         for (let at = 0; at < groups.count; at++)
@@ -75,10 +70,6 @@ Item {
         groupItem(unit)?.focusTab(unit);
     }
 
-    // The package is read after the page is made: the layout is chosen once its kind is known. A
-    // package that is not a scene always opens in Wallpaper (approved decision 3); the author moves
-    // to another layout while it is open. Each kind keeps its own arrangement of every layout (and
-    // the layouts the author saves there), in a file apart from the scene's.
     readonly property string kind: page.kind
 
     function opened() {
@@ -130,7 +121,6 @@ Item {
     Instantiator {
         id: windows
 
-        // By count, so choosing another tab of a window does not open it again.
         model: layout.view.windows.length
         onObjectAdded: area.serial++
         onObjectRemoved: Qt.callLater(() => area.serial++)

@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The lane of a sound layer in the timeline: its name, what starts it and the waveform of its
-// sounds one after the other from 0 s.
 RowLayout {
     id: sound
 

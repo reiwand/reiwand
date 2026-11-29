@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The Inputs panel: what the scene would get from its user while it is tried here: the pointer
-// and clicks over the canvas, the sound, the time of day, its triggers and the simulated player.
 Rectangle {
     id: inputs
 
@@ -62,7 +60,6 @@ Rectangle {
                 font.weight: Font.DemiBold
             }
 
-            // The bands of what plays on the computer, as the scene hears them.
             SceneBandMeter {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Look.e8
@@ -83,7 +80,6 @@ Rectangle {
 
             SceneMedia {
                 Layout.fillWidth: true
-                // Its words start under the heading above; the room for focus rings goes outside.
                 Layout.leftMargin: -Look.ringRoom
                 Layout.rightMargin: -Look.ringRoom
                 page: inputs.page

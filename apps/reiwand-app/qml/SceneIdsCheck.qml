@@ -32,7 +32,6 @@ QtObject {
             "page": page
         });
         naming.ask("layer", "ids_lead");
-        // What a user types or pastes turns into an id instead of being refused without a word.
         const pasted = naming.cleaned("Ñandú Tree-2 😀مرحبا" + "x".repeat(40));
         if (pasted !== "nandu_tree_2_" + "x".repeat(19))
             throw new Error("ids: a pasted name became " + JSON.stringify(pasted));

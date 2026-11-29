@@ -1,9 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The volume of a screen whose wallpaper has sound, with its mute: it sends what is chosen a moment after
-// the pointer stops, and the state coming back does not move it while it is held or while what it sent is
-// on its way.
 VolumeSlider {
     id: loudness
 

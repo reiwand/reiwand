@@ -126,8 +126,6 @@ FocusScope {
         }
     }
 
-    // the file dialog gives the focus back to its row when its closing ends, which can come after
-    // the daemon's answer: the panel opens once that is over, so it keeps the keys
     Timer {
         id: later
 

@@ -1,7 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// the settings of a provider plugin, prefilled with its own values, when a source of it is added
 Repeater {
     id: rows
 

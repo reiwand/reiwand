@@ -1,9 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// What the workbench shows without saving it: F11 enlarges a panel and gives it back, a panel or a
-// whole group goes to a window and returns, and a small window folds the sides into rails while the
-// canvas has less than the room it wants: on 1366 × 768 the left side and the foot, never 1600 × 900.
 QtObject {
     required property var page
 

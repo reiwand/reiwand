@@ -4,7 +4,6 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.workspace.dbus as DBus
 
 ColumnLayout {
-    // Plasma hands every wallpaper's settings page these two; this one keeps no settings of its own.
     property var configDialog
     property var wallpaperConfiguration
 

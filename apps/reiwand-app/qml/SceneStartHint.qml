@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// Over a canvas paused at second 0 whose layers are all particles that start empty: the black preview is
-// the start of the scene, not a failure. Goes away with Play or once the playhead moves.
 Rectangle {
     id: hint
 

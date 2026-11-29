@@ -17,7 +17,6 @@ Kirigami.Page {
     property alias docks: area
     property alias layout: area.layout
     property alias status: status
-    // The same top bar as a scene: menus as words, the layouts and the status bar with keys.
     readonly property bool dense: true
     property var menus: null
     property bool alone: false

@@ -1,7 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The canvas bar names the handles of a chosen particle system and turns each kind off and on.
 QtObject {
     required property var page
 

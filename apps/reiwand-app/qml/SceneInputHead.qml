@@ -18,9 +18,6 @@ RowLayout {
     QQC2.Label {
         Layout.fillWidth: true
         Layout.maximumWidth: head.editor === null || !Look.desk ? Number.POSITIVE_INFINITY : DeskLook.label - head.indent
-        // On the workbench the names of one-row values make a column of their own, so the
-        // editors beside them line up, also below an indented group; a row too narrow for it
-        // takes room from the name first. (A width read from the row would feed back into it.)
         Layout.minimumWidth: head.editor === null ? 0 : Math.min(implicitWidth, Look.e7)
         Layout.preferredWidth: head.editor === null ? -1 : Look.desk ? DeskLook.label - head.indent : Math.min(implicitWidth, Look.e8 * 2)
         text: (head.field.title || SceneWords.label(head.field.key, head.field.pointer)) + (head.field.unit ? " (" + head.field.unit + ")" : "")
@@ -38,7 +35,6 @@ RowLayout {
     Loader {
         id: edit
 
-        // Above its neighbours (Default, ◇) while it has the keyboard, so its focus ring shows whole.
         z: {
             for (let at = Window.activeFocusItem; at; at = at.parent)
                 if (at === edit)
@@ -46,8 +42,6 @@ RowLayout {
             return 0;
         }
         Layout.fillWidth: true
-        // The editor takes what the name leaves, down to its own floor; only below that does a
-        // narrow row take room from the name.
         Layout.preferredWidth: 0
         Layout.minimumWidth: item?.Layout.minimumWidth ?? 0
         active: head.editor !== null

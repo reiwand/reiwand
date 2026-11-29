@@ -5,7 +5,6 @@ QtObject {
     id: check
 
     required property var page
-    // Given by SceneCheck, the only one that reaps (after the page that opened it returned).
     property var reap: () => {}
 
     function fail(what) {
@@ -13,7 +12,6 @@ QtObject {
     }
 
     function whole(layout, what) {
-        // Each move rebuilds the groups; let the ones it dropped go now, not at the end of hundreds of moves.
         reap();
         const all = [].concat(...layout.groups.map(group => group.panels), layout.closed);
         const every = ["canvas"].concat(layout.units);

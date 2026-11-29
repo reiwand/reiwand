@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// A package keeps its arrangement in a file of its kind: moving one of its panels is read back
-// there, and the scene's layouts are left as they were.
 QtObject {
     id: check
 

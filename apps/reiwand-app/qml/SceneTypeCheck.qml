@@ -1,9 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The type of the workbench: in every factory layout each panel is brought into view, and no words
-// in sight inside it are larger than its tab's (13 px), so the window's title stays the largest
-// text and a panel's title is not outdone by what it holds. The canvas draws the scene's own type.
 QtObject {
     required property var page
 
@@ -15,7 +12,6 @@ QtObject {
         return item.font.pixelSize > 0 ? item.font.pixelSize : item.font.pointSize * 96 / 72;
     }
 
-    // The first item in sight whose words are too large, or null.
     function large(item) {
         if (!item.visible || item.opacity === 0)
             return null;

@@ -8,18 +8,13 @@ Rectangle {
 
     required property var page
     readonly property bool keyed: (page.view.tracks ?? []).length > 0 || page.mesh.clip !== ""
-    // Under the canvas the timeline folds to its bar while nothing is keyed, as a footer; anywhere
-    // else it is a panel like the others and keeps its whole place.
     property bool footer: true
     property bool unfolded: false
-    // On a narrow window the footer starts folded even with keys, to give the canvas its room.
     readonly property bool narrow: (page.layout?.width ?? DeskLook.folds) < DeskLook.folds
     readonly property bool folded: footer && (!keyed || narrow) && !unfolded
     readonly property alias times: times
     readonly property real wanted: folded && !passage.visible ? Look.canvasBarHeight + Look.line : Look.canvasFootHeight
 
-    // Keys of the timeline, wherever the keyboard is in it: Space plays or pauses, Home and End go to
-    // the start or the end, the arrows step a tenth of a second, a second with Shift.
     function step(event) {
         const length = page.view.length ?? 10, playing = page.editor.playing;
         const at = {

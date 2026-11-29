@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The blend mode and the opacity of the chosen layer at the head of Layers, as the inspector has
-// them, to change while looking at the stack.
 RowLayout {
     id: blend
 

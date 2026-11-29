@@ -32,8 +32,6 @@ ColumnLayout {
 
     spacing: 0
 
-    // The header of a section: a caret and the title, which open or fold it with a click, Space or
-    // Enter. It is a plain header, not a lit button, open or folded.
     QQC2.ToolButton {
         id: head
 

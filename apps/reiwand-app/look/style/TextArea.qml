@@ -6,7 +6,6 @@ import io.github.reiwand.app
 T.TextArea {
     id: control
 
-    // Its focus ring is drawn over the neighbours that touch it.
     z: activeFocus ? 1 : 0
     implicitWidth: Math.max(contentWidth + leftPadding + rightPadding, implicitBackgroundWidth + leftInset + rightInset, placeholder.implicitWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(contentHeight + topPadding + bottomPadding, implicitBackgroundHeight + topInset + bottomInset, placeholder.implicitHeight + topPadding + bottomPadding)

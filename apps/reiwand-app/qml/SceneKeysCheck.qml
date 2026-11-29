@@ -9,12 +9,9 @@ Timer {
     property bool finished: !App.backend.claim("keys.editor")
     property var page: null
     property int waited: 0
-    // The factory layout walked next with Tab (-1 before the walk of the editor's own pieces) and the
-    // arrangement to give back after the six.
     property int kit: -1
     property string was: ""
     readonly property SceneEditor helper: SceneEditor {}
-    // The regions the Tab key reaches; a panel never shown is not made yet and is left out.
     readonly property var regions: ["SceneGroup", "SceneLayers", "SceneCanvasBar", "SceneOverlays", "SceneFields", "SceneProblems", "SceneFoot"]
 
     function begin() {
@@ -71,8 +68,6 @@ Timer {
             throw new Error("the Escape key does not leave the canvas while a rail panel is unfolded");
     }
 
-    // Each of the six layouts, chosen on one tick and walked with Tab on the next, once its groups
-    // are made: every control is reached, the canvas, the lists and the foot among them.
     function layouts() {
         const layout = page.layout, name = layout.kits[kit];
         try {

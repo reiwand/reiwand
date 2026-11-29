@@ -55,8 +55,6 @@ RowLayout {
         name: picker.daemon.tr("Volume of this wallpaper")
         onMoved: debounce.restart()
 
-        // While it is held, or what it sent is still on its way back, a reload of the item does not
-        // move it under the pointer.
         Binding on value {
             value: picker.own.sound_volume ?? 100
             when: !level.pressed && !debounce.running && !settle.running

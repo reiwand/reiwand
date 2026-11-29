@@ -2,8 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The kinds of asset the list of assets can be narrowed to, as filter words: "All" and each kind
-// the scene has, the one in use with the mark under it.
 Flow {
     id: kinds
 

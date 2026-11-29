@@ -7,9 +7,6 @@ ColumnLayout {
     id: column
 
     required property Item view
-    // A scroll bar drawn over the content (some styles do) keeps the rows from running under it.
-    // Its room stays whether it shows or not: following it would change the width, the wrapping
-    // and so the height, and with it whether it shows.
     readonly property var bar: view.QQC2.ScrollBar.vertical
     readonly property real barRoom: bar ? Math.max(0, (view.leftPadding ?? 0) + view.availableWidth - bar.x) : 0
 

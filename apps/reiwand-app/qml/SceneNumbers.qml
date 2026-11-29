@@ -2,9 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import io.github.reiwand.app
 
-// A fixed row of numbers, such as the room of a layer for its effects ([left, top, right, bottom]):
-// one field each. While the row is not set the fields start from its sample, and the first change
-// sets the whole row; Default in the head of the field clears it again.
 RowLayout {
     id: row
 

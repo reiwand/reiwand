@@ -9,7 +9,6 @@ Item {
     property var chosen: ({})
     property bool known: false
     readonly property var mine: (chosen.outputs ?? {})[screen] ?? null
-    // a screen marked to keep its desktop shows the desktop's own stream
     readonly property bool own: mine ? !mine.desktop : !!chosen.every
     readonly property string stream: !active ? screen : !known || screen === "" ? "" : own ? "lock:" + screen : screen
     readonly property var lifetime: ({

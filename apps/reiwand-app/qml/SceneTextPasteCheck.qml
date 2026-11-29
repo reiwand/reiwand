@@ -1,9 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// Pasting a megabyte with no space into the text of a text layer: it is pasted and applied within
-// seconds (wrapping it at word boundaries froze the window for half a minute), text with words
-// still wraps between them, and the field takes Ctrl+V before any window shortcut.
 QtObject {
     required property var page
 
@@ -60,7 +57,6 @@ QtObject {
             fail("text with words does not wrap between them");
         input.destroy();
         clipboard.destroy();
-        // a megabyte step can trim the history, so the layer is removed, not undone
         const id = JSON.parse(page.editor.value("/scene/layers/" + at + "/id"));
         page.run("remove_layer", {
             "id": id

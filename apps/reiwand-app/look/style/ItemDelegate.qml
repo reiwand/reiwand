@@ -5,7 +5,6 @@ import io.github.reiwand.app
 Basic.ItemDelegate {
     id: control
 
-    // Chosen but not lit: the item chosen in a panel that does not have the keyboard.
     property bool marked: false
 
     background: Rectangle {

@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The Effects panel: the effect stack of the layer chosen (or of the layer of the effect chosen),
-// each effect with its values and its cost per level, the catalog, and the package's own effects.
 Rectangle {
     id: effects
 
@@ -18,7 +16,6 @@ Rectangle {
     }
     readonly property alias stack: stack
 
-    // Choosing an effect anywhere (in Layers, on the canvas) opens it in the stack.
     function follow() {
         const found = pointer.slice(home.length).match(/^\/effects\/(\d+)/);
         stack.chosen = found ? Number(found[1]) : -1;

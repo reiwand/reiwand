@@ -1,9 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The Review panel: the path to publishing inside the workbench, its three steps one under the other
-// (check the package and answer its questions, sign it, choose where it goes and publish), the same
-// steps that had a page of their own. Publish… brings the Wallpaper layout with this panel in sight.
 Rectangle {
     id: review
 

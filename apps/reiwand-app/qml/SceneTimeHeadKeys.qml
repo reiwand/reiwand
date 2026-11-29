@@ -4,9 +4,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// Key and Trigger in the timeline's header. Key adds a key at the playhead to the chosen track,
-// with the value it has there. Trigger adds an event at the playhead to a timeline, named
-// event_1, event_2…, which other parts of the scene can start with ("event:<name>").
 RowLayout {
     id: keys
 
@@ -15,7 +12,6 @@ RowLayout {
     readonly property var chosen: timeline.chosen
     readonly property var lines: page.view.timelines ?? []
 
-    // The value a track has at the playhead, as the inspector shows it.
     function value(pointer) {
         let owner = pointer;
         while (owner.split("/").length > 3) {

@@ -14,7 +14,6 @@ Kirigami.Page {
     property string opened
     property string level
     property string target: App.outputs.length > 0 ? App.outputs[0] : ""
-    // The header steers the list that rotates on the desktop from here.
     readonly property var screens: App.state.outputs ?? {}
     readonly property var running: playlists.filter(p => p.outputs.length > 0)
     readonly property var shown: kind === 1 ? running : playlists

@@ -11,7 +11,6 @@ Rectangle {
     property var page: null
     property string file: ""
     property bool shown: false
-    // The Review panel of the workbench, when the steps live there instead of on a page of their own.
     property Item host: null
     readonly property bool inline: host !== null
     property int at: 1

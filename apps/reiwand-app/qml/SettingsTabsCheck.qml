@@ -110,7 +110,6 @@ QtObject {
         page.query = App.tr("battery");
         if (!page.found.hits.some(hit => hit.tab === 1))
             throw new Error("battery is not found in the screens tab");
-        // Esc clears the search from a result too, once the search field is on the page.
         page.found.enter();
         if (page.unsearch()) {
             same(page.query, "", "the search after Esc on a result");

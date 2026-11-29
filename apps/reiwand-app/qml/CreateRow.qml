@@ -5,7 +5,6 @@ Collection {
     id: row
 
     property bool grows
-    // Off when the page scrolls as one: the wheel then scrolls it instead of turning the row.
     property bool wheels: true
     property bool active
     property alias currentIndex: list.currentIndex

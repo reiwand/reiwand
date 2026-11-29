@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The keys of the editor's top bar: Ctrl+Z, Ctrl+Shift+Z and Ctrl+S. They work in every window of
-// the editor, the windows panels are detached into as well.
 Item {
     required property var bar
 

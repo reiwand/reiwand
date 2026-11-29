@@ -65,7 +65,6 @@ QQC2.Menu {
             delegate: QQC2.MenuItem {
                 required property var modelData
 
-                // Its menu goes first when the tab leaves the workbench (detached, closed).
                 text: menu ? modelData.panels.map(unit => menu.area.title(unit)).join(", ") : ""
                 onTriggered: Qt.callLater(menu.stack, modelData.shown)
             }

@@ -17,8 +17,6 @@ Item {
     readonly property alias effects: panels.effects
     readonly property alias curves: panels.curves
     readonly property alias code: scripting.code
-    // The panel that had the keyboard last: the Window menu and its keys act on it while the
-    // keyboard is in the menus.
     property string lastUnit: ""
     readonly property string focusUnit: {
         for (let at = 0; at < groups.count; at++)
@@ -83,7 +81,6 @@ Item {
         return groupItem(unit)?.body ?? null;
     }
 
-    // The timeline is a footer while its group sits right under the canvas, in the canvas's column.
     function underCanvas() {
         const line = layout.groupOf("timeline");
         const canvas = layout.canvasBox;
@@ -158,7 +155,6 @@ Item {
     Instantiator {
         id: windows
 
-        // By count, so choosing another tab of a window does not open it again.
         model: layout.view.windows.length
         onObjectAdded: area.serial++
         onObjectRemoved: Qt.callLater(() => area.serial++)

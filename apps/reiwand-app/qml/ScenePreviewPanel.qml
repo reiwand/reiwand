@@ -83,7 +83,6 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        // Clear of the focus ring of the button above.
         Layout.topMargin: Look.ringRoom
         implicitHeight: Look.line
         color: Look.nightLine

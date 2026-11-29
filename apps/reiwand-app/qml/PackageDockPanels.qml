@@ -2,9 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The panels of a package's workbench, each a unit made once that goes to the group holding it:
-// the preview, the files, its options or presets, Try, the inspector, the player, problems and the
-// four panels of the wallpaper.
 Item {
     id: panels
 

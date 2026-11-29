@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The time of day the preview sees, and the triggers the scene starts on, fired by hand: the two
-// inputs a scene gets from the moment it is shown and from what happens around it.
 ColumnLayout {
     id: time
 

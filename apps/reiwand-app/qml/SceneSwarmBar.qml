@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// In the canvas bar, while a particle system or a particles layer is chosen: which of its handles
-// the canvas draws, each a word that turns them on and off.
 RowLayout {
     id: handles
 

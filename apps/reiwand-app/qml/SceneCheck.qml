@@ -41,7 +41,6 @@ QtObject {
             const made = Qt.createComponent(check).createObject(page, {
                 "page": page
             });
-            // A check that rebuilds much in one go may let what it dropped go between its steps.
             if ("reap" in made)
                 made.reap = () => App.backend.reap();
             made[method ?? "exercise"]();

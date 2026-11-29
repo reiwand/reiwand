@@ -113,7 +113,6 @@ ColumnLayout {
         Layout.fillHeight: true
         visible: timeline.tracks.length > 0
 
-        // One group of lanes per layer, under its name, as in a video editor.
         ListView {
             model: timeline.tracks
             clip: true
@@ -137,7 +136,6 @@ ColumnLayout {
         }
     }
 
-    // With neither the list nor its empty message, what shows stays at the top of a tall panel.
     Item {
         Layout.fillHeight: true
         visible: !empty.visible && !listed.visible

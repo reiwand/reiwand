@@ -3,19 +3,14 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The bar of the Particles panel: a new system, a new part of the system in hand (an emitter, a
-// force, a collider or a control point, which then opens in the Inspector) and the preview from its
-// start.
 RowLayout {
     id: bar
 
     required property var page
     required property var tree
     readonly property string system: tree.system
-    // The words go where the three of them do not fit beside each other.
     readonly property bool narrow: width < Look.smallPanel * 0.7
     readonly property alias menu: parts
-    // [name, list under the system, what the action adds]
     readonly property var modules: [[App.tr("Add an emitter"), "emitters", "shape", count => ({
                         "emitter": count,
                         "shape": {

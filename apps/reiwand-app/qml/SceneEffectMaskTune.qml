@@ -13,8 +13,6 @@ ColumnLayout {
 
     visible: panel.source !== ""
 
-    // The rows keep the label column of the mask's own rows above, and nothing here asks for
-    // more width than a narrow panel has.
     SceneValueRow {
         visible: tune.panel.source === "texture" || tune.panel.source === "layer"
         text: App.tr("Channel")

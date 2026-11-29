@@ -4,13 +4,10 @@ import QtQuick
 QtObject {
     property string quality: "q3"
     property int restart: 0
-    // A seed for the preview only, so "New seed" shows other random values without changing the
-    // scene; 0 keeps the seed of the scene.
     property int seed: 0
     property bool battery: false
     property bool calm: false
     property string language: ""
-    // The time of day the preview sees, in seconds from midnight; -1 for the clock of the computer.
     property int timeOfDay: -1
     property bool rival: false
     property string versus: "q1"
@@ -30,7 +27,6 @@ QtObject {
             "duration": 200
         })
     readonly property var levels: ["q0", "q1", "q2", "q3"]
-    // xgettext:no-c-format
     readonly property var drawn: [App.tr("half size"), App.tr("60 to 75 % size"), "", ""]
     readonly property var names: [App.tr("Slow computer"), App.tr("Medium computer"), App.tr("Fast computer"), App.tr("Very fast computer")]
 

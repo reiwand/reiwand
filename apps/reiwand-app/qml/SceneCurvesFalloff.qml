@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The light of the chosen lamp against the distance, in the Curves panel; its radius and falloff are set in the
-// Inspector's Light section, where the same graph is.
 ColumnLayout {
     id: falloff
 

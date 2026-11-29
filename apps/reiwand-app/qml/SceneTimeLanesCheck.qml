@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The timeline's header Key and Trigger, and its lane of events: Key keys the chosen track at the
-// playhead with the value it has there, Trigger adds an event there, and the lane marks it.
 QtObject {
     required property var page
 

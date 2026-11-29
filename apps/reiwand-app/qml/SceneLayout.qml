@@ -12,8 +12,6 @@ QtObject {
     readonly property Layouts desks: Layouts {}
     property string desk: desks.fresh()
     readonly property var parsed: JSON.parse(desk)
-    // Panels a page does not have (a package that is not a scene has no layers, effects or
-    // timeline): left out of the tree it draws; it saves only in a place of its own (desks.place).
     property var absent: []
     readonly property string whole: desks.root(desk)
     readonly property string root: absent.reduce((tree, unit) => bench.close(tree, unit) || tree, whole)
@@ -41,15 +39,12 @@ QtObject {
     property string refused: ""
     readonly property var units: ["layers", "assets", "options", "try", "properties", "effects", "timeline", "curves", "problems", "viewas", "inputs", "screens", "sheet", "texts", "cover", "review", "particles", "cost", "scripts", "code", "reference", "console"]
     readonly property real canvasFloor: Look.sideRight
-    // The room the canvas wants before sides fold into rails (1366 × 768 folds, 1600 × 900 not).
     readonly property var canvasRoom: [Look.sideRight * 2.5, Look.sideRight * 2.2]
     readonly property real footFloor: Look.canvasBarHeight * 2
     readonly property SceneView view: SceneView {
         layout: layout
     }
     readonly property var measure: ({
-            // Each panel's floor: the canvas, the inspector and the sheet are wider than the rest,
-            // and the timeline while unfolded needs its whole bar.
             "floors": ["canvas"].concat(units).reduce((all, unit) => Object.assign(all, {
                     [unit]: unit === "canvas" ? [canvasFloor, canvasFloor / 2] : [["properties", "sheet"].includes(unit) ? Look.sideRight : Look.sideLeft, unit === "timeline" ? Math.max(footFloor, openHigh) : footFloor]
                 }), {}),

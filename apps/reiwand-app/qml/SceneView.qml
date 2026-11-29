@@ -2,16 +2,11 @@ import QtQuick
 import QtCore as Core
 import io.github.reiwand.app
 
-// What the workbench shows that is not saved: the panel enlarged to the whole workbench (F11), the
-// panels in windows of their own, and the sides folded into rails when the canvas would go below
-// its floor, with the panel of a rail unfolded over the workbench. Only the size of each window is
-// kept (`editor.conf`, `[windows] sizes`), for the next time the same panels are detached.
 QtObject {
     id: view
 
     required property var layout
     property string maximised: ""
-    // Each window holds one panel or a whole group, with the panel it shows.
     property var windows: []
     readonly property var detached: windows.reduce((all, window) => all.concat(window.units), [])
     property var sizes: ({})
@@ -23,16 +18,12 @@ QtObject {
         }
     }
     property string unfolded: ""
-    // Checks that move every panel everywhere turn folding off; the rails have a check of their own.
     property bool folds: true
     readonly property int railWidth: DeskLook.strip + Look.e1
     readonly property SceneFolds folding: SceneFolds {
         view: view
     }
     readonly property string drawn: detached.reduce((tree, unit) => layout.bench.without(tree, unit) || tree, layout.root)
-    // The sides that fold, one at a time, while the canvas would have less than the room it wants
-    // with every side at its floor: first the way it is short (the narrowest side across, the foot
-    // down), then any other. Only the size of the window folds a side, never a dragged edge.
     readonly property var rails: railsOf(drawn)
     readonly property var rail: rails.reduce((all, side) => all.concat(side.panels), [])
 
@@ -102,7 +93,6 @@ QtObject {
             }) : window);
     }
 
-    // The size of the window of `units`, kept for this session and, outside the checks, the next.
     function remember(units, size) {
         sizes = Object.assign({}, sizes, {
             [units.join("+")]: size
@@ -111,7 +101,6 @@ QtObject {
         saved?.sync();
     }
 
-    // One panel goes back to the workbench; its window closes once it holds none.
     function attach(unit, size) {
         const home = windowOf(unit);
         if (home && size)
@@ -135,8 +124,6 @@ QtObject {
         unfolded = unfolded === unit || unit === "" ? "" : unit;
     }
 
-    // The groups as drawn: only the enlarged panel, or each rail in place of its folded side and
-    // the unfolded panel over the workbench, next to its rail.
     function adjust(groups) {
         if (maximised !== "") {
             const home = groups.find(group => group.panels.includes(maximised));
@@ -158,7 +145,6 @@ QtObject {
         return strips.concat(kept, home ? [folding.over(home)] : []);
     }
 
-    // The edges beside a rail do not move.
     function edges(found) {
         if (maximised !== "")
             return [];

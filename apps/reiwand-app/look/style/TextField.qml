@@ -6,7 +6,6 @@ import io.github.reiwand.app
 T.TextField {
     id: control
 
-    // Its focus ring is drawn over the neighbours that touch it.
     z: activeFocus ? 1 : 0
     implicitWidth: implicitBackgroundWidth + leftInset + rightInset || Math.max(contentWidth, placeholder.implicitWidth) + leftPadding + rightPadding
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, contentHeight + topPadding + bottomPadding, placeholder.implicitHeight + topPadding + bottomPadding)

@@ -1,9 +1,5 @@
 import QtQuick
 
-// A stream that gives no picture leaves the wallpaper black for good: when the wallpaper is shown
-// and uncovered and its stream gives no picture for a while, connect to it again once, then ask the
-// service for a new stream, and say so in the log (plasmashell's journal). While covered the
-// service draws nothing, so the wait only counts while the wallpaper can be seen.
 Timer {
     id: wait
 

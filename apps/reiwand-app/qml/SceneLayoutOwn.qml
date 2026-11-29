@@ -4,8 +4,6 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
-// The layouts the author saved, each with its blueprint, "Rename…" and "Remove". Removing one asks
-// once more in its row, since it cannot be undone.
 Kirigami.Dialog {
     id: dialog
 

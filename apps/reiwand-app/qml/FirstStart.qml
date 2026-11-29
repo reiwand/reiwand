@@ -58,7 +58,6 @@ FocusScope {
     property var importer: null
     required property var page
     readonly property bool banded: (page.band?.width ?? 0) > 0
-    // the other paths sit beside Explore only when they fit; otherwise they go under it
     readonly property bool besides: banded && explore.width + Look.e6 + side.implicitWidth <= width
     readonly property real low: Math.max(explore.height, side.y + side.height) + Look.e4 + (shelf.visible ? shelf.implicitHeight : 0)
     readonly property alias shelf: shelf
@@ -67,7 +66,6 @@ FocusScope {
                 "name": pkg.title,
                 "caption": pkg.kind === "scene" ? App.tr("Scene · Bundled examples") : App.tr("Bundled examples")
             }))
-    // The bar follows the focus: the shelf of examples moves and sets, a path opens its page.
     readonly property var paths: [explore].concat(Array.from(side.children))
     readonly property bool onPath: paths.includes(Window.activeFocusItem)
     readonly property var hints: (onPath ? [{

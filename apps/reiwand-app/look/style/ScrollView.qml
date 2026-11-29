@@ -8,8 +8,6 @@ T.ScrollView {
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding)
 
-    // The keyboard is followed: a control that takes it inside this scroll (and no deeper one) is
-    // brought into view with its focus ring.
     function reveal(item) {
         const flick = control.contentItem;
         if (!item || !flick || flick.contentY === undefined)
@@ -26,8 +24,6 @@ T.ScrollView {
             flick.contentY = Math.max(least, Math.min(Math.max(least, most), flick.contentY + shift));
     }
 
-    // Held in a property: an object declared inside a ScrollView becomes its content, and with two
-    // pieces of content it no longer takes a ListView as its own flickable.
     readonly property Connections follower: Connections {
         target: control.Window.window
 

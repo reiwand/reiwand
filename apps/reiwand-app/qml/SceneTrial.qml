@@ -18,7 +18,6 @@ ColumnLayout {
         page: trial.page
     }
 
-    // While the workbench has the Inputs panel, the simulated player is there.
     Rectangle {
         Layout.fillWidth: true
         visible: !trial.inputs

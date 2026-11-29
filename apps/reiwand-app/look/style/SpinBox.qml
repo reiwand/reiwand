@@ -6,7 +6,6 @@ import io.github.reiwand.app
 T.SpinBox {
     id: control
 
-    // Its focus ring is drawn over the neighbours that touch it.
     z: activeFocus ? 1 : 0
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, contentItem.implicitWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding, up.implicitIndicatorHeight, down.implicitIndicatorHeight)
