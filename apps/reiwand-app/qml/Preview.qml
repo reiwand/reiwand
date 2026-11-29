@@ -106,9 +106,7 @@ Window {
     }
 
     function rest() {
-        fades.idle.stop();
-        if (quiet > 0 && !closing && !warm.resting && !touching)
-            fades.idle.start();
+        fades.rest();
     }
 
     function scroll(delta) {

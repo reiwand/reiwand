@@ -10,6 +10,7 @@ QtObject {
     property alias leaving: leaving
     property alias ending: ending
     property alias idle: idleTimer
+    property alias reading: reading
     property alias answer: answer
     property bool applying: false
 
@@ -58,6 +59,13 @@ QtObject {
         onTriggered: fades.end()
     }
 
+    function rest() {
+        idleTimer.stop();
+        reading.stop();
+        if (preview.quiet > 0 && !preview.closing && !preview.warm.resting && !preview.touching)
+            (preview.mode === "normal" ? idleTimer : reading).start();
+    }
+
     function apply() {
         applying = true;
         answer.restart();
@@ -73,6 +81,13 @@ QtObject {
         applying = false;
         answer.stop();
         gone.stop();
+    }
+
+    readonly property Timer readTimer: Timer {
+        id: reading
+
+        interval: PreviewLook.read
+        onTriggered: fades.preview.press(Qt.Key_Escape)
     }
 
     readonly property Timer answerTimer: Timer {
@@ -105,9 +120,7 @@ QtObject {
         function onFailureChanged() {
             if (fades.preview.failure === "")
                 return;
-            fades.idle.stop();
-            if (fades.applying)
-                fades.settle();
+            fades.rest();
         }
 
         target: fades.preview

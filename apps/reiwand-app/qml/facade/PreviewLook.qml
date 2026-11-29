@@ -19,6 +19,7 @@ QtObject {
     readonly property int leave: 120
     readonly property int wait: 5000
     readonly property int rest: 1500
+    readonly property int read: 8000
     readonly property int warm: 300000
     readonly property real veil: 0.55
     readonly property real nearOpacity: 0.78
