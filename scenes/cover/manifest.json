@@ -1,0 +1,119 @@
+{
+  "authors": [
+    "Reiwand contributors"
+  ],
+  "changes": {
+    "en": "First version.",
+    "es": "Primera versión."
+  },
+  "content": {
+    "descriptors": [],
+    "rating": "general"
+  },
+  "credits": [],
+  "default_locale": "en",
+  "description": {
+    "en": "What the media player plays, large and calm: the cover, the title and the artist, how far the track is, and the sound drawn in the colors of the cover. With nothing playing it stays dark and quiet.\n\nAllow the media player to show the track, and the audio to draw the sound.",
+    "es": "Lo que suena en el reproductor, grande y tranquilo: la carátula, el título y el artista, por dónde va la pista, y el sonido dibujado con los colores de la carátula. Sin nada sonando queda oscuro y quieto.\n\nPermite el reproductor multimedia para mostrar la pista, y el audio para dibujar el sonido."
+  },
+  "display": null,
+  "entry": "scene.json",
+  "id": "io.github.reiwand.example.cover",
+  "inputs": [
+    "audio",
+    "media"
+  ],
+  "kind": "scene",
+  "license": "CC0-1.0",
+  "links": null,
+  "origin": {
+    "derived_from": [],
+    "kind": "original",
+    "provider": null,
+    "source_url": null
+  },
+  "permissions": null,
+  "photosensitive": false,
+  "platforms": [],
+  "playback": null,
+  "presets": [
+    {
+      "id": "calm",
+      "label": {
+        "en": "Calm",
+        "es": "Tranquilo"
+      },
+      "values": {
+        "bars": false,
+        "wave": true
+      }
+    }
+  ],
+  "previews": {
+    "animated": null,
+    "thumbnail": "preview.jpg"
+  },
+  "properties": {
+    "note": {
+      "enabled_if": {},
+      "label": {
+        "en": "Allow the media player to show the cover and title of what plays, and the audio to draw the sound.",
+        "es": "Permite el reproductor multimedia para mostrar la carátula y el título de lo que suena, y el audio para dibujar el sonido."
+      },
+      "order": 0,
+      "quality": {},
+      "type": "label",
+      "visible_if": {}
+    },
+    "bars": {
+      "default": true,
+      "enabled_if": {},
+      "label": {
+        "en": "Bars",
+        "es": "Barras"
+      },
+      "order": 1,
+      "quality": {},
+      "type": "bool",
+      "visible_if": {}
+    },
+    "wave": {
+      "default": true,
+      "enabled_if": {},
+      "label": {
+        "en": "Wave",
+        "es": "Onda"
+      },
+      "order": 2,
+      "quality": {},
+      "type": "bool",
+      "visible_if": {}
+    }
+  },
+  "requires": {
+    "engine": null,
+    "features": [
+      "inputs.audio",
+      "inputs.media",
+      "media_info",
+      "text_layout",
+      "tracks"
+    ],
+    "gpu": null,
+    "packages": []
+  },
+  "schema": "reiwand.wpak/3",
+  "strings": {},
+  "tags": [
+    "example",
+    "audio",
+    "music",
+    "media"
+  ],
+  "title": {
+    "en": "Cover",
+    "es": "Carátula"
+  },
+  "version": "1.0.0",
+  "web": null
+}
