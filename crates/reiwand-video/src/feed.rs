@@ -69,9 +69,10 @@ impl Slot {
         let opened = std::thread::Builder::new().name("reiwand-sound-feed".into()).spawn(move || {
             match Feed::start(&path, from) {
                 Ok(feed) => *lock(&filled) = Some(feed),
-                Err(e) => {
+                Err(e) if crate::broken::first(&path) => {
                     tracing::warn!(path = %path.display(), "cannot stream a sound, it stays silent: {e}")
                 }
+                Err(e) => tracing::debug!(path = %path.display(), "cannot stream a sound again: {e}"),
             }
         });
         opened.map(drop).unwrap_or_else(|e| tracing::warn!("cannot start streaming a sound: {e}"));

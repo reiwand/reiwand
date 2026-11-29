@@ -1,5 +1,6 @@
 mod audio;
 mod bank;
+mod broken;
 mod bus;
 mod deep;
 mod dmabuf;
