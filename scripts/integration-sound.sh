@@ -87,7 +87,7 @@ ctl covered TEST-15 false
 heard 1 || fail "the sound did not move to the other output: $(streams)"
 was=$(streams) && ctl mute && speakers "('off', 'off')" && sleep 1
 [ "$(streams)" = "$was" ] || fail "muting closed or replaced the audio stream: $was, then $(streams)"
-ctl unmute && sleep 1 && [ "$(streams)" = "$was" ] || fail "unmuting did not play the same stream: $(streams)"
+{ ctl unmute && sleep 1 && [ "$(streams)" = "$was" ]; } || fail "unmuting did not play the same stream: $(streams)"
 kill "$pulse" && { wait "$pulse" 2>/dev/null || true; }
 wait_for 10 heard 0 || fail "the sound stream outlived its audio output"
 expect "s['outputs']['TEST-15']['error'], s['outputs']['TEST-15']['playing']" "(None, True)"
