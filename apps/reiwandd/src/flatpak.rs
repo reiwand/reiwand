@@ -24,7 +24,6 @@ trait Background {
     fn set_status(&self, options: HashMap<&str, Variant<'_>>) -> zbus::Result<()>;
 }
 
-/// The portal takes a status of at most 96 characters; a longer translation is cut at a character.
 fn status(text: &str) -> String {
     text.chars().take(96).collect()
 }
@@ -33,7 +32,6 @@ pub fn app_id() -> Option<String> {
     std::env::var("FLATPAK_ID").ok().filter(|id| !id.is_empty())
 }
 
-/// The commit of the Flatpak deployment this process runs from (`app-commit` in `/.flatpak-info`).
 pub fn commit() -> Option<String> {
     let info = app_id().and_then(|_| std::fs::read_to_string("/.flatpak-info").ok())?;
     info.lines().find_map(|line| line.strip_prefix("app-commit=")).map(str::to_owned)
@@ -54,8 +52,6 @@ pub async fn request_background(connection: zbus::Connection) {
     }
 }
 
-/// Asks the Background portal to let the service run with no window, and sets the line the
-/// desktop shows for it.
 async fn ask(connection: &zbus::Connection) {
     let reason = crate::words::background_reason();
     let options = HashMap::from([("reason", Variant::from(reason.as_str()))]);
@@ -66,8 +62,6 @@ async fn ask(connection: &zbus::Connection) {
     if let Err(e) = portal.request_background("", options).await {
         tracing::warn!("cannot ask the background portal to keep reiwandd running: {e}");
     }
-    // What the desktop's list of background apps says about the service (portal version 2 and later;
-    // an older portal leaves the line empty, as before).
     let said = status(&crate::words::background_status());
     if let Err(e) = portal.set_status(HashMap::from([("message", Variant::from(said.as_str()))])).await {
         tracing::info!("the background portal takes no status line: {e}");
@@ -162,7 +156,6 @@ mod tests {
                 break;
             }
         }
-        // in the language of the desktop, whichever it is
         assert_eq!(seen.get("reason"), Some(&crate::words::background_reason()));
         assert_eq!(seen.get("message"), Some(&status(&crate::words::background_status())));
     }

@@ -70,7 +70,6 @@ pub fn quit() {
     unsafe { sys::rw_quit() }
 }
 
-/// Whether the view could be made; when it could not, the helper has said why (`host::last`).
 pub fn open(view: u32, size: (u32, u32), scale: f64) -> bool {
     unsafe { sys::rw_open(view, size.0, size.1, scale) != 0 }
 }

@@ -67,8 +67,6 @@ impl Daemon {
         let (mut ids, mut names) = (Vec::new(), Vec::new());
         for change in &changes {
             if let Change::AddRepository(repo) = change {
-                // The fingerprint in the file is never trusted here: a certificate this computer does
-                // not trust leaves the repository pending until the user confirms it, as adding it by hand.
                 match self.add_repo(&repo.address, "") {
                     Ok(id) => {
                         ids.push(id);

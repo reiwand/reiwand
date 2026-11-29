@@ -42,11 +42,8 @@ pub struct Track {
 
 type Item = (Option<usize>, f64, f64);
 
-/// Frames a change of the master volume takes from silence to full: 20 ms, short enough to follow a
-/// slider and long enough not to click.
 const GLIDE: f32 = 960.0;
 
-/// The master volume: where it is now and where it is going, a frame at a time.
 #[derive(Clone, Copy)]
 struct Gain {
     now: f32,
@@ -106,8 +103,6 @@ impl Mix {
         }
     }
 
-    /// Sets the master volume, 0 to 1: it glides there over a few milliseconds, or jumps there at once
-    /// when `now`, as for the first volume of a sound that has not started.
     pub fn set_gain(&mut self, gain: f32, now: bool) {
         self.gain.aim = gain.clamp(0.0, 1.0);
         if now {

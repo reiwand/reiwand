@@ -5,17 +5,13 @@ use image::RgbaImage;
 use reiwand_scene::{Runtime, Scene};
 use std::collections::HashMap;
 
-/// Decodes the videos of a scene for renders made outside the daemon, which has players of its own.
 pub trait Films: Send + Sync + std::fmt::Debug {
-    /// Seconds the video at this path of the package lasts, when its file says.
     fn length(&self, path: &str) -> Option<f32>;
-    /// The picture of the video at this path of the package at this second.
     fn frame(&self, path: &str, at: f64) -> Result<RgbaImage, String>;
 }
 
 const SAME: f64 = 1e-4;
 
-/// The frames of the videos a render shows, decoded where the clock of each video is.
 #[derive(Default)]
 pub(crate) struct Filmed {
     shown: HashMap<String, (f64, GpuImage)>,

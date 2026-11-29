@@ -1,5 +1,3 @@
-/// The tree the operations on a workbench are tested on: the editor's first layout of three
-/// columns, kept here so the tests do not follow the layouts the editor comes with.
 pub fn factory() -> crate::bench::Node {
     use crate::bench::{Dir, Panel::*, group, split};
     let middle = split(

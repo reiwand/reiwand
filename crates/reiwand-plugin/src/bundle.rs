@@ -36,8 +36,6 @@ pub fn manifest(text: &str) -> Result<Manifest, Error> {
 }
 
 impl Bundle {
-    /// What the user agreed to: a hash of every file, so an install refuses a plugin whose files
-    /// changed after its consent was shown.
     pub fn token(&self) -> String {
         let mut hash = blake3::Hasher::new();
         for (name, bytes) in &self.files {

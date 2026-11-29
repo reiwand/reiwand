@@ -50,7 +50,6 @@ impl Fx {
         self
     }
 
-    /// Fields that replace those of the picture layer the effects run on (its size, margin…).
     pub fn src(self, src: Value) -> Fx {
         Fx { src, ..self }
     }

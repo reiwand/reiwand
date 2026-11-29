@@ -20,10 +20,6 @@ const LIMITS: [&str; 6] = [
     "MemorySwapMax=0",
     "TasksMax=512",
 ];
-/// The helper never reaches a message bus: the page's engine needs none, and a fault in it must not
-/// let a wallpaper talk to the service or take the app's name. With the address set to a path that is
-/// no socket, neither GDBus nor libdbus connects or falls back to `$XDG_RUNTIME_DIR/bus`. (The engine
-/// does not start with GDBus's `disabled:`.)
 pub const NO_BUS: (&str, &str) = ("DBUS_SESSION_BUS_ADDRESS", "unix:path=/dev/null");
 const DROPPED: [&str; 2] = ["DBUS_SYSTEM_BUS_ADDRESS", "AT_SPI_BUS_ADDRESS"];
 
@@ -87,7 +83,6 @@ pub fn spawn(
             for limit in LIMITS {
                 cmd.args(["-p", limit]);
             }
-            // systemd-run itself needs the bus to make the scope; only the helper goes without it.
             cmd.args(["--", "env"]);
             DROPPED.iter().for_each(|name| _ = cmd.args(["-u", name]));
             cmd.arg(format!("{}={}", NO_BUS.0, NO_BUS.1)).arg(program);

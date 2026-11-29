@@ -49,8 +49,6 @@ fn long(bytes: &[u8], at: usize) -> Option<u64> {
     Some(u64::from_le_bytes(bytes.get(at..at + 8)?.try_into().ok()?))
 }
 
-/// Whether a BasisLZ (ETC1S) file holds a predicted frame, one that needs the frame before it. Only
-/// then is it a video: `KTXanimData` alone (which these files carry for their timing) is not.
 pub fn predicted(bytes: &[u8]) -> bool {
     let Some((at, length)) = long(bytes, 64).zip(long(bytes, 72)).filter(|_| word(bytes, 44) == Some(1))
     else {

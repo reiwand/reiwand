@@ -8,7 +8,6 @@ use std::time::Duration;
 
 const MARK: &str = "reiwand.owner";
 
-/// Two seconds of a quiet tone, as a WAV file pw-cat plays.
 fn tone() -> PathBuf {
     let (rate, frames) = (48_000u32, 96_000u32);
     let bytes = frames * 4;
@@ -38,7 +37,6 @@ fn play(file: &PathBuf, owner: &str) -> Option<Child> {
     Command::new("pw-cat").args(["--playback", "--properties", &props]).arg(file).spawn().ok()
 }
 
-/// Whether the watcher says another application plays within `wait`.
 fn told(rx: &mpsc::Receiver<bool>, wait: Duration) -> bool {
     let end = std::time::Instant::now() + wait;
     while let Some(left) = end.checked_duration_since(std::time::Instant::now()) {
@@ -65,7 +63,6 @@ fn a_stream_with_this_process_mark_is_not_another_application() {
         return eprintln!("skipped: no PipeWire");
     };
     let file = tone();
-    // Another application first: without it heard, this computer cannot play a stream at all.
     let Some(mut other) = play(&file, "someone-else") else {
         return eprintln!("skipped: no pw-cat");
     };

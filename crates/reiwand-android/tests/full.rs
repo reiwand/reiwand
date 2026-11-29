@@ -54,7 +54,6 @@ fn a_full_disk_is_reported_and_leaves_nothing_half_installed() {
         "mount -t tmpfs -o size=3m none '{0}' && mkdir '{0}/files' && exec \"$0\" --exact a_full_disk_is_reported_and_leaves_nothing_half_installed",
         mount.display()
     );
-    // Some machines forbid a private namespace with its own mounts: there is no small disk to fill.
     let probe = format!("mount -t tmpfs -o size=1m none '{}'", mount.display());
     let able = std::process::Command::new("unshare").args(["-Urm", "sh", "-c", &probe]).status();
     if !able.is_ok_and(|s| s.success()) {

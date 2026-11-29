@@ -23,8 +23,6 @@ fn noisy(more: Value) -> Value {
     s
 }
 
-/// One step of the formula: the acceleration of the noise read where the particle is, then the
-/// velocity and the position, as every force of the system integrates.
 fn formula(p: &mut Particle, t: f64) {
     let lerp = |[a, b]: [f32; 2], u: f32| a * (1.0 - u) + b * u;
     let (strength, phase) = (lerp(STRENGTH, p.rand), lerp(PHASE, p.rand));

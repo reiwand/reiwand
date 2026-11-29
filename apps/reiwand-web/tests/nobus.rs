@@ -2,7 +2,6 @@ use reiwand_web::{Isolation, scope, spawn};
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 
-/// A fake systemd-run that drops its own options and runs the command after `--`.
 const FAKE: &str = "#!/bin/sh\nwhile [ \"$1\" != -- ]; do shift; done\nshift\nexec \"$@\"\n";
 
 fn seen(limits: bool, out: &Path) -> String {

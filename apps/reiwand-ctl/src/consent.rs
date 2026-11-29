@@ -40,7 +40,6 @@ pub fn consent(asset: &Asset, yes: bool) -> Result<()> {
     }
 }
 
-/// A yes to a `[y/N]` question, also in the languages whose prompt says `[s/N]`.
 pub fn agreed(answer: &str) -> bool {
     matches!(answer.trim().to_lowercase().as_str(), "y" | "yes" | "s" | "si" | "sí")
 }

@@ -36,7 +36,6 @@ impl Typesetter<'_> {
         found.unwrap_or((0, self.fonts[0].glyph_id(c)))
     }
 
-    /// A length in pixels of the raster, rounded by `cut` to whole pixels of the layer with `whole`.
     fn cut(&self, v: f32, cut: fn(f32) -> f32) -> f32 {
         self.whole.map_or(v, |k| cut(v / k) * k)
     }

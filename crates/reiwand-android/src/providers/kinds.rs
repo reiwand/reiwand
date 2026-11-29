@@ -66,7 +66,6 @@ const KINDS: [Kind; 7] = [
     },
 ];
 
-/// A kind of source: one of the phone's own, or one an installed provider plugin adds.
 pub(super) enum Known {
     Own(&'static Kind),
     Plugin(Box<Manifest>),

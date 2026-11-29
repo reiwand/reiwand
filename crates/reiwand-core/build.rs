@@ -17,13 +17,8 @@ fn main() {
     println!("cargo::rerun-if-changed=../../docs/specs/dbus");
 }
 
-/// The D-Bus interfaces as one text, the way docs/specs/dbus.md held them before it was split into
-/// pages: "## `io.github.reiwand.X`" for each interface, "### `Member(…)`" for each member, whatever
-/// level a page heads them at; a page holds one interface under its title, or several under headings.
 fn dbus_spec() -> String {
     let mut pages = Vec::new();
-    // Builds from a copy without docs/ (the server image, the phone library) get an empty text;
-    // only the checks of the source tree read it.
     let mut dirs = vec![PathBuf::from("../../docs/specs/dbus")];
     while let Some(dir) = dirs.pop() {
         let Ok(entries) = fs::read_dir(&dir) else { continue };
@@ -58,8 +53,6 @@ fn dbus_spec() -> String {
     whole
 }
 
-/// A heading of a member: a method "`Name(…)`", a signal "Signal `Name(…)`" or a property
-/// "Property `name`".
 fn member(text: &str) -> bool {
     (text.starts_with('`') && text.contains('('))
         || text.starts_with("Signal `")

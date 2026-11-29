@@ -1,5 +1,3 @@
-//! C++ of the helper that can be checked without a GPU or Qt, built with AddressSanitizer.
-
 use std::path::{Path, PathBuf};
 use std::process::Command;
 

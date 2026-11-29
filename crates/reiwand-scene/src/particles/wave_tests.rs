@@ -25,7 +25,6 @@ fn particles(shared: bool) -> [Vec<f32>; 4] {
 #[test]
 fn a_shared_draw_ties_frequency_scale_and_phase_to_one_number() {
     let [freq, scale, phase, peak] = particles(true);
-    // The phase is lerp(phase)·freq/2π, a product of two rising lines: rank-perfect, nearly linear.
     assert!(correlation(&freq, &scale) > 0.9999, "{}", correlation(&freq, &scale));
     assert!(correlation(&scale, &peak) > 0.9999);
     assert!(correlation(&freq, &phase) > 0.95, "{}", correlation(&freq, &phase));

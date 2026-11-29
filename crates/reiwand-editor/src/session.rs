@@ -136,9 +136,6 @@ fn staged(path: &Path, text: &str, mode: u32) -> Result<PathBuf> {
     }
 }
 
-/// Writes every file to a temporary one next to it and flushes them all before the first one takes
-/// the place of its file, in the order given, so a failure leaves the files as they were and a cut
-/// leaves each file whole; the folders are flushed last so the new names survive a cut.
 pub(crate) fn write_all(files: &[(PathBuf, String)], mode: u32) -> Result<()> {
     let mut temps = Vec::new();
     for (path, text) in files {

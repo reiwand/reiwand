@@ -60,8 +60,6 @@ fn js(name: &str) -> String {
     format!("{}.js", name.strip_suffix(".ts").unwrap_or(name))
 }
 
-/// How an offered version stands against the installed one: `new` (none installed), `newer`,
-/// `same` or `older`, so a consent can warn before going back.
 pub fn step(installed: Option<&str>, offered: &str) -> &'static str {
     let parsed = |v: &str| semver::Version::parse(v).ok();
     match installed.map(|v| (parsed(v), parsed(offered))) {
@@ -73,8 +71,6 @@ pub fn step(installed: Option<&str>, offered: &str) -> &'static str {
 }
 
 impl Installed {
-    /// Reads an installed plugin and strips its source again: the JavaScript it runs must be what
-    /// the reviewed TypeScript gives, so a `js/` file changed on disk refuses the plugin.
     pub fn open(dir: &Path) -> Result<Installed, Error> {
         let bundle = Bundle::read(&dir.join(SOURCE))?;
         let modules = bundle.strip()?;

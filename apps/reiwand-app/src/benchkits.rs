@@ -3,7 +3,6 @@ use crate::benchplace::closed;
 use crate::benchrule::{closed_fault, fault};
 use serde::{Deserialize, Serialize};
 
-/// The six layouts the editor comes with, in the order of the top bar and of Ctrl+1 to Ctrl+6.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Kit {
@@ -21,8 +20,6 @@ pub use crate::benchfull::full;
 pub const KITS: [Kit; 6] =
     [Kit::Scene, Kit::Particles, Kit::Scripts, Kit::Simulation, Kit::Animation, Kit::Wallpaper];
 
-/// The layout a scene opens in: a scene just made opens in Scene; a package of another kind (web,
-/// image, video or preset) opens in Wallpaper; any other keeps the layout chosen last.
 pub fn opening(kind: &str, fresh: bool) -> Option<Kit> {
     match kind {
         "web" | "image" | "video" | "preset" => Some(Kit::Wallpaper),
@@ -31,7 +28,6 @@ pub fn opening(kind: &str, fresh: bool) -> Option<Kit> {
     }
 }
 
-/// A workbench as it is now: its tree and the panels closed in it.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct View {
@@ -53,7 +49,6 @@ impl View {
     }
 }
 
-/// The six layouts the editor comes with, each with the author's changes.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Factory {

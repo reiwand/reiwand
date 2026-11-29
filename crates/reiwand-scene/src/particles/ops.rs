@@ -8,13 +8,10 @@ use std::borrow::Cow;
 
 pub const FULL_WINDOW: [f32; 4] = [0.0, 0.0, 1.0, 1.0];
 
-/// How a force's `window` fades in and out between its two ends.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Ramp {
-    /// Eases in and out, `x²(3 − 2x)` (what a window without `ramp` does).
     Smooth,
-    /// A straight line from one end to the other.
     Linear,
 }
 
@@ -22,7 +19,6 @@ pub enum Ramp {
 pub struct Operator {
     pub force: Force,
     pub window: [f32; 4],
-    /// An optional block (`explicit::block`): absent and `null` both mean the smooth ramp.
     pub ramp: Option<Ramp>,
 }
 

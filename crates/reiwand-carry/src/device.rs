@@ -16,7 +16,6 @@ pub const DEVICE_KEYS: [&str; 19] = [
     "media.remote_covers",
     "network.private",
     "updates.auto",
-    // What each device consents to by itself: a file never turns these on or off.
     "playback.allow_flashing",
     "playback.scene_capture",
     "library.show_mature",

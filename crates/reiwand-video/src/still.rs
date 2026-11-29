@@ -32,7 +32,6 @@ pub fn still_at(path: &Path, seconds: Option<f64>) -> Result<Still, Error> {
     still_within(path, seconds, MOST)
 }
 
-/// A frame at `seconds` (or a tenth into the video) scaled to fit `most` pixels a side.
 pub fn still_within(path: &Path, seconds: Option<f64>, most: u32) -> Result<Still, Error> {
     crate::init()?;
     let uri = local_uri(path)?;

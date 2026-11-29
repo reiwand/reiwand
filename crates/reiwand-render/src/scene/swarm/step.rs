@@ -17,9 +17,6 @@ pub(super) fn cut() -> Duration {
     Duration::from_micros(LIMIT_US.load(Relaxed))
 }
 
-/// How long the systems catching up after a seek may have run, together, once the one at `turn`
-/// (of `of` that catch up in this frame) is done: each gets an even share of the budget, and what
-/// one leaves goes to the next, so a later system is not left empty by the ones before it.
 pub(super) fn share(cut: Duration, turn: u32, of: u32) -> Duration {
     if cut >= Duration::from_micros(u64::MAX) { cut } else { cut.saturating_mul(turn + 1) / of.max(1) }
 }
@@ -72,8 +69,6 @@ impl Swarms {
                     flight.clouds.iter_mut().for_each(Cloud::clear);
                 }
                 flight.sims.resize(parts, Sim::default());
-                // One step is a frame as usual, against the whole budget; more are a catch up
-                // after a seek, which keeps to this system's share.
                 let ends = if count > 1 { share(cut(), turn, catching) } else { cut() };
                 turn += u32::from(count > 1);
                 for j in 0..count {

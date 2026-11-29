@@ -47,7 +47,6 @@ pub fn thumbs(args: &[Value]) -> Option<String> {
     Some(json!([found]).to_string())
 }
 
-// Like the daemon for items whose size is already known: only the thumbnail signal, no library change.
 async fn make(path: String) {
     loop {
         tokio::time::sleep(Duration::from_millis(15)).await;

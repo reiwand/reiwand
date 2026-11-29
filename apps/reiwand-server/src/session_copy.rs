@@ -42,7 +42,6 @@ async fn copy(State(app): St, auth: Auth, body: axum::body::Bytes) -> Res<impl I
     let (token, user, source) = (creds::token('p'), auth.user, auth.token);
     let (hash, shown, called) = (digest(&token), scopes.clone(), name.clone());
     let made = app.db.run(move |c| {
-        // A copy never outlives a year nor the token it was made from (a device token has no end).
         let expires: Option<i64> = match source {
             Some(id) => c.query_row("SELECT expires_at FROM tokens WHERE id = ?1", [id], |r| r.get(0))?,
             None => None,

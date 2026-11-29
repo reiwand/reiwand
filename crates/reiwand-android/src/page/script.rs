@@ -4,7 +4,6 @@ use reiwand_format::page::{MASK, api};
 use serde_json::{Value, json};
 use std::hash::{BuildHasher, RandomState};
 
-// The app's listener gives `postMessage`; an older WebView gives the interface with `post`.
 const POST: &str = "((h) => (m) => (h.postMessage || h.post).call(h, JSON.stringify(m)))(window.reiwandHost)";
 const PHONE: &str = include_str!("phone.js");
 const GUARD: &str = include_str!("guard.js");

@@ -97,7 +97,6 @@ fn peer_connections_send_nothing_even_from_an_inner_frame_with_network_granted()
     }
 }
 
-/// The language that the page, an inner frame and a worker see through `Intl`, `toLocaleString` and `navigator`.
 fn languages_seen(languages: Vec<String>) -> Option<serde_json::Value> {
     if !available() {
         eprintln!("skipped: no Qt WebEngine 6.8 or newer");

@@ -59,9 +59,6 @@ pub struct Start {
     pub allowed: Allowed,
     pub folders: Vec<Folder>,
     pub files: Vec<(String, PathBuf)>,
-    /// Renders the page on a frame clock: its time stands still from this wall clock (seconds since 1970) until
-    /// `ToWeb::Step { at }` moves it to `at` seconds, and `FromWeb::Stepped` follows once the page painted that
-    /// time. `None` for a wallpaper, which runs on the real clock.
     pub clock: Option<f64>,
 }
 

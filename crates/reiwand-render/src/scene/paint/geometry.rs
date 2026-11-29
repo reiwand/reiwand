@@ -113,7 +113,6 @@ impl<'a> Painter<'a, '_, '_> {
             Content::Adjustment => self.full,
             _ => {
                 let (size, [x0, y0, x1, y1]) = self.geometry(i)?;
-                // The layer's margin widens the box its effects draw into, on each side in layer pixels.
                 let [l, t, r, b] = d.layer.margin.map_or([0.0; 4], |m| m.map(|v| v.max(0.0)));
                 let (w, h) = (size[0].max(1e-6), size[1].max(1e-6));
                 let [x0, y0, x1, y1] = [x0 - l / w, y0 - t / h, x1 + r / w, y1 + b / h];

@@ -129,7 +129,6 @@ impl Grid {
         let known: HashMap<String, (String, bool)> =
             self.rows.drain(..).filter_map(|r| Some((r.item.uid, (r.thumb?, r.stale)))).collect();
         self.apply(&crate::diff::Edit::Insert(0, items));
-        // Covers that arrive while their rows are gone are dropped, so a row that comes back is asked again.
         self.sent.clear();
         for row in &mut self.rows {
             row.selected = picked.contains(&row.item.uid);

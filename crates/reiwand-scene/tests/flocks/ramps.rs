@@ -1,7 +1,6 @@
 use super::{Fly, still};
 use serde_json::{Value as Json, json};
 
-// A size pulse that rises from a floor of 0: its size is 1 − fade, so the size reads the window.
 fn faded(ramp: Option<&str>, seconds: f64) -> f32 {
     let mut force = json!({ "oscillate": { "what": "size", "from": "floor", "freq": [1, 1], "scale": [0, 0], "phase": [0, 0], "mask": [1, 1] },
         "window": [0, 0.4, 1, 1] });
@@ -17,7 +16,6 @@ fn faded(ramp: Option<&str>, seconds: f64) -> f32 {
 
 #[test]
 fn a_linear_window_ramps_in_a_straight_line() {
-    // The ramp fills the first 40% of a 10 s life: a quarter of it is 1 s, half of it 2 s.
     assert!((faded(Some("linear"), 1.0) - 0.25).abs() < 0.02, "{}", faded(Some("linear"), 1.0));
     assert!((faded(Some("linear"), 2.0) - 0.5).abs() < 0.02, "{}", faded(Some("linear"), 2.0));
     assert!((faded(Some("linear"), 3.0) - 0.75).abs() < 0.02, "{}", faded(Some("linear"), 3.0));

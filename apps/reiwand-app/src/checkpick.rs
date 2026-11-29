@@ -1,13 +1,7 @@
-//! Which check units a `--check` walk runs: `reiwand-app --check PATTERN…` runs only the units whose
-//! name matches one of the patterns (`*` for any run of characters, `?` for one), and
-//! `--check --list` names the units the walk reaches without running them. With neither, every
-//! unit runs, as the full walk always did. The choice reaches the check processes in `ONLY`.
-
 pub const ONLY: &str = "REIWAND_APP_CHECK_ONLY";
 pub const LIST: &str = "--list";
 const MARK: &str = "reiwand-check listed ";
 
-/// What the arguments after `--check` ask for: the patterns, and whether to only list.
 pub fn parse(args: &[String]) -> Result<(Vec<String>, bool), String> {
     let list = args.iter().any(|a| a == LIST);
     let patterns: Vec<String> = args.iter().filter(|a| *a != LIST).cloned().collect();
@@ -17,13 +11,10 @@ pub fn parse(args: &[String]) -> Result<(Vec<String>, bool), String> {
     }
 }
 
-/// The value of `ONLY` for the check processes: the patterns, or `LIST` alone to run none.
 pub fn only(patterns: &[String], list: bool) -> Option<String> {
     if list { Some(LIST.to_owned()) } else { (!patterns.is_empty()).then(|| patterns.join(" ")) }
 }
 
-/// Whether this process may run `unit`: always without a choice; when listing, never (the unit is
-/// named instead); else when a pattern matches it.
 pub fn allowed(unit: &str) -> bool {
     let Ok(only) = std::env::var(ONLY) else { return true };
     if only == LIST {

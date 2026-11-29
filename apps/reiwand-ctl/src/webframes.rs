@@ -1,4 +1,3 @@
-//! The web helper seen from `scene render`: what it says, and the frames of a page on a frame clock.
 use crate::told::{fill, told, tr};
 use anyhow::{Context, Result, bail};
 use image::RgbaImage;
@@ -17,7 +16,6 @@ pub struct Run {
 }
 
 impl Run {
-    /// Takes what the helper says until `until`; returns the last frame, or at once `Stepped` when `stepped`.
     pub fn pump(&mut self, until: Instant, stepped: bool) -> Result<Option<RgbaImage>> {
         let mut last = None;
         while Instant::now() < until {
@@ -63,7 +61,6 @@ impl Run {
         Ok(last.filter(|_| !stepped))
     }
 
-    /// Moves the page to `at` seconds and draws it once that time is painted.
     pub fn frame(&mut self, at: f64, pointer: Option<(f64, f64)>) -> Result<RgbaImage> {
         if pointer.is_some() {
             self.link.send(&ToWeb::Pointer { view: 1, at: pointer }, &[])?;

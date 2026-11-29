@@ -44,9 +44,6 @@ fn modified(path: &Path) -> Option<SystemTime> {
 const CHECK: Duration = Duration::from_millis(250);
 const LONGEST: Duration = Duration::from_secs(30 * 60);
 
-/// Runs one fetch until it ends, the sync is cancelled (`None`) or it takes longer than any file
-/// should; the provider's own limits only bound each read, so a server that drips bytes kept a
-/// sync and its cancel waiting.
 async fn until<T>(
     work: impl Future<Output = reiwand_providers::Result<T>>,
     live: impl Fn() -> bool,

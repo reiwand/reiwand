@@ -8,7 +8,6 @@ use serde_json::{Value, json};
 
 const NEWER: [&str; 6] = ["particles", "cost", "scripts", "code", "reference", "console"];
 
-/// A view of a format 6 file: the panels of formats 7 and 8 nowhere, in its tree or among the closed.
 fn older(value: &mut Value, scene: &Value) {
     match value {
         Value::Object(map) if map.contains_key("root") && map.contains_key("closed") => {
@@ -84,8 +83,6 @@ fn a_broken_layout_goes_back_to_how_it_comes_and_the_others_are_kept() {
     assert!(read.own.is_empty() && read.chosen == Chosen::Factory(Kit::Scene));
 }
 
-/// Every value of a saved file replaced by something odd, and the file cut short: each read ends
-/// with the layouts kept, mended or refused, and never stops the program.
 #[test]
 fn an_odd_value_anywhere_is_read_mended_or_refused() {
     let dir = tempfile::tempdir().unwrap();

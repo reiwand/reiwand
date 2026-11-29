@@ -20,7 +20,6 @@ pub fn claim(unit: &str) -> bool {
     }
     let dir = std::env::var_os(CLAIMS);
     let Some(taken) = claim_in(dir.as_deref().map(Path::new), unit) else {
-        // Alone, a process runs every unit it may; a chosen walk still counts them.
         if std::env::var_os(crate::checkpick::ONLY).is_some() {
             eprintln!("{MARK}ran {unit}");
         }
@@ -70,7 +69,6 @@ impl Census {
         self.seen.len()
     }
 
-    /// The units a `--check --list` walk reached, by name.
     pub fn listed(&self) -> &BTreeSet<String> {
         &self.listed
     }

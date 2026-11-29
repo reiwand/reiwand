@@ -7,7 +7,6 @@ pub mod qobject {
 
     #[auto_cxx_name]
     extern "RustQt" {
-        /// The layouts of the editor (`benchdesk::Desk`), passed to and from QML as JSON text.
         #[qobject]
         #[qml_element]
         #[qproperty(QString, place)]
@@ -60,7 +59,6 @@ use serde_json::json;
 
 #[derive(Default)]
 pub struct LayoutsRust {
-    /// Whose layouts these are: empty for a scene, the kind of a package that is not one.
     place: QString,
 }
 
@@ -73,26 +71,20 @@ impl Layouts {
         store::file_for(&self.place().to_string())
     }
 
-    /// A scene's layouts before any file of layouts: the arrangement earlier versions kept.
     fn conf(&self) -> Option<std::path::PathBuf> {
         let scene = self.place().is_empty() && !crate::bus::checking();
         scene.then(|| Some(dirs::config_dir()?.join("reiwand").join("window.conf"))).flatten()
     }
 
-    /// The Scene layout from the arrangement of earlier versions, saved at once in the file of
-    /// layouts; only then is the old key removed, so it is never lost.
     fn carried(&self) -> Option<Desk> {
         let conf = self.conf()?;
         let desk = old::carried(&conf)?;
         if store::save_to(&self.path(), &desk).is_ok() {
-            // a key that cannot be removed now is converted again, to the same layout, next time
             drop(old::forget(&conf));
         }
         Some(desk)
     }
 
-    /// The trees these layouts come with: a package page that is not a scene keeps every panel
-    /// it has in view; a scene starts from the trees of the design.
     fn trees(&self) -> Trees {
         if self.place().is_empty() { factory } else { full }
     }

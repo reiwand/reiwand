@@ -15,8 +15,6 @@ fn notes(asset: &Asset, dir: &Path) -> Result<()> {
     Ok(std::fs::write(dir.join("LICENSE.txt"), asset.license_text)?)
 }
 
-/// One download or install of an asset at a time, across the app, the daemon and the command line:
-/// they would otherwise write the same partial file.
 fn hold(dir: &Path, asset: &Asset) -> Result<File> {
     let mut options = std::fs::OpenOptions::new();
     options.read(true).write(true).create(true).truncate(false);

@@ -26,6 +26,5 @@ fn a_linear_window_ramps_the_same_on_gpu_and_cpu() {
         (g - c).abs() < 0.02 * c.abs().max(1.0),
         "the shader ramps as the processor does: gpu {g} cpu {c}"
     );
-    // After 1 s of a 2 s life the gravity has faded in by half: a straight ramp has pushed more.
     assert!(c > smooth * 1.2, "linear {c} against smooth {smooth}");
 }

@@ -1,5 +1,3 @@
-//! The stream of the canvas: the editor asks the service for a picture of the shown size, and asks again
-//! when the service did not answer.
 use crate::bus;
 use crate::scene::qobject::SceneEditor;
 use crate::scenelive::previewable;
@@ -47,8 +45,6 @@ impl SceneEditor {
             return;
         }
         let output = format!("preview:{}-{}", std::process::id(), STREAMS.fetch_add(1, Ordering::Relaxed));
-        // The stream shown goes on until the canvas has the new one, so its consumer never sees its
-        // node taken away while it reads it, and the canvas shows no gap.
         let (old, qt) = (self.output.to_string(), self.qt_thread());
         self.as_mut().rust_mut().replaced.extend((!old.is_empty()).then_some(old));
         self.as_mut().rust_mut().attached = pixels;
@@ -61,8 +57,6 @@ impl SceneEditor {
             let reply = reply.map(|r| serde_json::from_str::<Value>(&r).unwrap_or_default());
             let asked = output.clone();
             qt.queue(move |mut editor| match reply {
-                // A newer stream was asked for meanwhile (the canvas changed size twice in a row):
-                // this one no longer gets the scene, so the daemon can let it go.
                 Ok(_) if editor.output.to_string() != asked => {
                     bus::spawn(async move {
                         bus::call("Daemon1", "ReleaseStream", vec![json!(asked)]).await.ok();
@@ -75,9 +69,7 @@ impl SceneEditor {
                     editor.as_mut().let_go();
                     editor.send();
                 }
-                // An older stream that a newer one replaced is refused as removed: not an error of this canvas.
                 Err(_) if editor.output.to_string() != asked => {}
-                // The service may not answer yet (it starts after the app, or restarts): ask again shortly.
                 Err(e) => {
                     editor.as_mut().let_go();
                     editor.as_mut().rust_mut().attached = (0, 0);
@@ -94,14 +86,11 @@ impl SceneEditor {
         });
     }
 
-    /// A new stream of the same size, for a canvas whose stream never gave a picture.
     pub fn restream(mut self: Pin<&mut Self>) {
         self.as_mut().rust_mut().attached = (0, 0);
         self.attach(0);
     }
 
-    /// Lets the replaced streams go, after the canvas was handed the new one (it connects to it on the
-    /// same turn of the event loop, so the release reaches the service after that).
     fn let_go(self: Pin<&mut Self>) {
         let stale = std::mem::take(&mut self.rust_mut().replaced);
         bus::spawn(async move {
@@ -111,7 +100,6 @@ impl SceneEditor {
         });
     }
 
-    /// The failure of an earlier stream is gone once a stream comes: the canvas shows it again.
     fn clear_stream_error(mut self: Pin<&mut Self>) {
         if std::mem::take(&mut self.as_mut().rust_mut().stream_failed) {
             self.as_mut().set_error(QString::default());

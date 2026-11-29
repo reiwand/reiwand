@@ -32,7 +32,6 @@ impl Player {
         playbin.set_property_from_str("flags", if audio { "video+audio+soft-volume" } else { "video" });
         let piped = audio.then(|| pipewire::sink(None)).flatten();
         piped.iter().for_each(|sink| playbin.set_property("audio-sink", sink));
-        // The volume glides in the audio filter; the player's own volume would jump and click.
         let start = if options.muted { 0.0 } else { options.volume };
         let glide = audio.then(|| Glide::new(start).ok()).flatten();
         match &glide {

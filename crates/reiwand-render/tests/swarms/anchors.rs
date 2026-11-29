@@ -1,6 +1,5 @@
 use super::*;
 
-// One white square of side 6 moving right at 30 px/s; a stretch of 1 s adds 30 px of trail.
 fn dash(anchor: Option<&str>) -> Value {
     let mut stretch = json!({ "mode": "add", "depth": "flat", "time": 1, "min": 0, "max": 1000 });
     if let Some(a) = anchor {
@@ -45,7 +44,6 @@ fn a_centred_stretch_sits_on_the_particle_and_a_tip_one_leads_from_it() {
                 b >= x && b <= x + 4.0,
                 "gpu {gpu} {tip:?}: the front sits on the particle {x}: {a}..{b}"
             );
-            // 30 px/s for 1 s: the centred stroke is moved forward by half of the 30 px trail.
             assert!(
                 ((lo + hi) / 2.0 - (a + b) / 2.0 - 15.0).abs() < 1.5,
                 "gpu {gpu} {tip:?}: {a}..{b} against {lo}..{hi}"

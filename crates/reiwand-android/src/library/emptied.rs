@@ -3,7 +3,6 @@ use reiwand_core::config::OutputConfig;
 use reiwand_library::Library;
 use serde_json::{Value, json};
 
-/// The lists that hold any of these items, before they leave the library.
 pub(super) fn lists_of(lib: &Library, uids: &[&str]) -> Vec<String> {
     let mut lists: Vec<String> =
         uids.iter().flat_map(|uid| lib.item_playlists(uid).unwrap_or_default()).map(|p| p.uid).collect();
@@ -12,8 +11,6 @@ pub(super) fn lists_of(lib: &Library, uids: &[&str]) -> Vec<String> {
     lists
 }
 
-/// A list that was left empty stops being the list of any screen, so no screen points at a list
-/// that has nothing to show.
 pub(super) fn release(lib: &Library, lists: &[String]) -> Result<(), Error> {
     let now = super::now();
     let empty: Vec<&String> =
@@ -31,8 +28,6 @@ pub(super) fn release(lib: &Library, lists: &[String]) -> Result<(), Error> {
     })
 }
 
-/// What removing an item takes along: whether a screen shows it (on its own or as the only item of
-/// its list) and the presets of the library that need it as their base.
 pub(crate) fn impact(lib: &Library, uid: &str) -> Result<Value, Error> {
     let item = lib.item(uid)?;
     let now = super::now();

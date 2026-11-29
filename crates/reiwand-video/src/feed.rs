@@ -153,11 +153,6 @@ impl Feed {
         }
     }
 
-    /// Where a decoded buffer starts, in frames. Decoded sound is contiguous: a buffer starts where the
-    /// one before it ended, counted in frames. Its timestamp, which the decoder rounds to the
-    /// nanosecond, only places it after a seek, a discontinuity or when it is further away than an
-    /// audio sink would align (40 ms); placing every buffer by its timestamp leaves a frame out every
-    /// few buffers, a click.
     fn place(&self, buffer: &gst::BufferRef, end: u64) -> u64 {
         let stamped = buffer.pts().map(|t| t.nseconds() * u64::from(RATE) / 1_000_000_000);
         let anew =

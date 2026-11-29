@@ -35,7 +35,6 @@ const PRIVATE: &str = told("private mode is on: no check for a new version is ma
 const STOPPED: &str =
     told("the daily check for a new version is off: turn it on with `reiwand-ctl update auto on`");
 
-/// Read from the configuration file, so the updater can ask without the service running.
 fn stored() -> Result<Config> {
     Ok(Config::load(&Config::default_path()?)?)
 }

@@ -112,7 +112,6 @@ impl Workbench {
         told(of(root).zip(word::<Panel>(panel)).and_then(|(r, p)| place::close(&r, p)))
     }
 
-    /// The tree drawn while a panel is in a window of its own, the canvas too; never saved.
     pub fn without(&self, root: &QString, panel: &QString) -> QString {
         told(of(root).zip(word::<Panel>(panel)).and_then(|(r, p)| crate::benchops::emptied(&r, p)))
     }

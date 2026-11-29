@@ -90,7 +90,6 @@ pub fn known(e: &(dyn std::error::Error + 'static)) -> Option<Message> {
 
 pub fn told_with(error: &anyhow::Error, tr: &dyn Fn(&str) -> String) -> String {
     let one = |e: &(dyn std::error::Error + 'static)| known(e).map_or_else(|| e.to_string(), |m| m.told(tr));
-    // A message often holds its cause already ("I/O error: X" over X): each text shows once.
     error.chain().map(one).fold(String::new(), |all, next| match all.is_empty() {
         true => next,
         false if all.contains(&next) => all,

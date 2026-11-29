@@ -81,7 +81,6 @@ pub async fn create_user(app: &App, client: &Client, r: Register) -> Res<i64> {
 pub async fn authenticate(app: &App, client: &Client, handle: &str, password: String) -> Res<i64> {
     app.limits.take(&LOGIN, &client.key())?;
     let account = handle.trim().to_lowercase();
-    // Failures count per account and client: guessing from elsewhere cannot lock the owner out.
     let failing = format!("{account}\n{}", client.key());
     app.limits.allow(&FAILS, &failing)?;
     let (key, sql) =

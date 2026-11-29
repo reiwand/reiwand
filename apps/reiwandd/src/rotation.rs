@@ -22,7 +22,6 @@ pub struct Playing {
     pub path: Option<PathBuf>,
     pub error: Option<String>,
     pub transition: Option<Duration>,
-    /// A preset's turn: the package id of its base and the preset's values for it.
     pub preset: Option<(String, crate::sceneprops::Stored)>,
 }
 

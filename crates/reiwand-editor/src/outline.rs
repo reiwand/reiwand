@@ -33,7 +33,6 @@ fn shown_gizmos(project: &Project, seen: &Value, time: f64) -> Vec<crate::canvas
     shown
 }
 
-/// The file of the picture an image layer shows (for its thumbnail in the list of layers), or null.
 pub fn picture(doc: &Value, layer: &Value) -> Value {
     let asset = layer["image"].as_str().filter(|_| layer["type"] == "image").unwrap_or_default();
     doc["scene"]["assets"].get(asset).map_or(Value::Null, |a| a["path"].clone())

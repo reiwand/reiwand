@@ -8,8 +8,6 @@ use std::path::{Path, PathBuf};
 
 pub const FORMAT: u32 = 8;
 
-/// The panels each format added: a file of an older format is read with them closed in every
-/// view it holds, where the Window menu brings them back.
 const ADDED: [(u32, &[&str]); 2] =
     [(6, &["particles", "cost"]), (7, &["scripts", "code", "reference", "console"])];
 
@@ -24,13 +22,9 @@ struct Stored {
 pub enum Loaded {
     Fresh,
     Kept(Box<Desk>),
-    /// Read in part: the layouts that could not be read went back to how they come.
     Mended(Box<Desk>, String),
     Refused(String),
 }
-/// The file of a page's layouts: a scene's in `workbench.json`; a package of another kind (web,
-/// image, video, preset) in its own, `workbench-<kind>.json`, so its arrangement never takes the
-/// place of the scene's. A place that is not a word of small letters is the scene's.
 pub fn file_for(place: &str) -> PathBuf {
     let name = if !place.is_empty() && place.bytes().all(|b| b.is_ascii_lowercase()) {
         format!("workbench-{place}.json")
@@ -63,7 +57,6 @@ pub fn parse(file: &str, text: &str) -> Result<Desk, String> {
     }
 }
 
-/// Brings a file of an older format up to this one, a format at a time.
 fn upgrade(value: &mut Value) {
     crate::benchmend::older(value);
     for &(from, panels) in crate::benchmend::ADDED.iter().chain(ADDED.iter()) {
@@ -77,8 +70,6 @@ fn upgrade(value: &mut Value) {
     }
 }
 
-/// Every view (an object with a root and the panels closed in it) gets `panels` closed, unless
-/// its tree already shows them.
 fn close(value: &mut Value, panels: &[&str]) {
     match value {
         Value::Object(map) if map.contains_key("root") && map.get("closed").is_some_and(Value::is_array) => {
@@ -114,7 +105,6 @@ pub fn load_from(path: &Path) -> Loaded {
     }
 }
 
-/// A file of this format that does not read whole, read layout by layout.
 fn mended(file: &str, text: &str) -> Option<Loaded> {
     let mut value: Value = serde_json::from_str(text).ok()?;
     upgrade(&mut value);

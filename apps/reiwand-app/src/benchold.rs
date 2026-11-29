@@ -1,15 +1,9 @@
-//! The arrangement earlier versions kept in `window.conf` (group `editor`, key `arrangement`): the
-//! panels on the left, on the right and under the canvas, and their sizes. Until a `workbench.json`
-//! exists, the Scene layout starts from it, with the panels it did not know closed. Once that
-//! Scene layout is saved in the file of layouts, the key is removed (the rest of the file stays).
-
 use crate::bench::{Dir, Node, Panel, group, split};
 use crate::benchdesk::Desk;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-/// The width and height of the workbench the shares of the layouts are measured on.
 const WIDE: f64 = 1920.0;
 const HIGH: f64 = 1008.0;
 
@@ -21,7 +15,6 @@ struct Arrangement {
     sizes: BTreeMap<String, f64>,
 }
 
-/// The value of `key` in `[section]` of a settings file as Qt writes it (quoted, with backslash escapes).
 pub fn value(text: &str, section: &str, key: &str) -> Option<String> {
     let mut inside = false;
     for line in text.lines() {
@@ -56,7 +49,6 @@ fn panels(names: Option<&Vec<String>>, seen: &mut Vec<Panel>) -> Vec<Panel> {
     found
 }
 
-/// The Scene layout an old arrangement describes, or `None` when it describes nothing usable.
 pub fn tree(text: &str) -> Option<Node> {
     let old: Arrangement = serde_json::from_str(text).ok()?;
     let mut seen = Vec::new();
@@ -86,15 +78,12 @@ pub fn tree(text: &str) -> Option<Node> {
     Some(if row.len() == 1 { middle } else { split(Dir::Row, row) })
 }
 
-/// The layouts to start with when there is no file of layouts yet: those that come with the
-/// editor, with the Scene layout made from the arrangement of `conf` if it holds one.
 pub fn carried(conf: &Path) -> Option<Desk> {
     let text = std::fs::read_to_string(conf).ok()?;
     let root = tree(&value(&text, "editor", "arrangement")?)?;
     Desk::default().put(root)
 }
 
-/// `text` without the line of `key` in `[section]`, or `None` when it has no such line.
 pub fn without(text: &str, section: &str, key: &str) -> Option<String> {
     let mut inside = false;
     let mut found = false;
@@ -113,8 +102,6 @@ pub fn without(text: &str, section: &str, key: &str) -> Option<String> {
     found.then(|| kept.concat())
 }
 
-/// Removes the old arrangement from `conf`, writing the rest of it to a file beside it first so a
-/// failed write leaves it whole.
 pub fn forget(conf: &Path) -> std::io::Result<()> {
     let text = std::fs::read_to_string(conf)?;
     let Some(rest) = without(&text, "editor", "arrangement") else { return Ok(()) };

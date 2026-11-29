@@ -77,7 +77,6 @@ impl Project {
         self.ready()?;
         let empty = !to.exists() || fs::read_dir(to)?.next().is_none();
         ensure!(empty, said("editor.not_empty_folder", "%1 is not an empty folder", &[&(to.display())]));
-        // The folder may be gone (moved or deleted while editing): the scene is still saved there.
         match self.dir.is_dir() {
             true => copy_tree(&self.dir, to)?,
             false => fs::create_dir_all(to)?,

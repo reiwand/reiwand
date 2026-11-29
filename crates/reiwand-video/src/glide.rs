@@ -1,9 +1,3 @@
-//! The volume of a video glides: a change takes 20 ms, sample by sample, instead of one step, which
-//! clicks. It starts where the last buffer the volume element let through ends, not at what is heard,
-//! so the buffers already queued after it do not jump. Once the sound leaves the stretch of the glide
-//! (past its end, or back before its start after a loop or a seek) the points go and the volume stays
-//! where it went: points left in stream time would glide again from the old volume on every loop.
-
 use crate::{Error, make};
 use gstreamer as gst;
 use gstreamer::prelude::*;
@@ -13,8 +7,6 @@ use std::sync::{Arc, Mutex};
 
 const GLIDE: gst::ClockTime = gst::ClockTime::from_mseconds(20);
 
-/// Where the sound is (the stream time the next buffer starts at) and the glide under way: its
-/// stretch of stream time and the volume it goes to.
 #[derive(Default)]
 struct Course {
     seen: Option<gst::ClockTime>,
@@ -30,8 +22,6 @@ pub(crate) struct Glide {
 }
 
 impl Glide {
-    /// The audio filter of the player (scaletempo when there is one, then the gliding volume) and the
-    /// handle that moves its volume, which starts at `volume`.
     pub(crate) fn new(volume: f64) -> Result<(gst::Element, Glide), Error> {
         let bin = gst::Bin::new();
         let level = make("volume")?;
@@ -55,7 +45,6 @@ impl Glide {
         Ok((bin.upcast(), glide))
     }
 
-    /// Glides to `volume`, 0 to 1, from where the sound is now.
     pub(crate) fn set(&self, volume: f64) {
         let aim = volume.clamp(0.0, 1.0);
         let mut course = crate::lock(&self.course);
@@ -80,9 +69,6 @@ impl Glide {
         }
     }
 
-    /// Follows the stream time of the buffers that reach the volume element: the controller places
-    /// its points there. A buffer outside the stretch of the glide ends it; a flush or a new segment
-    /// forgets where the sound was.
     fn watch(&self) {
         let Some(pad) = self.volume.static_pad("sink") else { return };
         let (course, source, volume) = (self.course.clone(), self.source.clone(), self.volume.clone());

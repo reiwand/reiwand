@@ -10,8 +10,6 @@ const PAGES: usize = 5;
 const ITEMS: usize = 500;
 const COMMON: [&str; 2] = ["refresh", "cache_mb"];
 
-/// Where the plugin's requests may go beyond the public web: trusted certificates and fixed addresses
-/// (a local test server).
 #[derive(Clone, Default)]
 pub struct Reach {
     pub certificates: Vec<reqwest::Certificate>,
@@ -53,8 +51,6 @@ fn fault(e: crate::Error) -> Error {
     }
 }
 
-/// A source that lists through the installed plugin `id` with the source's options (its own settings
-/// and the ones every source has) and the key the user gave it.
 pub fn build(
     root: &Path,
     id: &str,

@@ -4,15 +4,12 @@ use crate::tr::tr;
 use reiwand_core::message::render;
 use serde_json::{Value, json};
 
-/// The panels formats 3 to 5 added, closed in every view of a file written before them.
 pub const ADDED: [(u32, &[&str]); 3] = [
     (3, &["effects", "curves"]),
     (4, &["viewas", "inputs", "screens"]),
     (5, &["sheet", "texts", "cover", "review"]),
 ];
 
-/// Brings a file of the first two formats to the third: a single tree (format 1, and with the
-/// panels it closed from format 2) becomes the Scene layout, the five others as they come.
 pub fn older(value: &mut Value) {
     if value.get("format").and_then(Value::as_u64) == Some(1) {
         if let Some(content) = value.get_mut("content").and_then(Value::as_object_mut) {
@@ -28,10 +25,6 @@ pub fn older(value: &mut Value) {
     }
 }
 
-/// The layouts of a file that does not read whole, each read on its own: one that is broken goes
-/// back to how it comes (or, for one of the author's, is left out) and the others are kept. None
-/// when the file is not a set of layouts at all; else the desk and what was lost, each name with
-/// whether it is one of the author's.
 pub fn mend(value: &Value) -> Option<(Desk, Vec<(bool, String)>)> {
     let content = value.get("content")?.as_object()?;
     let mut desk = Desk::default();
@@ -66,7 +59,6 @@ pub fn mend(value: &Value) -> Option<(Desk, Vec<(bool, String)>)> {
     desk.fault().is_none().then_some((desk, lost))
 }
 
-/// What the editor says of a file it mended.
 pub fn told(file: &str, lost: &[(bool, String)]) -> String {
     let names =
         |own: bool| lost.iter().filter(|l| l.0 == own).map(|l| l.1.as_str()).collect::<Vec<_>>().join(", ");

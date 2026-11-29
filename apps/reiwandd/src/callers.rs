@@ -36,9 +36,6 @@ pub(crate) async fn caller(bus: &zbus::Connection, header: &Header<'_>) -> Calle
     found
 }
 
-/// Who may give and decide permissions. Outside the Flatpak, a trusted caller. Inside it the service
-/// cannot tell its callers apart (it sees no process outside its sandbox), so every caller may, as the
-/// app, the tray and reiwand-ctl do outside it: the user gives permissions from Reiwand the same way.
 pub(crate) async fn gives(bus: &zbus::Connection, header: &Header<'_>) -> bool {
     grants(crate::flatpak::app_id().is_some(), caller(bus, header).await)
 }

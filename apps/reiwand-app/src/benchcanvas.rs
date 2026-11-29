@@ -1,9 +1,6 @@
 use crate::bench::{Node, Panel};
 use crate::benchops::{Side, put};
 
-/// The canvas moves by trading places with what is next to it the way it goes, at the nearest
-/// split of that way where it is not already at the end; its column (the timeline under it) and its
-/// share go with it. It never joins a group.
 pub fn shift(root: &Node, side: Side) -> Option<Node> {
     let path = root.path_of(Panel::Canvas)?;
     for depth in (1..=path.len()).rev() {

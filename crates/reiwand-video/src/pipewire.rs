@@ -8,8 +8,6 @@ const FIXED_POOL: (u32, u32) = (1, 2);
 
 pub(crate) const SINKS: [&str; 2] = ["pulsesink", "pipewiresink"];
 
-/// The property every sound stream of this process carries, and its value, unique to this process.
-/// A process id cannot tell: PipeWire streams leave it out, and a sandbox numbers its own processes.
 pub fn stream_owner() -> (&'static str, &'static str) {
     static OWNER: OnceLock<String> = OnceLock::new();
     let owner = OWNER.get_or_init(|| {

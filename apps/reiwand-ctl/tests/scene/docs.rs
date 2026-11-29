@@ -17,8 +17,6 @@ fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
-// The pages of docs/authoring whose name starts with `prefix`: each page and, since the long
-// pages were split, the pages in the folder of the same name, named by their path from there.
 fn pages(prefix: &str) -> Vec<(String, String)> {
     let base = root().join("docs/authoring");
     let mut found: Vec<_> = std::fs::read_dir(&base)
@@ -35,7 +33,6 @@ fn pages(prefix: &str) -> Vec<(String, String)> {
     found
 }
 
-// A page with the pages of its folder after it, as one text (`docs/<page>` and `docs/<page stem>/`).
 pub fn whole(page: &str) -> String {
     let path = root().join("docs").join(page);
     let mut parts = markdown(&path.with_extension(""));
@@ -68,7 +65,6 @@ fn blocks(text: &str) -> Vec<String> {
     all
 }
 
-// An entry of the reference: a heading of any level (the split pages raised some) with the name alone.
 fn headed(text: &str, name: &str) -> bool {
     text.lines().any(|l| l.starts_with('#') && l.trim_start_matches('#') == format!(" `{name}`"))
 }

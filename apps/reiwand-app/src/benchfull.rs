@@ -9,9 +9,6 @@ fn column(parts: Vec<(f64, Node)>) -> Node {
     split(Dir::Column, parts)
 }
 
-/// Each layout with every panel placed: the trees a package page that is not a scene comes with
-/// (each without the panels of a scene), and where Window brings back a panel that the layout in
-/// use does not hold. The shares are those of a 1920 x 1008 workbench, in pixels.
 pub fn full(kit: Kit) -> Node {
     use Panel::*;
     match kit {

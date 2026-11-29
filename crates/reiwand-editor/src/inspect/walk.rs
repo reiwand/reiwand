@@ -169,7 +169,6 @@ impl Walk<'_> {
         let items = schema.get("items").unwrap_or(&Value::Null);
         match f.widget.as_str() {
             "list" => f.sample = sample(self.root, items),
-            // A fixed row of numbers: what to start from while it is not set (its length tells how many).
             "numbers" if f.default.is_array() => f.sample = f.default.clone(),
             "numbers" => f.sample = json!(vec![0; schema["minItems"].as_u64().unwrap_or(0) as usize]),
             "flags" => f.options = deref(self.root, items).0["enum"].as_array().cloned().unwrap_or_default(),

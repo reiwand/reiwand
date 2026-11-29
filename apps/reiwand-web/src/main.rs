@@ -22,8 +22,6 @@ const FLAGS: &str = "--autoplay-policy=no-user-gesture-required --disable-breakp
     --disable-background-networking --no-pings --disable-features=Translate,MediaRouter \
     --force-webrtc-ip-handling-policy=disable_non_proxied_udp --webrtc-ip-handling-policy=disable_non_proxied_udp";
 
-/// WebGL on software GL for a page drawn by `scene render` (`Start::clock` without a render node), which the engine
-/// otherwise refuses; a wallpaper never gets it.
 const RENDER: &str = " --ignore-gpu-blocklist --disable-gpu-compositing";
 
 fn sandbox_usable() -> bool {

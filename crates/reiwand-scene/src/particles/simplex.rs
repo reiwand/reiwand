@@ -1,10 +1,3 @@
-//! 3D simplex noise over the standard table of 256 permutations: one octave, skewed by 1/3 and
-//! unskewed by 1/6, each corner weighed by (0.6 − r²)⁴ over the 12 edge gradients, times 32, so it
-//! stays within −1..1. The gradient of a corner at cell offset (a, b, c) is
-//! `perm[i + a + perm[j + b + perm[k + c]]] % 12`, except the last corner (1, 1, 1), which takes
-//! `perm[i + 1 + perm[j + 1 + perm[k]]] % 12`. `simplex.wgsl` of the renderer computes the same
-//! numbers on the GPU.
-
 const PERM: [u8; 256] = [
     151, 160, 137, 91, 90, 15, 131, 13, 201, 95, 96, 53, 194, 233, 7, 225, 140, 36, 103, 30, 69, 142, 8, 99,
     37, 240, 21, 10, 23, 190, 6, 148, 247, 120, 234, 75, 0, 26, 197, 62, 94, 252, 219, 203, 117, 35, 11, 32,
@@ -38,7 +31,6 @@ const GRAD: [[f32; 3]; 12] = [
 const F3: f32 = 1.0 / 3.0;
 const G3: f32 = 1.0 / 6.0;
 
-/// The noise adds the same value again 128 units further along all three axes at once.
 pub const SIMPLEX_PERIOD: f64 = 128.0;
 
 fn order([x, y, z]: [f32; 3]) -> ([i32; 3], [i32; 3]) {
@@ -79,13 +71,10 @@ pub fn simplex([x, y, z]: [f32; 3]) -> f32 {
     32.0 * sum
 }
 
-/// The three components of the noise force at `p`: N(x, y, z), N(z, x, y) and N(y, z, x).
 pub fn simplex_field([x, y, z]: [f32; 3]) -> [f32; 3] {
     [simplex([x, y, z]), simplex([z, x, y]), simplex([y, z, x])]
 }
 
-/// The acceleration of the `noise_field` force packed as `[17, strength, scale]`, `[phase, drift,
-/// moved]` and `[mask]` on a particle at depth `z`.
 pub(super) fn pushed(p: &super::Particle, [f, a, b]: [[f32; 4]; 3], z: f32) -> [f32; 3] {
     let lerp = super::motion::lerp;
     let (strength, phase) = (lerp(f[1], f[2], p.rand), lerp(a[0], a[1], p.rand));

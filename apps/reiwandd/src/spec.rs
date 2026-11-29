@@ -60,7 +60,6 @@ fn every_documented_member_exists_and_the_reverse() {
     for (name, interface) in interfaces {
         let xml = introspect(interface.as_ref());
         assert!(xml.contains(&format!("<interface name=\"{name}\">")), "{xml}");
-        // An interface may span several pages of the specification, each a section of its own.
         let sections: Vec<&str> =
             spec.split("\n## ").skip(1).filter(|s| s.starts_with(&format!("`{name}`"))).collect();
         assert!(!sections.is_empty(), "{name} is not documented");

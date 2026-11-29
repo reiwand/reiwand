@@ -1,14 +1,9 @@
-//! A screen that is shown and not covered but whose stream does not play stays black on the desktop:
-//! the consumer (the Plasma wallpaper) stopped reading it. After a while that is said once in the
-//! log, with the state PipeWire gives the stream, so a black wallpaper leaves a trace.
-
 use super::super::output::{Output, Sink};
 use super::super::state::State;
 use std::time::{Duration, Instant};
 
 pub(super) const UNSEEN: Duration = Duration::from_secs(10);
 
-/// Follows one output: `Some(since)` the first time it is due to be said, once.
 pub(super) fn follow(output: &mut Output, streaming: bool, now: Instant) -> Option<Instant> {
     let shown = matches!(output.sink, Sink::Stream(_)) && output.active && !output.covered;
     if !shown || streaming {

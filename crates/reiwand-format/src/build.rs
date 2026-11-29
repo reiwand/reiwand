@@ -120,7 +120,6 @@ fn pack(source: &Path, staged: Option<&[u8]>, out: &Path, limits: &Limits) -> Re
     }
     files.sort_by(|a, b| (a.path != MANIFEST, &a.path).cmp(&(b.path != MANIFEST, &b.path)));
     validate(&manifest, &files, limits)?;
-    // Written next to it and put in its place whole: a full disk or a cut keeps an earlier package.
     let part = out.with_file_name(format!(".{}.part", out.file_name().unwrap_or_default().to_string_lossy()));
     let written = (|| -> Result<()> {
         let mut zip = ZipWriter::new(BufWriter::new(File::create(&part)?));

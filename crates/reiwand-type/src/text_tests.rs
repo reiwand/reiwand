@@ -4,7 +4,6 @@ use reiwand_scene::Layout;
 
 const FONT: &[u8] = include_bytes!("../../../apps/reiwand-app/look/fonts/RedHatDisplay.ttf");
 
-/// Pen positions in layer pixels of the glyphs of `text` at `size`, drawn `k` times larger.
 fn pens(text: &str, size: f32, k: f32, whole: bool) -> Vec<f32> {
     let fonts = [FontArc::try_from_slice(FONT).unwrap()];
     let px = (size * k * 2.0).round() / 2.0;
@@ -13,7 +12,6 @@ fn pens(text: &str, size: f32, k: f32, whole: bool) -> Vec<f32> {
     plan.lines[0].glyphs.iter().map(|g| g.x / (px / size)).collect()
 }
 
-/// The pens the font gives at `size` layer pixels (ascender to descender), each advance and kerning `cut`.
 fn expected(text: &str, size: f32, cut: fn(f32) -> f32, kern_cut: fn(f32) -> f32) -> Vec<f32> {
     let font = FontArc::try_from_slice(FONT).unwrap();
     let unit = size / (font.ascent_unscaled() - font.descent_unscaled());

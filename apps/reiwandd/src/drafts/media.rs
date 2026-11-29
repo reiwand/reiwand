@@ -13,7 +13,6 @@ fn inside(path: &str) -> bool {
     !path.is_empty() && p.components().all(|c| matches!(c, Component::Normal(_)))
 }
 
-/// A preview is silent unless its document asks `preview.listen`.
 pub(crate) fn listening(document: &str) -> (String, bool) {
     if !document.contains("\"listen\"") {
         return (document.to_owned(), false);

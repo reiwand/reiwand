@@ -61,7 +61,6 @@ pub(crate) fn write(path: &Path, bytes: &[u8]) -> Result<(), Error> {
     write_from(path, |file| Ok(file.write_all(bytes)?))
 }
 
-/// Writes a file as it comes, so a large video or sound of a package never sits whole in memory.
 pub(crate) fn write_from(
     path: &Path,
     fill: impl FnOnce(&mut std::fs::File) -> Result<(), Error>,

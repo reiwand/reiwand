@@ -12,9 +12,6 @@ fn is_preset(path: &Path) -> bool {
 }
 
 impl Daemon {
-    /// A preset's turn in a playlist shows its base with the preset's values for that turn, as
-    /// applying the preset does, without writing them as the settings of the base. The same item
-    /// keeps the turn it had, with any setting tuned during it.
     pub(super) fn through_preset(
         &self,
         before: Option<&Playing>,
@@ -47,7 +44,6 @@ impl State {
         self.playing.get(output).filter(|p| playlist.as_ref() == Some(&p.playlist.uid))
     }
 
-    /// The preset whose turn it is on an output: the package id of its base and its values.
     pub fn preset_turn(&self, output: &str) -> Option<&(String, Stored)> {
         self.turn(output).and_then(|p| p.preset.as_ref())
     }
@@ -57,8 +53,6 @@ impl State {
         self.playing.get_mut(output).and_then(|p| p.preset.as_mut())
     }
 
-    /// The stored settings of a package on an output, first wins: a preset's turn, then the
-    /// output's own settings, then the shared ones.
     pub fn scene_values(&self, output: &str, package: &str) -> Vec<&Stored> {
         let turn = self.preset_turn(output).filter(|(id, _)| id == package).map(|(_, values)| values);
         turn.into_iter().chain(self.config.scene_values(output, package)).collect()

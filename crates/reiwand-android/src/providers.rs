@@ -93,7 +93,6 @@ fn plain(entry: &Entry) -> bool {
 }
 
 fn shown(entry: &Entry, now: i64) -> Result<Value, Error> {
-    // a source whose plugin no longer opens is still listed, with why, so that it can be removed
     let (known, broken) = match kind(&entry.kind) {
         Ok(known) => (Some(known), None),
         Err(e) if entry.kind.starts_with(plugged::PREFIX) => (None, Some(e.reply())),

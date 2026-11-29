@@ -157,7 +157,6 @@ impl Daemon {
     }
 }
 
-/// A file of the folder by its package path, never one outside it.
 fn in_folder(dir: &Path, path: &str) -> Result<PathBuf> {
     check_path(path).map_err(|e| invalid(e.to_string()))?;
     let found = std::fs::canonicalize(dir.join(path)).map_err(|_| invalid(format!("{path} is missing")))?;
@@ -168,9 +167,6 @@ fn in_folder(dir: &Path, path: &str) -> Result<PathBuf> {
     Ok(found)
 }
 
-/// The scene of a draft with the package's own effects, transitions and models, read from the
-/// folder as an installed package reads them: without them the preview would leave out every
-/// imported effect and say nothing.
 pub(super) fn draft_scene(dir: &Path, doc: &Value, manifest: &Manifest) -> Result<Scene> {
     let mut scene =
         Scene::load(&doc["scene"].to_string(), &manifest.properties).map_err(|e| invalid(e.to_string()))?;

@@ -24,8 +24,6 @@ pub(crate) fn sheet(
     let mut data = vec![0u8; row * columns as usize * down as usize * rows as usize];
     let mut state = VideoState::new();
     for i in 0..info.frames {
-        // frames that do not lean on the one before start from a clean state each, even when the
-        // file's timing key makes the transcoder take the array for a video
         if !video {
             state = VideoState::new();
         }

@@ -4,7 +4,6 @@ use gstreamer_app::AppSink;
 const RATE: u64 = 48_000;
 const FRAMES: u64 = 480;
 
-/// The glide's filter fed by hand, as playbin feeds it: buffers of 10 ms at full scale.
 struct Feed {
     pipeline: gst::Pipeline,
     input: gst::Pad,
@@ -33,12 +32,10 @@ impl Feed {
         feed
     }
 
-    /// Starts again from 0, as a loop of the video does: a flush and a new segment.
     fn restart(&mut self) {
         self.restart_at(1.0);
     }
 
-    /// Starts again from 0 with a segment that plays at `rate`.
     fn restart_at(&mut self, rate: f64) {
         self.input.send_event(gst::event::FlushStart::new());
         self.input.send_event(gst::event::FlushStop::new(true));
@@ -48,7 +45,6 @@ impl Feed {
         self.at = 0;
     }
 
-    /// Plays `n` buffers and gives back the levels that came out.
     fn play(&mut self, n: u64) -> Vec<f32> {
         let mut heard = Vec::new();
         for _ in 0..n {

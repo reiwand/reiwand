@@ -152,6 +152,5 @@ fn a_batch_ends_like_the_same_actions_one_by_one_and_its_time_grows_with_its_siz
         start.elapsed().as_secs_f64()
     };
     let (small, large) = (timed(100), timed(400));
-    // Four times the actions: about 5 times the time now, 7 when each action synced the manifest.
     assert!(large < small * 6.0, "400 adds took {large:.2} s, 100 took {small:.2} s: far more than linear");
 }

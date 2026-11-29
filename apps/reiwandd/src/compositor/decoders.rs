@@ -7,13 +7,10 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, LazyLock, Mutex, mpsc};
 
-/// Video decoders that may run at once on the whole desktop.
 pub(super) const MAX_DECODERS: usize = 16;
 const STILL_SIZE: u32 = 1920;
 const IN_STEP: f64 = 0.1;
 
-/// Where the frames of a video come from: a decoder of its own, the decoder of another video that
-/// plays the same file in step, or a still frame when every decoder is taken.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub(super) enum Source {
     #[default]
@@ -22,7 +19,6 @@ pub(super) enum Source {
     Still,
 }
 
-/// What a video wants from its decoder: two videos with the same wish show the same frames.
 pub(super) struct Wish<'a> {
     pub(super) reel: &'a Reel,
     pub(super) steer: Option<Steer>,
@@ -42,8 +38,6 @@ fn in_step(a: &Wish, b: &Wish) -> bool {
     a.reel.path == b.reel.path && a.reel.once == b.reel.once && a.volume == b.volume && steered
 }
 
-/// Gives every video a source: those that decode keep their decoder, a video in step with one that
-/// decodes follows it, and the rest decode until `MAX_DECODERS` run; any further ones show a still.
 pub(super) fn plan(wishes: &[Wish]) -> HashMap<Reel, Source> {
     let mut order: Vec<&Wish> = wishes.iter().collect();
     order.sort_by_key(|w| !w.decoding);
@@ -65,7 +59,6 @@ pub(super) fn plan(wishes: &[Wish]) -> HashMap<Reel, Source> {
 
 type Job = (PathBuf, f64, Arc<Mutex<Option<Still>>>, mpsc::Sender<Command>);
 
-/// One thread decodes the still frames, one after another, so stills never add decoders.
 fn stills() -> &'static Mutex<mpsc::Sender<Job>> {
     static JOBS: LazyLock<Mutex<mpsc::Sender<Job>>> = LazyLock::new(|| {
         let (send, receive) = mpsc::channel::<Job>();

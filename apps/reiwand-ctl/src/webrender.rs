@@ -1,5 +1,3 @@
-//! `scene render` of a web package: the page runs in the web helper on a frame clock and each frame is drawn
-//! at its own time, without a window.
 use crate::told::{fill, told, tr};
 use anyhow::{Context, Result, bail};
 use reiwand_web::{Allowed, Isolation, Settings, Start, ToWeb};
@@ -22,7 +20,6 @@ pub struct Asked {
     pub quality: reiwand_scene::Quality,
 }
 
-/// The web package at `path`: a built package or a folder with the manifest of one; `None` for anything else.
 pub fn package(path: &Path) -> Result<Option<PathBuf>> {
     if path.is_file() {
         let package = reiwand_format::open(path, &reiwand_format::Limits::default())?;
@@ -88,7 +85,6 @@ fn start(wpak: &Path, asked: &Asked) -> Result<Start> {
 
 const UNUSED: [&str; 6] = ["--media", "--audio", "--battery", "--calm", "--against", "--without-bloom"];
 
-/// `scene render` of the web package `wpak` found at `dir`, with the options in `unused` given or not.
 pub fn run(dir: &Path, wpak: &Path, asked: &Asked, unused: [bool; 6]) -> Result<()> {
     let refused = unused.iter().zip(UNUSED).find(|(given, _)| **given);
     let most = reiwand_render::Rehearsal::MAX_SIMULATE;

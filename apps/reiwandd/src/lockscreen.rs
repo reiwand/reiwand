@@ -40,7 +40,6 @@ impl Daemon {
         self.change_lock(&output, LockShow::default())
     }
 
-    /// One screen shows its desktop while locked even when every lock screen has a choice.
     pub fn show_desktop_on_lock(&self, output: &str) -> Result<()> {
         let output = screen(output)?;
         if output.is_empty() {

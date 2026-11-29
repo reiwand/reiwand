@@ -60,14 +60,12 @@ impl Clip {
     }
 }
 
-/// Bytes in front of the sound: an ID3v2 tag, which an MP3 may carry before its first frame.
 pub(crate) fn tag_size(head: &[u8]) -> u64 {
     let Some(size) = head.get(6..10).filter(|_| head.starts_with(b"ID3")) else { return 0 };
     let size = size.iter().fold(0u64, |v, &x| v << 7 | u64::from(x & 0x7f));
     10 + size + if head.get(5).is_some_and(|flags| flags & 0x10 != 0) { 10 } else { 0 }
 }
 
-/// The first and last `edge` bytes of a sound file, past any tag in front of it, and the size of that tag.
 pub fn sound_edges<R: std::io::Read + std::io::Seek>(
     file: &mut R,
     edge: u64,

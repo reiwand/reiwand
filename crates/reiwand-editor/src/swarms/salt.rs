@@ -18,7 +18,6 @@ pub fn pin_seed(scene: &mut Value) {
     }
 }
 
-/// The seed the canvas asked for with "New seed": the preview runs with it, the scene keeps its own.
 pub fn preview_reseed(scene: &mut Value, look: &Value) {
     let Some(seed) = look.get("seed").and_then(Value::as_u64).filter(|s| *s > 0) else { return };
     if let Some(clock) = scene.get_mut("clock").and_then(Value::as_object_mut) {

@@ -142,8 +142,6 @@ impl Renderer {
         let mut scripts =
             Scripted::start(scene, assets, &runtime, (&wanted.lang, wanted.script_host.as_ref()));
         let mut view = self.scene_view(scene, assets, runtime.props())?;
-        // The particles step on the processor here: the graphics card hands out slots and orders equal depths
-        // as its threads race, so two renders of one seed could blend translucent sprites in another order.
         view.set_gpu_particles(self, false);
         runtime.set_magnify(view.magnify(size));
         let shown = |view: [f32; 4]| (view, [size.0, size.1], wanted.rate(), quality as u8);

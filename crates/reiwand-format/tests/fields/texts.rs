@@ -58,7 +58,6 @@ fn texts_can_live_in_a_file_per_language() {
 
 #[test]
 fn every_feature_is_explained_documented_and_described_by_the_schema() {
-    // The table of features is a page of its own since the package reference was split into pages.
     let docs = include_str!("../../../../docs/specs/package/features.md");
     for (name, why, _) in features::all() {
         assert!(features::known(name) && features::explain(name) == *why);

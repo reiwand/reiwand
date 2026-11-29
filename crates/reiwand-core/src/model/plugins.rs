@@ -31,7 +31,6 @@ model! {
         pub plugin: PluginInfo,
         #[serde(deserialize_with = "crate::explicit::null")]
         pub installed: Option<String>,
-        /// `new`, `newer`, `same` or `older` than the installed version.
         pub step: String,
         pub added_hosts: Vec<String>,
         pub secret_changed: bool,

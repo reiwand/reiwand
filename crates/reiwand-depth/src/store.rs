@@ -23,8 +23,6 @@ impl Places {
         Some(self.data.join("depth").join(format!("{}.png", hashed(sha256)?)))
     }
 
-    /// Maps made for the same picture and model at any input size, so moving the input size keeps
-    /// showing the last map until a new one is made.
     pub fn sized(&self, sha256: &str, depth: &Depth) -> Vec<PathBuf> {
         let Some(sha) = hashed(sha256) else { return Vec::new() };
         let prefix = format!("{sha}-{}-", depth.model);
