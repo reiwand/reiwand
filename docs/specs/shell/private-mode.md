@@ -49,7 +49,8 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
 - Controls: pause or resume, master volume with mute (only if the wallpaper has sound), favorite,
   fit and filter of that screen. In the Library, while no wallpaper's options are open, also
   "Options ›", which opens the same options as the shelf for the wallpaper of that screen.
-- If the screen is rotating a list: "Rotating on your desktop: the list "Evening" · next in 7 min";
+- If the screen is rotating a list: a button alone in its row, "List "Evening" · 7 min" (read in full
+  as "Rotating on your desktop: the list "Evening" · next in 7 min"; a press opens the list in Lists);
   in the Library and in Lists, also Previous, Next and "Pause the list". The clock updates once a
   minute and only with the window visible. "Pause the list" stops the rotation and offers Resume in
   the notice; with the `resume` rule it returns to the same wallpaper.

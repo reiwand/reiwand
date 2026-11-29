@@ -1,26 +1,44 @@
 import QtQuick
 import io.github.reiwand.app
 
-Row {
+Column {
     id: line
 
     required property string screen
     required property var playlist
-    // Previous, Next and Pause only where lists are chosen and steered: the library and the lists.
     property bool steering: false
-    // The width its lines may take from the right edge, the content column's (from the now block): they
-    // wrap there and never reach the menu.
     property real room: parent && parent.room !== undefined ? parent.room : 0
     property real now: Date.now() / 1000
     readonly property real remaining: playlist && playlist.next_at ? playlist.next_at - now : -1
+    readonly property alias list: list
+    readonly property alias steer: steer
+
+    function span() {
+        const minutes = Math.max(1, Math.ceil(remaining / 60));
+        return minutes < 90 ? App.tr("%1 min", minutes) : App.tr("%1 h", Math.round(minutes / 60));
+    }
 
     function when() {
-        // It says what it is: the list that rotates the wallpapers on the desktop.
         if (remaining < 0)
             return App.tr("Rotating on your desktop: the list “%1”", playlist ? playlist.name : "");
-        const minutes = Math.max(1, Math.ceil(remaining / 60));
-        const span = minutes < 90 ? App.tr("%1 min", minutes) : App.tr("%1 h", Math.round(minutes / 60));
-        return App.tr("Rotating on your desktop: the list “%1” · next in %2", playlist.name, span);
+        return App.tr("Rotating on your desktop: the list “%1” · next in %2", playlist.name, span());
+    }
+
+    function brief() {
+        if (remaining < 0)
+            return App.tr("List “%1”", playlist ? playlist.name : "");
+        return App.tr("List “%1” · %2", playlist.name, span());
+    }
+
+    function open() {
+        const host = applicationWindow();
+        const page = host.pageStack.currentItem;
+        if (page && page.playlists !== undefined && page.opened !== undefined)
+            page.opened = line.playlist.uid;
+        else
+            host.showPage(1, {
+                "opened": line.playlist.uid
+            });
     }
 
     function stop() {
@@ -31,7 +49,6 @@ Row {
 
     spacing: Look.e3
     visible: !!playlist
-    layoutDirection: Qt.RightToLeft
 
     Timer {
         interval: 60000
@@ -42,8 +59,32 @@ Row {
     }
 
     ControlButtons {
+        anchors.right: parent.right
+
+        ControlButton {
+            id: list
+
+            first: true
+            icon: "playlist"
+            text: line.when()
+            onClicked: line.open()
+
+            Text {
+                width: line.room > 0 ? Math.max(Look.e6, Math.min(implicitWidth, line.room - Look.line * 2 - (Look.e4 * 2 - Look.e1) - Look.icon - Look.e2)) : implicitWidth
+                text: line.brief()
+                elide: Text.ElideMiddle
+                font.family: Look.textFont
+                font.pixelSize: Look.tBody
+                font.weight: Font.Medium
+                color: Look.frost
+            }
+        }
+    }
+
+    ControlButtons {
         id: steer
 
+        anchors.right: parent.right
         visible: line.steering
         label: App.tr("The list that rotates")
 
@@ -65,13 +106,5 @@ Row {
             text: App.tr("Pause the list")
             onClicked: line.stop()
         }
-    }
-
-    StatusLine {
-        anchors.verticalCenter: parent.verticalCenter
-        wrap: line.room > 0 ? line.room - (steer.visible ? steer.implicitWidth + line.spacing : 0) : 0
-        align: Text.AlignRight
-        icon: "playlist"
-        text: line.when()
     }
 }

@@ -23099,3 +23099,11 @@ msgstr "Horizontales"
 #: apps/reiwand-app/qml/FilterChips.qml
 msgid "Vertical"
 msgstr "Verticales"
+
+#: apps/reiwand-app/qml/NowPlaylist.qml
+msgid "List “%1”"
+msgstr "Lista «%1»"
+
+#: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/PlaylistsCheck.qml
+msgid "List “%1” · %2"
+msgstr "Lista «%1» · %2"

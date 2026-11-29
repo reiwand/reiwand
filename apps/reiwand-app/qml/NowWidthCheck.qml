@@ -37,7 +37,7 @@ QtObject {
             block.forceLayout();
             const left = Look.margin + Look.menuWidth;
             must(block.tasks.room > 0 && block.rotating.room > 0, "the lines do not know their room");
-            for (const [name, item] of [["the failed job", block.tasks], ["the list line", block.rotating]]) {
+            for (const [name, item] of [["the failed job", block.tasks], ["the list", block.rotating.list]]) {
                 const x = item.mapToItem(frame, 0, 0).x;
                 must(item.visible && x >= left - 1, name + " runs over the menu: starts at " + Math.round(x) + ", the menu ends at " + left);
             }

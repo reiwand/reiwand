@@ -30,12 +30,19 @@ QtObject {
             }
         });
         const text = line.when();
-        const buttons = () => CheckKit.find(line, item => item.label === App.tr("The list that rotates"));
-        const away = buttons()?.visible;
+        const brief = line.brief();
+        const away = line.steer.visible;
         line.steering = true;
-        const here = buttons()?.visible;
+        line.forceLayout();
+        const here = line.steer.visible;
+        const row = line.list.parent;
+        const alone = Array.from(row.children).filter(item => item.visible).length === 1;
+        const apart = line.list.mapToItem(line, 0, line.list.height).y <= line.steer.y;
+        const loose = CheckKit.find(line, item => item.wrap !== undefined && item.align !== undefined);
         line.destroy();
-        must(text === App.tr("Rotating on your desktop: the list “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the rotating line does not say what it is and when it changes: " + text);
+        must(text === App.tr("Rotating on your desktop: the list “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the list in the header is not named in full for screen readers: " + text);
+        must(brief === App.tr("List “%1” · %2", "Sea", App.tr("%1 min", 7)), "the list in the header does not say which list and when it changes: " + brief);
+        must(alone && apart && !loose, "the rotating list shares its row with something else, or is a loose sentence again");
         must(away === false && here === true, "Previous, Next and Pause show outside the library and the lists, or not in them: " + away + " " + here);
     }
 
