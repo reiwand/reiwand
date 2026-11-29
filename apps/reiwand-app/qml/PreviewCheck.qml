@@ -40,48 +40,10 @@ Timer {
             "duration_ms": 600
         }
     })
-    property real since: 0
-    property int loaded: 0
-    property int logged: 0
-    property bool keyed: false
-    property string moved: ""
-    readonly property var stepping: Object.assign({}, empty, {
-        "active": true,
-        "count": 3,
-        "behind": [check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T0")],
-        "candidate": check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T1"),
-        "ahead": [check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T2")]
-    })
-    readonly property var stepped: Object.assign({}, stepping, {
-        "behind": [check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T1"), check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T0")],
-        "candidate": check.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T2"),
-        "ahead": []
-    })
-    readonly property var timing: [[() => check.again(calm), () => check.cancelled() && check.within(1400, 1900, "untouched")], [() => check.again(calm), () => {
-                if (!check.keyed && Date.now() - check.since >= 1000) {
-                    check.keyed = true;
-                    shown.press(Qt.Key_Shift);
-                }
-                return check.cancelled() && check.within(2400, 2900, "with a key at 1 s");
-            }], [() => {
-                shown.quiet = 0;
-                shown.left = -1;
-                shown.closing = false;
-                shown.take(stepping);
-            }, () => [-1, 0, 1].every(at => shown.panel.reel.card(at) !== null)], [() => {
-                check.loaded = check.loads();
-                check.since = Date.now();
-                shown.take(stepped);
-            }, () => Date.now() - check.since > PreviewLook.pace * 3 && shown.candidate.title === "T2" && (check.loads() === check.loaded || check.fail("a step loaded the thumbnails again: " + check.loaded + " → " + check.loads()))], [() => shown.take(stepping), () => [-1, 0, 1].every(at => shown.panel.reel.card(at) !== null) && shown.candidate.title === "T1"], [() => {
-                shown.playUid = "01J9Z0X9Z6Q7X4F3K5E1V0R1T1";
-                shown.press(Qt.Key_Right);
-                check.moved = (shown.panel.reel.card(0)?.item.title ?? "") + (shown.playUid === "" ? "" : " still playing T1");
-            }, () => check.moved === "T2" || check.fail("the reel waits for the service before it moves: " + check.moved)], [() => check.apply(true), () => !shown.closing && shown.mode === "error" && shown.failure === "refused" && (Date.now() - check.since < 2000 || shown.left === -1)], [() => {}, () => Date.now() - check.since > 2000 && (shown.left === -1 || check.fail("a refused apply closed the window"))], [() => check.apply(false), () => !shown.closing && shown.mode === "error" && shown.failure !== "", 400], [() => {}, () => shown.left === 0], [() => {
-                check.again(calm);
-                shown.fail(new Error("no service"));
-                shown.press(Qt.Key_Escape);
-            }, () => shown.left === 0 || check.fail("Esc does not close the window while the service fails")]]
-    readonly property var all: steps.concat(timing)
+    property PreviewTimingCheck timing: PreviewTimingCheck {
+        check: check
+    }
+    readonly property var all: steps.concat(timing.steps)
     readonly property var steps: [[() => {}, () => shown.began && shown.live && shown.mode === "normal" && shown.candidate.title === "Aurora" && shown.panel.reel.cards.count === 3 && shown.position === App.tr("%1 of %2", 2, 3) && shown.panel.hints.model.length === 3], [() => shown.press(Qt.Key_Right), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",1]' && shown.candidate.title === "Waves" && shown.panel.reel.card(0).item.title === "Waves"], [() => shown.press(Qt.Key_Left), () => shown.log.slice(-1)[0] === 'Browse ["DP-1","library",-1]'], [() => {
                 shown.scroll(-60);
                 shown.scroll(-60);
@@ -116,56 +78,6 @@ Timer {
                     "active": false,
                     "ended": "expired"
                 }), () => shown.warm.resting && !shown.visible], [() => shown.heard("DP-1", calm), () => !shown.warm.resting && shown.visible && shown.live && shown.candidate.title === "Waves"]]
-
-    function thumb(uid) {
-        return {
-            "uid": uid,
-            "kind": "image",
-            "title": "T" + uid.slice(-1),
-            "thumb": null
-        };
-    }
-
-    function again(state) {
-        check.keyed = false;
-        shown.left = -1;
-        shown.closing = false;
-        shown.quiet = PreviewLook.rest;
-        check.since = Date.now();
-        check.logged = shown.log.length;
-        shown.take(state);
-    }
-
-    function within(low, high, what) {
-        const took = Date.now() - since;
-        return took >= low && took <= high || fail("closed " + what + " after " + took + " ms, not between " + low + " and " + high);
-    }
-
-    function apply(refused) {
-        shown.left = -1;
-        shown.closing = false;
-        shown.failure = "";
-        shown.take(calm);
-        check.since = Date.now();
-        shown.press(Qt.Key_Return);
-        shown.warm.round++;
-        if (shown.closing)
-            return check.fail("Enter closed the window before the service answered");
-        if (refused)
-            shown.fail(new Error("refused"));
-    }
-
-    function cancelled() {
-        return shown.log.length > logged && shown.log.slice(-1)[0] === 'BrowseCancel ["DP-1"]';
-    }
-
-    function loads() {
-        return [-2, -1, 0, 1, 2].map(at => shown.panel.reel.card(at)).reduce((sum, card) => sum + (card ? card.loads : 0), 0);
-    }
-
-    function fail(problem) {
-        finish(problem);
-    }
 
     function start() {
         host.waiting++;
