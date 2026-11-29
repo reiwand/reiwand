@@ -54,6 +54,12 @@ fn limits_wrap_the_helper_in_a_user_scope_only_where_a_user_manager_runs() {
             "-p",
             "TasksMax=512",
             "--",
+            "env",
+            "-u",
+            "DBUS_SYSTEM_BUS_ADDRESS",
+            "-u",
+            "AT_SPI_BUS_ADDRESS",
+            "DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null",
             "/bin/sh",
             "-c",
             "exit 0"

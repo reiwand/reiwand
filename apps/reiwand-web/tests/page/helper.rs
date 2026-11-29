@@ -167,18 +167,21 @@ pub fn with(dir: &Path, port: u16, extra: &[(&str, &[u8])]) -> Start {
     }
 }
 
-/// The renderers of the helper: Chromium forks them from a zygote, so they are the zygotes whose parent is one too and
-/// that have no children.
+/// The renderers of the helper: Chromium forks them from a zygote, so they are the zygote children (titled as a
+/// zygote or retitled as a renderer) whose parent is a zygote and that have no children.
 pub fn renderers(helper: u32) -> Vec<u32> {
-    let zygote = |p: u32| {
-        std::fs::read(format!("/proc/{p}/cmdline"))
-            .is_ok_and(|c| c.split(|b| *b == 0).any(|a| a == b"--type=zygote"))
+    // The engine retitles its processes when it has room, writing the title as one string, so the
+    // kind is looked for anywhere in the command line, not as a separate argument.
+    let kind = |p: u32, kind: &[u8]| {
+        std::fs::read(format!("/proc/{p}/cmdline")).is_ok_and(|c| c.windows(kind.len()).any(|w| w == kind))
     };
+    let zygote = |p: u32| kind(p, b"--type=zygote");
+    let renderer = |p: u32| zygote(p) || kind(p, b"--type=renderer");
     let parent = |p: u32| -> Option<u32> {
         let stat = std::fs::read_to_string(format!("/proc/{p}/stat")).ok()?;
         stat.rsplit_once(')')?.1.split_whitespace().nth(1)?.parse().ok()
     };
     let all = reiwand_web::members(helper);
     let leaf = |p: u32| all.iter().all(|q| parent(*q) != Some(p));
-    all.iter().copied().filter(|p| zygote(*p) && parent(*p).is_some_and(zygote) && leaf(*p)).collect()
+    all.iter().copied().filter(|p| renderer(*p) && parent(*p).is_some_and(zygote) && leaf(*p)).collect()
 }

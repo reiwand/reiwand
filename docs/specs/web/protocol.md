@@ -82,6 +82,11 @@ Every layer applies to every page:
    Chromium can reach anything.
 6. Chromium runs the page in its renderer process inside its own user namespace and seccomp
    sandbox; the memory of everything is limited by the scope of the helper (see Lifecycle).
+7. The helper starts with no message bus: its session bus address points at a path that is no
+   socket (`unix:path=/dev/null`, so no library falls back to `$XDG_RUNTIME_DIR/bus`) and it gets
+   no system or accessibility bus address, so neither the engine nor the page's process can talk to
+   the service or take a bus name. This keeps libraries off the bus; it is not a wall against a
+   process that knows the socket's path, which only a sandbox of the helper's own can be.
 
 Limit: a `fetch` of a file that is not in the package answers with a network error because the helper redirects it to a blocked address; Qt WebEngine never settles a `fetch` when the request job is failed with `fail`, so the failure cannot be reported with a proper error code.
 
