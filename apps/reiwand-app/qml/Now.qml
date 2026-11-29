@@ -173,6 +173,7 @@ Column {
         screen: nowBlock.screen
         info: nowBlock.info
         item: nowBlock.item
+        page: nowBlock.page
         favorite: nowBlock.details.favorite === true
     }
 

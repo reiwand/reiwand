@@ -8,11 +8,13 @@ ControlButtons {
     required property string screen
     required property var info
     required property string item
+    property var page: null
     property bool favorite: false
     readonly property bool paused: App.state.paused === true
     readonly property bool muted: App.state.muted === true
     readonly property var fits: App.schema.fits ?? []
     readonly property alias pause: pause
+    readonly property alias options: options
 
     label: App.tr("What is on your desktop")
 
@@ -82,6 +84,16 @@ ControlButtons {
         active: !!bar.info.filter
         text: App.tr("Filter")
         onClicked: filterPanel.open()
+    }
+
+    ControlButton {
+        id: options
+
+        visible: bar.item !== "" && bar.page?.showsOptions === true
+        icon: "caret-right"
+        trailing: true
+        text: App.tr("Options")
+        onClicked: bar.page.open(bar.item)
     }
 
     Timer {

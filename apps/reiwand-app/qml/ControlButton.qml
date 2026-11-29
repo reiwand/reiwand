@@ -10,6 +10,7 @@ Item {
     property bool active: false
     property bool off: false
     property bool first: false
+    property bool trailing: false
     readonly property bool hovered: hover.hovered
     default property alias extra: more.data
 
@@ -57,6 +58,7 @@ Item {
         x: Look.e4 - Look.e1
         anchors.verticalCenter: parent.verticalCenter
         spacing: Look.e2
+        LayoutMirroring.enabled: control.trailing
 
         IconImage {
             visible: control.icon !== ""

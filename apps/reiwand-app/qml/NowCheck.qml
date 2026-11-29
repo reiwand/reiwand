@@ -57,6 +57,30 @@ Timer {
         layers.destroy();
     }
 
+    function options() {
+        const page = host.pageStack.currentItem;
+        const block = frame.nowBlock;
+        const button = block.controls.options;
+        must(page.showsOptions === true && page.opened === "", "the library is not on its shelf");
+        must(button.visible === (block.item !== ""), "the wallpaper on the desktop has no Options in the library");
+        const loose = Qt.createComponent("NowControls.qml").createObject(frame, {
+            "screen": block.screen,
+            "info": block.info,
+            "item": "probe"
+        });
+        must(!loose.options.visible, "Options shows on a page that cannot open them");
+        loose.destroy();
+        if (block.item === "")
+            return;
+        must(button.activeFocusOnTab, "Options of the wallpaper on the desktop cannot be reached with Tab");
+        button.forceActiveFocus();
+        App.backend.press(Qt.Key_Return, 0);
+        must(page.opened === block.item, "Enter on Options does not open the options of the wallpaper on the desktop");
+        must(!button.visible, "Options stays in the header while the options are open");
+        page.routeBack();
+        must(page.opened === "", "Escape does not close the options opened from the header");
+    }
+
     function notice() {
         const notices = host.shell.notices;
         must(notices.text === "check" && notices.height > 0, "a notice does not show");
@@ -134,6 +158,7 @@ Timer {
                 const tasks = frame.nowBlock.tasks;
                 must(tasks.shown.length === 0 || tasks.height > 0 || frame.nowBlock.compact, "the job line is hidden on a page with the band");
                 notice();
+                options();
             }
             empty();
             if (host.kind === "title")

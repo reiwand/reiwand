@@ -47,7 +47,8 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
 - Title of the wallpaper, its type and who provides it; "Set a moment ago" for a minute after changing
   it with the window visible.
 - Controls: pause or resume, master volume with mute (only if the wallpaper has sound), favorite,
-  fit and filter of that screen.
+  fit and filter of that screen. In the Library, while no wallpaper's options are open, also
+  "Options ›", which opens the same options as the shelf for the wallpaper of that screen.
 - If the screen is rotating a list: "List "Evening" · changes in 7 min" with Previous, Next and
   "Pause the list". The clock updates once a minute and only with the window visible. "Pause the
   list" stops the rotation and offers Resume in the notice; with the `resume` rule it returns to the
