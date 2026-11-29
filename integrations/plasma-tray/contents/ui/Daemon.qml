@@ -25,6 +25,9 @@ QtObject {
     // service and this tray both run the old one, so only this tells a newer one is ready.
     property string installed: ""
     property var probe: null
+    readonly property Restart restarter: Restart {
+        daemon: daemon
+    }
     readonly property bool flatpakNewer: Flatpak.newer(installed, current.version, current.flatpak_commit != null)
     readonly property string lastError: actionError || pollError
     readonly property var signatures: ({
@@ -55,14 +58,7 @@ QtObject {
     signal choose(string name)
 
     function restart() {
-        send({
-            "service": "org.freedesktop.systemd1",
-            "path": "/org/freedesktop/systemd1",
-            "iface": "org.freedesktop.systemd1.Manager",
-            "member": "RestartUnit",
-            "signature": "(ss)",
-            "arguments": ["reiwandd.service", "replace"]
-        }, () => daemon.refresh(), reply => daemon.actionError = reply?.error?.message || i18n("The Reiwand daemon is not running"));
+        restarter.begin();
     }
 
     // Plasma starts again with its user service, which loads the new tray.

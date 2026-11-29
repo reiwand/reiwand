@@ -23017,3 +23017,6 @@ msgid ""
 msgstr ""
 "Dentro del Flatpak esta carpeta se pierde al cerrar la app y el servicio no "
 "la ve. Elige una carpeta en %1 o una que hayas compartido con el Flatpak."
+
+msgid "The service does not answer. It starts again by itself within a minute."
+msgstr "El servicio no responde. Vuelve a arrancar solo en menos de un minuto."

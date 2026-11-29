@@ -881,3 +881,12 @@ msgstr "Sonido, con red"
 #: integrations/plasma-tray/contents/ui/Ask.qml
 msgid "RGB lighting"
 msgstr "Iluminación RGB"
+
+msgid "The service does not answer. It starts again by itself within a minute."
+msgstr "El servicio no responde. Vuelve a arrancar solo en menos de un minuto."
+
+msgid "The service could not start again. Try again in a minute."
+msgstr "El servicio no pudo volver a arrancar. Prueba de nuevo en un minuto."
+
+msgid "The service could not be started. It starts by itself when the wallpaper needs it; try again in a minute."
+msgstr "No se pudo arrancar el servicio. Arranca solo cuando el fondo lo necesita; prueba de nuevo en un minuto."
