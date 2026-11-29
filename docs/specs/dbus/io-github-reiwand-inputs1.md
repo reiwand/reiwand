@@ -62,9 +62,9 @@ Only the app, the tray and `reiwand-ctl` grant it, as `network`; the colors reac
   takes clicks (`SetClicks`, off for every output by default), when the scene declares them
   (`clicks:` triggers, pointer events of scripts on `solid` layers, effects that use the buttons)
   and its package holds the `clicks` grant. They come from the compositor on layer-shell and X11
-  and on Plasma from the wallpaper plugin through `Touch`, which only the Plasma shell may call, so
-  other programs cannot send clicks; code that runs inside the Plasma shell could, and the daemon
-  bounds it as `Touch` says. At most 16 presses wait for the next frame of each output and they are
+  and on Plasma from the wallpaper plugin through `Touch`, which only the Plasma shell may call (in
+  the Flatpak, every caller, see `Touch`), so outside the Flatpak other programs cannot send
+  clicks; code that runs inside the Plasma shell could, and the daemon bounds it as `Touch` says. At most 16 presses wait for the next frame of each output and they are
   dropped when the output stops taking clicks. Opening what the user chose for a `shortcut`
   property only ever happens inside one of these clicks.
 

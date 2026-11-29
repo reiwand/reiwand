@@ -18,7 +18,6 @@ pub(super) fn inputs(d: &Daemon, hub: &Hub) -> Result<String> {
     let (clicking, gates) = (control.wants(Input::Clicks), gates(&control));
     drop(control);
     grants.extend(super::pictures::following(d, &parallax));
-    let unreached = d.unreached();
     let (asking, quiet) = crate::confirm::questions();
     reply(InputsReply {
         model: MODEL,
@@ -33,7 +32,7 @@ pub(super) fn inputs(d: &Daemon, hub: &Hub) -> Result<String> {
         quiet,
         clicks,
         clicking,
-        unreached,
+        unreached: Default::default(),
         media: crate::media::status(),
         gates,
     })

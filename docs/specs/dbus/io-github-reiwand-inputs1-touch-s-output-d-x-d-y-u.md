@@ -6,8 +6,9 @@ On this page: `touch`, `setpointer`.
 
 A press or a release on the wallpaper of `output` in Plasma, at `x`, `y` in fractions of the
 output, with the buttons held after it (bit 0 left, 1 right, 2 middle). Only the Plasma shell that
-runs the wallpaper plugin may call it (identified as for `Grant`, so never inside the Flatpak; the app
-and `reiwand-ctl` may not), only while the output is in `clicking` and, while the KWin script reports
+runs the wallpaper plugin may call it (identified as for `Grant`; the app and `reiwand-ctl` may not;
+inside the Flatpak, where the daemon cannot tell its callers apart, every caller, so that the plugin
+gets clicks there as with the AppImage), only while the output is in `clicking` and, while the KWin script reports
 the pointer, only for the output the pointer is on; other callers get `AccessDenied`. The plugin
 listens to a pointer handler of an item that it puts above everything else in the window of the
 desktop, which sees every press and release without taking them, so the folder view of the desktop
@@ -15,7 +16,9 @@ desktop, which sees every press and release without taking them, so the folder v
 or a widget; a handler below the folder view would only see the clicks it leaves to the wallpaper,
 none with the left button, and a KWin script cannot report them (its `workspace` has no pointer
 buttons and a scripted effect, which sees them, cannot call the bus). The daemon cannot tell the plugin from other code running in the Plasma shell,
-such as another applet, so it bounds what that code can send instead of ruling it out.
+such as another applet, so it bounds what that code can send instead of ruling it out. Limit in the
+Flatpak, as for `Grant`: another Flatpak that has the permission to talk to the service could send
+clicks to a wallpaper on a screen that takes them, within the same bounds.
 
 ## `SetPointer(i x, i y)`
 

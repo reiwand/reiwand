@@ -79,8 +79,6 @@ kept even if the process restarts.
 
 ## Warnings and where a package works
 
-- If a scene uses clicks on a screen that they do not reach (such as Plasma inside the Flatpak),
-  its settings warn of it.
 - A package that asks for compute shaders warns before applying it if the graphics do not have
   them.
 - The card of each package says on which computers it works entirely (`desktop`, `android`).

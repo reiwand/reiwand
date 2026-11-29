@@ -59,9 +59,9 @@ notification or left it unanswered (`quiet`), both by package id, the scenes tha
 parallax image follows the pointer (`parallax`), whether audio is being captured (`capturing`)
 and whether the pointer is being followed (`tracking`), the outputs that take clicks (`clicks`, the
 setting of `SetClicks`), the ones whose scene takes them now (`clicking`) and the ones that clicks
-cannot reach here (`unreached`: in the Flatpak, the outputs that a client such as the Plasma
-wallpaper plugin draws, since only a Plasma shell outside the Flatpak may call `Touch`), where the
-app warns on the settings of a scene that uses clicks. `media` says whether the media players are
+cannot reach here (`unreached`, where the app warns on the settings of a scene that uses clicks;
+empty now that the Plasma wallpaper plugin reports them also to the Flatpak's service, kept for
+clients that read it). `media` says whether the media players are
 read now (`listening`), for which outputs (`using`), how many players are open (`players`), whether
 the chosen one has a track (`track`), plays it (`playing`) and has a cover shown (`cover`), and the
 value of `media.remote_covers` (`remote_covers`); it never carries what plays.
@@ -77,8 +77,8 @@ listed. The service logs the same, once per change and per screen (`screen input
 Lets clicks and taps on `output` reach its wallpaper, or stops them; an empty `output` sets every
 output and drops the setting of each one. The setting is kept in `config.toml` (`clicks` of
 `[outputs.<name>]` or `[default]`) and is off until the user turns it on. Only the app, the tray and
-`reiwand-ctl` (identified as for `Grant`) may turn it on; other callers get `AccessDenied`, and anyone
-may turn it off. A scene still needs the `clicks` grant of its package.
+`reiwand-ctl` (identified as for `Grant`; in the Flatpak, every caller, as for `Grant`) may turn it
+on; other callers get `AccessDenied`, and anyone may turn it off. A scene still needs the `clicks` grant of its package.
 
 ## `SimulateMedia(s output, s track, ay cover)`
 

@@ -47,6 +47,14 @@ fn grants(flatpak: bool, caller: Caller) -> bool {
     flatpak || caller.trusted()
 }
 
+pub(crate) async fn touches(bus: &zbus::Connection, header: &Header<'_>) -> bool {
+    clicks(crate::flatpak::app_id().is_some(), caller(bus, header).await)
+}
+
+fn clicks(flatpak: bool, caller: Caller) -> bool {
+    flatpak || caller == Caller::Shell
+}
+
 pub(crate) fn forget(name: &str) {
     lock(&KNOWN).remove(name);
 }
@@ -162,6 +170,17 @@ mod tests {
             [Caller::Ctl, Caller::Ours, Caller::Shell],
             "outside the Flatpak the rule changed"
         );
+    }
+
+    #[test]
+    fn in_the_flatpak_the_wallpaper_plugin_reports_clicks_and_outside_only_the_plasma_shell() {
+        let all = [Caller::Ctl, Caller::Ours, Caller::Shell, Caller::Compositor, Caller::Other];
+        assert!(
+            all.iter().all(|c| clicks(true, *c)),
+            "the Flatpak's service refuses the clicks of the plugin"
+        );
+        let outside: Vec<Caller> = all.into_iter().filter(|c| clicks(false, *c)).collect();
+        assert_eq!(outside, [Caller::Shell], "outside the Flatpak another program may send clicks");
     }
 
     #[tokio::test]

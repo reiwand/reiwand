@@ -1,4 +1,4 @@
-use crate::callers::{Caller, caller};
+use crate::callers::caller;
 use crate::compositor::lock;
 use crate::daemon::Daemon;
 use crate::error::{Result, denied, failed, invalid};
@@ -142,7 +142,7 @@ impl Inputs {
         #[zbus(connection)] bus: &zbus::Connection,
     ) -> Result<()> {
         let (d, _) = self.parts()?;
-        if on && !caller(bus, &header).await.trusted() {
+        if on && !crate::callers::gives(bus, &header).await {
             return Err(denied("only the app, the tray and reiwand-ctl let clicks reach a wallpaper"));
         }
         let set = move |c: &mut reiwand_core::Config| {
@@ -161,7 +161,7 @@ impl Inputs {
         #[zbus(header)] header: Header<'_>,
         #[zbus(connection)] bus: &zbus::Connection,
     ) -> Result<()> {
-        if caller(bus, &header).await != Caller::Shell || crate::flatpak::app_id().is_some() {
+        if !crate::callers::touches(bus, &header).await {
             return Err(denied("only the Plasma wallpaper of reiwandd reports clicks"));
         }
         let hub = self.parts()?.1;
