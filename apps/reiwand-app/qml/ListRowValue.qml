@@ -58,6 +58,8 @@ RowLayout {
     }
 
     QQC2.Slider {
+        id: rail
+
         visible: valueBox.row.kind === "slider"
         implicitWidth: Look.railWidth
         focusPolicy: Qt.NoFocus
@@ -66,15 +68,16 @@ RowLayout {
         to: valueBox.row.to
         stepSize: valueBox.row.stepSize
         value: valueBox.row.at
-        palette.dark: valueBox.lit ? Look.night : Look.frost
-        palette.midlight: valueBox.lit ? valueBox.dim : Look.nightLine
-        palette.window: valueBox.lit ? Look.night : Look.frost
-        palette.light: valueBox.lit ? Look.night : Look.frost
-        palette.mid: valueBox.lit ? Look.night : Look.frost
         Accessible.ignored: true
         onMoved: {
             valueBox.row.at = value;
             valueBox.row.moved(value);
+        }
+
+        Binding {
+            target: rail
+            property: "inverted"
+            value: valueBox.lit
         }
 
         VolumeLight {

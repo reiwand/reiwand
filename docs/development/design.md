@@ -101,7 +101,9 @@ words beside them. They tint the icon, not large areas; the text stays Frost or 
 Coral fails or destroys, Sprout confirms. On a lit row (Frost ground) use the deep variants: in
 QML ask `Tone.of(tone, lit, rest)` (`qml/Tone.qml`) instead of choosing the colour, and
 `Tone.icon(tone)` for the icon. In the server CSS the classes `.good`, `.notice` and `.bad` on
-`.status`, `.status-line`, `.note` and `.field.bad` do it.
+`.status`, `.status-line`, `.note` and `.field.bad` do it. A slider on a lit row turns inverted (the style's
+`Slider.inverted`, which `ListRowValue` sets from the row): Night knob and fill on a Night rail at
+0.25, so it stays visible on the Frost ground.
 
 **The Coral-Confirm Rule.** Only an irreversible action is confirmed, and its button is coral.
 What can be undone is not confirmed; it gets a notice with "Undo".

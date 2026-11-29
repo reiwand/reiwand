@@ -7,6 +7,8 @@ T.Slider {
 
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitHandleWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitHandleHeight + topPadding + bottomPadding)
+    property bool inverted: false
+
     padding: Look.e1 + Look.ring + Look.ringGap
 
     handle: Knob {
@@ -15,6 +17,7 @@ T.Slider {
         live: control.enabled
         lit: control.visualFocus
         held: control.pressed
+        inverted: control.inverted
     }
 
     background: Rail {
@@ -28,5 +31,6 @@ T.Slider {
         from: 0
         to: control.horizontal ? control.position : 1 - control.visualPosition
         live: control.enabled
+        inverted: control.inverted
     }
 }

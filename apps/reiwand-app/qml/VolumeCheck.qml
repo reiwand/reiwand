@@ -86,6 +86,13 @@ QtObject {
             });
             option.modelData = other;
             must(!option.volume, "another slider of the scene lights as a volume");
+            const find = item => item.handle !== undefined && item.inverted !== undefined ? item : Array.from(item.children).map(find).find(f => f) ?? null;
+            const slider = find(option);
+            must(!!slider && !slider.inverted, "an options slider is drawn for a light ground at rest");
+            option.forceActiveFocus(Qt.TabFocusReason);
+            must(slider.inverted && Qt.colorEqual(slider.handle.color, Look.night), "the slider of a focused options row vanishes on its light ground");
+            check.frame.forceActiveFocus();
+            must(!slider.inverted, "the slider stays dark after its row lost the focus");
         } finally {
             option.destroy();
         }
