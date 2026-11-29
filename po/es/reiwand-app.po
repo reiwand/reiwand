@@ -23263,3 +23263,52 @@ msgstr "No hay conexión con %1. Probá más tarde o revisá la red."
 #: apps/reiwand-app/src/scenework.rs
 msgid "Save the scene first."
 msgstr "Guardá la escena primero."
+
+#: apps/reiwand-app/qml/PlaylistHand.qml
+msgid "One wallpaper was removed from “%1”."
+msgstr "Se quitó un fondo de «%1»."
+
+#: apps/reiwand-app/qml/PlaylistHand.qml
+msgid "%1 wallpapers were removed from “%2”."
+msgstr "Se quitaron %1 fondos de «%2»."
+
+#: apps/reiwand-app/qml/PlaylistHand.qml
+msgid "Ctrl+click, Shift or Space chooses several"
+msgstr "Ctrl+clic, Mayús o Espacio eligen varios"
+
+#: apps/reiwand-app/qml/PlaylistHand.qml
+msgid "Remove all"
+msgstr "Quitar todos"
+
+#: apps/reiwand-app/qml/PlaylistHand.qml
+msgid "Choose all"
+msgstr "Elegir todos"
+
+#: apps/reiwand-app/qml/PlaylistDropHand.qml
+msgid "“Chosen by hand” and its %1 wallpapers were removed from “%2”."
+msgstr "Se quitaron «Elegidos a mano» y sus %1 fondos de «%2»."
+
+#: apps/reiwand-app/qml/PlaylistDropHand.qml
+msgid "Remove “Chosen by hand”"
+msgstr "Quitar «Elegidos a mano»"
+
+#: apps/reiwand-app/qml/PlaylistDropHand.qml
+msgid "Keep its wallpapers"
+msgstr "Conservar sus fondos"
+
+#: apps/reiwand-app/qml/PlaylistDropHand.qml
+msgid "they come back if you add it again"
+msgstr "vuelven si la agregás de nuevo"
+
+#: apps/reiwand-app/qml/PlaylistDropHand.qml
+msgid "Forget its %1 wallpapers"
+msgstr "Olvidar sus %1 fondos"
+
+#: apps/reiwand-app/qml/PlaylistDropHand.qml
+msgid "you can undo it"
+msgstr "se puede deshacer"
+
+#: apps/reiwand-app/qml/SublistRow.qml
+msgctxt "covers"
+msgid "chosen"
+msgstr "elegido"

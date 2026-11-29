@@ -282,6 +282,11 @@ Resting: Night, Mist label. Hover: High night. Lit (`lit`, from `activeFocus`): 
 Night bold text, deep state tones, `Shadow { kind: "row" }`. A disabled row is Low mist and
 still shows why. All rows share `rowHeight` and one midline; `reiwand-app --check` fails otherwise.
 
+`Sublist` (`Sublist.qml`, rows in `SublistRow.qml`) is the list a row unfolds. With `choosable`
+its rows are chosen as covers are: Ctrl+click or Space, Shift for a range, Ctrl+A, Esc to leave. A
+chosen row has the round check badge before its thumbnail and a High night ground, and the
+`Selection` line above it ("N chosen" and what can be done with them) takes its `head`.
+
 Phone: `Setting`, `Group`, `Fold`, `Flip` and `Seam` in `Rows.kt`. Server `.rows > .row` with
 `.row-name`, `.row-value`, `.row-action`: the name, the state in words (`.status`), a detail after
 a "·", and the button that fixes it beside it. `.row.lit` or `:focus-within` lights it and every

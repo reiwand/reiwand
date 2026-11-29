@@ -1,7 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls as QQC2
-import QtQuick.Controls.impl
 import io.github.reiwand.app
 
 Column {
@@ -13,7 +11,11 @@ Column {
     property string otherText
     property string otherIcon
     property bool movable: false
+    property bool choosable: false
+    property var chosen: []
+    property int anchor: -1
     property int keep: -1
+    property alias head: top.data
     readonly property alias rows: repeater
     readonly property alias drag: drag
 
@@ -21,6 +23,33 @@ Column {
     signal added
     signal otherAdded
     signal reordered(int from, int to)
+    signal picked(var indexes)
+    signal chosenRemoved
+    signal unchosen
+    signal everything
+
+    function tap(index, modifiers) {
+        repeater.itemAt(index)?.forceActiveFocus(Qt.MouseFocusReason);
+        if (modifiers & Qt.ShiftModifier && anchor >= 0)
+            return picked(chosen.filter(at => at < Math.min(anchor, index) || at > Math.max(anchor, index)).concat(Array.from({
+                "length": Math.abs(index - anchor) + 1
+            }, (_, at) => Math.min(anchor, index) + at)));
+        anchor = index;
+        if (chosen.length > 0 || modifiers & (Qt.ControlModifier | Qt.ShiftModifier))
+            picked(chosen.includes(index) ? chosen.filter(at => at !== index) : chosen.concat([index]));
+    }
+
+    function step(index, by, modifiers) {
+        if (movable && modifiers & Qt.ControlModifier)
+            return move(index, index + by);
+        const next = index + by;
+        if (choosable && modifiers & Qt.ShiftModifier && next >= 0 && next < repeater.count) {
+            if (anchor < 0)
+                anchor = index;
+            return tap(next, Qt.ShiftModifier);
+        }
+        repeater.itemAt(index).nextItemInFocusChain(by > 0).forceActiveFocus(Qt.TabFocusReason);
+    }
 
     function move(from, to) {
         if (!movable || to < 0 || to >= repeater.count || to === from)
@@ -39,6 +68,13 @@ Column {
     bottomPadding: Look.e2
     Accessible.role: Accessible.List
 
+    Item {
+        id: top
+
+        width: sublist.width
+        height: Math.max(0, ...Array.from(children).filter(child => child.visible).map(child => child.y + child.height + Look.e2))
+    }
+
     SublistDrag {
         id: drag
 
@@ -52,126 +88,8 @@ Column {
 
         model: sublist.model
 
-        FocusScope {
-            id: item
-
-            required property var modelData
-            required property int index
-            readonly property bool lit: activeFocus
-            readonly property alias handle: handle
-
-            x: Look.rowSide
-            width: sublist.width - Look.rowSide
-            implicitHeight: Look.sublistHeight
-            activeFocusOnTab: true
-            Accessible.role: Accessible.ListItem
-            z: drag.held === index ? 1 : 0
-            Accessible.name: [modelData.name, modelData.where ?? "", modelData.problem ?? ""].filter(part => part !== "").join(", ")
-            Accessible.description: sublist.movable ? App.tr("Ctrl+Up and Ctrl+Down change its place") : ""
-            Keys.onUpPressed: event => sublist.movable && event.modifiers & Qt.ControlModifier ? sublist.move(index, index - 1) : nextItemInFocusChain(false).forceActiveFocus(Qt.TabFocusReason)
-            Keys.onDownPressed: event => sublist.movable && event.modifiers & Qt.ControlModifier ? sublist.move(index, index + 1) : nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
-            Keys.onDeletePressed: sublist.removeText !== "" && sublist.removed(index)
-            transform: Translate {
-                y: drag.held === item.index ? drag.lift : 0
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                topRightRadius: Look.radius
-                bottomRightRadius: Look.radius
-                color: item.lit ? Look.frost : "transparent"
-            }
-
-            Rectangle {
-                width: Look.line
-                height: parent.height
-                color: item.lit ? Look.frost : Look.nightLine
-            }
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: Look.e4
-                anchors.rightMargin: Look.rowEnd
-                spacing: Look.listGap
-
-                IconImage {
-                    id: handle
-
-                    visible: sublist.movable
-                    sourceSize.width: Look.icon
-                    sourceSize.height: Look.icon
-                    name: "handle-sort"
-                    color: item.lit ? Look.night : Look.mist
-
-                    DragHandler {
-                        target: null
-                        xAxis.enabled: false
-                        cursorShape: Qt.SizeVerCursor
-                        onActiveChanged: active ? drag.begin(item.index, centroid.scenePressPosition, item.height) : drag.end()
-                        onCentroidChanged: active && drag.follow(centroid.scenePosition)
-                    }
-                }
-
-                Photo {
-                    visible: item.modelData.picture !== undefined
-                    Layout.preferredWidth: Look.thumbnail
-                    Layout.preferredHeight: Look.thumbnail * 9 / 16
-                    corner: Look.radiusSmall
-                    source: item.modelData.picture ?? ""
-                    sourceSize.width: Look.thumbnail * 2
-                }
-
-                Text {
-                    Layout.maximumWidth: implicitWidth
-                    Layout.preferredWidth: implicitWidth
-                    elide: Text.ElideRight
-                    font.family: Look.textFont
-                    font.pixelSize: Look.tBody
-                    color: item.lit ? Look.night : Look.frost
-                    textFormat: Text.PlainText
-                    text: item.modelData.name
-                }
-
-                Text {
-                    visible: (item.modelData.where ?? "") !== ""
-                    font.family: Look.textFont
-                    font.pixelSize: Look.tFoot
-                    color: item.lit ? Look.night : Look.mist
-                    text: "· " + (item.modelData.where ?? "")
-                }
-
-                Text {
-                    visible: (item.modelData.problem ?? "") !== ""
-                    font.family: Look.textFont
-                    font.pixelSize: Look.tFoot
-                    color: Tone.of("coral", item.lit, Look.coral)
-                    text: "· " + (item.modelData.problem ?? "")
-                }
-
-                Item {
-                    Layout.fillWidth: true
-                }
-
-                QQC2.Button {
-                    id: remove
-
-                    visible: sublist.removeText !== ""
-                    flat: true
-                    focusPolicy: Qt.NoFocus
-                    text: sublist.removeText
-                    icon.name: "x"
-                    icon.color: item.lit ? Look.night : Look.mist
-                    Accessible.name: sublist.removeText + " " + item.modelData.name
-                    onClicked: sublist.removed(item.index)
-                    contentItem: IconLabel {
-                        spacing: Look.buttonGap
-                        icon: remove.icon
-                        text: remove.text
-                        font: remove.font
-                        color: item.lit ? Look.night : Look.frost
-                    }
-                }
-            }
+        SublistRow {
+            owner: sublist
         }
     }
 

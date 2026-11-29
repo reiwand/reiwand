@@ -6,6 +6,7 @@ RowLayout {
     id: selection
 
     property int count
+    property bool quietWhenNone: false
     default property alias actions: tail.data
     readonly property var widths: {
         const all = [];
@@ -36,6 +37,7 @@ RowLayout {
     Text {
         id: chosen
 
+        visible: selection.count > 0 || !selection.quietWhenNone
         rightPadding: Look.e2
         text: selection.count === 1 ? App.trc("covers", "1 chosen") : App.trc("covers", "%1 chosen", selection.count)
         font.family: Look.titleFont

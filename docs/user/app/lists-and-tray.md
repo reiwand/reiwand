@@ -20,9 +20,9 @@ The card says how many wallpapers it has, how often it changes and whether it is
 | Name | The name of the list. |
 | "Changes every" | 10 min, 30 min, 1 h, Every day or "Other…". |
 | Screen | The screen it runs on. |
-| "What it shows" | Its sources, up to 8, each with its weight (− and +), its share of the changes and how many wallpapers it has; ✕ removes one and ↑ moves it up. |
+| "What it shows" | Its sources, up to 8, each with its weight (− and +), its share of the changes and how many wallpapers it has; ✕ removes one and ↑ moves it up. The ✕ of "Chosen by hand" with wallpapers asks, attached to it, "Keep its wallpapers" (they come back if you add it again) or "Forget its N wallpapers". |
 | "Add" | Opens, attached to the button: "Provider…" (the photos of a provider, at random), "From my library…" (filters as chips, without writing anything), "Folder…" (and what arrives in it later) and "Chosen by hand". |
-| The wallpapers chosen by hand | Each with Remove and the handle for ordering, with "Add wallpapers…" and "Add a folder…". |
+| The wallpapers chosen by hand | Each with Remove and the handle for ordering, with "Add wallpapers…" and "Add a folder…". Above them, "Remove all". |
 
 A source shows all its wallpapers before repeating one, and the weight decides how many of the
 changes are its own: weights 3 and 1 give three of every four changes to the first. A source with
@@ -33,6 +33,19 @@ terminal with `reiwand-ctl playlist source`.
 At the top are "Changes in", "Pause the list" and "Stop".
 
 Ctrl+↑ and Ctrl+↓ move the chosen wallpaper.
+
+To remove several wallpapers chosen by hand at once:
+
+| To | Do |
+|----|----|
+| Choose one | Ctrl+click or Space |
+| Choose a range | Shift+click, or Shift with ↑ and ↓ |
+| Choose all | Ctrl+A or "Choose all" |
+| Remove the chosen | "Remove", Delete, or the Remove of a chosen row |
+| Leave | "Stop choosing" or Esc |
+
+Removing several, all of them, or "Chosen by hand" with its wallpapers is not asked first: the
+notice offers "Undo", which puts them back in their places.
 
 ### More
 

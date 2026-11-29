@@ -2,9 +2,13 @@ import QtQuick
 import io.github.reiwand.app
 
 Sublist {
+    id: list
+
     required property var editor
+    readonly property alias hand: hand
 
     movable: editor.manual
+    choosable: editor.manual && editor.items.length > 1
     removeText: editor.manual ? App.tr("Remove") : ""
     addText: editor.manual ? App.tr("Add wallpapers…") : ""
     otherText: editor.manual ? App.tr("Add a folder…") : ""
@@ -14,6 +18,17 @@ Sublist {
                 "picture": item.thumb ? "file://" + item.thumb : "",
                 "where": editor.shownNow.includes(item.uid) ? App.tr("on screen now") : ""
             }))
+    head: PlaylistHand {
+        id: hand
+
+        visible: list.choosable
+        editor: list.editor
+        list: list
+    }
+    onPicked: indexes => chosen = indexes
+    onEverything: chosen = editor.items.map((_, index) => index)
+    onUnchosen: chosen = []
+    onChosenRemoved: hand.removeChosen()
     onRemoved: index => editor.edit("RemoveEntries", [[index], [editor.items[index].uid]])
     onReordered: (from, to) => editor.edit("MoveItem", [from, to, editor.items[from].uid])
     onAdded: applicationWindow().showPage(0, {

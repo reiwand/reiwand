@@ -111,10 +111,12 @@ Rectangle {
         }
 
         QQC2.ToolButton {
+            id: drop
+
             visible: row.sources.list.length > 1
             icon.name: "x"
             Accessible.name: App.tr("Remove %1", row.sources.name(row.source))
-            onClicked: row.sources.editor.edit("RemoveSource", [row.index])
+            onClicked: row.sources.drop(row.index, drop)
         }
     }
 }

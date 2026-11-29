@@ -1,0 +1,88 @@
+import QtQuick
+import QtQuick.Controls as QQC2
+import io.github.reiwand.app
+
+Selection {
+    id: bar
+
+    required property var editor
+    required property var list
+    readonly property string name: editor.playlist.name ?? ""
+
+    function said(count) {
+        return count === 1 ? App.tr("One wallpaper was removed from “%1”.", name) : App.tr("%1 wallpapers were removed from “%2”.", count, name);
+    }
+
+    function told(count, undo) {
+        applicationWindow().showPassiveNotification(said(count), "long", App.tr("Undo"), undo);
+    }
+
+    function entries() {
+        const at = list.chosen.slice().sort((a, b) => a - b);
+        return [at, at.map(index => editor.items[index].uid)];
+    }
+
+    function removeChosen() {
+        const uid = editor.uid;
+        const picked = entries();
+        const at = picked[0];
+        const uids = picked[1];
+        editor.edit("RemoveEntries", [at, uids], () => bar.told(at.length, () => App.act("InsertEntries", [uid, at, uids], "Playlists1")));
+    }
+
+    function removeAll() {
+        const uid = editor.uid;
+        editor.edit("ClearEntries", [], reply => bar.told((reply[0] ?? []).length, () => App.act("AddItems", [uid, reply[0] ?? []], "Playlists1")));
+    }
+
+    x: Look.rowSide + Look.e4
+    width: list.width - x - Look.rowEnd
+    count: list.chosen.length
+    quietWhenNone: true
+
+    Text {
+        visible: bar.count === 0
+        text: App.tr("Ctrl+click, Shift or Space chooses several")
+        color: Look.mist
+        font.family: Look.textFont
+        font.pixelSize: Look.tFoot
+    }
+
+    QQC2.Button {
+        id: all
+
+        visible: bar.count === 0
+        flat: true
+        icon.name: "x"
+        text: App.tr("Remove all")
+        onClicked: bar.removeAll()
+    }
+
+    QQC2.Button {
+        id: remove
+
+        visible: bar.count > 0
+        icon.name: "x"
+        text: App.tr("Remove")
+        onClicked: bar.removeChosen()
+    }
+
+    QQC2.Button {
+        visible: bar.count > 0 && bar.count < bar.editor.items.length
+        flat: true
+        text: App.tr("Choose all")
+        onClicked: bar.list.everything()
+    }
+
+    QQC2.Button {
+        visible: bar.count > 0
+        flat: true
+        text: App.tr("Stop choosing")
+        onClicked: bar.list.unchosen()
+    }
+
+    PiecesKey {
+        visible: bar.count > 0
+        text: App.trc("key", "Esc")
+    }
+}

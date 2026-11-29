@@ -8,6 +8,9 @@ QtObject {
     property PlaylistSourcesCheck sources: PlaylistSourcesCheck {
         page: check.page
     }
+    property PlaylistHandCheck hand: PlaylistHandCheck {
+        page: check.page
+    }
 
     function must(ok, text) {
         if (!ok)
@@ -160,6 +163,7 @@ QtObject {
         sources.exercise();
         ordering();
         dragging();
+        hand.exercise();
         page.level = "more";
         must(page.route.length === 3, "the More level of a playlist has no route");
         const rules = (App.schema.rules ?? []).length - 1;

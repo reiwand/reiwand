@@ -60,6 +60,7 @@ FocusScope {
 
     function fill(list) {
         items = list;
+        editor.list.chosen = [];
         const missing = list.filter(item => !item.thumb).map(item => item.uid);
         if (missing.length > 0)
             App.query("RequestThumbnails", [missing, 256], "Library1", reply => editor && (editor.items = editor.items.map(item => item.thumb || !reply[0][item.uid] ? item : Object.assign({}, item, {
@@ -74,8 +75,8 @@ FocusScope {
             applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped.", was.name), "long", App.tr("Resume"), () => was.outputs.forEach(output => App.act("Start", [was.uid, output], "Playlists1")));
     }
 
-    function edit(member, args) {
-        App.act(member, [uid].concat(args), "Playlists1", null, error => {
+    function edit(member, args, done) {
+        App.act(member, [uid].concat(args), "Playlists1", done ?? null, error => {
             if (!editor || error.name !== App.conflict)
                 return;
             applicationWindow().showPassiveNotification(App.tr("The playlist changed meanwhile; it was reloaded."));

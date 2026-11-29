@@ -104,7 +104,11 @@ sources until it has wallpapers." "Add" (off at 8) opens a menu attached to the 
 (then the providers set up), "From my library…" (a panel with the shared FilterChips, Type, Tags and
 Only, and how many match; it adds or saves the search), "Folder…" (a folder chooser) and "Chosen by
 hand" (off when the list has one). Each change goes through `AddSource`, `SetSource`,
-`RemoveSource` and `MoveSource`. "Wallpapers" (named "Chosen by hand" with several sources) shows
+`RemoveSource` and `MoveSource`. The ✕ of a "Chosen by hand" source with wallpapers opens a menu
+attached to it, "Remove “Chosen by hand”": "Keep its wallpapers" (`RemoveSource`; they come back
+with the source) or "Forget its N wallpapers" (`ForgetSource`), whose notice offers "Undo"
+(`AddSource` with the same weight, `AddItems` with the uids it returned, `MoveSource` back to its
+place). "Wallpapers" (named "Chosen by hand" with several sources) shows
 only the hand-chosen entries and only when the list has that source.
 
 "Wallpapers" unfolds at the same level: each wallpaper brings its thumbnail, "on screen now" if it
@@ -115,6 +119,17 @@ chosen row keeps focus while moving. If the list changed meanwhile, the notice s
 again. A list with a search shows its wallpapers without handles or Remove. "Add a folder…" copies
 the wallpapers of the folder once; following it so that new files come in by themselves is in More,
 "Follow a folder…". Up to 500 wallpapers are shown.
+
+With two or more wallpapers chosen by hand, a `Selection` line sits above them. With nothing chosen
+it says "Ctrl+click, Shift or Space chooses several" and offers "Remove all" (`ClearEntries`, every
+entry, also past the 500 shown). Ctrl+click or Space chooses a row (a round check before its
+thumbnail and a High night ground), Shift+click or Shift+Up/Down chooses the range from the last
+row chosen, Ctrl+A chooses every row shown; while something is chosen a plain click toggles a row.
+The line then says "N chosen" with "Remove" (`RemoveEntries` with the positions and uids), "Choose
+all" and "Stop choosing" (Esc); Delete or the Remove of a chosen row removes the chosen ones. Nothing
+is confirmed: the notice ("N wallpapers were removed from “…”.") offers "Undo", which puts them back
+in their places (`InsertEntries`) or, after "Remove all", in their order (`AddItems`). The choice is
+dropped whenever the list is loaded again.
 
 More is built with rows: Search (empty is a manual list; with text it says how many wallpapers
 match), "Make manual" in a list with a search, "Follow a folder…" (these three only for a list of
