@@ -25,8 +25,6 @@ fn unreachable(e: &reiwand_format::Error) -> Option<&std::io::Error> {
     }
 }
 
-/// A repository that cannot be reached says which host and what the network answered, not only the
-/// HTTP library's "error sending request"; `after` says what was kept.
 fn offline(site: &str, e: &reiwand_format::Error, after: &str) -> Option<Error> {
     let io = unreachable(e).filter(|io| super::named::unreachable(io.kind()))?;
     let mut cause: &(dyn std::error::Error + 'static) = io.get_ref().map_or(io as _, |inner| inner as _);

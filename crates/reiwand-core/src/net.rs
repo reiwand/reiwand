@@ -21,8 +21,6 @@ pub struct Network {
     pub private: bool,
 }
 
-/// The daily check for a new version that the AppImage installs (`[updates]`; without the block the
-/// check is on). Private mode stops it as well.
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -33,7 +31,6 @@ pub struct Updates {
 pub const UPDATES: &str = "updates.auto";
 
 impl crate::Config {
-    /// Whether the daily check for a new version is on (private mode stops it apart from this).
     pub fn auto_updates(&self) -> bool {
         self.updates.as_ref().is_none_or(|u| u.auto)
     }

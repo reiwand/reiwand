@@ -108,7 +108,6 @@ pub fn reader(dir: &Path) -> impl Fn(&str) -> Result<Vec<u8>, String> + '_ {
     }
 }
 
-/// Decodes the videos of the scene in a folder for renders, at the second each of them is at.
 #[derive(Debug)]
 struct Decoder(std::path::PathBuf);
 
@@ -131,7 +130,6 @@ fn inside(path: &str) -> bool {
     std::path::Path::new(path).components().all(|c| matches!(c, std::path::Component::Normal(_)))
 }
 
-/// What renders of the scene in this folder decode its videos with.
 pub fn films(dir: &Path) -> std::sync::Arc<dyn reiwand_render::Films> {
     std::sync::Arc::new(Decoder(dir.to_owned()))
 }

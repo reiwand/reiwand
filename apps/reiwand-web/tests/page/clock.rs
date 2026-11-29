@@ -20,7 +20,6 @@ requestAnimationFrame(tick);
 console.log(`probe wall ${JSON.stringify([Date.now(), new Date().getTime(), performance.now()])}`);
 "#;
 
-/// Waits for the next frame of the page (`None` when none came by `until`), and for `Stepped` when asked.
 fn next(page: &mut Page, ring: &mut Option<std::fs::File>, until: Instant, stepped: bool) -> Option<Vec<u8>> {
     while Instant::now() < until {
         match page.link.recv::<FromWeb>(false) {
@@ -66,7 +65,6 @@ requestAnimationFrame(tick);
 console.log(`probe wall ${JSON.stringify([Boolean(gl)])}`);
 "#;
 
-/// Steps a page drawn without a render node and checks the colour it shows at each time.
 fn steps(script: &str, wanted: &[(f64, [i32; 3])]) -> Page {
     let dir = tempfile::tempdir().unwrap();
     let start = with(dir.path(), 9, &[("probe.js", script.as_bytes())]);

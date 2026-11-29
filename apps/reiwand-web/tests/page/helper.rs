@@ -94,8 +94,6 @@ impl Page {
             .unwrap_or_else(|| panic!("no {name}: {:?}", self.said))
     }
 
-    /// Waits until a message `name` from the page carries every field of `fields` with its value: the page may report
-    /// only what changed or all its values at once, as it loaded or not yet.
     pub fn wait_for(&mut self, name: &str, fields: &Value, seconds: u64) -> bool {
         let carries =
             |said: &Value| fields.as_object().is_some_and(|f| f.iter().all(|(k, v)| said.get(k) == Some(v)));
@@ -167,11 +165,7 @@ pub fn with(dir: &Path, port: u16, extra: &[(&str, &[u8])]) -> Start {
     }
 }
 
-/// The renderers of the helper: Chromium forks them from a zygote, so they are the zygote children (titled as a
-/// zygote or retitled as a renderer) whose parent is a zygote and that have no children.
 pub fn renderers(helper: u32) -> Vec<u32> {
-    // The engine retitles its processes when it has room, writing the title as one string, so the
-    // kind is looked for anywhere in the command line, not as a separate argument.
     let kind = |p: u32, kind: &[u8]| {
         std::fs::read(format!("/proc/{p}/cmdline")).is_ok_and(|c| c.windows(kind.len()).any(|w| w == kind))
     };

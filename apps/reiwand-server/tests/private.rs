@@ -67,7 +67,6 @@ async fn a_private_repository_answers_only_its_members() {
             assert_ne!(status(&server, path, who).await.0, StatusCode::UNAUTHORIZED, "{path}");
         }
     }
-    // A legal notice about the private repository tells a stranger nothing about its packages.
     for package in [DAWN, "org.example.none"] {
         let location = format!("https://reiwand.example/r/vault/packages/{package}");
         let fields = [

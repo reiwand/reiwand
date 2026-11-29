@@ -14,7 +14,6 @@ pub(super) fn up(a: f32, b: f32, t: f32, linear: bool) -> f32 {
     }
 }
 
-/// The fade of force `k` at the fraction `t` of a life, with the ramp its `window` asks for.
 pub(super) fn window(s: &Sim, k: usize, t: f32) -> f32 {
     let (w, linear) = (s.forces[4 * k + 3], s.remap[1] >> k & 1 == 1);
     up(w[0], w[1], t, linear) * (1.0 - up(w[2], w[3], t, linear))
@@ -29,8 +28,6 @@ pub(super) fn reach(r: f32, f: [f32; 4]) -> f32 {
     [1.0, r / (r * r).max(1.0), 1.0 / (r * r).max(1.0)][kind.min(2) as usize]
 }
 
-/// Frequency, scale, phase (in turns) and peak of one particle's oscillation: from one random number
-/// each, or with `shared` all from the first one (the phase then scaled by `frequency / 2π`).
 pub(super) fn draws(f: [f32; 4], g: [f32; 4], shared: bool, r: impl Fn(u32) -> f32) -> [f32; 4] {
     let u = r(0);
     let freq = lerp(f[0], f[1], u);

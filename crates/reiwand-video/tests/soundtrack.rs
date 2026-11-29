@@ -141,7 +141,6 @@ fn soundtracks_stay_near_the_speaker_and_pause_and_resume_promptly() {
     let (paused, frames) = last;
     let crept = position().saturating_sub(paused);
     assert!(crept < Duration::from_millis(20) && sound.playheads().0 == frames, "it kept playing: {crept:?}");
-    // A pause as long as a window covering the screen: the sound comes back at once, not that much later.
     std::thread::sleep(Duration::from_secs(2));
     let resumed = Instant::now();
     sound.set_playing(true);
@@ -182,7 +181,6 @@ fn a_streamed_sound_plays_without_a_gap_between_its_buffers() {
     sound.load(0, 0, Source::Stream(Arc::new(Disk(file))));
     sound.set(&[ON], 0.0);
     assert!(wait(|| run(&mut sound, 480)[479][0] != 0), "the stream never played");
-    // Paced faster than real time, as the sound card asks, so the decoder keeps ahead.
     let mut heard = Vec::new();
     for _ in 0..100 {
         heard.extend(run(&mut sound, 480));

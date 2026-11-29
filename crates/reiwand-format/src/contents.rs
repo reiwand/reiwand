@@ -29,7 +29,6 @@ pub(crate) fn binaries(entries: &[FileEntry], mut head: impl FnMut(&str) -> Resu
 
 pub(crate) const SOUND_EDGE: u64 = 1 << 20;
 
-/// The head and tail of a sound file and the size of the tag in front of its sound.
 pub(crate) type Ends = (Vec<u8>, Vec<u8>, u64);
 
 pub(crate) fn scripts(scene: &Scene, entries: &[FileEntry]) -> Result<()> {

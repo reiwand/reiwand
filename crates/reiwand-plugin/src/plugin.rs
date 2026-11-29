@@ -72,8 +72,6 @@ impl Plugin {
     }
 }
 
-/// The value a form's text stands for: a number, a yes or no, or the text itself; `null` when the
-/// text is none of what the setting takes, which `Setting::value` then refuses.
 pub fn parse(setting: &Setting, text: &str) -> Value {
     match setting.kind {
         Kind::Bool => text.parse::<bool>().map(Value::from).unwrap_or(Value::Null),

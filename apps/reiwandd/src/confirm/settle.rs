@@ -22,8 +22,6 @@ pub(crate) fn withdraw(scene: &str) {
     }
 }
 
-/// Whether the question goes quiet for a while: after anything but an allow. A question the desktop
-/// refused to show (too many notifications at once) waits too, instead of being asked again at once.
 fn rests(answer: &zbus::Result<Option<bool>>) -> bool {
     !matches!(answer, Ok(Some(true)))
 }

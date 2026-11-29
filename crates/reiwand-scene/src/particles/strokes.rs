@@ -33,14 +33,10 @@ pub enum StretchDepth {
     Segment,
 }
 
-/// Which point of a stretched sprite sits on its particle.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum StretchAnchor {
-    /// The front stays on the particle and the stroke trails behind (what a stretch without
-    /// `anchor` does).
     Tip,
-    /// The middle of the stroke sits on the particle, half ahead of it and half behind.
     Centre,
 }
 

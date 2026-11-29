@@ -6,9 +6,6 @@ use std::collections::HashMap;
 pub struct Measure {
     pub floors: HashMap<Panel, [f64; 2]>,
     pub fixed: HashMap<Panel, f64>,
-    /// The sides folded into rails: the node that holds exactly the panels of one takes
-    /// `rail_width` along the split of its `dir` (a side across a row, the foot down a column),
-    /// and the edge beside it does not move.
     #[serde(default)]
     pub rails: Vec<Rail>,
     #[serde(default)]
@@ -41,7 +38,6 @@ pub struct Edge {
 }
 
 impl Measure {
-    /// A side folded into a rail keeps its strip even when its panel has a fixed height.
     fn fixed(&self, node: &Node, dir: Dir) -> Option<f64> {
         let held: Vec<Panel> = node.groups().into_iter().flat_map(|(_, g)| g.panels.clone()).collect();
         let exactly = |rail: &Rail| {

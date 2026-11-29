@@ -37,7 +37,6 @@ fn sources(view: u32) -> Vec<(String, bool)> {
     scripts
 }
 
-/// The protections of every frame, applied to the frame itself and, at once, to each frame it inserts or reaches.
 fn frames(mask_gpu: bool) -> String {
     use reiwand_format::page::{FRAMES, MASK, WEBRTC};
     let mut protections = vec![WEBRTC.trim_end()];

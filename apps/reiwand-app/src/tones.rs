@@ -31,7 +31,6 @@ pub fn for_path(path: &str) -> String {
     json(&found.unwrap_or(fixed()))
 }
 
-/// The light set of the same picture (the editor's light theme): paper surfaces, ink text.
 pub fn light_for_path(path: &str) -> String {
     let found = if path.is_empty() { None } else { of_picture(Path::new(path)) };
     let mut set: serde_json::Value =

@@ -1,4 +1,3 @@
-/// The interfaces and their members as one text, gathered from the pages of docs/specs/dbus.
 pub const SPEC: &str = include_str!(concat!(env!("OUT_DIR"), "/dbus.md"));
 pub const BUS_NAME: &str = "io.github.reiwand.Daemon";
 pub const OBJECT_PATH: &str = "/io/github/reiwand/Daemon";

@@ -5,8 +5,6 @@ use reiwand_render::SceneAssets;
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 
-/// The package a bench reads: the file given, or a project folder built into a package that goes when dropped,
-/// as `scene render` takes folders too.
 pub(crate) struct Packaged(pub PathBuf, bool);
 
 impl Packaged {

@@ -178,6 +178,5 @@ pub struct SceneEditorRust {
     pub attached: (u32, u32),
     pub edge: u32,
     pub stream_failed: bool,
-    /// Streams replaced by a newer one, let go once the canvas shows the newer one.
     pub replaced: Vec<String>,
 }

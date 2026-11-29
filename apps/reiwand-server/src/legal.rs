@@ -139,7 +139,6 @@ async fn notice(State(app): St, auth: Option<Auth>, client: Client, Form(n): For
         n.location.split("/r/").nth(1).and_then(|r| r.split_once("/packages/")).map(|(r, _)| r.to_string());
     let repo = repo.ok_or_else(|| Problem::bad("location: the address of a package page of a repository"))?;
     let repo = crate::scope::resolve(&app, &repo)?.name.clone();
-    // A notice about a repository the sender may not read says nothing about its packages.
     crate::access::read(&app, &repo, auth.as_ref()).await?;
     let (receipt, reason) = (hex(&random::<8>()), if n.kind == "counter" { "counter" } else { "notice" });
     let shown = receipt.clone();

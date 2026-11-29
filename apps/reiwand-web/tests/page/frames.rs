@@ -4,7 +4,6 @@ use serde_json::{Value, json};
 
 const ISOLATION: Isolation = Isolation { network: false, devices: false, limits: false };
 
-/// What a window shows of the things the page must not have: `true` where it is still the engine's own.
 const LOOK: &str = "const native = (f) => typeof f === 'function' && String(f).includes('[native code]');\n\
     const look = (w) => ({ rtc: typeof w.RTCPeerConnection !== 'undefined', \
     devices: native(w.navigator.mediaDevices && w.navigator.mediaDevices.enumerateDevices), \

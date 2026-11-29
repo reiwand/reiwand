@@ -13,7 +13,6 @@ fn fall(f: Falloff) -> f32 {
 }
 
 pub(super) fn forces(sim: &mut Sim, s: &System, room: &Room, cx: &Context) {
-    // Bit k of the second remap word: force k's window ramps in a straight line.
     sim.remap[1] = 0;
     for (k, o) in s.forces.iter().take(MAX_FORCES2).enumerate() {
         if o.ramp == Some(super::Ramp::Linear) {

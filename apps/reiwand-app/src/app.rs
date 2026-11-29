@@ -55,8 +55,6 @@ pub fn start(uris: Vec<String>, page: Option<&str>) -> Option<ExitCode> {
     })
 }
 
-/// Gives the request to the window already open. When that one is quitting and cannot take it,
-/// this one waits for it to leave (up to 5 s) and opens in its place: `None` means it is now the app.
 async fn hand_off(conn: &Connection, uris: &[String], page: Option<&str>) -> Option<ExitCode> {
     let until = std::time::Instant::now() + std::time::Duration::from_secs(5);
     loop {

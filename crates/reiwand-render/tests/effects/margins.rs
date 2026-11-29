@@ -1,7 +1,5 @@
 use super::*;
 
-// Lifts the top edge of the layer by a quarter of its height, in layer coordinates, so it passes
-// above the layer's rectangle; the bottom edge stays.
 const LIFT: &str = "@vertex fn vs_lift(@builtin(vertex_index) i: u32) -> VertexOut {
     let uv = grid_uv(i);
     let moved = vec2<f32>(uv.x, uv.y - 0.25 * (1.0 - uv.y));
@@ -20,7 +18,6 @@ fn lifted(margin: Option<[f32; 4]>) -> Option<Shot> {
 
 #[test]
 fn a_margin_gives_the_effects_room_beyond_the_layer_and_keeps_the_layer_in_place() {
-    // The 32×16 layer sits in the middle of the 64×32 canvas: rows 8 to 23, columns 16 to 47.
     let Some(cut) = lifted(None) else { return };
     let roomy = lifted(Some([0.0, 8.0, 0.0, 0.0])).unwrap();
     let blue = |s: &Shot, x: u32, y: u32| s.at(x, y)[2] > 200;

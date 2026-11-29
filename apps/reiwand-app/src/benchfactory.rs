@@ -9,9 +9,6 @@ fn column(parts: Vec<(f64, Node)>) -> Node {
     split(Dir::Column, parts)
 }
 
-/// The tree a scene's layout comes with: only the panels its kind of work uses, as the design
-/// draws them; every other panel starts closed and Window opens it. The shares are those of a
-/// 1920 x 1008 workbench, in pixels.
 pub fn factory(kit: Kit) -> Node {
     use Panel::*;
     match kit {

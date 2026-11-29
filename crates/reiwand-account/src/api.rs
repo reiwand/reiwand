@@ -149,7 +149,6 @@ impl Api {
         self.put_file_counted(path, file, size, Arc::default()).await
     }
 
-    /// `put_file`, adding to `sent` each part of the file as it is handed to the connection.
     pub async fn put_file_counted(
         &self,
         path: &str,

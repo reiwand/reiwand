@@ -24,8 +24,6 @@ impl Daemon {
         self.apply(&base.uid, &output, fit, "")
     }
 
-    /// The base a preset package is applied through, and the preset's values for it, with the
-    /// files of the preset taken out into the cache as the chosen files of their settings.
     pub(crate) fn preset_package(&self, path: &Path) -> Result<(Item, Arc<Props>, Values)> {
         let mut package = crate::decode::open(path).map_err(|e| failed(format!("{e:#}")))?;
         let preset = package.preset()?;

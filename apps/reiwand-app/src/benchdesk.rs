@@ -6,7 +6,6 @@ use serde::{Deserialize, Serialize};
 #[path = "benchdeskown.rs"]
 mod own;
 
-/// The layout in use: one of the six the editor comes with, or one the author saved by its name.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Chosen {
@@ -14,8 +13,6 @@ pub enum Chosen {
     Own(String),
 }
 
-/// A layout the author saved: its name, the tree it was saved with (what "Reset" goes back to)
-/// and the tree as it is now.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Own {
@@ -24,7 +21,6 @@ pub struct Own {
     pub view: View,
 }
 
-/// Every layout of the editor and the one in use.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Desk {
@@ -39,7 +35,6 @@ impl Default for Desk {
     }
 }
 
-/// The trees a set of layouts comes with: a scene's (`factory`) or a package's (`full`).
 pub type Trees = fn(Kit) -> Node;
 
 impl Desk {
@@ -84,13 +79,11 @@ impl Desk {
         &self.view().root
     }
 
-    /// The tree the layout in use goes back to with "Reset this layout".
     #[cfg(test)]
     pub fn usual(&self) -> Node {
         self.usual_in(factory)
     }
 
-    /// The same, for a set of layouts that comes with `trees`.
     pub fn usual_in(&self, trees: Trees) -> Node {
         match &self.chosen {
             Chosen::Factory(kit) => trees(*kit),
@@ -117,8 +110,6 @@ impl Desk {
         Some(Desk { chosen, ..self.clone() })
     }
 
-    /// The layout under a key: Ctrl+1 to Ctrl+6 the six of the editor, Ctrl+7 to Ctrl+9 the first
-    /// three of the author's.
     pub fn keyed(&self, number: usize) -> Option<Chosen> {
         match number {
             1..=6 => Some(Chosen::Factory(KITS[number - 1])),
@@ -153,7 +144,6 @@ impl Desk {
         Desk { chosen, ..self.clone() }
     }
 
-    /// The first place that breaks a rule, as a path inside `content`, and the rule it breaks.
     pub fn fault(&self) -> Option<(String, String)> {
         for kit in KITS {
             let name = serde_json::to_value(kit).ok()?.as_str()?.to_owned();

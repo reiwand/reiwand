@@ -6,7 +6,6 @@ use std::path::{Path, PathBuf};
 const WEIGHTS: [&str; 3] = ["regular", "fill", "bold"];
 const THEME: &str = "[Icon Theme]\nName=reiwand\nComment=reiwand\nDirectories=scalable\n\n[scalable]\nSize=24\nMinSize=8\nMaxSize=512\nType=Scalable\n";
 
-// The tone of the dark theme: the last `"#rrggbb"` on the line of `property color {name}:`.
 fn tone(look: &str, name: &str) -> String {
     let key = format!("property color {name}: ");
     let at = look.find(&key).unwrap_or_else(|| panic!("Look.qml has no {name}"));

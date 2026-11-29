@@ -1,6 +1,3 @@
-//! Requests for covers against a library that answers late, fails and sends covers on its own,
-//! while searches replace the rows: in any order, the covers of the rows shown all arrive once the
-//! library is healthy again, without the shelf being moved.
 use super::summary;
 use crate::grid::Grid;
 use std::collections::{HashMap, VecDeque};
@@ -33,14 +30,12 @@ fn path(uid: &str) -> String {
 }
 
 impl Shelf {
-    /// What the app does when the rows shown change (`ItemModel::visible`).
     fn visible(&mut self) {
         if let Some(asked) = self.grid.request(self.shown.0, self.shown.1) {
             self.late.push_back(Late::Answer(asked));
         }
     }
 
-    /// The library answers: covers it has now, the others later as `Thumb` events; or it fails.
     fn answer(&mut self, asked: Vec<String>, dice: &mut Dice, healthy: bool) {
         let found = (healthy || dice.roll(4) != 0).then(|| {
             let (ready, later): (Vec<_>, Vec<_>) =
@@ -79,7 +74,6 @@ fn every_cover_of_the_rows_shown_arrives_whatever_the_order() {
             made: Vec::new(),
         };
         let uids: Vec<String> = (0..40).map(|i| format!("U{i:02}")).collect();
-        // A few searches typed and taken back ("s", "sd", "s"…): the same rows go and come back.
         let searches: Vec<Vec<String>> = (0..3)
             .map(|_| {
                 let from = dice.roll(20) as usize;

@@ -83,7 +83,6 @@ fn disk(data: &Path, full: Option<(String, u64, u64)>) -> Option<Disk> {
     let found = rustix::fs::statvfs(data).ok()?;
     let unit = found.f_frsize;
     let total = found.f_blocks * unit;
-    // Under test the row must not depend on how full the disk of the machine is.
     let free = if cfg!(test) { total / 2 } else { found.f_bavail * unit };
     Some(Disk { free, total, full })
 }

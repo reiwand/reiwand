@@ -82,7 +82,6 @@ pub fn send(message: &FromWeb) {
     }
 }
 
-/// Whether the message reached the daemon.
 pub fn say(link: &Link, message: &FromWeb, fds: &[std::os::fd::BorrowedFd<'_>]) -> bool {
     let sent = link.send(message, fds);
     if let Err(e) = &sent {

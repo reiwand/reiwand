@@ -10,13 +10,9 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 const CHECK: Duration = Duration::from_millis(250);
-/// How long an upload may hand nothing to the connection, and wait for the answer once all of it
-/// is sent, before the network counts as gone: the server answers a whole file within seconds.
 pub(super) const STALLED: (Duration, Duration) = (Duration::from_secs(60), Duration::from_secs(300));
 const GIVE_BACK: Duration = Duration::from_secs(10);
 
-/// Runs one request of an upload until it ends or `stop` is set (the job was cancelled), so Cancel
-/// stops it at once instead of after the request's own limit.
 pub(super) fn stoppable<T>(
     stop: Arc<AtomicBool>,
     work: impl Future<Output = reiwand_account::Result<T>>,
@@ -34,9 +30,6 @@ pub(super) fn stoppable<T>(
     })
 }
 
-/// Waits for the upload of `size` bytes counted in `sent`, telling `progress` how far it is, and
-/// fails when nothing moves for `limits.0` while sending, or `limits.1` once all is sent: a network
-/// that went silent keeps the connection open.
 pub(super) fn watched<T>(
     stop: Arc<AtomicBool>,
     progress: impl Fn(u64, u64),
@@ -65,7 +58,6 @@ pub(super) fn watched<T>(
     })
 }
 
-/// `watched` for a job: its Cancel and its progress.
 pub(super) fn sent_by<T>(
     ctl: &Ctl,
     size: u64,
@@ -75,8 +67,6 @@ pub(super) fn sent_by<T>(
     watched(ctl.flag(), |done, total| ctl.progress(done, total), (size, sent), STALLED, work)
 }
 
-/// The uploads this computer opened and could not give back (the server was unreachable), by the
-/// server's address, kept in `uploads-abandoned.json` of the daemon's data so a restart keeps them.
 type Abandoned = BTreeMap<String, BTreeSet<String>>;
 static FILE: Mutex<()> = Mutex::new(());
 
@@ -84,7 +74,6 @@ fn kept(file: &Path) -> Abandoned {
     reiwand_core::stored::read(file).ok().flatten().unwrap_or_default()
 }
 
-/// A file of another format, or damaged, is left as it is and not used, like the other data files.
 fn readable(file: &Path) -> bool {
     reiwand_core::stored::read::<Abandoned>(file)
         .inspect_err(|e| tracing::warn!("the abandoned uploads are not kept: {e}"))
@@ -114,13 +103,9 @@ fn give_back(api: &reiwand_account::Api, id: &str) -> bool {
     let path = format!("/api/v1/uploads/{id}");
     let gone =
         block_on(async { tokio::time::timeout(GIVE_BACK, api.slow(reqwest::Method::DELETE, &path)).await });
-    // a server that no longer has it (expired, finished elsewhere) is as good as given back
     matches!(gone, Ok(Ok(_))) || matches!(gone, Ok(Err(reiwand_account::Error::Server { status: 404, .. })))
 }
 
-/// Gives back the upload a failed or cancelled job had opened, so it holds neither one of the two
-/// open uploads the server allows nor its bytes of the quota. It runs aside so the job ends at once;
-/// without a network it is kept in `file` and tried again before the next upload to that server.
 pub(super) fn abandon(api: &reiwand_account::Api, id: &str, file: PathBuf) {
     let (api, id) = (api.clone(), id.to_owned());
     std::thread::spawn(move || {
@@ -132,7 +117,6 @@ pub(super) fn abandon(api: &reiwand_account::Api, id: &str, file: PathBuf) {
     });
 }
 
-/// Before a new upload: gives back the uploads abandoned on this server while it was unreachable.
 pub(super) fn retry_abandoned(api: &reiwand_account::Api, file: &Path) {
     let mine = kept(file).remove(&api.base).unwrap_or_default();
     for id in mine {

@@ -44,7 +44,6 @@ pub fn fires(doc: &Value, trigger: &str) -> Value {
     serde_json::json!({ "trigger": trigger, "timelines": timelines, "sounds": sounds })
 }
 
-/// Every trigger the timelines and sound layers of the scene start on, each with what it starts.
 pub fn cues(doc: &Value) -> Value {
     let timelines = doc["scene"]["timelines"].as_array().into_iter().flatten();
     let layers = crate::layers::walk(doc);

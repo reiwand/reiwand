@@ -17,8 +17,6 @@ impl Daemon {
     }
 }
 
-/// The stream of a preview shows a draft and stays silent until the draft asks to be heard; a screen
-/// that shows a draft keeps its sound.
 pub(crate) fn silent(output: &str, draft: Option<bool>) -> bool {
     output.starts_with("preview:") && draft == Some(false)
 }

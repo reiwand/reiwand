@@ -129,7 +129,6 @@ fn off(layer: &Value, canvas: [f64; 2]) -> bool {
 
 fn walk(list: &Value, base: &str, canvas: [f64; 2], out: &mut Vec<Problem>) {
     let layers = list.as_array().map(Vec::as_slice).unwrap_or_default();
-    // What lies below an earlier cover was already named by it, and the first name of a layer is the one kept.
     let mut from = 0;
     for (i, layer) in layers.iter().enumerate() {
         let at = format!("{base}/{i}");

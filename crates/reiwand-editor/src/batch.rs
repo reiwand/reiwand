@@ -73,8 +73,6 @@ impl Project {
                 }
             }
         }
-        // The manifest follows the whole batch at once: a sync per action read the whole scene
-        // each time, so a batch of n actions took about n^1.5.
         for _ in 0..2 {
             if failed.is_some() || self.history.done.len() == start {
                 break;
@@ -96,8 +94,6 @@ impl Project {
                     _ => break,
                 }
             }
-            // like Undo, scripts go back to the code their recorded version names, and the
-            // files the batch's actions created leave the folder
             crate::scripts::restore(&self.dir, &self.doc, &back);
             for made in listed(&self.dir).difference(&existed) {
                 drop(std::fs::remove_file(self.dir.join(made)));

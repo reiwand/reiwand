@@ -1,7 +1,3 @@
-//! Creating the renderer and starting video on different threads must never deadlock: the
-//! graphics driver and a codec plug-in take the dynamic loader's lock and the driver's own lock in
-//! opposite orders unless first-time loading is serialised (`reiwand_core::loader`).
-
 use reiwand_render::Renderer;
 use std::sync::mpsc;
 use std::time::{Duration, Instant};

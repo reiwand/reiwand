@@ -10,7 +10,6 @@ fn scene(layers: Value, timelines: Value) -> reiwand_scene::Scene {
     reiwand_scene::Scene::load(&crate::gpu::whole(&doc.to_string()), &Default::default()).unwrap()
 }
 
-/// A video one second long: red in its first half, blue in its second.
 #[derive(Debug)]
 struct Halves;
 

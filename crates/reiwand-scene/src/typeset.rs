@@ -15,7 +15,6 @@ pub struct Layout {
     pub backing: Option<(Color, [f32; 2], f32)>,
     pub spacing: f32,
     pub reach: f32,
-    /// Each glyph advance (and kerning) cut to whole pixels of the layer (`TextLayer::advances` `whole`).
     pub whole: bool,
 }
 
@@ -67,8 +66,6 @@ pub struct TextLayer {
     pub advances: Option<Advances>,
 }
 
-/// How far the pen moves after each glyph: `exact` (absent, the font's advance) or `whole` (cut down to whole
-/// pixels of the layer, kerning cut toward zero).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Advances {

@@ -21,7 +21,6 @@ fn the_inspector_follows_the_schema() {
     assert_eq!(field("opacity").range, json!([0, 1]));
     assert_eq!((field("blend").widget.as_str(), field("blend").options.len()), ("enum", 34));
     assert_eq!((field("position").widget.as_str(), field("position").unit.as_str()), ("vec2", "px"));
-    // A row of numbers not set yet starts from as many zeros as it holds.
     assert_eq!((field("margin").widget.as_str(), &field("margin").sample), ("numbers", &json!([0, 0, 0, 0])));
     assert_eq!(field("fill").widget, "color");
     assert_eq!(field("shape").widget, "variant");

@@ -1,10 +1,7 @@
 use super::{Chosen, Desk, Own};
 use crate::tr::tr;
 
-/// The layouts the author saves by a name: saving, renaming and removing one.
 impl Desk {
-    /// Why `name` cannot name a layout of the author (`except` is the one being renamed), if it
-    /// cannot.
     pub fn name_fault(&self, name: &str, except: Option<usize>) -> Option<String> {
         if name.trim().is_empty() {
             return Some(tr("a layout has a name"));

@@ -45,8 +45,6 @@ pub fn edge(root: &Node, panel: Panel, side: Side) -> Option<Node> {
     border(root, panel, side)
 }
 
-/// Opens a closed panel again in the place `usual` (the tree its layout resets to) gives it, or the
-/// place of the Scene layout when `usual` has it closed too.
 pub fn reopen(root: &Node, usual: &Node, panel: Panel) -> Option<Node> {
     if root.path_of(panel).is_some() {
         return None;

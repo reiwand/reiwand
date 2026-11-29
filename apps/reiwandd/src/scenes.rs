@@ -40,8 +40,6 @@ pub struct ScenePack {
     pub calm: bool,
     pub probe: Option<([f32; 2], [f32; 2])>,
     pub shift: bool,
-    /// For a preview at a chosen time of day: seconds to add to the wall clock so the scene sees
-    /// that hour when it starts, then runs on from it.
     pub wall_shift: Option<f64>,
 }
 

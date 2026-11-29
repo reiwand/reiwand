@@ -66,8 +66,6 @@ pub(super) fn problems_changed(
     old: &std::collections::BTreeMap<String, OutputStatus>,
     names: &[String],
 ) -> bool {
-    // an output that appears or goes away without problems changes none: a library card that starts its preview
-    // must not make the library load again
     let problems = |all: &std::collections::BTreeMap<String, OutputStatus>, n: &String| {
         all.get(n).map(|s| s.problems.clone()).unwrap_or_default()
     };

@@ -51,8 +51,6 @@ fn secret(manifest: &Manifest) -> Value {
     secret.map_or(Value::Null, |s| json!({"name": s.label, "required": s.required, "hosts": s.hosts}))
 }
 
-/// The kinds of source the installed plugins add, described like the phone's own kinds, with the
-/// plugin's title and the label of each setting.
 pub(super) fn kinds() -> Vec<Value> {
     let Ok(root) = root() else { return Vec::new() };
     let found = Installed::all(&root).into_iter().filter_map(|(_, opened)| opened.ok());
@@ -131,8 +129,6 @@ fn read(path: &str) -> Result<Bundle, Error> {
     Ok(bundle)
 }
 
-/// What the consent shows before a plugin is installed: the plugin, what changes against the
-/// installed version, and the token that installing must give back.
 pub(super) fn inspect(path: &str) -> Result<Value, Error> {
     let bundle = read(path)?;
     let m = &bundle.manifest;

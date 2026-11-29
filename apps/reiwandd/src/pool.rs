@@ -27,7 +27,6 @@ struct Worker {
 
 impl Worker {
     fn spawn() -> std::io::Result<Worker> {
-        // Under `cargo test` this is the test runner, which knows no `--worker`: retry later.
         if cfg!(test) {
             return Err(std::io::Error::other("the decoder does not run inside tests"));
         }

@@ -1,5 +1,3 @@
-//! Whether the canvas held at second 0 shows nothing yet: every layer that would draw is a particle system that
-//! starts empty (no prewarm), so the paused preview is the bare background until the scene plays.
 use crate::layers::walk;
 use serde_json::Value;
 

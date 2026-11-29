@@ -1,7 +1,6 @@
 use crate::oklab::{lab, rgb};
 use crate::tone::{Palette, Rgb};
 
-/// The ink of a light set: the text tone where a dark set has Frost.
 pub const INK: Rgb = Rgb::hex(0x1c1a17);
 
 fn hue(tone: Rgb) -> (f64, f64) {
@@ -9,8 +8,6 @@ fn hue(tone: Rgb) -> (f64, f64) {
     (a.hypot(b), b.atan2(a))
 }
 
-/// The light set of a dark one: the same hues, as paper (the surfaces), soft ink (secondary text)
-/// and a darker accent, every text tone at 4.5:1 or more on every surface.
 pub fn paper(dark: &Palette) -> Palette {
     let (_, ground) = hue(dark.night);
     let (glow, accent) = hue(dark.moon);

@@ -28,8 +28,6 @@ pub struct LockShow {
     #[cfg_attr(feature = "schema", schemars(with = "serde_json::Value"))]
     #[serde(with = "crate::explicit::empty")]
     pub playlist: Option<String>,
-    /// Only for one screen: `true` shows its desktop even while every lock screen has a choice.
-    /// Absent, the screen follows the choice for every screen, as before.
     #[cfg_attr(feature = "schema", schemars(with = "serde_json::Value", extend("x-null" = true, "x-block" = true)))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::explicit::block")]
     pub desktop: Option<bool>,

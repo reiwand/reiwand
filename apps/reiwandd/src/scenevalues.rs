@@ -93,8 +93,6 @@ impl Daemon {
         Ok(())
     }
 
-    /// Changes the settings of a package on an output; during a preset's turn in a playlist, the
-    /// change is made to that turn's values.
     pub fn store_values(&self, output: &str, props: &Props, change: impl FnOnce(&mut Stored)) -> Result<()> {
         let turn = self.state().preset_turn(output).is_some_and(|(id, _)| *id == props.id);
         if !turn {
@@ -106,7 +104,6 @@ impl Daemon {
         Ok(())
     }
 
-    /// Writes the settings of a package on an output into the configuration.
     pub fn write_values(&self, output: &str, props: &Props, change: impl FnOnce(&mut Stored)) -> Result<()> {
         self.update_config(|c| {
             let own = c.outputs.get(output).is_some_and(|o| o.scenes.contains_key(&props.id));

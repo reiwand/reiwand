@@ -46,8 +46,6 @@ impl zbus::DBusError for Error {
     fn create_reply(&self, call: &Header<'_>) -> zbus::Result<Message> {
         let (name, message) = self.parts();
         let name = if name.is_empty() { "org.freedesktop.DBus.Error.Failed".into() } else { name };
-        // A D-Bus string may not hold NUL: the bus would drop the daemon for sending one (a text
-        // of a broken file can carry it), so it is shown as its picture instead.
         Message::error(call, name).build(&(message.replace('\0', "\u{2400}"),))
     }
 

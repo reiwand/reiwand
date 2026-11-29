@@ -1,7 +1,5 @@
 use super::qml_files;
 
-/// The buttons of a QML file that show an icon and carry no name: no `text`, `Accessible.name` or
-/// `action` among their own properties. A screen reader would read them as "button".
 fn unnamed(text: &str) -> Vec<usize> {
     let lines: Vec<&str> = text.lines().collect();
     let depth = |line: &str| line.len() - line.trim_start().len();

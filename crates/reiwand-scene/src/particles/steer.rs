@@ -28,13 +28,10 @@ pub enum Base {
     Floor,
 }
 
-/// How an oscillation draws its frequency, scale and phase for each particle.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum OscillateRandom {
-    /// One random number each (what an oscillation without `random` does).
     Separate,
-    /// One random number for the three, so a faster particle also swings wider and later.
     Shared,
 }
 

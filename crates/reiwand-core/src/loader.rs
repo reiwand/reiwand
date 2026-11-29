@@ -1,11 +1,3 @@
-//! Serialises the first-time loading of foreign graphics and media libraries.
-//!
-//! The graphics driver takes its own dispatch lock and then asks the dynamic loader for its lock
-//! (it opens another library); a media codec plug-in is opened while the loader holds its lock and
-//! then asks for the graphics lock. Two threads doing one each can wait for each other for ever.
-//! Every one-time path that may open such a library runs inside [`serialised`], so the two orders
-//! never interleave. The lock is taken on one-time paths only, never per frame.
-
 use std::cell::Cell;
 use std::sync::{Mutex, PoisonError};
 
@@ -23,7 +15,6 @@ impl Drop for Leave {
     }
 }
 
-/// Runs `work` while holding the process-wide loader lock. Calls nested on one thread are fine.
 pub fn serialised<T>(work: impl FnOnce() -> T) -> T {
     let nested = DEPTH.with(|d| d.replace(d.get() + 1)) > 0;
     let _leave = Leave;

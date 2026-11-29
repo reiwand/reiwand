@@ -2,9 +2,6 @@ use crate::{init, make};
 use gstreamer as gst;
 use gstreamer::prelude::*;
 
-/// Opens the plug-ins of hardware codecs now, under the loader lock held by `init`, instead of
-/// lazily on whichever thread first needs one: they ask the graphics driver for its lock when
-/// opened, which must never happen while another thread holds that lock and wants the loader's.
 pub(crate) fn preload_hardware() {
     let registry = gst::Registry::get();
     let hardware = |feature: &gst::PluginFeature| {
@@ -17,8 +14,6 @@ pub(crate) fn preload_hardware() {
     }
 }
 
-/// Creates one element of each kind a first video needs, as opening a file does (tests of the
-/// start-up order use it; it returns how many the machine has).
 #[doc(hidden)]
 pub fn create_first_elements() -> usize {
     let made = ["playbin", "decodebin", "matroskademux", "qtdemux", "videoconvert"]

@@ -123,7 +123,6 @@ impl Scene {
     }
 
     pub fn from_json(text: &str) -> Result<Scene, SceneError> {
-        // A text editor may write a byte order mark first, which JSON does not have.
         let value: Json = serde_json::from_str(text.trim_start_matches('\u{feff}'))?;
         match value.get("schema").and_then(Json::as_str) {
             Some(SCHEMA) | None => {}

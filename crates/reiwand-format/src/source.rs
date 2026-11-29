@@ -75,7 +75,6 @@ fn facts_of(source: &Path, manifest: &Manifest) -> Result<Facts> {
         }
         _ => None,
     };
-    // The message of the scene starts with "invalid scene" itself: the reason is what follows.
     let invalid = |e: reiwand_scene::SceneError| Error::Invalid {
         field: "scene".into(),
         reason: match e {
@@ -164,7 +163,6 @@ pub fn fill(source: impl AsRef<Path>) -> Result<Vec<String>> {
     features.extend(added.iter().cloned());
     features.sort();
     let json = manifest.to_json()? + "\n";
-    // The author's manifest stays whole, old or new, if the write is stopped midway.
     crate::store::place(&source.join(MANIFEST), false, |file| Ok(file.write_all(json.as_bytes())?))?;
     Ok(added)
 }

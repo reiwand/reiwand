@@ -4,7 +4,6 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::task::{Context, Poll};
 use tokio::io::{AsyncRead, ReadBuf};
 
-/// A reader that adds what it reads to `sent`, so whoever waits on an upload sees it move, or stall.
 pub(crate) struct Counted<R> {
     pub inner: R,
     pub sent: Arc<AtomicU64>,

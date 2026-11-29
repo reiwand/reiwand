@@ -159,7 +159,6 @@ impl Project {
         if ops.is_empty() || cancels(&self.doc, &ops, dir) {
             return Ok(Vec::new());
         }
-        // in a batch the manifest follows once at its end (batch.rs); each action only completes
         let batching = self.history.batching;
         let before = if batching { Default::default() } else { detected(&self.doc, dir) };
         let mut done = self.history.record(&mut self.doc, label, ops, at, gesture)?;

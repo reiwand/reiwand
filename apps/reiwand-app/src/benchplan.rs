@@ -1,8 +1,6 @@
 use crate::bench::{Dir, Node, Panel};
 use serde::Serialize;
 
-/// One group of a layout drawn in its blueprint: a box in whole pixels of the drawing, and whether
-/// it holds the canvas (drawn filled).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 pub struct Plan {
     pub x: i32,
@@ -12,10 +10,6 @@ pub struct Plan {
     pub canvas: bool,
 }
 
-/// The blueprint of a layout: the boxes of its groups in a drawing of `width` x `height` pixels,
-/// from the shares of the tree alone (no floors), so the same tree always gives the same drawing.
-/// Each box is cut on whole pixels from the running sum of the shares, so the boxes tile the
-/// drawing with no gap and no overlap, and a group never gets less than one pixel each way.
 pub fn blueprint(root: &Node, width: i32, height: i32) -> Vec<Plan> {
     let mut found = Vec::new();
     draw(root, 0, 0, width.max(1), height.max(1), &mut found);

@@ -9,7 +9,6 @@ use std::thread::JoinHandle;
 
 const STREAM: &str = "Stream/Output/Audio";
 
-/// The property every sound stream of this process carries, and its value.
 pub type Owner = (&'static str, &'static str);
 
 pub struct Others {
@@ -37,9 +36,6 @@ impl Seen {
     }
 }
 
-/// Whether a PipeWire node is a sound another application plays: a playback stream that neither
-/// carries this process's own mark (`owner`, a property and its value) nor comes from a process `ours`
-/// claims. Streams made through PipeWire itself carry no process id, so the mark is what tells ours.
 fn theirs<'a>(value: impl Fn(&str) -> Option<&'a str>, ours: &dyn Fn(u32) -> bool, owner: Owner) -> bool {
     let pid = value("application.process.id").and_then(|p| p.parse().ok());
     value("media.class") == Some(STREAM) && value(owner.0) != Some(owner.1) && !pid.is_some_and(ours)
@@ -100,8 +96,6 @@ fn run(
     let _listener = registry
         .add_listener_local()
         .global(move |global| {
-            // The registry only carries a few properties of a node (its class, not the mark or the
-            // process id): which node is whose is read from the node's own info below.
             let class = global.props.and_then(|p| p.get("media.class"));
             if global.type_ != ObjectType::Node || class != Some(STREAM) {
                 return;
@@ -112,7 +106,6 @@ fn run(
             let listener = node
                 .add_listener_local()
                 .info(move |info| {
-                    // Only an info that says its properties changed carries them.
                     if let Some(props) =
                         info.props().filter(|_| info.change_mask().contains(NodeChangeMask::PROPS))
                     {

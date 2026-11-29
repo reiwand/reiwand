@@ -86,7 +86,6 @@ fn allowed(c: &Connection, user: i64, per_day: i64) -> Res<i64> {
     {
         return Err(Problem::busy(3600));
     }
-    // An upload still being received or checked counts as open, and its bytes as used.
     let open = "SELECT COUNT(*) FROM uploads WHERE user_id = ?1 AND state IN ('open', 'received')";
     if count(open, params![user])? >= 2 {
         return Err(Problem::conflict("too_many_uploads", "finish or cancel an open upload first"));

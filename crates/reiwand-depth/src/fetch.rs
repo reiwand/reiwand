@@ -26,11 +26,8 @@ fn hex(hash: Sha256) -> String {
     hash.finalize().iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// Slowest speed a download may keep, so a stalled one ends; it resumes next time.
 const SLOWEST: u64 = 32 << 10;
 
-/// Time for a whole request: a minute plus the rest of the file at the slowest speed. One fixed
-/// minute cut every model larger than a minute of the line's speed.
 pub(crate) fn patience(rest: u64) -> Duration {
     Duration::from_secs(60 + rest / SLOWEST)
 }

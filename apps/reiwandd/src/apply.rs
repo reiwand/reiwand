@@ -166,7 +166,6 @@ impl Daemon {
             .filter(|o| output.is_empty() || **o == output)
             .cloned()
             .collect();
-        // a preview (a library card) keeps no record of use: the library did not change, so it announces nothing
         if shown.is_empty() {
             return Ok(());
         }

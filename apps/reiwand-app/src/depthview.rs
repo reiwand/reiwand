@@ -62,7 +62,6 @@ impl DepthMaps {
     }
 }
 
-/// The depth block of the edit, or `null` for a picture without one, which uses the defaults.
 fn parsed(text: &str) -> Result<Depth, String> {
     let block: Option<Depth> =
         serde_json::from_str(text).map_err(|e| format!("the depth settings cannot be read: {e}"))?;

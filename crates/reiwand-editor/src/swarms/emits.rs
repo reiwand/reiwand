@@ -50,7 +50,6 @@ pub(super) fn window(doc: &Value, sys: &str, index: usize, window: Option<[f64; 
     Ok(put(doc, &format!("{at}/window"), window.map(|w| json!(w))))
 }
 
-/// `linear` or `smooth` writes how the force's window fades; none removes the field (smooth).
 pub(super) fn ramp(doc: &Value, sys: &str, index: usize, ramp: Option<&str>) -> Result<Vec<Op>> {
     let at = format!("{sys}/forces/{index}");
     ensure!(doc.pointer(&at).is_some(), said("editor.no_force", "the system has no force %1", &[&index]));

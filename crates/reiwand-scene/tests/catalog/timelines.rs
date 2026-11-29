@@ -53,7 +53,6 @@ fn timelines_count_frames_wrap_and_seeds_start_fresh() {
 
 #[test]
 fn the_scene_reference_lists_every_described_effect_and_parameter() {
-    // The section is a page of its own since the scene reference was split into pages.
     let section = include_str!("../../../../docs/specs/scene/effects-newer-effects-and-parame.md");
     for d in NEWER.split_whitespace().skip(3).filter_map(descriptor) {
         let row = section

@@ -52,7 +52,6 @@ pub struct Layer {
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub attach: Option<Attach>,
     pub depth_test: bool,
-    /// Room around the layer for its effects, in layer pixels: `[left, top, right, bottom]`.
     #[schemars(extend("x-unit" = "px", "x-range" = [0, 4096]))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
