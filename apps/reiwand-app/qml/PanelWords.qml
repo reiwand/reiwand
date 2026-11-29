@@ -1,7 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// the title and text of a SmallPanel; unpadded panels (menus) inset them like the options under them
 Column {
     id: words
 

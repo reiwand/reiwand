@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// How it will look sets the cover next to another one at rest and offers Record 6 s; the Screens
-// panel maps the thumbnail onto each chosen screen, two for two side by side.
 QtObject {
     required property var page
 

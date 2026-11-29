@@ -38,7 +38,6 @@ QtObject {
         dropping();
     }
 
-    // Many files dropped at once: one step, the sounds stop at the scene's limit, the rest is told.
     function dropping() {
         const calls = [];
         const host = {
@@ -60,7 +59,6 @@ QtObject {
                 "layers": true
             });
         drop.take(["/d/a.ogg", "/d/b.ogg", "/d/c.ogg", "/d/one.png", "/d/two.png", "/d/note.txt"]);
-        // The page given to the drop is a copy of the host, so its notice is read back from the drop.
         const notice = drop.page.notice ?? "";
         drop.destroy();
         const added = calls[0]?.[1] ?? [];

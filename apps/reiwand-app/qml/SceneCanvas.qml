@@ -40,7 +40,6 @@ ColumnLayout {
     }
 
     spacing: 0
-    // While the window is being resized the stream is asked for once the size rests, not at every step.
     onShownChanged: App.checking || settle.restart()
 
     Timer {
@@ -141,7 +140,6 @@ ColumnLayout {
                 visible: canvas.stream === null
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
-                // Over the scene's own background, light in either theme.
                 color: "white"
                 style: Text.Outline
                 styleColor: "black"

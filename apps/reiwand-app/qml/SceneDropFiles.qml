@@ -14,9 +14,7 @@ DropArea {
             "sound": ["ogg", "opus", "flac", "wav", "mp3"]
         })
 
-    // The sound layers a scene plays at most (MAX_SOUNDS of the scene format).
     readonly property int soundsAtMost: 8
-    // What the editor imports besides the kinds above (asset_kind of the editor).
     readonly property var others: ["hdr", "exr", "ttf", "otf", "ttc", "otc", "woff2", "cube"]
 
     function kindOf(file) {
@@ -24,8 +22,6 @@ DropArea {
         return Object.keys(kinds).find(kind => kinds[kind].includes(ext)) ?? "";
     }
 
-    // Many files dropped at once are one change, undone in one go, and the sounds stop where the
-    // scene stops playing them; the notice says how many were left out.
     function take(files) {
         let room = soundsAtMost - (page.view.layers ?? []).filter(layer => layer.type === "sound").length;
         let left = 0, foreign = 0;
@@ -51,7 +47,6 @@ DropArea {
         const one = action => page.run(Object.keys(action)[0], Object.values(action)[0]);
         if (actions.length > 1)
             page.run("steps", actions);
-        // A file the editor refuses undoes the whole step: then the others go in one by one.
         if (actions.length === 1 || actions.length > 1 && page.editor.error !== "")
             actions.forEach(one);
         const told = [];

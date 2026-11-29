@@ -92,7 +92,6 @@ ColumnLayout {
             wrapMode: TextEdit.NoWrap
             font.family: "monospace"
             selectByMouse: true
-            // Ctrl+S saves this file (the Code panel's Save), not the scene, while the text has focus.
             Keys.onShortcutOverride: event => event.accepted = event.matches(StandardKey.Save)
         }
     }

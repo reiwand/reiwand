@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// Under the canvas, an effect the preview leaves out is said, with the reason the desktop gives for
-// its screens, and nothing shows while the preview draws every effect.
 QtObject {
     required property var page
 
@@ -21,7 +19,6 @@ QtObject {
         if (strip.visible)
             fail("the strip shows with nothing left out");
         strip.lines = ["the effect haze was left out: it is too slow for this graphics card"];
-        // The same words as the screens of the desktop: in English the line as the daemon says it.
         const said = Qt.createComponent("LeftOut.qml").createObject(strip, {
             "daemon": App
         }).text(strip.lines[0]);

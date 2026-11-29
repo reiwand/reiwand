@@ -10,7 +10,6 @@ ColumnLayout {
     required property var page
     readonly property var problems: page.view.problems ?? []
     readonly property string output: page.editor.output
-    // A script of the preview that stopped with an error is a problem too, first in the list.
     property string scriptError: SceneScriptFault.of(page)
     readonly property int count: problems.length + (scriptError !== "" ? 1 : 0)
     readonly property real wanted: Kirigami.Units.gridUnit * (count ? 7 : 1.6)

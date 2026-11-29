@@ -2,8 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// One layout in the top bar of the editor: its blueprint and its name; the layout in use is lit and
-// carries the accent mark. A click (or Ctrl and its number) changes the workbench to it.
 QQC2.ToolButton {
     id: word
 

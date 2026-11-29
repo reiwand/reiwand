@@ -4,8 +4,6 @@ import QtQuick.Controls as QQC2
 import QtQuick.Controls.impl
 import io.github.reiwand.app
 
-// One effect of a layer's stack: a row of the workbench's density with its name and, on the right,
-// what happens to it on the device the preview is seen as (left out, frozen or lighter).
 QQC2.ItemDelegate {
     id: row
 

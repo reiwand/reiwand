@@ -14,8 +14,6 @@ QQC2.ToolButton {
     text: App.tr("Curve editor")
     display: QQC2.AbstractButton.IconOnly
     enabled: sources.length > 0
-    // With the Curves panel on the workbench the button brings it into view; without it, the curve
-    // editor opens as a dialog.
     onClicked: {
         const layout = page.layout;
         if (layout?.groupOf("curves")) {

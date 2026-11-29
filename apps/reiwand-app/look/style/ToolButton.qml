@@ -11,7 +11,6 @@ T.ToolButton {
 
     z: visualFocus ? 1 : 0
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding)
-    // In the editor's denser measures every tool button is exactly as high, with text or without.
     implicitHeight: Look.desk ? Look.toolHeight : Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding)
     padding: (Look.toolHeight - Look.icon) / 2
     leftPadding: display === T.AbstractButton.IconOnly ? padding : 10

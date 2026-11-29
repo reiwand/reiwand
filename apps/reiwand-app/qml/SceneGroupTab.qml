@@ -3,8 +3,6 @@ import QtQuick.Controls as QQC2
 import QtQuick.Controls.impl
 import io.github.reiwand.app
 
-// A tab of a workbench group: the panel's icon and name, dragged to another place, with its menu
-// on the menu key, Shift+F10 or a right click, and the accent mark when its group has the keyboard.
 QQC2.TabButton {
     id: tab
 
@@ -36,7 +34,6 @@ QQC2.TabButton {
         return event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier) !== 0);
     }
 
-    // The tab claims its menu keys before the window-wide ones of a panel (Layers) can take them.
     Keys.onShortcutOverride: event => event.accepted = menuKey(event)
     Keys.onPressed: event => {
         if (menuKey(event)) {

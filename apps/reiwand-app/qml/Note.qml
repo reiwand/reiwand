@@ -27,8 +27,6 @@ Row {
         color: Tone.of(note.tone, note.lit, note.lit ? Look.night : Look.mist)
     }
 
-    // Wrapping, the words take the width the note is given: in whole pixels, so that on a
-    // fractional scale the width the row reports back stays the one it got.
     Text {
         anchors.verticalCenter: parent.verticalCenter
         width: note.wraps ? Math.floor(note.width - (note.icon !== "" ? Look.noteIcon + note.spacing : 0)) : note.fitWidth > 0 ? Math.min(implicitWidth, note.fitWidth - (mark.visible ? mark.width + note.spacing : 0)) : implicitWidth

@@ -66,7 +66,6 @@ ColumnLayout {
             icon.name: modelData.icon
             text: modelData.text
             highlighted: section.tool.open && section.tool.way === modelData.way
-            // The name ends before the note on the right, elided if the panel is narrow.
             rightPadding: note.implicitWidth + Look.e3 * 2
             focusPolicy: Qt.StrongFocus
             Accessible.name: text + ", " + note.text

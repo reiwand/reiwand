@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The "⋯" of the curve editor's row in a narrow panel: the tools that left the row.
 QQC2.ToolButton {
     id: more
 

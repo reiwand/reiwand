@@ -27,7 +27,6 @@ QtObject {
         if (problems.wanted <= 0)
             throw new Error("problems: the panel asks for no room");
         problems.destroy();
-        // A script that stopped with an error is a problem of its own, with its line, and counts.
         const failed = Qt.createComponent("SceneProblems.qml").createObject(page, {
                 "page": page,
                 "scriptError": "scripts/orbits.js:24:5 the layer moon does not exist"

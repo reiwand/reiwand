@@ -17,7 +17,6 @@ Row {
     readonly property alias adder: adder
     readonly property alias toggle: toggle
 
-    // Down from any control of the bar goes back to the wallpapers, as the bar of keys says.
     readonly property bool focused: [filter, search, link, off, toggle].some(item => item.activeFocus)
 
     signal flipped

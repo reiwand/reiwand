@@ -1,20 +1,15 @@
 import QtQuick
 import io.github.reiwand.app
 
-// How the sides of the workbench fold into rails: which nodes are sides, what each takes at least,
-// the strip a folded side becomes and where its panel unfolds.
 QtObject {
     required property var view
 
-    // What a side takes at least the way it folds: its widest panel across a row, a foot bar down a
-    // column. Only fixed floors count, so folding a side never makes it unfold again.
     function floorOf(side) {
         if (side.dir !== "row")
             return view.layout.footFloor;
         return Math.max(0, ...side.panels.map(unit => view.layout.measure.floors[unit]?.[0] ?? 0));
     }
 
-    // The nodes beside the canvas at every level of the tree, with the way they fold and their side.
     function sides(tree) {
         const out = [];
         for (let node = tree; node.split; ) {

@@ -83,7 +83,6 @@ SmallPanel {
                         }
                     }
 
-                    // A heading names the entries under it; it cannot be chosen.
                     Component {
                         id: head
 

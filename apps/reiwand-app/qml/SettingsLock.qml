@@ -12,8 +12,6 @@ FocusScope {
         return own && !own.desktop && own.playlist === null ? 1 : 0;
     }
 
-    // first: what follows (the desktop, or every screen); a single screen under a choice for every
-    // screen can also keep its desktop
     function words(own, first, desktop) {
         return [first].concat(desktop ? [App.tr("Like the desktop")] : [], picked(own) ? [own.name] : [], page.playlists.map(list => list.name));
     }

@@ -1,9 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// Each of the six layouts: it builds with every panel once (in a group or closed) and the canvas
-// alone above its floor; each panel it holds moves to each side its menu offers and back; one panel
-// goes to a window of its own and returns; and what is changed is saved and read back the same.
 QtObject {
     id: check
 

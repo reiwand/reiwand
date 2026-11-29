@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// Types a word on the shelf of All, adds a letter that leaves few or no results and deletes it
-// again: the covers of the word must come back without moving the shelf.
 Timer {
     id: check
 

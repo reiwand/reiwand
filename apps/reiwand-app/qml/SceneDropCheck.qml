@@ -67,7 +67,6 @@ QtObject {
 
     function closing(layout) {
         const count = layout.groups.length;
-        // A layout keeps closed the panels its work does not use; the others close and come back.
         const shut = layout.closed.slice();
         const open = layout.units.filter(unit => !shut.includes(unit));
         for (const unit of open) {

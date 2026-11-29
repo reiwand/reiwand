@@ -3,9 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The Texts and languages panel: the base language and every text of the package that is shown to
-// people (title, description, notes of the version, the package's own strings), each with its
-// translations.
 Rectangle {
     id: texts
 

@@ -41,7 +41,6 @@ PlasmoidItem {
         }
     }
 
-    // A `flatpak update` runs on its own (Discover, a timer): look again now and then.
     Timer {
         interval: 15 * 60 * 1000
         running: true

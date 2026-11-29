@@ -27,7 +27,6 @@ QtObject {
         return read;
     }
 
-    // A file with one broken layout: the others are kept, the notice names it, and it is written again.
     function mended(file, text, said) {
         App.writeText(file, text);
         const read = made();

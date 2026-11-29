@@ -34,11 +34,9 @@ QtObject {
         if (code.shader.line !== 2 || code.shader.report.ok)
             throw new Error("shaders: the error is not on its line: " + JSON.stringify(code.shader.report));
         code.shader.area.text = code.shader.area.text + "\n";
-        // Ctrl+S in the Code panel is the file's Save: the text claims it before the scene's shortcut.
         code.shader.area.forceActiveFocus();
         if (!App.backend.claims(Qt.Key_S, Qt.ControlModifier))
             throw new Error("code: Ctrl+S in the Code panel goes to the scene's Save, not the file's");
-        // The same on the list of files and on the panel itself, before the text ever had the keyboard.
         const inside = item => Array.from(item.children).reduce((found, one) => found ?? (one.objectName === "codeFiles" ? one : inside(one)), null);
         for (const item of [inside(code), code]) {
             item.forceActiveFocus();

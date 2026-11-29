@@ -13,9 +13,6 @@ QtObject {
     property bool hasApp: true
     readonly property Faults faults: Faults {
     }
-    // The version of the tray Plasma loaded, and whether the service runs another one: after an
-    // update the tray keeps its old code until Plasma starts again. A build of one's own
-    // ("-local") is not compared. "Later" hides the notice until Plasma starts again.
     property string loaded: ""
     property bool later: false
     readonly property bool stale: {
@@ -23,8 +20,6 @@ QtObject {
         const mine = loaded.split("+")[0];
         return running !== "" && mine !== "" && !running.endsWith("-local") && running !== mine;
     }
-    // The Flatpak version installed on the host (empty without one): after `flatpak update` the
-    // service and this tray both run the old one, so only this tells a newer one is ready.
     property string installed: ""
     property var probe: null
     readonly property Restart restarter: Restart {
@@ -64,7 +59,6 @@ QtObject {
         restarter.begin();
     }
 
-    // Plasma starts again with its user service, which loads the new tray.
     function restartPlasma() {
         send({
             "service": "org.freedesktop.systemd1",

@@ -3,22 +3,17 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The status bar under the workbench: whether the scene is saved, its problems, how the preview is
-// seen, the canvas size with the layout in use and, on the right, the keys of the focused panel.
 Rectangle {
     id: status
 
     required property var page
     readonly property var area: page.docks
     readonly property int problems: SceneScriptFault.count(page)
-    // A package that is not a scene has no canvas: its kind stands in for the canvas size.
     readonly property var size: area.stage?.canvas.size ?? null
     readonly property string focused: area.focusUnit
     readonly property var keys: keysOf(focused, area.curves?.shown ?? "keys")
     readonly property alias tones: tones
 
-    // Curves has its point keys only while it shows keyframes; over life, falloff and smoothing it
-    // has the keys of any panel.
     function keysOf(unit, curvesShow) {
         const tab = [["Tab", App.tr("next control")]];
         const own = {
@@ -35,15 +30,12 @@ Rectangle {
     implicitHeight: DeskLook.status
     color: Look.night
 
-    // The whole editor, a scene's or a package's, is drawn at the workbench's density while it is
-    // in view; publishing, drawn over it, keeps the app's sizes.
     Binding {
         target: Look
         property: "desk"
         value: status.page.visible && !(status.page.builder?.shown ?? false)
     }
 
-    // Controls and labels with no size of their own follow the editor's density too.
     Binding {
         when: Look.desk && status.Window.window !== null
         target: status.Window.window

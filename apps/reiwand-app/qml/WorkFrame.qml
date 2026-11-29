@@ -72,7 +72,6 @@ Item {
             Loader {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                // The page's own bar takes the room that is left and gives up words in it.
                 Layout.preferredWidth: 0
                 Layout.minimumWidth: 0
                 active: frame.own

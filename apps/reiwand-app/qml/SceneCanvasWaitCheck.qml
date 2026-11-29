@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// A canvas whose stream never gives a picture connects to it again, then asks for a new stream; a
-// stream that gives pictures is left alone. A stream the service made again is followed to its new node.
 QtObject {
     required property var page
 

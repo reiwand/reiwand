@@ -33,7 +33,6 @@ Item {
     Accessible.role: Accessible.Separator
     Accessible.name: App.tr("Panel edge")
     Accessible.description: App.tr("Drag or use the arrow keys to resize, with Shift ten times as far; double click to return to the default size")
-    // An arrow moves the edge a little; with Shift, ten times as far.
     Keys.onLeftPressed: event => across ? event.accepted = false : nudge(-step(event))
     Keys.onRightPressed: event => across ? event.accepted = false : nudge(step(event))
     Keys.onUpPressed: event => across ? nudge(-step(event)) : event.accepted = false

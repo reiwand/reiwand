@@ -2,7 +2,6 @@ pragma Singleton
 import QtQuick
 import io.github.reiwand.app
 
-// The names and icons of the editor workbench: its panels and the layouts it comes with.
 QtObject {
     function icon(unit) {
         return {

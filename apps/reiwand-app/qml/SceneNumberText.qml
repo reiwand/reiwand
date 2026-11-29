@@ -2,8 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// A number in a narrow field: at rest it shows from its first digit, never the tail of a long
-// number scrolled into view; when it does not fit, the whole value is in the tooltip.
 QQC2.TextField {
     id: box
 

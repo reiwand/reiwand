@@ -4,9 +4,6 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
-// Under the canvas, the effects the preview leaves out and why, as the screens of the desktop say
-// them: an effect too slow for this graphics card at the size of the canvas is not drawn, and the
-// canvas would show the scene without it with no word.
 Rectangle {
     id: strip
 

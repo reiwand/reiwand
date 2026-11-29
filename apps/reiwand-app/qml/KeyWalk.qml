@@ -67,8 +67,6 @@ QtObject {
         return String(item).replace(/\(0x[0-9a-f]+/, "(") + (item.text ? " “" + item.text + "”" : "");
     }
 
-    // A list, or an editable choice whose text field takes the keyboard, counts as reached through
-    // what is inside it.
     function check(name) {
         where = name;
         const seen = tabs();

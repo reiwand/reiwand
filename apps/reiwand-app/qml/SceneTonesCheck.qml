@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The editor's tones: the light theme puts ink on paper and swaps the deep tones, and turning it
-// off gives the dark set back.
 QtObject {
     required property var page
 

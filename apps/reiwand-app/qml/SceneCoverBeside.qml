@@ -3,9 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// Another cover at rest, beside the package's own in How it will look, to see it as it will sit in
-// a list: the thumbnail of one of the scenes that come with the app, dimmed as covers not chosen
-// are.
 ColumnLayout {
     id: beside
 

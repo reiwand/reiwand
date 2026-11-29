@@ -6,7 +6,6 @@ import io.github.reiwand.app
 FocusScope {
     id: cards
 
-    // lower cards and tighter gaps, for when the full stack does not fit (natural is its full height)
     property bool compact: false
     property real natural: 0
     property var groups: [{

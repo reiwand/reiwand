@@ -49,8 +49,6 @@ QtObject {
             };
     }
 
-    // In "All my projects" the projects open and have actions only from their grid; the search
-    // field and Back lead down to it.
     readonly property var hints: page.all && !page.every.grid.activeFocus ? [{
             "keys": ["down"],
             "text": App.tr("See your projects")

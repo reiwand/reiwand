@@ -84,7 +84,6 @@ ColumnLayout {
                     QQC2.ToolButton {
                         icon.name: "cursor-click"
                         text: App.tr("Test the pointer")
-                        // Like Capture, only its icon on a narrow canvas.
                         display: bar.width < Look.smallPanel * 2 ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
                         checkable: true
                         checked: bar.canvas.testing

@@ -3,9 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The lanes of the timeline that hold no keys: each sound layer with the waveform of its sounds,
-// one after the other from where it starts, and the events of every timeline as marks at their
-// second. A click on a mark takes the playhead there.
 ColumnLayout {
     id: lanes
 

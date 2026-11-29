@@ -2,11 +2,8 @@ pragma Singleton
 import QtQuick
 import io.github.reiwand.app
 
-// Measures of the editor workbench frame: its top bar, tab strips and status bar, denser than
-// the rest of the app (rows of 28 to 30 px and 13.5 px type).
 QtObject {
     readonly property color stripTone: Look.light ? Qt.darker(Look.night, 1.06) : Qt.darker(Look.night, 1.8)
-    // Around the canvas the editor stays neutral, whatever the tones of the scene.
     readonly property color ground: Look.light ? "#e4e4e2" : "#0f1012"
     readonly property int top: 44
     readonly property int status: 28

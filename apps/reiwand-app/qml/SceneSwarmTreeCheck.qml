@@ -1,9 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The bar of the Particles panel: "+ Module" adds a part to the system in hand and opens it in the
-// Inspector, "+ System" adds a system and opens it, and the panel lists the layers that draw the
-// system.
 QtObject {
     required property var page
 

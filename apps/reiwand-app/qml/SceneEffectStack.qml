@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The effects of a layer, in their order: pick one to see its values, add one from the catalog.
-// The Effects panel and the inspector's Effects section both draw it.
 ColumnLayout {
     id: stack
 

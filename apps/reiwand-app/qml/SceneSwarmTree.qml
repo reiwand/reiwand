@@ -3,11 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The Particles panel: the scene's particle systems, as the systems list has them (make, copy,
-// rename, remove), and under the system in hand its parts in order (its settings, each emitter,
-// how particles start, each force, each collider, the look, the control points and the child
-// systems), then the layers that draw it. Choosing a part or a layer shows it in the Inspector, as
-// choosing a layer does.
 QQC2.ScrollView {
     id: tree
 
@@ -20,7 +15,6 @@ QQC2.ScrollView {
         page.view;
         return system ? JSON.parse(page.editor.value(SceneSwarmKnobs.pointer(system, "")) || "null") ?? {} : {};
     }
-    // [label, pointer under the system, depth]
     readonly property var parts: {
         if (!system)
             return [];
@@ -43,7 +37,6 @@ QQC2.ScrollView {
         listed("children", App.tr("Child systems"), (item, at) => App.tr("%1. %2", at + 1, String(item.system ?? item.id ?? App.tr("Child"))));
         return out;
     }
-    // The particle layers that draw the system in hand.
     readonly property var users: {
         page.view;
         return system ? (page.view.layers ?? []).filter(item => item.type === "particles" && JSON.parse(page.editor.value(item.pointer + "/system") || "null") === system) : [];
@@ -57,7 +50,6 @@ QQC2.ScrollView {
 
         SceneSwarmTreeBar {
             Layout.fillWidth: true
-            // The panel sets the width of the bar, never the bar that of the panel.
             Layout.preferredWidth: 0
             page: tree.page
             tree: tree

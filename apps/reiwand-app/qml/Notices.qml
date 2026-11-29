@@ -65,7 +65,6 @@ Column {
         visible: notices.refusing
         anchors.right: parent.right
         width: Math.min(notices.width, implicitWidth)
-        // the first line only: a failed plugin sync carries its stack, whole under the source's Details
         text: notices.refusal.split("\n")[0]
         tone: "coral"
         onClosed: notices.waved = notices.refusal

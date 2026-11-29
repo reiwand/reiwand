@@ -13,7 +13,6 @@ Rectangle {
     readonly property var units: held?.panels ?? []
     readonly property string current: held?.shown ?? ""
     readonly property bool bare: units.includes("canvas")
-    // A folded side: icons on a strip; the one unfolded is drawn over the workbench on its own.
     readonly property bool rail: held?.rail === true
     readonly property alias body: body
     readonly property real strip: DeskLook.strip + Look.line
@@ -29,8 +28,6 @@ Rectangle {
         return Array.from(tabs.children).find(item => item.modelData === unit)?.menu ?? null;
     }
 
-    // The tabs that do not fit on the strip go to its "⋯" menu, in their order; the tab shown
-    // always keeps its place on the strip.
     function measure() {
         const widths = units.map((unit, at) => [unit, row.itemAt(at)?.implicitWidth ?? 0]);
         let room = tabs.width - (widths.find(pair => pair[0] === current)?.[1] ?? 0);
@@ -86,12 +83,12 @@ Rectangle {
     border.color: Look.nightLine
 
     Flow {
-        readonly property bool flat: ["top", "bottom"].includes(group.held?.side) // icons in a row
+        readonly property bool flat: ["top", "bottom"].includes(group.held?.side)
         visible: group.rail
-        readonly property real knob: DeskLook.strip + Look.e1 - 2 * Look.ringRoom // rings fit the clip
+        readonly property real knob: DeskLook.strip + Look.e1 - 2 * Look.ringRoom
         flow: flat ? Flow.LeftToRight : Flow.TopToBottom
         x: flat ? Look.ringRoom : (parent.width - knob) / 2
-        y: Look.ringRoom // a flat rail made taller keeps its icons at the top
+        y: Look.ringRoom
         width: flat ? parent.width - 2 * Look.ringRoom : knob
         height: flat ? knob : parent.height - 2 * Look.ringRoom
         spacing: Look.e1

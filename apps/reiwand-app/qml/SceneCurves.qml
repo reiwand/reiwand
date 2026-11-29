@@ -3,9 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The Curves panel: the curve editor of the line in view in the Timeline and, for what is chosen, the
-// curves along the life of its particles, the light of a lamp against the distance or the smoothing of
-// the chosen link (a bound field), the same control as in the Inspector.
 Rectangle {
     id: curves
 
@@ -39,7 +36,6 @@ Rectangle {
 
     color: Look.night
     clip: true
-    // Choosing a particle system, a lamp or a link shows its curves; Keys is a click away.
     onSystemChanged: mode = system ? "life" : mode
     onLampChanged: mode = lamp ? "falloff" : mode
     onLinkPointerChanged: mode = linkPointer ? "smooth" : mode

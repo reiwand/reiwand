@@ -31,7 +31,6 @@ Rectangle {
             page: stage.page
         }
 
-        // The time of the canvas, at its foot, while the Timeline panel is out of view.
         SceneCanvasTime {
             Layout.fillWidth: true
             visible: !(stage.page.layout?.isShown("timeline") ?? true)

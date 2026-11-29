@@ -22,8 +22,6 @@ Kirigami.PromptDialog {
         field.forceActiveFocus();
     }
 
-    // What is typed or pasted becomes an id: lower case, without accents, spaces and dashes as _,
-    // other signs left out, at most 32.
     function cleaned(text) {
         const plain = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
         return plain.replace(/[\s-]+/g, "_").replace(/[^a-z0-9_]/g, "").slice(0, 32);

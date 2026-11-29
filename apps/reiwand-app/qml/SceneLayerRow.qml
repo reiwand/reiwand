@@ -4,9 +4,6 @@ import QtQuick.Controls as QQC2
 import QtQuick.Controls.impl
 import io.github.reiwand.app
 
-// One layer in the list of layers: a row of the workbench's density with the handle to drag it, its
-// thumbnail (the picture of an image layer, the icon of its kind otherwise), its name, what it is
-// and the buttons that hide and lock it (and show it alone, while that is on or the row is in use).
 QQC2.ItemDelegate {
     id: row
 
@@ -166,8 +163,6 @@ QQC2.ItemDelegate {
                 required property var modelData
                 required property int index
                 readonly property bool on: modelData[2] === true
-                // Solo keeps its place while it is out of sight, so the eyes and locks of every
-                // row stay in one column.
                 readonly property bool shown: index < 2 || on || row.hovered || row.ListView.isCurrentItem
 
                 implicitWidth: DeskLook.rowButton

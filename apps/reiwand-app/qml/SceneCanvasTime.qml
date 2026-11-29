@@ -3,15 +3,11 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The time of the canvas while the Timeline panel is out of view: live or paused at the playhead,
-// the clock, the playhead, a restart, a new seed, a capture, the time of day the canvas sees and
-// the canvas clock menu.
 Rectangle {
     id: time
 
     required property var page
     readonly property real length: page.view.length ?? 10
-    // A narrow canvas keeps the buttons as icons and drops the time of day, so the row stays inside.
     readonly property bool narrow: width < Look.e8 * 13
 
     function seek(at, playing) {

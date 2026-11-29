@@ -3,10 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// A panel or a whole group detached into a window of its own: the same panels, as tabs when there
-// are several, with "Return to the workbench". Closing the window returns them too; its size is
-// kept for the next time the same panels are detached, also after the app is closed. On Wayland
-// the desktop chooses where it appears.
 Window {
     id: window
 
@@ -19,7 +15,6 @@ Window {
 
     property bool leaving: false
 
-    // The panels leave the window before it closes, so they are not destroyed with it.
     function back() {
         if (leaving)
             return;
@@ -28,8 +23,6 @@ Window {
         area.layout.view.attachAll(unit, [width, height]);
     }
 
-    // A window that a screen change left off every screen (a screen removed or made smaller) comes
-    // back, whole, on the screen of the editor.
     function keepOn() {
         const meets = one => Math.min(x + width, one.virtualX + one.width) - Math.max(x, one.virtualX) >= Look.e7 && Math.min(y + height, one.virtualY + one.height) - Math.max(y, one.virtualY) >= Look.e7;
         const screens = Array.from(Qt.application.screens);
@@ -51,7 +44,6 @@ Window {
     onWidthChanged: keep.restart()
     onHeightChanged: keep.restart()
 
-    // The size is kept a moment after it settles, so closing the app with the window open keeps it.
     Timer {
         id: keep
 

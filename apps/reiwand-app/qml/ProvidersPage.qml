@@ -177,8 +177,6 @@ Kirigami.Page {
         filer: dialogs.filer
     }
 
-    // the opaque page background belongs to the inner steps (add, details, more options), like Settings;
-    // the list, even without sources, shows the wallpaper like every other page of the menu
     Binding {
         target: page.background
         property: "visible"

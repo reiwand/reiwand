@@ -86,7 +86,6 @@ QtObject {
             throw new Error("hearing: the made-up pointer left the screen");
     }
 
-    // The Curves panel shows the smoothing of the chosen link and changes it; with no link it is as before.
     function curvesShow(pointer) {
         const curves = Qt.createComponent("SceneCurves.qml").createObject(page, {
                 "page": page,

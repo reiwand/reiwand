@@ -4,9 +4,6 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
-// Names a layout of the author: a new one made from the workbench as it is ("Save as new
-// layout…"), or one already saved ("Rename…"). The name is refused, with its reason, when it is
-// empty, starts or ends with a space or is taken by another of the author's layouts.
 Kirigami.PromptDialog {
     id: dialog
 

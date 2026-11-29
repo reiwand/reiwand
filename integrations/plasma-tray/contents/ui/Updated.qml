@@ -2,9 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import "../look"
 
-// After an update the tray keeps running the code Plasma loaded when it started: this says so, once,
-// and offers to start Plasma again so the new tray loads. With the Flatpak, after `flatpak update`
-// the service runs the old version too: it offers one restart that also refreshes Plasma's copies.
 ColumnLayout {
     id: updated
 

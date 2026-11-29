@@ -2,9 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The recent projects above, the ways to start below. When the room under the recent projects is
-// shorter than one row of tiles (a small or scaled screen), both share one scroll that ends over the
-// footer and follows the row in use, so starting a new one stays in reach.
 Item {
     id: scroll
 
@@ -19,13 +16,11 @@ Item {
             return;
         const row = page.focused;
         const low = Math.max(-flick.topMargin, flick.contentHeight + flick.bottomMargin - flick.height);
-        // The first row of the band shows with its tabs; a later one from its own heading.
         const first = row === rows.scene || row === rows.learn;
         const top = !row || row === recent.row ? 0 : first ? rows.y : row.parent.mapToItem(flick.contentItem, 0, 0).y;
         flick.contentY = Math.min(low, top - flick.topMargin);
     }
 
-    // Any item that takes the keyboard inside the scroll (a tab, a button) is brought into view.
     function reveal(item) {
         let inside = item;
         while (inside && inside !== flick.contentItem)

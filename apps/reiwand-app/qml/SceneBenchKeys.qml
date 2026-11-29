@@ -1,10 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The keys of the workbench: F6 and Shift+F6 take the keyboard to the next or previous group (in
-// the order of the tree, left to right and top to bottom, folded rails included), Ctrl+Tab and Ctrl+Shift+Tab to the next
-// or previous tab of the group that has it, F11 enlarges its panel, and Esc folds a panel
-// unfolded from the rail.
 Item {
     id: keys
 
@@ -12,8 +8,6 @@ Item {
     readonly property var layout: area.layout
     readonly property var view: layout.view
 
-    // The groups in the order of the tree; a side folded into a rail is one stop, in the place of
-    // its groups, which unfolds its first panel, and leaving it folds it again.
     function groupAt(step) {
         const list = [];
         let over = null;
@@ -30,13 +24,11 @@ Item {
         const rank = item => placed.findIndex(group => group.panels.some(unit => item.units.includes(unit)));
         list.sort((a, b) => rank(a) - rank(b));
         let here = list.findIndex(item => item.focused);
-        // From the menus the keyboard goes on from the panel that had it before.
         if (here < 0 && area.lastUnit)
             here = list.findIndex(item => item.units.includes(area.lastUnit));
         if (here < 0 && over?.focused)
             here = list.findIndex(item => item.rail && item.units.includes(over.current));
         const next = list[(here < 0 ? (step > 0 ? 0 : list.length - 1) : (here + step + list.length) % list.length)];
-        // The keyboard leaves an unfolded panel before it folds back, or it would follow its items.
         if (!next.rail) {
             enter(next, next.current);
             return view.unfold("");
@@ -47,8 +39,6 @@ Item {
         Qt.callLater(() => area.groupItem(unit) && enter(area.groupItem(unit), unit));
     }
 
-    // The keyboard goes into the panel shown, where the keys of the status bar work: its list, else
-    // the area that takes the keys, else its first control; the tab only when the panel has none.
     function enter(group, unit) {
         let first = null;
         const walk = (node, wanted) => {
@@ -107,7 +97,6 @@ Item {
     Shortcut {
         sequence: "F11"
         enabled: keys.area.visible
-        // The panel that had the keyboard last when none has it now (a tab just changed, the menus).
         onActivated: keys.view.maximise(keys.view.maximised || keys.area.focusUnit || (keys.layout.groupOf(keys.area.lastUnit) ? keys.area.lastUnit : ""))
     }
 

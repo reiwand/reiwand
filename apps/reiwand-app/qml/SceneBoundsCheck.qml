@@ -27,14 +27,12 @@ QtObject {
         return String(item).split("(")[0].replace(/_QMLTYPE_\d+$/, "");
     }
 
-    // Visible items of the page, outside the workbench, that draw over it.
     function strays() {
         const area = page.docks;
         const whole = box(area, page);
         return Array.from(page.children).concat(Array.from(page.contentItem.children)).filter(item => item !== area && item !== page.contentItem && !page.born.includes(item) && item.visible && item.opacity > 0 && meets(box(item, page), whole)).map(name);
     }
 
-    // Visible items of a panel laid out past the body of its group, unless an item between them clips.
     function spills(item, body, found) {
         for (const child of Array.from(item.children)) {
             if (!child.visible || child.opacity === 0)
@@ -50,8 +48,6 @@ QtObject {
 
     function groups(area, walk) {
         const found = [];
-        // A rail draws icons only; the panel it unfolds is a group of its own. Each group is drawn by
-        // the item of the same place, which a lookup by panel could miss while a side is folded.
         for (let at = 0; at < area.layout.groups.length; at++) {
             const group = area.layout.groups[at], item = area.groups.itemAt(at);
             if (group.rail)
@@ -70,7 +66,6 @@ QtObject {
         return found;
     }
 
-    // Run once the window has drawn a frame, so every layout has placed its items.
     function settled() {
         const spilt = groups(page.docks, true);
         if (spilt.length > 0)

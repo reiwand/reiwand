@@ -74,8 +74,6 @@ QtObject {
         }
     }
 
-    // The time row at the foot of the canvas: live or paused, a new seed for the preview only, a
-    // capture and the time the canvas sees.
     function timeRow() {
         const row = made("SceneCanvasTime.qml", {}, Look.sideRight * 3);
         const before = SceneLook.seed;

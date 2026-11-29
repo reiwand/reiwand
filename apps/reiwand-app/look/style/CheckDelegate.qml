@@ -6,7 +6,6 @@ import io.github.reiwand.app
 T.CheckDelegate {
     id: control
 
-    // Its focus ring is drawn over the neighbours that touch it.
     z: visualFocus ? 1 : 0
     readonly property bool lit: checkState !== Qt.Unchecked
 

@@ -4,17 +4,13 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
-// The curve editor: the curves of the keyed values part by part, with handles, several keys at
-// once, copy and paste. The same piece draws the Curves panel and the curve editor dialog.
 ColumnLayout {
     id: graph
 
     required property var page
-    // Whether the curves follow the scene as it changes, and whether the keys of the editor work.
     property bool live: visible
     property bool keyed: live
     property bool explained: true
-    // A narrow editor keeps few tools on its row (the Curves panel in a small group).
     readonly property bool compact: width < Look.smallPanel * 2
     property var sources: []
     property real now: 0

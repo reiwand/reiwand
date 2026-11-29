@@ -2,8 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
-// A check box whose words wrap in the panel's width, the first line on the middle of the box: a
-// long sentence never sets the width of a narrow panel. A click on the words checks it as well.
 RowLayout {
     id: line
 

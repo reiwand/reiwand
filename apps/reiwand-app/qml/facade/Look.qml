@@ -13,7 +13,7 @@ QtObject {
     property color moon: "#9cc3f5"
     property color moonDeep: "#6f9fdc"
     property real veil: 0.8
-    property bool light: false // the editor's light theme: ink text, the deep tones on paper
+    property bool light: false
     readonly property color frost: light ? "#1c1a17" : "#f4efe6"
     readonly property color amber: light ? "#7a5200" : "#f0c26b"
     readonly property color coral: light ? "#a8361f" : "#ff9d8a"
@@ -26,8 +26,6 @@ QtObject {
     readonly property string titleFont: "Red Hat Display"
     readonly property string textFont: "Onest"
     property string tier: "normal"
-    // The editor (scene or package page, turned on by its status bar while in view) is denser: rows
-    // of 26 to 30 px, 13 px type and nothing in a panel above its tab; the window's title is largest.
     property bool desk: false
     readonly property bool compact: tier === "compact" || tier === "short"
     readonly property bool roomy: tier === "roomy"

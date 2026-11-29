@@ -81,7 +81,6 @@ ColumnLayout {
         }
     }
 
-    // While the workbench has the Effects panel, the layer's effects are there.
     SceneEffectsCard {
         Layout.fillWidth: true
         visible: groups.held.type !== "sound" && !groups.page.layout?.groupOf("effects")

@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The blueprint of a layout: a box per group, drawn from the same tree that builds the workbench;
-// the group of the canvas is filled.
 Item {
     id: plan
 

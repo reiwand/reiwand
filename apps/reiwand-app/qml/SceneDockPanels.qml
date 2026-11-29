@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The panels of the workbench, each a unit that goes to the group holding it: the ones other parts reach
-// are made at once, the others the first time they show.
 Item {
     id: panels
 

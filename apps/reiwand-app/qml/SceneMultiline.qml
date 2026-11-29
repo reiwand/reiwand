@@ -10,9 +10,6 @@ ColumnLayout {
     readonly property string shown: String(host.value ?? "")
     readonly property alias area: area
 
-    // A run of this many characters with no space or line break is wrapped anywhere: wrapping it at
-    // word boundaries, which it has none of, takes Qt seconds (half a minute for a pasted megabyte)
-    // and freezes the window. Text with words keeps wrapping between them.
     function unbroken(text) {
         return /\S{2000}/.test(text);
     }
@@ -22,7 +19,6 @@ ColumnLayout {
         return text;
     }
 
-    // Paste reads the clipboard first, so the wrap is chosen before the text is laid out.
     function paste() {
         probe.clear();
         probe.paste();

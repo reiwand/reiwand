@@ -13,8 +13,6 @@ QQC2.ToolButton {
     checked: window.visible
     QQC2.ToolTip.text: App.tr("Show the preview as the daemon draws it at a quality level, on battery or with reduced motion, and compare two levels")
     QQC2.ToolTip.visible: hovered && !window.visible
-    // With the See as panel on the workbench the button brings it into view; without it, the
-    // panel opens under the button.
     onClicked: {
         const layout = page.layout;
         if (layout?.groupOf("viewas")) {

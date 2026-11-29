@@ -2,9 +2,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The map of the chosen screens in the Screens panel: the scene's thumbnail cut into the part each
-// screen shows, placed as the screens sit, each with its name. It shows the same parts the canvas
-// frames (the query `spread`); without a thumbnail each part is a plain tile.
 Item {
     id: map
 
@@ -34,7 +31,6 @@ Item {
         const found = Publishing.thumbnail(JSON.parse(page.editor.value("/manifest") || "{}") ?? {});
         return found ? "file://" + page.editor.folder + "/" + found : "";
     }
-    // The box around every screen, in pixels of the canvas: the map fits it to its width.
     readonly property var bounds: parts.length === 0 ? [0, 0, 1, 1] : (left => [left[0], left[1], Math.max(...parts.map(part => part.rect[0] + part.rect[2])) - left[0], Math.max(...parts.map(part => part.rect[1] + part.rect[3])) - left[1]])([Math.min(...parts.map(part => part.rect[0])), Math.min(...parts.map(part => part.rect[1]))])
     readonly property real scale: width / Math.max(1, bounds[2])
     readonly property real seam: Look.line * 2

@@ -13,7 +13,6 @@ QQC2.Menu {
             "mesh": App.tr("Binary glTF meshes") + " (*.glb)"
         })
     property string kind: "image"
-    // [kind, words, icon] of each layer made from a file, also offered in the top bar's Layer menu.
     readonly property var kinds: [["image", App.tr("Picture…"), "image-x-generic"], ["video", App.tr("Video…"), "video-x-generic"], ["sound", App.tr("Sound…"), "audio-x-generic"], ["mesh", App.tr("Mesh from a .glb file…"), "draw-polyline"], ["model", App.tr("3D model from a .glb file…"), "draw-cuboid"]]
     property Chooser dialog: Chooser {
         nameFilters: [files.filters[files.kind]]

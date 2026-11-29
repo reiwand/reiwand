@@ -6,7 +6,6 @@ import io.github.reiwand.app
 T.TabButton {
     id: control
 
-    // Above the other tabs, which a TabBar's list puts at 1, so its focus ring shows whole.
     z: visualFocus ? 2 : 0
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding)

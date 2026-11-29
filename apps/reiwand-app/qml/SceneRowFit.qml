@@ -2,9 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import io.github.reiwand.app
 
-// A row of words and controls that fits a narrow panel: its words (labels, the words of check
-// boxes) and its drop-down lists may get narrower than they would like, down to a floor, wrapping
-// or eliding, instead of pushing the other controls past the panel's edge.
 RowLayout {
     id: row
 

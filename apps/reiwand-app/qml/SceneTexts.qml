@@ -38,13 +38,10 @@ ColumnLayout {
             required property int index
             readonly property var modelData: listed.rows[index]
             readonly property string text: String(modelData.text ?? "")
-            // Where the first line of the shown field sits.
             readonly property real line: texts.lines ? lines.baselineOffset : texts.multiline ? marked.baselineOffset : single.baselineOffset
 
             Layout.fillWidth: true
 
-            // The language makes a column of its own and, like the remove button, sits on the
-            // middle of the first line of the field, whatever the field's height.
             QQC2.Label {
                 visible: row.modelData.language !== ""
                 Layout.alignment: Qt.AlignTop

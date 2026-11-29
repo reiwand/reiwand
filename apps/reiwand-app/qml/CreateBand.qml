@@ -16,8 +16,6 @@ Column {
 
     spacing: Look.e4
 
-    // Over the titles and the gaps of the band, the wheel moves through the row in use, unless the band
-    // is taller than its room and the wheel has to scroll it.
     WheelHandler {
         target: null
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad

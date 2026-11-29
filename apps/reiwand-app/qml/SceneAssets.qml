@@ -11,7 +11,6 @@ ColumnLayout {
 
     readonly property var frames: JSON.parse(strips.frames || "{}")
     readonly property var assets: page.view.assets ?? []
-    // The assets in groups by kind, each folded or open with a click on its head.
     readonly property var shown: assets.filter(asset => (kinds.current === "" || asset.kind === kinds.current) && (find.text === "" || (asset.id + " " + asset.path).toLowerCase().includes(find.text.toLowerCase()))).map((asset, at) => [asset, at]).sort((a, b) => kinds.rank(a[0].kind) - kinds.rank(b[0].kind) || a[1] - b[1]).map(pair => pair[0])
     property var folded: ({})
     readonly property alias kinds: kinds

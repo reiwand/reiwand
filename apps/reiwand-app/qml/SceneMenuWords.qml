@@ -1,14 +1,11 @@
 import QtQuick
 import io.github.reiwand.app
 
-// What each menu of the editor's top bar holds. Every entry does what a panel, a bar or a key of
-// the editor already does; the menus only gather them.
 QtObject {
     id: words
 
     readonly property var names: ["file", "edit", "layer", "view", "window"]
 
-    // A package that is not a scene has no layers and no canvas of its own to zoom.
     function namesOf(page) {
         return page?.layers ? names : ["file", "edit", "view", "window"];
     }
@@ -46,7 +43,6 @@ QtObject {
         return menu.entries().filter(item => !item.separator && item.part === part);
     }
 
-    // Back to the page the editor was opened from, as the top bar's first button.
     function back(page) {
         const host = page.Window.window;
         if (!host?.backWord)
@@ -148,12 +144,10 @@ QtObject {
 
     function window(page) {
         const area = page.docks, layout = page.layout;
-        // The panel in use: the one with the keyboard, or the one that had it before the menus did.
         const unit = area.focusUnit || (layout.groupOf(area.lastUnit) ? area.lastUnit : "");
         const open = new Set([].concat(...layout.groups.map(group => group.panels)));
         const one = unit => open.has(unit) ? entry(area.title(unit), "checkmark", () => layout.close(unit), "", !layout.canClose(unit)) : entry(area.title(unit), "", () => layout.reopen(unit));
         const shown = layout.units.filter(unit => !layout.absent.includes(unit));
-        // The panels under the kind of work they belong to; a panel of none goes last.
         const kinds = [[App.tr("Scene"), ["layers", "assets", "properties", "effects"]], [App.tr("Animation"), ["timeline", "curves"]], [App.tr("Particles and cost"), ["particles", "cost"]], [App.tr("Scripts"), ["scripts", "code", "reference", "console"]], [App.tr("Simulation"), ["viewas", "inputs", "try", "screens"]], [App.tr("Wallpaper"), ["options", "sheet", "texts", "cover", "review", "problems"]]];
         const placed = new Set([].concat(...kinds.map(kind => kind[1])));
         const sorted = kinds.concat([[App.tr("Other panels"), shown.filter(unit => !placed.has(unit))]]).map(kind => [kind[0], kind[1].filter(unit => shown.includes(unit))]).filter(kind => kind[1].length > 0);

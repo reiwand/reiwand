@@ -8,8 +8,6 @@ Flow {
 
     required property var graph
     readonly property bool lone: graph.chosen.length === 1
-    // In a narrow panel only Straighten, Fit and "⋯" stay on the row; "⋯" holds the rest, and its
-    // "Stretch or scale…" puts the whole row back until it is chosen again.
     readonly property bool compact: graph.compact && !wide
     property bool wide: false
     readonly property real first: graph.chosen.length ? Math.min.apply(null, graph.chosen.map(c => c.t)) : 0

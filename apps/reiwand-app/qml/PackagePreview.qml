@@ -61,8 +61,6 @@ ColumnLayout {
         }
     }
 
-    // One compact row, as the scene canvas bar: the quality the preview is drawn at, its frame rate
-    // and Reload (what it does is in its tooltip).
     Rectangle {
         Layout.fillWidth: true
         implicitHeight: Look.canvasBarHeight

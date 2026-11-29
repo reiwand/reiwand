@@ -3,10 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// How it will look: the cover of the package as a library shows it (its thumbnail, title and
-// kind), next to another cover at rest when there is room, "Update the thumbnail" from the canvas,
-// "Record 6 s" for the animated preview, and the package's thumbnail, animated preview and accent
-// fields.
 Rectangle {
     id: cover
 
@@ -53,7 +49,6 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
-                    // A short group keeps the whole picture, and its words, in sight.
                     Layout.preferredHeight: Math.max(Math.min(width * 9 / 16, scroll.availableHeight), none.implicitHeight + Look.e4)
                     radius: Look.radius
                     color: Look.nightHigh
@@ -117,7 +112,6 @@ Rectangle {
                 text: App.tr("Update the thumbnail")
             }
 
-            // Six seconds from the second the preview is on, as a WebP that keeps every color.
             QQC2.ToolButton {
                 readonly property string kind: cover.page.view.kind ?? "scene"
 

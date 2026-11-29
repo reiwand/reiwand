@@ -2,8 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import io.github.reiwand.app
 
-// The curves along the life of the particles of one system, in the Curves panel: the same editor the
-// Inspector has, fed with the same query and actions.
 ColumnLayout {
     id: life
 

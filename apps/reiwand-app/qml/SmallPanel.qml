@@ -69,7 +69,6 @@ QQC2.Popup {
     focus: true
     closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutside
     onAboutToShow: {
-        // Without an opener, the focus goes back to what had it before the panel opened.
         before = opener ? null : (parent ?? body).Window.activeFocusItem;
         place();
     }

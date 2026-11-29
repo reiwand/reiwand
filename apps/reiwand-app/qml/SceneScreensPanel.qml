@@ -3,9 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-// The Screens panel: the canvas over one, two or three screens or the author's own, spread over
-// every screen, with a map of the scene's thumbnail cut into what each screen shows, and the guide
-// of a screen shape (the canvas bar's "Several screens" and "Guide").
 Rectangle {
     id: screens
 
