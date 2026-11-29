@@ -105,6 +105,9 @@ jobs:
       - name: File lengths
         run: scripts/file-lengths.sh
 
+      - name: No comments in the code
+        run: scripts/no-comments.sh
+
       - name: Third-party notices are current
         run: python3 scripts/notices.py check
 

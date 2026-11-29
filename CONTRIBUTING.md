@@ -34,6 +34,8 @@ What each part does today is described in `docs/specs/*.md` (`scene.md`, `editor
 ## Code style
 
 - No comments in code (Rust, WGSL, QML, Kotlin, scripts). Command-line help goes in attributes.
+  `scripts/no-comments.sh` checks it (the shebang and `# shellcheck` lines are the only ones allowed);
+  what a comment would explain goes in `docs/development` or the specification.
 - At most 200 lines per file (`scripts/file-lengths.sh` checks it in the *Tests* workflow). When a
   file you touch would grow past that, split it by responsibility.
 - Few files, each with one clear responsibility.
