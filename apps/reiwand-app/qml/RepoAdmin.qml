@@ -18,10 +18,12 @@ RowLayout {
     }
 
     QQC2.Button {
+        id: newOpen
+
         icon.name: "folder-new"
         text: App.tr("New repository…")
         enabled: !admin.stall.busy
-        onClicked: charter.start(null)
+        onClicked: charter.start(null, newOpen)
     }
 
     QQC2.Button {
@@ -68,7 +70,7 @@ RowLayout {
         onSign: (key, password) => admin.backend.signRoot(admin.stall.folder, key, password)
         onRotate: {
             rooting.close();
-            charter.start(admin.stall.shown);
+            charter.start(admin.stall.shown, rootOpen);
         }
     }
 

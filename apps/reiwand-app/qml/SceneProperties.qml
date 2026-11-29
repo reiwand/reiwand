@@ -76,9 +76,11 @@ Item {
                     spacing: 0
 
                     QQC2.ToolButton {
+                        id: addProperty
+
                         text: App.tr("Add property")
                         icon.name: "list-add"
-                        onClicked: kinds.popup()
+                        onClicked: kinds.popup(addProperty, 0, addProperty.height)
 
                         QQC2.Menu {
                             id: kinds

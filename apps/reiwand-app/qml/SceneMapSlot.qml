@@ -26,11 +26,13 @@ ColumnLayout {
     }
 
     QQC2.ToolButton {
+        id: mapButton
+
         Layout.preferredWidth: Kirigami.Units.gridUnit * 3
         Layout.preferredHeight: Layout.preferredWidth
         QQC2.ToolTip.text: App.tr("Choose or replace this map")
         QQC2.ToolTip.visible: hovered
-        onClicked: menu.popup()
+        onClicked: menu.popup(mapButton, 0, mapButton.height)
 
         Image {
             anchors.fill: parent

@@ -47,10 +47,12 @@ RowLayout {
     }
 
     QQC2.ToolButton {
+        id: addClip
+
         icon.name: "list-add"
         text: App.tr("Add a clip")
         display: QQC2.AbstractButton.IconOnly
-        onClicked: adding.popup()
+        onClicked: adding.popup(addClip, 0, addClip.height)
 
         QQC2.Menu {
             id: adding

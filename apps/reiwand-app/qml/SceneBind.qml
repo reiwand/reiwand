@@ -55,7 +55,7 @@ QQC2.ToolButton {
     text: field.source === "keys" ? (here ? "◆" : "◈") : (field.source ? "⛓" : "◇")
     QQC2.ToolTip.text: field.source ? App.tr("Follows %1", SceneWords.binding(field.value)) : App.tr("Fixed value")
     QQC2.ToolTip.visible: hovered
-    onClicked: menu.popup()
+    onClicked: menu.popup(bind, 0, bind.height)
 
     SceneBandPicker {
         id: bands

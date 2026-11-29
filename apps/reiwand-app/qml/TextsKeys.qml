@@ -20,7 +20,7 @@ QQC2.ToolButton {
     enabled: options.length > 0
     QQC2.ToolTip.text: text
     QQC2.ToolTip.visible: hovered
-    onClicked: menu.popup()
+    onClicked: menu.popup(keys, 0, keys.height)
 
     QQC2.Menu {
         id: menu

@@ -9,10 +9,12 @@ RowLayout {
     required property var host
 
     QQC2.Button {
+        id: timeButton
+
         flat: true
         icon.name: "clock"
         text: App.tr("Show the time or the date…")
-        onClicked: menu.popup()
+        onClicked: menu.popup(timeButton, 0, timeButton.height)
 
         SceneBindTime {
             id: menu

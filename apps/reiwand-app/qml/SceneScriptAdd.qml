@@ -14,9 +14,11 @@ Flow {
         }
 
         QQC2.ToolButton {
+            id: newScript
+
             text: App.tr("New script…")
             icon.name: "document-new"
-            onClicked: molds.popup()
+            onClicked: molds.popup(newScript, 0, newScript.height)
 
             QQC2.Menu {
                 id: molds

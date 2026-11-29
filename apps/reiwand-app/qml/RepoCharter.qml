@@ -18,7 +18,8 @@ SmallPanel {
 
     signal made(string folder, string charter)
 
-    function start(state) {
+    function start(state, from) {
+        opener = from ?? null;
         current = state;
         fresh = state === null;
         removed = [];

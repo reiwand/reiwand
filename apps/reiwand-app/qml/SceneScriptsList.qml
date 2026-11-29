@@ -46,11 +46,13 @@ ColumnLayout {
     }
 
     QQC2.ToolButton {
+        id: attachScript
+
         icon.name: "list-add"
         text: App.tr("Attach a script of the folder…")
         onClicked: {
             panel.reload();
-            picker.popup();
+            picker.popup(attachScript, 0, attachScript.height);
         }
 
         QQC2.Menu {
