@@ -25,7 +25,10 @@ QtObject {
         "candidate": timing.thumb("01J9Z0X9Z6Q7X4F3K5E1V0R1T2"),
         "ahead": []
     })
-    readonly property var steps: [[() => timing.again(calm), () => timing.cancelled() && timing.within(1400, 1900, "untouched")], [() => timing.again(calm), () => {
+    readonly property var steps: [[() => {
+                shown.warm.rest();
+                timing.again(calm);
+            }, () => timing.cancelled() && timing.within(1400, 1900, "untouched after it woke")], [() => shown.warm.rest(), () => shown.visibility === Window.Hidden || timing.fail("the window woken by the service stays on screen after it closed untouched")], [() => timing.again(calm), () => {
                 if (!timing.keyed && Date.now() - timing.since >= 1000) {
                     timing.keyed = true;
                     shown.press(Qt.Key_Shift);
@@ -73,7 +76,7 @@ QtObject {
         shown.quiet = PreviewLook.rest;
         timing.since = Date.now();
         timing.logged = shown.log.length;
-        shown.take(state);
+        shown.warm.resting ? shown.heard("DP-1", state) : shown.take(state);
     }
 
     function within(low, high, what) {
