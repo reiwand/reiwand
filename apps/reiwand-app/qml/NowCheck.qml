@@ -182,6 +182,9 @@ Timer {
             });
             volumes.exercise();
             volumes.destroy();
+            Qt.createComponent("VolumeStormCheck.qml").createObject(host, {
+                "host": host
+            }).start();
             if (host.kind === "title")
                 Qt.createComponent("NowTapCheck.qml").createObject(host, {
                     "host": host

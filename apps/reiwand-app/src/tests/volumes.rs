@@ -24,3 +24,23 @@ fn the_tray_volume_follows_the_rules_of_the_app_slider() {
         "the tray pill shows the focus rings of its pieces too"
     );
 }
+
+#[test]
+fn every_volume_slider_owns_its_value_without_timers() {
+    let read =
+        |path: &str| std::fs::read_to_string(format!("{}/{path}", env!("CARGO_MANIFEST_DIR"))).unwrap();
+    for path in [
+        "qml/NowVolume.qml",
+        "qml/OutputLoudness.qml",
+        "qml/PackagePlayback.qml",
+        "qml/SoundPicker.qml",
+        "qml/SceneOption.qml",
+        "../../integrations/plasma-tray/contents/ui/Head.qml",
+    ] {
+        let text = read(path);
+        assert!(text.contains("ValueOwner {") && text.contains(".set("), "{path} does not own its value");
+        assert!(!text.contains("Timer {"), "{path} still waits on a timer for the service");
+    }
+    let assets = read("../../scripts/plasma-assets.sh");
+    assert!(assets.contains("qml/ValueOwner.qml"), "the tray does not carry the value owner");
+}

@@ -71,7 +71,6 @@ ColumnLayout {
                 id: pausing
 
                 Layout.fillHeight: true
-                // As wide as the longer of its two labels, so the volume beside it stays put on a pause.
                 Layout.preferredWidth: Math.max(pauseProbe.implicitWidth, resumeProbe.implicitWidth)
                 quiet: true
                 glyph: head.paused ? "play-fill" : "pause-fill"
@@ -92,34 +91,25 @@ ColumnLayout {
                 Layout.rightMargin: Look.e3
                 muted: head.muted
                 onSpeakerClicked: head.daemon.act("SetMuted", [!head.muted])
-                onMoved: debounce.restart()
+                onMoved: owner.set(volume.value)
 
-                // While it is held, or what it sent is still on its way back, a state that comes in does
-                // not move it under the pointer.
                 Binding on value {
-                    value: head.current.volume
-                    when: !volume.pressed && !debounce.running && !settle.running
+                    value: owner.value
+                    when: !volume.pressed
                     restoreMode: Binding.RestoreNone
                 }
             }
         }
     }
 
-    Timer {
-        id: debounce
+    ValueOwner {
+        id: owner
 
-        interval: 200
-        onTriggered: {
-            head.daemon.act("SetVolume", [volume.value]);
+        reported: head.current.volume ?? 0
+        send: (value, done) => {
+            head.daemon.act("SetVolume", [value], undefined, done, () => done());
             if (head.muted)
                 head.daemon.act("SetMuted", [false]);
-            settle.restart();
         }
-    }
-
-    Timer {
-        id: settle
-
-        interval: 600
     }
 }

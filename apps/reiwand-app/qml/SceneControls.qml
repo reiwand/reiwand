@@ -35,8 +35,8 @@ ColumnLayout {
         return group !== "" && folded[packageId + "/" + group] === true;
     }
 
-    function set(key, value) {
-        daemon.act("SetSceneProperty", [output, key, JSON.stringify(value)]);
+    function set(key, value, done) {
+        daemon.act("SetSceneProperty", [output, key, JSON.stringify(value)], undefined, () => done && done(), () => done && done());
     }
 
     Component.onCompleted: load()
@@ -162,7 +162,7 @@ ColumnLayout {
 
                 SceneOption {
                     modelData: slot.row
-                    onTuned: (key, value) => scene.set(key, value)
+                    onTuned: (key, value, done) => scene.set(key, value, done)
                 }
             }
 

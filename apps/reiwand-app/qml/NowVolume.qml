@@ -19,29 +19,22 @@ ControlButton {
         from: 0
         to: 1
         onSpeakerClicked: App.act("SetMuted", [!control.muted])
-        onMoved: debounce.restart()
+        onMoved: owner.set(volume.value)
 
         Binding on value {
-            value: App.state.volume ?? 0
-            when: !volume.pressed && !debounce.running && !settle.running
+            value: owner.value
+            when: !volume.pressed
             restoreMode: Binding.RestoreNone
         }
     }
 
-    Timer {
-        id: settle
+    ValueOwner {
+        id: owner
 
-        interval: 600
-    }
-
-    Timer {
-        id: debounce
-
-        interval: 200
-        onTriggered: {
-            App.act("SetVolume", [volume.value]);
+        reported: App.state.volume ?? 0
+        send: (value, done) => {
+            App.act("SetVolume", [value], undefined, done, () => done());
             App.act("SetMuted", [false]);
-            settle.restart();
         }
     }
 }

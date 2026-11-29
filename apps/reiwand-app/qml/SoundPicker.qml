@@ -53,34 +53,24 @@ RowLayout {
         to: 100
         stepSize: 5
         name: picker.daemon.tr("Volume of this wallpaper")
-        onMoved: debounce.restart()
+        onMoved: owner.set(Math.round(level.value))
 
-        // While it is held, or what it sent is still on its way back, a reload of the item does not
-        // move it under the pointer.
         Binding on value {
-            value: picker.own.sound_volume ?? 100
-            when: !level.pressed && !debounce.running && !settle.running
+            value: owner.value
+            when: !level.pressed
             restoreMode: Binding.RestoreNone
         }
     }
 
+    ValueOwner {
+        id: owner
+
+        reported: picker.own.sound_volume ?? 100
+        tolerance: 0.5
+        send: (value, done) => picker.daemon.act("SetSound", [[picker.item], "", String(value)], "Library1", done, () => done())
+    }
+
     QQC2.Label {
         text: Math.round(level.value) + " %"
-    }
-
-    Timer {
-        id: debounce
-
-        interval: 200
-        onTriggered: {
-            picker.save("", String(Math.round(level.value)));
-            settle.restart();
-        }
-    }
-
-    Timer {
-        id: settle
-
-        interval: 600
     }
 }

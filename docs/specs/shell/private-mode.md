@@ -50,7 +50,11 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
   in its row, "List "Evening" · 7 min" (read in full as "Rotating on your desktop: the list "Evening"
   · next in 7 min"; a press opens the list in Lists). Playback: Previous, pause or resume, Next and
   "Pause the list" (the three list buttons only with a list), then the master volume with mute (only
-  if the wallpaper has sound). The wallpaper: favorite, fit and filter of that screen and "Options ›",
+  if the wallpaper has sound). Every volume slider (this one, Settings › Screens, the sound of a
+  wallpaper, the editor's package volume, a scene's own volume and the tray) owns the value it sent:
+  one call at a time, the newest value sent when it ends, the service's value ignored until it
+  matches the last one sent or three seconds pass with no traffic, and late echoes of values sent
+  before it are ignored too. The wallpaper: favorite, fit and filter of that screen and "Options ›",
   which opens the Library with the same options as the shelf for the wallpaper of that screen
   (hidden while they are open). The clock updates once a minute and only with the window visible.
   "Pause the list" stops the rotation and offers Resume in the notice; with the `resume` rule it

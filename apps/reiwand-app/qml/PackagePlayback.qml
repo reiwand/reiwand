@@ -39,10 +39,25 @@ Kirigami.FormLayout {
             from: 0
             to: 1
             stepSize: 0.05
-            value: playback.settings.volume ?? 1
-            onMoved: playback.put({
-                    "volume": Math.round(value * 100) / 100
-                }, [], true)
+            onMoved: owned.set(Math.round(value * 100) / 100)
+
+            Binding on value {
+                value: owned.value
+                when: !volume.pressed
+                restoreMode: Binding.RestoreNone
+            }
+
+            ValueOwner {
+                id: owned
+
+                reported: playback.settings.volume ?? 1
+                send: (value, done) => {
+                    playback.put({
+                        "volume": value
+                    }, [], true);
+                    done();
+                }
+            }
         }
 
         QQC2.Label {

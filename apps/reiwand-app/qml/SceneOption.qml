@@ -11,9 +11,10 @@ ListRow {
     readonly property real high: field.max ?? 1
     readonly property int places: field.decimals ?? 0
     readonly property var choices: field.options ?? []
-    property real pending: 0
 
-    signal tuned(string key, var value)
+    readonly property alias owner: owner
+
+    signal tuned(string key, var value, var done)
 
     function real(p) {
         return log ? low * Math.pow(high / low, p) : p;
@@ -41,32 +42,20 @@ ListRow {
     options: choices.map(choice => choice.label)
     onToggled: tuned(field.key, checked)
     onChosen: index => tuned(field.key, choices[index].value)
-    onMoved: position => {
-        pending = position;
-        settle.restart();
-    }
+    onMoved: position => owner.set(position)
 
-    Timer {
-        id: settle
+    ValueOwner {
+        id: owner
 
-        interval: 150
-        onTriggered: {
-            option.tuned(option.field.key, option.real(option.pending));
-            sent.restart();
-        }
-    }
-
-    Timer {
-        id: sent
-
-        interval: 600
+        reported: option.spot(Number(option.field.value ?? option.low))
+        tolerance: (option.high - option.low) / 10000
+        send: (position, done) => option.tuned(option.field.key, option.real(position), done)
     }
 
     Binding {
         target: option
         property: "at"
-        value: option.spot(Number(option.field.value ?? option.low))
-        when: !settle.running && !sent.running
+        value: owner.value
         restoreMode: Binding.RestoreNone
     }
 

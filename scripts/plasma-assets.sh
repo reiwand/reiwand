@@ -24,7 +24,8 @@ sed -e '/^import io.github.reiwand.app$/d' \
         source: Qt.resolvedUrl("fonts/RedHatDisplay.ttf")\
     }' \
   "$ROOT/apps/reiwand-app/qml/facade/Look.qml" >"$OUT/Look.qml"
-printf 'singleton Look 1.0 Look.qml\n' >"$OUT/qmldir"
+cp "$ROOT/apps/reiwand-app/qml/ValueOwner.qml" "$OUT/ValueOwner.qml"
+printf 'singleton Look 1.0 Look.qml\nValueOwner 1.0 ValueOwner.qml\n' >"$OUT/qmldir"
 for weight in regular fill bold; do
   for file in "$LOOK/icons/$weight"/*.svg; do
     base=$(basename "$file" .svg)
