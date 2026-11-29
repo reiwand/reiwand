@@ -22,7 +22,7 @@ impl PlaylistState {
         forward: bool,
         now: DateTime<Utc>,
     ) -> Option<Option<&'a Path>> {
-        (playlist.order == Order::Shuffle).then_some(())?;
+        (playlist.order == Order::Shuffle && !playlist.mixed()).then_some(())?;
         let here = self.current(playlist).map(|path| Shown {
             path: path.to_path_buf(),
             cycle: self.cycle,

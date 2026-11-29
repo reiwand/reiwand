@@ -35,7 +35,10 @@ impl Library {
         let items = self.playlist_items(&uid, now)?.into_iter().filter(playable);
         let (items, uids) = items.map(|item| (item.path, item.uid)).unzip();
         let (order, interval, per_output) = (rules.order, rules.interval, !rules.synced);
-        Ok(Resolved { playlist: Playlist { id: uid, items, order, interval, per_output }, uids })
+        Ok(Resolved {
+            playlist: Playlist { id: uid, items, order, interval, per_output, shares: Vec::new() },
+            uids,
+        })
     }
 
     pub fn resolve_item(&self, reference: &str) -> Result<String> {

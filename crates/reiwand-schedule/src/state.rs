@@ -46,6 +46,11 @@ impl PlaylistState {
     }
 
     pub fn index(&self, playlist: &Playlist) -> Option<usize> {
+        if playlist.mixed() {
+            let turns = playlist.turns();
+            return (turns > 0)
+                .then(|| crate::mix::slot(playlist, self.seed, self.cycle, self.position % turns));
+        }
         let len = playlist.items.len();
         (len > 0).then(|| match playlist.order {
             Order::Sequential => self.position % len,
@@ -61,7 +66,7 @@ impl PlaylistState {
         if let Some(path) = self.travel(playlist, true, now) {
             return path;
         }
-        if self.position + 1 >= playlist.items.len() {
+        if self.position + 1 >= playlist.turns() {
             self.cycle = self.cycle.wrapping_add(1);
             self.position = 0;
         } else {
@@ -75,7 +80,7 @@ impl PlaylistState {
         if let Some(path) = self.travel(playlist, false, now) {
             return path;
         }
-        let len = playlist.items.len();
+        let len = playlist.turns();
         match self.position.min(len) {
             0 if self.cycle == 0 || len == 0 => return self.current(playlist),
             0 => (self.cycle, self.position) = (self.cycle - 1, len - 1),
@@ -86,7 +91,9 @@ impl PlaylistState {
     }
 
     pub fn seek(&mut self, playlist: &Playlist, index: usize) {
-        if playlist.order == Order::Sequential {
+        if playlist.mixed() {
+            self.position = crate::mix::find(playlist, self.seed, self.cycle, index).unwrap_or(self.position);
+        } else if playlist.order == Order::Sequential {
             self.position = index;
         } else {
             self.cycle = self.cycle.wrapping_add(1);
@@ -121,14 +128,7 @@ impl PlaylistState {
     }
 
     fn order(&self, cycle: u32, len: usize) -> Vec<usize> {
-        let mut x = mix(u64::from(self.seed) << 32 | u64::from(cycle)) | 1;
-        let mut order: Vec<usize> = (0..len).collect();
-        for i in (1..len).rev() {
-            x ^= x << 13;
-            x ^= x >> 7;
-            x ^= x << 17;
-            order.swap(i, ((u128::from(x) * (i as u128 + 1)) >> 64) as usize);
-        }
+        let mut order = permute(u64::from(self.seed) << 32 | u64::from(cycle), len);
         let anchor = self.anchor.filter(|(anchored, _)| *anchored == cycle);
         if let Some(at) = anchor.and_then(|(_, first)| order.iter().position(|i| *i == first)) {
             order.swap(0, at);
@@ -147,6 +147,18 @@ impl Positions {
         let hash = key.bytes().fold(0x811c_9dc5_u32, |h, b| (h ^ u32::from(b)).wrapping_mul(0x0100_0193));
         self.0.entry(key).or_insert_with(|| PlaylistState::new(seed ^ hash))
     }
+}
+
+pub(crate) fn permute(key: u64, len: usize) -> Vec<usize> {
+    let mut x = mix(key) | 1;
+    let mut order: Vec<usize> = (0..len).collect();
+    for i in (1..len).rev() {
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        order.swap(i, ((u128::from(x) * (i as u128 + 1)) >> 64) as usize);
+    }
+    order
 }
 
 fn mix(mut z: u64) -> u64 {

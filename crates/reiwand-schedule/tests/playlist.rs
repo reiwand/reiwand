@@ -5,7 +5,14 @@ use std::time::Duration;
 
 fn playlist(len: usize, order: Order) -> Playlist {
     let items = (0..len).map(|i| PathBuf::from(format!("/w/{i}.png"))).collect();
-    Playlist { id: "p".into(), items, order, interval: Duration::from_secs(600), per_output: false }
+    Playlist {
+        id: "p".into(),
+        items,
+        order,
+        interval: Duration::from_secs(600),
+        per_output: false,
+        shares: Vec::new(),
+    }
 }
 
 fn t0() -> DateTime<Utc> {

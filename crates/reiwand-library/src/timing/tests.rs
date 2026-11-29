@@ -59,8 +59,14 @@ fn rules(json: serde_json::Value) -> Rules {
 
 fn list(uids: &[&str], order: Order) -> Resolved {
     let items = uids.iter().map(|u| format!("/w/{u}.png").into()).collect();
-    let playlist =
-        Playlist { id: "P".into(), items, order, interval: Duration::from_secs(1800), per_output: true };
+    let playlist = Playlist {
+        id: "P".into(),
+        items,
+        order,
+        interval: Duration::from_secs(1800),
+        per_output: true,
+        shares: Vec::new(),
+    };
     Resolved { playlist, uids: uids.iter().map(|u| u.to_string()).collect() }
 }
 

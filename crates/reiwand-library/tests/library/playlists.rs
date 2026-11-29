@@ -20,6 +20,7 @@ fn manual_playlists_keep_their_order_and_resolve_to_schedule_playlists() {
         order: Order::Shuffle,
         interval: Duration::from_secs(90),
         per_output: false,
+        shares: Vec::new(),
     };
     assert_eq!(resolve(&library, &list, true), expected);
     let mut info = library.playlist(&list).unwrap();

@@ -21,6 +21,25 @@ pub struct Playlist {
     pub interval: Duration,
     #[serde(default)]
     pub per_output: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub shares: Vec<Share>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Share {
+    pub len: usize,
+    pub weight: u32,
+}
+
+impl Playlist {
+    pub fn mixed(&self) -> bool {
+        self.shares.iter().filter(|share| share.len > 0 && share.weight > 0).count() > 1
+    }
+
+    pub fn turns(&self) -> usize {
+        if self.mixed() { crate::mix::turns(self) } else { self.items.len() }
+    }
 }
 
 pub fn parse_interval(text: &str) -> Option<Duration> {
