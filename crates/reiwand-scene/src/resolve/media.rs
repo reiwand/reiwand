@@ -75,12 +75,13 @@ impl<'a> Context<'a> {
             self.ticking(text);
         }
         let at = self.position();
+        let written = |make: &dyn Fn() -> String| if text { make() } else { String::new() };
         match m {
-            Media::Position => (at, clock(at)),
-            Media::Duration => (duration, clock(duration)),
+            Media::Position => (at, written(&|| clock(at))),
+            Media::Duration => (duration, written(&|| clock(duration))),
             _ => {
                 let p = if duration > 0.0 { (at / duration).clamp(0.0, 1.0) } else { 0.0 };
-                (p, format!("{}%", (p * 100.0).floor()))
+                (p, written(&|| format!("{}%", (p * 100.0).floor())))
             }
         }
     }
