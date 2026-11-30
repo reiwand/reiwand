@@ -27,6 +27,20 @@
       "rects": [],
       "shapes": {},
       "wrap": "clamp"
+    },
+    "visitor": {
+      "animated": false,
+      "durations": [],
+      "face": null,
+      "filter": "linear",
+      "fps": null,
+      "frames": null,
+      "linear": false,
+      "mipmaps": null,
+      "path": "assets/visitor.png",
+      "rects": [],
+      "shapes": {},
+      "wrap": "clamp"
     }
   },
   "camera3d": {
@@ -252,6 +266,73 @@
       },
       "type": "group",
       "visible": true
+    },
+    {
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "color": "#ffffff",
+      "depth_test": false,
+      "effects": [],
+      "id": "visitor",
+      "image": "visitor",
+      "parallax": [
+        0,
+        0
+      ],
+      "size": [
+        70,
+        134
+      ],
+      "solid": false,
+      "transform": {
+        "origin": "anchor",
+        "position": [
+          1395,
+          440
+        ],
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ]
+      },
+      "type": "image",
+      "visible": true,
+      "opacity": {
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            300,
+            0
+          ],
+          [
+            302,
+            1
+          ],
+          [
+            309,
+            1
+          ],
+          [
+            311,
+            0
+          ],
+          [
+            420,
+            0
+          ]
+        ],
+        "loop": "repeat",
+        "invert": false
+      }
     },
     {
       "type": "shape",
