@@ -1,3 +1,6 @@
+use base64::Engine;
+use base64::alphabet::STANDARD;
+use base64::engine::{DecodePaddingMode, GeneralPurpose, GeneralPurposeConfig};
 use image::imageops::FilterType;
 use image::{DynamicImage, ImageReader, Limits, RgbaImage};
 use reiwand_render::Pixels;
@@ -10,6 +13,7 @@ use std::time::Duration;
 
 pub(crate) const MAX_FILE: u64 = 16 << 20;
 pub(crate) const MAX_REMOTE: usize = 4 << 20;
+pub(crate) const MAX_ADDRESS: usize = (MAX_FILE as usize).div_ceil(3) * 4 + 256;
 pub(crate) const PATIENCE: Duration = Duration::from_secs(5);
 pub(crate) const MAX_SIDE: u32 = 4096;
 const MAX_ALLOC: u64 = 96 << 20;
@@ -87,12 +91,85 @@ async fn remote(url: Url) -> Option<Vec<u8>> {
     Some(bytes)
 }
 
-pub(crate) async fn fetch(address: &str, remote_on: bool) -> Option<Arc<Cover>> {
-    let url = Url::parse(address).ok()?;
-    let bytes = match url.scheme() {
-        "file" => tokio::task::spawn_blocking(move || local(&url)).await.ok()??,
-        "http" | "https" if remote_on => tokio::time::timeout(PATIENCE, remote(url)).await.ok()??,
-        _ => return None,
+fn unpadded() -> GeneralPurpose {
+    let config = GeneralPurposeConfig::new().with_decode_padding_mode(DecodePaddingMode::Indifferent);
+    GeneralPurpose::new(&STANDARD, config)
+}
+
+fn unescaped(text: &str) -> Option<Vec<u8>> {
+    let bytes = text.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut at = 0;
+    while at < bytes.len() {
+        match bytes[at] {
+            b'%' => {
+                let pair = text.get(at + 1..at + 3)?;
+                out.push(u8::from_str_radix(pair, 16).ok()?);
+                at += 3;
+            }
+            byte => {
+                out.push(byte);
+                at += 1;
+            }
+        }
+    }
+    Some(out)
+}
+
+pub(crate) fn embedded(address: &str) -> Option<Vec<u8>> {
+    if address.len() > MAX_ADDRESS {
+        return None;
+    }
+    let (head, body) = address.get(5..)?.split_once(',')?;
+    let bytes = match head.rsplit(';').next().is_some_and(|last| last.eq_ignore_ascii_case("base64")) {
+        true => {
+            let clean: Vec<u8> = body.bytes().filter(|b| !b.is_ascii_whitespace()).collect();
+            unpadded().decode(clean).ok()?
+        }
+        false => unescaped(body)?,
     };
-    tokio::task::spawn_blocking(move || decode(&bytes)).await.ok()?
+    (bytes.len() as u64 <= MAX_FILE).then_some(bytes)
+}
+
+pub(crate) fn is_embedded(address: &str) -> bool {
+    address.get(..5).is_some_and(|scheme| scheme.eq_ignore_ascii_case("data:"))
+}
+
+pub(crate) fn scheme_of(address: &str) -> &str {
+    match address.split_once(':') {
+        Some((scheme, _))
+            if scheme.len() <= 16
+                && scheme.chars().all(|c| c.is_ascii_alphanumeric() || "+-.".contains(c)) =>
+        {
+            scheme
+        }
+        _ => "",
+    }
+}
+
+fn refused(address: &str, why: &str) {
+    tracing::debug!(scheme = scheme_of(address), "cover not read: {why}");
+}
+
+pub(crate) async fn fetch(address: &str, remote_on: bool) -> Option<Arc<Cover>> {
+    let bytes = if is_embedded(address) {
+        let text = address.to_owned();
+        tokio::task::spawn_blocking(move || embedded(&text)).await.ok()?
+    } else {
+        let url = Url::parse(address).ok()?;
+        match url.scheme() {
+            "file" => tokio::task::spawn_blocking(move || local(&url)).await.ok()?,
+            "http" | "https" if remote_on => tokio::time::timeout(PATIENCE, remote(url)).await.ok()?,
+            _ => None,
+        }
+    };
+    let Some(bytes) = bytes else {
+        refused(address, "unreadable, too big or not allowed");
+        return None;
+    };
+    let cover = tokio::task::spawn_blocking(move || decode(&bytes)).await.ok()?;
+    if cover.is_none() {
+        refused(address, "not an image");
+    }
+    cover
 }

@@ -4,6 +4,21 @@ use zbus::{OwnedVariant, Variant};
 const MAX_TEXT: usize = 512;
 const MAX_LIST: usize = 16;
 
+#[derive(Clone, Default, PartialEq)]
+pub(crate) struct Art(String);
+
+impl Art {
+    pub(crate) fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl std::fmt::Debug for Art {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "Art({}, {} bytes)", super::covers::scheme_of(&self.0), self.0.len())
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq)]
 pub(crate) struct Track {
     pub(crate) id: String,
@@ -13,16 +28,20 @@ pub(crate) struct Track {
     pub(crate) album_artists: Vec<String>,
     pub(crate) genres: Vec<String>,
     pub(crate) length: f64,
-    pub(crate) art: String,
+    pub(crate) art: Art,
 }
 
 fn text(v: &Variant) -> Option<String> {
+    limited(v, MAX_TEXT)
+}
+
+fn limited(v: &Variant, most: usize) -> Option<String> {
     let found = match v {
-        Variant::Variant(inner) => return text(inner),
+        Variant::Variant(inner) => return limited(inner, most),
         Variant::ObjectPath(p) => p.as_str().to_owned(),
         other => String::try_from(other).ok()?,
     };
-    Some(found.chars().filter(|c| !c.is_control()).take(MAX_TEXT).collect())
+    Some(found.chars().filter(|c| !c.is_control()).take(most).collect())
 }
 
 fn texts(v: &Variant) -> Vec<String> {
@@ -70,7 +89,10 @@ impl Track {
             album_artists: many("xesam:albumArtist"),
             genres: many("xesam:genre"),
             length: (length / 1e6).clamp(0.0, 1e7),
-            art: one("mpris:artUrl"),
+            art: Art(data
+                .get("mpris:artUrl")
+                .and_then(|v| limited(v, super::covers::MAX_ADDRESS))
+                .unwrap_or_default()),
         }
     }
 

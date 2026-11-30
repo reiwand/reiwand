@@ -15,6 +15,8 @@ read, for which screens and whether a player is open, without showing the track.
 fails (for example, the bus is lost), it is marked as not read and starts again after 10 seconds
 while a visible wallpaper needs it.
 
+Some players (Elisa, for one) give the cover inside the address itself (`data:image/…;base64,…`). That needs no network and no switch: it is read as it comes, at most 16 MiB once decoded, and the kind of picture is taken from its bytes, not from what the address says; a malformed or too big one shows the placeholder.
+
 Some players give the cover as an internet address instead of a file. It is only downloaded with
 *Fetch covers from the internet* on (`reiwand-ctl config media.remote_covers true`, off by default
 and specific to each computer), at most 4 MiB and in 5 seconds, and that website can learn that

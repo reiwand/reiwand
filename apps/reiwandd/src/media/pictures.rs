@@ -1,4 +1,4 @@
-use super::covers::{Cover, fetch};
+use super::covers::{Cover, fetch, is_embedded};
 use std::sync::Arc;
 use tokio::sync::mpsc::UnboundedSender;
 use tokio::task::JoinHandle;
@@ -24,6 +24,19 @@ pub(super) struct Pictures {
     sender: UnboundedSender<Arrival>,
 }
 
+fn keyed(address: &str) -> String {
+    match is_embedded(address) {
+        true => {
+            let hash = std::hash::BuildHasher::hash_one(
+                &std::hash::BuildHasherDefault::<std::hash::DefaultHasher>::default(),
+                address,
+            );
+            format!("data:{}:{hash:x}", address.len())
+        }
+        false => address.to_owned(),
+    }
+}
+
 fn remote(address: &str) -> bool {
     address.starts_with("http://") || address.starts_with("https://")
 }
@@ -40,7 +53,8 @@ impl Pictures {
             self.forget_fetched();
         }
         let allowed = remote(address) && remote_on;
-        let asked = Asked { track, address: address.to_owned(), allowed };
+        let asked = Asked { track, address: keyed(address), allowed };
+        let owned = address.to_owned();
         if self.asked == asked {
             return;
         }
@@ -56,7 +70,7 @@ impl Pictures {
         }
         let sender = self.sender.clone();
         self.loading = Some(tokio::spawn(async move {
-            let cover = fetch(&asked.address, asked.allowed).await;
+            let cover = fetch(&owned, asked.allowed).await;
             let _ = sender.send((asked, cover));
         }));
     }

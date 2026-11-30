@@ -37,7 +37,7 @@ fn metadata_becomes_track_fields_joined_and_capped() {
         ("Example Album", "Ambient, Drone", "music")
     );
     assert_eq!((state.subtitle.as_str(), state.duration), ("", 180.0));
-    assert_eq!(track.art, "file:///covers/example.png");
+    assert_eq!(track.art.as_str(), "file:///covers/example.png");
     let long = "x".repeat(5000);
     let data = super::track::dict(&metadata(&long, &[], -5));
     let track = Track::read(&data);

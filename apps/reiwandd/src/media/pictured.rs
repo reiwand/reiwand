@@ -1,4 +1,4 @@
-use super::covers::{MAX_FILE, MAX_SIDE, decode, fetch, local, reduced};
+use super::covers::{MAX_ADDRESS, MAX_FILE, MAX_SIDE, decode, fetch, local, reduced};
 use super::pictures::Pictures;
 use image::{DynamicImage, ImageFormat, Rgba, RgbaImage};
 use reqwest::Url;
@@ -46,6 +46,39 @@ fn only_local_files_of_at_most_16_mib_are_read_as_covers() {
         assert!(refused.await.unwrap().is_none(), "covers from the internet need media.remote_covers");
         assert!(fetch("ftp://example.org/a.png", true).await.is_none());
         assert!(fetch("data:image/png;base64,AAAA", true).await.is_none());
+    });
+}
+
+#[test]
+fn a_cover_given_as_a_data_address_is_read_by_its_bytes_without_the_network() {
+    use base64::Engine;
+    let jpeg = {
+        let mut out = Cursor::new(Vec::new());
+        let image =
+            image::DynamicImage::ImageRgb8(image::RgbImage::from_pixel(6, 6, image::Rgb([9, 90, 200])));
+        image.write_to(&mut out, image::ImageFormat::Jpeg).unwrap();
+        out.into_inner()
+    };
+    let encoded = base64::engine::general_purpose::STANDARD.encode(&jpeg);
+    let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    runtime.block_on(async {
+        let liar = format!("data:image/png;base64,{encoded}");
+        assert!(fetch(&liar, false).await.is_some(), "the bytes say JPEG, whatever the type says");
+        let wrapped = format!("DATA:;base64,{}\n{}", &encoded[..8], &encoded[8..]);
+        assert!(fetch(&wrapped, false).await.is_some(), "no type, a line break and no padding");
+        let plain = png(4, 4, [5, 6, 7, 255]);
+        let escaped: String = plain.iter().map(|b| format!("%{b:02X}")).collect();
+        assert!(fetch(&format!("data:image/png,{escaped}"), false).await.is_some(), "without base64");
+        assert!(fetch("data:image/png;base64,!!!!", false).await.is_none(), "malformed");
+        assert!(fetch("data:image/png;base64", false).await.is_none(), "no comma");
+        assert!(fetch("data:,%zz", false).await.is_none(), "bad escape");
+        let big = format!("data:image/png;base64,{}", "A".repeat(MAX_ADDRESS));
+        assert!(fetch(&big, false).await.is_none(), "text too long");
+        let heavy = format!(
+            "data:image/png;base64,{}",
+            base64::engine::general_purpose::STANDARD.encode(vec![0u8; MAX_FILE as usize + 1])
+        );
+        assert!(heavy.len() <= MAX_ADDRESS && fetch(&heavy, false).await.is_none(), "bytes too many");
     });
 }
 
