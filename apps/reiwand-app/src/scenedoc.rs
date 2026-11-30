@@ -22,6 +22,10 @@ pub(crate) fn document(doc: &Value, dir: &Path, look: &Value) -> Value {
     }
 }
 
+pub(crate) fn sounds(playing: bool, look: &Value) -> bool {
+    playing || look.get(reiwand_editor::sounds::LISTEN).is_some_and(|w| !w.is_null())
+}
+
 pub(crate) fn heard(document: &Value, on: bool) -> String {
     let mut document = document.clone();
     if on {

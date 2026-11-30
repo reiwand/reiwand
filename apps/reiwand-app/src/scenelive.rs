@@ -73,7 +73,7 @@ impl SceneEditor {
         }
         let look: Value = serde_json::from_str(&self.look.to_string()).unwrap_or_default();
         let document = crate::scenedoc::document(&project.doc, &project.dir, &look);
-        let heard = self.listening || look.get(reiwand_editor::sounds::LISTEN).is_some_and(|w| !w.is_null());
+        let heard = crate::scenedoc::sounds(self.playing, &look);
         let plain =
             self.halved().map(|output| (output, crate::scenesplit::without_glow(&document).to_string()));
         let loud = crate::scenedoc::heard(&document, heard);

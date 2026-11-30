@@ -67,10 +67,10 @@ QtObject {
         const sounds = JSON.parse(page.editor.rig("", "{\"sounds\":{}}"));
         if (!Array.isArray(sounds.layers) || !Array.isArray(sounds.assets))
             throw new Error("hearing: the list of sounds is " + JSON.stringify(sounds));
-        if (page.editor.listening !== false)
-            throw new Error("hearing: the canvas of the editor starts with its sound on: " + page.editor.listening);
-        page.editor.listening = true;
-        page.editor.listening = false;
+        if (page.editor.playing !== false)
+            throw new Error("hearing: the editor opens playing, so it sounds before anyone presses play");
+        if (CheckKit.find(page, item => item.checkable === true && item.text === App.tr("Sound")))
+            throw new Error("hearing: the canvas still has a Sound button");
         const restarts = SceneLook.restart;
         SceneLook.hear(page, {
             "asset": "none"

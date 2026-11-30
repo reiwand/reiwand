@@ -16,6 +16,7 @@ mod flatpak;
 mod following;
 mod gone;
 mod grid;
+mod hearing;
 mod icons;
 mod ifaces;
 mod keys;

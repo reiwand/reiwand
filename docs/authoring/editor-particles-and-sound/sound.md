@@ -15,6 +15,9 @@ On this page: adding a sound, its waveform, fades, triggers, volume and links to
 
 **In the terminal.** The `add_layer` action with `kind` equal to `sound` and `file` or `source`. See [actions](../actions.md).
 
+The preview sounds while it plays and goes quiet while it is paused. A scene opens paused, so it is
+silent until you press play.
+
 ## How to listen to a sound and see its waveform
 
 **Where it is.** Inspector, when choosing the canvas or a sound layer: **Sounds of the scene** block (with the canvas) or **Sound** (with a layer).
