@@ -1,0 +1,107 @@
+{
+  "authors": [
+    "Reiwand contributors"
+  ],
+  "changes": {
+    "en": "First version.",
+    "es": "Primera versión."
+  },
+  "content": {
+    "descriptors": [],
+    "rating": "general"
+  },
+  "credits": [
+    {
+      "paths": [
+        "assets/wall.jpg",
+        "assets/wall_n.jpg"
+      ],
+      "license": "CC0-1.0",
+      "attribution": "Clay Plaster texture from Poly Haven",
+      "url": "https://polyhaven.com",
+      "source": null
+    },
+    {
+      "paths": [
+        "assets/floor.jpg",
+        "assets/floor_n.jpg"
+      ],
+      "license": "CC0-1.0",
+      "attribution": "Wood Floor texture from Poly Haven",
+      "url": "https://polyhaven.com",
+      "source": null
+    },
+    {
+      "paths": [
+        "assets/leaves.png"
+      ],
+      "license": "CC0-1.0",
+      "attribution": "Silhouette of the Pachira Aquatica 01 model from Poly Haven",
+      "url": "https://polyhaven.com",
+      "source": null
+    }
+  ],
+  "default_locale": "en",
+  "description": {
+    "en": "Moonlight comes through a window and falls on a plaster wall, with the shadow of a plant outside and dust floating in the room. The wall and the floor take the light with their relief, and the light shines in the air.\n\nAllow the audio and the sound becomes wind: the plant sways more and the dust is carried away.",
+    "es": "La luz de la luna entra por una ventana y cae sobre una pared de revoque, con la sombra de una planta de afuera y polvo que flota en la habitación. La pared y el piso reciben la luz con su relieve, y la luz brilla en el aire.\n\nPermite el audio y el sonido se vuelve viento: la planta se mece más y el polvo se lo lleva."
+  },
+  "display": null,
+  "entry": "scene.json",
+  "id": "io.github.reiwand.example.kabe",
+  "inputs": [
+    "audio"
+  ],
+  "kind": "scene",
+  "license": "CC0-1.0",
+  "links": null,
+  "origin": {
+    "derived_from": [],
+    "kind": "original",
+    "provider": null,
+    "source_url": null
+  },
+  "permissions": null,
+  "photosensitive": false,
+  "platforms": [],
+  "playback": null,
+  "presets": [],
+  "previews": {
+    "animated": null,
+    "thumbnail": "preview.jpg"
+  },
+  "properties": {},
+  "requires": {
+    "engine": null,
+    "features": [
+      "ambient_light",
+      "inputs.audio",
+      "layer_color",
+      "layer_textures",
+      "light_textures",
+      "lighting2d",
+      "lights",
+      "particle_lighting",
+      "shaping",
+      "tilt",
+      "volumetric_lights"
+    ],
+    "gpu": null,
+    "packages": []
+  },
+  "schema": "reiwand.wpak/3",
+  "strings": {},
+  "tags": [
+    "example",
+    "light",
+    "night",
+    "wall",
+    "audio"
+  ],
+  "title": {
+    "en": "Kabe, the wall",
+    "es": "Kabe, la pared"
+  },
+  "version": "1.0.0",
+  "web": null
+}

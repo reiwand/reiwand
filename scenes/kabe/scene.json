@@ -1,0 +1,1047 @@
+{
+  "assets": {
+    "wall": {
+      "animated": false,
+      "durations": [],
+      "face": null,
+      "filter": "linear",
+      "fps": null,
+      "frames": null,
+      "linear": false,
+      "mipmaps": null,
+      "path": "assets/wall.jpg",
+      "rects": [],
+      "shapes": {},
+      "wrap": "clamp"
+    },
+    "wall_n": {
+      "animated": false,
+      "durations": [],
+      "face": null,
+      "filter": "linear",
+      "fps": null,
+      "frames": null,
+      "linear": true,
+      "mipmaps": null,
+      "path": "assets/wall_n.jpg",
+      "rects": [],
+      "shapes": {},
+      "wrap": "clamp"
+    },
+    "floor": {
+      "animated": false,
+      "durations": [],
+      "face": null,
+      "filter": "linear",
+      "fps": null,
+      "frames": null,
+      "linear": false,
+      "mipmaps": null,
+      "path": "assets/floor.jpg",
+      "rects": [],
+      "shapes": {},
+      "wrap": "clamp"
+    },
+    "floor_n": {
+      "animated": false,
+      "durations": [],
+      "face": null,
+      "filter": "linear",
+      "fps": null,
+      "frames": null,
+      "linear": true,
+      "mipmaps": null,
+      "path": "assets/floor_n.jpg",
+      "rects": [],
+      "shapes": {},
+      "wrap": "clamp"
+    },
+    "leaves": {
+      "animated": false,
+      "durations": [],
+      "face": null,
+      "filter": "linear",
+      "fps": null,
+      "frames": null,
+      "linear": false,
+      "mipmaps": null,
+      "path": "assets/leaves.png",
+      "rects": [],
+      "shapes": {},
+      "wrap": "clamp"
+    }
+  },
+  "canvas": {
+    "background": "#05080f",
+    "blend_space": "linear",
+    "clear": true,
+    "fit": "fill",
+    "hdr": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "ambient": "#1a2740",
+    "sky": "#1d2b45"
+  },
+  "clock": {
+    "max_fps": "display",
+    "poster_time": 0.0,
+    "seed": 0,
+    "step": 60
+  },
+  "effects": {},
+  "ext": {},
+  "layers": [
+    {
+      "type": "group",
+      "id": "window",
+      "layers": [
+        {
+          "type": "shape",
+          "id": "dark",
+          "shape": {
+            "rect": {
+              "radius": 0.0,
+              "size": [
+                1920,
+                1080
+              ]
+            }
+          },
+          "fill": "#000000",
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "depth_test": false,
+          "effects": [],
+          "opacity": 1.0,
+          "parallax": [
+            0,
+            0
+          ],
+          "solid": false,
+          "transform": {
+            "origin": "anchor",
+            "position": [
+              960,
+              540
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "visible": true
+        },
+        {
+          "type": "shape",
+          "id": "glass",
+          "shape": {
+            "rect": {
+              "radius": 0.0,
+              "size": [
+                1240,
+                760
+              ]
+            }
+          },
+          "fill": "#ffffff",
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "depth_test": false,
+          "effects": [],
+          "opacity": 1.0,
+          "parallax": [
+            0,
+            0
+          ],
+          "solid": false,
+          "transform": {
+            "origin": "anchor",
+            "position": [
+              960,
+              540
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "visible": true
+        },
+        {
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "color": "#ffffff",
+          "depth_test": false,
+          "effects": [],
+          "id": "leaves",
+          "image": "leaves",
+          "opacity": 0.92,
+          "parallax": [
+            0,
+            0
+          ],
+          "size": [
+            520,
+            960
+          ],
+          "solid": false,
+          "transform": {
+            "origin": [
+              0.5,
+              1.0
+            ],
+            "position": [
+              520.0,
+              1000.0
+            ],
+            "rotation": {
+              "audio": "bass",
+              "invert": false,
+              "kind": "relative",
+              "unit": "db",
+              "scale": -7,
+              "offset": 1.5,
+              "smooth": {
+                "up": 0.4,
+                "down": 1.4
+              }
+            },
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "type": "image",
+          "visible": true
+        },
+        {
+          "type": "shape",
+          "id": "v0",
+          "shape": {
+            "rect": {
+              "radius": 0.0,
+              "size": [
+                18,
+                760
+              ]
+            }
+          },
+          "fill": "#000000",
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "depth_test": false,
+          "effects": [],
+          "opacity": 1.0,
+          "parallax": [
+            0,
+            0
+          ],
+          "solid": false,
+          "transform": {
+            "origin": "anchor",
+            "position": [
+              753.3333333333333,
+              540
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "visible": true
+        },
+        {
+          "type": "shape",
+          "id": "v1",
+          "shape": {
+            "rect": {
+              "radius": 0.0,
+              "size": [
+                18,
+                760
+              ]
+            }
+          },
+          "fill": "#000000",
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "depth_test": false,
+          "effects": [],
+          "opacity": 1.0,
+          "parallax": [
+            0,
+            0
+          ],
+          "solid": false,
+          "transform": {
+            "origin": "anchor",
+            "position": [
+              1166.6666666666665,
+              540
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "visible": true
+        },
+        {
+          "type": "shape",
+          "id": "h",
+          "shape": {
+            "rect": {
+              "radius": 0.0,
+              "size": [
+                1240,
+                18
+              ]
+            }
+          },
+          "fill": "#000000",
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "depth_test": false,
+          "effects": [],
+          "opacity": 1.0,
+          "parallax": [
+            0,
+            0
+          ],
+          "solid": false,
+          "transform": {
+            "origin": "anchor",
+            "position": [
+              960,
+              413.3333333333333
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "visible": true
+        },
+        {
+          "type": "shape",
+          "id": "h2",
+          "shape": {
+            "rect": {
+              "radius": 0.0,
+              "size": [
+                1240,
+                18
+              ]
+            }
+          },
+          "fill": "#000000",
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "depth_test": false,
+          "effects": [],
+          "opacity": 1.0,
+          "parallax": [
+            0,
+            0
+          ],
+          "solid": false,
+          "transform": {
+            "origin": "anchor",
+            "position": [
+              960,
+              666.6666666666666
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "visible": true
+        },
+        {
+          "type": "shape",
+          "id": "pass",
+          "shape": {
+            "ellipse": {
+              "size": [
+                150,
+                34
+              ]
+            }
+          },
+          "fill": "#000000",
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "depth_test": false,
+          "effects": [],
+          "opacity": 1.0,
+          "parallax": [
+            0,
+            0
+          ],
+          "solid": false,
+          "transform": {
+            "origin": "anchor",
+            "position": {
+              "keys": [
+                [
+                  0,
+                  [
+                    -300,
+                    330
+                  ]
+                ],
+                [
+                  400,
+                  [
+                    -300,
+                    330
+                  ]
+                ],
+                [
+                  406,
+                  [
+                    2300,
+                    250
+                  ]
+                ],
+                [
+                  460,
+                  [
+                    2300,
+                    250
+                  ]
+                ]
+              ],
+              "loop": "repeat",
+              "invert": false
+            },
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "visible": true
+        },
+        {
+          "type": "shape",
+          "id": "pass2",
+          "shape": {
+            "ellipse": {
+              "size": [
+                64,
+                46
+              ]
+            }
+          },
+          "fill": "#000000",
+          "blend": "normal",
+          "blend_space": "canvas",
+          "cache": false,
+          "depth_test": false,
+          "effects": [],
+          "opacity": 1.0,
+          "parallax": [
+            0,
+            0
+          ],
+          "solid": false,
+          "transform": {
+            "origin": "anchor",
+            "position": {
+              "keys": [
+                [
+                  0,
+                  [
+                    -300,
+                    312
+                  ]
+                ],
+                [
+                  400,
+                  [
+                    -300,
+                    312
+                  ]
+                ],
+                [
+                  406,
+                  [
+                    2300,
+                    232
+                  ]
+                ],
+                [
+                  460,
+                  [
+                    2300,
+                    232
+                  ]
+                ]
+              ],
+              "loop": "repeat",
+              "invert": false
+            },
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "skew": [
+              0.0,
+              0.0
+            ]
+          },
+          "visible": true
+        }
+      ],
+      "clip": false,
+      "color": "#ffffff",
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "depth_test": false,
+      "effects": [],
+      "opacity": 1.0,
+      "parallax": [
+        0,
+        0
+      ],
+      "solid": false,
+      "transform": {
+        "origin": "anchor",
+        "position": [
+          0,
+          0
+        ],
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ]
+      },
+      "visible": false,
+      "space": "2d"
+    },
+    {
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "color": "#ffffff",
+      "depth_test": false,
+      "effects": [],
+      "id": "wall",
+      "image": "wall",
+      "opacity": 1.0,
+      "parallax": [
+        0,
+        0
+      ],
+      "size": [
+        1920,
+        1280
+      ],
+      "solid": false,
+      "transform": {
+        "origin": "anchor",
+        "position": [
+          960,
+          520
+        ],
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ]
+      },
+      "type": "image",
+      "visible": true,
+      "lighting": {
+        "normal": "wall_n",
+        "roughness": 0.9,
+        "strength": 1,
+        "emissive": 0.0,
+        "reflection": 0.0
+      }
+    },
+    {
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "color": "#8a7a6a",
+      "depth_test": false,
+      "effects": [],
+      "id": "floor",
+      "image": "floor",
+      "opacity": 1.0,
+      "parallax": [
+        0,
+        0
+      ],
+      "size": [
+        1920,
+        640
+      ],
+      "solid": false,
+      "transform": {
+        "origin": "anchor",
+        "position": [
+          960,
+          1150
+        ],
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ]
+      },
+      "type": "image",
+      "visible": true,
+      "lighting": {
+        "normal": "floor_n",
+        "roughness": 0.7,
+        "strength": 1,
+        "emissive": 0.0,
+        "reflection": 0.0
+      }
+    },
+    {
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "color": "#3a4d70",
+      "cone": [
+        34,
+        42
+      ],
+      "depth_test": false,
+      "effects": [],
+      "id": "fill",
+      "intensity": 1.5,
+      "length": 256,
+      "light": "point",
+      "opacity": 1.0,
+      "parallax": [
+        0,
+        0
+      ],
+      "radius": 2600,
+      "shadow_bias": 0.2,
+      "shadow_resolution": null,
+      "shadows": false,
+      "solid": false,
+      "transform": {
+        "origin": "anchor",
+        "position": [
+          1100,
+          300
+        ],
+        "rotation": 0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ],
+        "tilt": [
+          0,
+          0
+        ]
+      },
+      "type": "light",
+      "visible": true,
+      "z": 700
+    },
+    {
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "color": "#b9d4f7",
+      "cone": [
+        34,
+        40
+      ],
+      "depth_test": false,
+      "effects": [],
+      "id": "moon",
+      "intensity": 3.4,
+      "length": 256,
+      "light": "spot",
+      "opacity": 1.0,
+      "parallax": [
+        0,
+        0
+      ],
+      "radius": 2600,
+      "shadow_bias": 0.2,
+      "shadow_resolution": null,
+      "shadows": false,
+      "solid": false,
+      "transform": {
+        "origin": "anchor",
+        "position": [
+          640,
+          280
+        ],
+        "rotation": -30,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ],
+        "tilt": [
+          66,
+          0
+        ]
+      },
+      "type": "light",
+      "visible": true,
+      "z": 900,
+      "texture": {
+        "layer": "window",
+        "invert": false
+      },
+      "volumetric": {
+        "density": 0.08,
+        "samples": 16,
+        "shafts": 0.5
+      }
+    },
+    {
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "color": "#ffffff",
+      "depth_test": false,
+      "effects": [],
+      "id": "dust",
+      "opacity": 1.0,
+      "parallax": [
+        0,
+        0
+      ],
+      "solid": false,
+      "system": "dust",
+      "transform": {
+        "origin": "anchor",
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ]
+      },
+      "type": "particles",
+      "visible": true,
+      "lighting": {
+        "roughness": 0.5,
+        "strength": 1,
+        "emissive": 0.0,
+        "reflection": 0.0
+      }
+    },
+    {
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "depth_test": false,
+      "effects": [
+        {
+          "effect": "vignette",
+          "enabled": true,
+          "optional": false,
+          "params": {
+            "center": [
+              0.5,
+              0.5
+            ],
+            "color": "#000000",
+            "intensity": 0.75,
+            "radius": 1.0,
+            "roundness": 1.0,
+            "softness": 0.8
+          }
+        }
+      ],
+      "id": "post",
+      "opacity": 1.0,
+      "parallax": [
+        0,
+        0
+      ],
+      "redraw": false,
+      "rgb": false,
+      "size": "canvas",
+      "solid": false,
+      "transform": {
+        "origin": "anchor",
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ]
+      },
+      "type": "adjustment",
+      "visible": true
+    }
+  ],
+  "listens": [],
+  "particles": {
+    "dust": {
+      "capacity": 260,
+      "children": [],
+      "collide": [],
+      "emitters": [
+        {
+          "audio_gate": false,
+          "bursts": [],
+          "delay": 0,
+          "duration": null,
+          "inherit": 0,
+          "rate": 18,
+          "shape": {
+            "box": {
+              "from": [
+                0,
+                0
+              ],
+              "inner": [
+                0,
+                0
+              ],
+              "to": [
+                1920,
+                1080
+              ]
+            }
+          }
+        }
+      ],
+      "forces": [
+        {
+          "gravity": {
+            "invert": false,
+            "kind": "relative",
+            "unit": "db",
+            "audio": "bass",
+            "scale": 220,
+            "offset": 4,
+            "smooth": {
+              "up": 0.3,
+              "down": 1.5
+            }
+          },
+          "window": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "turbulence": {
+            "mask": [
+              1,
+              1
+            ],
+            "scale": 0.003,
+            "speed": 0,
+            "strength": 14,
+            "time_scale": 1
+          },
+          "window": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "drag": 0.6,
+          "window": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "init": {
+        "angle": [
+          0,
+          360,
+          1
+        ],
+        "color": [
+          "#f4efe6",
+          "#dfe8ff",
+          1
+        ],
+        "frame": [
+          0.0,
+          0.0,
+          1
+        ],
+        "gradient": [],
+        "life": [
+          10,
+          16,
+          1
+        ],
+        "remap": [],
+        "rotation": [
+          0.0,
+          0.0,
+          1
+        ],
+        "size": [
+          2,
+          5,
+          1
+        ],
+        "speed": [
+          2,
+          10,
+          1
+        ],
+        "spin": [
+          0.0,
+          0.0,
+          1
+        ],
+        "tilt": {
+          "angle": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "spin": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "lock": [],
+      "points": [],
+      "prewarm": 10,
+      "render": {
+        "angle": null,
+        "aspect": 1,
+        "color_over_life": [
+          [
+            0,
+            "#ffffff00"
+          ],
+          [
+            0.15,
+            "#ffffff99"
+          ],
+          [
+            0.85,
+            "#ffffff99"
+          ],
+          [
+            1,
+            "#ffffff00"
+          ]
+        ],
+        "cycles": null,
+        "fps": 12.0,
+        "lit": true,
+        "mix": false,
+        "size_over_life": []
+      },
+      "seed": 3,
+      "space": "local"
+    }
+  },
+  "pools": {},
+  "schema": "reiwand.scene/2",
+  "scripts": [],
+  "templates": {},
+  "timelines": []
+}
