@@ -25,6 +25,7 @@ pub(in crate::compositor) enum Snap {
 pub(in crate::compositor) struct ViewSlot {
     pub(in crate::compositor) id: u32,
     pub(in crate::compositor) size: (u32, u32),
+    pub(in crate::compositor) page: ((u32, u32), f64),
     pub(in crate::compositor) opened: bool,
     pub(in crate::compositor) visible: Option<bool>,
     pub(in crate::compositor) live: bool,
@@ -60,7 +61,7 @@ pub(super) struct Shared {
 
 impl ViewSlot {
     pub(super) fn new(id: u32, size: (u32, u32)) -> ViewSlot {
-        ViewSlot { id, size, ..ViewSlot::default() }
+        ViewSlot { id, size, page: (size, 1.0), ..ViewSlot::default() }
     }
 
     pub(super) fn reset(&mut self) {

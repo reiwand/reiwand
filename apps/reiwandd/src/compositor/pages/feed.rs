@@ -23,7 +23,7 @@ impl State {
                     pointer: allowed.pointer || moves,
                     clicks: allowed.clicks || presses_allowed,
                 };
-                let (w, h) = (f64::from(view.size.0), f64::from(view.size.1));
+                let (w, h) = (f64::from(view.page.0.0), f64::from(view.page.0.1));
                 let at = state.pos.filter(|_| moves).map(|[x, y]| (f64::from(x) * w, f64::from(y) * h));
                 if moves && at != view.pointer {
                     view.pointer = at;

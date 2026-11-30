@@ -29,7 +29,7 @@ impl State {
         for view in slot.views.values_mut().filter(|v| !v.opened) {
             view.opened = true;
             let properties = view.sent.clone();
-            out.push(ToWeb::Open { view: view.id, size: view.size, scale: 1.0, properties });
+            out.push(ToWeb::Open { view: view.id, size: view.page.0, scale: view.page.1, properties });
             out.push(ToWeb::Fps { view: view.id, fps: view.fps.max(1) });
             if !view.live {
                 out.push(ToWeb::Visible { view: view.id, visible: false });

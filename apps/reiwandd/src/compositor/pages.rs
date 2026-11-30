@@ -18,6 +18,7 @@ pub(super) mod snap;
 #[cfg(test)]
 pub(super) mod tests;
 mod view;
+mod viewport;
 
 pub(super) use ending::settle;
 use keys::Views;
@@ -167,6 +168,7 @@ impl State {
             .filter(|v| v.opened)
             .map(|v| ToWeb::Close(v.id))
             .collect();
+        let screen = self.screen();
         for (name, size, (active, watched), fps, spec) in views {
             if !slot.views.contains_key(name) {
                 slot.views.insert(name.clone(), ViewSlot::new(slot.next, *size));
@@ -178,8 +180,9 @@ impl State {
                 view.unseen = None;
             }
             let visible = &(*active && (*watched || now < unseen + GRACE));
-            if view.opened && view.size != *size {
-                out.push(ToWeb::Resize { view: view.id, size: *size, scale: 1.0 });
+            let page = viewport::viewport(name, *size, screen);
+            if view.opened && (view.size != *size || view.page != page) {
+                out.push(ToWeb::Resize { view: view.id, size: page.0, scale: page.1 });
             }
             if view.opened && view.visible != Some(*visible) {
                 out.push(ToWeb::Visible { view: view.id, visible: *visible });
@@ -188,7 +191,8 @@ impl State {
             if view.opened && view.fps != *fps {
                 out.push(ToWeb::Fps { view: view.id, fps: *fps });
             }
-            (view.size, view.fps, view.live, view.spec) = (*size, *fps, *visible, Some(spec.clone()));
+            (view.size, view.page, view.fps, view.live) = (*size, page, *fps, *visible);
+            view.spec = Some(spec.clone());
         }
         out.iter().for_each(|m| slot.send(m));
     }

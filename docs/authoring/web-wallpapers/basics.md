@@ -106,6 +106,12 @@ Where that engine is not present (Ubuntu 24.04), the daemon rejects web wallpape
 instead of leaving the screen blank, and says so in `reiwand-ctl lib apply`, in the app and in the
 error of the screen. On the phone the system WebView is used.
 
+On a screen, the page is as large as the screen in pixels. In a preview (the editor, the card of
+the library, the thumbnail captured from the editor) it is laid out at the size of the largest
+screen, with the shape of the preview, and drawn smaller: `innerWidth`, `innerHeight`, the number of
+things a page makes for its area and how fast they cross it are those of the desktop.
+`devicePixelRatio` stays 1.
+
 Codecs: for the video to play on all systems, encode it in VP9, VP8 or AV1 (WebM or MP4 with AV1)
 and the sound in Opus or Vorbis. H.264 and AAC only play where the system brings a full `ffmpeg`
 (for example Arch) and are expected not to on Fedora (not checked with a real video) nor in the
