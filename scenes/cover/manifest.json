@@ -18,7 +18,17 @@
       ],
       "license": "OFL-1.1",
       "attribution": "Fraunces, by The Fraunces Project Authors",
-      "url": "https://github.com/undercasetype/Fraunces"
+      "url": "https://github.com/undercasetype/Fraunces",
+      "source": null
+    },
+    {
+      "paths": [
+        "assets/cover.png"
+      ],
+      "license": "CC0-1.0",
+      "attribution": "Reiwand contributors",
+      "url": null,
+      "source": null
     }
   ],
   "default_locale": "en",

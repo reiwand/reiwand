@@ -17,7 +17,18 @@
       ],
       "license": "CC0-1.0",
       "attribution": "Models and textures from Poly Haven: Dead Tree Trunk, Dead Quiver Trunk, Dry Branches Medium 01, Tree Stump 01, Rock Moss Set 01, Lantern 01, Wooden Axe and Forrest Ground 03",
-      "url": "https://polyhaven.com"
+      "url": "https://polyhaven.com",
+      "source": null
+    },
+    {
+      "paths": [
+        "assets/flame.png",
+        "assets/visitor.png"
+      ],
+      "license": "CC0-1.0",
+      "attribution": "Reiwand contributors",
+      "url": null,
+      "source": null
     }
   ],
   "default_locale": "en",
@@ -53,7 +64,14 @@
   "requires": {
     "engine": null,
     "features": [
-      "ambient_light"
+      "ambient_light",
+      "camera3d",
+      "inputs.audio",
+      "lights",
+      "model3d",
+      "particle_looks",
+      "particles2",
+      "shadows"
     ],
     "gpu": null,
     "packages": []

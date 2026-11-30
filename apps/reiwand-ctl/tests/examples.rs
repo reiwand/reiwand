@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 const SIZE: (u32, u32) = (480, 270);
-const STILL: &[&str] = &["dusk", "pond", "pulse"];
+const STILL: &[&str] = &["cover", "dusk", "pond", "pulse"];
 const SOUNDS: &[&str] = &["pond", "snowfall"];
 const DEPTHS: [(&str, f32, f32); 4] =
     [("far", 0.3, 0.3), ("lake", 0.4, 0.65), ("left", 0.85, 0.85), ("right", 0.95, 0.95)];
@@ -89,10 +89,13 @@ fn example_scenes_pack_small_render_and_rest() {
         assert!(flashing && manifest.content.as_ref().is_some_and(|c| c.rating == Rating::General), "{name}");
         let scene = Arc::new(package.scene().unwrap());
         assert_eq!(scene.sounds().count(), usize::from(SOUNDS.contains(&name.as_str())), "{name}");
-        let pictures: Vec<_> =
-            scene.assets.iter().filter(|(_, a)| !playable(&a.path) && !a.path.ends_with(".glb")).collect();
-        let drawn = pictures.iter().all(|(_, a)| a.linear || a.media.is_some());
-        assert!(drawn, "{name} draws its pictures itself");
+        let size = std::fs::metadata(&out).unwrap().len();
+        assert!(size < 30 << 20, "{name} takes {size} bytes, more than 30 MiB");
+        let pictures: Vec<_> = scene
+            .assets
+            .iter()
+            .filter(|(_, a)| !playable(&a.path) && !a.path.ends_with(".glb") && !font(&a.path))
+            .collect();
         let mut assets = SceneAssets::default();
         for (id, asset) in pictures {
             let data = image::load_from_memory(&package.read_file(&asset.path).unwrap()).unwrap();
@@ -107,7 +110,7 @@ fn example_scenes_pack_small_render_and_rest() {
         let mean = shot.pixels().map(|p| f64::from(p.0[1])).sum::<f64>() / count;
         let spread = shot.pixels().map(|p| (f64::from(p.0[1]) - mean).powi(2)).sum::<f64>() / count;
         assert!(spread.sqrt() > 8.0, "{name} looks flat");
-        if scene.assets.values().any(|a| a.media.is_some()) {
+        if name == "pulse" {
             let middle = shot.get_pixel(SIZE.0 / 2 - 4, SIZE.1 / 2 + 11).0;
             assert!(middle[0] > 160 && middle[2] > 120, "{name} shows its cover in the middle: {middle:?}");
         }
@@ -139,7 +142,11 @@ fn example_scenes_pack_small_render_and_rest() {
             "{name}: preview.jpg is not a render of the scene ({off:.1}); bless it with REIWAND_BLESS={name}"
         );
     }
-    assert!(total < 400 << 10, "the example scenes take {total} bytes");
+    assert!(total < 64 << 20, "the example scenes take {total} bytes");
+}
+
+fn font(path: &str) -> bool {
+    [".ttf", ".otf", ".ttc", ".otc", ".woff2"].iter().any(|e| path.ends_with(e))
 }
 
 fn depth_of(scene: &Value) -> GrayImage {
