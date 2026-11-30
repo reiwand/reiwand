@@ -74,19 +74,56 @@
   "ext": {},
   "layers": [
     {
+      "type": "shape",
+      "id": "sky",
+      "shape": {
+        "rect": {
+          "radius": 0.0,
+          "size": [
+            1920,
+            1080
+          ]
+        }
+      },
+      "gradient": {
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "radial": false,
+        "stops": [
+          [
+            0,
+            "#02040a"
+          ],
+          [
+            0.38,
+            "#0a1222"
+          ],
+          [
+            0.5,
+            "#141c2c"
+          ],
+          [
+            1,
+            "#05070c"
+          ]
+        ]
+      },
       "blend": "normal",
       "blend_space": "canvas",
       "cache": false,
-      "color": "#0b1020",
       "depth_test": false,
       "effects": [],
-      "id": "background",
       "opacity": 1.0,
       "parallax": [
         0,
         0
       ],
-      "size": "canvas",
       "solid": false,
       "transform": {
         "origin": "anchor",
@@ -100,7 +137,36 @@
           0.0
         ]
       },
-      "type": "solid",
+      "visible": true
+    },
+    {
+      "blend": "add",
+      "blend_space": "canvas",
+      "cache": false,
+      "color": "#ffffff",
+      "depth_test": false,
+      "effects": [],
+      "id": "stars",
+      "opacity": 0.8,
+      "parallax": [
+        0,
+        0
+      ],
+      "solid": false,
+      "system": "stars",
+      "transform": {
+        "origin": "anchor",
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ]
+      },
+      "type": "particles",
       "visible": true
     },
     {
@@ -185,6 +251,72 @@
         ]
       },
       "type": "group",
+      "visible": true
+    },
+    {
+      "type": "shape",
+      "id": "haze",
+      "shape": {
+        "rect": {
+          "radius": 0.0,
+          "size": [
+            1920,
+            1080
+          ]
+        }
+      },
+      "gradient": {
+        "from": [
+          0,
+          0.26
+        ],
+        "to": [
+          0,
+          0.5
+        ],
+        "radial": false,
+        "stops": [
+          [
+            0,
+            "#0b142400"
+          ],
+          [
+            0.55,
+            "#0c1526e6"
+          ],
+          [
+            0.8,
+            "#0b1322cc"
+          ],
+          [
+            1,
+            "#0b132200"
+          ]
+        ]
+      },
+      "blend": "normal",
+      "blend_space": "canvas",
+      "cache": false,
+      "depth_test": false,
+      "effects": [],
+      "opacity": 1.0,
+      "parallax": [
+        0,
+        0
+      ],
+      "solid": false,
+      "transform": {
+        "origin": "anchor",
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "skew": [
+          0.0,
+          0.0
+        ]
+      },
       "visible": true
     },
     {
@@ -823,6 +955,142 @@
           [
             1,
             "#40100000"
+          ]
+        ],
+        "cycles": null,
+        "fps": 12.0,
+        "lit": false,
+        "mix": false,
+        "size_over_life": []
+      },
+      "seed": 3,
+      "space": "local"
+    },
+    "stars": {
+      "capacity": 500,
+      "children": [],
+      "collide": [],
+      "emitters": [
+        {
+          "audio_gate": false,
+          "bursts": [
+            {
+              "at": 0,
+              "count": 320,
+              "every": 580
+            }
+          ],
+          "delay": 0,
+          "duration": null,
+          "inherit": 0,
+          "rate": 0,
+          "shape": {
+            "box": {
+              "from": [
+                0,
+                0
+              ],
+              "inner": [
+                0,
+                0
+              ],
+              "to": [
+                1920,
+                430
+              ]
+            }
+          }
+        }
+      ],
+      "forces": [],
+      "init": {
+        "angle": [
+          245,
+          295,
+          1
+        ],
+        "color": [
+          "#dfe8ff",
+          "#fff1d6",
+          1
+        ],
+        "frame": [
+          0.0,
+          0.0,
+          1
+        ],
+        "gradient": [],
+        "life": [
+          590,
+          600,
+          1
+        ],
+        "remap": [],
+        "rotation": [
+          0.0,
+          0.0,
+          1
+        ],
+        "size": [
+          2,
+          5,
+          1
+        ],
+        "speed": [
+          0,
+          0,
+          1
+        ],
+        "spin": [
+          0.0,
+          0.0,
+          1
+        ],
+        "tilt": {
+          "angle": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "spin": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "lock": [],
+      "points": [],
+      "prewarm": 1,
+      "render": {
+        "angle": null,
+        "aspect": 1,
+        "color_over_life": [
+          [
+            0,
+            "#ffffff00"
+          ],
+          [
+            0.02,
+            "#ffffffcc"
+          ],
+          [
+            0.98,
+            "#ffffffcc"
+          ],
+          [
+            1,
+            "#ffffff00"
           ]
         ],
         "cycles": null,
