@@ -5,7 +5,7 @@ use crate::value::Binding;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-pub const COVER_SIDE: u32 = 256;
+pub const COVER_SIDE: u32 = 1024;
 pub const MEDIA_TRIGGERS: [&str; 4] = ["play", "pause", "track", "cover"];
 pub const MAX_PLACEHOLDER: usize = 512;
 

@@ -14,11 +14,11 @@ fn photo(w: u32, h: u32) -> Vec<u8> {
 
 #[test]
 fn a_large_jpeg_is_decoded_at_the_size_the_scene_needs() {
-    let bytes = photo(2048, 1024);
+    let bytes = photo(4096, 2048);
     let small = jpeg(&bytes, 4096, 96 << 20).unwrap();
-    assert!(small.width() < 2048 && small.width() >= 256, "decoded at {}", small.width());
-    assert!(small.height() < 1024 && small.height() >= 128);
-    assert_eq!(decode(&bytes).unwrap().pixels.size(), (256, 128));
+    assert!(small.width() < 4096 && small.width() >= 1024, "decoded at {}", small.width());
+    assert!(small.height() < 2048 && small.height() >= 512);
+    assert_eq!(decode(&bytes).unwrap().pixels.size(), (1024, 512));
 }
 
 #[test]

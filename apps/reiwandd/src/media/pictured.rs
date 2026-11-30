@@ -12,12 +12,19 @@ fn png(w: u32, h: u32, color: [u8; 4]) -> Vec<u8> {
 }
 
 #[test]
-fn covers_shrink_to_256_pixels_and_keep_their_shape() {
-    assert_eq!(reduced(DynamicImage::new_rgba8(600, 300)).dimensions(), (256, 128));
-    assert_eq!(reduced(DynamicImage::new_rgb8(90, 2000)).dimensions(), (12, 256));
+fn covers_shrink_to_1024_pixels_and_keep_their_shape() {
+    assert_eq!(reduced(DynamicImage::new_rgba8(2048, 1024)).dimensions(), (1024, 512));
+    assert_eq!(reduced(DynamicImage::new_rgb8(90, 4000)).dimensions(), (23, 1024));
+    assert_eq!(
+        reduced(DynamicImage::new_rgba8(1000, 1000)).dimensions(),
+        (1000, 1000),
+        "never enlarged nor reduced"
+    );
+    assert_eq!(reduced(DynamicImage::new_rgba8(1024, 600)).dimensions(), (1024, 600));
     assert_eq!(reduced(DynamicImage::new_rgba8(64, 64)).dimensions(), (64, 64));
-    let cover = decode(&png(512, 512, [200, 10, 10, 255])).unwrap();
-    assert_eq!(cover.pixels.size(), (256, 256));
+    let cover = decode(&png(2048, 2048, [200, 10, 10, 255])).unwrap();
+    assert_eq!(cover.pixels.size(), (1024, 1024));
+    assert_eq!(decode(&png(1000, 1000, [200, 10, 10, 255])).unwrap().pixels.size(), (1000, 1000));
     assert!(decode(b"not a picture").is_none());
     assert!(decode(&png(MAX_SIDE, 2, [9, 9, 9, 255])).is_some());
     assert!(

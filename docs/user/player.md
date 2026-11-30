@@ -65,7 +65,7 @@ and *Previous cover*, made from the chosen image, and lets you choose that repla
 from the terminal, `reiwand-ctl scene asset FOLDER cover --cover current --placeholder IMAGE`,
 and with `--field /scene/layers/0/image` it puts it in that field in a single step, using a cover
 that already exists or creating another, never converting a normal image. Covers are read once
-per track, reduced to 256 pixels at most and only live in memory.
+per track, reduced to 1024 pixels at most (never enlarged) and only live in memory.
 
 Five colors come out of each cover, computed once: the primary, the secondary and the tertiary
 (the most frequent), one for text that reads well over the primary and a high-contrast black or

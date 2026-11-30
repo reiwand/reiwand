@@ -15,7 +15,7 @@ fn a_made_up_track_brings_its_cover_to_the_pictures_that_follow_the_player() {
     assert_eq!((made.state.title.as_str(), made.state.cover, made.state.playing), ("Night Drive", 1, true));
     assert!(made.state.colors.is_some());
     let cover = made.cover.unwrap();
-    assert_eq!(cover.dimensions(), (256, 128));
+    assert_eq!(cover.dimensions(), (600, 300));
     let mut doc = json!({ "scene": { "schema": reiwand_scene::SCHEMA, "canvas": { "size": [8, 8], "fit": "fill", "background": "#000000" },
         "clock": { "max_fps": "display" },
         "assets": { "art": { "path": "assets/cover.png", "media": "current" } },
@@ -24,7 +24,7 @@ fn a_made_up_track_brings_its_cover_to_the_pictures_that_follow_the_player() {
     let scene = reiwand_scene::Scene::load(&doc["scene"].to_string(), &Default::default()).unwrap();
     let mut assets = SceneAssets::default();
     dress(&mut assets, &scene, &cover);
-    assert_eq!(assets.images["art"].size(), (256, 128));
+    assert_eq!(assets.images["art"].size(), (600, 300));
 }
 
 #[test]

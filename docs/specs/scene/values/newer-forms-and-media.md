@@ -62,8 +62,8 @@ cover cannot be read. Covers are read once per track (the last eight fetched fro
 kept in memory by address while `media.remote_covers` stays on, so they are not fetched again), also when a new track keeps the address of
 the one before (a cover with the same bytes stays the same cover), from `file://` addresses of at
 most 16 MiB, from `data:` addresses (base64 or percent-escaped, at most 16 MiB of bytes once decoded and a text of at most a third more, no network, the type it declares ignored: the bytes say which picture it is; none of it is logged or kept apart from a short key, a refused cover logs only its scheme) or, only with `media.remote_covers` on (`dbus.md`), from `http` and `https` addresses
-of at most 4 MiB within 5 seconds, pictures of more than 4096 pixels a side are refused, and JPEG covers are decoded already scaled down by the decoder (at most 1/8 of each side, never below 256 pixels on the long side) instead of at full size; they
-are reduced in memory to at most 256 pixels on the longer side in
+of at most 4 MiB within 5 seconds, pictures of more than 4096 pixels a side are refused, and JPEG covers are decoded already scaled down by the decoder (at most 1/8 of each side, never below 1024 pixels on the long side) instead of at full size; they
+are reduced in memory to at most 1024 pixels on the longer side, never enlarged, in
 sRGB, keeping their shape, and never written to disk. A layer that shows a cover keeps its `size`,
 so a square `size` suits most covers. The colors are worked out once per cover: the three
 most common colors of the cover reduced to 64 × 64 (k-means of three in OKLab, transparent pixels

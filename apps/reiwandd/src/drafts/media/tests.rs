@@ -48,7 +48,7 @@ fn a_simulated_cover_is_a_picture_inside_the_scene_folder() {
         .unwrap();
     let f = frame(dir.path(), json!({"title": "x", "cover": "assets/cover.png"})).unwrap();
     let cover = f.cover.as_ref().unwrap();
-    assert_eq!((cover.pixels.size(), f.state.cover), ((256, 256), cover.serial));
+    assert_eq!((cover.pixels.size(), f.state.cover), ((300, 300), cover.serial));
     for wrong in ["../cover.png", "/etc/passwd", "assets/missing.png"] {
         let refused = frame(dir.path(), json!({"cover": wrong})).map(drop).unwrap_err().to_string();
         assert!(refused.contains("media.cover"), "{wrong}: {refused}");
