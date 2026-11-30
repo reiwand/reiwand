@@ -817,8 +817,8 @@
       "transform": {
         "origin": "anchor",
         "position": [
-          1260,
-          300
+          960,
+          200
         ],
         "rotation": 0.0,
         "scale": [
@@ -830,7 +830,7 @@
           0.0
         ],
         "tilt": [
-          62,
+          70,
           0
         ]
       },
