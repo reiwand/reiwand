@@ -45,7 +45,9 @@ its color and position do not. Each character comes from the first font of `font
 that has it, then from `sans-serif`, and if none of them has it either (for example Japanese or
 Chinese with a Latin font), from an installed font that has it: regular upright faces first, then the
 rest, and once one is found the choice is kept for that character. Only when no installed font has it
-does it show as a box. Letters are placed one after another with the
+does it show as a box. In the Flatpak the installed fonts are the computer's (`/run/host/fonts`,
+`/run/host/local-fonts` and `/run/host/user-fonts`) and the runtime's; in the AppImage, the
+computer's. Letters are placed one after another with the
 spacing of the font, without joining or reordering: right-to-left writing and scripts that need
 joined forms (Arabic, scripts of India) do not look right. A font that cannot be read is replaced
 by the system one.

@@ -12,11 +12,22 @@ pub struct Fonts {
     faces: HashMap<fontdb::ID, Option<FontArc>>,
 }
 
+const HOST_FONTS: [&str; 3] = ["/run/host/fonts", "/run/host/local-fonts", "/run/host/user-fonts"];
+
 fn database() -> &'static fontdb::Database {
     static DB: OnceLock<fontdb::Database> = OnceLock::new();
     DB.get_or_init(|| {
         let mut db = fontdb::Database::new();
         db.load_system_fonts();
+        for dir in HOST_FONTS.iter().map(std::path::Path::new).filter(|d| d.is_dir()) {
+            let within = |f: &fontdb::FaceInfo| match &f.source {
+                fontdb::Source::File(path) | fontdb::Source::SharedFile(path, _) => path.starts_with(dir),
+                fontdb::Source::Binary(_) => false,
+            };
+            if !db.faces().any(within) {
+                db.load_fonts_dir(dir);
+            }
+        }
         let has =
             |db: &fontdb::Database, name: &str| db.faces().any(|f| f.families.iter().any(|(n, _)| n == name));
         let pick =
