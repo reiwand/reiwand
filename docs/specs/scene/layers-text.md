@@ -34,7 +34,9 @@ texts look the same on GPUs without 16-bit float textures and the processor neve
 
 A text is laid out again only when its text, size on screen or layout changes; its color, the color of
 its background and its position never lay it out again. Each character comes from the first font of
-`font` and `fallback` that has it, then from the system `sans-serif`; letters are placed one after
+`font` and `fallback` that has it, then from the system `sans-serif`, then from the first installed face
+(regular upright faces first) that has it, chosen once per character and kept for the life of the font
+set; only a character no installed face has is drawn as the missing-glyph box. Letters are placed one after
 another with the kerning of their font, without joining or reordering them, so scripts that need
 shaping (Arabic, Indic scripts) or right-to-left text do not show correctly yet. A font file is at most
 32 MiB, also once a `.woff2` is unpacked; a font that cannot be read is replaced by the system one.

@@ -43,9 +43,10 @@ fn clock_now() -> f64 {
 }
 
 pub(crate) fn measure(dir: &Path, doc: &Value, layer: &Value, t: f64) -> Option<Measured> {
-    let chain = set::chain(dir, doc, layer);
+    let text = shown(doc, layer, t);
+    let chain = set::chain(dir, doc, layer, &text);
     let size = layer["size"].as_f64().unwrap_or(48.0) as f32;
-    reiwand_type::measure(&chain, &shown(doc, layer, t), size, &set::layout(layer, t))
+    reiwand_type::measure(&chain, &text, size, &set::layout(layer, t))
 }
 
 pub fn query(dir: &Path, doc: &Value, q: &Value) -> Value {

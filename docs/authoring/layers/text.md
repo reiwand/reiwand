@@ -42,7 +42,10 @@ box that its font declares (what rises above and what drops below the baseline, 
 letters of a font that declares wrongly what drops below, is cut at the edge if `padding` leaves it
 no room. A text is composed again only when the text, the size on screen or the composition change;
 its color and position do not. Each character comes from the first font of `font` and `fallback`
-that has it, and if none does, from `sans-serif`. Letters are placed one after another with the
+that has it, then from `sans-serif`, and if none of them has it either (for example Japanese or
+Chinese with a Latin font), from an installed font that has it: regular upright faces first, then the
+rest, and once one is found the choice is kept for that character. Only when no installed font has it
+does it show as a box. Letters are placed one after another with the
 spacing of the font, without joining or reordering: right-to-left writing and scripts that need
 joined forms (Arabic, scripts of India) do not look right. A font that cannot be read is replaced
 by the system one.

@@ -1,4 +1,4 @@
-use ab_glyph::{FontArc, FontVec};
+use ab_glyph::{Font, FontArc, FontRef, FontVec};
 use reiwand_scene::Scene;
 use std::collections::HashMap;
 use std::sync::{Arc, OnceLock};
@@ -8,6 +8,8 @@ pub use reiwand_scene::MAX_FONT;
 pub struct Fonts {
     packaged: HashMap<String, FontArc>,
     system: HashMap<String, Option<FontArc>>,
+    holders: HashMap<char, Option<fontdb::ID>>,
+    faces: HashMap<fontdb::ID, Option<FontArc>>,
 }
 
 fn database() -> &'static fontdb::Database {
@@ -33,6 +35,31 @@ fn database() -> &'static fontdb::Database {
         }
         db
     })
+}
+
+fn plain_first(db: &fontdb::Database) -> &'static [fontdb::ID] {
+    static ORDER: OnceLock<Vec<fontdb::ID>> = OnceLock::new();
+    ORDER.get_or_init(|| {
+        let mut faces: Vec<&fontdb::FaceInfo> = db.faces().collect();
+        faces.sort_by_key(|f| (f.style != fontdb::Style::Normal, f.weight.0.abs_diff(400), f.index));
+        faces.into_iter().map(|f| f.id).collect()
+    })
+}
+
+fn holder(c: char) -> Option<fontdb::ID> {
+    let db = database();
+    let has = |id: &&fontdb::ID| {
+        db.with_face_data(**id, |data, index| {
+            FontRef::try_from_slice_and_index(data, index).is_ok_and(|f| f.glyph_id(c).0 != 0)
+        }) == Some(true)
+    };
+    plain_first(db).iter().find(has).copied()
+}
+
+fn load(id: fontdb::ID) -> Option<FontArc> {
+    database()
+        .with_face_data(id, |data, index| FontVec::try_from_vec_and_index(data.to_vec(), index).ok())?
+        .map(FontArc::new)
 }
 
 fn system(name: &str) -> Option<FontArc> {
@@ -80,7 +107,8 @@ impl Fonts {
             }
             Some((id.to_owned(), found?))
         };
-        Fonts { packaged: faces.into_iter().filter_map(load).collect(), system: HashMap::new() }
+        let packaged = faces.into_iter().filter_map(load).collect();
+        Fonts { packaged, system: HashMap::new(), holders: HashMap::new(), faces: HashMap::new() }
     }
 
     pub fn add(&mut self, key: &str, data: &[u8], face: u32) -> bool {
@@ -103,10 +131,23 @@ impl Fonts {
         self.system.entry(name.to_owned()).or_insert_with(|| system(name)).clone()
     }
 
-    pub fn chain(&mut self, font: Option<&str>, fallback: &[String]) -> Vec<FontArc> {
+    pub fn chain(&mut self, font: Option<&str>, fallback: &[String], text: &str) -> Vec<FontArc> {
         let names = std::iter::once(font.unwrap_or_default()).chain(fallback.iter().map(String::as_str));
         let mut found: Vec<FontArc> = names.filter_map(|n| self.one(n)).collect();
         found.extend(self.one(""));
+        let mut added = Vec::new();
+        for c in text.chars().filter(|c| !c.is_whitespace() && !c.is_control()) {
+            if found.iter().any(|f| f.glyph_id(c).0 != 0) {
+                continue;
+            }
+            let Some(id) = *self.holders.entry(c).or_insert_with(|| holder(c)) else { continue };
+            if let Some(face) =
+                self.faces.entry(id).or_insert_with(|| load(id)).clone().filter(|_| !added.contains(&id))
+            {
+                added.push(id);
+                found.push(face);
+            }
+        }
         found
     }
 }
@@ -122,3 +163,7 @@ pub fn families() -> Vec<String> {
 pub fn installed(name: &str) -> bool {
     database().faces().any(|f| f.families.iter().any(|(n, _)| n == name))
 }
+
+#[cfg(test)]
+#[path = "fonts_tests.rs"]
+mod tests;

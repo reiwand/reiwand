@@ -28,7 +28,7 @@ fn resolve(fonts: &mut Fonts, dir: &Path, doc: &Value, name: &str) -> String {
     key
 }
 
-pub(super) fn chain(dir: &Path, doc: &Value, layer: &Value) -> Vec<FontArc> {
+pub(super) fn chain(dir: &Path, doc: &Value, layer: &Value, text: &str) -> Vec<FontArc> {
     let mut fonts = cache().lock().unwrap_or_else(|e| e.into_inner());
     let font = layer["font"].as_str().filter(|f| !f.is_empty()).map(|f| resolve(&mut fonts, dir, doc, f));
     let fallback: Vec<String> = layer["fallback"]
@@ -39,7 +39,7 @@ pub(super) fn chain(dir: &Path, doc: &Value, layer: &Value) -> Vec<FontArc> {
         .take(MAX_FALLBACK)
         .map(|n| resolve(&mut fonts, dir, doc, n))
         .collect();
-    fonts.chain(font.as_deref(), &fallback)
+    fonts.chain(font.as_deref(), &fallback, text)
 }
 
 fn at(v: &Value, t: f64, fallback: f64) -> f64 {

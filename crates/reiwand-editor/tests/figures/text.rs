@@ -17,7 +17,7 @@ fn fonted() -> bool {
 }
 
 fn drawn(text: &str, size: f32, layout: &Layout) -> [f64; 2] {
-    let chain = Fonts::from_faces([]).chain(None, &[]);
+    let chain = Fonts::from_faces([]).chain(None, &[], "");
     let image = reiwand_type::raster(&chain, text, size, reiwand_scene::Align::Left, 1.0, layout).unwrap();
     [f64::from(image.width()), f64::from(image.height())]
 }

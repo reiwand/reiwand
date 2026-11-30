@@ -50,7 +50,7 @@ impl Renderer {
             if let Some(entry) = view.texts.get_mut(&key) {
                 entry.used = frame_no;
             } else {
-                let fonts = view.fonts.chain(*font, fallback);
+                let fonts = view.fonts.chain(*font, fallback, text);
                 if let Some(image) = raster(&fonts, text, px, *align, px / size, layout) {
                     let (w, h) = image.dimensions();
                     let mut gpu = create_image(&self.device, &self.queue, image.as_raw(), w, h, w * 4);
