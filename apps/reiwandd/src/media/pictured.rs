@@ -1,4 +1,4 @@
-use super::covers::{MAX_ADDRESS, MAX_FILE, MAX_SIDE, decode, fetch, local, reduced};
+use super::covers::{MAX_ADDRESS, MAX_FILE, MAX_SIDE, decode, fetch, read_local, reduced, unreadable};
 use super::pictures::Pictures;
 use image::{DynamicImage, ImageFormat, Rgba, RgbaImage};
 use reqwest::Url;
@@ -34,11 +34,11 @@ fn only_local_files_of_at_most_16_mib_are_read_as_covers() {
     std::fs::write(&path, png(8, 8, [1, 2, 3, 255])).unwrap();
     let url = Url::from_file_path(&path).unwrap();
     assert!(url.as_str().contains("cover%20art.png"));
-    assert!(local(&url).is_some_and(|b| b.len() < 1024));
-    assert!(local(&Url::from_file_path(dir.path()).unwrap()).is_none(), "a folder is no cover");
+    assert!(read_local(&url).is_ok_and(|b| b.len() < 1024));
+    assert!(read_local(&Url::from_file_path(dir.path()).unwrap()).is_err(), "a folder is no cover");
     let big = dir.path().join("big.png");
     std::fs::File::create(&big).unwrap().set_len(MAX_FILE + 1).unwrap();
-    assert!(local(&Url::from_file_path(&big).unwrap()).is_none());
+    assert!(read_local(&Url::from_file_path(&big).unwrap()).is_err());
     let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
     runtime.block_on(async {
         assert!(fetch(url.as_str(), false).await.is_some());
@@ -119,4 +119,17 @@ fn a_new_cover_pushes_the_last_one_to_previous() {
         p.ask(6, "https://example.org/cover.png", false);
         assert_eq!(p.serial(), 0, "a cover from the internet stays out while the switch is off");
     });
+}
+
+#[test]
+fn a_cover_file_that_cannot_be_read_is_told_with_its_path_and_the_reason() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join(".var/app/tv.example.Player/data/Thumbnails/a/b.jpg");
+    let url = Url::from_file_path(&path).unwrap();
+    let why = read_local(&url).unwrap_err();
+    let said = unreadable(&url, &why);
+    assert_eq!(said, format!("cannot read the cover file {}: {why}", path.display()));
+    assert!(said.contains("No such file or directory"), "{said}");
+    let folder = Url::from_file_path(dir.path()).unwrap();
+    assert!(unreadable(&folder, &read_local(&folder).unwrap_err()).ends_with("not a file"));
 }

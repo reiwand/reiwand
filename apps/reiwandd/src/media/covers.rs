@@ -68,10 +68,23 @@ pub(crate) fn decode(bytes: &[u8]) -> Option<Arc<Cover>> {
     Some(Arc::new(Cover { serial, pixels: Pixels::new(image), colors, digest }))
 }
 
-pub(crate) fn local(url: &Url) -> Option<Vec<u8>> {
-    let path = url.to_file_path().ok()?;
-    let size = std::fs::metadata(&path).ok().filter(|m| m.is_file())?.len();
-    (size <= MAX_FILE).then(|| std::fs::read(&path).ok()).flatten()
+pub(crate) fn read_local(url: &Url) -> std::io::Result<Vec<u8>> {
+    let path = url
+        .to_file_path()
+        .map_err(|()| std::io::Error::new(std::io::ErrorKind::InvalidInput, "not a path of this computer"))?;
+    let size = std::fs::metadata(&path)?;
+    if !size.is_file() {
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "not a file"));
+    }
+    if size.len() > MAX_FILE {
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "larger than 16 MiB"));
+    }
+    std::fs::read(&path)
+}
+
+pub(crate) fn unreadable(url: &Url, why: &std::io::Error) -> String {
+    let path = url.to_file_path().map_or_else(|()| url.path().to_owned(), |p| p.display().to_string());
+    format!("cannot read the cover file {path}: {why}")
 }
 
 async fn remote(url: Url) -> Option<Vec<u8>> {
@@ -158,7 +171,11 @@ pub(crate) async fn fetch(address: &str, remote_on: bool) -> Option<Arc<Cover>> 
     } else {
         let url = Url::parse(address).ok()?;
         match url.scheme() {
-            "file" => tokio::task::spawn_blocking(move || local(&url)).await.ok()?,
+            "file" => {
+                let read =
+                    tokio::task::spawn_blocking(move || read_local(&url).map_err(|e| (url, e))).await.ok()?;
+                read.inspect_err(|(url, why)| tracing::warn!("{}", unreadable(url, why))).ok()
+            }
             "http" | "https" if remote_on => tokio::time::timeout(PATIENCE, remote(url)).await.ok()?,
             _ => None,
         }
