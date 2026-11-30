@@ -76,9 +76,9 @@ fn every_list_and_click_target_of_the_main_pages_takes_the_keyboard() {
         assert!(read(&format!("qml/{page}.qml")).contains("Sublist {"), "{page}");
     }
     let sublist = read("qml/Sublist.qml");
-    assert!(
-        sublist.contains("activeFocusOnTab: true") && sublist.contains("Qt.ControlModifier ? sublist.move(")
-    );
+    assert!(sublist.contains("modifiers & Qt.ControlModifier)\n            return move(index, index + by)"));
+    let row = read("qml/SublistRow.qml");
+    assert!(row.contains("activeFocusOnTab: true") && row.contains("owner.step(index, -1, event.modifiers)"));
     let list = read("qml/FocusList.qml");
     for needle in ["activeFocusOnTab: true", "keyNavigationEnabled: true", "Kirigami.Theme.focusColor"] {
         assert!(list.contains(needle), "{needle}");
