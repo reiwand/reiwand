@@ -140,6 +140,7 @@
 | `Follow=cursor` | [advanced-particles](../examples/advanced-particles) |
 | `Glide.amount` | [canvas-extras](../examples/canvas-extras) |
 | `Glide.delay` | [depth](../examples/depth) |
+| `Glide.follow=spring` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Glide.gyro` | [canvas-extras](../examples/canvas-extras) |
 | `Glide.offset` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Glyphs=auto` | [animation-and-interaction](../examples/animation-and-interaction) |

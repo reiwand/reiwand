@@ -25,6 +25,8 @@ pub struct GlideSet {
     pub delay: Option<f32>,
     pub pointer: Option<f32>,
     pub offset: Option<[f32; 2]>,
+    pub follow: Option<crate::GlideFollow>,
+    pub rate: Option<f32>,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
@@ -89,6 +91,8 @@ impl StageSet {
         let glide = |g: GlideSet| GlideSet {
             amount: within(g.amount, 0.0, 4.0),
             delay: within(g.delay, 0.0, 2.0),
+            follow: g.follow,
+            rate: within(g.rate, 0.1, 60.0),
             pointer: within(g.pointer, 0.0, 1.0),
             offset: g
                 .offset

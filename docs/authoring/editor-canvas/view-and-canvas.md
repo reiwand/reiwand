@@ -95,8 +95,8 @@ Where it is: inspector, when you click an empty place on the canvas (**Canvas**)
 Steps:
 
 1. **Brightness** switch: **Bright parts glow**. When you turn it on, **Threshold**, **Strength** and **Radius** appear.
-2. **Parallax** switch: **Layers move in depth**. When you turn it on, **Depth**, **Delay**, **Pointer** and **Offset** appear (two sliders, one for each direction).
-3. Each value, except **Delay**, has a link button so that it follows a source instead of a fixed number.
+2. **Parallax** switch: **Layers move in depth**. When you turn it on, **Follow the pointer**, **Depth**, **Delay**, **Pointer** and **Offset** appear (two sliders, one for each direction). **Follow the pointer** is **With a soft delay** (the layers settle in about **Delay** seconds) or **At a steady rate** (each frame they move a share of the way that is left; **Rate** takes the place of **Delay**).
+3. Each value, except **Delay** and **Rate**, has a link button so that it follows a source instead of a fixed number.
 4. **Follow the tilt of a phone** checkbox: the parallax also reacts to the phone's tilt.
 5. Each layer decides how much it moves with its **Parallax depth:** field in the layer's inspector.
 

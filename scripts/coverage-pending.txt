@@ -138,7 +138,10 @@ Frames=time
 Glare.knee
 Glare.levels
 Glare.scatter
+Glide.follow
+Glide.follow=steady
 Glide.pointer
+Glide.rate
 Glyphs=raster
 Glyphs=sdf
 HandleSide:array

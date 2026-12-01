@@ -23637,3 +23637,15 @@ msgstr "%1 nacimientos en 1 grupo, como mucho %2"
 #: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
 msgid "1 birth in 1 group, at most %1"
 msgstr "1 nacimiento en 1 grupo, como mucho %1"
+
+#: apps/reiwand-app/qml/SceneCanvasLook.qml
+msgid "With a soft delay"
+msgstr "Con un retraso suave"
+
+#: apps/reiwand-app/qml/SceneCanvasLook.qml
+msgid "At a steady rate"
+msgstr "A ritmo constante"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "Steady"
+msgstr "Constante"

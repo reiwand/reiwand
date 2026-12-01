@@ -17,6 +17,16 @@ pub struct Glide {
     #[schemars(extend("x-range" = [-1, 1]))]
     pub offset: Value<Vec2>,
     pub gyro: bool,
+    pub follow: GlideFollow,
+    #[schemars(extend("x-unit" = "/s", "x-range" = [0.1, 60]))]
+    pub rate: f32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum GlideFollow {
+    Spring,
+    Steady,
 }
 
 impl Glide {
@@ -128,7 +138,16 @@ pub struct Playback {
 impl Default for Glide {
     fn default() -> Self {
         let offset = Value::Fixed(Vec2([0.0; 2]));
-        Glide { amount: Value::Fixed(1.0), delay: 0.15, pointer: Value::Fixed(1.0), offset, gyro: false }
+        let (follow, rate) = (GlideFollow::Spring, 6.67);
+        Glide {
+            amount: Value::Fixed(1.0),
+            delay: 0.15,
+            pointer: Value::Fixed(1.0),
+            offset,
+            gyro: false,
+            follow,
+            rate,
+        }
     }
 }
 

@@ -11,7 +11,7 @@ more than 8 parents deep: the call throws and the engine drops such a parent too
 of `reiwand/math` gives the angle in degrees that turns a layer at `from` towards `to`.
 
 With `camera`, `scene.camera` (`{ center, zoom, rotation, shake: { enabled, amplitude, roughness,
-speed } }`), `scene.camera3d` (`{ fov, eye, center, up }`), `scene.parallax` (`{ amount, delay, pointer, offset }`), `scene.bloom` (`{ threshold, strength, radius,
+speed } }`), `scene.camera3d` (`{ fov, eye, center, up }`), `scene.parallax` (`{ amount, delay, pointer, offset, follow, rate }`; `follow` is `"spring"` or `"steady"`), `scene.bloom` (`{ threshold, strength, radius,
 tint }`), `scene.background`, `scene.ambient` and `scene.sky` (colors) read what the scene sets in
 `canvas` and what the script wrote; writing an object changes only the fields it names, within the ranges of `canvas`, and `null`
 gives the field back to the scene. The camera is the same transformation as `canvas.camera`, without

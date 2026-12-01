@@ -241,7 +241,8 @@ each frame it moves its own point a share `min(1, rate × dt)` of the way to the
 `scene.parallax` with `pointer: 0`, so the engine adds nothing of its own, and an `offset` of
 `2 × (point − 0.5)`, which the engine halves, so the scene moves exactly as the point does. It
 declares `"uses": ["camera", "pointer"]`. The result comes one frame late, as every script result
-does. Try it with `reiwand-ctl scene render docs/authoring/examples/parallax-follow --simulate
+does; `canvas.parallax` with `"follow": "steady"` and the same `rate` gives this movement with no
+script and on the same frame. Try it with `reiwand-ctl scene render docs/authoring/examples/parallax-follow --simulate
 --time 2 --pointer 0.1,0.1:0.9,0.9 -o follow.webp`.
 
 **`scripts/follow.js`**

@@ -63,7 +63,9 @@ Makes the scene shift in depth according to the pointer or a phone's tilt. How m
 | Argument | Type | What it means |
 |-----------|------|---------------|
 | `amount` | number | Overall strength, from 0 to 4. |
-| `delay` | number | Soft delay in seconds, from 0 to 2. |
+| `delay` | number | Soft delay in seconds, from 0 to 2, with `follow` `spring`. |
+| `follow` | text | `spring` (a soft delay) or `steady` (a steady share each frame). |
+| `rate` | number | How fast `steady` follows, from 0.1 to 60 per second. |
 | `pointer` | number | How much the pointer drives it, from 0 to 1. |
 | `gyro` | yes/no | `true` also uses the phone's tilt. |
 | `offset` | list of 2 numbers | Fixed offset, from -1 to 1 in each direction. |
@@ -71,6 +73,7 @@ Makes the scene shift in depth according to the pointer or a phone's tilt. How m
 
 ```sh
 reiwand-ctl scene act my-scene canvas '{"parallax":{"amount":1.5,"delay":0.2,"pointer":1,"gyro":true}}'
+reiwand-ctl scene act my-scene canvas '{"parallax":{"follow":"steady","rate":6.67}}'
 reiwand-ctl scene act my-scene canvas '{"parallax":{"off":true}}'
 ```
 

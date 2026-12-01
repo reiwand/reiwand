@@ -83,9 +83,12 @@ fn the_canvas_glows_and_moves_in_depth_from_its_defaults() {
     act(&mut p, json!({"canvas": {"parallax": {"amount": 2, "gyro": true}}})).unwrap();
     assert_eq!(
         at(&p, "/scene/canvas/parallax"),
-        json!({"amount": 2.0, "delay": 0.15, "pointer": 1.0, "gyro": true, "offset": [0.0, 0.0]})
+        json!({"amount": 2.0, "delay": 0.15, "pointer": 1.0, "gyro": true, "offset": [0.0, 0.0], "follow": "spring", "rate": 6.67})
     );
     assert!(refused(&mut p, json!({"canvas": {"parallax": {"delay": 9}}})).contains("delay"));
+    act(&mut p, json!({"canvas": {"parallax": {"follow": "steady", "rate": 12}}})).unwrap();
+    assert_eq!(at(&p, "/scene/canvas/parallax/follow"), json!("steady"));
+    assert!(refused(&mut p, json!({"canvas": {"parallax": {"rate": 99}}})).contains("rate"));
     act(&mut p, json!({"canvas": {"parallax": {"offset": [0.5, -3]}}})).unwrap();
     assert_eq!(at(&p, "/scene/canvas/parallax/offset"), json!([0.5, -1.0]));
     let bound =

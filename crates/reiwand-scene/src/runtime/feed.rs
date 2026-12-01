@@ -88,12 +88,17 @@ impl Runtime {
         if pointer.moving() || pointer.buttons & !self.pointer.buttons != 0 {
             self.stirred[0] = self.t;
         }
-        let delay = self.scene.canvas.parallax.as_ref().map_or(crate::input::SETTLE, |g| g.delay);
-        let delay = self.script.stage.and_then(|s| s.parallax?.delay).unwrap_or(delay);
-        let dt = (self.t - self.glided).clamp(0.0, MAX_STEP) as f32;
-        self.glide = match delay == crate::input::SETTLE {
-            true => pointer,
-            false => self.glide.follow_in(pointer.pos, pointer.buttons, dt, delay),
+        let (glide, set) = (self.scene.canvas.parallax.as_ref(), self.script.stage.and_then(|s| s.parallax));
+        let delay = set.and_then(|s| s.delay).unwrap_or(glide.map_or(crate::input::SETTLE, |g| g.delay));
+        let follow = set.and_then(|s| s.follow).or(glide.map(|g| g.follow));
+        let rate = set.and_then(|s| s.rate).or(glide.map(|g| g.rate)).unwrap_or(0.1);
+        let passed = (self.t - self.glided).max(0.0) as f32;
+        self.glide = match follow {
+            Some(crate::GlideFollow::Steady) => {
+                self.glide.steady_in(pointer.pos, pointer.buttons, passed, rate)
+            }
+            _ if delay == crate::input::SETTLE => pointer,
+            _ => self.glide.follow_in(pointer.pos, pointer.buttons, passed.min(MAX_STEP as f32), delay),
         };
         (self.pointer, self.glided) = (pointer, self.t);
         changed

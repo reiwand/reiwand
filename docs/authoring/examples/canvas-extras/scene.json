@@ -48,6 +48,7 @@
         "timeline": "drift"
       },
       "delay": 0.6,
+      "follow": "spring",
       "gyro": true,
       "offset": {
         "invert": false,
@@ -70,7 +71,8 @@
         ],
         "timeline": "drift"
       },
-      "pointer": 1.0
+      "pointer": 1.0,
+      "rate": 6.67
     },
     "size": [
       1920,

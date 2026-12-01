@@ -43,6 +43,10 @@ pub enum CanvasEdit {
         #[serde(default)]
         gyro: Option<bool>,
         #[serde(default)]
+        follow: Option<reiwand_scene::GlideFollow>,
+        #[serde(default)]
+        rate: Option<f64>,
+        #[serde(default)]
         off: bool,
     },
     Camera {

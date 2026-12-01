@@ -6,7 +6,7 @@ canvas measured `size` pixels; the program fits it to each screen.
 ```json
   "canvas": {
     "size": [1920, 1080], "fit": "fill", "background": "#0b1020", "blend_space": "linear",
-    "parallax": { "amount": 1, "delay": 0.15, "pointer": 1, "gyro": false, "offset": [0, 0] },
+    "parallax": { "amount": 1, "delay": 0.15, "follow": "spring", "rate": 6.67, "pointer": 1, "gyro": false, "offset": [0, 0] },
     "bloom": {
       "threshold": 0.8, "strength": 0.6, "radius": 24, "radius_unit": "canvas", "knee": 0.5,
       "saturation": 1.0, "limit": null, "tint": "#ffffff"
@@ -52,7 +52,9 @@ Limits of `hdr` and `tonemap`: output brighter than white was not checked on a r
 | Field | Prefill | Range | What it does |
 |-------|---------|-------|--------------|
 | `amount` | 1 | 0 to 4 | How much they move in total. |
-| `delay` | 0.15 | 0 to 2 s | How smoothly the layers follow the pointer. |
+| `delay` | 0.15 | 0 to 2 s | How smoothly the layers follow the pointer, with `follow` `spring`. |
+| `follow` | `spring` | `spring`, `steady` | How the layers follow the pointer: `spring` settles softly in about `delay` seconds; `steady` moves each frame a share of the way that is left, `rate` times the time of the frame (all of it at most). |
+| `rate` | 6.67 | 0.1 to 60 per second | How fast `steady` follows; 6.67 takes about two thirds of the way in 0.15 s. Written with `spring` too, where it does nothing. |
 | `pointer` | 1 | 0 to 1 | How much the pointer counts. With 0 no pointer is needed. |
 | `offset` | `[0, 0]` | -1 to 1 each | A fixed offset, as if the pointer were at that place. |
 | `gyro` | `false` | | On the phone, the tilt also moves them. |

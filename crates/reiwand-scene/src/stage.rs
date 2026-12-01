@@ -14,6 +14,7 @@ impl Check<'_> {
             self.uses(f.bound() || f.offset != crate::Value::Fixed(crate::Vec2([0.0; 2])), "parallax_values");
             self.number("/canvas/parallax/amount", &f.amount, 0.0, 4.0);
             self.range("/canvas/parallax/delay", f.delay, 0.0, 2.0);
+            self.range("/canvas/parallax/rate", f.rate, 0.1, 60.0);
             self.number("/canvas/parallax/pointer", &f.pointer, 0.0, 1.0);
             self.value("/canvas/parallax/offset", &f.offset);
             if let crate::Value::Fixed(crate::Vec2(o)) = f.offset {

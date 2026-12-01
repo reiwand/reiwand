@@ -38,12 +38,14 @@
     "parallax": {
       "amount": 1,
       "delay": 0.2,
+      "follow": "spring",
       "gyro": false,
       "offset": [
         0,
         0
       ],
-      "pointer": 1
+      "pointer": 1,
+      "rate": 6.67
     },
     "perspective": 1400,
     "size": [

@@ -97,15 +97,31 @@ impl PointerState {
         self.follow_in(pos, buttons, dt, SETTLE)
     }
 
+    pub fn steady_in(&self, pos: Option<[f32; 2]>, buttons: u8, dt: f32, rate: f32) -> PointerState {
+        let (target, share) = (pos.unwrap_or([0.5; 2]), (rate * dt).min(1.0));
+        let presence = self.present(pos, dt);
+        let mut next = PointerState { pos, buttons, inside: pos.is_some(), presence, ..*self };
+        for (i, goal) in target.into_iter().enumerate() {
+            next.smooth[i] = self.smooth[i] + (goal - self.smooth[i]) * share;
+            let near = (next.smooth[i] - goal).abs() < 1e-4 || dt <= 0.0;
+            next.velocity[i] = if near { 0.0 } else { (next.smooth[i] - self.smooth[i]) / dt };
+        }
+        next
+    }
+
+    fn present(&self, pos: Option<[f32; 2]>, dt: f32) -> f32 {
+        let (goal, fade) = (f32::from(u8::from(pos.is_some())), dt / FADE);
+        match goal - self.presence {
+            gap if gap.abs() <= fade => goal,
+            gap => self.presence + fade.copysign(gap),
+        }
+    }
+
     pub fn follow_in(&self, pos: Option<[f32; 2]>, buttons: u8, dt: f32, settle: f32) -> PointerState {
         let (target, dt, omega) = (pos.unwrap_or([0.5; 2]), dt.clamp(0.0, 0.1), 4.0 / settle.max(1e-3));
         let x = omega * dt;
         let decay = 1.0 / (1.0 + x + 0.48 * x * x + 0.235 * x * x * x);
-        let (goal, fade) = (f32::from(u8::from(pos.is_some())), dt / FADE);
-        let presence = match goal - self.presence {
-            gap if gap.abs() <= fade => goal,
-            gap => self.presence + fade.copysign(gap),
-        };
+        let presence = self.present(pos, dt);
         let mut next = PointerState { pos, buttons, inside: pos.is_some(), presence, ..*self };
         for (i, goal) in target.into_iter().enumerate() {
             let change = self.smooth[i] - goal;

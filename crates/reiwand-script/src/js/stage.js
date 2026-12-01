@@ -12,10 +12,14 @@ const fields = (shape) => (v) => {
     if (unknown) throw new TypeError(`${unknown} is not one of ${Object.keys(shape).join(", ")}`);
     return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape[k](x)]));
 };
+const follow = (v) => {
+    if (v !== "spring" && v !== "steady") throw new TypeError("follow is spring or steady");
+    return v;
+};
 const shake = fields({ enabled: Boolean, amplitude: number("amplitude"), roughness: number("roughness"), speed: number("speed") });
 const shapes = {
     camera: fields({ center: vec("center"), zoom: number("zoom"), rotation: number("rotation"), shake }),
-    parallax: fields({ amount: number("amount"), delay: number("delay"), pointer: number("pointer"), offset: vec("offset") }),
+    parallax: fields({ amount: number("amount"), delay: number("delay"), pointer: number("pointer"), offset: vec("offset"), follow, rate: number("rate") }),
     bloom: fields({ threshold: number("threshold"), strength: number("strength"), radius: number("radius"), tint: (v) => numbers(v, 4, "tint") }),
     camera3d: fields({ fov: number("fov"), eye: (v) => numbers(v, 3, "eye"), center: (v) => numbers(v, 3, "center"), up: (v) => numbers(v, 3, "up") }),
 };

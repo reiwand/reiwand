@@ -65,7 +65,9 @@ QtObject {
         });
         page.run("canvas", {
             "parallax": {
-                "amount": 1.5
+                "amount": 1.5,
+                "follow": "steady",
+                "rate": 12
             }
         });
         page.run("particles", {
@@ -87,7 +89,7 @@ QtObject {
         const effects = read("/scene/layers/0/effects") ?? [];
         if (effects[effects.length - 1]?.params?.intensity !== 0.5 || read("/scene/layers/0/blend") !== "screen")
             throw new Error("shaping: the effect or the blend mode of the layer was not set");
-        if (read("/scene/canvas/bloom/strength") !== 2 || read("/scene/canvas/parallax/amount") !== 1.5)
+        if (read("/scene/canvas/bloom/strength") !== 2 || read("/scene/canvas/parallax/amount") !== 1.5 || read("/scene/canvas/parallax/follow") !== "steady" || read("/scene/canvas/parallax/rate") !== 12)
             throw new Error("shaping: the canvas does not glow or move in depth");
         if ((read("/scene/particles/flakes/children") ?? []).length !== kids + 1 || read("/manifest/display/span") !== "all-outputs")
             throw new Error("shaping: no child system was created or the scene does not span the screens");

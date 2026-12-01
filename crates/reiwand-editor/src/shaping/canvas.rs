@@ -95,14 +95,15 @@ pub(crate) fn canvas(dir: &Path, doc: &Value, e: &C) -> Result<Vec<Op>> {
             put(doc, "/scene/canvas/bloom", Some(Value::Object(next)))
         }
         C::Parallax { off: true, .. } => put(doc, "/scene/canvas/parallax", None),
-        C::Parallax { amount, delay, pointer, offset, gyro, .. } => {
+        C::Parallax { amount, delay, pointer, offset, gyro, follow, rate, .. } => {
             let mut next = merged::<reiwand_scene::Glide>(doc, "/scene/canvas/parallax");
-            let numbers = [("amount", amount), ("delay", delay), ("pointer", pointer)];
+            let numbers = [("amount", amount), ("delay", delay), ("pointer", pointer), ("rate", rate)];
             numbers.iter().for_each(|(k, v)| v.iter().for_each(|v| drop(next.insert((*k).into(), json!(v)))));
             offset
                 .iter()
                 .for_each(|o| drop(next.insert("offset".into(), json!(o.map(|v| v.clamp(-1.0, 1.0))))));
             gyro.iter().for_each(|g| drop(next.insert("gyro".into(), json!(g))));
+            follow.iter().for_each(|f| drop(next.insert("follow".into(), json!(f))));
             put(doc, "/scene/canvas/parallax", Some(Value::Object(next)))
         }
     };

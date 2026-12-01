@@ -5,7 +5,7 @@ const SOURCE: &str = r##"import { scene } from "reiwand";
         try {
             scene.camera = { zoom: 2, shake: { amplitude: 4 } };
             scene.camera = { rotation: 15, shake: { speed: 3 } };
-            scene.parallax = { amount: 0.5 };
+            scene.parallax = { amount: 0.5, follow: "steady", rate: 12 };
             scene.bloom = { strength: 2, tint: "#ff0000" };
             scene.background = "#102030";
             scene.ambient = "#202020";
@@ -34,7 +34,11 @@ fn scripts_move_the_camera_and_change_the_scene_settings() {
     assert_eq!((camera.zoom, camera.rotation), (Some(2.0), Some(15.0)));
     let shake = camera.shake.unwrap();
     assert_eq!((shake.amplitude, shake.speed), (Some(4.0), Some(3.0)));
-    assert_eq!(stage.parallax.unwrap().amount, Some(0.5));
+    let glide = stage.parallax.unwrap();
+    assert_eq!(
+        (glide.amount, glide.follow, glide.rate),
+        (Some(0.5), Some(reiwand_scene::GlideFollow::Steady), Some(12.0))
+    );
     assert_eq!(
         (stage.bloom.unwrap().strength, stage.bloom.unwrap().tint),
         (Some(2.0), Some([1.0, 0.0, 0.0, 1.0]))

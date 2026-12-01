@@ -139,7 +139,7 @@ one that follows it, or have more than 8 chained parents.
 
 With `camera` (and `bloom` for the glow): `scene.camera` (`center`, `zoom`, `rotation`,
 `shake: { enabled, amplitude, roughness, speed }`), `scene.parallax` (`amount`, `delay`, `pointer`,
-`offset`), `scene.bloom` (`threshold`, `strength`, `radius`, `tint`), `scene.camera3d` (`fov`,
+`offset`, `follow` (`"spring"` or `"steady"`) and `rate`), `scene.bloom` (`threshold`, `strength`, `radius`, `tint`), `scene.camera3d` (`fov`,
 `eye`, `center`, `up`) and the colors `scene.background`, `scene.ambient` and `scene.sky`. They are
 read as the scene left them in `canvas` plus what the script wrote. Writing an object changes only
 the fields it names, within the ranges of `canvas`; writing `null` gives the field back to the

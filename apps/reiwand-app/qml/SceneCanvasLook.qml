@@ -10,7 +10,8 @@ ColumnLayout {
     readonly property var bloom: page.view.canvas?.bloom ?? null
     readonly property var glide: page.view.canvas?.parallax ?? null
     readonly property var glows: [["threshold", App.tr("Threshold"), 0, 4, 0.8], ["strength", App.tr("Strength"), 0, 8, 1], ["radius", App.tr("Radius"), 0, 128, 16], ["knee", App.tr("Soft edge"), 0, 1, 0.5], ["saturation", App.tr("Glow saturation"), 0, 4, 1]]
-    readonly property var moves: [["amount", App.tr("Depth"), 0, 4, 1], ["delay", App.tr("Delay"), 0, 2, 0.15], ["pointer", App.tr("Pointer"), 0, 1, 1], ["offset", App.tr("Offset"), -1, 1, 0]]
+    readonly property bool steady: glide?.follow === "steady"
+    readonly property var moves: [["amount", App.tr("Depth"), 0, 4, 1], ["delay", App.tr("Delay"), 0, 2, 0.15], ["rate", App.tr("Rate"), 0.1, 60, 6.67], ["pointer", App.tr("Pointer"), 0, 1, 1], ["offset", App.tr("Offset"), -1, 1, 0]]
 
     function field(key, fallback) {
         const value = glide?.[key];
@@ -105,6 +106,22 @@ ColumnLayout {
         }
     }
 
+    SceneValueRow {
+        visible: look.glide !== null
+        text: App.tr("Follow the pointer")
+
+        QQC2.ComboBox {
+            objectName: "glideFollow"
+            Layout.fillWidth: true
+            Accessible.name: App.tr("Follow the pointer")
+            model: [App.tr("With a soft delay"), App.tr("At a steady rate")]
+            currentIndex: look.steady ? 1 : 0
+            onActivated: index => look.edit("parallax", {
+                    "follow": index ? "steady" : "spring"
+                })
+        }
+    }
+
     Repeater {
         model: look.moves
 
@@ -114,7 +131,7 @@ ColumnLayout {
             required property var modelData
             readonly property var held: look.glide?.[modelData[0]]
 
-            visible: look.glide !== null
+            visible: look.glide !== null && (modelData[0] !== "delay" || !look.steady) && (modelData[0] !== "rate" || look.steady)
             text: modelData[1]
 
             Repeater {
@@ -136,7 +153,7 @@ ColumnLayout {
             }
 
             SceneBind {
-                visible: move.modelData[0] !== "delay"
+                visible: move.modelData[0] !== "delay" && move.modelData[0] !== "rate"
                 page: look.page
                 field: look.field(move.modelData[0], move.modelData[4])
             }
