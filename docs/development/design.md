@@ -33,7 +33,8 @@ accent and the Frost keyboard focus ring.
     type filter, the search and the shelf of covers. The focused cover is larger and fully lit.
   - *Options screens* (`OptionsFrame`: Settings, options of a wallpaper, list, source, Account):
     the picture shrinks to the strip of the menu and an opaque Night panel holds `ListRow`s, with
-    sections and the key hints at its foot.
+    sections and the key hints at its foot. While the rows go on below the panel, its foot fades
+    into Night (`OptionsFade`), so a row cut in half above the keys reads as "there is more".
   - *Work surface* (`WorkFrame`: editor, review, publish): the picture becomes the canvas, the
     sides are Night panels. Authors only, desktop only.
   - *Small surfaces* (`SmallPanel`: tray, menu of one control, question, confirmation) are never

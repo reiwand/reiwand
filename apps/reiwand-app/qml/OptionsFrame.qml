@@ -192,5 +192,9 @@ Item {
             width: panel.width - Look.e8 * 2
             height: panel.height - y - Look.e6 - Look.shortcutsHeight - Look.e5
         }
+
+        OptionsFade {
+            seat: seat
+        }
     }
 }
