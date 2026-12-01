@@ -26,6 +26,8 @@ QtObject {
             const tip = beak.mapToItem(null, beak.point, beak.topBeak);
             if (beak.side !== "top" || Math.abs(tip.x - centre.x) > 1 || Math.abs(tip.y - centre.y - beak.beak) > 1)
                 fail("a panel opened from a button has no beak on the button: " + [beak.side, tip.x, centre.x, tip.y, centre.y].join());
+            if (beak.beak < Look.e3)
+                fail("the beak is " + beak.beak + " px high, too small to see at scale 1: the guide gives 12");
             panel.close();
             menu.popup(button, 0, button.height);
             menu.background.aim();
