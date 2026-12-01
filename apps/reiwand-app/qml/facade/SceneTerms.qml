@@ -9,6 +9,7 @@ QtObject {
             "births.engine": App.tr("Drawn by Reiwand"),
             "births.random": App.tr("Own random number"),
             "births.time": App.tr("Instant"),
+            "effect_density": App.tr("Where effects run"),
             "face": App.tr("Font in the collection"),
             "factor": App.tr("Factor"),
             "fade": App.tr("Fade"),
@@ -22,6 +23,7 @@ QtObject {
             "file": App.tr("File"),
             "fill": App.tr("Fill color"),
             "filter": App.tr("Sampling"),
+            "first_step": App.tr("First step"),
             "fit": App.tr("Placement"),
             "fn": App.tr("Function"),
             "focal": App.tr("Focal length"),
@@ -159,6 +161,7 @@ QtObject {
             "over.sheet": App.tr("The mesh sheet"),
             "overscan": App.tr("Overscan"),
             "period": App.tr("Period"),
-            "posing": App.tr("Posed on")
+            "posing": App.tr("Posed on"),
+            "sample_y": App.tr("Sense of y")
         })
 }

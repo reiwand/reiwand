@@ -4047,10 +4047,6 @@ msgid "Set a moment ago"
 msgstr "Puesto hace un momento"
 
 #: apps/reiwand-app/qml/NowControls.qml
-msgid "What is on your desktop"
-msgstr "Lo que está de fondo"
-
-#: apps/reiwand-app/qml/NowControls.qml
 #: apps/reiwand-app/qml/SceneCanvasTime.qml
 #: apps/reiwand-app/qml/SceneClipBar.qml
 #: apps/reiwand-app/qml/SceneSpriteStrip.qml
@@ -4105,10 +4101,6 @@ msgstr "Rotando en tu escritorio: la lista «%1» · el próximo en %2"
 #: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/PlaylistEditor.qml
 msgid "The rotation of “%1” stopped."
 msgstr "La rotación de «%1» se detuvo."
-
-#: apps/reiwand-app/qml/NowPlaylist.qml
-msgid "The list that rotates"
-msgstr "La lista que rota"
 
 #: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/OutputControls.qml
 msgid "Previous"
@@ -5523,15 +5515,6 @@ msgstr "Sonido, con red"
 
 #: apps/reiwand-app/qml/PermissionsQuestion.qml
 #: apps/reiwand-app/qml/SceneDailyCheck.qml
-msgid "“%1” asks for permission to use"
-msgstr "«%1» pide permiso para usar"
-
-#: apps/reiwand-app/qml/PermissionsQuestion.qml
-msgid "It is already set and works without this. We remember it for next time."
-msgstr "Ya está puesta y funciona sin esto. Lo recordamos para la próxima vez."
-
-#: apps/reiwand-app/qml/PermissionsQuestion.qml
-#: apps/reiwand-app/qml/SceneDailyCheck.qml
 msgid "Without this"
 msgstr "Sin esto"
 
@@ -5640,10 +5623,6 @@ msgid "Drag to change the order"
 msgstr "Arrastra para cambiar el orden"
 
 #: apps/reiwand-app/qml/PlaylistEditor.qml
-msgid "Chosen by its search"
-msgstr "Los elige su búsqueda"
-
-#: apps/reiwand-app/qml/PlaylistEditor.qml
 msgid "History, search, rules and removing the list"
 msgstr "Historial, búsqueda, reglas y quitar la lista"
 
@@ -5687,14 +5666,6 @@ msgstr "Se puede deshacer enseguida"
 #: apps/reiwand-app/qml/PlaylistNew.qml apps/reiwand-app/qml/RotateDialogs.qml
 msgid "New list"
 msgstr "Nueva lista"
-
-#: apps/reiwand-app/qml/PlaylistNew.qml
-msgid "Leave the search empty to choose its wallpapers by hand."
-msgstr "Deja la búsqueda vacía para elegir sus fondos a mano."
-
-#: apps/reiwand-app/qml/PlaylistNew.qml
-msgid "For example fav:yes"
-msgstr "Por ejemplo fav:yes"
 
 #: apps/reiwand-app/qml/PlaylistOther.qml
 #: apps/reiwand-app/qml/facade/Labels.qml
@@ -12551,14 +12522,6 @@ msgstr "Estas líneas de scripts nombran %1 y no se reescriben: %2"
 msgid "Sign"
 msgstr "Signo"
 
-#: apps/reiwand-app/qml/SceneReviewPanel.qml
-msgid "Publish"
-msgstr "Publicar"
-
-#: apps/reiwand-app/qml/SceneReviewPanel.qml
-msgid "Review again"
-msgstr "Revisar de nuevo"
-
 #: apps/reiwand-app/qml/SceneRgb.qml apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "RGB lighting"
 msgstr "Iluminación RGB"
@@ -14978,7 +14941,7 @@ msgstr "Segundos simulados antes de mostrarse: %1"
 msgid "Particles move with"
 msgstr "Las partículas se mueven con"
 
-#: apps/reiwand-app/qml/SceneSwarmSettings.qml
+#: apps/reiwand-app/qml/SceneSwarmSettings.qml apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "First step"
 msgstr "Primer paso"
 
@@ -22976,10 +22939,6 @@ msgid "Press the menu key to move the canvas or detach it into a window"
 msgstr "Pulsa la tecla de menú para mover el lienzo o separarlo en una ventana"
 
 #: apps/reiwand-app/qml/SceneMenuWords.qml
-msgid "Panels"
-msgstr "Paneles"
-
-#: apps/reiwand-app/qml/SceneMenuWords.qml
 msgid "The panel in use"
 msgstr "El panel en uso"
 
@@ -23741,3 +23700,23 @@ msgstr "Tabla de números"
 #: apps/reiwand-app/qml/SceneTable.qml
 msgid "%1 numbers, from %2 to %3, set by keys or by a script"
 msgstr "%1 números, de %2 a %3, puestos por claves o por un script"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Where effects run"
+msgstr "Dónde corren los efectos"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "At the start"
+msgstr "Al empezar"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "One step in"
+msgstr "Un paso adentro"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "On the picture"
+msgstr "Sobre la imagen"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Sense of y"
+msgstr "Sentido de y"
