@@ -44,10 +44,11 @@ pub(super) fn written(s: &Sim, e: usize, id: u32, points: &[[f32; 2]], order: u3
         color: [row(10), row(11), row(12), row(13)],
         host: [0; 2],
         look: [1.0; 2],
-        depth: [0.0; 2],
+        depth: [row(15), row(16)],
         spare: [0.0; 2],
     };
     super::birth::remap(&mut out, s);
     out.pos = [out.pos[0] + out.vel[0] * late, out.pos[1] + out.vel[1] * late];
+    out.depth[0] += out.depth[1] * late;
     Some(out)
 }

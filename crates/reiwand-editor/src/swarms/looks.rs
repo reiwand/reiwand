@@ -47,10 +47,18 @@ pub(super) fn perspective(
 ) -> Vec<Op> {
     let at = |k: &str| format!("{sys}/{k}");
     if off {
-        return ["perspective", "init/depth", "init/depth_speed"]
+        let mut ops: Vec<Op> = ["perspective", "init/depth", "init/depth_speed"]
             .iter()
             .flat_map(|k| put(doc, &at(k), None))
             .collect();
+        let emitters = doc.pointer(&at("emitters")).and_then(Value::as_array).into_iter().flatten();
+        for (e, em) in emitters.enumerate().filter(|(_, em)| em["births"].is_object()) {
+            let n = em["births"]["time"].as_array().map_or(0, Vec::len);
+            for k in ["depth", "depth_speed"] {
+                ops.extend(set(doc, &at(&format!("emitters/{e}/births/{k}")), json!(vec![0.0; n])));
+            }
+        }
+        return ops;
     }
     let now = doc.pointer(&at("perspective")).filter(|v| v.is_object());
     let mut next =

@@ -6,7 +6,7 @@ use serde_json::Value as Json;
 
 pub const MAX_BIRTHS: usize = 16_384;
 pub const MAX_SCENE_BIRTHS: usize = 65_536;
-pub const BIRTH_WIDTH: usize = 16;
+pub const BIRTH_WIDTH: usize = 18;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
@@ -72,6 +72,10 @@ pub struct Births {
     pub color: Vec<[f32; 3]>,
     pub alpha: Vec<f32>,
     pub random: Vec<f32>,
+    #[schemars(extend("x-unit" = "px"))]
+    pub depth: Vec<f32>,
+    #[schemars(extend("x-unit" = "px/s"))]
+    pub depth_speed: Vec<f32>,
 }
 
 impl Births {
@@ -83,7 +87,7 @@ impl Births {
         self.time.is_empty()
     }
 
-    pub fn lengths(&self) -> [(&'static str, usize); 11] {
+    pub fn lengths(&self) -> [(&'static str, usize); 13] {
         [
             ("offset", self.offset.len()),
             ("velocity", self.velocity.len()),
@@ -95,6 +99,8 @@ impl Births {
             ("color", self.color.len()),
             ("alpha", self.alpha.len()),
             ("random", self.random.len()),
+            ("depth", self.depth.len()),
+            ("depth_speed", self.depth_speed.len()),
             ("time", self.time.len()),
         ]
     }
@@ -126,6 +132,8 @@ impl Births {
             b,
             self.alpha[k],
             self.random[k],
+            self.depth[k],
+            self.depth_speed[k],
             0.0,
         ]
     }

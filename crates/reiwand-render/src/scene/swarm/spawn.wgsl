@@ -18,7 +18,7 @@ fn cell(base: u32, k: u32) -> f32 {
 fn written(e: u32, id: u32, order: u32) -> Particle {
     let t = sim.emitters[e * 4u + 1u];
     let n = u32(t.y);
-    let base = u32(t.x) + 8u * (order % n);
+    let base = u32(t.x) + 9u * (order % n);
     let lap = f32(order / n) - f32(sim.orders[e / 4u][e % 4u] / n);
     let late = max(t.w - (cell(base, 0u) + lap * t.z), 0.0);
     let pl = sim.emitters[e * 4u + 2u];
@@ -39,10 +39,11 @@ fn written(e: u32, id: u32, order: u32) -> Particle {
     p.color = vec4<f32>(cell(base, 10u), cell(base, 11u), cell(base, 12u), cell(base, 13u));
     p.host = vec2<u32>(0u);
     p.look = vec2<f32>(1.0);
-    p.depth = vec2<f32>(0.0);
+    p.depth = vec2<f32>(cell(base, 15u), cell(base, 16u));
     p.spare = vec2<f32>(0.0);
     remap(&p);
     p.pos += p.vel * late;
+    p.depth.x += p.depth.y * late;
     return p;
 }
 

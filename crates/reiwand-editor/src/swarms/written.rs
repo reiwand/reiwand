@@ -6,7 +6,7 @@ use reiwand_scene::BirthsEnd;
 use serde_json::{Value, json};
 use std::path::Path;
 
-const COLUMNS: [&str; 15] = [
+const COLUMNS: [&str; 17] = [
     "time",
     "offset_x",
     "offset_y",
@@ -22,9 +22,11 @@ const COLUMNS: [&str; 15] = [
     "blue",
     "alpha",
     "random",
+    "depth",
+    "depth_speed",
 ];
 
-fn read(dir: &Path, file: &str) -> Result<Vec<[f64; 15]>> {
+fn read(dir: &Path, file: &str) -> Result<Vec<[f64; 17]>> {
     let path = dir.join(file);
     let text = std::fs::read_to_string(&path)
         .map_err(|e| anyhow::anyhow!(said("editor.births_read", "cannot read %1: %2", &[&file, &e])))?;
@@ -37,7 +39,7 @@ fn read(dir: &Path, file: &str) -> Result<Vec<[f64; 15]>> {
     let mut rows = Vec::new();
     for (n, line) in lines.enumerate() {
         let cells: Vec<&str> = line.split(',').map(str::trim).collect();
-        let mut row = [0.0; 15];
+        let mut row = [0.0; 17];
         for (k, at) in place.iter().enumerate() {
             let cell = at.and_then(|i| cells.get(i)).and_then(|c| c.parse::<f64>().ok());
             let bad = || {
@@ -55,13 +57,13 @@ fn read(dir: &Path, file: &str) -> Result<Vec<[f64; 15]>> {
     Ok(rows)
 }
 
-fn table(rows: &[[f64; 15]], end: BirthsEnd, period: f64) -> Value {
+fn table(rows: &[[f64; 17]], end: BirthsEnd, period: f64) -> Value {
     let col = |k: usize| rows.iter().map(|r| json!(r[k])).collect::<Vec<_>>();
     let pair = |k: usize| rows.iter().map(|r| json!([r[k], r[k + 1]])).collect::<Vec<_>>();
     json!({ "end": end, "period": period, "time": col(0), "offset": pair(1), "velocity": pair(3), "size": col(5),
         "life": col(6), "rotation": col(7), "spin": col(8), "frame": col(9),
         "color": rows.iter().map(|r| json!([r[10], r[11], r[12]])).collect::<Vec<_>>(),
-        "alpha": col(13), "random": col(14) })
+        "alpha": col(13), "random": col(14), "depth": col(15), "depth_speed": col(16) })
 }
 
 pub(super) type BirthsHow<'a> = (Option<&'a str>, Option<&'a [Value]>, Option<BirthsEnd>, Option<f64>);

@@ -107,7 +107,9 @@ sends twelve sparks out of a ring, again every 3 seconds.
   "frame": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   "color": [[1, 0.82, 0.48], [1, 0.48, 0.24], [1, 0.82, 0.48], [1, 0.48, 0.24], [1, 0.82, 0.48], [1, 0.48, 0.24], [1, 0.82, 0.48], [1, 0.48, 0.24], [1, 0.82, 0.48], [1, 0.48, 0.24], [1, 0.82, 0.48], [1, 0.48, 0.24]],
   "alpha": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-  "random": [0.0417, 0.125, 0.2083, 0.2917, 0.375, 0.4583, 0.5417, 0.625, 0.7083, 0.7917, 0.875, 0.9583]
+  "random": [0.0417, 0.125, 0.2083, 0.2917, 0.375, 0.4583, 0.5417, 0.625, 0.7083, 0.7917, 0.875, 0.9583],
+  "depth": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "depth_speed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }
 ```
 
@@ -118,6 +120,7 @@ sends twelve sparks out of a ring, again every 3 seconds.
 | `size`, `life`, `rotation`, `spin`, `frame` | The same units as `init`. |
 | `color`, `alpha` | 0 to 1 each. |
 | `random` | The number of the particle that forces and remaps read as its own (0 to just under 1). |
+| `depth`, `depth_speed` | Pixels and pixels per second in depth, as `init.depth` and `init.depth_speed`. They need `perspective` on the system; without it they are all 0. |
 
 - `end`: `stop` (no more births after the last one; `period` 0) or `repeat` (it starts over every
   `period` seconds, which must not be shorter than the table).
@@ -125,7 +128,7 @@ sends twelve sparks out of a ring, again every 3 seconds.
 - The emitter must be a `point`, with `rate` 0 and no `bursts`, `duration`, `periodic`,
   `max_per_step` or `audio_gate`: the table already says how many and when.
 - A system with a table does not use `turbulent`, `offset_noise`, `radial`, `inherit`, `tilt` or
-  depth in `init`, and does not mix the seed of the clock into its other draws. A child born from
+  depth in `init` (the table has its own `depth` columns), and does not mix the seed of the clock into its other draws. A child born from
   its parent cannot carry one.
 - The table restarts with the system, and emits from inputs or scripts do not add to it.
 - To give the drawing back to the engine, write `"births": "engine"`.

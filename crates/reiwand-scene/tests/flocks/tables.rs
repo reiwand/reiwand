@@ -5,7 +5,7 @@ fn table(n: usize) -> Json {
         "time": (0..n).map(|k| k as f32 * 0.5).collect::<Vec<_>>(),
         "offset": vec![[0, 0]; n], "velocity": vec![[0, 0]; n], "size": vec![4; n], "life": vec![2; n],
         "rotation": vec![0; n], "spin": vec![0; n], "frame": vec![0; n], "color": vec![[1, 1, 1]; n],
-        "alpha": vec![1; n], "random": vec![0.5; n] })
+        "alpha": vec![1; n], "random": vec![0.5; n], "depth": vec![0; n], "depth_speed": vec![0; n] })
 }
 
 fn tabled(births: Json, more: Json) -> Json {
@@ -90,8 +90,6 @@ fn a_system_with_a_table_draws_nothing_the_table_does_not_hold() {
         "tilt": { "angle": [[0, 0], [10, 10]], "spin": [[0, 0], [0, 0]] } });
     let wrong = issues(json!({ "a": tabled(table(2), json!({ "init": init })) }));
     assert!(found(&wrong, "/init/radial") && found(&wrong, "/init/tilt"), "{wrong:?}");
-    let depth = json!({ "perspective": { "focal": 100, "near": 1 } });
-    assert!(found(&issues(json!({ "a": tabled(table(2), depth) })), "/perspective"));
 }
 
 #[test]
@@ -108,7 +106,7 @@ fn three() -> Json {
         "offset": [[10, 0], [-20, 5], [0, -30]], "velocity": [[0, 0], [0, 0], [60, 0]],
         "size": [4, 6, 8], "life": [5, 5, 5], "rotation": [0, 45, 90], "spin": [0, 0, 0],
         "frame": [0, 0, 0], "color": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "alpha": [1, 0.5, 0.25],
-        "random": [0.1, 0.5, 0.9] })
+        "random": [0.1, 0.5, 0.9], "depth": [0, 0, 0], "depth_speed": [0, 0, 0] })
 }
 
 fn flown(births: Json, clock: Json, seconds: f64) -> Vec<Particle> {
@@ -166,6 +164,8 @@ fn a_birth_between_steps_moves_from_its_own_instant() {
         ("color", json!([[1, 1, 1], [1, 1, 1]])),
         ("alpha", json!([1, 1])),
         ("random", json!([0, 0])),
+        ("depth", json!([0, 0])),
+        ("depth_speed", json!([0, 0])),
     ] {
         two[k] = v;
     }

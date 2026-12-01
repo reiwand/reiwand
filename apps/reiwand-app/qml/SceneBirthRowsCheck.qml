@@ -38,6 +38,27 @@ QtObject {
         const again = dialog.rows.map(row => row.time + "x" + row.count);
         if (again.join() !== "1x3,2x10")
             throw new Error("births: a saved table reopens as other groups: " + again.join());
+        if (dialog.deep)
+            throw new Error("births: a depth is offered without perspective");
+        tools.edit("perspective", {
+            "focal": 500
+        });
+        tools.load();
+        if (!dialog.deep)
+            throw new Error("births: perspective does not offer a depth");
+        dialog.put(0, "depth", -250);
+        dialog.save();
+        const deep = JSON.parse(page.editor.value("/scene/particles/flakes/emitters/0/births/depth") || "null");
+        if (deep?.length !== 13 || deep[0] !== -250 || deep[3] !== 0)
+            throw new Error("births: the depth of a group was not written: " + JSON.stringify(deep));
+        tools.edit("perspective", {
+            "off": true
+        });
+        tools.load();
+        const flat = JSON.parse(page.editor.value("/scene/particles/flakes/emitters/0/births/depth") || "null");
+        if (flat?.[0] !== 0)
+            throw new Error("births: turning perspective off left a depth: " + JSON.stringify(flat));
+        dialog.load();
         dialog.remove(0);
         dialog.remove(0);
         if (dialog.fits)

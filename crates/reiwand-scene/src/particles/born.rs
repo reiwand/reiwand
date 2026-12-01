@@ -54,6 +54,8 @@ impl Check<'_> {
             ("frame", &b.frame, 0.0, 4096.0),
             ("alpha", &b.alpha, 0.0, 1.0),
             ("random", &b.random, 0.0, BELOW_ONE),
+            ("depth", &b.depth, -1e5, 1e5),
+            ("depth_speed", &b.depth_speed, -1e5, 1e5),
         ];
         for (name, column, min, max) in singles {
             column.iter().enumerate().for_each(|(k, v)| self.range(&format!("{q}/{name}/{k}"), *v, min, max));
@@ -85,11 +87,20 @@ impl Check<'_> {
             ("init/depth", i.depth.is_some()),
             ("init/depth_speed", i.depth_speed.is_some()),
             ("init/tilt", i.tilt.turned()),
-            ("perspective", s.perspective.is_some()),
         ];
         drawn
             .iter()
             .filter(|(_, on)| *on)
             .for_each(|(name, _)| self.issues.push(Issue::Births(format!("{p}/{name}"))));
+        if s.perspective.is_some() {
+            return;
+        }
+        for (e, b) in s.emitters.iter().enumerate().filter_map(|(e, em)| em.table().map(|b| (e, b))) {
+            for (name, column) in [("depth", &b.depth), ("depth_speed", &b.depth_speed)] {
+                if let Some(k) = column.iter().position(|v| *v != 0.0) {
+                    self.issues.push(Issue::Type(format!("{p}/emitters/{e}/births/{name}/{k}")));
+                }
+            }
+        }
     }
 }

@@ -10,24 +10,10 @@ ColumnLayout {
     required property var row
     required property int index
     property bool more: false
+    property bool deep: false
 
     signal changed(string key, var value)
     signal removed
-
-    function hex(rgb) {
-        return "#" + rgb.map(c => Math.round(Math.max(0, Math.min(1, c)) * 255).toString(16).padStart(2, "0")).join("");
-    }
-
-    function rgb(text) {
-        const found = /^#?([0-9a-f]{6})$/i.exec(String(text).trim());
-        return found ? [0, 2, 4].map(k => Math.round(parseInt(found[1].substr(k, 2), 16) / 255 * 1000) / 1000) : null;
-    }
-
-    function pair(key, k, v) {
-        const both = line.row[key].slice();
-        both[k] = v;
-        line.changed(key, both);
-    }
 
     RowLayout {
         SceneBirthNumber {
@@ -91,95 +77,10 @@ ColumnLayout {
         }
     }
 
-    GridLayout {
+    SceneSwarmBirthMore {
         visible: line.more
-        columns: 3
-
-        QQC2.Label {
-            text: App.tr("Offset (px)")
-        }
-
-        SceneBirthNumber {
-            value: line.row.offset[0]
-            Accessible.name: App.tr("Offset across (px)")
-            onPicked: v => line.pair("offset", 0, v)
-        }
-
-        SceneBirthNumber {
-            value: line.row.offset[1]
-            Accessible.name: App.tr("Offset up and down (px)")
-            onPicked: v => line.pair("offset", 1, v)
-        }
-
-        QQC2.Label {
-            text: App.tr("Velocity (px/s)")
-        }
-
-        SceneBirthNumber {
-            value: line.row.velocity[0]
-            Accessible.name: App.tr("Velocity across (px/s)")
-            onPicked: v => line.pair("velocity", 0, v)
-        }
-
-        SceneBirthNumber {
-            value: line.row.velocity[1]
-            Accessible.name: App.tr("Velocity up and down (px/s)")
-            onPicked: v => line.pair("velocity", 1, v)
-        }
-
-        QQC2.Label {
-            text: App.tr("Turn and spin (°, °/s)")
-        }
-
-        SceneBirthNumber {
-            value: line.row.rotation
-            low: -3600
-            high: 3600
-            Accessible.name: App.tr("Turn (°)")
-            onPicked: v => line.changed("rotation", v)
-        }
-
-        SceneBirthNumber {
-            value: line.row.spin
-            low: -1e5
-            high: 1e5
-            Accessible.name: App.tr("Spin (°/s)")
-            onPicked: v => line.changed("spin", v)
-        }
-
-        QQC2.Label {
-            text: App.tr("Frame, color and random")
-        }
-
-        SceneBirthNumber {
-            value: line.row.frame
-            low: 0
-            high: 4096
-            Accessible.name: App.tr("Frame")
-            onPicked: v => line.changed("frame", v)
-        }
-
-        RowLayout {
-            QQC2.TextField {
-                objectName: "birthColor"
-                text: line.hex(line.row.color)
-                Accessible.name: App.tr("Color")
-                onEditingFinished: {
-                    const c = line.rgb(text);
-                    if (c)
-                        line.changed("color", c);
-                    else
-                        text = line.hex(line.row.color);
-                }
-            }
-
-            SceneBirthNumber {
-                value: line.row.random
-                low: 0
-                high: 0.999
-                Accessible.name: App.tr("Random number")
-                onPicked: v => line.changed("random", v)
-            }
-        }
+        row: line.row
+        deep: line.deep
+        onChanged: (key, value) => line.changed(key, value)
     }
 }

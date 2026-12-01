@@ -3,9 +3,22 @@ use reiwand_core::message::said;
 use reiwand_scene::MAX_BIRTHS;
 use serde_json::{Map, Value, json};
 
-const KEYS: [&str; 11] =
-    ["time", "offset", "velocity", "size", "life", "rotation", "spin", "frame", "color", "alpha", "random"];
-const WIDTHS: [usize; 11] = [1, 2, 2, 1, 1, 1, 1, 1, 3, 1, 1];
+const KEYS: [&str; 13] = [
+    "time",
+    "offset",
+    "velocity",
+    "size",
+    "life",
+    "rotation",
+    "spin",
+    "frame",
+    "color",
+    "alpha",
+    "random",
+    "depth",
+    "depth_speed",
+];
+const WIDTHS: [usize; 13] = [1, 2, 2, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1];
 
 fn numbers(v: &Value) -> Vec<f64> {
     match v {
@@ -45,8 +58,8 @@ pub(super) fn listed(system: &Value) -> Vec<Value> {
     tables.map(|(k, e)| json!({ "emitter": k, "groups": groups(&e["births"]) })).collect()
 }
 
-fn row(group: &Value, n: usize) -> Result<[f64; 15]> {
-    let mut row = [0.0; 15];
+fn row(group: &Value, n: usize) -> Result<[f64; 17]> {
+    let mut row = [0.0; 17];
     let mut at = 0;
     for (key, width) in KEYS.iter().zip(WIDTHS) {
         let found = numbers(&group[*key]);
@@ -58,8 +71,8 @@ fn row(group: &Value, n: usize) -> Result<[f64; 15]> {
     Ok(row)
 }
 
-pub(super) fn expand(groups: &[Value]) -> Result<Vec<[f64; 15]>> {
-    let mut rows: Vec<(usize, [f64; 15], u64)> = Vec::new();
+pub(super) fn expand(groups: &[Value]) -> Result<Vec<[f64; 17]>> {
+    let mut rows: Vec<(usize, [f64; 17], u64)> = Vec::new();
     for (k, g) in groups.iter().enumerate() {
         let count = g["count"].as_u64().unwrap_or(0);
         let fits = (1..=MAX_BIRTHS as u64).contains(&count);

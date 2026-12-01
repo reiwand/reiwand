@@ -182,7 +182,7 @@ reiwand-ctl scene act my-scene particles '{"pace":{"system":"sparks","max_per_st
 
 #### variant `births`
 
-Gives an emitter at a point the births of a table file, in place of drawing them, or gives the drawing back to the engine. The file is a CSV inside the scene folder whose first line names the columns `time`, `offset_x`, `offset_y`, `velocity_x`, `velocity_y`, `size`, `life`, `rotation`, `spin`, `frame`, `red`, `green`, `blue`, `alpha` and `random`, in any order; each next line is one birth. It also sets what the table needs: `rate` 0 and no `bursts`, `duration`, `periodic`, `max_per_step` or `audio_gate`. A file that misses a column or a number changes nothing and says which.
+Gives an emitter at a point the births of a table file, in place of drawing them, or gives the drawing back to the engine. The file is a CSV inside the scene folder whose first line names the columns `time`, `offset_x`, `offset_y`, `velocity_x`, `velocity_y`, `size`, `life`, `rotation`, `spin`, `frame`, `red`, `green`, `blue`, `alpha`, `random`, `depth` and `depth_speed`, in any order; each next line is one birth. `depth` and `depth_speed` are pixels and pixels per second, and stay 0 unless the system has a perspective. It also sets what the table needs: `rate` 0 and no `bursts`, `duration`, `periodic`, `max_per_step` or `audio_gate`. A file that misses a column or a number changes nothing and says which.
 
 | Argument | Type | What it means |
 |---|---|---|

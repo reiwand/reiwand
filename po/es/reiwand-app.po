@@ -23717,3 +23717,19 @@ msgstr "Imagen intermedia"
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "Mesh sheet"
 msgstr "Hoja de la malla"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthMore.qml
+msgid "Depth and depth speed (px, px/s)"
+msgstr "Profundidad y velocidad en profundidad (px, px/s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthMore.qml
+msgid "Depth (px)"
+msgstr "Profundidad (px)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthMore.qml
+msgid "Depth speed (px/s)"
+msgstr "Velocidad en profundidad (px/s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthMore.qml
+msgid "Depth needs Perspective, under Look."
+msgstr "La profundidad necesita Perspectiva, en Aspecto."

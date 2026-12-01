@@ -25,8 +25,11 @@ Kirigami.Dialog {
             "frame": 0,
             "color": [1, 1, 1],
             "alpha": 1,
-            "random": 0.5
+            "random": 0.5,
+            "depth": 0,
+            "depth_speed": 0
         })
+    readonly property bool deep: typeof tools.info?.perspective === "object" && tools.info.perspective !== null
 
     function copy(value) {
         return JSON.parse(JSON.stringify(value));
@@ -105,6 +108,7 @@ Kirigami.Dialog {
 
             delegate: SceneSwarmBirthRow {
                 row: listed.rows[index]
+                deep: dialog.deep
                 onChanged: (key, value) => dialog.put(index, key, value)
                 onRemoved: dialog.remove(index)
             }

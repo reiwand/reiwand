@@ -24,7 +24,7 @@ QtObject {
         if (read(at + "/births") !== "engine" || emission.written || births.table !== null)
             throw new Error("births: a new emitter does not say that the engine draws its births: " + JSON.stringify(read(at)));
         const file = page.editor.folder + "/sparks.csv";
-        const rows = ["time,offset_x,offset_y,velocity_x,velocity_y,size,life,rotation,spin,frame,red,green,blue,alpha,random", "0,10,0,0,-20,6,3,0,0,0,1,0.5,0.25,1,0.1", "0.5,-10,5,5,-30,4,2,45,10,0,1,1,1,0.5,0.9"];
+        const rows = ["time,offset_x,offset_y,velocity_x,velocity_y,size,life,rotation,spin,frame,red,green,blue,alpha,random,depth,depth_speed", "0,10,0,0,-20,6,3,0,0,0,1,0.5,0.25,1,0.1,0,0", "0.5,-10,5,5,-30,4,2,45,10,0,1,1,1,0.5,0.9,0,0"];
         if (!App.writeText(App.url(file), rows.join("\n")))
             throw new Error("births: the table file could not be written");
         tools.edit("shape", {
