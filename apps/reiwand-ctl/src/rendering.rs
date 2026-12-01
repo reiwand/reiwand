@@ -61,6 +61,8 @@ pub enum Rendering {
         without_bloom: bool,
         #[arg(long, default_value_t = 0.5, value_parser = fraction, help = "Where the left part ends, from 0 to 1, with --against or --without-bloom")]
         split: f32,
+        #[arg(long, value_name = "FILE", help = crate::particle_trace::HELP)]
+        particle_trace: Option<PathBuf>,
     },
 }
 
@@ -114,12 +116,15 @@ pub fn run(command: Rendering) -> Result<()> {
         against,
         without_bloom,
         split,
+        particle_trace,
     } = command;
     if simulate && time > Rehearsal::MAX_SIMULATE {
         anyhow::bail!(fill(told("--simulate plays at most %1 seconds"), &[&Rehearsal::MAX_SIMULATE]));
     }
     if let Some(wpak) = crate::webrender::package(&dir)? {
-        let unused = [media.is_some(), audio.is_some(), battery, calm, against.is_some(), without_bloom];
+        let trace = particle_trace.is_some();
+        let unused =
+            [media.is_some(), audio.is_some(), battery, calm, against.is_some(), without_bloom, trace];
         let asked = crate::webrender::Asked {
             out,
             time,
@@ -179,7 +184,8 @@ pub fn run(command: Rendering) -> Result<()> {
         split,
     });
     let watch = reiwand_render::cut_stuck_builds(1);
-    let reel = renderer.rehearse_versus(open, &wanted, versus.as_ref())?;
+    let draw = || renderer.rehearse_versus(open, &wanted, versus.as_ref());
+    let reel = crate::particle_trace::traced(particle_trace.as_deref(), draw)?;
     drop(watch);
     let written = reel.write(&out).with_context(|| fill(told("cannot write %1"), &[&out.display()]))?;
     written.iter().for_each(|p: &PathBuf| println!("{}", p.display()));

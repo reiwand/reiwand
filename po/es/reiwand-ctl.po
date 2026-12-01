@@ -4812,6 +4812,16 @@ msgid ""
 msgstr ""
 "Dónde acaba la parte izquierda, de 0 a 1, con --against o --without-bloom"
 
+#: apps/reiwand-ctl/src/particle_trace.rs
+msgid ""
+"Also write every step the particles walk, prewarm and shown, to this file as "
+"JSON lines: one line per live particle with its state after the step and how "
+"it is drawn"
+msgstr ""
+"Escribir además cada paso que dan las partículas, de precalentamiento y "
+"mostrados, en este archivo como líneas JSON: una línea por partícula viva con "
+"su estado tras el paso y cómo se dibuja"
+
 #: apps/reiwand-ctl/src/rendering.rs
 msgid "from 0 to 1"
 msgstr "de 0 a 1"

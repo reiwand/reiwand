@@ -29,6 +29,29 @@ out the same in every file of the same run) and with the lights muted or soloed.
 | `--frames N`, `--fps F` | With more than one frame, a clip: `.gif`, or a sequence `NAME-0001.EXT` (up to 600 frames). |
 | `--pointer X,Y[:X,Y]`, `--click` | A made-up pointer at those fractions of the canvas, which moves to the second pair and clicks about halfway through the clip. |
 | `--against q0`, `--without-bloom`, `--split F` | The right part is shown at another level or without glow, to compare. |
+| `--particle-trace FILE` | Also writes every step the particles take, prewarm and shown, to FILE as JSON lines (see below). |
+
+**The particle trace.** With `--particle-trace FILE` each step a particle system takes while the
+frames are drawn, the prewarm steps of the first frame and the steps of every frame after,
+writes one line per live particle with its state after that step. The values are the ones the
+step used, not worked out again, so they measure a scene from its state instead of its pixels.
+Each line holds:
+
+| Key | Value |
+|-----|-------|
+| `step`, `time` | The step count of that system from 0, and the system's own clock after the step, in seconds. |
+| `phase`, `frame` | `prewarm` or `shown`, and the drawn frame the step belongs to, from 0 (with `--simulate`, the frames played before the first one count). |
+| `layer`, `system`, `part` | The particles layer, the system id, and 0 for the system or the place of a child system in the layer's family. |
+| `emitter`, `row` | The emitter that gave birth to it, and the row of its births table (`null` without one); `null` for a particle born before the frames drawn or by a parent particle. |
+| `parent` | For a particle of a child system, the `part` and `id` of the particle that spawned it. |
+| `id`, `number` | Its identity, and its own number: the random it was born with. |
+| `age`, `life` | In seconds. |
+| `position`, `velocity` | `x`, `y` and depth, in the system's space. |
+| `drawn` | Where and how its sprite is drawn on that frame: `canvas` (x, y on the canvas in px, after the layer's transform, the depth perspective of the system and the layer's 3D lean), `size` (in canvas px), `rotation` (degrees on the canvas), `color` (red, green, blue encoded as sRGB, above 1 when brighter than white, and alpha with the coverage of a sprite under one pixel). `null` when the sprite is not drawn (behind the near plane). A particle shader, a sprite tilted in 3D and the spanned trail mode change the sprite after these values. |
+
+```
+reiwand-ctl scene render my-scene -o f.png --frames 60 --particle-trace steps.jsonl
+```
 
 A web package (its folder or the built `.wpak`) is drawn the same way, by the web engine, without a
 window. Its clocks stand still between frames: each frame runs the timers due by its time, then the
@@ -36,7 +59,7 @@ animation frames, and stops the page's CSS and Web animations there, so the same
 `--time-of-day` give the same images. Video, sound, workers and network are not tied to that clock.
 The page plays from second 0 (`--time` skips writing the frames before it), with the default values
 of its settings and without network. It draws in software, WebGL included. `--screen` gives the size (else 16:9 at `--size`).
-`--media`, `--audio`, `--battery`, `--calm`, `--against` and `--without-bloom` do not apply.
+`--media`, `--audio`, `--battery`, `--calm`, `--against`, `--without-bloom` and `--particle-trace` do not apply.
 
 ```
 reiwand-ctl scene render my-page -o frames/f.png --screen 1920x1080 --fps 10 --frames 240 --pointer 0.5,0.5 --time-of-day "2026-01-01 12:00"

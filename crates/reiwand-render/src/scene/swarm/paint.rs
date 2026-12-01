@@ -97,6 +97,12 @@ impl Painter<'_, '_, '_> {
                 let shrink = swarms.kits[k].bend.as_ref().and(frame.quality.bend()).unwrap_or(1.0);
                 (look.seen, look.window) = (*rows, [window[0], window[1], window[2], 1.0 / shrink]);
             }
+            if super::trace::tracing() {
+                let (layer, system) = (d.layer.id.clone(), swarms.kits[k].id.clone());
+                let canvas = screen.inverse().then(m);
+                let traced = super::trace::Seen { layer, system, look, canvas, lean: d.lean, pixeled };
+                super::trace::seen(flock, p, traced);
+            }
             swarms.seen.push(seen.as_ref().map(|s| s.0.clone()));
             swarms.looks.push(look);
             swarms.kitted.push(k);

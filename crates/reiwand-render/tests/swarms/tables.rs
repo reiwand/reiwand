@@ -1,7 +1,13 @@
 use super::fields::{agree, alive, both};
 use super::*;
 
-fn table(time: Vec<f32>, offset: Vec<[f32; 2]>, velocity: Vec<[f32; 2]>, end: &str, period: f32) -> Value {
+pub(super) fn table(
+    time: Vec<f32>,
+    offset: Vec<[f32; 2]>,
+    velocity: Vec<[f32; 2]>,
+    end: &str,
+    period: f32,
+) -> Value {
     let n = time.len();
     let random: Vec<f32> = (0..n).map(|k| (k as f32 + 0.5) / n as f32).collect();
     let color: Vec<[f32; 3]> = (0..n).map(|k| [1.0, (k % 7) as f32 / 7.0, 1.0]).collect();

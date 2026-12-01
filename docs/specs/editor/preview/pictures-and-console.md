@@ -16,7 +16,7 @@ went with the `rendered` signal. The file shows what the preview shows (`reiwand
 
 `reiwand-ctl scene render DIR --out FILE [--media TRACK.json] [--audio SOUND] [--time-of-day T] [--time S] [--simulate] [--quality Q] [--battery] [--calm] [--frames N
 --fps F] [--size PX] [--pointer X,Y[:X,Y] [--click]] [--against Q] [--without-bloom] [--split
-F]` does the same from the saved folder: a picture for one frame, an animated .gif or an image
+F] [--particle-trace FILE]` does the same from the saved folder: a picture for one frame, an animated .gif or an image
 sequence for more (up to 600 frames), a made-up pointer at fractions of the canvas that moves to
 the second pair over the clip and presses over its middle with `--click`, and with `--against`
 or `--without-bloom` the right of the picture from that level or without the glow, joined at
@@ -28,7 +28,11 @@ and draws the frames asked for from there: particles take every 1/60 s step a li
 frame rate takes, with no 30 s cap, and scripts, timelines, the sound and the made-up pointer (held
 at its start) run through those frames too, so the first frame equals frame `--time · --fps` of a
 render from 0 and the same seed gives the same picture. It says on the error output how many
-frames it plays first. The made-up pointer goes through the same hit test as the
+frames it plays first. `--particle-trace FILE` turns on `reiwand_render::trace_particles` for the
+run: each step `Swarms::run` takes on the CPU path (the one this command draws with) writes one
+JSON line per live particle after that step, marked `prewarm` while `Swarm::warming` holds; the
+`drawn` part is worked out when the frame paints from the same `Look` the sprite shader reads
+(`swarm/traced.rs` mirrors `vs_particle` up to the particle shader hook). The made-up pointer goes through the same hit test as the
 daemon, so `click:`, `enter:` and `leave:` triggers fire and scripts get its touches. Videos are
 decoded with GStreamer at the second the clock of each one is at (`reiwand_render::Films`,
 `reach::films`), as `scene thumbnail --capture` does. It prints the files it wrote and, on the

@@ -18,6 +18,7 @@ mod show;
 pub(crate) use lamp::{Lamp, Lamps};
 pub(crate) use setup::sprites;
 pub use step::set_step_budget;
+pub use trace::trace_particles;
 mod sort;
 mod sprite;
 mod stage;
@@ -27,6 +28,8 @@ mod step;
 mod store;
 mod strands;
 mod texels;
+mod trace;
+mod traced;
 
 use super::SceneView;
 use super::pipes::Mode;

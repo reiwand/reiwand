@@ -40,6 +40,7 @@ mod swings;
 mod tables;
 mod tilts;
 mod timed;
+mod traced;
 mod volume;
 mod warmed;
 

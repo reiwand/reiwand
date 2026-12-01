@@ -33,6 +33,7 @@ pub struct Swarm {
     pub parts: usize,
     pub steps: Vec<Sim>,
     pub play: Play,
+    pub warming: bool,
     pub(super) bases: Vec<Sim>,
     pub(super) frames: Vec<Sim>,
     pub(super) feeds: Vec<[Feed; MAX_EMITTERS2]>,

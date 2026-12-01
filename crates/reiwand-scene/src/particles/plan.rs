@@ -117,6 +117,7 @@ impl Swarm {
             }
             Some(last) => self.span((due, self.written(systems, flock)), now - last),
         };
+        self.warming = self.clock.is_none() && dt == WARM;
         self.clock = Some(now);
         if n > 0 {
             self.steps.clear();
