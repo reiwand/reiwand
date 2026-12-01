@@ -109,7 +109,7 @@ pub(super) fn scenes() {
         hearing::playback(false);
     }
     if let Some(r) = r.as_ref() {
-        super::hushed::silence_and_pace_changes_let_a_sound_scene_rest(&mut stage, r, charging);
+        super::hushed::silence_lets_a_sound_scene_rest(&mut stage, r, charging);
     }
     fft[46] = 100;
     hearing::hear(&fft, 44_100);
@@ -179,7 +179,6 @@ pub(super) fn scenes() {
     acting::shortcuts_open_only_after_a_press();
     calm::calmed();
     stopped::only_automatic_stops_heavy_scenes();
-    stopped::the_engine_follows_the_pace_the_pilot_chose();
     flight::flown();
     looks::drawn();
     super::fitted::a_scene_takes_the_fit_chosen_for_the_screen();

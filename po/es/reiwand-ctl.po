@@ -432,22 +432,6 @@ msgid "Frames per second of the simulated clock"
 msgstr "Cuadros por segundo del reloj simulado"
 
 #: apps/reiwand-ctl/src/bench.rs
-msgid ""
-"Quality level; picked like the daemon when omitted, steered by GPU time like "
-"the phone with auto"
-msgstr ""
-"Nivel de calidad; se elige como el daemon si se omite, y con auto se ajusta "
-"por el tiempo de GPU como en el teléfono"
-
-#: apps/reiwand-ctl/src/bench.rs
-msgid ""
-"With --quality auto: detail may also halve the pace (never below 30 fps), "
-"smooth keeps it"
-msgstr ""
-"Con --quality auto: detail puede además reducir el ritmo a la mitad (nunca "
-"menos de 30 fps), smooth lo mantiene"
-
-#: apps/reiwand-ctl/src/bench.rs
 msgid "Number of screens that show the scene at once"
 msgstr "Número de pantallas que muestran la escena a la vez"
 
@@ -2927,16 +2911,6 @@ msgstr ""
 "seguro. %2 es la clave pública: entrégala a quien deba comprobar tus firmas."
 
 #: apps/reiwand-ctl/src/levels.rs
-msgid ""
-"auto, a fixed level q0 to q3, or min-q1 or min-q2 to keep the automatic "
-"choice from going lower; with --output, none follows the general setting; "
-"show the levels without it"
-msgstr ""
-"auto, un nivel fijo de q0 a q3, o min-q1 o min-q2 para que la elección "
-"automática no baje de ahí; con --output, none sigue el ajuste general; sin "
-"él muestra los niveles"
-
-#: apps/reiwand-ctl/src/levels.rs
 msgid "Output name such as DP-1 for its own level; every output when omitted"
 msgstr ""
 "Nombre de salida como DP-1 para su propio nivel; todas las salidas si se "
@@ -2998,14 +2972,6 @@ msgstr ""
 #: apps/reiwand-ctl/src/levels/notes.rs
 msgid "%1; %2 %3 out at every level to protect the graphics card"
 msgstr "%1; %2 %3 fuera en todos los niveles para proteger la tarjeta gráfica"
-
-#: apps/reiwand-ctl/src/levels/notes.rs
-msgid ", half pace"
-msgstr ", a la mitad de fotogramas"
-
-#: apps/reiwand-ctl/src/levels/notes.rs
-msgid "not yet%1, %2"
-msgstr "todavía no%1, %2"
 
 #: apps/reiwand-ctl/src/levels/notes.rs
 msgid "its web engine runs without part of its sandbox on this computer"
@@ -6853,3 +6819,20 @@ msgstr "¿Quitarlos de la biblioteca con sus copias? [s/N] "
 #: apps/reiwand-ctl/src/unreading.rs
 msgid "nothing was removed"
 msgstr "no se quitó nada"
+
+#: apps/reiwand-ctl/src/bench.rs
+msgid ""
+"Quality level: auto starts at q3 and applies each measured change as if the "
+"scene were covered, like the daemon; q0 to q3 hold that level"
+msgstr "Nivel de calidad: auto empieza en q3 y aplica cada cambio medido como si la escena estuviera tapada, igual que el servicio; q0 a q3 mantienen ese nivel"
+
+#: apps/reiwand-ctl/src/levels.rs
+msgid ""
+"auto (starts at q3 and lowers only while the scene is unseen) or a fixed "
+"level q0 to q3; with --output, none follows the general setting; show the "
+"levels without it"
+msgstr "auto (empieza en q3 y solo baja mientras la escena no se ve) o un nivel fijo de q0 a q3; con --output, none sigue el ajuste general; sin él muestra los niveles"
+
+#: apps/reiwand-ctl/src/levels/notes.rs
+msgid "not yet, %1"
+msgstr "todavía no, %1"

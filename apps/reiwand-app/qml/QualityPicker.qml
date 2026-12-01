@@ -12,9 +12,7 @@ ColumnLayout {
     readonly property string general: String((daemon.state?.options ?? {})["playback.quality"])
     readonly property string chosen: output ? (info.quality_choice ?? "none") : general
     readonly property var words: ({
-            "auto": daemon.tr("Automatic: lower on battery, when hot or when the scene is heavy"),
-            "min-q2": daemon.tr("Automatic, but never below high (2 of 3)"),
-            "min-q1": daemon.tr("Automatic, but never below reduced (1 of 3)"),
+            "auto": daemon.tr("Automatic: starts at the highest and changes only while the scene is out of sight"),
             "q3": daemon.tr("Always the highest (3 of 3)"),
             "q2": daemon.tr("Always high (2 of 3)"),
             "q1": daemon.tr("Always reduced (1 of 3)"),

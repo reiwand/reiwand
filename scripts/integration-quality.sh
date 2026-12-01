@@ -28,9 +28,8 @@ grep -q '^quality = "q3"' "$config" || fail "the level was not saved: $(cat "$co
 echo ac >&8 && echo battery >&8
 sleep 1
 expect "s['on_battery'], $level" "(True, 'q3', 'user')"
-case $auto in "('q0'"* | "('q1'"*) floored="'q2', 'user'" ;; *) floored=${auto#(} floored=${floored%)} ;; esac
-ctl config playback.quality min-q2
-expect "$level" "($floored)"
+ctl config playback.quality q2
+expect "$level" "('q2', 'user')"
 ctl quality q1 -o TEST-Q >/dev/null
 expect "$level, s['outputs']['TEST-Q']['quality_choice']" "('q1', 'user', 'q1')"
 grep -q '^\[outputs.TEST-Q\]' "$config" || fail "the own level of the screen was not saved: $(cat "$config")"
@@ -48,7 +47,7 @@ ctl config playback.quality.TEST-GONE none
   fail "the own level of a screen was not cleared: $(ctl config playback.quality.TEST-GONE)"
 if ctl quality q7 -o TEST-Q 2>/dev/null; then fail "an invalid level was accepted"; fi
 ctl config playback.quality.TEST-Q none
-expect "$level, s['outputs']['TEST-Q']['quality_choice']" "($floored, None)"
+expect "$level, s['outputs']['TEST-Q']['quality_choice']" "('q2', 'user', None)"
 ctl quality auto >/dev/null
 expect "$level" "$auto"
 [ "$(ctl quality --json | python3 -c "import json, sys; print(json.load(sys.stdin)['quality'])")" = auto ] ||

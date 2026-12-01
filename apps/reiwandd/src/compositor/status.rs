@@ -32,8 +32,7 @@ pub struct Level {
     pub automatic: &'static str,
     pub frame_ms: Option<f32>,
     pub period_ms: Option<f32>,
-    pub step: &'static str,
-    pub pace: u32,
+    pub verdict: &'static str,
 }
 
 impl Level {
@@ -42,8 +41,7 @@ impl Level {
         reiwand_core::model::QualityTiming {
             quality_frame_ms: tenths(self.frame_ms),
             quality_period_ms: tenths(self.period_ms),
-            quality_step: self.step.into(),
-            quality_pace: self.pace,
+            quality_verdict: self.verdict.into(),
         }
     }
 }

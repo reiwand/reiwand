@@ -3360,14 +3360,6 @@ msgid "The effect %1 was left out: %2"
 msgstr "Se omitió el efecto %1: %2"
 
 #: apps/reiwand-app/qml/LeftOut.qml
-msgid "the most this graphics card allows"
-msgstr "lo máximo que permite esta tarjeta gráfica"
-
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid "lowered because the scene is heavy for this graphics card"
-msgstr "rebajada porque la escena pesa demasiado para esta tarjeta gráfica"
-
-#: apps/reiwand-app/qml/LeftOut.qml
 msgid "lowered on battery"
 msgstr "rebajada con batería"
 
@@ -3388,10 +3380,6 @@ msgstr ""
 msgid "chosen by you"
 msgstr "elegida por ti"
 
-#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
-msgid "Quality %1 of 3 at %2 frames a second"
-msgstr "Calidad %1 de 3 a %2 fotogramas por segundo"
-
 #: apps/reiwand-app/qml/LeftOut.qml
 msgid "Quality %1 of 3"
 msgstr "Calidad %1 de 3"
@@ -3409,52 +3397,6 @@ msgid ""
 msgstr ""
 "potencia de la tarjeta gráfica %1 de 3 (3 es la más potente), estimada según "
 "su modelo"
-
-#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
-msgid "The level comes from the estimate until frames are measured."
-msgstr "El nivel sale de la estimación hasta que se miden fotogramas."
-
-#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
-msgid "The level holds: frames fit, without enough room for the next level."
-msgstr ""
-"El nivel se mantiene: los fotogramas caben, sin margen para el nivel "
-"siguiente."
-
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid "The level went up: frames had time to spare."
-msgstr "El nivel subió: a los fotogramas les sobraba tiempo."
-
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid "The level went down: frames took longer than the target."
-msgstr "El nivel bajó: los fotogramas tardaban más que el objetivo."
-
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid "This is the highest level allowed now."
-msgstr "Es el nivel más alto permitido ahora."
-
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid "The next level was measured and does not fit."
-msgstr "El nivel siguiente se midió y no cabe."
-
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid ""
-"Even the lowest level is far too slow, so the scene stays still at its "
-"poster."
-msgstr ""
-"Ni el nivel más bajo alcanza, así que la escena queda quieta en su póster."
-
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid ""
-"The frame rate was halved: frames took longer than the target and the level "
-"stays."
-msgstr ""
-"Los fotogramas por segundo bajaron a la mitad: tardaban más que el objetivo "
-"y el nivel se mantiene."
-
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid "The frame rate went back up: frames had time to spare."
-msgstr ""
-"Los fotogramas por segundo volvieron al ritmo completo: les sobraba tiempo."
 
 #: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
 msgid "GPU time not measured yet. %1"
@@ -6696,18 +6638,6 @@ msgstr "No se pudo hacer «%1»"
 #: apps/reiwand-app/qml/PublishWork.qml
 msgid "Nothing was lost. Fix it in the editor and try again."
 msgstr "Nada se perdió. Corrígelo en el editor y prueba otra vez."
-
-#: apps/reiwand-app/qml/QualityPicker.qml
-msgid "Automatic: lower on battery, when hot or when the scene is heavy"
-msgstr "Automática: baja con batería, con calor o si la escena es pesada"
-
-#: apps/reiwand-app/qml/QualityPicker.qml
-msgid "Automatic, but never below high (2 of 3)"
-msgstr "Automática, pero nunca por debajo de alta (2 de 3)"
-
-#: apps/reiwand-app/qml/QualityPicker.qml
-msgid "Automatic, but never below reduced (1 of 3)"
-msgstr "Automática, pero nunca por debajo de reducida (1 de 3)"
 
 #: apps/reiwand-app/qml/QualityPicker.qml
 msgid "Always the highest (3 of 3)"
@@ -12447,14 +12377,6 @@ msgid "Your screen's: %1, in Settings › Screens"
 msgstr "La de tu pantalla: %1, en Ajustes › Pantallas"
 
 #: apps/reiwand-app/qml/SceneQualityRow.qml
-msgid "Automatic, at least high"
-msgstr "Automática, al menos alta"
-
-#: apps/reiwand-app/qml/SceneQualityRow.qml
-msgid "Automatic, at least reduced"
-msgstr "Automática, al menos reducida"
-
-#: apps/reiwand-app/qml/SceneQualityRow.qml
 msgid "Highest, always"
 msgstr "Máxima"
 
@@ -17378,22 +17300,6 @@ msgid "When a scene is heavy"
 msgstr "Cuando una escena pesa"
 
 #: apps/reiwand-app/qml/SettingsScreenMore.qml
-msgid "Keep the detail"
-msgstr "Mantener el detalle"
-
-#: apps/reiwand-app/qml/SettingsScreenMore.qml
-msgid "Keep it smooth"
-msgstr "Mantener la fluidez"
-
-#: apps/reiwand-app/qml/SettingsScreenMore.qml
-msgid ""
-"Keep the detail lowers the frames per second first; keep it smooth lowers "
-"the quality first."
-msgstr ""
-"Mantener el detalle baja primero las imágenes por segundo; mantener la "
-"fluidez baja primero la calidad."
-
-#: apps/reiwand-app/qml/SettingsScreenMore.qml
 #: apps/reiwand-app/qml/SettingsScreens.qml
 msgid "Lowest quality on battery below"
 msgstr "Calidad mínima con batería por debajo de"
@@ -19410,10 +19316,6 @@ msgstr ""
 "nunca)"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
-msgid "Automatic frame rate"
-msgstr "Fotogramas por segundo automáticos"
-
-#: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Change at"
 msgstr "Cambiar a las"
 
@@ -20522,7 +20424,6 @@ msgid "a script"
 msgstr "un script"
 
 #: apps/reiwand-app/qml/facade/SceneLook.qml
-#, no-c-format
 msgid "half size"
 msgstr "a mitad de tamaño"
 
@@ -22322,14 +22223,6 @@ msgid "Automatic"
 msgstr "Automática"
 
 #: apps/reiwand-app/qml/facade/SettingsWords.qml
-msgid "Automatic, never below high"
-msgstr "Automática, nunca por debajo de alta"
-
-#: apps/reiwand-app/qml/facade/SettingsWords.qml
-msgid "Automatic, never below reduced"
-msgstr "Automática, nunca por debajo de reducida"
-
-#: apps/reiwand-app/qml/facade/SettingsWords.qml
 msgctxt "scene quality"
 msgid "Highest"
 msgstr "Máxima"
@@ -23850,3 +23743,35 @@ msgstr ""
 #: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "Like images"
 msgstr "Como imágenes"
+
+#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
+msgid "Frames are being measured."
+msgstr "Se están midiendo los fotogramas."
+
+#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
+msgid "Frames fit: the level holds."
+msgstr "Los fotogramas caben: el nivel se mantiene."
+
+#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
+msgid ""
+"Frames take longer than the target: the next time the scene is out of sight "
+"it goes down a level."
+msgstr "Los fotogramas tardan más que el objetivo: la próxima vez que la escena no se vea baja un nivel."
+
+#: apps/reiwand-app/qml/LeftOut.qml
+msgid ""
+"Frames have time to spare: the next time the scene is out of sight it tries "
+"the level above."
+msgstr "A los fotogramas les sobra tiempo: la próxima vez que la escena no se vea prueba el nivel de arriba."
+
+#: apps/reiwand-app/qml/LeftOut.qml
+msgid ""
+"Even the lowest level is far too slow: the next time the scene is out of "
+"sight it stays still at its poster."
+msgstr "Ni el nivel más bajo alcanza: la próxima vez que la escena no se vea queda quieta en su póster."
+
+#: apps/reiwand-app/qml/QualityPicker.qml
+msgid ""
+"Automatic: starts at the highest and changes only while the scene is out of "
+"sight"
+msgstr "Automática: empieza en la más alta y solo cambia mientras la escena no se ve"

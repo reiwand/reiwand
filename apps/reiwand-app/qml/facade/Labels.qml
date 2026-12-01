@@ -37,7 +37,6 @@ QtObject {
             "surfaces.layer_namespace": App.tr("Surface name"),
             "playback.lowest_below_percent": App.tr("Lowest scene quality on battery below this charge (%, 0 = never)"),
             "playback.quality": App.tr("Scene quality"),
-            "playback.auto_pace": App.tr("Automatic frame rate"),
             "order": App.tr("Order"),
             "interval": App.tr("Change every"),
             "at": App.tr("Change at"),

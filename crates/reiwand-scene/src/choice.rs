@@ -8,20 +8,16 @@ impl Quality {
 }
 
 impl Budget {
-    pub fn level(&self, runtime: &Runtime) -> (Quality, Why) {
-        self.choose(self.auto(runtime))
+    pub fn level(&self, kept: Quality) -> (Quality, Why) {
+        let (limit, why) = self.limit();
+        self.choose(if kept < limit { (kept, Why::Slow) } else { (limit, why) })
     }
 
     pub fn choose(&self, (auto, why): (Quality, Why)) -> (Quality, Why) {
         match self.choice.fixed() {
             Some(level) => (Quality::from_level(level), Why::User),
-            None if auto < self.floor() => (self.floor(), Why::User),
             None => (auto, why),
         }
-    }
-
-    pub fn floor(&self) -> Quality {
-        Quality::from_level(self.choice.floor())
     }
 
     pub fn over(&self, runtime: &Runtime, quality: Quality) -> Option<(f32, f32)> {

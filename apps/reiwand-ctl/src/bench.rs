@@ -22,10 +22,8 @@ pub enum SceneCommand {
         size: String,
         #[arg(long, default_value_t = 60, help = "Frames per second of the simulated clock")]
         fps: u32,
-        #[arg(long, value_parser = ["q0", "q1", "q2", "q3", "auto"], help = "Quality level; picked like the daemon when omitted, steered by GPU time like the phone with auto")]
-        quality: Option<String>,
-        #[arg(long, value_parser = ["detail", "smooth"], default_value = "detail", help = "With --quality auto: detail may also halve the pace (never below 30 fps), smooth keeps it")]
-        pace: String,
+        #[arg(long, value_parser = ["auto", "q0", "q1", "q2", "q3"], default_value = "auto", help = "Quality level: auto starts at q3 and applies each measured change as if the scene were covered, like the daemon; q0 to q3 hold that level")]
+        quality: String,
         #[arg(long, default_value_t = 1, help = "Number of screens that show the scene at once")]
         screens: usize,
         #[arg(long, help = "Print the report as JSON")]
@@ -55,7 +53,6 @@ pub fn run(command: SceneCommand) -> Result<()> {
             size,
             fps,
             quality,
-            pace,
             screens,
             json,
             tier,
@@ -63,10 +60,9 @@ pub fn run(command: SceneCommand) -> Result<()> {
             shot,
             paced,
         } => {
-            let level = match quality.as_deref() {
-                None => Level::Fitted,
-                Some("auto") => Level::Auto,
-                Some(q) => Level::Fixed(serde_json::from_value(json!(q))?),
+            let level = match quality.as_str() {
+                "auto" => Level::Auto,
+                q => Level::Fixed(serde_json::from_value(json!(q))?),
             };
             let paced = paced.map(|s| Duration::from_secs_f64(s.clamp(0.1, 3600.0)));
             let (size, screens) = (dimensions(&size)?, screens.clamp(1, 16));
@@ -80,7 +76,6 @@ pub fn run(command: SceneCommand) -> Result<()> {
                 passes,
                 shot,
                 paced,
-                pace: serde_json::from_value(json!(pace))?,
                 ..Bench::default()
             };
             (path, bench, json, tier)

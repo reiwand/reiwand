@@ -20,8 +20,7 @@ QtObject {
             "quality_auto": "",
             "quality_frame_ms": null,
             "quality_period_ms": null,
-            "quality_step": "",
-            "quality_pace": 1,
+            "quality_verdict": "",
             "fps": 60,
             "left_out": []
         }, info);
@@ -42,7 +41,7 @@ QtObject {
         const timed = {
             "quality_frame_ms": 25,
             "quality_period_ms": 16.7,
-            "quality_step": "steady"
+            "quality_verdict": "fits"
         };
         same(reasons.note(shown(Object.assign({
             "quality_auto": "lower"
@@ -64,17 +63,16 @@ QtObject {
             "quality_auto": "still"
         })), App.tr("This scene is too heavy for this device, so automatic quality keeps it still at its poster. A fixed level plays it anyway, with fewer frames per second and more battery use."), "a still scene");
         same(reasons.note(shown({})), "", "a scene that fits");
-        const steady = App.tr("The level holds: frames fit, without enough room for the next level.");
+        const steady = App.tr("Frames fit: the level holds.");
         same(reasons.timing(shown(timed)), App.tr("Measured GPU time: %1 ms a frame, for a target of %2 ms. %3", "25.0", "16.7", steady), "the measured time");
         same(reasons.timing(shown({
-            "quality_step": "model"
-        })), App.tr("GPU time not measured yet. %1", App.tr("The level comes from the estimate until frames are measured.")), "no measure yet");
+            "quality_verdict": "measuring"
+        })), App.tr("GPU time not measured yet. %1", App.tr("Frames are being measured.")), "no measure yet");
         same(reasons.timing(shown({})), "", "other content");
-        const paced = reasons.level(shown({
-            "quality_pace": 2,
-            "fps": 30
-        }), {});
-        same(paced.split(":")[0], App.tr("Quality %1 of 3 at %2 frames a second", "2", 30), "half the pace");
+        const lowered = reasons.timing(shown(Object.assign({}, timed, {
+            "quality_verdict": "lower"
+        })));
+        same(lowered, App.tr("Measured GPU time: %1 ms a frame, for a target of %2 ms. %3", "25.0", "16.7", App.tr("Frames take longer than the target: the next time the scene is out of sight it goes down a level.")), "a lower level waits until unseen");
         reasons.destroy();
     }
 

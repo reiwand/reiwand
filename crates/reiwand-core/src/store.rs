@@ -30,6 +30,10 @@ pub fn gpu_tier() -> Option<PathBuf> {
     Some(dirs::state_dir()?.join("reiwand").join("gpu-tier.json"))
 }
 
+pub fn quality_levels() -> Option<PathBuf> {
+    Some(dirs::state_dir()?.join("reiwand").join("quality.json"))
+}
+
 impl Config {
     pub fn default_path() -> Result<PathBuf, ConfigError> {
         Ok(dirs::config_dir().ok_or(ConfigError::NoConfigDir)?.join("reiwand").join("config.toml"))

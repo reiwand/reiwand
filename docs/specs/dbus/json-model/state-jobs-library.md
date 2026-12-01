@@ -26,7 +26,7 @@ struct OutputState {
     buffers: String, sound: String, shown_fit: Fit, flashes: String, left_out: Vec<String>,
     particles: String, quality: String, quality_reason: String, quality_choice: Option<String>,
     quality_cost: f64, quality_budget: f64, quality_auto: String, quality_frame_ms: Option<f64>,
-    quality_period_ms: Option<f64>, quality_step: String, quality_pace: u32, sandbox: String,
+    quality_period_ms: Option<f64>, quality_verdict: String, sandbox: String,
     accent: Option<String>, tones: Option<Tones>, filter: Option<Filter>, hdr: HdrState,
     away: Option<String>,
 }

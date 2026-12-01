@@ -5,7 +5,7 @@ use crate::acting::Sent;
 use crate::hearing;
 use crate::power::{Power, delay_ms};
 use reiwand_render::{GpuImage, RenderError, Renderer, SceneView};
-use reiwand_scene::{Budget, Content, FlashGuard, Quality, Tier, Wake};
+use reiwand_scene::{Budget, Content, FlashGuard, Tier, Wake};
 use std::sync::atomic::Ordering::Relaxed;
 
 const LISTEN_MS: i64 = 250;
@@ -31,7 +31,7 @@ impl Stage {
             self.view.as_ref().map_or_else(|| self.runtime.scene.magnify(size), |v| v.magnify(size));
         self.runtime.set_magnify(magnify);
         self.runtime.set_device(tier, true);
-        self.heavy = budget.choice.is_auto() && (budget.crowded(&self.runtime) || self.pilot.stalled());
+        self.heavy = budget.choice.is_auto() && (budget.crowded(&self.runtime) || self.guided.stalled);
         let turned = std::mem::replace(&mut self.posed, self.heavy) != self.heavy;
         if turned && self.heavy {
             self.runtime.seek(f64::from(self.runtime.scene.clock.poster_time));
@@ -176,13 +176,10 @@ impl Stage {
         self.spare = frame.spare();
         let (samples, gpu_ms) = view.gpu_time();
         if std::mem::replace(&mut self.samples, samples) != samples && !still {
-            let raises = !power.saver && power.ceiling() == Quality::Q3;
-            let halves = crate::power::halves() && budget.choice.fixed().is_none();
-            let full = cap * self.pilot.pace();
-            let rate = |cap: u32| Budget { max_fps: cap.max(1), ..budget }.timed_fps(&self.runtime, 0);
-            let periods = reiwand_scene::periods(halves, [rate(full), rate(reiwand_scene::halved(full))]);
+            let rises = budget.choice.is_auto() && !power.saver && quality < ceiling;
+            let period = 1000.0 / budget.timed_fps(&self.runtime, 0).max(1) as f32;
             let at = std::time::Instant::now();
-            self.pilot.feed(at, gpu_ms as f32, periods, (ceiling, raises, budget.choice.is_auto()));
+            self.guided.guide.feed(at, gpu_ms as f32, period, (quality, rises));
         }
         if let Some(slot) = self.reports {
             report::mark(slot, 0, view.gpu_particles().map_or(0, |gpu| if gpu { 1 } else { 2 }));

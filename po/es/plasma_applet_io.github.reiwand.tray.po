@@ -305,16 +305,6 @@ msgstr "Su motor web funciona sin parte de su aislamiento en este equipo."
 
 #: integrations/plasma-tray/contents/ui/LeftOut.qml
 #, kde-format
-msgid "the most this graphics card allows"
-msgstr "lo máximo que permite esta tarjeta gráfica"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid "lowered because the scene is heavy for this graphics card"
-msgstr "rebajada porque la escena pesa demasiado para esta tarjeta gráfica"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
 msgid "lowered on battery"
 msgstr "rebajada con batería"
 
@@ -877,11 +867,6 @@ msgstr "Nivel"
 
 #: integrations/plasma-tray/contents/ui/LeftOut.qml
 #, kde-format
-msgid "%1 of 3 at %2 frames a second"
-msgstr "%1 de 3 a %2 fotogramas por segundo"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
 msgid "%1 of 3"
 msgstr "%1 de 3"
 
@@ -907,69 +892,63 @@ msgstr "sin medir todavía"
 
 #: integrations/plasma-tray/contents/ui/LeftOut.qml
 #, kde-format
-msgid "Estimated, not measured yet"
-msgstr "Estimado, sin medir todavía"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
 msgid "Holds"
 msgstr "Se mantiene"
 
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid "Went up"
-msgstr "Subió"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid "Went down"
-msgstr "Bajó"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid "The highest allowed now"
-msgstr "El más alto permitido ahora"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid "The next one does not fit"
-msgstr "El siguiente no cabe"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid "Still, at its poster"
-msgstr "Quieto, en su póster"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid "Frame rate halved"
-msgstr "Fotogramas por segundo a la mitad"
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid "Frame rate back up"
-msgstr "Fotogramas por segundo otra vez altos"
-
 #: integrations/plasma-tray/contents/ui/Faults.qml
+#, kde-format
 msgid "It is no longer there. Refresh the list and try again."
 msgstr "Ya no está. Actualizá la lista y probá de nuevo."
 
 #: integrations/plasma-tray/contents/ui/Faults.qml
+#, kde-format
 msgid "There is no network connection. Connect and try again."
 msgstr "No hay conexión a la red. Conectate y probá de nuevo."
 
 #: integrations/plasma-tray/contents/ui/Faults.qml
+#, kde-format
 msgid "It changed in the meantime. Look at it again and repeat."
 msgstr "Cambió mientras tanto. Miralo de nuevo y repetí."
 
 #: integrations/plasma-tray/contents/ui/Faults.qml
-msgid "Wallpapers that flash are not allowed. Allow them in Settings to use this one."
-msgstr "Los fondos que destellan no están permitidos. Permitilos en Ajustes para usar este."
+#, kde-format
+msgid ""
+"Wallpapers that flash are not allowed. Allow them in Settings to use this "
+"one."
+msgstr ""
+"Los fondos que destellan no están permitidos. Permitilos en Ajustes para "
+"usar este."
 
 #: integrations/plasma-tray/contents/ui/Faults.qml
-msgid "The wallpaper service does not answer. It starts again by itself within a minute."
-msgstr "El servicio de fondos no responde. Vuelve a arrancar solo en menos de un minuto."
+#, kde-format
+msgid ""
+"The wallpaper service does not answer. It starts again by itself within a "
+"minute."
+msgstr ""
+"El servicio de fondos no responde. Vuelve a arrancar solo en menos de un "
+"minuto."
 
 #: integrations/plasma-tray/contents/ui/Faults.qml
+#, kde-format
 msgid "That did not work. The details are in the system log (%1)."
 msgstr "No funcionó. Los detalles están en el registro del sistema (%1)."
+
+#: integrations/plasma-tray/contents/ui/LeftOut.qml
+#, kde-format
+msgid "Being measured"
+msgstr "Midiéndose"
+
+#: integrations/plasma-tray/contents/ui/LeftOut.qml
+#, kde-format
+msgid "Goes down a level the next time it is out of sight"
+msgstr "Baja un nivel la próxima vez que no se vea"
+
+#: integrations/plasma-tray/contents/ui/LeftOut.qml
+#, kde-format
+msgid "Tries the level above the next time it is out of sight"
+msgstr "Prueba el nivel de arriba la próxima vez que no se vea"
+
+#: integrations/plasma-tray/contents/ui/LeftOut.qml
+#, kde-format
+msgid "Stays still at its poster the next time it is out of sight"
+msgstr "Queda quieta en su póster la próxima vez que no se vea"

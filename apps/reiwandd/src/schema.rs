@@ -58,7 +58,6 @@ fn options() -> Vec<Field> {
         flag("playback.duck"),
         range(option("playback.lowest_below_percent", FieldKind::Int), 0.0, 100.0, Some(1.0)),
         values(option(QualityChoice::KEY, FieldKind::Enum), &QualityChoice::WORDS),
-        values(option(reiwand_core::AutoPace::KEY, FieldKind::Enum), &reiwand_core::AutoPace::WORDS),
         values(option(reiwand_core::HdrChoice::KEY, FieldKind::Enum), &reiwand_core::HdrChoice::WORDS),
         values(
             option(reiwand_core::TransitionKind::KEY, FieldKind::Enum),

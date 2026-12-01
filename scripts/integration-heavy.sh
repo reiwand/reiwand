@@ -33,9 +33,9 @@ script -qefc "$BIN/reiwand-ctl state" /dev/null | grep "^TEST-Q: this scene cost
   fail "reiwand-ctl state on a terminal did not warn of the cost"
 ctl state 2>&1 | grep "this scene costs" >/dev/null && fail "reiwand-ctl state warned into a pipe"
 wait_for 10 moves || fail "a fixed level left the heavy scene still"
-ctl quality min-q1 -o TEST-Q | grep "^TEST-Q: this scene costs" >/dev/null || fail "reiwand-ctl quality min-q1: $(ctl quality)"
+ctl quality q1 -o TEST-Q | grep "^TEST-Q: this scene costs" >/dev/null || fail "reiwand-ctl quality q1: $(ctl quality)"
 expect "$level, $costs" "('q1', 'user', 'stop', True)"
-wait_for 10 moves || fail "a floor left the heavy scene still"
+wait_for 10 moves || fail "a fixed level of the screen left the heavy scene still"
 ctl quality none -o TEST-Q >/dev/null && ctl quality auto >/dev/null
 expect "$costs" "('still', False)"
 sleep 1

@@ -8,24 +8,26 @@ automatic choice works is in [Frame rate and automatic scene quality](frame-rate
 
 | Value | Meaning |
 |-------|---------|
-| `auto` | As always: the automatic choice. |
+| `auto` | The factory choice: it starts at Q3 and changes only while the scene is out of sight. |
 | `q0` to `q3` | A fixed level. |
-| `min-q1`, `min-q2` | Keep the automatic choice but never below that level (it can go higher). |
 
-What you choose is always respected, also on battery, with power saving, with heat and even if the
-scene weighs more than the GPU can bear. Then the scene is seen with all its details and fewer
-frames per second.
+Every value is written with its word in the configuration file; there is no blank value.
+
+A fixed level is always respected, also on battery, with power saving, with heat and even if the
+scene weighs more than the GPU can bear. The program never changes it. Then the scene is seen with
+all its details and fewer frames per second. Previews and thumbnails are drawn at Q3 whatever you
+choose.
 
 ## When a scene stays still
 
 Only the automatic choice stops a scene. A scene stays still on its poster with `auto` when:
 
 - it weighs more than the computer's budget even at the lowest level (only on the computer), or
-- it was measured too slow at that level, or
+- it was measured too slow at that level (it stops the next time it is out of sight), or
 - it draws more model triangles than its class admits.
 
-Such a scene plays at the chosen fixed level and, with `min-q1` or `min-q2`, at that minimum (or
-higher if it fits). Its scripts run in both cases: the still poster shows what they return for it,
+Such a scene plays at a fixed level. *Play anyway*, in the app and on the phone, sets `q0`. Its
+scripts run in both cases: the still poster shows what they return for it,
 as `reiwand-ctl render` does, and the scene that plays again keeps them running.
 
 ## Cost warnings
@@ -47,7 +49,7 @@ and use more battery, and whether the automatic choice would lower it or leave i
 | Value | Meaning |
 |-------|---------|
 | `still` | It is still on its poster. |
-| `stop` | A fixed level or a minimum plays it, and `auto` would leave it still. |
+| `stop` | A fixed level plays it, and `auto` would leave it still. |
 | `lower` | `auto` would only lower it. |
 
 If only the model triangles weigh it down and its cost fits, they warn that it draws more triangles
@@ -62,7 +64,7 @@ Only the limits that protect memory and the driver are kept with any choice:
 - the effects that are left out by the fixed budget or because they stopped the GPU, which the
   notice counts.
 
-Automatic drops only apply in `auto` or above the chosen minimum, and the reason is `user`.
+Automatic drops only apply in `auto`; with a fixed level the reason is `user`.
 
 ## Changing it
 
@@ -75,7 +77,7 @@ From the terminal:
 
 ```sh
 reiwand-ctl quality q3
-reiwand-ctl quality min-q1 -o DP-1
+reiwand-ctl quality q1 -o DP-1
 reiwand-ctl quality none -o DP-1
 reiwand-ctl config playback.quality q2
 reiwand-ctl config playback.quality.DP-1 q1

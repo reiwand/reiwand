@@ -15,6 +15,7 @@ use std::time::Instant;
 
 mod configure;
 mod handle;
+mod levels;
 mod watch;
 
 use watch::{Beat, Step};
@@ -36,6 +37,7 @@ pub(super) struct State {
     pub(super) locked: bool,
     pub(super) felt: Option<Instant>,
     pub(super) stills: usize,
+    pub(super) levels: levels::Levels,
     pictures: Pictures,
     settling: Vec<mpsc::Sender<()>>,
     scripts: super::scripts::Scripts,
@@ -72,6 +74,7 @@ impl State {
             locked,
             felt: None,
             stills: 0,
+            levels: levels::Levels::new(renderer),
             pictures: Pictures::default(),
             settling: Vec::new(),
             scripts: Default::default(),

@@ -1,6 +1,6 @@
 use super::{Bench, Level, WARMUP, save_frame, spread};
 use crate::{RenderError, Renderer, SceneAssets, SceneView};
-use reiwand_scene::{Budget, Pilot, Quality, Runtime, Spare, Tier, Wake, Why};
+use reiwand_scene::{Guide, Measure, Quality, Remembered, Runtime, Spare, Wake};
 use serde_json::{Value, json};
 use std::time::{Duration, Instant};
 
@@ -11,15 +11,15 @@ pub(super) struct Run<'a> {
     pub(super) bench: &'a Bench,
     pub(super) quality: Quality,
     pub(super) inner: (u32, u32),
-    pub(super) levels: Vec<(f64, Quality, u32)>,
-    pace: u32,
+    pub(super) levels: Vec<(f64, Quality, Measure)>,
+    pub(super) still: bool,
     pub(super) load_ms: f64,
     pub(super) start: Instant,
     assets: Option<SceneAssets>,
     others: Vec<SceneView>,
     spare: Spare,
     wake: Wake,
-    pub(super) pilot: Option<(Pilot, Quality)>,
+    pub(super) guide: Option<(Guide, Remembered)>,
     samples: u64,
 }
 
@@ -35,15 +35,9 @@ impl<'a> Run<'a> {
         mut runtime: Runtime,
         assets: SceneAssets,
         bench: &'a Bench,
-        (tier, quality): (Tier, Quality),
+        quality: Quality,
     ) -> Result<Run<'a>, RenderError> {
-        let pilot = (bench.level == Level::Auto).then(|| {
-            let (budget, mut pilot) = (Budget::new(tier, true, bench.fps.max(1)), Pilot::default());
-            pilot.start(Quality::Q0, budget.auto(&runtime).0);
-            (pilot, budget.reach().0)
-        });
-        let quality =
-            pilot.as_ref().map_or(quality, |(p, ceiling)| p.level((*ceiling, Why::Full), Why::Cost).0);
+        let guide = (bench.level == Level::Auto).then(|| (Guide::default(), Remembered::FIRST));
         runtime.set_quality(quality);
         let start = Instant::now();
         let mut others = Vec::new();
@@ -53,8 +47,9 @@ impl<'a> Run<'a> {
         let view = r.scene_view(&runtime.scene, &assets, runtime.props())?;
         let inner = view.inner(r, bench.size, quality);
         let load_ms = start.elapsed().as_secs_f64() * 1e3;
-        let assets = pilot.is_some().then_some(assets);
-        let (spare, wake, samples, levels) = (Spare::default(), Wake::Frame, 0, vec![(0.0, quality, 1)]);
+        let assets = guide.is_some().then_some(assets);
+        let (spare, wake, samples) = (Spare::default(), Wake::Frame, 0);
+        let levels = vec![(0.0, quality, Measure::Measuring)];
         Ok(Run {
             r,
             runtime,
@@ -63,30 +58,32 @@ impl<'a> Run<'a> {
             quality,
             inner,
             levels,
-            pace: 1,
+            still: false,
             load_ms,
             start,
             assets,
             others,
             spare,
             wake,
-            pilot,
+            guide,
             samples,
         })
     }
 
-    pub(super) fn pace(&self) -> u32 {
-        self.pace
-    }
-
-    fn steer(&mut self, at: Instant) -> Result<(), RenderError> {
-        let Some((pilot, ceiling)) = &self.pilot else { return Ok(()) };
-        let (level, pace) = (pilot.level((*ceiling, Why::Full), Why::Cost).0, pilot.pace());
-        if (level, pace) == (self.quality, self.pace) {
+    fn unseen(&mut self, at: Instant) -> Result<(), RenderError> {
+        let Some((guide, kept)) = self.guide.as_mut() else { return Ok(()) };
+        let measured = guide.verdict();
+        if !matches!(measured, Measure::Lower | Measure::Room | Measure::Still) {
             return Ok(());
         }
-        (self.quality, self.pace) = (level, pace);
-        self.levels.push((at.saturating_duration_since(self.start).as_secs_f64(), level, pace));
+        (*guide, *kept) = (Guide::default(), kept.settle(self.quality, measured));
+        let level = kept.level;
+        self.still |= measured == Measure::Still;
+        self.levels.push((at.saturating_duration_since(self.start).as_secs_f64(), level, measured));
+        if level == self.quality {
+            return Ok(());
+        }
+        self.quality = level;
         if self.runtime.set_quality(level)
             && let Some(assets) = &self.assets
         {
@@ -99,7 +96,7 @@ impl<'a> Run<'a> {
     }
 
     pub(super) fn frame(&mut self, at: Instant, last: bool) -> Result<Drawn, RenderError> {
-        self.steer(at)?;
+        self.unseen(at)?;
         let (r, quality) = (self.r, self.quality);
         self.inner = self.view.inner(r, self.bench.size, quality);
         let started = Instant::now();
@@ -117,10 +114,9 @@ impl<'a> Run<'a> {
         self.spare = frame.spare();
         let (samples, gpu_ms) = self.view.gpu_time();
         let fresh = std::mem::replace(&mut self.samples, samples) != samples;
-        if let Some((pilot, ceiling)) = self.pilot.as_mut().filter(|_| fresh) {
-            let fps = self.bench.fps.max(1);
-            let periods = reiwand_scene::periods(self.bench.pace.halves(), [fps, reiwand_scene::halved(fps)]);
-            pilot.feed(at, gpu_ms as f32, periods, (*ceiling, true, true));
+        if let Some((guide, _)) = self.guide.as_mut().filter(|_| fresh && !self.still) {
+            let period = 1000.0 / self.bench.fps.max(1) as f32;
+            guide.feed(at, gpu_ms as f32, period, (quality, true));
         }
         let span_ms = fresh.then(|| self.view.gpu_span());
         Ok(Drawn { eval_us, gpu_ms: fresh.then_some(gpu_ms), span_ms })
@@ -136,7 +132,7 @@ impl<'a> Run<'a> {
         let (mut flight, mut timed) = (super::flight::Flight::default(), Instant::now());
         for i in 0..frames {
             timed = if i == WARMUP.min(frames - 1) { Instant::now() } else { timed };
-            let step = base * self.pace;
+            let step = base;
             if i > 0 {
                 self.runtime.advance(step.as_secs_f64());
                 (since, at) = (since + step, at + step);

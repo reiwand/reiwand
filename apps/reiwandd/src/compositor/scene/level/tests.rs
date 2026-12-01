@@ -1,8 +1,8 @@
 use super::super::{SceneSpec, SceneState};
 use crate::compositor::power::Power;
 use crate::scenes::ScenePack;
-use reiwand_core::{AutoPace, QualityChoice};
-use reiwand_scene::{Scene, Tier};
+use reiwand_core::QualityChoice;
+use reiwand_scene::{Quality, Remembered, Scene, Tier};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -56,39 +56,55 @@ impl Fed {
 }
 
 #[test]
-fn slow_gpu_frames_lower_the_reported_quality_and_say_why() {
-    let smooth = Power { pace: AutoPace::Smooth, ..Power::new(Tier::T3, false, 0) };
+fn slow_frames_never_change_a_visible_scene_and_lower_it_once_unseen() {
+    let mains = Power::new(Tier::T3, false, 0);
     assert_eq!(level(&SceneState::new(snowfall(None), Power::new(Tier::T3, true, 0))), ("q2", "battery"));
-    let mut fed = Fed::new(snowfall(None), smooth);
-    assert_eq!(level(&fed.state), ("q3", "full"));
-    assert_eq!(fed.feed(3, 50.0, smooth), ("q2", "slow"));
+    let mut fed = Fed::new(snowfall(None), mains);
+    assert_eq!(level(&fed.state), ("q3", "full"), "every scene starts at the highest level");
+    assert_eq!(fed.feed(30, 50.0, mains), ("q3", "full"), "the level changed while the scene was seen");
+    assert_eq!(fed.state.quality().verdict, "lower");
+    let kept = fed.state.unseen(mains).expect("the lower level was not remembered");
+    assert_eq!(kept, Remembered { level: Quality::Q2, ceiling: Quality::Q3, risen: false });
+    assert_eq!(fed.feed(1, 5.0, mains), ("q2", "slow"));
+    assert_eq!(fed.state.unseen(mains), None, "an unchanged level was written again");
 }
 
 #[test]
-fn measured_frames_raise_the_level_past_what_the_model_of_the_card_allows() {
+fn a_rise_waits_until_unseen_and_one_that_chokes_again_is_the_ceiling() {
     let mains = Power::new(Tier::T1, false, 0);
     let mut fed = Fed::new(snowfall(None), mains);
-    assert_eq!(level(&fed.state), ("q1", "cost"));
-    assert_eq!(fed.feed(20, 1.0, mains), ("q3", "full"), "short frames did not raise the level");
+    fed.state.remember(Remembered { level: Quality::Q1, ..Remembered::FIRST }, mains);
+    assert_eq!(fed.feed(20, 1.0, mains), ("q1", "slow"), "the level rose while the scene was seen");
+    assert_eq!(fed.state.unseen(mains).map(|k| (k.level, k.risen)), Some((Quality::Q2, true)));
+    assert_eq!(fed.feed(30, 50.0, mains), ("q2", "slow"));
+    let ceiling = fed.state.unseen(mains).unwrap();
+    assert_eq!((ceiling.level, ceiling.ceiling), (Quality::Q1, Quality::Q1));
+    fed.feed(20, 1.0, mains);
+    assert_eq!(fed.state.unseen(mains), None, "it rose above its ceiling");
     let battery = Power::new(Tier::T1, true, 0);
     let mut fed = Fed::new(snowfall(None), battery);
-    assert_eq!(fed.feed(20, 1.0, battery), ("q1", "battery"), "on battery the level rose or lost its reason");
+    fed.state.remember(Remembered { level: Quality::Q1, ..Remembered::FIRST }, battery);
+    fed.feed(20, 1.0, battery);
+    assert_eq!(fed.state.unseen(battery), None, "on battery the level rose");
 }
 
 #[test]
-fn a_heavy_scene_first_halves_its_pace_and_never_under_a_fixed_level() {
-    let mains = Power::new(Tier::T3, false, 0);
+fn power_changes_wait_until_the_scene_is_unseen() {
+    let (mains, battery) = (Power::new(Tier::T3, false, 0), Power::new(Tier::T3, true, 0));
     let mut fed = Fed::new(snowfall(None), mains);
-    assert_eq!(fed.feed(4, 25.0, mains), ("q3", "full"));
-    assert_eq!((fed.state.pilot.pace(), fed.state.fps(mains, 60)), (2, 30), "the pace was not halved");
-    let smooth = Power { pace: AutoPace::Smooth, ..mains };
-    fed.feed(1, 25.0, smooth);
-    assert_eq!((fed.state.pilot.pace(), fed.state.fps(smooth, 60)), (1, 60), "smooth kept half the pace");
-    let fixed = Some(QualityChoice::Fixed(3));
-    let mut fed = Fed::new(snowfall(fixed), mains);
+    assert_eq!(fed.feed(1, 5.0, battery), ("q3", "full"), "unplugging changed a visible scene");
+    fed.state.unseen(battery);
+    assert_eq!(fed.feed(1, 5.0, battery), ("q2", "battery"));
+}
+
+#[test]
+fn a_fixed_level_is_never_touched_and_warns_of_slow_frames() {
+    let mains = Power::new(Tier::T3, false, 0);
+    let mut fed = Fed::new(snowfall(Some(QualityChoice::Fixed(3))), mains);
     assert_eq!(fed.state.quality().automatic, "", "frames not measured yet were told as too slow");
     assert_eq!(fed.feed(30, 90.0, mains), ("q3", "user"), "slow frames moved a fixed level");
-    assert_eq!((fed.state.pilot.pace(), fed.state.fps(mains, 60)), (1, 60), "a fixed level lost its pace");
+    assert_eq!(fed.state.unseen(mains), None, "a fixed level changed what is remembered");
+    assert_eq!(fed.feed(1, 90.0, mains), ("q3", "user"), "a fixed level moved once unseen");
     assert_eq!(fed.state.quality().automatic, "lower", "measured slow frames at a fixed level were not told");
 }
 
@@ -103,10 +119,14 @@ fn a_fixed_level_over_the_estimate_warns_only_until_its_frames_are_measured_to_f
 }
 
 #[test]
-fn a_scene_measured_far_too_slow_at_the_lowest_level_stays_still_only_in_automatic() {
-    let mains = Power { pace: AutoPace::Smooth, ..Power::new(Tier::T3, false, 0) };
+fn a_scene_far_too_slow_at_the_lowest_level_stops_once_unseen_and_only_in_automatic() {
+    let mains = Power::new(Tier::T3, false, 0);
     let mut fed = Fed::new(snowfall(None), mains);
-    assert_eq!(fed.feed(40, 200.0, mains).0, "q0");
+    fed.state.remember(Remembered { level: Quality::Q0, ..Remembered::FIRST }, mains);
+    assert_eq!(fed.feed(5, 200.0, mains).0, "q0");
+    assert!(!fed.state.still, "a visible scene stopped");
+    fed.state.unseen(mains);
+    fed.state.level(mains);
     assert!(fed.state.still && fed.state.quality().automatic == "still", "a stalled scene kept moving");
     let fixed = Power { choice: QualityChoice::Fixed(0), ..mains };
     fed.state.level(fixed);

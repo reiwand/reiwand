@@ -23,7 +23,6 @@ pub struct Budget {
     pub saver: bool,
     pub heat: Heat,
     pub choice: QualityChoice,
-    pub pace: reiwand_core::AutoPace,
     pub lowest: bool,
 }
 
@@ -43,12 +42,8 @@ impl Heat {
 
 impl Budget {
     pub fn new(tier: Tier, on_battery: bool, max_fps: u32) -> Budget {
-        let (saver, heat, choice, pace) = (false, Heat::Cool, QualityChoice::Auto, Default::default());
-        Budget { tier, on_battery, max_fps, saver, heat, choice, pace, lowest: false }
-    }
-
-    pub fn quality(&self, runtime: &Runtime) -> Quality {
-        self.level(runtime).0
+        let (saver, heat, choice) = (false, Heat::Cool, QualityChoice::Auto);
+        Budget { tier, on_battery, max_fps, saver, heat, choice, lowest: false }
     }
 
     fn chosen(&self, refresh: u32) -> u32 {
@@ -170,10 +165,10 @@ mod tests {
     }
 
     #[test]
-    fn phones_on_battery_get_a_lower_level_and_keep_sixty() {
+    fn battery_lowers_the_ceiling_and_keeps_sixty() {
         let light = runtime(0);
         let budget = |on_battery| Budget::new(Tier::T1, on_battery, 60);
-        assert_eq!((budget(false).quality(&light), budget(true).quality(&light)), (Quality::Q2, Quality::Q1));
+        assert_eq!((budget(false).limit().0, budget(true).limit().0), (Quality::Q3, Quality::Q2));
         assert_eq!(
             (budget(false).fps(&light, Quality::Q2, 0), budget(true).fps(&light, Quality::Q1, 0)),
             (60, 60)
@@ -186,14 +181,13 @@ mod tests {
 
     #[test]
     fn power_saving_and_heat_lower_the_level_and_the_rate() {
-        let light = runtime(0);
         let mains = Budget::new(Tier::T3, false, 0);
         let saver = Budget { saver: true, ..mains };
-        assert_eq!((mains.quality(&light), saver.quality(&light)), (Quality::Q3, Quality::Q1));
+        assert_eq!((mains.limit().0, saver.limit().0), (Quality::Q3, Quality::Q1));
         assert_eq!((mains.rate(144, None), saver.rate(144, None), saver.video(144)), (144, 30, 30));
         let heat = |heat| Budget { heat, ..mains };
         let levels =
-            [Heat::Cool, Heat::Warm, Heat::Hot].map(|h| (heat(h).quality(&light), heat(h).rate(144, None)));
+            [Heat::Cool, Heat::Warm, Heat::Hot].map(|h| (heat(h).limit().0, heat(h).rate(144, None)));
         assert_eq!(levels, [(Quality::Q3, 144), (Quality::Q2, 30), (Quality::Q0, 15)]);
     }
 }

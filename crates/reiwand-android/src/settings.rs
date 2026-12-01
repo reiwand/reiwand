@@ -146,7 +146,6 @@ fn caps() {
     power::guard(!config.playback.allow_flashing, config.playback.scene_capture);
     power::choose(config.playback.quality);
     power::below(config.pause.on_battery.limit(), config.playback.lowest_below_percent);
-    power::pace(config.playback.auto_pace);
     crate::hdr::choose(config.playback.hdr);
 }
 

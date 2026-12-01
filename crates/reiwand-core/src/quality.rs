@@ -5,11 +5,10 @@ pub enum QualityChoice {
     #[default]
     Auto,
     Fixed(u8),
-    AtLeast(u8),
 }
 
 impl QualityChoice {
-    pub const WORDS: [&str; 7] = ["auto", "q0", "q1", "q2", "q3", "min-q1", "min-q2"];
+    pub const WORDS: [&str; 5] = ["auto", "q0", "q1", "q2", "q3"];
     pub const TOP: u8 = 3;
     pub const KEY: &str = "playback.quality";
     pub const OWN: &str = "playback.quality.";
@@ -19,9 +18,7 @@ impl QualityChoice {
         let level = |t: &str| {
             t.strip_prefix('q').filter(|d| d.len() == 1)?.parse::<u8>().ok().filter(|l| *l <= Self::TOP)
         };
-        let floor = |t: &str| level(t.strip_prefix("min-")?).filter(|l| (1..Self::TOP).contains(l));
-        let fixed = level(&text).map(QualityChoice::Fixed);
-        let found = fixed.or_else(|| floor(&text).map(QualityChoice::AtLeast));
+        let found = level(&text).map(QualityChoice::Fixed);
         match text.as_str() {
             "auto" => Ok(QualityChoice::Auto),
             _ => found.ok_or_else(|| format!("expected {}", Self::WORDS.join(", "))),
@@ -32,19 +29,11 @@ impl QualityChoice {
         match self {
             QualityChoice::Auto => "auto",
             QualityChoice::Fixed(l) => ["q0", "q1", "q2", "q3"][usize::from(l.min(Self::TOP))],
-            QualityChoice::AtLeast(l) => ["auto", "min-q1", "min-q2", "q3"][usize::from(l.min(Self::TOP))],
         }
     }
 
     pub fn is_auto(&self) -> bool {
         *self == QualityChoice::Auto
-    }
-
-    pub fn floor(self) -> u8 {
-        match self {
-            QualityChoice::Auto => 0,
-            QualityChoice::Fixed(l) | QualityChoice::AtLeast(l) => l.min(Self::TOP),
-        }
     }
 
     pub fn fixed(self) -> Option<u8> {

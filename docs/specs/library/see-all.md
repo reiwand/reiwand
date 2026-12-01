@@ -126,7 +126,7 @@ the focus and never opens the tray. The pieces are `NowAsk` and `NowAskLine`.
 
 The panel says that the scene set is still in only two cases: it is too heavy for the computer with
 automatic quality (`quality_auto` = `still`). In the latter case it offers "Play anyway", which sets
-`playback.quality.<screen>` to `min-q1`, and in addition the app shows once a notice with the same
+`playback.quality.<screen>` to `q0`, and in addition the app shows once a notice with the same
 button. A wallpaper with flashes while they are off in Settings (`flash_disabled`) also says so; the
 general setting is only changed in Settings. A pause because a window covers the screen, because of
 battery, locked screen or by hand is not shown in the app: its reason is given only by the terminal

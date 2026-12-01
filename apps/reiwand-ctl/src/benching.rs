@@ -59,19 +59,19 @@ pub(crate) fn passes(report: &serde_json::Value) -> String {
 }
 
 pub fn steered(auto: &Value) -> String {
-    let half = |pace: &Value| if pace.as_u64().unwrap_or(1) > 1 { " at half pace" } else { "" };
     let mut out = String::new();
     if let Some(levels) = auto["levels"].as_array() {
-        let at = |l: &Value| format!("{}{} at {:.1} s", l[1], half(&l[2]), l[0].as_f64().unwrap_or(0.0));
+        let at = |l: &Value| {
+            let why =
+                l[2].as_str().filter(|m| *m != "measuring").map_or(String::new(), |m| format!(" ({m})"));
+            format!("{}{why} at {:.1} s", l[1].as_str().unwrap_or(""), l[0].as_f64().unwrap_or(0.0))
+        };
         out += &format!("auto         {}\n", levels.iter().map(at).collect::<Vec<_>>().join(", "));
     }
     if let Some(frame) = auto["frame_ms"].as_f64() {
-        let (period, step) = (auto["period_ms"].as_f64().unwrap_or(0.0), auto["step"].as_str().unwrap_or(""));
-        let (fps, pace) =
-            (auto["pace_fps"].as_u64().unwrap_or(0), half(&auto["pace"]).trim_start_matches(" at "));
-        let pace = if pace.is_empty() { "full pace" } else { pace };
-        let measured = format!("{frame:.2} ms a frame of {period:.2} ms at {fps} fps ({pace})");
-        out += &format!("measured     {measured}, last decision {step}\n");
+        let period = auto["period_ms"].as_f64().unwrap_or(0.0);
+        let verdict = auto["verdict"].as_str().unwrap_or("");
+        out += &format!("measured     {frame:.2} ms a frame of {period:.2} ms, verdict {verdict}\n");
     }
     out
 }
@@ -82,23 +82,14 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn the_automatic_level_prints_its_pace() {
-        let auto = json!({ "levels": [[0.0, "q3", 1], [2.2, "q3", 2], [9.0, "q2", 2]], "frame_ms": 12.5,
-            "period_ms": 33.33, "step": "halved", "pace": 2, "pace_fps": 30 });
+    fn the_automatic_level_prints_each_change_applied_unseen_and_the_last_verdict() {
+        let auto = json!({ "levels": [[0.0, "q3", "measuring"], [2.2, "q2", "lower"], [9.0, "q1", "lower"]],
+            "frame_ms": 12.5, "period_ms": 16.67, "verdict": "fits" });
         let text = steered(&auto);
         assert!(
-            text.contains(
-                "auto         \"q3\" at 0.0 s, \"q3\" at half pace at 2.2 s, \"q2\" at half pace at 9.0 s"
-            ),
+            text.contains("auto         q3 at 0.0 s, q2 (lower) at 2.2 s, q1 (lower) at 9.0 s"),
             "{text}"
         );
-        assert!(
-            text.contains("12.50 ms a frame of 33.33 ms at 30 fps (half pace), last decision halved"),
-            "{text}"
-        );
-        let full = steered(
-            &json!({ "frame_ms": 5.0, "period_ms": 16.67, "step": "steady", "pace": 1, "pace_fps": 60 }),
-        );
-        assert!(full.contains("at 60 fps (full pace), last decision steady"), "{full}");
+        assert!(text.contains("12.50 ms a frame of 16.67 ms, verdict fits"), "{text}");
     }
 }

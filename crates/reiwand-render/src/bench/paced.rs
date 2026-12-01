@@ -31,7 +31,7 @@ pub(super) fn paced(run: &mut Run<'_>, length: Duration) -> Result<Value, Render
             cpu.push(now.elapsed().as_secs_f64() * 1e3);
             waits.push(now.saturating_duration_since(waited).as_secs_f64() * 1e3);
         }
-        let interval = base * run.pace();
+        let interval = base;
         next += interval;
         let now = Instant::now();
         if now > next {

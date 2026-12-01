@@ -39,16 +39,6 @@ FocusScope {
         }
 
         ListRow {
-            text: App.tr("When a scene is heavy")
-            note: App.tr("On every screen")
-            kind: "choice"
-            options: [App.tr("Keep the detail"), App.tr("Keep it smooth")]
-            current: part.options["playback.auto_pace"] === "smooth" ? 1 : 0
-            explain: App.tr("Keep the detail lowers the frames per second first; keep it smooth lowers the quality first.")
-            onChosen: index => App.act("SetOption", ["playback.auto_pace", ["detail", "smooth"][index]])
-        }
-
-        ListRow {
             text: App.tr("Lowest quality on battery below")
             note: App.tr("On every screen")
             kind: "slider"

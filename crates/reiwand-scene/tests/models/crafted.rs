@@ -65,19 +65,12 @@ fn a_tier_shows_the_poster_of_models_past_its_triangles_counting_fur_shells() {
     assert!(!Budget::new(Tier::T2, false, 60).still(&furry));
     let fixed = Budget { choice: reiwand_core::QualityChoice::Fixed(0), ..Budget::new(Tier::T0, false, 60) };
     assert!(fixed.heavy(&plain) && !fixed.still(&plain), "a fixed level plays it anyway");
-    for choice in ["q0", "q3", "min-q1"] {
+    for choice in ["q0", "q3"] {
         let chosen = Budget { choice: reiwand_core::QualityChoice::parse(choice).unwrap(), ..fixed };
-        let level = chosen.level(&plain).0;
+        let level = chosen.level(Quality::Q3).0;
         assert_eq!(chosen.over(&plain, Quality::Q0), None, "{choice}");
         assert_eq!(chosen.automatic(&plain, level), "stop", "{choice} hid that automatic stops it");
     }
-    let floor = Budget {
-        choice: reiwand_core::QualityChoice::parse("min-q1").unwrap(),
-        ..Budget::new(Tier::T1, false, 60)
-    };
-    let (level, why) = floor.level(&furry);
-    assert!(level >= Quality::Q1 && why != reiwand_scene::Why::User, "the floor kept the automatic level");
-    assert_eq!(floor.automatic(&furry, level), "stop", "a floor that plays it said it stays still");
     assert_eq!(Budget::new(Tier::T1, false, 60).automatic(&furry, Quality::Q0), "still");
 }
 

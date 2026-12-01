@@ -44,7 +44,7 @@ fn stall(stage: &mut Stage) {
     let at = std::time::Instant::now();
     for k in 0..300u32 {
         let when = at + std::time::Duration::from_millis(u64::from(k) * 33);
-        stage.pilot().feed(when, 100.0, [33.3; 2], (reiwand_scene::Quality::Q0, true, true));
+        stage.guided().guide.feed(when, 100.0, 33.3, (reiwand_scene::Quality::Q0, false));
     }
 }
 
@@ -77,13 +77,15 @@ pub(super) fn only_automatic_stops_heavy_scenes() {
     let shown = report::wallpaper();
     assert!(shown["frame_ms"].as_f64().is_some_and(|ms| ms > 0.0), "no frame was measured: {shown}");
     assert!((shown["period_ms"].as_f64().unwrap() - 1000.0 / f64::from(fps)).abs() < 0.01, "{shown}");
-    assert!(!matches!(shown["step"].as_str(), None | Some("" | "model")), "{shown}");
+    assert!(!matches!(shown["verdict"].as_str(), None | Some("")), "{shown}");
     stall(&mut stage);
+    assert!(shoot(&mut stage, n) > 0, "automatic stopped a scene while it was in sight");
+    assert_eq!(report::wallpaper()["verdict"], "still");
+    stage.hide();
     assert_eq!(shoot(&mut stage, n), 0, "automatic played a scene measured far too slow at the lowest level");
     assert_eq!(warned(), ("still".into(), None));
-    assert_eq!(report::wallpaper()["step"], "still");
     assert_eq!(report::wallpaper()["reason"], "saver", "power saving was told as slow frames");
-    for choice in ["q0", "q1", "min-q1"] {
+    for choice in ["q0", "q1"] {
         assert_eq!(settings::setting("playback.quality", Some(choice)).unwrap(), choice);
         assert_eq!(warned().0, "lower", "{choice} kept warning of the old choice before a frame");
         assert!(warned().1.is_some() || slow().is_some(), "{choice} hid its cost before a frame");
@@ -98,13 +100,13 @@ pub(super) fn only_automatic_stops_heavy_scenes() {
         let at = std::time::Instant::now();
         for k in 0..64u64 {
             let when = at + std::time::Duration::from_millis(k * 40);
-            stage.pilot().feed(when, ms, [41.7; 2], (reiwand_scene::Quality::Q0, true, false));
+            stage.guided().guide.feed(when, ms, 41.7, (reiwand_scene::Quality::Q0, false));
         }
         shoot(&mut stage, n + 1);
         assert_eq!((warned(), slow().is_some()), ((told.into(), None), ms > 50.0), "measured {ms} ms");
     }
     assert_eq!(settings::setting("playback.quality", Some("auto")).unwrap(), "auto");
-    assert_eq!(warned(), ("".into(), None), "auto kept the old cost warning");
+    assert_eq!(warned(), ("still".into(), None), "auto woke a scene it stopped while loaded");
     let mut preview = Stage::new(uid.clone(), pack::load(&path).unwrap());
     preview.reports = None;
     assert_eq!(settings::setting("playback.quality", Some("q0")).unwrap(), "q0");
@@ -116,13 +118,12 @@ pub(super) fn only_automatic_stops_heavy_scenes() {
     let home = warned().1.map_or(slow().is_some(), |[_, b]| b == reiwand_scene::Tier::T0.budget());
     assert!(home, "a preview wrote the report: {:?}", warned());
     assert_eq!(settings::setting("playback.quality", Some("auto")).unwrap(), "auto");
-    assert!(shoot(&mut stage, n + 2) > 0, "another choice did not measure the scene again");
-    stall(&mut stage);
-    assert_eq!(
-        (shoot(&mut stage, n + 3), warned().0),
-        (0, "still".into()),
-        "automatic did not stop it again"
-    );
+    assert_eq!((shoot(&mut stage, n + 2), warned().0), (0, "still".into()), "automatic woke it while loaded");
+    let mut next = Stage::new(uid.clone(), pack::load(&path).unwrap());
+    assert!(shoot(&mut next, n + 3) > 0, "the next load did not measure the scene again");
+    stall(&mut next);
+    next.hide();
+    assert_eq!((shoot(&mut next, n + 3), warned().0), (0, "still".into()), "automatic did not stop it again");
     let flips = std::thread::spawn(|| {
         (0..2000).for_each(|i| power::choose([QualityChoice::Fixed(0), QualityChoice::Auto][i % 2]));
     });
@@ -141,33 +142,7 @@ pub(super) fn only_automatic_stops_heavy_scenes() {
     assert_eq!(warned().0, "still", "the home scene's warning went with the lock screen's");
     report::forget(report::HOME);
     let nothing = json!({ "tier": "", "quality": "", "reason": "", "left_out": [], "over": null, "slow": null, "auto": "",
-        "frame_ms": null, "period_ms": null, "step": "", "pace": null, "pace_fps": null });
+        "frame_ms": null, "period_ms": null, "verdict": "", "fps": null });
     assert_eq!(report::wallpaper(), nothing, "an image kept a scene's warning");
-    assert_eq!(ask(json!({ "op": "remove", "uids": [uid] })), Value::Null);
-}
-
-pub(super) fn the_engine_follows_the_pace_the_pilot_chose() {
-    let (uid, path) = heavy();
-    let mut stage = Stage::new(uid.clone(), pack::load(&path).unwrap());
-    let divided = |stage: &Stage| [60, 0, 1].map(|fps| stage.divided(fps));
-    assert_eq!(divided(&stage), [60, 0, 1]);
-    let at = std::time::Instant::now();
-    let feed = |stage: &mut Stage, periods: [f32; 2]| {
-        for k in 0..300u32 {
-            let when = at + std::time::Duration::from_millis(u64::from(k) * 17);
-            stage.pilot().feed(when, 30.0, periods, (reiwand_scene::Quality::Q3, true, true));
-        }
-    };
-    stage.pilot().start(reiwand_scene::Quality::Q0, reiwand_scene::Quality::Q3);
-    feed(&mut stage, [16.7, 33.3]);
-    assert_eq!((stage.pilot().pace(), divided(&stage)), (2, [30, 0, 1]));
-    assert_eq!(settings::setting("playback.auto_pace", None).unwrap(), "detail");
-    assert_eq!(settings::setting("playback.auto_pace", Some("smooth")).unwrap(), "smooth");
-    assert!(!power::halves());
-    assert!(settings::setting("playback.auto_pace", Some("fast")).is_err());
-    feed(&mut stage, [16.7, 16.7]);
-    assert_eq!((stage.pilot().pace(), divided(&stage)), (1, [60, 0, 1]));
-    assert_eq!(settings::setting("playback.auto_pace", Some("detail")).unwrap(), "detail");
-    assert!(power::halves());
     assert_eq!(ask(json!({ "op": "remove", "uids": [uid] })), Value::Null);
 }

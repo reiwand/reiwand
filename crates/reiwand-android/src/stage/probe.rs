@@ -1,5 +1,5 @@
 use super::Stage;
-use reiwand_scene::{Course, Pilot, ScriptOutputs};
+use reiwand_scene::{Course, ScriptOutputs};
 use std::path::PathBuf;
 
 impl Stage {
@@ -20,7 +20,7 @@ impl Stage {
         courses
     }
 
-    pub(crate) fn pilot(&mut self) -> &mut Pilot {
-        &mut self.pilot
+    pub(crate) fn guided(&mut self) -> &mut crate::levels::Guided {
+        &mut self.guided
     }
 }

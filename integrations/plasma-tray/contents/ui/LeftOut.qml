@@ -30,8 +30,6 @@ QtObject {
         if (!info.quality)
             return [];
         const reasons = {
-            "device": i18n("the most this graphics card allows"),
-            "cost": i18n("lowered because the scene is heavy for this graphics card"),
             "battery": i18n("lowered on battery"),
             "saver": i18n("lowered while saving power"),
             "heat": i18n("lowered while the computer is hot"),
@@ -39,20 +37,16 @@ QtObject {
             "user": i18n("chosen by you")
         };
         const steps = {
-            "model": i18n("Estimated, not measured yet"),
-            "steady": i18n("Holds"),
-            "climbed": i18n("Went up"),
-            "dropped": i18n("Went down"),
-            "top": i18n("The highest allowed now"),
-            "held": i18n("The next one does not fit"),
-            "still": i18n("Still, at its poster"),
-            "halved": i18n("Frame rate halved"),
-            "doubled": i18n("Frame rate back up")
+            "measuring": i18n("Being measured"),
+            "fits": i18n("Holds"),
+            "lower": i18n("Goes down a level the next time it is out of sight"),
+            "room": i18n("Tries the level above the next time it is out of sight"),
+            "still": i18n("Stays still at its poster the next time it is out of sight")
         };
         const level = info.quality.slice(1);
         const tier = String(state?.tier ?? "").slice(1);
         const timed = info.quality_frame_ms !== null && info.quality_frame_ms !== undefined;
-        return [[i18n("Quality"), info.quality_pace > 1 ? i18n("%1 of 3 at %2 frames a second", level, info.fps) : i18n("%1 of 3", level)], [i18n("Why"), reasons[info.quality_reason] ?? ""], [i18n("Graphics card"), !tier ? "" : state.tier_measured ? i18n("class %1 of 3 (measured)", tier) : i18n("class %1 of 3 (from its model)", tier)], [i18n("GPU time"), steps[info.quality_step ?? ""] === undefined ? "" : timed ? i18n("%1 ms a frame (target %2 ms)", Number(info.quality_frame_ms).toFixed(1), Number(info.quality_period_ms).toFixed(1)) : i18n("not measured yet")], [i18n("Level"), steps[info.quality_step ?? ""] ?? ""]].filter(pair => pair[1] !== "");
+        return [[i18n("Quality"), i18n("%1 of 3", level)], [i18n("Why"), reasons[info.quality_reason] ?? ""], [i18n("Graphics card"), !tier ? "" : state.tier_measured ? i18n("class %1 of 3 (measured)", tier) : i18n("class %1 of 3 (from its model)", tier)], [i18n("GPU time"), steps[info.quality_verdict ?? ""] === undefined ? "" : timed ? i18n("%1 ms a frame (target %2 ms)", Number(info.quality_frame_ms).toFixed(1), Number(info.quality_period_ms).toFixed(1)) : i18n("not measured yet")], [i18n("Level"), steps[info.quality_verdict ?? ""] ?? ""]].filter(pair => pair[1] !== "");
     }
 
     function note(info) {

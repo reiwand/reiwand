@@ -21,17 +21,8 @@ pub(crate) fn settings(config: &Config) -> Settings {
     let playback = config.playback.sanitized();
     let transition =
         std::time::Duration::from_millis(config.transition.duration_ms.min(Transition::MAX_MS).into());
-    let Playback {
-        max_fps,
-        volume,
-        muted,
-        software_parallax,
-        allow_flashing,
-        scene_sound,
-        quality,
-        auto_pace,
-        ..
-    } = playback;
+    let Playback { max_fps, volume, muted, software_parallax, allow_flashing, scene_sound, quality, .. } =
+        playback;
     let duck = crate::duck::gain();
     Settings {
         transition,
@@ -43,7 +34,6 @@ pub(crate) fn settings(config: &Config) -> Settings {
         scene_sound,
         duck,
         quality,
-        pace: auto_pace,
         less_motion: config.transition.less_motion,
     }
 }

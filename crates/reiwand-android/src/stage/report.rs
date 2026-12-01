@@ -1,7 +1,7 @@
 use super::{RETRIES, Stage};
 use crate::power::Power;
 use reiwand_core::QualityChoice;
-use reiwand_scene::{Budget, Quality, Step, Tier, Why};
+use reiwand_scene::{Budget, Measure, Quality, Tier, Why};
 use serde_json::json;
 use std::sync::atomic::Ordering::Relaxed;
 use std::sync::{Mutex, PoisonError};
@@ -44,11 +44,11 @@ pub(crate) fn wallpaper() -> serde_json::Value {
     let (auto, over, slow) = shown.cost.map_or(("", None, None), |kept| judged(kept, crate::power::choice()));
     let [tier, quality, reason] = level(shown.level).unwrap_or_default();
     let left: Vec<_> = shown.left.1.iter().map(|(id, why)| json!({ "id": id, "reason": why })).collect();
-    let (frame, period, step) =
-        shown.cost.map_or((None, None, ""), |c| (c.frame, Some(c.period), c.step.name()));
-    let (pace, fps) = shown.cost.map_or((None, None), |c| (Some(c.pace), Some(c.fps)));
+    let (frame, period, verdict) =
+        shown.cost.map_or((None, None, ""), |c| (c.frame, Some(c.period), c.verdict.name()));
+    let fps = shown.cost.map(|c| c.fps);
     json!({ "tier": tier, "quality": quality, "reason": reason, "left_out": left, "over": over, "slow": slow, "auto": auto,
-        "frame_ms": frame, "period_ms": period, "step": step, "pace": pace, "pace_fps": fps })
+        "frame_ms": frame, "period_ms": period, "verdict": verdict, "fps": fps })
 }
 
 fn level(level: u32) -> Option<[String; 3]> {
@@ -67,8 +67,7 @@ pub(crate) struct Cost {
     pub(crate) stalled: bool,
     pub(crate) frame: Option<f32>,
     pub(crate) period: f32,
-    pub(crate) step: Step,
-    pub(crate) pace: u32,
+    pub(crate) verdict: Measure,
     pub(crate) fps: u32,
 }
 
@@ -134,41 +133,20 @@ fn judged(kept: Cost, choice: QualityChoice) -> Judged {
 }
 
 impl Stage {
-    pub(crate) fn divided(&self, fps: u32) -> u32 {
-        if self.pilot.pace() > 1 { reiwand_scene::halved(fps) } else { fps }
-    }
-
     pub(super) fn steer(&mut self, budget: Budget, power: Power, tier: Tier) -> ((Quality, Why), Quality) {
-        let cooled = |(q, why): (Quality, Why)| {
-            if power.ceiling() < q { (power.ceiling(), Why::Heat) } else { (q, why) }
-        };
-        let auto = cooled(budget.auto(&self.runtime));
-        let ceiling = budget.choose(cooled(budget.reach()));
-        let model = budget.choose(auto);
-        self.pilot.start(budget.floor(), model.0);
-        let (quality, why) = self.pilot.level(ceiling, model.1);
+        let (quality, why) = self.guided.level(&self.pack.id, budget, power);
+        let ceiling = self.guided.top(budget, power);
         if let Some(slot) = self.reports {
             let costs = [Quality::Q0, Quality::Q1, Quality::Q2, Quality::Q3].map(|q| self.runtime.cost(q));
-            let (crowded, stalled) = (budget.crowded(&self.runtime), self.pilot.stalled());
+            let (crowded, stalled) = (budget.crowded(&self.runtime), self.guided.stalled);
             let fps = budget.timed_fps(&self.runtime, 0).max(1);
-            let (frame, step, pace) = (self.pilot.frame_ms(), self.pilot.step(), self.pilot.pace());
+            let (frame, verdict) = (self.guided.guide.frame_ms(), self.guided.guide.verdict());
             let period = 1000.0 / fps as f32;
-            let cost = Cost {
-                budget,
-                auto: auto.0,
-                quality,
-                costs,
-                crowded,
-                stalled,
-                frame,
-                period,
-                step,
-                pace,
-                fps,
-            };
+            let auto = if budget.choice.is_auto() { quality } else { ceiling };
+            let cost = Cost { budget, auto, quality, costs, crowded, stalled, frame, period, verdict, fps };
             keep(slot, cost, 1 + (tier as u32 * 4 + quality as u32) * 8 + why as u32);
         }
-        ((quality, why), ceiling.0)
+        ((quality, why), ceiling)
     }
 }
 

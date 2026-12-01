@@ -60,10 +60,9 @@ level take more than 85 % of their interval, or, before 12 frames are measured, 
 more than the class holds) or `""`, also when the estimate is over budget but the measured frames
 fit. `quality_frame_ms` is the average GPU time of the last frames at that level (`null` until 12
 are measured, and again for a moment after each change), `quality_period_ms` the interval it is
-judged against (that of the pace in use), `quality_step` the last decision of the automatic choice
-(`model`, `steady`, `climbed`, `dropped`, `top`, `held`, `still`, `halved` or `doubled`, see
-"Cost and frame rate" in `scene.md`; `""` for other content) and `quality_pace` its pace divisor
-(`1`, or `2` while it plays at half the rate, `0` for other content); `reiwand-ctl quality` shows them
+judged against and `quality_verdict` the last verdict of the measurement (`measuring`, `fits`,
+`lower`, `room` or `still`, applied only the next time the scene is out of sight, see "Cost and
+frame rate" in `scene.md`; `""` for other content); `reiwand-ctl quality` shows them
 in its `MEASURED` column and the app and the tray under the level of each screen. With a measure,
 clients say how long the frames take against the interval, and the rate it allows, instead of the
 estimate.

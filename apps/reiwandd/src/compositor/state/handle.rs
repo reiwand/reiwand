@@ -24,13 +24,17 @@ impl State {
             Command::SetActive(output, active, (covered, awake)) => {
                 crate::rgb::cover(&output, covered && !active);
                 crate::rgb::rest(&output, !active);
-                self.outputs
-                    .get_mut(&output)
-                    .into_iter()
-                    .for_each(|o| (o.covered, o.awake) = (covered, awake));
-                if let Some(o) = self.outputs.get_mut(&output).filter(|o| o.active != active) {
+                let Some(o) = self.outputs.get_mut(&output) else { return true };
+                let seen = o.active && !o.covered;
+                (o.covered, o.awake) = (covered, awake);
+                for scene in o.shown.scene.iter_mut().filter(|_| seen && !(active && !covered)) {
+                    if let Some(kept) = scene.unseen(self.power) {
+                        self.levels.keep(scene, kept);
+                    }
+                }
+                if o.active != active {
                     o.active = active;
-                    o.shown.scene.iter_mut().filter(|_| !active).for_each(SceneState::pause);
+                    o.shown.scene.iter_mut().filter(|_| !active).for_each(|scene| scene.pause());
                     let cancelled = !active && o.fade.take().is_some();
                     o.dirty |= cancelled || (active && o.animated());
                 }

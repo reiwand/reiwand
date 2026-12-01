@@ -53,7 +53,7 @@ private val WALLPAPERS = listOf(
 
 private val SCREEN = listOf(
     Line(R.string.quality, Block.Screen) { k ->
-        Pick(stringResource(R.string.quality), qualityWords(), k["playback.quality"], inSub = true, more = sevenLevels()) { k.set("playback.quality", it) }
+        Pick(stringResource(R.string.quality), qualityWords(), k["playback.quality"], inSub = true, more = allLevels()) { k.set("playback.quality", it) }
         CostWarning(k.report)
     },
     Line(R.string.battery_fps, Block.Screen) { k ->
@@ -78,10 +78,6 @@ private val SCREEN = listOf(
     },
     Line(R.string.charger_fps, Block.Screen, more = true) { k ->
         Pick(stringResource(R.string.charger_fps), chargerWords(), k["charger_fps"]) { k.set("charger_fps", it) }
-    },
-    Line(R.string.auto_pace, Block.Screen, more = true) { k ->
-        Pick(stringResource(R.string.auto_pace), paceWords(), k["playback.auto_pace"]) { k.set("playback.auto_pace", it) }
-        PaceNote()
     },
     Line(R.string.hdr_output, Block.Screen, more = true) { k ->
         Pick(stringResource(R.string.hdr_output), hdrWords(), k["playback.hdr"]) { k.set("playback.hdr", it) }

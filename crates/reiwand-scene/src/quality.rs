@@ -1,4 +1,4 @@
-use crate::{Scene, Tier};
+use crate::Tier;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -68,18 +68,6 @@ impl Quality {
     pub fn trail(self, length: u32) -> u32 {
         [0, 0, length / 2, length][self as usize]
     }
-
-    pub fn fit(scene: &Scene, tier: Tier, start: Quality) -> Quality {
-        Quality::fitting(|q| scene.cost(q), tier, start)
-    }
-
-    pub fn fitting(cost: impl Fn(Quality) -> f32, tier: Tier, start: Quality) -> Quality {
-        let mut quality = start;
-        while quality > Quality::Q0 && cost(quality) > tier.budget() {
-            quality = quality.lower();
-        }
-        quality
-    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
@@ -87,8 +75,6 @@ impl Quality {
 pub enum Why {
     #[default]
     Full,
-    Device,
-    Cost,
     Battery,
     Saver,
     Heat,
@@ -97,10 +83,9 @@ pub enum Why {
 }
 
 impl Why {
-    pub const ALL: [Why; 8] =
-        [Why::Full, Why::Device, Why::Cost, Why::Battery, Why::Saver, Why::Heat, Why::Slow, Why::User];
+    pub const ALL: [Why; 6] = [Why::Full, Why::Battery, Why::Saver, Why::Heat, Why::Slow, Why::User];
 
     pub fn name(self) -> &'static str {
-        ["full", "device", "cost", "battery", "saver", "heat", "slow", "user"][self as usize]
+        ["full", "battery", "saver", "heat", "slow", "user"][self as usize]
     }
 }

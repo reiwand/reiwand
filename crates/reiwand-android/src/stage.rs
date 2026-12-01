@@ -3,7 +3,7 @@ use crate::extras::{self, Extras};
 use crate::pack::Pack;
 use crate::{props, saved};
 use reiwand_render::{GpuImage, SceneAssets, SceneView};
-use reiwand_scene::{FlashGuard, Pilot, Press, Quality, Runtime, Spare};
+use reiwand_scene::{FlashGuard, Press, Quality, Runtime, Spare};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
@@ -52,7 +52,7 @@ pub(crate) struct Stage {
     guard: Option<Box<Guarded>>,
     retried: u64,
     spare: Spare,
-    pilot: Pilot,
+    guided: crate::levels::Guided,
     samples: u64,
     offset: f32,
     extras: Extras,
@@ -139,7 +139,7 @@ impl Stage {
             guard: None,
             retried: RETRIES.load(Relaxed),
             spare: Spare::default(),
-            pilot: Pilot::default(),
+            guided: crate::levels::Guided::new(preview),
             samples: 0,
             offset: 0.5,
             extras,

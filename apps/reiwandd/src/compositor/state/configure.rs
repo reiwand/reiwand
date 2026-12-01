@@ -70,6 +70,7 @@ impl State {
         let scene = match &content {
             Content::Scene(s) => {
                 let mut scene = SceneState::new(s.clone(), self.power);
+                scene.remember(self.levels.kept(&scene), self.power);
                 scene.link(&mut self.scripts, &name);
                 scene.calm(self.motion.calm);
                 scene.guard(self.settings.flash_guard);
@@ -128,7 +129,7 @@ impl State {
 
     pub(super) fn apply_settings(&mut self, settings: Settings) {
         let old = std::mem::replace(&mut self.settings, settings);
-        (self.power.max_fps, self.power.pace) = (settings.max_fps, settings.pace);
+        self.power.max_fps = settings.max_fps;
         if std::mem::replace(&mut self.power.choice, settings.quality) != settings.quality {
             self.outputs.values_mut().filter(|o| o.shown.scene.is_some()).for_each(|o| o.dirty = true);
         }

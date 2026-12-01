@@ -19,7 +19,7 @@ fn first_start_writes_the_whole_file() {
     Config::first_start(&path).unwrap();
     let text = std::fs::read_to_string(&path).unwrap();
     assert_eq!(text, Config::template());
-    assert!(text.starts_with("format = 3"));
+    assert!(text.starts_with("format = 4"));
     assert_eq!(Config::load(&path).unwrap(), Config::default());
 }
 

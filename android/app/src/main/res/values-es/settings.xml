@@ -12,13 +12,11 @@
     <string name="no_setting_found_text">Ningún ajuste lleva «%1$s» en su nombre.</string>
     <string name="quality">Calidad</string>
     <string name="quality_automatic">Automática</string>
-    <string name="quality_automatic_sub">Baja con batería, con calor o en escenas pesadas</string>
+    <string name="quality_automatic_sub">Empieza en la más alta y solo cambia mientras la escena no se ve</string>
     <string name="quality_saving">Ahorrar batería</string>
     <string name="quality_saving_sub">Siempre la más baja: la que menos gasta</string>
     <string name="quality_top">Máxima</string>
     <string name="quality_top_sub">Siempre la más alta</string>
-    <string name="level_min_q2">Automática, pero nunca por debajo de alta</string>
-    <string name="level_min_q1">Automática, pero nunca por debajo de reducida</string>
     <string name="level_q3">Siempre la más alta</string>
     <string name="level_q2">Siempre alta</string>
     <string name="level_q1">Siempre reducida</string>

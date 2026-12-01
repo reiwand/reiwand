@@ -22,7 +22,6 @@ pub mod motion;
 pub mod net;
 mod options;
 mod outputs;
-pub mod pace;
 pub mod parallax;
 pub mod quality;
 pub mod rgb;
@@ -50,11 +49,10 @@ pub use hdr::HdrChoice;
 pub use layer::{LayerNamespace, Surfaces};
 pub use layout::{Layout, Place, Screen};
 pub use lock::{Lock, LockShow};
-pub use pace::AutoPace;
 pub use parallax::{Fill, LAYERS, STANDARD_LAYERS};
 pub use quality::QualityChoice;
 pub use settings::{Library, Models, Pause, Playback, Repos, Transition, TransitionKind};
-pub use store::{gpu_tier, stopped_effects};
+pub use store::{gpu_tier, quality_levels, stopped_effects};
 pub use transition::LessMotion;
 
 pub const VERSION: &str = match option_env!("REIWAND_VERSION") {

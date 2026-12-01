@@ -2,16 +2,11 @@ use crate::hearing;
 use crate::power::Power;
 use crate::stage::Stage;
 use reiwand_render::Renderer;
-use reiwand_scene::{Quality, Tier};
-use std::time::{Duration, Instant};
+use reiwand_scene::Tier;
 
-pub(super) fn silence_and_pace_changes_let_a_sound_scene_rest(stage: &mut Stage, r: &Renderer, power: Power) {
-    let at = Instant::now();
-    stage.pilot().start(Quality::Q0, Quality::Q3);
+pub(super) fn silence_lets_a_sound_scene_rest(stage: &mut Stage, r: &Renderer, power: Power) {
     for k in 1..=300u32 {
         hearing::hear(&[0i8; hearing::MAX_CAPTURE], 44_100);
-        let when = at + Duration::from_millis(u64::from(k) * 17);
-        stage.pilot().feed(when, 30.0, [16.7, 33.3], (Quality::Q3, true, true));
         let nanos = 1_000_000 + i64::from(k) * 17_000_000;
         let shot = stage.render(r, ((64, 128), nanos, 60), (power, Tier::T1), &[], false).unwrap();
         assert!(
@@ -20,5 +15,5 @@ pub(super) fn silence_and_pace_changes_let_a_sound_scene_rest(stage: &mut Stage,
             shot.delay
         );
     }
-    assert!(!hearing::live() && stage.pilot().pace() == 2);
+    assert!(!hearing::live());
 }

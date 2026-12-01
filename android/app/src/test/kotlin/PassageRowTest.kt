@@ -12,7 +12,6 @@ class PassageRowTest {
         assertEquals(R.string.passage_cut, note("transition.kind" to "none"))
         assertEquals(R.string.passage_fade, note("transition.kind" to "fade"))
         assertEquals(R.string.passage_own, note("transition.kind" to "own", "playback.quality" to "auto"))
-        assertEquals(R.string.passage_own, note("playback.quality" to "min-q1"))
     }
 
     @Test

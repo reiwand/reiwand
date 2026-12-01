@@ -18,15 +18,13 @@ QtObject {
 
     function level(info, state) {
         const reasons = {
-            "device": daemon.tr("the most this graphics card allows"),
-            "cost": daemon.tr("lowered because the scene is heavy for this graphics card"),
             "battery": daemon.tr("lowered on battery"),
             "saver": daemon.tr("lowered while saving power"),
             "heat": daemon.tr("lowered while the computer is hot"),
             "slow": daemon.tr("lowered because its frames took too long on the graphics card"),
             "user": daemon.tr("chosen by you")
         };
-        const quality = info.quality_pace > 1 ? daemon.tr("Quality %1 of 3 at %2 frames a second", info.quality.slice(1), info.fps) : daemon.tr("Quality %1 of 3", info.quality.slice(1));
+        const quality = daemon.tr("Quality %1 of 3", info.quality.slice(1));
         const tier = String(state?.tier ?? "").slice(1);
         const card = !tier ? "" : state.tier_measured ? daemon.tr("graphics card power %1 of 3 (3 is the strongest), measured on this computer", tier) : daemon.tr("graphics card power %1 of 3 (3 is the strongest), estimated from its model", tier);
         return [[reasons[info.quality_reason] ? quality + ": " + reasons[info.quality_reason] : quality, card].filter(t => t).join(" · "), timing(info)].filter(t => t).join("\n");
@@ -34,17 +32,13 @@ QtObject {
 
     function timing(info) {
         const steps = {
-            "model": daemon.tr("The level comes from the estimate until frames are measured."),
-            "steady": daemon.tr("The level holds: frames fit, without enough room for the next level."),
-            "climbed": daemon.tr("The level went up: frames had time to spare."),
-            "dropped": daemon.tr("The level went down: frames took longer than the target."),
-            "top": daemon.tr("This is the highest level allowed now."),
-            "held": daemon.tr("The next level was measured and does not fit."),
-            "still": daemon.tr("Even the lowest level is far too slow, so the scene stays still at its poster."),
-            "halved": daemon.tr("The frame rate was halved: frames took longer than the target and the level stays."),
-            "doubled": daemon.tr("The frame rate went back up: frames had time to spare.")
+            "measuring": daemon.tr("Frames are being measured."),
+            "fits": daemon.tr("Frames fit: the level holds."),
+            "lower": daemon.tr("Frames take longer than the target: the next time the scene is out of sight it goes down a level."),
+            "room": daemon.tr("Frames have time to spare: the next time the scene is out of sight it tries the level above."),
+            "still": daemon.tr("Even the lowest level is far too slow: the next time the scene is out of sight it stays still at its poster.")
         };
-        const step = steps[info.quality_step ?? ""];
+        const step = steps[info.quality_verdict ?? ""];
         if (!step)
             return "";
         if (info.quality_frame_ms === null || info.quality_frame_ms === undefined)

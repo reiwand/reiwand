@@ -44,7 +44,7 @@ reiwand-ctl config transition.duration_ms 1000     # change a setting
 reiwand-ctl state                                  # state as JSON
 reiwand-ctl gpu                                    # graphics cards and the one in use
 reiwand-ctl gpu dedicated                          # draw with the dedicated one from the next start
-reiwand-ctl quality q3                             # fixed scene quality (auto, q0-q3, min-q1, min-q2)
+reiwand-ctl quality q3                             # scene quality: auto, or a fixed q0-q3
 reiwand-ctl reload                                 # re-read the configuration
 ```
 

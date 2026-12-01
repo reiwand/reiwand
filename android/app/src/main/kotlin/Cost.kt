@@ -16,29 +16,18 @@ fun costWords(auto: String, over: Boolean): Int? = when {
     else -> null
 }
 
-fun stepWords(step: String): Int? = when (step) {
-    "model" -> R.string.step_model
-    "steady" -> R.string.step_steady
-    "climbed" -> R.string.step_climbed
-    "dropped" -> R.string.step_dropped
-    "top" -> R.string.step_top
-    "held" -> R.string.step_held
-    "still" -> R.string.step_still
-    "halved" -> R.string.step_halved
-    "doubled" -> R.string.step_doubled
+fun verdictWords(verdict: String): Int? = when (verdict) {
+    "measuring" -> R.string.verdict_measuring
+    "fits" -> R.string.verdict_fits
+    "lower" -> R.string.verdict_lower
+    "room" -> R.string.verdict_room
+    "still" -> R.string.verdict_still
     else -> null
-}
-
-fun levelWords(pace: Int): Int = if (pace > 1) R.string.scene_level_paced else R.string.scene_level
-
-@Composable
-fun PaceNote() {
-    Text(stringResource(R.string.auto_pace_note), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
 fun frameNote(report: JSONObject): String? {
-    val step = stringResource(stepWords(report.optString("step")) ?: return null)
+    val step = stringResource(verdictWords(report.optString("verdict")) ?: return null)
     if (report.isNull("frame_ms")) return stringResource(R.string.frame_unmeasured, step)
     val ms = { key: String -> "%.1f".format(report.optDouble(key)) }
     return stringResource(R.string.frame_measured, ms("frame_ms"), ms("period_ms"), step)

@@ -134,6 +134,5 @@ pub struct QualityTiming {
     pub quality_frame_ms: Option<f64>,
     #[serde(deserialize_with = "crate::explicit::null")]
     pub quality_period_ms: Option<f64>,
-    pub quality_step: String,
-    pub quality_pace: u32,
+    pub quality_verdict: String,
 }

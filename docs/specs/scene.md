@@ -20,8 +20,7 @@ the particle steps apart, so the CPU never waits for the GPU there). The same be
 `scripts/phone-bench.sh build` cross-compiles the `bench` example of `crates/reiwand-android` for arm64
 (or x86_64 for an emulator with `REIWAND_ABI=x86_64`) with the NDK and the same path remaps as the Gradle build of the app, so both share one cache, `copy FILE.wpak...` copies it and the packages to
 `/data/local/tmp/reiwand-bench` (nothing else on the phone is touched and no app is installed), and
-`run NAME.wpak --level q3 --passes` or `--level auto --paced 30` (with `--pace smooth`, the
-automatic level never halves the rate; `detail`, the default, as `playback.auto_pace`) loads the package the way the
+`run NAME.wpak --level q3 --passes` or `--level auto --paced 30` loads the package the way the
 live wallpaper does (phone limits, properties, tier from its GPU, 1440x3040 unless `--size` says
 otherwise) and prints the report as JSON with the battery temperature and thermal status before
 and after. The serial of the phone comes from `REIWAND_ADB_SERIAL`; each run waits while the screen is

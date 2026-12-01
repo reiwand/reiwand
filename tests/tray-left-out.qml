@@ -12,8 +12,7 @@ TestCase {
             "quality_auto": "",
             "quality_frame_ms": null,
             "quality_period_ms": null,
-            "quality_step": "",
-            "quality_pace": 1,
+            "quality_verdict": "",
             "fps": 60,
             "left_out": []
         }, info);
@@ -27,7 +26,7 @@ TestCase {
         const timed = {
             "quality_frame_ms": 25,
             "quality_period_ms": 16.7,
-            "quality_step": "steady"
+            "quality_verdict": "fits"
         };
         const cost = "This scene costs 6.0 units a frame at this level, more than the 4 this device is estimated to hold: frames may drop and battery use rise.";
         const slow = "Its frames take 25.0 ms on the graphics card, more than the 16.7 ms a frame has at 60 frames a second: frames drop and battery use rises.";
@@ -57,17 +56,16 @@ TestCase {
         const timed = shown({
             "quality_frame_ms": 25,
             "quality_period_ms": 33.3,
-            "quality_step": "halved",
-            "quality_pace": 2,
+            "quality_verdict": "lower",
             "fps": 30
         });
         compare(reasons.stats(timed, {
             "tier": "t2",
             "tier_measured": true
-        }), [["Quality", "2 of 3 at 30 frames a second"], ["Why", "chosen by you"], ["Graphics card", "class 2 of 3 (measured)"], ["GPU time", "25.0 ms a frame (target 33.3 ms)"], ["Level", "Frame rate halved"]]);
+        }), [["Quality", "2 of 3"], ["Why", "chosen by you"], ["Graphics card", "class 2 of 3 (measured)"], ["GPU time", "25.0 ms a frame (target 33.3 ms)"], ["Level", "Goes down a level the next time it is out of sight"]]);
         compare(reasons.stats(shown({
-            "quality_step": "model"
-        }), {}), [["Quality", "2 of 3"], ["Why", "chosen by you"], ["GPU time", "not measured yet"], ["Level", "Estimated, not measured yet"]]);
+            "quality_verdict": "measuring"
+        }), {}), [["Quality", "2 of 3"], ["Why", "chosen by you"], ["GPU time", "not measured yet"], ["Level", "Being measured"]]);
         compare(reasons.stats({}, {}), []);
     }
 

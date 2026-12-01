@@ -12,7 +12,6 @@ scene_sound = true
 scene_capture = true
 duck = false
 quality = "auto"
-auto_pace = "detail"
 hdr = "auto"
 lowest_below_percent = 0
 

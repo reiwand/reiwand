@@ -20,7 +20,6 @@ pub struct Playback {
     pub duck: bool,
     #[cfg_attr(feature = "schema", schemars(with = "serde_json::Value"))]
     pub quality: QualityChoice,
-    pub auto_pace: crate::AutoPace,
     pub hdr: crate::HdrChoice,
     pub lowest_below_percent: u8,
 }
@@ -40,7 +39,6 @@ impl Default for Playback {
             scene_capture,
             duck,
             quality,
-            auto_pace: crate::AutoPace::Detail,
             hdr: crate::HdrChoice::Auto,
             lowest_below_percent: 0,
         }

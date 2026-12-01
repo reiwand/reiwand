@@ -182,6 +182,5 @@ pub struct Settings {
     pub scene_sound: bool,
     pub duck: f64,
     pub quality: reiwand_core::QualityChoice,
-    pub pace: reiwand_core::AutoPace,
     pub less_motion: reiwand_core::LessMotion,
 }

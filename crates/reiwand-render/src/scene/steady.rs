@@ -135,7 +135,7 @@ fn steady_scene_frames_allocate_nothing_beyond_their_gpu_calls() {
     assert_eq!(evaluated, 0, "evaluating a steady frame allocated");
     let power = Budget { heat: reiwand_scene::Heat::Warm, ..Budget::new(Tier::T1, false, 0) };
     let schedule = || {
-        let quality = power.quality(&runtime);
+        let quality = power.level(Quality::Q3).0;
         std::hint::black_box((power.fps(&runtime, quality, 60), power.still(&runtime)));
     };
     schedule();

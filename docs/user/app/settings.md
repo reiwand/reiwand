@@ -39,7 +39,7 @@ on every lock screen" picks it for all of them.
 | Row | What it sets |
 |-----|--------------|
 | "Screen you adjust" | The screen (with several). |
-| "Scene quality" | Automatic, Save battery or Maximum; the seven levels are under "More of …". What you set is always respected. |
+| "Scene quality" | Automatic, Save battery or Maximum; the five choices are under "More of …". What you set is always respected. |
 | "Transition when the wallpaper changes" | The transition. |
 | "Less motion" | Like the system, Always, Never. |
 | "Pause" | Full screen, battery and lock. |

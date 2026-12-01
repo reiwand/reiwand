@@ -37,9 +37,9 @@ It is used by the loaders of all formats; no format writes its own path-aware re
   bytes).
 - Sample type and tests: `crates/reiwand-core/tests/explicit.rs`.
 
-## Settings (`config.toml`, format 3)
+## Settings (`config.toml`, format 4)
 
-- The file carries `format = 3` and all fields. On first start the daemon writes the complete file
+- The file carries `format = 4` and all fields. On first start the daemon writes the complete file
   from the template (`Config::template()`, the same as `Config::default()`); nothing is omitted.
 - TOML has no `null`: each option is written as a word. `""` for image, list, preset and profile not
   chosen; `"general"` for fit, wallpaper, clicks, filter, quality, HDR and transition of a screen
@@ -114,6 +114,11 @@ was installed unsigned or before the field existed. The `state.json` of each rep
   computer opened and could not give back while the server was unreachable (`Publish1.UploadAs`);
   each is given back before the next upload to that server and then leaves the list. It is not read
   at start: a damaged one, or of another format, is left as it is and not used.
+- `quality.json` in the state directory (in the app files on the phone) carries
+  `{"format": 3, "content": [cards]}`; each card writes `adapter`, `driver` and `scenes`, and each
+  scene its `level`, `ceiling` and `risen` (see "Cost and frame rate" in `scene.md`). A damaged one,
+  of another format or with an unknown field is read as empty: every scene starts again at `q3`, and
+  the next change of level replaces it.
 
 ## Absent optional blocks (6.1)
 

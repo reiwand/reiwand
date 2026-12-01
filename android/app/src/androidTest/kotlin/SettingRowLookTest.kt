@@ -35,16 +35,16 @@ class SettingRowLookTest {
     fun aLongChoiceLeavesItsNameReadableAndApart() {
         storage()
         kept = Native.setting(PACE, null)
-        Native.setting(PACE, "detail")
+        Native.setting(PACE, "auto")
         scenario = ActivityScenario.launch(Main::class.java).onActivity { main -> main.setContent { Theme { Settings(main) } } }
         compose.waitUntil(TIMEOUT_MS) { compose.onAllNodes(hasTestTag("finder")).fetchSemanticsNodes().isNotEmpty() }
-        val name = context.getString(R.string.auto_pace)
+        val name = context.getString(R.string.convert_videos)
         compose.onNode(hasTestTag("finder")).performTextReplacement(name)
         compose.onNode(hasTestTag("finder")).performImeAction()
         compose.waitForIdle()
         val label = compose.onNode(hasText(name) and hasParent(hasTestTag("setting_name")), useUnmergedTree = true).fetchSemanticsNode()
         val column = label.parent!!.boundsInRoot
-        val value = compose.onNode(hasTestTag("setting_value") and hasText(context.getString(R.string.pace_detail)), useUnmergedTree = true)
+        val value = compose.onNode(hasTestTag("setting_value") and hasText(context.getString(R.string.convert_auto)), useUnmergedTree = true)
             .fetchSemanticsNode().boundsInRoot
         val width = compose.onRoot().fetchSemanticsNode().size.width
         assertTrue("name column $column of $width", column.width > width * SHARE)
@@ -52,7 +52,7 @@ class SettingRowLookTest {
     }
 
     private companion object {
-        const val PACE = "playback.auto_pace"
+        const val PACE = Convert.SETTING
         const val SHARE = 0.4f
         const val TIMEOUT_MS = 5_000L
     }

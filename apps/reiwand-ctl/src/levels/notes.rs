@@ -62,11 +62,10 @@ pub fn note(o: &OutputState) -> Option<String> {
 
 pub fn measured(o: &OutputState) -> String {
     let t = &o.quality_timing;
-    let half = if t.quality_pace > 1 { tr(told(", half pace")) } else { String::new() };
     match (t.quality_frame_ms, t.quality_period_ms) {
-        _ if t.quality_step.is_empty() => String::new(),
-        (Some(ms), Some(period)) => format!("{ms:.1} of {period:.1} ms{half}, {}", t.quality_step),
-        _ => fill(told("not yet%1, %2"), &[&half, &t.quality_step]),
+        _ if t.quality_verdict.is_empty() => String::new(),
+        (Some(ms), Some(period)) => format!("{ms:.1} of {period:.1} ms, {}", t.quality_verdict),
+        _ => fill(told("not yet, %1"), &[&t.quality_verdict]),
     }
 }
 

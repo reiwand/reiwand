@@ -8,14 +8,11 @@ val FIT =
     listOf("fill" to R.string.fill, "fit" to R.string.whole, "stretch" to R.string.stretch, "center" to R.string.center)
 private val COLORS = listOf("chosen" to R.string.when_chosen, "always" to R.string.always, "never" to R.string.never)
 private val BACKENDS = listOf("auto" to R.string.automatic, "vulkan" to R.string.vulkan, "gl" to R.string.gl)
-private val PACES = listOf("detail" to R.string.pace_detail, "smooth" to R.string.pace_smooth)
 private val HDRS = listOf("auto" to R.string.hdr_auto, "on" to R.string.hdr_on, "off" to R.string.hdr_off)
 private val CONVERTS = listOf("auto" to R.string.convert_auto, "keep" to R.string.convert_keep, "off" to R.string.never)
 private val ANIMATIONS = listOf("60" to R.string.motion_fluid, "30" to R.string.motion_medium, "15" to R.string.motion_saving, "10" to R.string.motion_least)
-private val SEVEN = listOf(
+private val LEVELS = listOf(
     Triple("auto", R.string.quality_automatic, R.string.quality_automatic_sub),
-    Triple("min-q2", R.string.level_min_q2, 0),
-    Triple("min-q1", R.string.level_min_q1, 0),
     Triple("q3", R.string.level_q3, 0),
     Triple("q2", R.string.level_q2, 0),
     Triple("q1", R.string.level_q1, 0),
@@ -29,7 +26,7 @@ private val QUALITIES = listOf(
 
 val SETTING_KEYS = listOf(
     "fit", "playback.max_fps", "charger_fps", "pause.on_battery", "playback.lowest_below_percent", "system_colors", "backend",
-    "playback.quality", "playback.auto_pace", "playback.hdr", Convert.SETTING, "transition.kind", "playback.muted",
+    "playback.quality", "playback.hdr", Convert.SETTING, "transition.kind", "playback.muted",
     "playback.duck", "models.allow_download", "playback.allow_flashing", "playback.scene_capture", "library.hide_mature", Unveil.KEY,
     "repos.vote_counts", Updates.SETTING, Updates.AUTO, Network.SETTING, VOLUME, LESS_MOTION, Net.PRIVATE,
 )
@@ -61,7 +58,6 @@ fun colorWords() = words(COLORS)
 fun backendWords() = words(BACKENDS)
 
 @Composable
-fun paceWords() = words(PACES)
 
 @Composable
 fun hdrWords() = words(HDRS)
@@ -73,7 +69,7 @@ fun convertWords() = words(CONVERTS)
 fun qualityWords() = subbed(QUALITIES)
 
 @Composable
-fun sevenLevels() = subbed(SEVEN)
+fun allLevels() = subbed(LEVELS)
 
 @Composable
 fun animationWords() = ANIMATIONS.map { (value, text) -> Word(value, stringResource(text), stringResource(R.string.fps, value.toInt())) }

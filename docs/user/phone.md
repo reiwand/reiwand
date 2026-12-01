@@ -84,7 +84,7 @@ Each list is a row with its thumbnail, name, "In use", the interval and how many
 Five blocks with a search box ("Search the settings"): Privacy, Wallpapers, Screen, Phone and
 About Reiwand, with accounts as the first row.
 
-- **Quality**: Automatic, Save battery or Maximum; the seven levels are under "More options". A
+- **Quality**: Automatic, Save battery or Maximum; the five choices are under "More options". A
   fixed level always rules.
 - **Update repositories automatically** and "Update all".
 - Mobile data for repositories and depth-model downloads, off until you allow them.

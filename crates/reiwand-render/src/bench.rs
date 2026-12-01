@@ -1,5 +1,5 @@
 use crate::{GpuImage, Layer, RenderError, Renderer, SceneAssets, Stamping};
-use reiwand_scene::{Quality, Runtime, Tier};
+use reiwand_scene::{Quality, Remembered, Runtime, Tier};
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -16,7 +16,6 @@ pub const WARMUP: usize = 10;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Level {
     Fixed(Quality),
-    Fitted,
     Auto,
 }
 
@@ -33,7 +32,6 @@ pub struct Bench {
     pub paced: Option<Duration>,
     pub stamps: Stamping,
     pub overlap: bool,
-    pub pace: reiwand_core::AutoPace,
 }
 
 impl Default for Bench {
@@ -42,7 +40,7 @@ impl Default for Bench {
             frames: 300,
             size: (1920, 1080),
             fps: 60,
-            level: Level::Fitted,
+            level: Level::Auto,
             tier: None,
             screens: 1,
             passes: false,
@@ -50,7 +48,6 @@ impl Default for Bench {
             paced: None,
             stamps: Stamping::All,
             overlap: false,
-            pace: reiwand_core::AutoPace::Detail,
         }
     }
 }
@@ -66,14 +63,12 @@ pub fn scene_bench(
     runtime.set_magnify(magnify);
     let phone = cfg!(target_os = "android");
     runtime.set_device(tier, phone);
-    let unit = reiwand_scene::triangle_unit(tier, phone);
     assets.sheets.iter().for_each(|(id, d)| runtime.set_sheet(id, d.clone()));
-    let fitted = Quality::fitting(|q| runtime.scene.cost_on(q, magnify, unit), tier, tier.quality(false));
     let quality = match bench.level {
         Level::Fixed(q) => q,
-        Level::Fitted | Level::Auto => fitted,
+        Level::Auto => Remembered::FIRST.level,
     };
-    let mut run = frames::Run::new(r, runtime, assets, bench, (tier, quality))?;
+    let mut run = frames::Run::new(r, runtime, assets, bench, quality)?;
     run.view.profile_particles(bench.paced.is_none() && !bench.overlap);
     run.view.time_passes(bench.passes);
     run.view.stamping(bench.stamps);
@@ -101,14 +96,11 @@ pub fn scene_bench(
     let particles = json!({ "engine": engine, "slots": stats.particles, "alive": alive });
     more.as_object().into_iter().flatten().for_each(|(k, v)| report[k] = v.clone());
     particles.as_object().into_iter().flatten().for_each(|(k, v)| report["particles"][k] = v.clone());
-    if let Some((pilot, _)) = &run.pilot {
-        let levels: Vec<Value> = run.levels.iter().map(|(t, q, p)| json!([t, q, p])).collect();
-        let (pace, fps) = (pilot.pace(), bench.fps.max(1));
-        let fps = if pace > 1 { reiwand_scene::halved(fps) } else { fps };
-        let (frame_ms, period_ms) = (pilot.frame_ms(), 1000.0 / fps as f32);
-        let (step, still) = (pilot.step(), pilot.stalled());
+    if let Some((guide, kept)) = &run.guide {
+        let levels: Vec<Value> = run.levels.iter().map(|(t, q, m)| json!([t, q, m])).collect();
+        let (frame_ms, period_ms) = (guide.frame_ms(), 1000.0 / bench.fps.max(1) as f32);
         report["auto"] = json!({ "start": quality, "levels": levels, "frame_ms": frame_ms,
-            "period_ms": period_ms, "step": step, "still": still, "pace": pace, "pace_fps": fps });
+            "period_ms": period_ms, "verdict": guide.verdict(), "still": run.still, "ceiling": kept.ceiling });
     }
     if bench.passes {
         let (frames, mut passes) = crate::profiled_passes(None);

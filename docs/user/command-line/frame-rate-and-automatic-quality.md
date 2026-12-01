@@ -1,7 +1,7 @@
 # Frame rate and automatic scene quality
 
 This page explains how many frames per second each screen is drawn at, and how scenes pick their
-quality level by themselves. To choose the level by hand, see
+quality level by themselves with `playback.quality` set to `auto`, the factory choice. To choose the level by hand, see
 [Choosing the scene quality](choosing-scene-quality.md).
 
 ## Frame rate cap
@@ -35,8 +35,10 @@ Nothing is drawn if nothing changes. `reiwand-ctl state` shows the rate (`refres
 ## How a scene estimates its cost
 
 Before drawing, a scene computes how much each frame costs. It counts its effects, the layers drawn
-separately and the blends that copy the background, each by the part of the screen it occupies. It
-then chooses the highest quality level that fits the GPU.
+separately and the blends that copy the background, each by the part of the screen it occupies.
+The estimate never picks the level. It sets the frame rate of light scenes, the cost warnings and,
+with `auto`, keeps still a scene that weighs more than the computer's budget even at the lowest
+level.
 
 The effects of an image, a video or a mesh run at the density of their image. If the screen
 enlarges it (a 2560×1440 canvas on a 1440×3040 phone shows each texel on 2.1 pixels), they work on
@@ -76,78 +78,95 @@ on tile GPUs count. The per-pass measurements only split that time among the eff
 
 Without GPU timestamps, it measures one frame in fifteen by waiting for the GPU.
 
-## The quality pilot
+## The automatic level
 
-On the computer and on the phone, the level is guided only by the measured time, with the same
-pilot. The cost model only gives the level of the first frames.
+With `auto` every scene starts at the highest level, Q3, the first time it is shown on a graphics
+card. While it is seen, the time of its frames is measured and judged, but the level never changes
+in sight. A change waits for a moment nobody sees the scene:
 
-From the twelfth frame, the average of the last 32 counts. Frames that exceed double or fall below
-half of their median are left out, so a stray spike does not count. The average is compared with
-the interval of the pace at which it is drawn (the cap you choose or that of the screen).
+- the next time it is loaded;
+- on the computer, when its screen is covered by windows, paused (by you, on battery, or while the
+  session is locked with `pause.when_locked`);
+- on the phone, when the wallpaper is hidden: an app over it or the screen off.
 
-| Condition | Result |
-|-----------|--------|
-| For 2 s it exceeds 85 % of the interval | It goes down a level. |
-| For 6 s it does not reach half (or, once it has measured the level above, the average by what that level made more expensive fits in three quarters) | It goes up one, up to Q3. |
+From the twelfth frame, the average of the last 32 counts. Frames over double or under half of
+their median are left out, so a stray spike does not count. The average is compared with the
+interval of the frame rate the scene is drawn at.
 
-The rise stops below Q3 with power saving, heat or the cap of the package.
+| What is measured | Verdict | At the next unseen moment |
+|------------------|---------|---------------------------|
+| For 2 s over 85 % of the interval | `lower` | It goes down a level. |
+| For 6 s under half of the interval, below the ceiling, on power and not hot | `room` | It tries the level above. |
+| For 2 s over double the interval at Q0 | `still` | It stays still on its poster until it is loaded again. |
+| Anything else | `fits` (or `measuring` before the twelfth frame) | Nothing changes. |
 
-- On the phone it also goes up on battery.
-- On the computer it does not go up on battery, and keeps the reason ("on battery") while it stays
-  at the starting level.
+A level that was tried and goes down again becomes the ceiling of that scene: the automatic level
+does not try above it again on that card.
 
-To avoid jumping between two levels:
+### Memory per scene and card
 
-- At least 5 s pass between two changes.
-- A rise that drops again in under 30 s doubles the wait of the next one (up to four times).
+The level, the ceiling and whether the last change was a try are kept in
+`~/.local/state/reiwand/quality.json`, by graphics card (its adapter and driver) and by scene (its
+package id, or its path). The next load starts there. When the driver of a card changes, the
+levels of that card are forgotten and every scene starts again at Q3. The file keeps 8 cards and
+1024 scenes at most; the oldest go first. The phone keeps the same file in its app files.
 
-With `auto`, a scene that at the lowest level takes more than double the interval for 2 s stays
-still on its poster until you change the choice or it is loaded again.
+### Ceilings
 
-*Settings* shows the measured time, the target and the last decision. The rate does not depend on
-the level: 60 frames per second on battery unless you choose another, except for what follows.
+Some states lower the most the automatic level may show. They too apply only when nobody sees the
+scene, and they leave the remembered level alone:
 
-## Half pace
+| State | Most it shows |
+|-------|---------------|
+| On battery | Q2 |
+| Power saving | Q1 |
+| Warm | one level lower |
+| Hot | Q0 |
+| The package caps its level | that level |
 
-The pilot decides a pair, the level and a divisor of the pace, and judges against the interval of
-the pace in use. `playback.auto_pace` has two values:
+`playback.lowest_below_percent` is a level you set: on battery under that charge every scene goes
+to Q0 at once, as with a fixed `q0`.
 
-| Value | Behavior |
-|-------|----------|
-| `detail` (the default value) | With a pace of 60 or more, a level that does not fit in the whole interval but whose expected average fits in three quarters of the double is reached at half pace (30 frames per second at 60 Hz, never fewer than 30). |
-| `smooth` | The pace never changes, nor does a fixed level, and the cap you choose bounds it. |
+The frame rate is the only thing that changes at once. It does not depend on the level: 60 frames
+per second on battery unless you choose another.
 
-With `detail`:
+Each change is written in the log of the service when it is made, with the levels, the ceiling,
+the verdict and these thresholds.
 
-- If the level at half pace would also fit whole (less than half of the whole interval for 6 s),
-  it goes back to the whole pace before going up another level.
-- An overload goes down first to half pace and only then a level.
-- On the computer, half pace draws that screen at half the frames.
+## Fixed level
 
-*Settings* shows it in the decision ("q2 at 30 fps"). The app and this command change it:
+`q0` to `q3` fix the level, for all screens or for one (see
+[Choosing the scene quality](choosing-scene-quality.md)). It is always respected: neither battery,
+power saving, heat, the measurement nor the memory change it, and the scene is never kept still.
+The frames are still measured, only to warn of what it costs.
 
-```sh
-reiwand-ctl config playback.auto_pace detail|smooth
-```
+## Previews
 
-`reiwand-ctl scene bench --quality auto` prints the pace.
+Previews and thumbnails are always drawn at Q3, whatever the screens choose: the cover the service
+draws for the library, the scene previews of the app and those of the phone.
+
+## Testing a scene
+
+`reiwand-ctl scene bench --quality auto` starts at Q3, measures as the service does and applies
+each verdict as if the scene had been out of sight at that moment. It prints each level with the
+verdict that led to it and the time, then the measured GPU time against the interval with the last
+verdict. `--quality q0` to `q3` measure one fixed level. With `--json` they are under `auto`.
 
 It presents with three images so that the GPU draws one frame while the next is prepared.
 
 ## Where to see it
 
-`reiwand-ctl state`, the app and the tray (in its closed "Statistics" section) show the measured class, the level and why it dropped.
-They also show the GPU time measured per frame against the interval, the pace and the last decision
-of the pilot.
+`reiwand-ctl state`, the app and the tray (in its closed "Statistics" section) show the measured
+class, the level and why it is below Q3. They also show the GPU time measured per frame against
+the interval and the last verdict.
 
 | Field in `reiwand-ctl state` | Meaning |
 |------------------------------|---------|
 | `tier`, `tier_measured` | the measured class |
 | `quality` (each screen) | the level |
-| `quality_reason` (each screen) | why it dropped |
+| `quality_reason` (each screen) | why it is below Q3: `battery`, `saver`, `heat`, `slow` (measured) or `user` |
 | `quality_frame_ms` | GPU time measured per frame |
 | `quality_period_ms` | the interval |
-| `quality_pace` | the pace |
-| `quality_step` | the last decision of the pilot |
+| `quality_verdict` | the last verdict: `measuring`, `fits`, `lower`, `room` or `still` |
 
 The `MEASURED` column of `reiwand-ctl quality` shows the measurement too.

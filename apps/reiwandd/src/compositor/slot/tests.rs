@@ -19,7 +19,6 @@ fn heard() -> (Settings, bool) {
             scene_sound,
             duck: 1.0,
             quality: Default::default(),
-            pace: Default::default(),
             less_motion: Default::default(),
         },
         false,

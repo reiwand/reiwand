@@ -13,7 +13,7 @@ pub fn output(fields: Value) -> OutputState {
     let rest = json!({
         "particles": "", "quality": "", "quality_reason": "", "quality_choice": null, "quality_cost": 0.0,
         "quality_budget": 0.0, "quality_auto": "", "quality_frame_ms": null, "quality_period_ms": null,
-        "quality_step": "", "quality_pace": 0, "decode": "", "drafted": false, "sandbox": "", "helper": null,
+        "quality_verdict": "", "decode": "", "drafted": false, "sandbox": "", "helper": null,
         "accent": null, "tones": null, "filter": null,
         "hdr": hdr(json!({})), "transition": {"choice": "", "own": null, "plays": "", "why": ""}
     });

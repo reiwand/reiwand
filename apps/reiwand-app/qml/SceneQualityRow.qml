@@ -14,8 +14,6 @@ ListRow {
     function levelName(level) {
         const all = {
             "auto": App.tr("Automatic quality"),
-            "min-q2": App.tr("Automatic, at least high"),
-            "min-q1": App.tr("Automatic, at least reduced"),
             "q3": App.tr("Highest, always"),
             "q2": App.tr("High, always"),
             "q1": App.tr("Reduced, always"),

@@ -73,7 +73,6 @@ fn parse(args: &[String]) -> Result<Bench, String> {
             "--shot" => bench.shot = Some(value()?.into()),
             "--passes" => bench.passes = true,
             "--overlap" => bench.overlap = true,
-            "--pace" => bench.pace = serde_json::from_value(json!(value()?)).map_err(|e| e.to_string())?,
             "--stamps" => {
                 bench.stamps = match value()?.as_str() {
                     "all" => Stamping::All,
@@ -86,7 +85,6 @@ fn parse(args: &[String]) -> Result<Bench, String> {
             "--level" => {
                 bench.level = match value()?.as_str() {
                     "auto" => Level::Auto,
-                    "fitted" => Level::Fitted,
                     q => {
                         Level::Fixed(serde_json::from_value::<Quality>(json!(q)).map_err(|e| e.to_string())?)
                     }
@@ -109,13 +107,14 @@ pub(crate) fn text_languages(default: Option<&str>) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::parse;
-    use reiwand_core::AutoPace;
+    use reiwand_render::Level;
+    use reiwand_scene::Quality;
 
     #[test]
-    fn the_bench_takes_the_pace_of_the_automatic_level() {
+    fn the_bench_takes_auto_or_a_fixed_level_and_nothing_else() {
         let args = |text: &str| text.split(' ').map(String::from).collect::<Vec<_>>();
-        assert_eq!(parse(&args("--level auto")).unwrap().pace, AutoPace::Detail);
-        assert_eq!(parse(&args("--level auto --pace smooth")).unwrap().pace, AutoPace::Smooth);
-        assert!(parse(&args("--pace fast")).is_err());
+        assert_eq!(parse(&args("--frames 9")).unwrap().level, Level::Auto, "auto is the factory level");
+        assert_eq!(parse(&args("--level q1")).unwrap().level, Level::Fixed(Quality::Q1));
+        assert!(parse(&args("--level fitted")).is_err() && parse(&args("--pace detail")).is_err());
     }
 }

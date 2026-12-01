@@ -57,6 +57,7 @@ pub use crate::gltf::{
     MAX_MODELS_JSON, MAX_MORPHS, MAX_NODES, MAX_TRIANGLES, MAX_VIEWS, ModelFile,
 };
 pub use crate::guard::{guarded, straightened};
+pub use crate::guide::{Card, Guide, Measure, Memory, Remembered, Window, lowers};
 pub use crate::helper::{
     CHECK_CPU, CHECK_MEMORY, CHECK_SHADER, launch_checks_from_here, serve_check, serve_check_with,
 };
@@ -116,7 +117,6 @@ pub use crate::passage::shader::{MAX_TRANSITION_UNITS, transition_shader};
 pub use crate::passage::{
     MAX_TRANSITION_MS, MIN_TRANSITION_MS, Passage, Passages, Readied, Ready, Transition, Way,
 };
-pub use crate::pilot::{Pilot, Step, Window, halved, lowers, periods};
 pub use crate::pointing::{MAX_PRESSES, MAX_TOUCHES, Press, Touch, TouchKind};
 pub use crate::projected::projectable;
 pub use crate::props::{

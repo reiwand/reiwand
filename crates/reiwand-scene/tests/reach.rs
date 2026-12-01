@@ -1,26 +1,14 @@
-use reiwand_scene::{Budget, Heat, Quality, Runtime, SCHEMA, Scene, Tier, Why};
-use serde_json::json;
-use std::sync::Arc;
-
-fn runtime(layers: usize) -> Runtime {
-    let blur = |i: usize| json!({ "blend_space": "canvas", "id": format!("b{i}"), "type": "adjustment", "effects": [{ "effect": "blur", "params": { "radius": 30 } }] });
-    let layers: Vec<_> = (0..layers).map(blur).collect();
-    let text = json!({ "schema": SCHEMA, "canvas": { "size": [960, 540] }, "layers": layers });
-    Runtime::new(
-        Arc::new(Scene::from_json(&reiwand_fill::whole(&text.to_string())).unwrap()),
-        Default::default(),
-    )
-}
+use reiwand_scene::{Budget, Heat, Quality, Tier, Why};
 
 #[test]
-fn the_level_tells_why_it_is_below_the_highest() {
-    let (light, heavy) = (runtime(0), runtime(6));
-    let mains = |tier| Budget::new(tier, false, 60);
-    assert_eq!(mains(Tier::T3).level(&light), (Quality::Q3, Why::Full));
-    assert_eq!(mains(Tier::T1).level(&light), (Quality::Q2, Why::Device));
-    assert_eq!(Budget::new(Tier::T3, true, 60).level(&light), (Quality::Q2, Why::Battery));
-    assert_eq!(Budget { saver: true, ..mains(Tier::T3) }.level(&light), (Quality::Q1, Why::Saver));
-    assert_eq!(Budget { heat: Heat::Hot, ..mains(Tier::T3) }.level(&light), (Quality::Q0, Why::Heat));
-    assert_eq!(mains(Tier::T2).level(&heavy).1, Why::Cost);
-    assert!(mains(Tier::T3).raises() && !Budget::new(Tier::T3, true, 60).raises());
+fn the_level_is_the_remembered_one_under_the_power_ceiling() {
+    let mains = Budget::new(Tier::T0, false, 60);
+    assert_eq!(mains.level(Quality::Q3), (Quality::Q3, Why::Full), "every card starts at the highest");
+    assert_eq!(mains.level(Quality::Q1), (Quality::Q1, Why::Slow));
+    assert_eq!(Budget::new(Tier::T3, true, 60).level(Quality::Q3), (Quality::Q2, Why::Battery));
+    assert_eq!(Budget { saver: true, ..mains }.level(Quality::Q3), (Quality::Q1, Why::Saver));
+    assert_eq!(Budget { saver: true, ..mains }.level(Quality::Q0), (Quality::Q0, Why::Slow));
+    assert_eq!(Budget { heat: Heat::Warm, ..mains }.level(Quality::Q3), (Quality::Q2, Why::Heat));
+    assert_eq!(Budget { heat: Heat::Hot, ..mains }.level(Quality::Q3), (Quality::Q0, Why::Heat));
+    assert!(mains.raises() && !Budget::new(Tier::T3, true, 60).raises());
 }

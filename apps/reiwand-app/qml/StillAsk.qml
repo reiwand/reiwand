@@ -26,7 +26,7 @@ QtObject {
         applicationWindow().showPassiveNotification({
             "text": App.tr("“%1” stays still on its poster. It is too heavy for this computer with the automatic quality. If you play it anyway it uses the lowest quality: it may drop frames and use more battery.", title),
             "tone": "amber"
-        }, 15000, App.tr("Play anyway"), () => App.act("SetOption", ["playback.quality." + output, "min-q1"]));
+        }, 15000, App.tr("Play anyway"), () => App.act("SetOption", ["playback.quality." + output, "q0"]));
     }
 
     onHeavyChanged: heavy !== "" && tell(heavy)

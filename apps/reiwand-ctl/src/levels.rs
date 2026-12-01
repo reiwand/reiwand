@@ -13,7 +13,7 @@ const SETTLE: std::time::Duration = std::time::Duration::from_millis(300);
 #[derive(Args, Debug)]
 pub struct QualityArgs {
     #[arg(
-        help = "auto, a fixed level q0 to q3, or min-q1 or min-q2 to keep the automatic choice from going lower; with --output, none follows the general setting; show the levels without it"
+        help = "auto (starts at q3 and lowers only while the scene is unseen) or a fixed level q0 to q3; with --output, none follows the general setting; show the levels without it"
     )]
     pub level: Option<String>,
     #[arg(
@@ -71,7 +71,7 @@ pub async fn run(client: &Client, args: QualityArgs) -> Result<()> {
             let t = &o.quality_timing;
             json!({ "output": name, "choice": o.quality_choice, "quality": o.quality, "reason": o.quality_reason,
                 "cost": o.quality_cost, "budget": o.quality_budget, "frame_ms": t.quality_frame_ms,
-                "period_ms": t.quality_period_ms, "step": t.quality_step, "pace": t.quality_pace,
+                "period_ms": t.quality_period_ms, "verdict": t.quality_verdict,
                 "note": note(o), "hdr": o.hdr })
         });
         let own = &state.qualities;

@@ -2,7 +2,7 @@
 
 `~/.config/reiwand/config.toml` is written atomically with mode `0600`; the directory is
 created with mode `0700`. If the file is a symbolic link, the link is kept and its target is
-replaced. The file carries `format = 3` and every setting: at the first start the daemon writes it whole
+replaced. The file carries `format = 4` and every setting: at the first start the daemon writes it whole
 from the template (`Config::template()`), and a file without `format`, with an older one or that lacks a
 key is refused (see below). TOML has no `null`, so a setting that is not chosen is written as a word:
 `""` for an image, list, preset or profile, `"general"` for the fit, background, clicks, filter, quality, HDR and
@@ -27,7 +27,7 @@ features stay off, so nothing is reset without the person seeing it.
 The first keys of the file, with an excerpt of the sections (the whole file has every key; the written file is the reference):
 
 ```toml
-format = 3
+format = 4
 profile = "01J…"          # active profile uid, "" when none
 
 [default]                 # and each [outputs.<name>]

@@ -7,8 +7,7 @@ pub(crate) type Steered = (u64, Vec<(PathBuf, u32)>, bool);
 impl Engine {
     pub(super) fn fps(&self, power: crate::power::Power) -> u32 {
         let cap = if self.film.is_some() { self.reel.fps } else { reiwand_core::settings::fps::DISPLAY };
-        let fps = reiwand_core::settings::fps::lower(power.fps(self.preview), cap);
-        self.stage.as_ref().map_or(fps, |stage| stage.divided(fps))
+        reiwand_core::settings::fps::lower(power.fps(self.preview), cap)
     }
 
     pub(crate) fn steer(&mut self) -> Option<String> {

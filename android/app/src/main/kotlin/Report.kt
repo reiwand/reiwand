@@ -14,7 +14,7 @@ fun reportLines(report: JSONObject): List<String> {
         stringResource(R.string.frames, report.optLong("frames"), report.optInt("fps")),
         stringResource(R.string.cap, report.optInt("cap")),
         stringResource(R.string.power, yes("charging"), yes("saver"), report.optInt("thermal")),
-        stringResource(levelWords(report.optInt("pace")), report.optString("tier"), report.optString("quality"), report.optInt("pace_fps"))
+        stringResource(R.string.scene_level, report.optString("tier"), report.optString("quality"))
             .takeIf { tiered },
         stringResource(if (report.optBoolean("measured")) R.string.tier_measured else R.string.tier_detected).takeIf { tiered },
         stringResource(R.string.tier_timed).takeIf { report.optBoolean("timed") && tiered },

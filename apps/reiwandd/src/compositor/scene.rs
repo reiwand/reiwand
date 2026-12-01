@@ -20,7 +20,7 @@ use super::scripts::Link;
 use reiwand_core::Region;
 use reiwand_render::SceneView;
 use reiwand_scene::{
-    Course, Fired, LayerRead, Pilot, PointerState, Press, Quality, Runtime, Spare, Touch, Uses, Values,
+    Course, Fired, LayerRead, PointerState, Press, Quality, Remembered, Runtime, Spare, Touch, Uses, Values,
     Voice, Why,
 };
 use std::time::{Duration, Instant};
@@ -76,7 +76,7 @@ pub(super) struct SceneState {
     guard: Option<Box<super::guard::Guard>>,
     pub(super) damage: Option<Region>,
     spare: Spare,
-    pilot: Pilot,
+    steer: level::Steer,
     why: Why,
     over: Option<(f32, f32)>,
     automatic: &'static str,
@@ -111,7 +111,8 @@ impl SceneState {
             }
             None => {}
         }
-        let (quality, why) = power.level(&runtime);
+        let shown = level::auto(&spec, power, Remembered::FIRST.level);
+        let (quality, why) = power.choose(shown);
         let (over, automatic) = (power.over(&runtime, quality), power.automatic(&runtime, quality));
         runtime.set_leveling(reiwand_scene::Leveling::of(&spec.pack.props.properties));
         runtime.set_quality(quality);
@@ -163,7 +164,7 @@ impl SceneState {
             guard: None,
             damage: None,
             spare: Spare::default(),
-            pilot: Pilot::default(),
+            steer: level::Steer::new(shown),
             why,
             over,
             automatic,

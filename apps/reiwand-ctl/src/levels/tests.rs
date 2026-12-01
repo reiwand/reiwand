@@ -31,7 +31,7 @@ fn a_chosen_level_on_a_scene_heavy_only_in_model_triangles_still_warns() {
 fn a_level_measured_too_slow_tells_its_frame_time_and_rate_instead_of_the_estimate() {
     let mut o = shown("user", 6.0, "lower");
     o.quality_timing = serde_json::from_value(json!({ "quality_frame_ms": 25.0, "quality_period_ms": 16.7,
-        "quality_step": "steady", "quality_pace": 1 }))
+        "quality_verdict": "lower" }))
     .unwrap();
     let slow = note(&o).unwrap();
     assert!(
@@ -39,15 +39,13 @@ fn a_level_measured_too_slow_tells_its_frame_time_and_rate_instead_of_the_estima
         "{slow}"
     );
     assert!(slow.contains("at 60 frames a second") && slow.ends_with("would lower it"), "{slow}");
-    assert_eq!(measured(&o), "25.0 of 16.7 ms, steady");
-    o.quality_timing.quality_pace = 2;
-    assert_eq!(measured(&o), "25.0 of 16.7 ms, half pace, steady");
+    assert_eq!(measured(&o), "25.0 of 16.7 ms, lower");
     o.quality_timing.quality_frame_ms = None;
     assert!(
         note(&o).unwrap().starts_with("this scene costs 6.0 units"),
         "no measure falls back to the estimate"
     );
-    assert_eq!(measured(&o), "not yet, half pace, steady");
+    assert_eq!(measured(&o), "not yet, lower");
     assert_eq!(note(&shown("user", 6.0, "")), None, "an estimate that measured frames disprove still warned");
     assert_eq!(measured(&shown("user", 0.0, "")), "");
 }

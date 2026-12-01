@@ -55,7 +55,7 @@ pub struct Resolved {
 pub const PRIVATE_PREFIX: &str = "preview:";
 
 impl Config {
-    pub const FORMAT: u32 = 3;
+    pub const FORMAT: u32 = 4;
 
     pub fn normalize(&mut self) -> Vec<String> {
         let before = self.options();

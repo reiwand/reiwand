@@ -25,7 +25,7 @@ RowLayout {
     }
 
     function play() {
-        App.act("SetOption", ["playback.quality." + screen, "min-q1"]);
+        App.act("SetOption", ["playback.quality." + screen, "q0"]);
     }
 
     visible: reason !== ""

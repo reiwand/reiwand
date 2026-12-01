@@ -45,14 +45,14 @@ class CostWarningTest {
 
     @Test
     fun aStillSceneTellsWhyUnderTheQualitySetting() {
-        shown("""{ "auto": "still", "over": null, "slow": null, "left_out": [], "step": "still", "frame_ms": 70.0, "period_ms": 16.7 }""")
+        shown("""{ "auto": "still", "over": null, "slow": null, "left_out": [], "verdict": "still", "frame_ms": 70.0, "period_ms": 16.7 }""")
         told(R.string.level_stopped)
-        told(R.string.frame_measured, "70.0", "16.7", context.getString(R.string.step_still))
+        told(R.string.frame_measured, "70.0", "16.7", context.getString(R.string.verdict_still))
     }
 
     @Test
     fun aFixedLevelMeasuredTooSlowTellsItsFrameTimeInsteadOfTheEstimate() {
-        shown("""{ "auto": "lower", "over": null, "slow": [25.0, 16.7], "left_out": [], "step": "steady", "frame_ms": 25.0, "period_ms": 16.7 }""")
+        shown("""{ "auto": "lower", "over": null, "slow": [25.0, 16.7], "left_out": [], "verdict": "fits", "frame_ms": 25.0, "period_ms": 16.7 }""")
         told(R.string.frames_slow, "25.0", "16.7")
         told(R.string.auto_would_lower)
         compose.onNodeWithText(context.getString(R.string.level_over, "6.0", "4"), substring = true).assertDoesNotExist()
@@ -60,15 +60,15 @@ class CostWarningTest {
 
     @Test
     fun aFixedLevelOverTheEstimateBeforeAnyFrameTellsItsCost() {
-        shown("""{ "auto": "lower", "over": [6.0, 4.0], "slow": null, "left_out": [], "step": "model", "frame_ms": null, "period_ms": 16.7 }""")
+        shown("""{ "auto": "lower", "over": [6.0, 4.0], "slow": null, "left_out": [], "verdict": "measuring", "frame_ms": null, "period_ms": 16.7 }""")
         told(R.string.level_over, "6.0", "4")
-        told(R.string.frame_unmeasured, context.getString(R.string.step_model))
+        told(R.string.frame_unmeasured, context.getString(R.string.verdict_measuring))
     }
 
     @Test
     fun framesThatFitShowNoWarning() {
-        shown("""{ "auto": "", "over": null, "slow": null, "left_out": [], "step": "steady", "frame_ms": 5.0, "period_ms": 16.7 }""")
+        shown("""{ "auto": "", "over": null, "slow": null, "left_out": [], "verdict": "fits", "frame_ms": 5.0, "period_ms": 16.7 }""")
         compose.onNodeWithText(context.getString(R.string.auto_would_lower), substring = true).assertDoesNotExist()
-        told(R.string.frame_measured, "5.0", "16.7", context.getString(R.string.step_steady))
+        told(R.string.frame_measured, "5.0", "16.7", context.getString(R.string.verdict_fits))
     }
 }

@@ -43,4 +43,4 @@ fun HeavyNotice(main: Main, uid: String, title: String, report: JSONObject) {
 }
 
 private const val QUALITY = "playback.quality"
-private const val LOWEST = "min-q1"
+private const val LOWEST = "q0"

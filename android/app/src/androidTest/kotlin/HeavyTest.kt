@@ -68,7 +68,7 @@ class HeavyTest {
         compose.onNodeWithText(context.getString(R.string.heavy_notice, TITLE)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.still_heavy)).assertIsDisplayed()
         compose.onNodeWithTag("play_anyway").assertIsDisplayed().performClick()
-        compose.waitUntil(TIMEOUT_MS) { Native.setting("playback.quality", null) == "min-q1" }
+        compose.waitUntil(TIMEOUT_MS) { Native.setting("playback.quality", null) == "q0" }
         shown(JSONObject("""{ "auto": "still" }"""))
         compose.onNodeWithTag("play_anyway").assertIsDisplayed()
         assertEquals(true, gone("heavy_notice"))

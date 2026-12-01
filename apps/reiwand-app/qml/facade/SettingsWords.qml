@@ -4,7 +4,7 @@ import io.github.reiwand.app
 
 QtObject {
     readonly property var passages: ["own", "fade", "none"]
-    readonly property var levels: ["auto", "min-q2", "min-q1", "q3", "q2", "q1", "q0"]
+    readonly property var levels: ["auto", "q3", "q2", "q1", "q0"]
     readonly property var reasons: ({
             "cut": App.tr("Last change: at once, without a transition."),
             "own": App.tr("Last change: the wallpaper's own transition."),
@@ -27,8 +27,6 @@ QtObject {
         return ({
                 "none": App.tr("Like every screen"),
                 "auto": App.trc("scene quality", "Automatic"),
-                "min-q2": App.tr("Automatic, never below high"),
-                "min-q1": App.tr("Automatic, never below reduced"),
                 "q3": App.trc("scene quality", "Highest"),
                 "q2": App.tr("Always high"),
                 "q1": App.tr("Always reduced"),

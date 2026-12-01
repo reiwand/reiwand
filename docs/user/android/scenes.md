@@ -80,7 +80,10 @@ volume appears among the properties.
 
 ## Quality level
 
-The quality level comes from the phone's class and from the battery.
+With automatic quality every scene starts at the highest level and changes only while the
+wallpaper is hidden, as on the computer (see
+[Frame rate and automatic scene quality](../command-line/frame-rate-and-automatic-quality.md)). The
+level of each scene is remembered for the phone's graphics card.
 
 The phone's class:
 
@@ -93,15 +96,17 @@ The phone's class:
 The class is adjusted with the same short measurement as on the desktop and stored in the app's
 files.
 
-Then:
+The class sets the frame rate of light scenes and the cost warnings. Then, the next time the
+wallpaper is hidden:
 
-- with low battery it drops one level;
+- on battery it shows Q2 at most, with power saving Q1;
 - with heat it drops further;
-- if frames take too long on the GPU it drops another;
-- it only goes up again with the charger plugged in and the phone cool.
+- if frames took too long on the GPU it drops one level;
+- if frames had time to spare and it is below the most it may show, it tries the level above.
 
 With automatic quality, a scene that is too heavy for the phone stays still on its sample frame.
-With a fixed level or a chosen minimum it plays anyway, and the settings warn of what it costs.
+With a fixed level it plays anyway, and the settings warn of what it costs. Previews are always
+drawn at the highest level.
 
 ## When scenes draw
 
