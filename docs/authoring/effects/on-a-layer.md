@@ -95,6 +95,9 @@ A layer with effects always writes `effect_density`, the place where they run:
   that the screen shrinks: with `screen` the moved areas keep a fixed outline of the smaller
   picture. It costs more, as many texels as the picture shows; the quality levels still lower it
   (0.75 at Q2, 0.6 at Q1, 0.5 at Q0), keeping at least 4 texels on each side. A picture the
+  screen shrinks more than 2.5 times, such as a large picture in the small live preview of the
+  library or the shortcut, runs its effects as with `screen`, from its smaller levels, so it shows
+  no moiré; nearer its size it stays on its texels. A picture the
   screen enlarges also runs on its own texels; with `screen` a turned or stretched image and a mesh
   run on one and a half times as many. On a mesh, the effects with `"over": "sheet"` run every
   pass on its picture, the last one included, and the posed mesh reads the result once; with

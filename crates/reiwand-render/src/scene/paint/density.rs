@@ -6,6 +6,7 @@ const LEAST: f32 = 0.125;
 const LOOSE: f32 = 1.5;
 const WHOLE: f32 = 0.995;
 pub(crate) const FEWEST: f32 = 4.0;
+const SHRUNK: f32 = 2.5;
 
 type Kept = (f32, f32, Option<f32>, Option<(Rect, Rect)>);
 
@@ -41,8 +42,10 @@ impl Painter<'_, '_, '_> {
         };
         let m = self.local(i, size).0;
         let shown = [m[0].hypot(m[1]), m[2].hypot(m[3])];
-        let dense = (tw / shown[0].max(1e-6)).max(th / shown[1].max(1e-6)) * self.frame.quality.density();
-        let picture = self.frame.draws[i].layer.effect_density == Some(EffectDensity::Picture);
+        let ratio = (tw / shown[0].max(1e-6)).max(th / shown[1].max(1e-6));
+        let dense = ratio * self.frame.quality.density();
+        let picture =
+            self.frame.draws[i].layer.effect_density == Some(EffectDensity::Picture) && ratio <= SHRUNK;
         if dense >= WHOLE && !(picture && dense > 1.0) {
             return (plain, [1.0; 2], plain.size());
         }
