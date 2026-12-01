@@ -1,7 +1,10 @@
-use super::{Base, Collider, FULL_WINDOW, Falloff, Force, Operator, Surface, System, Wobble};
+use super::{
+    Base, Collider, FULL_WINDOW, Falloff, Force, Operator, OscillateNumber, OscillateY, Surface, System,
+    Wobble,
+};
 use crate::validate::{Check, Issue};
 
-const MAX_WAVE_PHASE: f32 = 16.0;
+const MAX_WAVE_PHASE: f32 = 40.0;
 
 impl Check<'_> {
     pub(super) fn operator(&mut self, q: &str, o: &Operator, s: &System) {
@@ -107,6 +110,15 @@ impl Check<'_> {
                     .iter()
                     .for_each(|v| self.range(&format!("{p}/phase"), *v, -MAX_WAVE_PHASE, MAX_WAVE_PHASE));
                 o.mask.iter().for_each(|v| self.range(&format!("{p}/mask"), *v, 0.0, 1.0));
+                if o.number == OscillateNumber::Particle && !o.shared() {
+                    self.issues.push(Issue::Type(format!("{p}/number")));
+                }
+                if let OscillateY::Lead(s) = o.y {
+                    if o.what != Wobble::Position {
+                        self.issues.push(Issue::Type(format!("{p}/y")));
+                    }
+                    self.range(&format!("{p}/y/lead"), s, -1e3, 1e3);
+                }
             }
             Force::NoiseField(n) => {
                 self.uses(true, "particle_noise");

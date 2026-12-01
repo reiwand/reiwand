@@ -9,7 +9,7 @@ fn waved(phase: [f32; 2], random: &str) -> Vec<Issue> {
 #[test]
 fn a_phase_range_may_span_many_turns_and_run_backwards_with_either_draw() {
     for random in ["shared", "separate"] {
-        for phase in [[0.0, 1.0], [0.0, 2.0], [-1.0, 1.0], [-16.0, 16.0], [3.0, 3.0]] {
+        for phase in [[0.0, 1.0], [0.0, 2.0], [-1.0, 1.0], [-40.0, 40.0], [0.0, 39.5], [3.0, 3.0]] {
             let found = waved(phase, random);
             assert!(found.is_empty(), "{random} {phase:?}: {found:?}");
         }
@@ -17,9 +17,9 @@ fn a_phase_range_may_span_many_turns_and_run_backwards_with_either_draw() {
 }
 
 #[test]
-fn a_phase_beyond_sixteen_turns_either_way_is_refused_with_its_path() {
+fn a_phase_beyond_forty_either_way_is_refused_with_its_path() {
     for random in ["shared", "separate"] {
-        for phase in [[0.0, 16.5], [-16.5, 0.0], [0.0, 1e6]] {
+        for phase in [[0.0, 40.5], [-40.5, 0.0], [0.0, 1e6]] {
             let found = waved(phase, random);
             assert!(
                 found

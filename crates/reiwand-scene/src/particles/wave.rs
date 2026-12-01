@@ -38,16 +38,20 @@ pub(super) fn draws(f: [f32; 4], g: [f32; 4], shared: bool, r: impl Fn(u32) -> f
 }
 
 pub(super) fn wobble(p: &Particle, s: &Sim, k: usize, a: f32) -> [f32; 4] {
-    let (f, g) = (s.forces[4 * k + 1], s.forces[4 * k + 2]);
+    let (head, f, g) = (s.forces[4 * k], s.forces[4 * k + 1], s.forces[4 * k + 2]);
+    let bits = head[3] as u32;
     let r = |j: u32| match j {
+        0 if bits & 2 != 0 => p.rand,
         3 => rand(s.ids[0], p.id, KEY + 128 + k as u32),
         _ => rand(s.ids[0], p.id, KEY + 64 + 3 * k as u32 + j),
     };
-    let [freq, amp, phase, peak] = draws(f, g, s.forces[4 * k][3] > 0.5, r);
+    let [freq, amp, phase, peak] = draws(f, g, bits & 1 != 0, r);
     let fade = window(s, k, (a / p.life).clamp(0.0, 1.0));
     let turn = TAU * (freq * a + phase);
     let floor = lerp(1.0, f[2] + (peak - f[2]) * (turn.sin() + 1.0) * 0.5, fade);
-    [fade * amp * turn.sin(), fade * amp * (turn + TAU / 4.0).sin(), fade * amp, floor]
+    let y =
+        if bits & 8 != 0 { -(turn + TAU * freq * head[2] * r(0)).sin() } else { (turn + TAU / 4.0).sin() };
+    [fade * amp * turn.sin(), fade * amp * y, fade * amp, floor]
 }
 
 fn noise(seed: u32, p: [f32; 2]) -> f32 {

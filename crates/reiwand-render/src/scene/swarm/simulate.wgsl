@@ -45,20 +45,23 @@ fn reach(r: f32, f: vec4<f32>) -> f32 {
 }
 
 fn wobble(p: Particle, k: u32, a: f32) -> vec4<f32> {
+    let h = sim.forces[k * 4u];
     let f = sim.forces[k * 4u + 1u];
     let g = sim.forces[k * 4u + 2u];
+    let bits = u32(h.w);
     let key = KEY + 64u + 3u * k;
-    let u = rand(p.id, key);
+    let u = select(rand(p.id, key), p.rand, (bits & 2u) != 0u);
     let freq = lerp(f.x, f.y, u);
     let fade = window(k, clamp(a / p.life, 0.0, 1.0));
-    let tied = sim.forces[k * 4u].w > 0.5;
+    let tied = (bits & 1u) != 0u;
     let ra = select(rand(p.id, key + 1u), u, tied);
     let phase = select(lerp(g.x, g.y, rand(p.id, key + 2u)), lerp(g.x, g.y, u) * freq / TAU, tied);
     let amp = lerp(f.z, f.w, ra) * fade;
     let turn = TAU * (freq * a + phase);
     let peak = lerp(f.z, f.w, select(rand(p.id, KEY + 128u + k), u, tied));
     let floor = lerp(1.0, f.z + (peak - f.z) * (sin(turn) + 1.0) * 0.5, fade);
-    return vec4<f32>(amp * sin(turn), amp * sin(turn + TAU / 4.0), amp, floor);
+    let y = select(sin(turn + TAU / 4.0), -sin(turn + TAU * freq * h.z * u), (bits & 8u) != 0u);
+    return vec4<f32>(amp * sin(turn), amp * y, amp, floor);
 }
 
 fn follow(p: ptr<function, Particle>) {

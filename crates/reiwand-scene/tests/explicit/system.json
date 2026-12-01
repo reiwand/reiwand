@@ -23,7 +23,7 @@
     { "attractor": { "target": [130, 50], "strength": 100 } },
     { "vortex": { "center": [100, 50], "strength": 200, "ring": { "radius": 10, "width": 5, "pull": 1 } } },
     { "orbit": { "center": [100, 50], "strength": 20 } },
-    { "oscillate": { "what": "position", "from": "top", "freq": [0.5, 2], "scale": [0.2, 1] } },
+    { "oscillate": { "what": "position", "from": "top", "freq": [0.5, 2], "scale": [0.2, 1], "number": "force", "y": "quarter_turn", "counted_from": "birth" } },
     { "slow_near": { "target": [100, 50], "inner": 5, "outer": 10, "factor": 0 } },
     { "keep_between": { "from": [0, 0], "to": [5, 5], "strength": 2000 } },
     { "remap": { "input": "age", "in": [0, 1], "output": "size", "out": [1, 4] } },

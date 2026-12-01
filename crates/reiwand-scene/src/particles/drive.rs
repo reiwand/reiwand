@@ -1,5 +1,7 @@
 use super::points::Room;
-use super::{Base, Falloff, Force, MAX_FORCES2, Sim, System, Target, Wobble};
+use super::{
+    Base, Falloff, Force, MAX_FORCES2, OscillateNumber, OscillateY, Sim, SwayFrom, System, Target, Wobble,
+};
 use crate::resolve::Context;
 
 pub(super) const NONE: [f32; 4] = [0.0; 4];
@@ -65,8 +67,15 @@ pub(super) fn forces(sim: &mut Sim, s: &System, room: &Room, cx: &Context) {
                 let [mx, my] = w.mask;
                 let (f, g) =
                     ([w.freq[0], w.freq[1], w.scale[0], w.scale[1]], [w.phase[0], w.phase[1], mx, my]);
-                let floor = f32::from(u8::from(w.from == Base::Floor));
-                ([8.0, what, floor, f32::from(u8::from(w.shared()))], f, g)
+                let (lead, led) = match w.y {
+                    OscillateY::QuarterTurn => (0.0, 0),
+                    OscillateY::Lead(s) => (s, 1),
+                };
+                let own = u8::from(w.number == OscillateNumber::Particle);
+                let floor = u8::from(w.from == Base::Floor);
+                let early = u8::from(w.counted_from == SwayFrom::OneStepBeforeBirth);
+                let bits = u8::from(w.shared()) | own << 1 | floor << 2 | led << 3 | early << 4;
+                ([8.0, what, lead, f32::from(bits)], f, g)
             }
             Force::Cap(v) => ([9.0, v.get(cx), 0.0, 0.0], NONE, NONE),
             Force::Torque(v) => ([10.0, v.get(cx), 0.0, 0.0], NONE, NONE),

@@ -527,6 +527,9 @@
         },
         {
           "oscillate": {
+            "counted_from": "birth",
+            "number": "force",
+            "y": "quarter_turn",
             "freq": [
               0.5,
               1.5
@@ -871,7 +874,7 @@
     }
   },
   "pools": {},
-  "schema": "reiwand.scene/8",
+  "schema": "reiwand.scene/9",
   "scripts": [],
   "templates": {},
   "timelines": []

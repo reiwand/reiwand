@@ -24,7 +24,7 @@ for uid in sys.argv[2:]:
     (copy,) = con.execute("SELECT path FROM items WHERE uid = ?", (uid,)).fetchone()
     with zipfile.ZipFile(copy) as z:
         files = {n: z.read(n) for n in z.namelist()}
-    files["scene.json"] = files["scene.json"].replace(b"reiwand.scene/8", b"reiwand.scene/4", 1)
+    files["scene.json"] = files["scene.json"].replace(b"reiwand.scene/9", b"reiwand.scene/4", 1)
     os.chmod(copy, 0o644)
     with zipfile.ZipFile(copy, "w") as z:
         for name, data in files.items():

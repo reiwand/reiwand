@@ -67,8 +67,9 @@ pub(super) fn simulate(p: &mut Particle, s: &Sim, mirror: &[Event], points: &[[f
                 [0, 1].map(|i| (rand(s.ids[0], p.id, j + i) * 2.0 - 1.0) * f[1])
             }
             8 => {
-                let (now, next) = (wobble(p, s, k, p.age), wobble(p, s, k, p.age + dt));
-                let floor = f[2] > 0.5;
+                let (bits, next) = (f[3] as u32, wobble(p, s, k, p.age + dt));
+                let back = if bits & 16 != 0 && p.age < dt { dt } else { 0.0 };
+                let (now, floor) = (wobble(p, s, k, p.age - back), bits & 4 != 0);
                 match f[1] as u32 {
                     0 => shift = [0, 1].map(|i| shift[i] + (next[i] - now[i]) * b[2 + i]),
                     1 if floor => look[0] *= next[3].clamp(0.0, 1.0),

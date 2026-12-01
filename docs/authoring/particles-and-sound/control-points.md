@@ -128,7 +128,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
         {
           "oscillate": {
             "what": "alpha", "from": "top", "freq": [0.5, 1.5], "scale": [0.2, 0.5], "mask": [1, 1],
-            "phase": [0.0, 0.0], "random": "shared"
+            "phase": [0.0, 0.0], "random": "shared", "number": "force", "y": "quarter_turn", "counted_from": "birth"
           },
           "window": [0, 0, 1, 1]
         },

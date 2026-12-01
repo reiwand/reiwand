@@ -10,19 +10,19 @@ use std::path::Path;
 fn scene() -> Value {
     let system = json!({ "capacity": 4, "emitters": [{ "shape": { "point": [0, 0] }, "rate": 1 }],
         "init": { "life": [1, 1], "speed": [0, 0], "size": [2, 2] },
-        "forces": [{ "noise_field": { "strength": { "min": 10, "max": 40 }, "phase": { "min": 0, "max": 100 },
-            "scale": 0.01, "drift": 5, "mask": [1, 1, 0], "sample_y": "down", "sample_depth": "away",
-            "clock": "with_prewarm" } }],
+        "forces": [{ "oscillate": { "what": "position", "from": "top", "freq": [1, 2], "scale": [0, 4],
+            "phase": [0, 1], "mask": [1, 1], "number": "force", "y": "quarter_turn", "counted_from": "birth" } }],
         "perspective": { "focal": 500, "near": 1, "drag": "plane" } });
     let layers = json!([{ "blend_space": "canvas", "id": "p", "type": "particles", "system": "s" }]);
-    let text = json!({ "schema": "reiwand.scene/8", "canvas": { "size": [64, 32] }, "layers": layers,
+    let text = json!({ "schema": "reiwand.scene/9", "canvas": { "size": [64, 32] }, "layers": layers,
         "particles": { "s": system } });
     serde_json::from_str(&common::whole(&text.to_string())).unwrap()
 }
 
 fn previous(mut doc: Value) -> String {
-    doc["schema"] = json!("reiwand.scene/7");
-    doc["particles"]["s"]["forces"][0]["noise_field"].as_object_mut().unwrap().remove("clock");
+    doc["schema"] = json!("reiwand.scene/8");
+    let wave = doc["particles"]["s"]["forces"][0]["oscillate"].as_object_mut().unwrap();
+    ["number", "y", "counted_from"].iter().for_each(|k| drop(wave.remove(*k)));
     doc.to_string()
 }
 

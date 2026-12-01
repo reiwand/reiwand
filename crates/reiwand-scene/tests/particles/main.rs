@@ -24,6 +24,7 @@ mod scheduled;
 mod steering;
 mod strands;
 mod strokes;
+mod swayed;
 mod validated;
 mod volume;
 mod walls;

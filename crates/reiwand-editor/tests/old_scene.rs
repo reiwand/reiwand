@@ -41,7 +41,7 @@ fn a_scene_of_an_older_schema_says_so_in_plain_words_and_is_never_saved() {
     let found: Vec<(String, bool, String)> =
         check(&project.doc).into_iter().map(|p| (p.pointer, p.warning, p.message)).collect();
     let plain = "This version of Reiwand cannot read this scene: it was made for an older version (reiwand.scene/4). \
-        To use it again, write in its file the fields that reiwand.scene/8 adds and build the package again";
+        To use it again, write in its file the fields that reiwand.scene/9 adds and build the package again";
     assert_eq!(found, [("/scene".to_string(), false, plain.to_string())]);
     let set = json!({"set": {"pointer": "/scene/canvas/background", "value": "#102030"}});
     project.act(&serde_json::from_value::<Action>(whole::action(&project, set)).unwrap()).unwrap();
@@ -63,10 +63,10 @@ fn a_scene_of_the_previous_schema_is_converted_when_it_opens_and_its_file_kept_b
     let current: Value =
         serde_json::from_str(&fs::read_to_string(format!("{example}/scene.json")).unwrap()).unwrap();
     let mut scene = current.clone();
-    scene["schema"] = "reiwand.scene/7".into();
+    scene["schema"] = "reiwand.scene/8".into();
     for s in scene["particles"].as_object_mut().unwrap().values_mut() {
-        for n in s["forces"].as_array_mut().into_iter().flatten().filter_map(|f| f.get_mut("noise_field")) {
-            n.as_object_mut().unwrap().remove("clock");
+        for o in s["forces"].as_array_mut().into_iter().flatten().filter_map(|f| f.get_mut("oscillate")) {
+            ["number", "y", "counted_from"].iter().for_each(|k| drop(o.as_object_mut().unwrap().remove(*k)));
         }
     }
     let text = serde_json::to_string_pretty(&scene).unwrap();

@@ -1,7 +1,7 @@
 use crate::SCHEMA;
 use serde_json::{Map, Value};
 
-pub const FROM: &str = "reiwand.scene/7";
+pub const FROM: &str = "reiwand.scene/8";
 
 pub fn convert(text: &str) -> Result<Option<String>, String> {
     let mut doc: Value =
@@ -14,8 +14,10 @@ pub fn convert(text: &str) -> Result<Option<String>, String> {
         doc.get_mut("particles").and_then(Value::as_object_mut).into_iter().flat_map(Map::values_mut);
     for system in systems.filter_map(Value::as_object_mut) {
         let forces = system.get_mut("forces").and_then(Value::as_array_mut).into_iter().flatten();
-        for field in forces.filter_map(|f| f.get_mut("noise_field")).filter_map(Value::as_object_mut) {
-            field.entry("clock").or_insert_with(|| Value::from("with_prewarm"));
+        for wave in forces.filter_map(|f| f.get_mut("oscillate")).filter_map(Value::as_object_mut) {
+            wave.entry("number").or_insert_with(|| Value::from("force"));
+            wave.entry("y").or_insert_with(|| Value::from("quarter_turn"));
+            wave.entry("counted_from").or_insert_with(|| Value::from("birth"));
         }
     }
     serde_json::to_string_pretty(&doc).map(|t| Some(t + "\n")).map_err(|e| e.to_string())

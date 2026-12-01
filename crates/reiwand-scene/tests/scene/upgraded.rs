@@ -4,9 +4,9 @@ use serde_json::{Value, json};
 fn current() -> Value {
     let mut doc: Value = serde_json::from_str(SAMPLE).unwrap();
     let first = doc["particles"].as_object_mut().unwrap().values_mut().next().unwrap();
-    let noise = json!({ "strength": { "min": 10, "max": 40 }, "phase": { "min": 0, "max": 100 }, "scale": 0.01,
-        "drift": 5, "mask": [1, 1, 0], "sample_y": "down", "sample_depth": "away", "clock": "with_prewarm" });
-    first["forces"].as_array_mut().unwrap().push(json!({ "noise_field": noise }));
+    let wave = json!({ "what": "position", "from": "top", "freq": [1, 2], "scale": [0, 4], "phase": [0, 1],
+        "mask": [1, 1], "number": "force", "y": "quarter_turn", "counted_from": "birth" });
+    first["forces"].as_array_mut().unwrap().push(json!({ "oscillate": wave }));
     doc
 }
 
@@ -14,7 +14,9 @@ fn before(mut doc: Value) -> Value {
     doc["schema"] = json!(upgrade::FROM);
     for system in doc["particles"].as_object_mut().unwrap().values_mut() {
         for force in system["forces"].as_array_mut().into_iter().flatten() {
-            force.get_mut("noise_field").and_then(Value::as_object_mut).map(|n| n.remove("clock"));
+            if let Some(o) = force.get_mut("oscillate").and_then(Value::as_object_mut) {
+                ["number", "y", "counted_from"].iter().for_each(|k| drop(o.remove(*k)));
+            }
         }
     }
     doc

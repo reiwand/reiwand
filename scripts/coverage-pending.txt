@@ -268,7 +268,9 @@ Order=random
 Orient=fixed
 Orient=velocity
 Oscillate.phase
+OscillateNumber=particle
 OscillateRandom=separate
+OscillateY:lead
 Palette.noise
 Param:array
 ParamType=bool
@@ -413,6 +415,7 @@ Surface:layer
 Surface:mask
 Surface:mask.mask.threshold
 Surface:segment
+SwayFrom=one_step_before_birth
 Sweep=mirror
 System.drag_law
 System.drag_law=linear

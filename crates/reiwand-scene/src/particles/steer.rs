@@ -35,6 +35,27 @@ pub enum OscillateRandom {
     Shared,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum OscillateNumber {
+    Force,
+    Particle,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SwayFrom {
+    Birth,
+    OneStepBeforeBirth,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum OscillateY {
+    QuarterTurn,
+    Lead(#[schemars(extend("x-unit" = "s"))] f32),
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Oscillate {
@@ -48,6 +69,9 @@ pub struct Oscillate {
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub random: Option<OscillateRandom>,
+    pub number: OscillateNumber,
+    pub y: OscillateY,
+    pub counted_from: SwayFrom,
 }
 
 impl Oscillate {

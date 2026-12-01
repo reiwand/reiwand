@@ -244,7 +244,9 @@
 | `Orient=screen` | [scenes/campfire](../../../scenes/campfire) |
 | `Oscillate.mask` | [advanced-particles](../examples/advanced-particles) |
 | `Oscillate.random` | [advanced-particles](../examples/advanced-particles) |
+| `OscillateNumber=force` | [advanced-particles](../examples/advanced-particles) |
 | `OscillateRandom=shared` | [advanced-particles](../examples/advanced-particles) |
+| `OscillateY:quarter_turn` | [advanced-particles](../examples/advanced-particles) |
 | `Outline.color` | [text](../examples/text) |
 | `Param:Color` | [groups-and-masks](../examples/groups-and-masks) |
 | `Param:array#2` | [group-envelope](../examples/group-envelope) |
@@ -340,6 +342,7 @@
 | `Stroke.color` | [shapes](../examples/shapes) |
 | `Surface:canvas` | [particles](../examples/particles) |
 | `Surface:plane` | [scenes/snowfall](../../../scenes/snowfall) |
+| `SwayFrom=birth` | [advanced-particles](../examples/advanced-particles) |
 | `Sweep=repeat` | [advanced-particles](../examples/advanced-particles) |
 | `System.children` | [advanced-particles](../examples/advanced-particles) |
 | `System.collide` | [particles](../examples/particles) |

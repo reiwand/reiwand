@@ -102,7 +102,9 @@ The newer fields behave as follows.
   ignores the third part of `mask`. The noise repeats every 128 units along the diagonal, so the
   host wraps `t·drift·scale` by 128 and it does not jump with the clock left on for days. The GPU
   and the processor compute the same noise. `oscillate` picks a frequency, a scale and a phase for each particle (each from its own random number, or with `random: "shared"` all three from one) and moves it around
-  where it would be without drifting (x and y a quarter of a turn apart, scaled by `mask`), fades its
+  where it would be without drifting (x and y a quarter of a turn apart with `"y": "quarter_turn"`; with `{ "lead": s }`,
+  y is `−scale·sin(turn + 2π·frequency·s·r)`, the across wave `s·r` seconds ahead and upwards, `r` the shared number or the frequency draw; scaled by `mask`;
+  each step adds the change of the wave over the step, and with `"counted_from": "one_step_before_birth"` the first step of a particle takes it from one step before its age 0), fades its
   alpha by up to the scale or grows and shrinks its size by that fraction. `cap` limits the speed,
   `torque` adds degrees per second to the spin each second, `spin_drag` slows the spin and
   `slow_near` multiplies the speed every 1/60 s by `factor` near its target, fading to no effect

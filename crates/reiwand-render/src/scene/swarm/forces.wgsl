@@ -62,17 +62,18 @@ fn pull(p: ptr<function, Particle>, k: u32, t: f32, dt: f32, g: ptr<function, Pu
             add = (vec2<f32>(rand((*p).id, j), rand((*p).id, j + 1u)) * 2.0 - 1.0) * f.y;
         }
         case 8u: {
-            let now = wobble(*p, k, (*p).age);
+            let back = select(0.0, dt, (u32(f.w) & 16u) != 0u && (*p).age < dt);
+            let now = wobble(*p, k, (*p).age - back);
             let next = wobble(*p, k, (*p).age + dt);
             switch u32(f.y) {
                 case 0u: {
                     (*g).shift += (next.xy - now.xy) * b.zw;
                 }
                 case 1u: {
-                    (*g).look.x *= clamp(select(1.0 - 0.5 * (next.z + next.x), next.w, f.z > 0.5), 0.0, 1.0);
+                    (*g).look.x *= clamp(select(1.0 - 0.5 * (next.z + next.x), next.w, (u32(f.w) & 4u) != 0u), 0.0, 1.0);
                 }
                 default: {
-                    (*g).look.y *= max(select(1.0 + next.x, next.w, f.z > 0.5), 0.0);
+                    (*g).look.y *= max(select(1.0 + next.x, next.w, (u32(f.w) & 4u) != 0u), 0.0);
                 }
             }
         }
