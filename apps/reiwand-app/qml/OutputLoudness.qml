@@ -7,6 +7,7 @@ VolumeSlider {
     required property var host
 
     visible: host.sound !== ""
+    muted: host.muted
     speaker: host.muted ? "audio-volume-muted" : "audio-volume-high"
     speakerText: host.muted ? host.daemon.tr("Unmute") : host.daemon.tr("Mute")
     speakerTip: host.sound === "elsewhere" ? host.daemon.tr("Another screen plays the sound of this scene") : speakerText

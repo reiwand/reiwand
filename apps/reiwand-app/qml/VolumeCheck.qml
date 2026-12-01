@@ -55,11 +55,23 @@ QtObject {
             const off = centre(deep.slider);
             App.backend.wheel(off.x, off.y, 120);
             must(deep.value > 0.5 && page.contentY === 0, "on a page that scrolls the wheel over it does not move it alone: " + deep.value + " " + page.contentY);
+            muted(knob);
             row();
         } finally {
             knob.destroy();
             page.destroy();
         }
+    }
+
+    function muted(knob) {
+        const rail = knob.slider.background.children[0];
+        must(Qt.colorEqual(rail.color, Look.frost) && Qt.colorEqual(knob.slider.handle.color, Look.frost), "it is not drawn full of light at rest");
+        knob.muted = true;
+        must(Qt.colorEqual(rail.color, Look.mistLow), "a muted volume still fills its rail with light");
+        must(Qt.colorEqual(knob.slider.handle.color, Look.mistLow), "a muted volume still has a lit knob");
+        must(knob.slider.enabled, "a muted volume cannot be moved to unmute it");
+        knob.muted = false;
+        must(Qt.colorEqual(rail.color, Look.frost), "the rail stays dim after the volume is unmuted");
     }
 
     function row() {

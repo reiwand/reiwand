@@ -16,6 +16,7 @@ Item {
     property alias pressed: level.pressed
     property alias slider: level
     property real railWidth: 0
+    property bool muted: false
     property string name: ""
     readonly property int pad: Look.e2
     readonly property bool lit: light.lit
@@ -81,6 +82,12 @@ Item {
                 target: level.handle
                 property: "lit"
                 value: false
+            }
+
+            Binding {
+                target: level
+                property: "dim"
+                value: volume.muted
             }
         }
     }
