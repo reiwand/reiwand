@@ -71,6 +71,10 @@ The package is checked for damage or tampering:
 - If it has no known signature it is imported anyway and its card says "Unverified signature".
 - Importing a newer version updates the wallpaper you already have, with its rating, favorite,
   tags and playlists, also when this version of Reiwand no longer reads the one you have.
+- The card of a wallpaper that cannot be read offers "Remove all N that cannot be read…" when
+  imported wallpapers cannot be read by this version, for example scenes made in a format it no
+  longer reads. It asks first, then removes them with their copies; the filter `unread:yes` shows
+  them.
 - With an older one the app warns and offers "Use the older one".
 
 The **Local** filter of the shelf shows only these wallpapers. They are removed from their cover

@@ -60,8 +60,21 @@ QtObject {
         must(retry && retry.text === App.trc("layers", "Try again"), "a picture whose layers failed does not offer to try again");
     }
 
+    function unread() {
+        const card = Qt.createComponent("LibraryCard.qml").createObject(page, {
+            "page": made("scene", "cut short")
+        });
+        card.unread.total = 3;
+        const found = [card.unread.visible, card.unread.text, card.unread.confirm.title];
+        card.unread.total = 0;
+        found.push(card.unread.visible);
+        card.destroy();
+        must(found.join("|") === ["true", App.tr("Remove all %1 that cannot be read…", 3), App.tr("Remove the %1 imported wallpapers that cannot be read?", 3), "false"].join("|"), "a damaged wallpaper does not offer to remove all that cannot be read: " + found.join("|"));
+    }
+
     function exercise() {
         retried();
+        unread();
         const scene = offered("scene", "");
         must(scene === ["true", "true", App.tr("Edit a copy…"), "false"].join("|"), "a scene of the library does not offer to edit a copy on its card and its menu: " + scene);
         const picture = offered("image", "");

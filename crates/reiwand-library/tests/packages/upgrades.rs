@@ -164,6 +164,15 @@ fn a_package_no_longer_read_keeps_its_id_version_and_kind_also_when_read_again()
     Connection::open(&db).unwrap().execute(lost, []).unwrap();
     assert_eq!(library.reread().unwrap(), 1);
     assert_eq!(kept(&library), dusk);
+    build(&root, "fine", Rating::General, false, "Fine".into());
+    library.scan(&source, NOW).unwrap();
+    let titles = |query: &str| {
+        library.search(query, NOW, 0, 10).unwrap().into_iter().map(|i| i.title).collect::<Vec<_>>()
+    };
+    assert_eq!(
+        (titles("unread:yes"), titles("unread:no")),
+        (vec!["dusk".to_string()], vec!["Fine".to_string()])
+    );
 }
 
 #[test]

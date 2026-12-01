@@ -6805,3 +6805,35 @@ msgstr "Quitar de una lista todas las entradas elegidas a mano e imprimir sus ui
 #: apps/reiwand-ctl/src/playlists/sources.rs
 msgid "With the source chosen by hand, also forget its items and print their uids"
 msgstr "Con la fuente elegida a mano, olvidar también sus elementos e imprimir sus uid"
+
+#: apps/reiwand-ctl/src/library.rs
+msgid "Remove them without asking"
+msgstr "Quitarlos sin preguntar"
+
+#: apps/reiwand-ctl/src/unreading.rs
+msgid "Remove every imported wallpaper this version of Reiwand cannot read, with its copy, after showing them"
+msgstr "Quitar todos los fondos importados que esta versión de Reiwand no puede leer, con su copia, después de mostrarlos"
+
+#: apps/reiwand-ctl/src/unreading.rs
+msgid "no imported wallpaper is left that this version of Reiwand cannot read"
+msgstr "no queda ningún fondo importado que esta versión de Reiwand no pueda leer"
+
+#: apps/reiwand-ctl/src/unreading.rs
+msgid "%1 imported wallpapers that this version of Reiwand cannot read:"
+msgstr "%1 fondos importados que esta versión de Reiwand no puede leer:"
+
+#: apps/reiwand-ctl/src/unreading.rs
+msgid "removed %1 from the library with their copies"
+msgstr "se quitaron %1 de la biblioteca con sus copias"
+
+#: apps/reiwand-ctl/src/unreading.rs
+msgid "add --yes to remove them without asking"
+msgstr "añade --yes para quitarlos sin preguntar"
+
+#: apps/reiwand-ctl/src/unreading.rs
+msgid "Remove them and their copies from the library? [y/N] "
+msgstr "¿Quitarlos de la biblioteca con sus copias? [s/N] "
+
+#: apps/reiwand-ctl/src/unreading.rs
+msgid "nothing was removed"
+msgstr "no se quitó nada"

@@ -24,9 +24,10 @@ const ORIENTATIONS: [(&str, &str); 3] = [
     ("square", "i.width = i.height"),
 ];
 const FACETED: &str = "' ' || i.facets || ' ' LIKE '% ' || ? || ' %'";
+const UNREAD: &str = "(i.kind = 'package' AND i.error IS NOT NULL AND i.facets IS NULL) = ?";
 const PROVIDED: &str = "coalesce(i.source_id IN (SELECT id FROM sources WHERE kind = 'provider'), 0) = ?";
 pub(crate) const MAX_UIDS: usize = 500;
-fn keys() -> [(&'static str, Message); 21] {
+fn keys() -> [(&'static str, Message); 22] {
     [
         ("tag", said("library.key_tag", "a tag name", &[])),
         ("kind", said("library.key_kind", "image, video, package, scene or assets", &[])),
@@ -53,6 +54,7 @@ fn keys() -> [(&'static str, Message); 21] {
         ("added", said("library.key_added", "an age like <7d", &[])),
         ("used", said("library.key_used", "never or an age like <7d", &[])),
         ("missing", said("library.key_missing", "nothing, yes or no", &[])),
+        ("unread", said("library.key_unread", "yes or no", &[])),
         ("color", said("library.key_color", "a color like #3366ff", &[])),
         ("content", said("library.key_content", "general, mature or unrated", &[])),
         (
@@ -147,6 +149,7 @@ fn parse(key: &str, value: &str, now: i64) -> Option<(String, Vec<Value>)> {
         "kind" => ("i.kind = ?".into(), text(lower.parse::<Kind>().ok()?.as_str())),
         "fav" => ("i.favorite = ?".into(), int(flag(&lower)?)),
         "missing" => ("i.missing = ?".into(), int(flag(&lower)?)),
+        "unread" => (UNREAD.into(), int(flag(&lower)?)),
         "audio" => ("i.audio = ?".into(), int(flag(&lower)?)),
         "orient" => (ORIENTATIONS.iter().find(|(name, _)| *name == lower)?.1.into(), vec![]),
         "rating" => (

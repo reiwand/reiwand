@@ -127,9 +127,10 @@ fn unknown_keys_and_bad_values_are_clear_errors() {
 fn query_keys_describe_every_key() {
     let Fixture { library, .. } = fixture();
     let keys = query_keys();
-    assert_eq!(keys.len(), 21);
+    assert_eq!(keys.len(), 22);
     let has = |key: &str, hint: &str| keys.iter().any(|(k, h)| *k == key && h == hint);
     assert!(has("content", "general, mature or unrated"));
+    assert!(has("unread", "yes or no"));
     assert!(has("in", "a manual playlist uid or name"));
     assert!(has(
         "sort",

@@ -2,7 +2,7 @@ use crate::cli::{ITEM, JSON, Page, Wait};
 use crate::daemon::job;
 use crate::input::{one, path_arg, resolve, strs};
 use crate::items::{details, search, sources, tags};
-use crate::show;
+use crate::{show, unreading::UNREAD_HELP, unreading::rm};
 use anyhow::Result;
 use clap::{ArgGroup, Subcommand};
 use futures_util::TryFutureExt;
@@ -51,10 +51,14 @@ pub enum Lib {
     },
     #[command(about = "Remove items from the library")]
     Rm {
-        #[arg(required = true, value_name = "ITEM", help = ITEM)]
+        #[arg(required_unless_present = "unread", value_name = "ITEM", help = ITEM)]
         items: Vec<String>,
         #[arg(long, help = "Also delete the imported copies")]
         delete_files: bool,
+        #[arg(long, conflicts_with_all = ["items", "delete_files"], help = UNREAD_HELP)]
+        unread: bool,
+        #[arg(long, requires = "unread", help = "Remove them without asking")]
+        yes: bool,
     },
     #[command(about = "Search the library; see reiwand-ctl schema for the query keys")]
     Search {
@@ -167,9 +171,7 @@ pub async fn run(client: &Client, command: Lib) -> Result<()> {
             let paths = files.iter().map(|file| path_arg(file)).collect::<Result<Vec<_>>>()?;
             crate::pkg_import::waited(client, lib.import(&strs(&paths), copy), &wait).await?
         }
-        Lib::Rm { items, delete_files } => {
-            lib.remove(&strs(&resolve(client, &items).await?), delete_files).await?
-        }
+        removal @ Lib::Rm { .. } => rm(client, removal).await?,
         Lib::Search { query, page, json } => {
             show::reply(lib.search(&query, page.offset, page.limit).await?, json, search)?
         }

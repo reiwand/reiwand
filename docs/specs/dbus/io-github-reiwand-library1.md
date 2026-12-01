@@ -102,6 +102,10 @@ counts as a photo source when its folder lies in the service's provider cache.
 `ItemSummary.provider` names the photo source of a source photo whose title is still its file name,
 so clients can call it «Photo from <source>».
 
+`unread:yes` keeps the packages this version of Reiwand cannot read at all (their entry keeps the id and
+version of the manifest next to the reason), `unread:no` everything else; a package it reads but this
+computer cannot show is not among them.
+
 `folder:<absolute path>` keeps the items whose file lies inside that folder or one of its subfolders (quote paths with spaces), whether or not the folder is a source; a playlist whose query is `folder:<path> -kind:package` follows the folder as it changes.
 
 The query is normalized first and `SearchPage.query` echoes it: `in:<name>` becomes `in:<uid>`

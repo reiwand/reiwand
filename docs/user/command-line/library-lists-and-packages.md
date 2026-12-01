@@ -13,6 +13,7 @@ reiwand-ctl lib search 'provider:yes kind:image'   # only the photos that the ph
 reiwand-ctl lib apply 1R1AB2 -o DP-1               # show an item (uid or its last 6+)
 reiwand-ctl lib sources                            # the folders; `lib scan` and `lib unsource` accept the short id it shows or the path
 reiwand-ctl lib import *.wpak *.jpg --wait          # import several: counts those imported, those already there and those that failed, with the reason for each
+reiwand-ctl lib rm --unread                        # list the imported wallpapers this version cannot read and, once you answer yes (or with --yes), remove them with their copies
 ```
 
 The app's library asks again only for the items that each change names, with `uid:`.

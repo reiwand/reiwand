@@ -27,7 +27,9 @@ fn items(command: &Lib) -> Option<String> {
             &[&count(items), &add.len(), &remove.len()],
         ),
         Lib::Retag { from, to } => fill(told("tag %1 renamed to %2"), &[from, to]),
-        Lib::Rm { items, .. } => fill(told("%1 items removed from the library"), &[&count(items)]),
+        Lib::Rm { items, unread: false, .. } => {
+            fill(told("%1 items removed from the library"), &[&count(items)])
+        }
         Lib::Confirm { what, items } => fill(told("%1 confirmed for %2 items"), &[what, &count(items)]),
         Lib::Unconfirm { what, items } => {
             fill(told("%1 no longer confirmed for %2 items"), &[what, &count(items)])

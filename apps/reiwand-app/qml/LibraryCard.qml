@@ -8,6 +8,7 @@ Column {
     required property var page
     readonly property var entry: page.entry
     readonly property alias copy: copy
+    readonly property alias unread: unread
     readonly property bool hurt: !!entry && (entry.missing === true || String(entry.broken ?? "") !== "")
     readonly property string screen: App.outputs.length > 1 ? page.target : ""
     readonly property string main: hurt ? App.tr("Show in folder") : screen !== "" ? App.tr("Set as wallpaper on %1", App.screen(screen)) : App.tr("Set as wallpaper")
@@ -88,6 +89,14 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: App.tr("Remove from the library…")
             onClicked: confirm.open()
+        }
+
+        LibraryUnread {
+            id: unread
+
+            anchors.verticalCenter: parent.verticalCenter
+            entry: card.entry
+            hurt: card.hurt
         }
     }
 
