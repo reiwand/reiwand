@@ -116,7 +116,7 @@ Where it is: canvas, **Lights** panel, after the **Preview quality** selector. T
 What it counts:
 
 - For each quality level: the triangles, the 3D groups, the units of work of the models and whether image reflections are drawn (**with reflections** or **no reflections of pictures**).
-- For each equipment level, at what quality it starts, whether each model **fits**, **shows its poster** or is **too heavy**, the texture memory and how many lights cast shadows.
+- For each equipment level, at what quality it starts, whether each model **fits**, is **heavy even at the lowest level** (it keeps playing, with fewer frames per second) or is **too heavy** (automatic quality lowers it), the texture memory and how many lights cast shadows.
 - The shadows (shadow maps of N megapixels), the fur layers and the fur triangles that each shadow map adds, and the vertices with skin and swinging bones.
 - The lights with air, the pixels the shafts copy, the lights on particles and the refraction.
 

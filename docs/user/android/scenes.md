@@ -104,8 +104,8 @@ wallpaper is hidden:
 - if frames took too long on the GPU it drops one level;
 - if frames had time to spare and it is below the most it may show, it tries the level above.
 
-With automatic quality, a scene that is too heavy for the phone stays still on its sample frame.
-With a fixed level it plays anyway, and the settings warn of what it costs. Previews are always
+A scene that is too heavy for the phone keeps playing: with automatic quality it ends at the lowest
+level, with fewer frames per second, and with a fixed level the settings warn of what it costs. Previews are always
 drawn at the highest level.
 
 ## When scenes draw

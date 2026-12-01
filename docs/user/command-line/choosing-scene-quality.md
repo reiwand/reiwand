@@ -18,17 +18,13 @@ scene weighs more than the GPU can bear. The program never changes it. Then the 
 all its details and fewer frames per second. Previews and thumbnails are drawn at Q3 whatever you
 choose.
 
-## When a scene stays still
+## A heavy scene keeps playing
 
-Only the automatic choice stops a scene. A scene stays still on its poster with `auto` when:
-
-- it weighs more than the computer's budget even at the lowest level (only on the computer), or
-- it was measured too slow at that level (it stops the next time it is out of sight), or
-- it draws more model triangles than its class admits.
-
-Such a scene plays at a fixed level. *Play anyway*, in the app and on the phone, sets `q0`. Its
-scripts run in both cases: the still poster shows what they return for it,
-as `reiwand-ctl render` does, and the scene that plays again keeps them running.
+No choice stops a scene for what it costs. With `auto`, a scene that weighs more than the
+computer's budget even at the lowest level, is measured too slow there, or draws more model
+triangles than its class admits starts at the highest level like any other, goes down while it is
+out of sight, and keeps playing at the lowest level, with fewer frames per second. No estimate
+keeps it still before it is shown.
 
 ## Cost warnings
 
@@ -42,18 +38,17 @@ These places warn of what a scene costs against the computer's budget:
 
 As soon as its frames are measured, they say how long they take on the GPU against the interval
 and at how many frames per second. They do not warn if they fit. They warn that it may drop frames
-and use more battery, and whether the automatic choice would lower it or leave it still.
+and use more battery, and whether the automatic choice would lower it.
 
 `quality_auto` in the state says this:
 
 | Value | Meaning |
 |-------|---------|
-| `still` | It is still on its poster. |
-| `stop` | A fixed level plays it, and `auto` would leave it still. |
-| `lower` | `auto` would only lower it. |
+| `heavy` | A fixed level plays a scene that stays heavy even at the lowest level. |
+| `lower` | `auto` would lower it. |
 
-If only the model triangles weigh it down and its cost fits, they warn that it draws more triangles
-than the computer bears and that the automatic choice would leave it still.
+With `auto` it is empty. If only the model triangles weigh it down and its cost fits, they warn
+that it draws more triangles than the computer bears, at every level.
 
 ## Limits that always stay
 

@@ -122,10 +122,9 @@ core (`crates/reiwand-android/src/asks.rs`): `asks` (what is left to answer), `d
 deny several at once; a request in both lists is the error `android.decided_twice`), and `scene`
 also returns `undecided`.
 
-A wallpaper that the phone judges heavy stays still with the line "Still because it is heavy" and the
-"Play anyway" button, which sets the quality to "minimum 1" for all wallpapers (undone in Settings →
-Quality). The first time per package a notice also appears at the top of the page with "Not now" and
-"Play anyway".
+A wallpaper that the phone judges heavy is never held still for it: with automatic quality it starts
+at the highest level, goes down while hidden and keeps playing at the lowest level. There is no
+"Play anyway" button and no notice about it.
 
 ## First start
 

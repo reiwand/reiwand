@@ -10,10 +10,10 @@ On this page: the automatic level, the level the user chooses and the hard budge
 scene is in sight. It keeps the GPU times of the last 32 frames and, from the 12th on, averages
 those between half and twice their median against the frame interval of the rate the scene plays
 at (the user's cap or the display rate). Its verdict is `measuring` before the 12th frame, `lower`
-once the average stays over 85 % of the interval for 2 seconds, `still` once it stays over twice
-the interval at `q0` for 2 seconds, `room` once it stays under half of it for 6 seconds while a
+once the average stays over 85 % of the interval for 2 seconds (`lowest` when that happens at
+`q0`), `room` once it stays under half of it for 6 seconds while a
 rise is allowed (under `auto`, not on battery on the desktop, without power saving and below the
-ceiling), and `fits` otherwise; `lower` and `still` hold until the guide starts again. Frames drawn
+ceiling), and `fits` otherwise; `lower` and `lowest` hold until the guide starts again. Frames drawn
 while the output is covered never count.
 
 The verdict is applied only at a moment nobody sees the scene: on the desktop when its output stops
@@ -22,9 +22,9 @@ covering window); on the phone when the wallpaper is hidden; and at the next loa
 `Remembered::settle` (`crates/reiwand-scene/src/guide/remembered.rs`) moves the remembered level:
 `lower` sets it one step under the level shown (and, when the last change was a step up, makes
 that lower level the ceiling, so the level that choked is not tried again), `room` steps it up once
-when the level shown is the remembered one and under its ceiling, and `still` keeps the scene at
-`poster_time` (with the notice of a still scene, `quality_auto` is `still`) until it is loaded
-again. A new guide starts after each change. Every change is logged at info level with the old and
+when the level shown is the remembered one and under its ceiling, and `lowest` changes nothing:
+the scene keeps playing at `q0`. No verdict and no estimate stops a scene. A new guide starts after
+each change. Every change is logged at info level with the old and
 new level, the ceiling, the verdict and the thresholds.
 
 The remembered level, ceiling and whether the last change was a step up are kept per graphics card
@@ -50,7 +50,7 @@ The phone settings, the app, the tray and `reiwand-ctl quality` (from `GetState`
 show the measured average against the interval and the verdict. `--quality auto` of
 `reiwand-ctl scene bench` and `--level auto` of the phone bench start at `q3`, apply each verdict as
 at an unseen moment, and report under `auto`: `start`, `levels` (time, level and verdict of each
-change), `frame_ms`, `period_ms`, `verdict`, `still` and `ceiling`. It presents through three
+change), `frame_ms`, `period_ms`, `verdict` and `ceiling`. It presents through three
 swapchain images (latency 2), so the GPU draws a frame while the next one is recorded.
 `GetState().outputs[x].quality` and `quality_reason` tell the level and why it is below the
 highest; the app, the tray and the phone show both, translated.
@@ -72,13 +72,13 @@ details. `playback.lowest_below_percent` acts as a fixed `q0` while it holds. Th
 closed "Statistics" section, and shows the warning outside it), the phone (under its quality
 setting) and `reiwand-ctl quality` and `reiwand-ctl state` warn: the measured time against the
 interval and the rate it allows (or the cost against the budget), that frames may drop and battery
-use rise, and whether the automatic choice would lower the level or keep the scene still. Frames
-measured to fit silence the estimate. Only the automatic choice stops a scene: a scene over budget
-even at the lowest level (on the desktop), one measured far too slow there, or with more model
-triangles than the tier draws, stays at `poster_time` under `auto` and plays at the chosen level
-under `q0` to `q3` ("Play anyway" sets `q0`); clients say so too, and for a scene heavy only in
-model triangles, whose cost fits, they warn that it draws more model triangles than the device
-holds and that the automatic choice would keep it still. Only the hard limits that protect memory
+use rise, and whether the automatic choice would lower the level. Frames measured to fit silence
+the estimate. No choice stops a scene for its cost: a scene over budget even at the lowest level
+(on the desktop), one measured too slow there, or with more model triangles than the tier draws,
+starts at `q3` under `auto` like any other, goes down while unseen and keeps playing at `q0`, and
+plays at the chosen level under `q0` to `q3`. Under a fixed level clients warn that it stays heavy
+at the lowest level, and for a scene heavy only in model triangles, whose cost fits, that it draws
+more model triangles than the device holds, at every level. Only the hard limits that protect memory
 and the driver stay with every choice: the model data and triangles a scene may load, texture
 sizes, and the effects left out by the hard budget below or after they stopped the GPU, which the
 warning counts. The phone keeps its own value, and stopping on battery saver or at a critical

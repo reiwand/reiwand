@@ -50,18 +50,17 @@ of `playback.quality.<output>` or `null` when the output follows `playback.quali
 `quality_cost` and `quality_budget` are the units a frame the scene costs at its level and the
 units the GPU class holds, both `0` unless the user's choice (a fixed level or a floor) put the level
 where it costs more than the class holds, in which case clients warn that frames may drop and
-battery use rise. `quality_auto` says what the automatic choice does or would do with the scene:
-`"still"` (the scene is too heavy for the class and stays at its `poster_time` because the
-automatic choice is in charge), `"stop"` (a fixed level or a floor plays a scene that `auto` would
-keep still, also when only its model triangles exceed the class and its cost fits, in which case
-clients warn that it draws more model triangles than the device holds, whatever the reason of the
-level), `"lower"` (`auto` would only lower the level: with the user's choice, the frames measured at that
+battery use rise. `quality_auto` says what the automatic choice would do with the scene under the user's choice, and
+is `""` under `auto`, which never stops a scene: `"heavy"` (a fixed level or a floor plays a scene
+that stays heavy for the class even at the lowest level, also when only its model triangles exceed
+the class and its cost fits, in which case clients warn that it draws more model triangles than the
+device holds at every level, whatever the reason of the level), `"lower"` (`auto` would only lower the level: with the user's choice, the frames measured at that
 level take more than 85 % of their interval, or, before 12 frames are measured, the level costs
 more than the class holds) or `""`, also when the estimate is over budget but the measured frames
 fit. `quality_frame_ms` is the average GPU time of the last frames at that level (`null` until 12
 are measured, and again for a moment after each change), `quality_period_ms` the interval it is
 judged against and `quality_verdict` the last verdict of the measurement (`measuring`, `fits`,
-`lower`, `room` or `still`, applied only the next time the scene is out of sight, see "Cost and
+`lower`, `room` or `lowest`, the last changing nothing; applied only the next time the scene is out of sight, see "Cost and
 frame rate" in `scene.md`; `""` for other content); `reiwand-ctl quality` shows them
 in its `MEASURED` column and the app and the tray under the level of each screen. With a measure,
 clients say how long the frames take against the interval, and the rate it allows, instead of the

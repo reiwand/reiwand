@@ -65,9 +65,8 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
 - Setting a wallpaper by hand on a screen that rotates warns "The rotation of "Evening" stopped
   because you set "Northern lights"." with Resume.
 - Jobs in progress ("Making the thumbnails: 9 of 12") with Cancel, and failed ones with their reason.
-- If the scene of that screen is too heavy and stays on its poster (`quality_auto` = `still`), an
-  Amber line "Still at its poster" under the type line. The reason for a pause is not shown: it goes
-  only to the terminal.
+- The reason for a pause is not shown: it goes only to the terminal. A heavy scene is never still
+  for its cost, so no line says so.
 - Without any wallpaper set: "On your desktop", "You have no wallpapers yet", "Choose where to start:
   the first thing that enters your library becomes your wallpaper." and the note of the example
   image, without controls. If the library already has wallpapers, the title says "You have not set

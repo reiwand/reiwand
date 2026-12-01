@@ -14,7 +14,7 @@ Cost is measured in “units of work”: the higher, the heavier. It can be seen
 
 **All the effects at once**: the list in the **Preview level** panel, explained above.
 
-**3D models and lights.** Where it is: the inspector's lights panel, **3D models** block (it only appears if the scene has models). For each level it gives the triangles, the 3D groups, the units of work and whether there are reflections. For each equipment class it says whether the model **fits**, **shows its poster** (a still image in its place) or is **too heavy**, with the texture memory. More detail in [3D](../editor-3d.md).
+**3D models and lights.** Where it is: the inspector's lights panel, **3D models** block (it only appears if the scene has models). For each level it gives the triangles, the 3D groups, the units of work and whether there are reflections. For each equipment class it says whether the model **fits**, is **heavy even at the lowest level** (it plays, with fewer frames per second, at every level) or is **too heavy** (automatic quality lowers it), with the texture memory. More detail in [3D](../editor-3d.md).
 
 **Particles.** Where it is: the tools of a particle system, **Particle budget** block. It says how many particles are alive in the preview, where they are computed (graphics card or processor) and, with **Simulate on the processor and show the particles over the preview**, an estimate by the editor when no preview is running. **Restart systems** starts over. More detail in [particles and sound](../editor-particles-and-sound.md).
 

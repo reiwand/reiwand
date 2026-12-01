@@ -47,9 +47,8 @@ It opens when you tap a cover. From top to bottom:
    framing" undoes it.
 2. **Title**, "In use", type, size and duration.
 3. **Hold-back line.** If the wallpaper is set and the phone is holding it back, a line says so:
-   "Still because it is heavy", "Quality lowered for the battery" or "Quality lowered for the
-   heat". "Play anyway" sets the quality to "minimum 1" for all wallpapers; it is undone in
-   Settings › Quality.
+   "Quality lowered for the battery" or "Quality lowered for the heat". A heavy wallpaper is never
+   held still: it keeps playing at the lowest level.
 4. **Details:** stars, tags ("Add tags"), "Rename" and the description.
 5. **Permissions.** If the wallpaper asks for permissions, a "This wallpaper asks for" block offers
    "Without it" or "Allow" on each one.

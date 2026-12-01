@@ -170,7 +170,5 @@ The panel holds:
 - "Yours" (tags and lists);
 - "More".
 
-"Play anyway" appears if a heavy scene was left still on its poster.
-
 Under "More" are the permissions of that scene, the sound, the name, the rating and "Remove from
 the library…", which asks first.

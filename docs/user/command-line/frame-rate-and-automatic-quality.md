@@ -97,7 +97,7 @@ interval of the frame rate the scene is drawn at.
 |------------------|---------|---------------------------|
 | For 2 s over 85 % of the interval | `lower` | It goes down a level. |
 | For 6 s under half of the interval, below the ceiling, on power and not hot | `room` | It tries the level above. |
-| For 2 s over double the interval at Q0 | `still` | It stays still on its poster until it is loaded again. |
+| For 2 s over 85 % of the interval at Q0 | `lowest` | Nothing: it keeps playing at Q0. |
 | Anything else | `fits` (or `measuring` before the twelfth frame) | Nothing changes. |
 
 A level that was tried and goes down again becomes the ceiling of that scene: the automatic level
@@ -167,6 +167,6 @@ the interval and the last verdict.
 | `quality_reason` (each screen) | why it is below Q3: `battery`, `saver`, `heat`, `slow` (measured) or `user` |
 | `quality_frame_ms` | GPU time measured per frame |
 | `quality_period_ms` | the interval |
-| `quality_verdict` | the last verdict: `measuring`, `fits`, `lower`, `room` or `still` |
+| `quality_verdict` | the last verdict: `measuring`, `fits`, `lower`, `room` or `lowest` |
 
 The `MEASURED` column of `reiwand-ctl quality` shows the measurement too.

@@ -15,8 +15,10 @@ first instead of a pull request.
 - **Efficient everywhere.** Wallpapers must be light on battery and resources, because they also run
   on phones. The scene editor must work on as many machines as possible, modest ones included.
 - **What the user sets wins.**
-  - The quality level the user picks is applied as it is, also in scenes that are too heavy. The
-    safety stop acts only in automatic mode, and the app shows a visible cost notice.
+  - The quality level the user picks is applied as it is, also in scenes that are too heavy, and
+    the app shows a visible cost notice. Automatic mode never stops a scene for its cost either: it
+    starts at the highest level, measures while shown, lowers only while nobody sees it and keeps
+    playing at the lowest level.
   - Any effect or setting with automatic logic gives way to the user's explicit value, over battery
     and cost; at most it shows a visible cost notice.
   - On battery the suggested frame rate is 60 fps; the user can lower it. Lower quality reduces
