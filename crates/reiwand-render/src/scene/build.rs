@@ -1,4 +1,4 @@
-use super::chains::{Shelf, lock};
+use super::chains::{Shelf, lock, put};
 use super::flight::building;
 use super::make::Recipe;
 use super::pipes::{Key, Shader};
@@ -72,13 +72,16 @@ impl Kit {
         let have = lock(&self.shelf).modules.get(&key).cloned();
         let (module, made) = make(&self.device, &self.groups, job, have)?;
         let mut shelf = lock(&self.shelf);
+        let (mut module, mut spare) = (Some(module), Vec::new());
         if shelf.held.contains_key(&key) {
-            shelf.modules.entry(key).or_insert(module);
+            module = module.and_then(|m| put(&mut shelf.modules, key, m));
             shelf.owned.entry(key).or_insert_with(|| job.d.clone());
-            for (k, p) in made {
-                shelf.cache.entry(k).or_insert(p);
-            }
+            spare.extend(made.into_iter().filter_map(|(k, p)| put(&mut shelf.cache, k, p)));
+        } else {
+            spare.extend(made.into_iter().map(|(_, p)| p));
         }
+        drop(shelf);
+        drop((module, spare));
         Ok(())
     }
 }

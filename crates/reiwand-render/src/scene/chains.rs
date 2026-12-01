@@ -5,6 +5,7 @@ use reiwand_scene::{
     straightened,
 };
 use std::collections::HashMap;
+use std::collections::hash_map::Entry;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use wgpu::{ShaderModule, TextureFormat};
@@ -23,21 +24,34 @@ pub(crate) fn lock(shelf: &Mutex<Shelf>) -> MutexGuard<'_, Shelf> {
     shelf.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
+pub(crate) fn put<K: Eq + std::hash::Hash, V>(map: &mut HashMap<K, V>, key: K, value: V) -> Option<V> {
+    match map.entry(key) {
+        Entry::Occupied(_) => Some(value),
+        Entry::Vacant(free) => {
+            free.insert(value);
+            None
+        }
+    }
+}
+
 impl Drop for Lease {
     fn drop(&mut self) {
+        let (mut modules, mut pipelines) = (Vec::new(), Vec::new());
         let mut shelf = lock(&self.1);
         for key in &self.0 {
             let Some(n) = shelf.held.get_mut(key) else { continue };
             *n -= 1;
             if *n == 0 {
                 shelf.held.remove(key);
-                shelf.modules.remove(key);
+                modules.extend(shelf.modules.remove(key));
                 shelf.owned.remove(key);
-                shelf.cache.retain(
-                    |(shader, ..), _| !matches!(shader, Shader::Fx(k, _) | Shader::Own(k, ..) if k == key),
-                );
+                let own =
+                    |(shader, ..): &Key| matches!(shader, Shader::Fx(k, _) | Shader::Own(k, ..) if k == key);
+                pipelines.extend(shelf.cache.extract_if(|k, _| own(k)).map(|(_, p)| p));
             }
         }
+        drop(shelf);
+        drop((modules, pipelines));
     }
 }
 
@@ -54,10 +68,14 @@ impl Pipes {
             *shelf.held.entry(key).or_default() += 1;
             lease.0.push(key);
         }
-        shelf.modules.entry(key).or_insert_with(|| {
+        let have = shelf.modules.contains_key(&key);
+        drop(shelf);
+        if !have {
             super::pipes::compiled(1);
-            module(device, straightened(effect_source(&chain.collect::<Vec<_>>())))
-        });
+            let made = module(device, straightened(effect_source(&chain.collect::<Vec<_>>())));
+            let spare = put(&mut lock(&self.shelf).modules, key, made);
+            drop(spare);
+        }
         key
     }
 

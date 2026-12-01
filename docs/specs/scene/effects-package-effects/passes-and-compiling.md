@@ -121,8 +121,10 @@ for these option values` instead of building on the thread that draws. A program
 while a package shader still builds (the daemon on `SIGTERM`, its workers, the app, `reiwand-ctl`)
 stops the other builds, waits at most a second for the driver and then exits at once, without the
 exit handlers that would race the driver. The 10 s wait only holds while the thread that draws
-runs: a build stuck in the driver can also hold that thread (inside the driver, or on a lock the
-build keeps). So `reiwand-ctl scene render` watches its builds from a thread of its own: a package
+runs. No lock the builds share with that thread is kept across a call into the driver (shader
+modules and pipelines are made and dropped outside it), so a build stuck in the driver costs the
+thread that draws only that wait, and the effect is left out; a driver can still hold that thread
+itself, behind its own locks. So `reiwand-ctl scene render` watches its builds from a thread of its own: a package
 shader still building at twice the limit, while drawing has not moved for the limit, ends the
 render with exit status 1 and a message on the error output, and each stuck effect not struck yet
 by the 10 s wait is struck once, like a slow one, before it exits.

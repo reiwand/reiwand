@@ -108,6 +108,11 @@ impl Pipes {
             }
         };
         let pipeline = recipe.make(device, mode, format);
-        Some(lock(&self.shelf).cache.entry(key).or_insert(pipeline).clone())
+        let mut shelf = lock(&self.shelf);
+        let spare = super::chains::put(&mut shelf.cache, key, pipeline);
+        let found = shelf.cache.get(&key).cloned();
+        drop(shelf);
+        drop(spare);
+        found
     }
 }
