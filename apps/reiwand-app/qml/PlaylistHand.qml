@@ -40,6 +40,7 @@ Selection {
     count: list.chosen.length
     quietWhenNone: true
     skipsArrows: true
+    ending: count === 0
 
     Text {
         visible: bar.count === 0
@@ -47,19 +48,6 @@ Selection {
         color: Look.mist
         font.family: Look.textFont
         font.pixelSize: Look.tFoot
-    }
-
-    QQC2.Button {
-        id: all
-
-        visible: bar.count === 0
-        flat: true
-        icon.name: "x"
-        text: App.tr("Remove all")
-        Keys.onSpacePressed: event => event.accepted = true
-        Keys.onReturnPressed: clicked()
-        Keys.onEnterPressed: clicked()
-        onClicked: bar.removeAll()
     }
 
     QQC2.Button {
@@ -86,6 +74,26 @@ Selection {
         flat: true
         text: App.tr("Stop choosing")
         onClicked: bar.list.unchosen()
+    }
+
+    end: QQC2.Button {
+        id: all
+
+        visible: bar.count === 0
+        flat: true
+        text: App.tr("Remove all")
+        Keys.onSpacePressed: event => event.accepted = true
+        Keys.onReturnPressed: clicked()
+        Keys.onEnterPressed: clicked()
+        onClicked: bar.removeAll()
+
+        contentItem: Text {
+            text: all.text
+            font: all.font
+            color: Look.coral
+            verticalAlignment: Text.AlignVCenter
+            elide: Text.ElideRight
+        }
     }
 
     PiecesKey {

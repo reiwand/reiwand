@@ -155,7 +155,7 @@ FocusScope {
             icon.name: "x"
             icon.color: item.lit ? Look.night : Look.mist
             Accessible.name: owner.removeText + " " + item.modelData.name
-            onClicked: item.chosen ? owner.chosenRemoved() : owner.removed(item.index)
+            onClicked: owner.removed(item.index)
             contentItem: IconLabel {
                 spacing: Look.buttonGap
                 icon: remove.icon

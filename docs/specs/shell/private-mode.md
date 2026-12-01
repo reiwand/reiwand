@@ -121,12 +121,14 @@ the wallpapers of the folder once; following it so that new files come in by the
 "Follow a folder…". Up to 500 wallpapers are shown.
 
 With two or more wallpapers chosen by hand, a `Selection` line sits above them. With nothing chosen
-it says "Ctrl+click, Shift or Space chooses several" and offers "Remove all" (`ClearEntries`, every
-entry, also past the 500 shown). Ctrl+click or Space chooses a row (a round check before its
+it says "Ctrl+click, Shift or Space chooses several" and, apart at the right end of the line
+(`Selection.end`, shown while `ending`), offers "Remove all" (`ClearEntries`, every entry, also past the 500 shown) as
+quiet coral words with no icon. Ctrl+click or Space chooses a row (a round check before its
 thumbnail and a High night ground), Shift+click or Shift+Up/Down chooses the range from the last
 row chosen, Ctrl+A chooses every row shown; while something is chosen a plain click toggles a row.
 The line then says "N chosen" with "Remove" (`RemoveEntries` with the positions and uids), "Choose
-all" and "Stop choosing" (Esc); Delete or the Remove of a chosen row removes the chosen ones. Nothing
+all" and "Stop choosing" (Esc); Delete on a chosen row removes the chosen ones. The Remove of a row
+always removes only that row, chosen or not. Nothing
 is confirmed: the notice ("N wallpapers were removed from “…”.") offers "Undo", which puts them back
 in their places (`InsertEntries`) or, after "Remove all", in their order (`AddItems`). The choice is
 dropped whenever the list is loaded again. The arrows move between the rows of the page and the
