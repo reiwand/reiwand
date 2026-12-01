@@ -58,7 +58,7 @@ fn package(dir: &Path, kind: &str, entry: &str, preview: Option<&str>) -> PathBu
         std::fs::copy(Path::new(env!("CARGO_MANIFEST_DIR")).join(MAGENTA), source.join("clip.webm")).unwrap();
     }
     if kind == "scene" {
-        let scene = r##"{"schema": "reiwand.scene/4", "canvas": {"size": [64, 32]}, "layers": [{ "blend_space": "canvas", "id": "fill", "type": "solid", "color": "#ff0000"}]}"##;
+        let scene = r##"{"schema": "reiwand.scene/5", "canvas": {"size": [64, 32]}, "layers": [{ "blend_space": "canvas", "id": "fill", "type": "solid", "color": "#ff0000"}]}"##;
         std::fs::write(source.join("scene.json"), crate::whole::scene(scene)).unwrap();
     }
     let mut manifest = serde_json::json!({"schema": reiwand_format::SCHEMA, "id": "org.example.calm", "version": "1.0.0",

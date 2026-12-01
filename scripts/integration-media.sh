@@ -18,7 +18,7 @@ tuned() {
   wait_for 20 finished "$job" || fail "media scene import: $(bus Daemon1 GetJob t "$job")"
   reply "r['job']['output']['imported'][0]['uid']" Daemon1 GetJob t "$job"
 }
-uid=$(tuned '{"schema": "reiwand.scene/4", "canvas": {"size": [64, 32], "background": "#000000"},
+uid=$(tuned '{"schema": "reiwand.scene/5", "canvas": {"size": [64, 32], "background": "#000000"},
   "assets": {"cover": {"path": "red.png", "media": "current"}, "before": {"path": "red.png", "media": "previous"}},
   "layers": [{ "blend_space": "canvas", "id": "art", "type": "image", "image": "cover", "size": [64, 32], "transform": {"position": [32, 16]}},
     { "blend_space": "canvas", "id": "behind", "type": "image", "image": "before", "size": [64, 32], "transform": {"position": [32, 16]},

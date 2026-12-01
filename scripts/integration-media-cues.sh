@@ -2,7 +2,7 @@
 set -euo pipefail
 cue=org.example.cue
 mkdir -p "$WORK/cue" && cp "$ROOT/tests/fixtures/green-64x32.png" "$WORK/cue/preview.png"
-printf '%s' '{"schema": "reiwand.scene/4", "canvas": {"size": [64, 32], "background": "#000000"},
+printf '%s' '{"schema": "reiwand.scene/5", "canvas": {"size": [64, 32], "background": "#000000"},
   "timelines": [{"id": "song", "duration": 0.2, "autoplay": false, "trigger": "media:track"},
     {"id": "rest", "duration": 0.2, "autoplay": false, "trigger": "media:pause"}],
   "layers": [{ "blend_space": "canvas", "id": "glow", "type": "solid", "size": [64, 32], "transform": {"position": [32, 16]},
@@ -44,7 +44,7 @@ heard=org.example.heard
 mkdir -p "$WORK/heard/scripts" && cp "$WORK/cue/preview.png" "$WORK/heard/preview.png"
 printf '%s' 'import { scene, media } from "reiwand";
 export function mediaPlayback({ state }) { scene.layer("box").color = state === "playing" && media.title ? "#0000ff" : "#00ff00"; }' >"$WORK/heard/scripts/heard.js"
-printf '%s' '{"schema": "reiwand.scene/4", "canvas": {"size": [64, 32], "background": "#000000"},
+printf '%s' '{"schema": "reiwand.scene/5", "canvas": {"size": [64, 32], "background": "#000000"},
   "scripts": [{"path": "scripts/heard.js", "events": ["mediaPlayback"], "uses": ["media"]}],
   "layers": [{ "blend_space": "canvas", "id": "box", "type": "solid", "size": [64, 32], "color": "#ff0000", "transform": {"position": [32, 16]}}]}' >"$WORK/heard/scene.json"
 sed "s/$cue/$heard/; s/\"Cue\"/\"Heard\"/" "$WORK/cue/manifest.json" >"$WORK/heard/manifest.json"

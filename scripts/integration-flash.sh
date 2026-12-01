@@ -2,7 +2,7 @@
 set -euo pipefail
 declare storm serial7
 mkdir -p "$WORK/flash" && cp "$ROOT/tests/fixtures/green-64x32.png" "$WORK/flash/preview.png"
-echo '{"schema": "reiwand.scene/4", "canvas": {"size": [64, 32]}, "layers": [{ "blend_space": "canvas", "id": "fill", "type": "solid", "color": "#ffffff"}]}' >"$WORK/flash/scene.json"
+echo '{"schema": "reiwand.scene/5", "canvas": {"size": [64, 32]}, "layers": [{ "blend_space": "canvas", "id": "fill", "type": "solid", "color": "#ffffff"}]}' >"$WORK/flash/scene.json"
 flash() {
   printf '{"schema": "reiwand.wpak/3", "id": "%s", "version": "1.0.0", "title": "Flash", "license": "CC0-1.0",
     "kind": "scene", "entry": "scene.json", "previews": {"thumbnail": "preview.png"}, "origin": {"kind": "original"},
@@ -33,7 +33,7 @@ ctl lib apply "$storm" -o TEST-7
 expect "s['outputs']['TEST-7']['item'], s['outputs']['TEST-7']['error']" "('$storm', None)"
 mkdir -p "$WORK/blink" && cp "$WORK/flash/preview.png" "$WORK/blink/preview.png"
 cat >"$WORK/blink/scene.json" <<'BLINK'
-{"schema": "reiwand.scene/4", "canvas": {"size": [64, 32], "background": "#000000"},
+{"schema": "reiwand.scene/5", "canvas": {"size": [64, 32], "background": "#000000"},
  "timelines": [{"id": "blink", "duration": 0.1, "loop": "repeat"}],
  "layers": [{ "blend_space": "canvas", "id": "fill", "type": "solid", "color": "#ffffff",
    "opacity": {"timeline": "blink", "keys": [[0, 0], [0.05, 1], [0.1, 0]]}}]}
