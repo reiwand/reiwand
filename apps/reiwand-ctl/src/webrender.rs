@@ -83,11 +83,10 @@ fn start(wpak: &Path, asked: &Asked) -> Result<Start> {
     })
 }
 
-const UNUSED: [&str; 7] =
-    ["--media", "--audio", "--battery", "--calm", "--against", "--without-bloom", "--particle-trace"];
+const UNUSED: &str = "--media --audio --battery --calm --against --without-bloom --particle-trace --stages";
 
-pub fn run(dir: &Path, wpak: &Path, asked: &Asked, unused: [bool; 7]) -> Result<()> {
-    let refused = unused.iter().zip(UNUSED).find(|(given, _)| **given);
+pub fn run(dir: &Path, wpak: &Path, asked: &Asked, unused: [bool; 8]) -> Result<()> {
+    let refused = unused.iter().zip(UNUSED.split(' ')).find(|(given, _)| **given);
     let most = reiwand_render::Rehearsal::MAX_SIMULATE;
     let written = match refused {
         Some((_, flag)) => Err(anyhow::anyhow!(fill(told("%1 does not apply to a web package"), &[&flag]))),
@@ -170,6 +169,7 @@ fn render(wpak: &Path, asked: &Asked) -> Result<Vec<PathBuf>> {
             left_out: Vec::new(),
             console: Vec::new(),
             stopped: Vec::new(),
+            stages: Vec::new(),
         };
         written = reel.write(&asked.out)?;
     }

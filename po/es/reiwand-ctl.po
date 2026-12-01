@@ -6847,3 +6847,34 @@ msgstr ""
 "esta escena dibuja más triángulos de modelos de los que aguanta este "
 "dispositivo: pueden perderse fotogramas y subir el uso de batería en "
 "cualquier nivel"
+
+#: apps/reiwand-ctl/src/rendering.rs
+msgid "--stages-frame is past the last of %1 frames"
+msgstr "--stages-frame va más allá del último de los %1 cuadros"
+
+#: apps/reiwand-ctl/src/stages.rs
+msgid ""
+"Also write the pictures of this layer at each stage of one frame, in a "
+"folder named after --out with -stages: the stored picture as loaded, the "
+"layer drawn in its box, the output of each effect pass, the sheet a posed "
+"mesh samples and the target after the layer is composited; each file name "
+"and the index stages.tsv say whether its colour is straight or premultiplied"
+msgstr ""
+"Escribe también las imágenes de esta capa en cada etapa de un cuadro, en una"
+" carpeta con el nombre de --out y -stages: la imagen guardada tal como se "
+"cargó, la capa dibujada en su caja, la salida de cada pase de efecto, la "
+"hoja que muestrea una malla posada y el destino después de componer la capa;"
+" el nombre de cada archivo y el índice stages.tsv dicen si su color es recto"
+" o premultiplicado"
+
+#: apps/reiwand-ctl/src/stages.rs
+msgid "Frame of the clip whose stages --stages writes, counted from 1"
+msgstr "Cuadro del clip cuyas etapas escribe --stages, contando desde 1"
+
+#: apps/reiwand-ctl/src/stages.rs
+msgid "the layer %1 drew nothing at that frame"
+msgstr "la capa %1 no dibujó nada en ese cuadro"
+
+#: apps/reiwand-ctl/src/stages.rs
+msgid "the stage %1 is stored as %2 and cannot be read back"
+msgstr "la etapa %1 está guardada como %2 y no se puede leer"

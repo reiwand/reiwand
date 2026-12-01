@@ -84,6 +84,7 @@ pub mod show;
 mod sourcing;
 pub mod spanning;
 mod stacking;
+mod stages;
 mod steps;
 mod stillness;
 pub mod storing;

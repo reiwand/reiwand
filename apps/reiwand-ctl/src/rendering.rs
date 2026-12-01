@@ -1,10 +1,14 @@
-use crate::told::{fill, told, tr};
+use crate::told::{fill, told};
 use anyhow::{Context, Result};
 use clap::Subcommand;
 use reiwand_editor::Project;
 use reiwand_render::{Rehearsal, Renderer, SceneAssets, Trace, Versus};
 use reiwand_scene::Quality;
 use std::path::PathBuf;
+
+mod parsed;
+
+use parsed::{fraction, pointer, screen_size};
 
 const AUDIO: &str = "Sound file (WAV, FLAC, Ogg, MP3 or the sound of a video) that the scene hears as if it played from second 0 of the scene clock, with the analysis of the daemon; without it the scene hears silence";
 const SIMULATE: &str = "Play the scene from second 0 up to --time at the frame step of --fps, particles and all, as it plays live, instead of seeking there; deterministic with a fixed clock.seed, at most 600 seconds";
@@ -63,31 +67,11 @@ pub enum Rendering {
         split: f32,
         #[arg(long, value_name = "FILE", help = crate::particle_trace::HELP)]
         particle_trace: Option<PathBuf>,
+        #[arg(long, value_name = "LAYER", help = crate::stages::STAGES)]
+        stages: Option<String>,
+        #[arg(long, value_name = "FRAME", default_value_t = 1, requires = "stages", value_parser = clap::value_parser!(u32).range(1..=600), help = crate::stages::FRAME)]
+        stages_frame: u32,
     },
-}
-
-fn fraction(text: &str) -> Result<f32, String> {
-    let v: f32 = text.parse().map_err(|_| fill(told("%1 is not a number"), &[&text]))?;
-    (0.0..=1.0).contains(&v).then_some(v).ok_or_else(|| tr(told("from 0 to 1")).to_owned())
-}
-
-fn screen_size(text: &str) -> Result<(u32, u32), String> {
-    let side = |v: &str| v.trim().parse::<u32>().ok().filter(|v| (16..=8192).contains(v));
-    let (w, h) = text
-        .split_once(['x', 'X'])
-        .ok_or_else(|| tr(told("use WIDTHxHEIGHT, such as 1920x1080")).to_owned())?;
-    side(w).zip(side(h)).ok_or_else(|| tr(told("each side from 16 to 8192")).to_owned())
-}
-
-fn point(text: &str) -> Result<[f32; 2], String> {
-    let (x, y) = text.split_once(',').ok_or("use X,Y")?;
-    let at = |v: &str| fraction(v.trim());
-    Ok([at(x)?, at(y)?])
-}
-
-fn pointer(text: &str) -> Result<([f32; 2], [f32; 2]), String> {
-    let (from, to) = text.split_once(':').unwrap_or((text, text));
-    Ok((point(from)?, point(to)?))
 }
 
 fn level(text: &str) -> Result<Quality> {
@@ -117,14 +101,28 @@ pub fn run(command: Rendering) -> Result<()> {
         without_bloom,
         split,
         particle_trace,
+        stages,
+        stages_frame,
     } = command;
     if simulate && time > Rehearsal::MAX_SIMULATE {
         anyhow::bail!(fill(told("--simulate plays at most %1 seconds"), &[&Rehearsal::MAX_SIMULATE]));
     }
+    anyhow::ensure!(
+        stages_frame <= frames,
+        fill(told("--stages-frame is past the last of %1 frames"), &[&frames])
+    );
     if let Some(wpak) = crate::webrender::package(&dir)? {
-        let trace = particle_trace.is_some();
-        let unused =
-            [media.is_some(), audio.is_some(), battery, calm, against.is_some(), without_bloom, trace];
+        let (trace, staged) = (particle_trace.is_some(), stages.is_some());
+        let unused = [
+            media.is_some(),
+            audio.is_some(),
+            battery,
+            calm,
+            against.is_some(),
+            without_bloom,
+            trace,
+            staged,
+        ];
         let asked = crate::webrender::Asked {
             out,
             time,
@@ -158,6 +156,7 @@ pub fn run(command: Rendering) -> Result<()> {
         fps,
         pointer: pointer.map(|(from, to)| Trace { from, to, click }),
         simulate,
+        stages: stages.clone().map(|layer| reiwand_render::Stages { layer, frame: stages_frame as usize }),
     };
     if wanted.ahead() > 0 {
         eprintln!("{}", fill(told("playing %1 frames before the first one"), &[&wanted.ahead()]));
@@ -188,7 +187,9 @@ pub fn run(command: Rendering) -> Result<()> {
     let reel = crate::particle_trace::traced(particle_trace.as_deref(), draw)?;
     drop(watch);
     let written = reel.write(&out).with_context(|| fill(told("cannot write %1"), &[&out.display()]))?;
-    written.iter().for_each(|p: &PathBuf| println!("{}", p.display()));
+    let staged =
+        stages.map(|l| crate::stages::write(&out, &l, &reel.stages)).transpose()?.unwrap_or_default();
+    written.iter().chain(&staged).for_each(|p: &PathBuf| println!("{}", p.display()));
     reel.left_out.iter().for_each(|l| eprintln!("{l}"));
     reel.console.iter().for_each(|l| eprintln!("{}", fill(told("script: %1"), &[&l])));
     reel.stopped.iter().for_each(|l| eprintln!("{}", fill(told("script stopped: %1"), &[&l])));
