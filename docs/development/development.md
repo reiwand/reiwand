@@ -65,6 +65,9 @@ scene and checks its frame, workbench, bounds and bars. `--check --list` names t
 reaches without running them. A pattern that matches no unit fails. Without patterns every unit
 runs, as before; work is checked on its own area while it is made, and the whole walk runs before
 it is merged.
+Units that share a process share its notices; one left with its "Undo" would hold the next unit's
+notices in its queue. The walk (`Tour.qml`) clears the notices when each unit starts, so a unit
+never sees what another left, whatever runs with it.
 
 The walk is cut into check units, which `REIWAND_APP_CHECK_SHARDS` processes share. Patterns after
 `--check` (`*` for any run of characters, `?` for one, matching the whole name) run only the units
