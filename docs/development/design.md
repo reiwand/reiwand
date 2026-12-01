@@ -413,7 +413,8 @@ for a source; the sentences live in `src/faults.rs`), the tray with `Faults.qml`
   01-12); a scene's own volume row keeps the pill because its whole row is the lit thing. The
   wheel over it moves it by the step of the arrows with no click first, and the page under it does
   not scroll at the same time. Its speaker shows an icon with its tooltip, with no word beside it:
-  the guide does not ask for a label there (owner, 01-12).
+  the guide does not ask for a label there (owner, 01-12). The tooltip and the accessible name say
+  what a click does now: "Mute everything" while it sounds, "Unmute everything" while it is muted.
 - Tray panel: the controls of the wallpaper (*Next*, *Choose…*, then pause and volume) come right
   after its one-line title, and its notes come after them, so they never move with the length of a
   note. Permission questions sit in a band at the foot (`Asks.qml`), never above the content: one

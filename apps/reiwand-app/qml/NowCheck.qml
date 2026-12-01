@@ -181,6 +181,7 @@ Timer {
                 "frame": host.shell
             });
             volumes.exercise();
+            volumes.told();
             volumes.destroy();
             Qt.createComponent("VolumeStormCheck.qml").createObject(host, {
                 "host": host
