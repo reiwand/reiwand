@@ -130,6 +130,7 @@
           "effect": "blend_gradient",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "map": "sweep",
             "progress": {
@@ -163,6 +164,7 @@
           "effect": "blend_texture",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 0.55,
             "blend": "soft_light",
@@ -197,6 +199,7 @@
           "effect": "reveal",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "center": [
               0.72,
@@ -221,6 +224,7 @@
             "strength": 1
           },
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1,
             "blend": "normal",
@@ -403,6 +407,7 @@
           "effect": "iris",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "background": false,
             "center": [
@@ -513,6 +518,7 @@
           "effect": "iris",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "background": false,
             "center": [
@@ -583,6 +589,7 @@
           "effect": "dissolve",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "edge": 0.08,
             "glow": "#ffb347",

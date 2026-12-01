@@ -427,6 +427,7 @@
   "EffectUse.mask": null,
   "EffectUse.name": null,
   "EffectUse.optional": false,
+  "EffectUse.over": "box",
   "EmitShape.circle.inner": 0.0,
   "EmitShape.circle.scale": [1.0, 1.0],
   "EmitShape.circle.sign": [0, 0],

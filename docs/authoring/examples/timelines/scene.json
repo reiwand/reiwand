@@ -1576,6 +1576,7 @@
           "effect": "blur",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1,
             "blend": "normal",

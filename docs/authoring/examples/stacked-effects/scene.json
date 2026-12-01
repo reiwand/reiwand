@@ -64,6 +64,7 @@
           },
           "name": "color",
           "optional": false,
+          "over": "box",
           "params": {
             "contrast": 1.15,
             "exposure": 0.0,
@@ -82,6 +83,7 @@
             "texture": "stain"
           },
           "optional": false,
+          "over": "box",
           "params": {
             "amplitude": 10,
             "angle2": 90.0,
@@ -112,6 +114,7 @@
             "strength": 0.8
           },
           "optional": true,
+          "over": "box",
           "params": {
             "amount": 1.0,
             "blend": "normal",
@@ -156,6 +159,7 @@
           "effect": "bloom",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "capped": false,
             "intensity": 0.8,
@@ -174,6 +178,7 @@
           "effect": "vignette",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "center": [
               0.5,
@@ -190,6 +195,7 @@
           "effect": "film_grain",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 0.04,
             "bias": 0.0,

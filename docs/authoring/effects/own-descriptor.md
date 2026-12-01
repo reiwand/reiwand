@@ -30,11 +30,12 @@ program's effects), and layers use them like any other:
             "shadow": "#12122e", "light": "#ffcf8a",
             "amount": { "prop": "intensity", "invert": false }
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         },
         {
           "effect": "haze", "params": { "color": "#dfe6ff", "amount": 0.5 }, "enabled": true,
-          "optional": false
+          "optional": false,
+          "over": "box"
         }
       ],
       "blend": "normal", "cache": false, "color": "#ffffff", "depth_test": false, "opacity": 1.0,

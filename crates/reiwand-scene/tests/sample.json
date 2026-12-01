@@ -127,6 +127,7 @@
             "texture": "lake"
           },
           "optional": false,
+          "over": "box",
           "params": {
             "amplitude": 4,
             "angle2": 90.0,
@@ -145,6 +146,7 @@
             "prop": "soft"
           },
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1.0,
             "blend": "normal",
@@ -529,6 +531,7 @@
           "effect": "bloom",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "capped": false,
             "intensity": {
@@ -554,6 +557,7 @@
           "effect": "color_adjust",
           "enabled": true,
           "optional": true,
+          "over": "box",
           "params": {
             "contrast": 1.0,
             "exposure": 0.0,

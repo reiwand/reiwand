@@ -47,6 +47,7 @@
           "mask": null,
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "color": "#ffffff",
             "density": 0.3,
@@ -60,6 +61,7 @@
           "mask": null,
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1.0,
             "blend": "screen",

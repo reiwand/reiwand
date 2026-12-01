@@ -80,6 +80,14 @@ pub(crate) fn grip(
     for key in change.keys() {
         crate::shaping::plain(doc, &format!("{}/params/{key}", placed.path), replace)?;
     }
-    let set = E::Set { layer: id.into(), index, params: change, enabled: None, name: None, optional: None };
+    let set = E::Set {
+        layer: id.into(),
+        index,
+        params: change,
+        enabled: None,
+        name: None,
+        optional: None,
+        over: None,
+    };
     crate::shaping::effects(dir, doc, &set)
 }

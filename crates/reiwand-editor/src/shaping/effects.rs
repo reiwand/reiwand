@@ -65,7 +65,7 @@ fn params(old: &Value, change: &Map<String, Value>) -> Option<Value> {
 
 pub(crate) fn effects(dir: &Path, doc: &Value, e: &E) -> Result<Vec<Op>> {
     match e {
-        E::Add { layer: id, effect, name, at, params: p, optional } => {
+        E::Add { layer: id, effect, name, at, params: p, optional, over } => {
             let d = known(dir, doc, effect)?;
             check(&d, p)?;
             let mut p = p.clone();
@@ -84,10 +84,11 @@ pub(crate) fn effects(dir: &Path, doc: &Value, e: &E) -> Result<Vec<Op>> {
             ensure!(at <= len, said("editor.no_effect_at", "the layer %1 has no effect %2", &[id, &at]));
             let named = name.as_ref().filter(|n| !n.is_empty());
             let value = json!({ "effect": effect, "name": named, "enabled": true, "mask": null,
-                "optional": *optional, "params": params(&Value::Null, &p).unwrap_or_else(|| json!({})) });
+                "optional": *optional, "over": over.unwrap_or(reiwand_scene::Within::Box),
+                "params": params(&Value::Null, &p).unwrap_or_else(|| json!({})) });
             refused(dir, doc, vec![Op::Add { path: format!("{path}/effects/{at}"), value }])
         }
-        E::Set { layer: id, index, params: p, enabled, name, optional } => {
+        E::Set { layer: id, index, params: p, enabled, name, optional, over } => {
             let (at, old) = slot(doc, id, *index)?;
             check(&known(dir, doc, old["effect"].as_str().unwrap_or_default())?, p)?;
             let mut ops = Vec::new();
@@ -104,6 +105,16 @@ pub(crate) fn effects(dir: &Path, doc: &Value, e: &E) -> Result<Vec<Op>> {
             }
             if let Some(o) = optional {
                 ops.extend(set(doc, &format!("{at}/optional"), json!(o)));
+            }
+            if let Some(o) = over {
+                if *o == reiwand_scene::Within::Sheet {
+                    let kind = layer(doc, id)?.1["type"].as_str().unwrap_or_default().to_owned();
+                    ensure!(
+                        kind == "mesh",
+                        said("editor.sheet_needs_mesh", "over \"sheet\" is valid only on a mesh layer", &[])
+                    );
+                }
+                ops.extend(set(doc, &format!("{at}/over"), json!(o)));
             }
             refused(dir, doc, ops)
         }

@@ -102,6 +102,7 @@
             "prop": "clouds"
           },
           "optional": false,
+          "over": "box",
           "params": {
             "color": "#c9d6e8",
             "coverage": 0.5,
@@ -332,6 +333,7 @@
           "effect": "god_rays",
           "enabled": true,
           "optional": true,
+          "over": "box",
           "params": {
             "angle": 90.0,
             "color": "#dfe9ff",
@@ -687,6 +689,7 @@
           "effect": "vignette",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "center": [
               0.5,
@@ -703,6 +706,7 @@
           "effect": "film_grain",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 0.035,
             "bias": 0.0,

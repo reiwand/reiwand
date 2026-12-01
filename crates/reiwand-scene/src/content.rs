@@ -50,6 +50,14 @@ pub struct EffectUse {
     pub mask: Option<Mask>,
     pub params: BTreeMap<String, Value<Param>>,
     pub optional: bool,
+    pub over: Within,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Within {
+    Box,
+    Sheet,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]

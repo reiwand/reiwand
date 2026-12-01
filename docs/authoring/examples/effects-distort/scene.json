@@ -102,6 +102,7 @@
           "effect": "displace",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "map": "ripples",
             "mode": 1,
@@ -118,6 +119,7 @@
           "effect": "blur_radial",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "center": [
               0.64,
@@ -185,6 +187,7 @@
           "effect": "twirl",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "angle": {
               "invert": false,
@@ -216,6 +219,7 @@
           "effect": "spin",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "angle": 0,
             "center": [
@@ -269,6 +273,7 @@
           "effect": "sway",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amplitude": 16,
             "angle": 4,
@@ -329,6 +334,7 @@
           "effect": "perspective",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "bottom_left": {
               "invert": false,
@@ -420,6 +426,7 @@
           "effect": "transform",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "angle": {
               "invert": false,
@@ -527,6 +534,7 @@
             "strength": 1
           },
           "optional": false,
+          "over": "box",
           "params": {
             "background": false,
             "center": [

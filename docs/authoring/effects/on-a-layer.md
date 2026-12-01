@@ -16,7 +16,8 @@ the layer as it is, the second on the result of the first, and so on.
           "effect": "color_adjust", "name": "color",
           "enabled": { "prop": "color_vivid", "invert": false },
           "params": { "saturation": 1.8, "contrast": 1.15, "exposure": 0.0, "hue": 0.0 },
-          "optional": false
+          "optional": false,
+          "over": "box"
         },
         {
           "effect": "waves",
@@ -27,7 +28,7 @@ the layer as it is, the second on the result of the first, and so on.
           "mask": {
             "texture": "stain", "channel": "r", "feather": 0, "invert": false, "strength": 1
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         },
         {
           "effect": "blur", "params": { "radius": 6, "amount": 1.0, "blend": "normal" },
@@ -35,7 +36,7 @@ the layer as it is, the second on the result of the first, and so on.
             "shape": { "rect": { "size": [1920, 260], "radius": 0.0 } }, "invert": true,
             "strength": 0.8, "channel": "a", "feather": 0.0
           },
-          "optional": true, "enabled": true
+          "optional": true, "over": "box", "enabled": true
         }
       ],
       "blend": "normal", "cache": false, "color": "#ffffff", "depth_test": false, "opacity": 1.0,
@@ -95,7 +96,7 @@ give a finish to the whole scene, like the glow and the grain of the example:
             "levels": 1, "limit": 1.0, "saturation": 1.0, "scatter": 0.5, "tint": "#ffffff",
             "unit": 0
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         },
         {
           "effect": "vignette",
@@ -103,14 +104,14 @@ give a finish to the whole scene, like the glow and the grain of the example:
             "intensity": 0.45, "color": "#000010", "center": [0.5, 0.5], "radius": 1.0,
             "roundness": 1.0, "softness": 0.65
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         },
         {
           "effect": "film_grain",
           "params": {
             "amount": 0.04, "fps": 12, "bias": 0.0, "blend": "overlay", "mono": false, "size": 1.5
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         }
       ],
       "blend": "normal", "cache": false, "depth_test": false, "opacity": 1.0, "parallax": [0, 0],
@@ -153,7 +154,8 @@ A mask limits an effect to a part of the layer, and it can be an image, another 
           "effect": "color_adjust", "name": "color",
           "enabled": { "prop": "color_vivid", "invert": false },
           "params": { "saturation": 1.8, "contrast": 1.15, "exposure": 0.0, "hue": 0.0 },
-          "optional": false
+          "optional": false,
+          "over": "box"
         },
         {
           "effect": "waves",
@@ -164,7 +166,7 @@ A mask limits an effect to a part of the layer, and it can be an image, another 
           "mask": {
             "texture": "stain", "channel": "r", "feather": 0, "invert": false, "strength": 1
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         },
         {
           "effect": "blur", "params": { "radius": 6, "amount": 1.0, "blend": "normal" },
@@ -172,7 +174,7 @@ A mask limits an effect to a part of the layer, and it can be an image, another 
             "shape": { "rect": { "size": [1920, 260], "radius": 0.0 } }, "invert": true,
             "strength": 0.8, "channel": "a", "feather": 0.0
           },
-          "optional": true, "enabled": true
+          "optional": true, "over": "box", "enabled": true
         }
       ],
       "blend": "normal", "cache": false, "color": "#ffffff", "depth_test": false, "opacity": 1.0,

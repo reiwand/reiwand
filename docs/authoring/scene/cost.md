@@ -46,7 +46,7 @@ Then a heavy scene loses frames instead of detail.
    blur, vignette and grain over the whole scene.
 2. Prefer a few low-cost effects. The heavy effects (`fluid`, `bloom`, `god_rays`,
    `local_contrast`, `tilt_shift`, `water_ripple`) do a lot of work; mark them with
-   `"optional": true` so the program removes them before the others.
+   `"optional": true, "over": "box"` so the program removes them before the others.
 3. Use adjustment layers with `size` instead of the whole screen, and masks instead of effects on
    huge layers.
 4. Lower `clock.max_fps` if nothing moves fast.

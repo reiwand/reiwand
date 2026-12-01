@@ -33,7 +33,7 @@ Gathers layers. It is for moving, rotating, blending or applying effects to all 
             {
               "effect": "color_adjust",
               "params": { "saturation": 1.6, "contrast": 1.2, "exposure": 0.0, "hue": 0.0 },
-              "enabled": true, "optional": false
+              "enabled": true, "optional": false, "over": "box"
             }
           ],
           "blend": "normal", "cache": false, "color": "#ffffff", "depth_test": false, "opacity": 1.0,
@@ -76,7 +76,7 @@ its group).
             "intensity": 0.5, "center": [0.5, 0.5], "color": "#000000", "radius": 1.0,
             "roundness": 1.0, "softness": 0.65
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         }
       ],
       "blend": "normal", "cache": false, "depth_test": false, "opacity": 1.0, "parallax": [0, 0],

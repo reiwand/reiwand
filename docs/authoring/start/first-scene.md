@@ -202,7 +202,7 @@ The scene you just made is the [`examples/first-scene`](../examples/first-scene)
             "amplitude": 6, "frequency": 3, "angle2": 90.0, "count": 1.0, "direction": 0.0,
             "perspective": 0.0, "phase": "", "speed": 1.0
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         }
       ],
       "blend": "normal", "cache": false, "color": "#ffffff", "depth_test": false, "opacity": 1.0,

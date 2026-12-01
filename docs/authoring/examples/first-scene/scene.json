@@ -46,6 +46,7 @@
           "effect": "waves",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amplitude": 6,
             "angle2": 90.0,

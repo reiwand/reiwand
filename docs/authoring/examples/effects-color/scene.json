@@ -126,6 +126,7 @@
           "effect": "chroma_key",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "distance": 0,
             "keep": 0,
@@ -218,6 +219,7 @@
           "effect": "color_lut",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "intensity": 1.0,
             "lut": "grade"
@@ -266,6 +268,7 @@
           "effect": "tint",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 0.85,
             "blend": "multiply",
@@ -316,6 +319,7 @@
           "effect": "posterize",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "dither": 0.6,
             "levels": 5
@@ -364,6 +368,7 @@
           "effect": "local_contrast",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1.8,
             "luma_only": false,
@@ -413,6 +418,7 @@
           "effect": "edges",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "color": "#2b2333",
             "paper": "#f6efe0",

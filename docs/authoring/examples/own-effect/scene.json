@@ -55,6 +55,7 @@
           "effect": "duotone",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": {
               "invert": false,
@@ -68,6 +69,7 @@
           "effect": "haze",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 0.5,
             "color": "#dfe6ff"

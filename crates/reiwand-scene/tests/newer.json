@@ -692,6 +692,7 @@
           "effect": "depth_parallax",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "depth": {
               "invert": false,
@@ -715,6 +716,7 @@
           "effect": "ripple",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {}
         }
       ],

@@ -75,6 +75,7 @@
           "effect": "displace",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "map": {
               "invert": false,
@@ -179,6 +180,7 @@
           "effect": "blur",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1,
             "blend": "normal",

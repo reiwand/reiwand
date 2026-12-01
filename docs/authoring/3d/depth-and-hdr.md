@@ -61,7 +61,7 @@ looks like that.
             "depth": "depth", "reach": 0, "strength": 40, "focus": 0.5, "steps": 16,
             "follow": true, "orbit": true, "overscan": 1.0, "scale": [1.0, 1.0], "smooth": false
           },
-          "enabled": true, "optional": false
+          "enabled": true, "optional": false, "over": "box"
         }
       ],
       "blend": "normal", "cache": false, "color": "#ffffff", "depth_test": false, "opacity": 1.0,

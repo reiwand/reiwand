@@ -16,7 +16,7 @@ pub use crate::clip::{
     MAX_STREAM_SECONDS, MAX_STREAM_TOTAL, playable, sound_edges,
 };
 pub use crate::content::{
-    Align, EffectUse, Gradient, Mask, MaskChannel, Shape, Spectrum, SpectrumStyle, Stroke,
+    Align, EffectUse, Gradient, Mask, MaskChannel, Shape, Spectrum, SpectrumStyle, Stroke, Within,
 };
 pub use crate::cover::{FALLBACK, PALETTE_SIDE, hex, palette};
 pub use crate::cube::{Lut, LutError, MAX_LUT_BYTES, MAX_LUT_SIZE, MAX_LUT_TOTAL};

@@ -73,6 +73,7 @@
           "effect": "depth_parallax",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "depth": "depth",
             "focus": 0.5,

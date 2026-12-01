@@ -78,7 +78,7 @@ fn fusable(e: &EffectUse) -> Option<(&'static Descriptor, Source<'_>)> {
     let pictured = |d: &Descriptor| {
         d.params.iter().any(|p| p.kind.asset() && e.params.get(&p.id).is_some_and(|v| !blank(v)))
     };
-    let mask = mask_of(e).filter(|_| e.enabled == Value::Fixed(true))?;
+    let mask = mask_of(e).filter(|_| e.enabled == Value::Fixed(true) && e.over == crate::Within::Box)?;
     let mixed = |d: &Descriptor| mask.is_some() && d.mask_mode == MaskMode::Mix && d.fuse == Some(Fuse::Uv);
     let d = descriptor(&e.effect)
         .filter(|d| !pictured(d) && !mixed(d) && d.fuse.is_some() && d.class() == Class::Light)?;

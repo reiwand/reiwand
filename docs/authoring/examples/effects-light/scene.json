@@ -157,6 +157,7 @@
           "effect": "pulse",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "audio_band": 0,
             "bounds": [
@@ -228,6 +229,7 @@
           "effect": "electric",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "blend": "add",
             "bounds": [
@@ -285,6 +287,7 @@
           "effect": "electric",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "blend": "add",
             "bounds": [
@@ -342,6 +345,7 @@
           "effect": "spin",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "angle": 0,
             "center": [
@@ -356,6 +360,7 @@
           "effect": "trail",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "persistence": 0.85
           }
@@ -403,6 +408,7 @@
           "effect": "shine",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "angle": 35,
             "blend": "add",
@@ -421,6 +427,7 @@
           "effect": "glitter",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "color": "#fff4c8",
             "density": 0.35,

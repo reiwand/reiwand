@@ -612,6 +612,7 @@
           "effect": "vignette",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "center": [
               0.5,

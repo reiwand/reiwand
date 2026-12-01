@@ -517,6 +517,7 @@
           "effect": "chromatic_aberration",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": {
               "audio": "bass",
@@ -541,6 +542,7 @@
             "prop": "glitch"
           },
           "optional": false,
+          "over": "box",
           "params": {
             "beat": true,
             "bursts": 0.0,
@@ -557,6 +559,7 @@
           "effect": "vignette",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "center": [
               0.5,

@@ -732,6 +732,7 @@
           "effect": "blur_motion",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "angle": 90,
             "follow": false,
@@ -919,6 +920,7 @@
             "prop": "depth"
           },
           "optional": false,
+          "over": "box",
           "params": {
             "depth": "depth",
             "focus": 0.3,
@@ -1040,6 +1042,7 @@
             "prop": "vignette"
           },
           "optional": false,
+          "over": "box",
           "params": {
             "center": [
               0.5,

@@ -51,6 +51,7 @@
           "effect": "taps",
           "enabled": true,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1.0,
             "spread": 3.0

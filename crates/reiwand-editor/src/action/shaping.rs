@@ -26,6 +26,8 @@ pub enum EffectsEdit {
         params: Map<String, Value>,
         #[serde(default)]
         optional: bool,
+        #[serde(default)]
+        over: Option<reiwand_scene::Within>,
     },
     Set {
         layer: String,
@@ -38,6 +40,8 @@ pub enum EffectsEdit {
         name: Option<String>,
         #[serde(default)]
         optional: Option<bool>,
+        #[serde(default)]
+        over: Option<reiwand_scene::Within>,
     },
     Remove {
         layer: String,

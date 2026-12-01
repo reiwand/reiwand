@@ -749,6 +749,7 @@
           "enabled": true,
           "name": "soft",
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1.0,
             "blend": "normal",

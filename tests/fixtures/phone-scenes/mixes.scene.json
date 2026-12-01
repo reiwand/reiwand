@@ -96,6 +96,7 @@
           "mask": null,
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "angle": 30.0,
             "center": [
@@ -133,6 +134,7 @@
           },
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1.0,
             "blend": "multiply",
@@ -154,6 +156,7 @@
           },
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "amount": 1.0,
             "blend": "multiply",
@@ -212,6 +215,7 @@
           "mask": null,
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "color": "#ffffff",
             "density": 0.3,
@@ -225,6 +229,7 @@
           "mask": null,
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "persistence": 0.8
           }
@@ -235,6 +240,7 @@
           "mask": null,
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "angle": 90.0,
             "color": "#fff4e0",
@@ -259,6 +265,7 @@
           "mask": null,
           "name": null,
           "optional": false,
+          "over": "box",
           "params": {
             "blend": "normal",
             "color": "#ffffff",
