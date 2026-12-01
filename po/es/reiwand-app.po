@@ -23677,3 +23677,19 @@ msgstr "Los efectos corren sobre los texeles de la imagen"
 #: apps/reiwand-app/qml/SceneEffectsCard.qml
 msgid "On the texels of the picture, a picture shown smaller than its size keeps its own detail under waves, shake and masks, and costs more."
 msgstr "Sobre los texeles de la imagen, una imagen mostrada más chica que su tamaño conserva su propio detalle bajo ondas, sacudidas y máscaras, y cuesta más."
+
+#: apps/reiwand-app/qml/SceneSwarmNoise.qml
+msgid "Reads the noise"
+msgstr "Lee el ruido"
+
+#: apps/reiwand-app/qml/SceneSwarmNoise.qml
+msgid "Counting y downwards, as the canvas does"
+msgstr "Contando y hacia abajo, como el lienzo"
+
+#: apps/reiwand-app/qml/SceneSwarmNoise.qml
+msgid "Counting y upwards, mirrored"
+msgstr "Contando y hacia arriba, en espejo"
+
+#: apps/reiwand-app/qml/SceneSwarmNoise.qml
+msgid "Upwards reads the noise as a program that counts y upwards does: the swirls come out mirrored top to bottom, while the particles keep their way"
+msgstr "Hacia arriba lee el ruido como un programa que cuenta y hacia arriba: los remolinos salen en espejo de arriba abajo, y las partículas mantienen su sentido"

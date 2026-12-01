@@ -25,7 +25,7 @@ QtObject {
             throw new Error("noise: the added noise field is not listed: " + JSON.stringify(tools.info.noises));
         const index = panel.list[0].index, at = "/scene/particles/flakes/forces/" + index;
         const written = read(at + "/noise_field");
-        for (const key of ["strength", "phase", "scale", "drift", "mask"])
+        for (const key of ["strength", "phase", "scale", "drift", "mask", "sample_y"])
             if (written?.[key] === undefined)
                 throw new Error("noise: the added noise field does not write " + key + ": " + JSON.stringify(written));
         if (JSON.stringify(read(at + "/window")) !== "[0,0,1,1]")
@@ -41,6 +41,11 @@ QtObject {
             throw new Error("noise: the panel did not change the noise field: " + JSON.stringify(changed));
         if (panel.list[0].strength.max !== 90)
             throw new Error("noise: the panel does not show the new strength");
+        if (written.sample_y !== "down")
+            throw new Error("noise: the added noise field does not read y downwards: " + JSON.stringify(written));
+        panel.patch(index, n => n.sample_y = panel.senses[1]);
+        if (read(at + "/noise_field/sample_y") !== "up" || panel.list[0].sample_y !== "up")
+            throw new Error("noise: the panel did not turn the reading of y upwards: " + JSON.stringify(read(at)));
         const windows = Qt.createComponent("SceneSwarmWindows.qml").createObject(page, {
                 "tools": tools
             });

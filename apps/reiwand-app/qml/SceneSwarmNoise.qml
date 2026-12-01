@@ -10,6 +10,7 @@ ColumnLayout {
     required property var tools
     readonly property var list: tools.info?.noises ?? []
     readonly property var axes: [App.tr("Across"), App.tr("Down"), App.tr("Depth")]
+    readonly property var senses: ["down", "up"]
 
     function force(index) {
         return JSON.parse(tools.page.editor.value(SceneSwarmKnobs.pointer(tools.system, "/forces/" + index)) || "null");
@@ -164,6 +165,20 @@ ColumnLayout {
                         QQC2.ToolTip.text: App.tr("%1: %2%", noise.axes[index], Math.round(row.modelData.mask[index] * 100))
                     }
                 }
+            }
+
+            QQC2.Label {
+                text: App.tr("Reads the noise")
+            }
+
+            QQC2.ComboBox {
+                objectName: "noiseSampleY"
+                Layout.fillWidth: true
+                model: [App.tr("Counting y downwards, as the canvas does"), App.tr("Counting y upwards, mirrored")]
+                currentIndex: Math.max(0, noise.senses.indexOf(row.modelData.sample_y))
+                onActivated: index => noise.patch(row.modelData.index, n => n.sample_y = noise.senses[index])
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.text: App.tr("Upwards reads the noise as a program that counts y upwards does: the swirls come out mirrored top to bottom, while the particles keep their way")
             }
 
             QQC2.Button {
