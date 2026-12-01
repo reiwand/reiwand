@@ -21,8 +21,8 @@ FocusScope {
     readonly property alias rows: rows
     readonly property alias rotating: rotating
     readonly property alias interval: interval
-    readonly property alias wallpapers: wallpapers
-    readonly property alias list: list
+    readonly property alias hand: hand
+    readonly property alias list: hand.list
     readonly property alias more: more
     readonly property alias empty: empty
     readonly property var hints: [{
@@ -157,29 +157,21 @@ FocusScope {
             }
 
             ListRow {
-                id: wallpapers
-
-                visible: editor.manual && !editor.bare
-                text: editor.sources.length > 1 ? App.tr("Chosen by hand") : App.tr("Wallpapers")
-                kind: "expand"
-                note: String(editor.handAt >= 0 ? editor.sources[editor.handAt].count : (editor.playlist.count ?? 0)) + " · " + (editor.manual ? App.tr("Drag to change the order") : App.tr("Chosen by its search"))
-            }
-
-            PlaylistWallpapers {
-                id: list
-
-                editor: editor
-                width: parent.width
-                visible: wallpapers.open && editor.manual
-            }
-
-            ListRow {
                 text: App.tr("More")
                 kind: "page"
                 note: App.tr("History, search, rules and removing the list")
                 onOpened: editor.page.level = "more"
             }
         }
+    }
+
+    PlaylistHandLevel {
+        id: hand
+
+        anchors.fill: parent
+        visible: editor.page.level === "hand"
+        editor: editor
+        sources: section
     }
 
     PlaylistMore {

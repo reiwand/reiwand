@@ -111,7 +111,7 @@ QtObject {
     function dragging() {
         const editor = page.editor;
         const list = editor.list;
-        editor.wallpapers.open = true;
+        page.level = "hand";
         editor.items = Array.from({
             "length": 40
         }, (_, i) => ({
@@ -119,7 +119,7 @@ QtObject {
                     "title": "W" + i
                 }));
         list.forceLayout();
-        editor.rows.forceLayout();
+        editor.hand.rows.forceLayout();
         const view = list.drag.scroller();
         must(view !== null && view.contentHeight > view.height, "the wallpapers of a playlist do not scroll in their view");
         view.contentY = 0;
@@ -143,7 +143,7 @@ QtObject {
         App.backend.pointer(2, far.x, bottom);
         list.reordered.disconnect(seen);
         view.contentY = 0;
-        editor.wallpapers.open = false;
+        page.level = "";
         must(dropped === "[[1,3]]", "dropping a dragged wallpaper two rows lower does not move it there: " + dropped);
         must(scrolled > 0 && moved.length === 2 && moved[1][0] === 2 && moved[1][1] > last, "holding a dragged wallpaper at the edge does not scroll the list to carry it further: " + [scrolled, last, JSON.stringify(moved)].join(" "));
     }

@@ -22,7 +22,7 @@ OptionMenu {
             "text": App.tr("Edit…"),
             "icon": "pencil-simple",
             "act": "edit",
-            "shown": source.kind === "library"
+            "shown": source.kind === "library" || source.kind === "hand"
         },
         {
             "text": App.tr("Move up"),
@@ -46,7 +46,10 @@ OptionMenu {
     onChosen: chosen => {
         const at = index;
         const act = options[chosen].act;
-        if (act === "edit")
+        if (act === "edit" && source.kind === "hand") {
+            opener = null;
+            sources.openHand();
+        } else if (act === "edit")
             Qt.callLater(() => sources.library.edit(at));
         else if (act === "remove")
             Qt.callLater(() => sources.drop(at, opener));
