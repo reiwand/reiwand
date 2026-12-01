@@ -21,8 +21,11 @@ along `x` is along the sheet's `x` for a piece turned by a bone as for one that 
 drawn from the result. The effects of one layer run in list order within each place, those over the sheet first. A
 sheet effect takes only a picture mask (`texture`), read over the sheet; a layer or shape mask is refused. A mesh
 drawn from several pictures (an atlas) does not run its sheet effects: the layer is drawn as without them
-and the effect is reported as left out. A mesh with `"filter_values": "stored"` and effects over its sheet
-filters the result of those effects in light, and that is reported as left out. An effect over the sheet is never fused with its neighbours.
+and the effect is reported as left out. A mesh with `"filter_values": "stored"` and effects over its sheet,
+posed on the screen pixels (`"posing": "pixels"`), filters the stored values of the result of those effects, and a layer
+whose effects all run over its sheet is drawn straight from that result, not through a picture of its own: an effect that
+returns its input leaves the mesh as without it. With another posing the result is filtered in light, and that is
+reported as left out. An effect over the sheet is never fused with its neighbours.
 
 Positions such as `center` and `source` are fractions of the layer (of the canvas on an adjustment
 layer, which also places its masks and images there), and a `follow` flag hands them to the pointer

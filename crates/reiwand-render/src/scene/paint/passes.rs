@@ -83,7 +83,7 @@ impl<'a> Painter<'a, '_, '_> {
                 _ if self.skip(i, target) => {}
                 Content::Adjustment => self.adjust(i, target),
                 Content::Group { .. } => self.apart(i, target, atop),
-                _ if !d.effects.is_empty() || d.layer.cache || self.baking(i) => self.apart(i, target, atop),
+                _ if self.boxed(i) || d.layer.cache || self.baking(i) => self.apart(i, target, atop),
                 _ => self.direct(i, target, (d.opacity, d.blend, d.mask, d.space), atop),
             }
             i = d.end;

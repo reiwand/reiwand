@@ -34,8 +34,18 @@ fn cropped(
     (density, q): (&str, Quality),
     out: u32,
 ) -> Vec<u8> {
+    drawn(over, (shifted, masked), (density, q), (out, &json!({})))
+}
+
+fn drawn(
+    over: Option<&str>,
+    (shifted, masked): (u32, bool),
+    (density, q): (&str, Quality),
+    (out, extra): (u32, &Value),
+) -> Vec<u8> {
     let r = renderer().expect("a renderer");
     let mut layer = mesh(json!({ "effects": [], "effect_density": density }));
+    extra.as_object().unwrap().iter().for_each(|(k, v)| layer[k] = v.clone());
     layer["clips"] =
         json!([{ "id": "bend", "loop": "repeat", "bones": { "arm": { "rotation": [[0, 90]] } } }]);
     layer["animations"] = json!([{ "clip": "bend" }]);
@@ -119,4 +129,19 @@ fn a_sheet_larger_than_the_output_is_read_whole_by_an_effect_over_it() {
     );
     let off = apart(&sheet_, &truth);
     assert!(off * 8 < (half * half) as usize, "the sheet shift is the shifted sheet at any output: {off}");
+}
+
+#[test]
+fn a_mesh_with_only_sheet_effects_is_drawn_from_the_sheet_and_not_through_its_own_picture() {
+    if renderer().is_none() {
+        return;
+    }
+    let out = SIDE * 2;
+    let place = json!({ "transform": { "position": [out / 2, out / 2], "scale": [2.0, 2.0] }, "posing": "pixels", "filter_values": "stored", "alpha_mix": "canvas" });
+    let (sheet_, truth) = (
+        drawn(Some("sheet"), (0, false), ("picture", Quality::Q3), (out, &place)),
+        drawn(None, (SHIFT, false), ("picture", Quality::Q3), (out, &place)),
+    );
+    let off = apart(&sheet_, &truth);
+    assert!(off * 40 < (out * out) as usize, "the sheet effect leaves the posed picture alone: {off}");
 }

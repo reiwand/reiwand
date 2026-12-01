@@ -2,9 +2,19 @@ use super::item::{Item, Rect, ndc};
 use super::paint::Painter;
 use super::pipes::Mode;
 use super::{Op, Src};
-use reiwand_scene::{Affine, EffectDensity, Within};
+use reiwand_scene::{Affine, Content, EffectDensity, Within};
 
 impl Painter<'_, '_, '_> {
+    pub(crate) fn boxed(&self, i: usize) -> bool {
+        let d = &self.frame.draws[i];
+        if d.effects.is_empty() {
+            return false;
+        }
+        let sheeted = matches!(&d.content, Content::Mesh { layer, .. } if self.skins.get(*layer).is_some_and(|s| s.sheeted));
+        let list = &self.frame.effects[d.effects.clone()];
+        !(sheeted && list.iter().all(|e| e.effect.over == Within::Sheet))
+    }
+
     pub(crate) fn sheet(&mut self, i: usize, layer: &str, named: Option<&str>) {
         if self.sheets.iter().any(|(l, _)| l == layer) {
             return;
