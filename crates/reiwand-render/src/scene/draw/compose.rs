@@ -30,7 +30,7 @@ impl Painter<'_, '_, '_> {
             _ => "fs_texture",
         };
         quad.place(&mut item, target.rect);
-        self.last_draw(i, src, &mut item);
+        self.last_draw(i, (src, rect), &mut item);
         let (m, size) = self
             .geometry(i)
             .map_or((rect.affine(), [rect.w, rect.h]), |(size, _)| (self.local(i, size), size));
@@ -129,15 +129,38 @@ impl Painter<'_, '_, '_> {
         self.release(back);
     }
 
-    fn last_draw(&self, i: usize, src: Src, item: &mut Item) {
+    fn last_draw(&self, i: usize, (src, rect): (Src, Rect), item: &mut Item) {
         let layer = self.frame.draws[i].layer;
         if layer.effect_output == Some(EffectOutput::Straight) {
             item.size[2] = 1.0;
         }
         if layer.effect_edge == Some(EffectEdge::Inset) {
             let (w, h) = self.size_of(src);
-            let [w, h] = [w as f32, h as f32];
-            item.uv = [INSET / w, INSET / h, (w - 2.0 * INSET) / w, (h - 2.0 * INSET) / h];
+            let own = self.geometry(i).map(|(size, _)| self.local(i, size).0);
+            let own = own.filter(|m| m[1] == 0.0 && m[2] == 0.0);
+            let [x, y, sw, sh] = own.map_or([rect.x, rect.y, rect.w, rect.h], |m| [m[4], m[5], m[0], m[3]]);
+            let (u, uk) = inset(x, sw, (rect.x, rect.w), w);
+            let (v, vk) = inset(y, sh, (rect.y, rect.h), h);
+            item.uv = [u, v, uk, vk];
         }
+    }
+}
+
+pub(crate) fn inset(at: f32, shown: f32, (from, span): (f32, f32), texels: u32) -> (f32, f32) {
+    let e = INSET * span / texels as f32;
+    let k = (shown - 2.0 * e) / shown;
+    ((at + e + (from - at) * k - from) / span, k)
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn an_inset_reads_a_little_inside_the_layer_box_not_the_target() {
+        let (u, k) = super::inset(911.75, 96.5, (910.75, 128.0), 256);
+        let read = |x: f32| (u + (x - 910.75) / 128.0 * k) * 256.0;
+        assert!((read(911.75) - (2.0 + 0.15)).abs() < 1e-3);
+        assert!((read(911.75 + 96.5) - (2.0 + 193.0 - 0.15)).abs() < 1e-3);
+        let (u, k) = super::inset(10.0, 50.0, (10.0, 50.0), 50);
+        assert!((u - 0.15 / 50.0).abs() < 1e-6 && (k - 49.7 / 50.0).abs() < 1e-6);
     }
 }

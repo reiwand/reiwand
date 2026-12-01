@@ -85,8 +85,9 @@ on a layer without them.
 
 It also writes `effect_edge` and `effect_output`, how the result of its effects reaches the
 screen in the last draw. `effect_edge` `exact` reads that result from edge to edge; `inset` reads
-it from 0.15 texel inside every side while it still covers the whole box, so a texel `X` of the
-`W` across is read at `0.15 + X × (W − 0.3) / W`, the same down. `effect_output` `premultiplied`
+it from 0.15 texel inside every side of the layer's box while it still covers the whole box, so a
+texel `X` of the `W` across the layer is read at `0.15 + X × (W − 0.3) / W`, the same down, also
+when the effects ran on a picture larger than the layer. `effect_output` `premultiplied`
 takes the colour the effects wrote as already multiplied by alpha; `straight` reads colour and
 alpha with one bilinear sample each and draws their product. `exact` and `premultiplied` are how
 every scene drew before; both are refused as missing on a layer with effects.
