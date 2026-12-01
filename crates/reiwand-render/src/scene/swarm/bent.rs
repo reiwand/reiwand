@@ -62,25 +62,38 @@ impl Painter<'_, '_, '_> {
             let (mode, pass) = (Mode::Add, Pass::Light);
             self.ops.push(Op::Particles { target: glow, system, slot: tinted, mode, timed: 0, pass, cast });
         }
+        let which = [1.0, 2.0].into_iter().zip(tints).find(|(_, on)| *on && !shown && !light).map(|(k, _)| k);
+        let tint = which.and_then(|_| self.acquire((w, h)));
+        if let (Some(tint), Some(which)) = (tint, which) {
+            let (clear, mode) = if which == 1.0 { ([1.0; 4], Mode::Multiply) } else { ([0.0; 4], Mode::Add) };
+            self.ops.push(Op::Clear(tint, clear));
+            self.ops.push(Op::Particles {
+                target: tint,
+                system,
+                slot: tinted,
+                mode,
+                timed: 0,
+                pass: Pass::Tint,
+                cast,
+            });
+        }
         let full = [0.0, 0.0, 1.0, 1.0];
         let shine = if glow.is_some() { brightness } else { 1.0 };
         let mut item = Item { quad: full, uv: full, color: [shine, shine, shine, 1.0], ..Item::default() };
         (item.m0, item.m1) = ndc(target.rect, target.rect.affine());
-        item.lit_env = [0.0, 0.0, 1.0 / w as f32, 1.0 / h as f32];
+        let (kind, third) = match (tint, which) {
+            (Some(tint), Some(which)) => (which, tint),
+            _ => (0.0, Src::Clear),
+        };
+        item.lit_env = [kind, 0.0, 1.0 / w as f32, 1.0 / h as f32];
         let slot = self.pool.push(&item);
         let (entry, mode, tex) = match glow {
             _ if shown => ("fs_shift_view", Mode::Replace, [back, shift, Src::Clear]),
             Some(glow) => ("fs_refract_light", Mode::Add, [back, shift, glow]),
-            None => ("fs_refract", Mode::Replace, [back, shift, Src::Clear]),
+            None => ("fs_refract", Mode::Replace, [back, shift, third]),
         };
         self.ops.push(Op::Draw { target: target.src, entry, mode, slot, tex });
-        [Some(back), Some(shift), glow].into_iter().flatten().for_each(|t| self.release(t));
-        let modes =
-            [Mode::Multiply, Mode::Add].into_iter().zip(tints).filter(|(_, on)| *on && !shown && !light);
-        for (mode, _) in modes {
-            let (to, slot, pass) = (target.src, tinted, Pass::Tint);
-            self.ops.push(Op::Particles { target: to, system: flock, slot, mode, timed: 0, pass, cast });
-        }
+        [Some(back), Some(shift), glow, tint].into_iter().flatten().for_each(|t| self.release(t));
     }
 
     fn redraw(&mut self, from: Src, to: Src, (w, h): (u32, u32)) {

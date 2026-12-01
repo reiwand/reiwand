@@ -32,7 +32,13 @@ fn fs_air(in: Out) -> @location(0) vec4<f32> {
 @fragment
 fn fs_refract(in: Out) -> @location(0) vec4<f32> {
     let d = textureSampleLevel(mask_tex, samp, in.uv, 0.0);
-    return textureSampleLevel(src_tex, samp, in.uv + d.xy * item.lit_env.zw, 0.0);
+    let cover = select(0.0, clamp(d.z / d.a, 0.0, 1.0), d.a > 1e-4);
+    let still = textureSampleLevel(src_tex, samp, in.uv, 0.0);
+    let bent = textureSampleLevel(src_tex, samp, in.uv + d.xy * item.lit_env.zw, 0.0);
+    let tint = textureSampleLevel(back_tex, samp, in.uv, 0.0);
+    let times = select(vec4<f32>(1.0), tint, item.lit_env.x == 1.0);
+    let plus = select(vec3<f32>(0.0), tint.rgb, item.lit_env.x == 2.0);
+    return still * (1.0 - cover) + (times - (1.0 - cover)) * bent + vec4<f32>(plus, 0.0);
 }
 
 @fragment
