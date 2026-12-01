@@ -28,6 +28,7 @@ eval.rs	5	lookup or text computation over runtime values (and 3 more kinds)
 eval/drawn.rs	27	field of runtime type Content, not part of a saved format (and 5 more kinds)
 eval/lamp3d.rs	1	internal computation over runtime values
 eval/lamps.rs	7	field of runtime type Lamp, not part of a saved format (and 1 more kinds)
+eval/plane.rs	1	internal computation over runtime values: a draw without a lean is in the flat plane, the identity
 eval/shown.rs	5	size null means the canvas (and 2 more kinds)
 eval/staged.rs	14	field of runtime type Look, not part of a saved format (and 3 more kinds)
 eval/staged/group.rs	2	internal computation over runtime values (and 1 more kinds)
@@ -211,7 +212,7 @@ render/scene/mips.rs	1	renderer: runtime state, GPU resources, caches and comput
 render/scene/molds.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/own.rs	4	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/packages.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
-render/scene/paint.rs	4	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/paint.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated; a text with no raster yet has no shift
 render/scene/paint/air.rs	3	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/paint/geometry.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/placed.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
