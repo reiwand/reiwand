@@ -1,28 +1,28 @@
-use ab_glyph::{Font, FontArc, GlyphId, PxScale, ScaleFont, point};
-use image::{Rgba, RgbaImage};
-use reiwand_scene::{Align, Layout};
+use ab_glyph::{Font, FontArc, GlyphId, PxScale, ScaleFont};
+use reiwand_scene::Layout;
 
 const MAX_EDGE: u32 = 4096;
 const ELLIPSIS: char = '…';
 
 #[derive(Debug, Clone, Copy)]
-struct Placed {
-    font: usize,
-    id: GlyphId,
-    x: f32,
+pub(crate) struct Placed {
+    pub(crate) font: usize,
+    pub(crate) id: GlyphId,
+    pub(crate) x: f32,
 }
 
 #[derive(Debug, Default)]
-struct Line {
-    width: f32,
-    glyphs: Vec<Placed>,
+pub(crate) struct Line {
+    pub(crate) width: f32,
+    pub(crate) glyphs: Vec<Placed>,
 }
 
-struct Typesetter<'f> {
+pub(crate) struct Typesetter<'f> {
     fonts: &'f [FontArc],
-    scale: PxScale,
+    pub(crate) scale: PxScale,
     spacing: f32,
     whole: Option<f32>,
+    fixed: bool,
 }
 
 fn breaks_after(c: char) -> bool {
@@ -40,8 +40,16 @@ impl Typesetter<'_> {
         self.whole.map_or(v, |k| cut(v / k) * k)
     }
 
+    fn width(&self, font: usize, id: GlyphId) -> f32 {
+        let f = &self.fonts[font];
+        match self.fixed.then(|| fixed(f, self.scale)).flatten() {
+            Some(x) => ((f.h_advance_unscaled(id) as i64 * x + 32).div_euclid(64) >> 16) as f32,
+            None => self.cut(f.as_scaled(self.scale).h_advance(id), f32::floor),
+        }
+    }
+
     fn advance(&self, (font, id): (usize, GlyphId)) -> f32 {
-        self.cut(self.fonts[font].as_scaled(self.scale).h_advance(id), f32::floor) + self.spacing
+        self.width(font, id) + self.spacing
     }
 
     fn line(&self, chars: &[char]) -> Line {
@@ -51,7 +59,7 @@ impl Typesetter<'_> {
             let scaled = self.fonts[font].as_scaled(self.scale);
             pen += last.filter(|l| l.0 == font).map_or(0.0, |l| self.cut(scaled.kern(l.1, id), f32::trunc));
             line.glyphs.push(Placed { font, id, x: pen });
-            pen += self.cut(scaled.h_advance(id), f32::floor);
+            pen += self.width(font, id);
             if !c.is_whitespace() {
                 line.width = pen;
             }
@@ -101,12 +109,12 @@ impl Typesetter<'_> {
 }
 
 pub(crate) struct Plan<'f> {
-    set: Typesetter<'f>,
-    lines: Vec<Line>,
-    block: f32,
-    advance: f32,
-    ascent: f32,
-    margin: [f32; 3],
+    pub(crate) set: Typesetter<'f>,
+    pub(crate) lines: Vec<Line>,
+    pub(crate) block: f32,
+    pub(crate) advance: f32,
+    pub(crate) ascent: f32,
+    pub(crate) margin: [f32; 3],
     pub(crate) width: u32,
     pub(crate) height: u32,
 }
@@ -130,8 +138,8 @@ pub(crate) fn plan<'f>(
 ) -> Option<Plan<'f>> {
     let scale = PxScale::from(px.clamp(1.0, 1024.0));
     let first = fonts.first()?.as_scaled(scale);
-    let whole = layout.whole.then_some(k.max(1e-3));
-    let set = Typesetter { fonts, scale, spacing: layout.spacing * k, whole };
+    let whole = (layout.whole || layout.hinted).then_some(k.max(1e-3));
+    let set = Typesetter { fonts, scale, spacing: layout.spacing * k, whole, fixed: layout.hinted };
     let advance = layout.line_height.map_or(first.height() + first.line_gap(), |h| h * px);
     let limit = layout.wrap.map(|w| w.width * k);
     let chars: Vec<char> = text.chars().take(16_384).collect();
@@ -157,41 +165,14 @@ pub(crate) fn plan<'f>(
     Some(Plan { set, lines, block, advance, ascent, margin: [margin, bx, by], width, height })
 }
 
-pub fn raster(
-    fonts: &[FontArc],
-    text: &str,
-    px: f32,
-    align: Align,
-    k: f32,
-    layout: &Layout,
-) -> Option<RgbaImage> {
-    let plan = plan(fonts, text, px, k, layout)?;
-    let scale = plan.set.scale;
-    let [margin, bx, by] = plan.margin;
-    let mut image = RgbaImage::from_pixel(plan.width, plan.height, Rgba([255, 255, 255, 0]));
-    for (row, line) in plan.lines.iter().enumerate() {
-        let shift = match align {
-            Align::Left => 0.0,
-            Align::Center => (plan.block - line.width) / 2.0,
-            Align::Right => plan.block - line.width,
-        };
-        let baseline = margin + by + plan.ascent + row as f32 * plan.advance;
-        for g in &line.glyphs {
-            let glyph = g.id.with_scale_and_position(scale, point(margin + bx + shift + g.x, baseline));
-            let Some(outline) = fonts[g.font].outline_glyph(glyph) else { continue };
-            let bounds = outline.px_bounds();
-            outline.draw(|gx, gy, c| {
-                let (x, y) = (bounds.min.x as i32 + gx as i32, bounds.min.y as i32 + gy as i32);
-                if x >= 0
-                    && y >= 0
-                    && let Some(p) = image.get_pixel_mut_checked(x as u32, y as u32)
-                {
-                    p.0[3] = p.0[3].max((c.clamp(0.0, 1.0) * 255.0).round() as u8);
-                }
-            });
-        }
-    }
-    Some(image)
+pub(crate) fn ppem(font: &FontArc, scale: PxScale) -> Option<f32> {
+    let upem = font.units_per_em()?;
+    Some((font.as_scaled(scale).h_scale_factor() * upem * 64.0).round() / 64.0)
+}
+
+fn fixed(font: &FontArc, scale: PxScale) -> Option<i64> {
+    let upem = font.units_per_em()? as i64;
+    Some(((((ppem(font, scale)? * 64.0) as i64) << 16) + upem / 2) / upem)
 }
 
 #[cfg(test)]

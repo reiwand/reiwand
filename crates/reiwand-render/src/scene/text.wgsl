@@ -20,6 +20,15 @@ fn fs_text(in: Out) -> @location(0) vec4<f32> {
     return finish(lettered(in), in);
 }
 
+@fragment
+fn fs_letters(in: Out) -> @location(0) vec4<f32> {
+    let size = vec2<i32>(textureDimensions(src_tex));
+    let uv = item.uv.xy + in.uv * item.uv.zw;
+    let a = textureSample(src_tex, samp, uv).a;
+    let cell = clamp(vec2<i32>(floor(uv * vec2<f32>(size) + 1e-3)), vec2<i32>(0), size - 1);
+    return finish(item.color * a * step(0.5, textureLoad(src_tex, cell, 0).r), in);
+}
+
 fn lettered(in: Out) -> vec4<f32> {
     let size = vec2<f32>(textureDimensions(src_tex));
     let uv = item.uv.xy + in.uv * item.uv.zw;

@@ -127,6 +127,8 @@ pollster = "1"
 bytemuck = { version = "1", features = ["derive"] }
 half = "2"
 ab_glyph = "0.2.32"
+ab_glyph_rasterizer = "0.1.10"
+skrifa = "0.50.0"
 fontdb = "0.24"
 woff2-patched = "0.4.0"
 brotli = { version = "7.0.0", default-features = false, features = ["std"] }

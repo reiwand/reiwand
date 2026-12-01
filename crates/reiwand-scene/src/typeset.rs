@@ -1,5 +1,6 @@
 use crate::Color;
 use crate::content::{Align, white};
+pub use crate::lettering::{Advances, Hinting, Letters};
 use crate::value::{Value, Vec2};
 use reiwand_core::explicit::{block, null};
 use schemars::JsonSchema;
@@ -16,6 +17,8 @@ pub struct Layout {
     pub spacing: f32,
     pub reach: f32,
     pub whole: bool,
+    pub hinted: bool,
+    pub boxed: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -64,13 +67,8 @@ pub struct TextLayer {
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub advances: Option<Advances>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case")]
-pub enum Advances {
-    Exact,
-    Whole,
+    pub hinting: Hinting,
+    pub letters: Letters,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
@@ -160,11 +158,18 @@ impl TextLayer {
             blur,
             render,
             advances,
+            hinting: Hinting::None,
+            letters: Letters::OnePicture,
         }
     }
 
     pub fn whole(&self) -> bool {
         self.advances == Some(Advances::Whole)
+    }
+
+    pub fn fielded(&self) -> bool {
+        let drawn = self.outline.is_some() || self.shadow.is_some() || self.blur.is_some();
+        self.render == Glyphs::Sdf || (drawn && self.render != Glyphs::Raster)
     }
 
     pub fn laid_out(&self) -> bool {

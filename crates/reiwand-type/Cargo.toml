@@ -9,6 +9,8 @@ rust-version.workspace = true
 [dependencies]
 reiwand-scene.workspace = true
 ab_glyph.workspace = true
+ab_glyph_rasterizer.workspace = true
+skrifa.workspace = true
 fontdb.workspace = true
 woff2-patched.workspace = true
 brotli-decompressor.workspace = true

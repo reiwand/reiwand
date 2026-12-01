@@ -191,6 +191,8 @@
       ],
       "parent": "button",
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 54,
       "solid": false,
       "text": "Tap here",

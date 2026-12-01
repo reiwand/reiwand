@@ -328,6 +328,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 34,
       "solid": false,
       "text": {
@@ -380,6 +382,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 24,
       "solid": false,
       "text": {

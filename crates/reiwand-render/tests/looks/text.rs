@@ -2,7 +2,7 @@ use super::fonts::{boxes, packed};
 use super::*;
 use ab_glyph::Font;
 
-fn sans() -> Option<Vec<u8>> {
+pub(super) fn sans() -> Option<Vec<u8>> {
     let mut db = fontdb::Database::new();
     db.load_system_fonts();
     let plain = |f: &&fontdb::FaceInfo| f.index == 0 && f.families.iter().any(|(n, _)| n.ends_with("Sans"));
@@ -12,7 +12,7 @@ fn sans() -> Option<Vec<u8>> {
     ids.into_iter().find_map(data)
 }
 
-fn collection(ttf: &[u8]) -> Vec<u8> {
+pub(super) fn collection(ttf: &[u8]) -> Vec<u8> {
     let at = 20u32;
     let mut out = [&b"ttcf\0\x01\0\0\0\0\0\x02"[..], &at.to_be_bytes(), &at.to_be_bytes()].concat();
     let mut font = ttf.to_vec();

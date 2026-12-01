@@ -2,6 +2,7 @@ mod camera;
 mod edges;
 mod eight;
 mod fonts;
+mod hinting;
 mod styles;
 mod text;
 mod time;

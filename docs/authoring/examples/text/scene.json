@@ -43,6 +43,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "shadow": {
         "blur": 12,
         "color": "#00000099",
@@ -106,6 +108,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 44,
       "solid": false,
       "text": "A long text breaks into lines of the width you choose and ends with an ellipsis if it does not fit.",
@@ -154,6 +158,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 90,
       "solid": false,
       "text": {
@@ -201,6 +207,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 40,
       "solid": false,
       "text": {

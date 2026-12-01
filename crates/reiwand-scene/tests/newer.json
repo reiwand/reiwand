@@ -435,6 +435,8 @@
         0
       ],
       "render": "sdf",
+      "hinting": "none",
+      "letters": "one_picture",
       "shadow": {
         "blur": 4,
         "color": "#000000",
@@ -488,6 +490,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 48.0,
       "solid": false,
       "text": {

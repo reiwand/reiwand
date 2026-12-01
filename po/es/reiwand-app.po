@@ -22780,6 +22780,10 @@ msgstr "Retirar"
 msgid "Letter advances"
 msgstr "Avance de las letras"
 
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Fit letters to pixels"
+msgstr "Ajustar las letras a los píxeles"
+
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "As the font says"
 msgstr "Como dice la fuente"
@@ -22791,6 +22795,26 @@ msgstr "Píxeles enteros"
 #: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
 msgid "sets how far each letter of a text moves the next"
 msgstr "fija cuánto avanza cada letra de un texto hasta la siguiente"
+
+#: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
+msgid "fits the letters of a text to the pixels of the screen"
+msgstr "ajusta las letras de un texto a los píxeles de la pantalla"
+
+#: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
+msgid "draws each letter of a text in its own box"
+msgstr "dibuja cada letra de un texto en su propia caja"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Letters drawn as"
+msgstr "Letras dibujadas como"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "One picture"
+msgstr "Una sola imagen"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "A box for each letter"
+msgstr "Una caja por letra"
 
 #: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
 msgid "maps its final colors, glow included, through the sRGB curve"

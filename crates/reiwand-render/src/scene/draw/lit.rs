@@ -79,7 +79,7 @@ impl Painter<'_, '_, '_> {
         let base = if entry == "fs_picture" { self.base_crop(i) } else { [1.0; 2] };
         let entry = match entry {
             "fs_picture" => "fs_lit_picture",
-            "fs_texture" => "fs_lit_texture",
+            "fs_texture" | "fs_letters" => "fs_lit_texture",
             "fs_text" => "fs_lit_text",
             _ => return None,
         };

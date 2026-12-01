@@ -1,5 +1,5 @@
 use crate::light::{Beam, Light, MAX_LIGHTS, MAX_PROJECTIONS};
-use crate::typeset::{MAX_FALLBACK, TextLayer};
+use crate::typeset::{Hinting, Letters, MAX_FALLBACK, TextLayer};
 use crate::validate::{Check, Issue};
 use crate::{Kind, Layer};
 
@@ -14,6 +14,15 @@ impl Check<'_> {
         self.uses(t.laid_out(), "text_layout");
         self.uses(t.styled(), "text_styles");
         self.uses(t.advances.is_some(), "text_advances");
+        let hinted = t.hinting == Hinting::Auto;
+        self.uses(hinted, "text_hinting");
+        self.uses(t.letters == Letters::OwnBoxes, "text_letter_boxes");
+        if hinted && t.fielded() {
+            self.issues.push(Issue::Type(format!("{p}/hinting")));
+        }
+        if t.letters == Letters::OwnBoxes && t.fielded() {
+            self.issues.push(Issue::Type(format!("{p}/letters")));
+        }
         if let Some(w) = &t.wrap {
             self.range(&format!("{p}/wrap/width"), w.width, 1.0, 16_384.0);
             w.lines.iter().for_each(|n| self.range(&format!("{p}/wrap/lines"), *n as f32, 1.0, 1000.0));

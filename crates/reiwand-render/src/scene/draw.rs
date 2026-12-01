@@ -49,13 +49,14 @@ impl Painter<'_, '_, '_> {
                 }
                 Some(("fs_picture", item, self.ext(found)))
             }
-            Content::Text { color, ink, .. } => {
+            Content::Text { color, ink, layout, .. } => {
                 item.color = premultiplied(*color, srgb, opacity);
                 let ((image, _, k, span), (_, room)) = (self.text(i)?, self.lettered(i)?);
                 let [sx, sy] = room.map(|r| 1.0 / (1.0 + 2.0 * r));
                 item.uv = [room[0] * sx, room[1] * sy, sx, sy];
                 let Some(ink) = ink.filter(|_| k > 0.0) else {
-                    return Some(("fs_texture", item, self.ext(image)));
+                    let entry = if layout.boxed { "fs_letters" } else { "fs_texture" };
+                    return Some((entry, item, self.ext(image)));
                 };
                 if let Some((c, w)) = ink.outline {
                     (item.stroke, item.style[0]) = (premultiplied(c, srgb, opacity), w * k);

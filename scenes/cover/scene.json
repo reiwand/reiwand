@@ -374,6 +374,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 150,
       "solid": false,
       "text": {
@@ -439,6 +441,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 46,
       "solid": false,
       "text": {
@@ -608,6 +612,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 24,
       "solid": false,
       "text": {
@@ -663,6 +669,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 24,
       "solid": false,
       "text": {

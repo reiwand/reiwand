@@ -3,7 +3,7 @@ use super::item::scale_of;
 use crate::Renderer;
 use crate::texture::{GpuImage, create_image};
 use reiwand_scene::{Affine, Content, Frame};
-use reiwand_type::raster;
+use reiwand_type::placed;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
 pub(crate) struct Raster {
@@ -12,6 +12,7 @@ pub(crate) struct Raster {
     pub(crate) used: u64,
     pub(crate) field: f32,
     pub(crate) span: f32,
+    pub(crate) shift: [f32; 2],
 }
 
 fn reference(size: f32) -> f32 {
@@ -34,6 +35,7 @@ impl Renderer {
             let fielded = *ink;
             let px = match fielded {
                 Some(ink) if ink.field => reference(*size),
+                _ if layout.hinted => *size,
                 _ => (size * k * 2.0).round() / 2.0,
             };
             let key = {
@@ -41,8 +43,14 @@ impl Renderer {
                 let wrap = layout.wrap.map(|w| (w.width.to_bits(), w.lines, w.ellipsis));
                 let backing = layout.backing.map(|b| (b.1.map(f32::to_bits), b.2.to_bits()));
                 let spacing = (layout.line_height.map(f32::to_bits), layout.padding.to_bits(), backing);
-                let styled =
-                    (layout.spacing.to_bits(), layout.reach.to_bits(), fielded.is_some(), layout.whole);
+                let styled = (
+                    layout.spacing.to_bits(),
+                    layout.reach.to_bits(),
+                    fielded.is_some(),
+                    layout.whole,
+                    layout.hinted,
+                    layout.boxed,
+                );
                 (text, font, fallback, px.to_bits(), *align as u8, wrap, spacing, styled).hash(&mut h);
                 h.finish()
             };
@@ -51,7 +59,7 @@ impl Renderer {
                 entry.used = frame_no;
             } else {
                 let fonts = view.fonts.chain(*font, fallback, text);
-                if let Some(image) = raster(&fonts, text, px, *align, px / size, layout) {
+                if let Some((image, shift)) = placed(&fonts, text, px, *align, px / size, layout) {
                     let (w, h) = image.dimensions();
                     let mut gpu = create_image(&self.device, &self.queue, image.as_raw(), w, h, w * 4);
                     let reach = (layout.reach * px / size).ceil() as u32;
@@ -61,8 +69,9 @@ impl Renderer {
                     }
                     view.pool.created += 1 + 3 * u32::from(fielded.is_some());
                     let field = if fielded.is_some() { px / size } else { 0.0 };
+                    let shift = shift.map(|v| v * size / px);
                     let size = [w as f32 * size / px, h as f32 * size / px];
-                    view.texts.insert(key, Raster { image: gpu, size, used: frame_no, field, span });
+                    view.texts.insert(key, Raster { image: gpu, size, used: frame_no, field, span, shift });
                 }
             }
             if view.texts.contains_key(&key) {

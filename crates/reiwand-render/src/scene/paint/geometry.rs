@@ -88,7 +88,8 @@ impl<'a> Painter<'a, '_, '_> {
         {
             return self.screen.then(frame.camera).then(Affine::scale(size));
         }
-        let shift = Affine::translate([-d.origin[0] * size[0], -d.origin[1] * size[1]]);
+        let [nx, ny] = self.nudge(i);
+        let shift = Affine::translate([nx - d.origin[0] * size[0], ny - d.origin[1] * size[1]]);
         self.screen.then(d.world).then(shift).then(Affine::scale(size))
     }
 

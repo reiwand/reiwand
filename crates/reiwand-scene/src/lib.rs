@@ -63,6 +63,7 @@ mod layer;
 mod lean;
 mod ledger;
 mod lens;
+mod lettering;
 mod light;
 mod links;
 mod lit;

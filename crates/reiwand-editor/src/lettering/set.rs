@@ -80,5 +80,7 @@ pub(super) fn layout(layer: &Value, t: f64) -> Layout {
         spacing: at(&layer["letter_spacing"], t, 0.0).clamp(-100.0, 1000.0) as f32,
         reach: reach(layer, t),
         whole: layer["advances"] == "whole",
+        hinted: layer["hinting"] == "auto",
+        boxed: layer["letters"] == "own_boxes",
     }
 }

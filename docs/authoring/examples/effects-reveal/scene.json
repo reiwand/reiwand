@@ -653,6 +653,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "shadow": {
         "blur": 24,
         "color": "#00000080",

@@ -1,5 +1,5 @@
 use super::pipes::{Mode, Pipes, Shader};
-use reiwand_scene::{Blend, Kind, Layer, LayerSpace, Scene};
+use reiwand_scene::{Blend, Kind, Layer, LayerSpace, Letters, Scene};
 use std::collections::BTreeSet;
 use wgpu::TextureFormat as Format;
 
@@ -26,7 +26,12 @@ fn walk(layers: &[Layer], atop: bool, pairs: &mut BTreeSet<(&'static str, Mode)>
             Mode::Replace
         };
         let styled = matches!(&layer.kind, Kind::Text(t) if t.styled());
-        let text = [matches!(layer.kind, Kind::Text(_)).then_some("fs_shape"), styled.then_some("fs_text")];
+        let boxed = matches!(&layer.kind, Kind::Text(t) if t.letters == Letters::OwnBoxes);
+        let text = [
+            matches!(layer.kind, Kind::Text(_)).then_some("fs_shape"),
+            styled.then_some("fs_text"),
+            boxed.then_some("fs_letters"),
+        ];
         for e in entry(layer).into_iter().chain(text.into_iter().flatten()) {
             pairs.extend([(e, m), (e, Mode::Normal), ("fs_texture", m)]);
         }

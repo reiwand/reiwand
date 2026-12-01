@@ -55,6 +55,8 @@ pub(crate) fn content<'a>(
                     spacing: t.spacing(cx),
                     reach: ink.map_or(0.0, |i| i.reach),
                     whole: t.whole(),
+                    hinted: t.hinting == crate::typeset::Hinting::Auto,
+                    boxed: t.letters == crate::typeset::Letters::OwnBoxes,
                 },
                 ink,
             }

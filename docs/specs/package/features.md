@@ -138,6 +138,8 @@ the scene sound, runs `sound2`, `script_sounds`, `scripts2`, `script_layers` and
 | `particle_noise` | sets the `noise_field` force | runs | runs |
 | `layer_margin` | sets `margin` on a layer | runs | runs |
 | `text_advances` | sets `advances` on a text | runs | runs |
+| `text_hinting` | sets `hinting` to `auto` on a text | runs | runs |
+| `text_letter_boxes` | sets `letters` to `own_boxes` on a text | runs | runs |
 | `tonemap_srgb_to_linear` | sets `canvas.tonemap` to `srgb_to_linear` | runs | runs |
 | `stretch_anchor` | sets `anchor` in `render.stretch` | runs | runs |
 | `oscillate_random` | sets `random` in an `oscillate` force | runs | runs |

@@ -147,6 +147,7 @@ Glide.rate
 Glyphs=raster
 Glyphs=sdf
 HandleSide:array
+Hinting=auto
 Hull=capsule
 Hull=sphere
 IkChain.bend
@@ -197,8 +198,11 @@ Layer:sound.sounds
 Layer:sound.stream
 Layer:text.advances
 Layer:text.blur
+Layer:text.hinting
+Layer:text.letters
 Layer:video.size:source
 LayerSpace=linear
+Letters=own_boxes
 Level=mid
 Level=treble
 Lighting.emissive
@@ -514,6 +518,8 @@ feature:script_sounds
 feature:script_storage
 feature:stretch_anchor
 feature:text_advances
+feature:text_hinting
+feature:text_letter_boxes
 feature:tonemap_srgb_to_linear
 feature:video_textures
 format:bmp

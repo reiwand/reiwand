@@ -97,6 +97,11 @@ impl<'a> Painter<'a, '_, '_> {
         rasters.get(&self.texts[at].1).map(|r| (&r.image, r.size, r.field, r.span))
     }
 
+    pub(crate) fn nudge(&self, i: usize) -> [f32; 2] {
+        let at = self.texts.binary_search_by_key(&i, |(i, _)| *i).ok();
+        at.and_then(|at| self.rasters.get(&self.texts[at].1)).map_or([0.0; 2], |r| r.shift)
+    }
+
     pub(crate) fn picture(&self, id: &str) -> Option<&'a GpuImage> {
         self.moving(id).or_else(|| self.images.get(id).map(|image| &image.0))
     }

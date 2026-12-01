@@ -22,6 +22,7 @@ impl Painter<'_, '_, '_> {
         match &d.content {
             Content::Image { .. } | Content::Video { .. } => self.natural(i),
             Content::Mesh { texture: Some(t), .. } => self.images.get(t.as_ref()).map(|image| image.1),
+            Content::Text { layout, .. } if layout.hinted => self.geometry(i).map(|(size, _)| size),
             _ => None,
         }
     }
@@ -47,7 +48,11 @@ impl Painter<'_, '_, '_> {
         }
         let dense = if picture { dense } else { dense.max(LEAST) };
         let step = [shown[0] / tw, shown[1] / th];
-        let image = matches!(self.frame.draws[i].content, Content::Image { .. } | Content::Video { .. });
+        let image = match &self.frame.draws[i].content {
+            Content::Image { .. } | Content::Video { .. } => true,
+            Content::Text { layout, .. } => layout.hinted,
+            _ => false,
+        };
         let even = picture || (step[0] / step[1] - 1.0).abs() < 1e-3;
         let square = m[1].abs() < 1e-4 && m[2].abs() < 1e-4 && even;
         let full = self.frame.quality.density() >= 1.0;

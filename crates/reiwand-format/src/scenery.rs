@@ -82,6 +82,8 @@ pub const SCENE: &[(&str, &str, [Support; 2])] = &[
     ("particle_noise", "moves each particle along a noise field at a strength of its own", [Yes, Yes]),
     ("layer_margin", "leaves room around a layer for its effects", [Yes, Yes]),
     ("text_advances", "sets how far each letter of a text moves the next", [Yes, Yes]),
+    ("text_hinting", "fits the letters of a text to the pixels of the screen", [Yes, Yes]),
+    ("text_letter_boxes", "draws each letter of a text in its own box", [Yes, Yes]),
     ("stretch_anchor", "centres a stretched particle on its position", [Yes, Yes]),
     ("oscillate_random", "draws frequency, scale and phase of an oscillation from one number", [Yes, Yes]),
     ("window_ramp", "fades a force in and out of its window in a straight line", [Yes, Yes]),

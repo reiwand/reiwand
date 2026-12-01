@@ -513,6 +513,8 @@
   "Layer.font": null,
   "Layer.gap": 0.2,
   "Layer.gradient": null,
+  "Layer.hinting": "none",
+  "Layer.letters": "one_picture",
   "Layer.hit": [],
   "Layer.ik": [],
   "Layer.inherit": null,

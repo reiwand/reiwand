@@ -36,6 +36,16 @@ query `text_box` (`layer`, `time`) gives its `size`, the `lines` it takes, the `
 moves `position`); with `remove` it takes `wrap` away. A line break typed in the field of the text
 (a multi-line box, Enter writes a new line) is part of the text and takes a line of the box.
 
+The fields of a text layer include `hinting` as Fit letters to pixels, a choice of None (`none`)
+and Automatic (`auto`); a new text starts at `none`. Choosing Automatic on a text drawn from its
+distance field (`render: sdf`, or `auto` with an outline, shadow or blur) is refused with the
+problem of the scene, as every edit is; `reiwand-ctl scene set DIR /layers/N/hinting auto` does the
+same. The box of the text does not change with it.
+
+The fields of a text layer also include `letters` as Letters drawn as, a choice of One picture
+(`one_picture`) and A box for each letter (`own_boxes`); a new text starts at `one_picture`, and
+A box for each letter is refused on a text drawn from its distance field, as Automatic is above.
+
 `layer figure fonts` (`layer`, optional `font`, `fallback`) sets the font (an empty name takes it
 away) and the list of fallback fonts of a text layer, at most 8; a letter the font lacks is drawn
 with the first font of the list that has it. The query `font_list` (`layer`) gives the `system`

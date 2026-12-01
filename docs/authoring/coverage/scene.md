@@ -159,6 +159,7 @@
 | `Handles.out` | [values-extras](../examples/values-extras) |
 | `Hearing.attack` | [group-envelope](../examples/group-envelope) |
 | `Hearing.release` | [sound](../examples/sound) |
+| `Hinting=none` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Hsv.sat` | [advanced-particles](../examples/advanced-particles) |
 | `Hsv.steps` | [advanced-particles](../examples/advanced-particles) |
 | `Hsv.val` | [advanced-particles](../examples/advanced-particles) |
@@ -183,6 +184,7 @@
 | `Instance.count` | [advanced-particles](../examples/advanced-particles) |
 | `Key:Ease` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Key:Handles` | [values-extras](../examples/values-extras) |
+| `Letters=one_picture` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Level=bass` | [sound](../examples/sound) |
 | `Level=beat` | [values-extras](../examples/values-extras) |
 | `Level=level` | [sound](../examples/sound) |

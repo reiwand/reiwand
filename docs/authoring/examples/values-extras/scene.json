@@ -565,6 +565,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 56,
       "solid": false,
       "text": {
@@ -611,6 +613,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 30,
       "solid": false,
       "text": {
@@ -907,6 +911,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 34,
       "solid": false,
       "text": "L",
@@ -950,6 +956,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 34,
       "solid": false,
       "text": "R",
@@ -1088,6 +1096,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 24,
       "solid": false,
       "text": "PEAK",
@@ -1284,6 +1294,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 42,
       "solid": false,
       "text": {
@@ -1341,6 +1353,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 30,
       "solid": false,
       "text": {
@@ -1492,6 +1506,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 24,
       "solid": false,
       "text": {
@@ -1541,6 +1557,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 24,
       "solid": false,
       "text": {
@@ -1703,6 +1721,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 28,
       "solid": false,
       "text": "move the pointer",

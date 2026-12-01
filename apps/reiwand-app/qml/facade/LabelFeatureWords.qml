@@ -108,6 +108,8 @@ QtObject {
             "particle_noise": App.tr("moves each particle along a noise field at a strength of its own"),
             "layer_margin": App.tr("leaves room around a layer for its effects"),
             "text_advances": App.tr("sets how far each letter of a text moves the next"),
+            "text_hinting": App.tr("fits the letters of a text to the pixels of the screen"),
+            "text_letter_boxes": App.tr("draws each letter of a text in its own box"),
             "stretch_anchor": App.tr("centres a stretched particle on its position"),
             "oscillate_random": App.tr("draws frequency, scale and phase of an oscillation from one number"),
             "window_ramp": App.tr("fades a force in and out of its window in a straight line"),

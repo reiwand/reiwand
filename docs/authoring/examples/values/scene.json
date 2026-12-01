@@ -378,6 +378,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 72,
       "solid": false,
       "text": {

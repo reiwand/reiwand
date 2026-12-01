@@ -12,7 +12,8 @@
       },
       "blend": "normal", "cache": false, "depth_test": false, "effects": [], "fallback": [],
       "line_height": null, "opacity": 1.0, "padding": 0, "parallax": [0, 0], "render": "auto",
-      "solid": false, "valign": "center", "visible": true, "wrap": null
+      "hinting": "none", "letters": "one_picture", "solid": false, "valign": "center", "visible": true,
+      "wrap": null
     }
 ```
 
@@ -35,6 +36,8 @@
 | `shadow` | no shadow | `color`, `offset` `[x, y]`, `blur` 0 to 64 px | A shadow. |
 | `blur` | 0 | 0 to 64 px | Blurs the text. |
 | `render` | `auto` | `auto`, `raster`, `sdf` | How it is drawn: `sdf` uses a distance field so the size can change without redrawing the letters; `raster` draws again at the size it has on screen. |
+| `hinting` | `none` | `none`, `auto` | Always written. `auto` fits the letters to the pixels, for sharp small text: the text is drawn at its `size` in pixels, its outlines are hinted up and down with the font's own instructions (or the automatic hinter for a font without them), each advance is cut to a whole pixel, and the text is centred on the boxes of its hinted letters. `none` draws the outlines as the font has them, as every text did before. `auto` needs the letters drawn at their size, so it is refused with `render: sdf` and with `render: auto` on a text with an outline, a shadow or a blur (use `render: raster` there). Asks for `text_hinting`. |
+| `letters` | `one_picture` | `one_picture`, `own_boxes` | Always written. `one_picture` draws the text as one picture, as every text did before. `own_boxes` gives each letter its own box of whole pixels: a pixel of the screen is drawn only when its centre is inside a letter's box, so a text shown smaller or larger than its pixels stays crisp at the edges of its letters. Refused where `hinting: auto` is; under lighting the text is one picture. Asks for `text_letter_boxes`. |
 
 `letter_spacing`, `outline`, `shadow` and `blur` can follow values. The text is drawn in the line
 box that its font declares (what rises above and what drops below the baseline, times
@@ -77,7 +80,7 @@ in English and German, time and date:
       },
       "blend": "normal", "cache": false, "depth_test": false, "effects": [], "fallback": [],
       "opacity": 1.0, "padding": 0, "parallax": [0, 0], "render": "auto", "solid": false,
-      "visible": true
+      "hinting": "none", "letters": "one_picture", "visible": true
     }
 ```
 
@@ -92,6 +95,7 @@ in English and German, time and date:
       },
       "align": "center", "blend": "normal", "cache": false, "depth_test": false, "effects": [],
       "fallback": [], "line_height": null, "opacity": 1.0, "padding": 0, "parallax": [0, 0],
-      "render": "auto", "solid": false, "valign": "center", "visible": true, "wrap": null
+      "render": "auto", "hinting": "none", "letters": "one_picture", "solid": false, "valign": "center",
+      "visible": true, "wrap": null
     }
 ```

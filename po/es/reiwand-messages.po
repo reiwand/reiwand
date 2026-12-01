@@ -6462,6 +6462,14 @@ msgid "sets how far each letter of a text moves the next"
 msgstr "fija cuánto avanza cada letra de un texto hasta la siguiente"
 
 #: crates/reiwand-format/src/scenery.rs
+msgid "fits the letters of a text to the pixels of the screen"
+msgstr "ajusta las letras de un texto a los píxeles de la pantalla"
+
+#: crates/reiwand-format/src/scenery.rs
+msgid "draws each letter of a text in its own box"
+msgstr "dibuja cada letra de un texto en su propia caja"
+
+#: crates/reiwand-format/src/scenery.rs
 msgid "maps its final colors, glow included, through the sRGB curve"
 msgstr "lleva sus colores finales, brillo incluido, por la curva sRGB"
 

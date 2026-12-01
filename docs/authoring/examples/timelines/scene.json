@@ -1458,6 +1458,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "shadow": {
         "blur": 30,
         "color": "#ff5fa0",
@@ -1526,6 +1528,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "shadow": {
         "blur": 16,
         "color": "#00e5ff",
@@ -1728,6 +1732,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 46,
       "solid": false,
       "text": "Launch",
@@ -1771,6 +1777,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "shadow": {
         "blur": 18,
         "color": "#ff2f7a",
@@ -2050,6 +2058,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 40,
       "solid": false,
       "text": "New track",

@@ -551,6 +551,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 34,
       "solid": false,
       "text": "color_lut",
@@ -640,6 +642,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 34,
       "solid": false,
       "text": "tint",
@@ -771,6 +775,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 34,
       "solid": false,
       "text": "posterize",
@@ -902,6 +908,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 34,
       "solid": false,
       "text": "local_contrast",
@@ -1033,6 +1041,8 @@
         0
       ],
       "render": "auto",
+      "hinting": "none",
+      "letters": "one_picture",
       "size": 34,
       "solid": false,
       "text": "edges",

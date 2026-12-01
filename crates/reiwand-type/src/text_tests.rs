@@ -46,3 +46,30 @@ fn without_whole_advances_the_pen_follows_the_font_as_before() {
     assert!(got.iter().zip(&want).all(|(g, w)| (g - w).abs() < 1e-2), "{got:?} {want:?}");
     assert!(got.iter().any(|g| (g - g.round()).abs() > 0.01), "exact advances came out whole: {got:?}");
 }
+
+fn unhinted() -> Vec<u8> {
+    let mut font = FONT.to_vec();
+    let at = font.windows(4).position(|w| w == b"prep").unwrap();
+    font[at..at + 4].copy_from_slice(b"prex");
+    font
+}
+
+fn blurred_rows(text: &str, px: f32, hinted: bool) -> usize {
+    let fonts = [FontArc::try_from_vec(unhinted()).unwrap()];
+    let layout = Layout { hinted, ..Layout::default() };
+    let image = crate::raster(&fonts, text, px, reiwand_scene::Align::Left, 1.0, &layout).unwrap();
+    let ink = |y| (0..image.width()).map(|x| u32::from(image.get_pixel(x, y).0[3])).sum::<u32>();
+    let rows: Vec<u32> = (0..image.height()).map(ink).collect();
+    let top = rows.iter().copied().max().unwrap_or(0);
+    rows.iter().filter(|r| **r * 100 > top * 15 && **r * 100 < top * 85).count()
+}
+
+#[test]
+fn a_font_without_instructions_of_its_own_is_hinted_so_its_small_bars_sit_on_whole_rows() {
+    let mut blurred = 0;
+    for px in 8..=21 {
+        assert_eq!(blurred_rows("= = =", px as f32, true), 0, "{px} px: hinted bars spread over rows");
+        blurred += blurred_rows("= = =", px as f32, false);
+    }
+    assert!(blurred >= 8, "plain bars were already on whole rows: {blurred}");
+}
