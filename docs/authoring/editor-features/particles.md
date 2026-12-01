@@ -60,7 +60,7 @@ size, part of the particles, speed, life, time pace, brightness and tint, each w
 system's) and the control points that are dragged on the canvas become that layer's alone. From the
 terminal, `reiwand-ctl scene act DIR particles` adds `emitter N` with `--burst`, `--every`, `--on`,
 `--periodic`, `--duration`, `--delay`, `--follow`, `--audio-gate` and `--inherit`,
-`window N A,B,C,D|none`, `rename NEW`, `start --hsv|--palette|--gradient`, `render --cycles --order`,
+`window N A,B,C,D|none`, `rename NEW`, `start --hsv|--palette|--gradient`, `render --cycles --order --blend`,
 `settings --lock`, `force turbulence --time-scale --mask` and the forces `noise`, `cap`, `torque`,
 `spin-drag`, `vortex`, `orbit` and `slow-near`. The `start` ranges accept `MIN,MAX,CURVE`, with
 `prop:ID` at one end to link it to a setting and `_` to leave it as it is; without a curve the

@@ -8,6 +8,7 @@ On this page: `render`, instances and how many fit.
 |-------|--------------|
 | `texture` | An image asset, which is split into frames with the `atlas` or the `rects` of the asset. Without it, soft discs. |
 | `frames` | `time` (at `fps`, 12 by default), `life` or `random`. |
+| `blend` | How the system is laid on the picture, always written: `layer` (the blend of the layer that draws it, what every system did before schema 3), or `normal`, `add`, `multiply`, `screen` or `exclusion` for this system alone. The children of a flock are drawn after their parent, each with its own `blend`: a `normal` smoke can give birth to sparks drawn `add`. The blends that read the picture below (`overlay`, `difference`…) are refused here, and so is a system that refracts and does not write `layer`. |
 | `mix` | Blends a frame with the next. |
 | `cycles` | How many times the frames repeat over the life (1 to 64, with `frames: life`). |
 | `size_over_life` | List of `[t, value]` (up to 64): multiplies the size. | In the particles panel, "Along the life of a particle" gives a curve to drag the points and, for color, a gradient bar.

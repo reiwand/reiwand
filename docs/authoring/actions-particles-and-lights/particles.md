@@ -451,11 +451,13 @@ Adjusts how the particles are drawn. Only what you name changes.
 | `brightness` | number | Brightness, from 0 to 16. |
 | `cycles` | integer | How many times the frames repeat in one life (from 1 to 64); only valid with `frames` set to `life`. `0` removes it. |
 | `order` | text | Which particles are drawn on top: `newest`, `oldest`, `largest`, `smallest` or `lowest`; `none` removes it. |
+| `blend` | text | How this system is laid on the picture: `layer` (the blend of its layer), `normal`, `add`, `multiply`, `screen` or `exclusion`. It is always written, so `none` is refused; a system that refracts must keep `layer`. |
 
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
 reiwand-ctl scene act my-scene particles '{"render":{"system":"sparks","stretch":{"mode":"add","depth":"flat","time":0.05,"min":0,"max":60},"frames":"life","fps":12,"mix":true,"brightness":2,"cycles":2,"order":"newest"}}'
 reiwand-ctl scene act my-scene particles '{"render":{"system":"sparks","stretch":"none","frames":"none","cycles":0,"order":"none"}}'
+reiwand-ctl scene act my-scene particles '{"render":{"system":"sparks","blend":"add"}}'
 ```
 
 #### variant `over`

@@ -52,9 +52,10 @@ On this page: walls, ropes and trails, the look, drawing order, child systems an
 
 **Steps**
 
-1. In **On top**, choose which particles are drawn on top: **In no set order**, **The newest**, **The oldest**, **The largest**, **The smallest** or **The lowest**.
-2. Set the number of times a texture's frames repeat in a life (0 is only once).
-3. In the checkbox list, uncheck the values the layers must not change; they stay locked.
+1. In **Blended with the picture**, choose **Like its layer** or **Normal**, **Additive**, **Multiply**, **Screen** or **Exclusion**: how this system is laid on the picture. A child can be additive while its parent is not.
+2. In **On top**, choose which particles are drawn on top: **In no set order**, **The newest**, **The oldest**, **The largest**, **The smallest** or **The lowest**.
+3. Set the number of times a texture's frames repeat in a life (0 is only once).
+4. In the checkbox list, uncheck the values the layers must not change; they stay locked.
 
 **In the terminal.** The `particles` action, keys `render` and `settings` (with `lock`). See [actions](../actions.md).
 

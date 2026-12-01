@@ -110,7 +110,10 @@ The newer fields behave as follows.
   by `angle`; `scale` also scales their sizes. `probability` is drawn once per particle and `max`
   limits the children born in a step; at most 1024 births and 1024 deaths of a system start children
   in a step. `points_from` takes the control points of the parent. A child that is born from its
-  parent (`spawn`, `death` or `follow`) cannot start particles from a `layer`.
+  parent (`spawn`, `death` or `follow`) cannot start particles from a `layer`. The systems of a flock are drawn
+  in order, the root first and then its children, and each one with its own `render.blend` (`layer` is the blend
+  of the layer that draws the flock): a smoke drawn `normal` can have sparks drawn `add`. Nothing is re-sorted
+  and a scene that writes `layer` everywhere draws as it did before schema 3.
 - **Children in depth.** A child of a system with `perspective` that has `perspective` of its own is
   born at the depth of its parent plus its own `init.depth`, and a `follow` child moves in depth
   with its parent; with `velocity` in `inherit` it also adds the speed in depth of its parent to its

@@ -63,6 +63,7 @@ overwrites nothing:
 | Daemon: library | «the database was made by another version of the program (schema N) and is not read; it was left untouched» |
 | Repository records | «the stored repositories in FOLDER were made by another version, which this version does not read; nothing was changed» |
 | Any reader of scenes, packages and edits | «"FIELD" is missing. Reiwand does not fill in values: write it.» |
+| Scene reader (editor, `scene` commands, daemon) | «reiwand.scene/2 is no longer read: this version reads only reiwand.scene/3, so the scene has to be made again in that format». The author adds `"blend": "layer"` to the `render` of each particle system, changes `schema` to `reiwand.scene/3`, and builds and signs the package again |
 | Package reader (`pack build`, library) | «… is no longer read: this version reads only reiwand.wpak/3, so the package has to be made again in that format and signed again» |
 | Exported file (terminal and app) | «the file has format N, from an older version, and this program reads only format M; export it again with this version» |
 | Server | see `server.md`, "Data from another version" ([the server](../server.md)) |

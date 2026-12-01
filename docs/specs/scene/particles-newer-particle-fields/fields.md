@@ -48,6 +48,7 @@ On this page: every newer field with its meaning and feature.
 | Field | Meaning | Feature |
 |-------|---------|---------|
 | render `stretch` `anchor` | `"tip"` (the front of the stroke stays on the particle and the trail runs back along the motion, what a stretch without `anchor` does) or `"centre"` (the stroked quad is centred on the particle: half of the stroke ahead of it and half behind, the length as given by `mode`); a `segment` stroke is always centred; may be absent | `stretch_anchor` |
+| render `blend` | `layer`, `normal`, `add`, `multiply`, `screen` or `exclusion`, always written: the blend of this system inside its flock (`layer` is the blend of the layer, as before); in order, root first and children after, the draw of each system uses its own mode; a system that refracts must write `layer`; other blends are refused with the path of the field | schema `reiwand.scene/3` |
 | render `order` | `newest`, `oldest`, `largest`, `smallest` or `lowest`: the particles drawn on top; others are drawn in no set order | `particles2` |
 | render `rope`, `trail` | `{ "subdivide" (0 to 7), "width", "uv_scale", "uv_scroll", "smooth" }` joins particles in birth order; trails of up to 64 steps with `segments`, `subdivide`, `uv_scale`, `uv_scroll` and `textured` | `particle_ropes` |
 | render `cutout`, `orient`, `angle` | `[start, end, opacity]` remaps the alpha of the texture; `screen`, `velocity` or `fixed` with `angle` | `particle_looks` |
