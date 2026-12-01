@@ -3,7 +3,7 @@ use bytemuck::{Pod, Zeroable};
 
 pub const PARTICLE_EVENTS: u32 = 1024;
 pub const MAX_HATCH: u32 = 1000;
-pub const EVENT: usize = 17;
+pub const EVENT: usize = 18;
 
 #[repr(C)]
 #[derive(Debug, Clone, Copy, PartialEq, Pod, Zeroable)]
@@ -34,6 +34,7 @@ pub struct Sim {
     pub rope: [u32; 4],
     pub flock: [u32; 4],
     pub boids: [[f32; 4]; 2],
+    pub exact: [u32; 4],
 }
 
 impl Default for Sim {
@@ -89,6 +90,8 @@ impl Sim {
             b.hatch[1] = [c.scale, stay, focal, near];
         }
         for (e, em) in s.emitters.iter().take(MAX_EMITTERS2).enumerate() {
+            let constant = matches!(em.rate, crate::value::Value::Fixed(_)) && !em.audio_gate;
+            b.exact[0] |= u32::from(constant) << e;
             let (kind, a, x) = match &em.shape {
                 EmitShape::Point([x, y]) => (0, [*x, *y, 0.0, 0.0], [0.0; 4]),
                 EmitShape::Box(a) => {

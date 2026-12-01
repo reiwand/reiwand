@@ -19,6 +19,7 @@ pub struct Event {
     pub alive: u32,
     pub depth: f32,
     pub vz: f32,
+    pub age: f32,
 }
 
 impl Event {
@@ -26,7 +27,7 @@ impl Event {
         let (pos, vel, color, size, rot, id, [depth, vz]) =
             (p.pos, p.vel, p.color, p.size, p.rot, p.id, p.depth);
         let (slot, alive) = (slot as u32, u32::from(p.age < p.life));
-        Event { pos, vel, color, size, rot, id, slot, prev, alive, depth, vz }
+        Event { pos, vel, color, size, rot, id, slot, prev, alive, depth, vz, age: p.age }
     }
 }
 
@@ -57,7 +58,7 @@ fn hatch(c: &mut Cloud, s: &Sim, ev: &Event, points: &[[f32; 2]]) {
     let mut j = 0u32;
     for e in 0..(s.counts[1] as usize).clamp(1, 8) {
         let n = match s.mode[0] {
-            3 => (s.rates[e] * s.clock[0] + rand(seed, ev.id ^ pcg(s.ids[2]), KEY + 32 + e as u32)) as u32,
+            3 => followers(s, e, ev, seed),
             _ => s.births[e] - if e == 0 { 0 } else { s.births[e - 1] },
         };
         for _ in 0..n.min(MAX_HATCH) {
@@ -70,4 +71,19 @@ fn hatch(c: &mut Cloud, s: &Sim, ev: &Event, points: &[[f32; 2]]) {
             j += 1;
         }
     }
+}
+
+const SLACK: f32 = 1e-3;
+
+fn followers(s: &Sim, e: usize, ev: &Event, seed: u32) -> u32 {
+    let (rate, dt) = (s.rates[e], s.clock[0]);
+    let before = (ev.age - dt).max(0.0);
+    let steady = if s.exact[0] >> e & 1 == 1 {
+        let owed = (rate * ev.age + SLACK).floor() - (rate * before + SLACK).floor();
+        (owed.max(0.0) as u32).min((rate * dt + SLACK).ceil() as u32)
+    } else {
+        (rate * dt + rand(seed, ev.id ^ pcg(s.ids[2]), KEY + 32 + e as u32)) as u32
+    };
+    let first = if e == 0 { 0 } else { s.births[e - 1] };
+    steady + if ev.age - dt < dt * 0.5 { s.births[e] - first } else { 0 }
 }

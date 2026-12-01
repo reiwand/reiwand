@@ -9,7 +9,10 @@ the center when the pointer leaves.
 "probability", "max", "offset", "angle", "scale", "points_from", "inherit", "follow_inherit" }`.
 `on` is `static` (born around the origin of the parent), `spawn` or `death` (a burst where each
 particle of the parent is born or dies) or `follow` (born at their own rate on each live particle
-and go with it). `inherit` copies `color`, `size`, `alpha` or `velocity`. They can nest two levels
+and go with it: with a `rate` that is a plain number the first one is born 1/`rate` seconds after the
+particle and the rest at that pace, on the same frames with any seed; a `rate` that follows a value
+or the sound is drawn step by step as before; a burst of the child's emitter fires when the particle
+is born). `inherit` copies `color`, `size`, `alpha` or `velocity`. They can nest two levels
 and never loop back to themselves.
 
 With `perspective`, each particle keeps a depth `z` and is drawn smaller the farther away it is.

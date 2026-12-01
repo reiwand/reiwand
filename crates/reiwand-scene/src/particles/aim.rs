@@ -65,7 +65,7 @@ impl Swarm {
             }
         }
         if hatched {
-            if counts.iter().all(|c| *c == 0) {
+            if sim.mode[0] != 3 && counts.iter().all(|c| *c == 0) {
                 counts[0] = 1;
             }
             let mut total = 0u32;

@@ -17,6 +17,20 @@ fn take(p: Particle) {
     }
 }
 
+fn followers(ev: Event, e: u32, immediate: u32) -> u32 {
+    let rate = sim.rates[e / 4u][e % 4u];
+    let dt = sim.clock.x;
+    var steady: u32;
+    if ((sim.exact.x >> e) & 1u) != 0u {
+        let before = max(ev.age - dt, 0.0);
+        let owed = floor(rate * ev.age + 0.001) - floor(rate * before + 0.001);
+        steady = min(u32(max(owed, 0.0)), u32(ceil(rate * dt + 0.001)));
+    } else {
+        steady = u32(rate * dt + rand(ev.id ^ pcg(sim.ids.z), KEY + 32u + e));
+    }
+    return steady + select(0u, immediate, ev.age - dt < dt * 0.5);
+}
+
 fn hatch(ev: Event) {
     if rand(ev.id, KEY + 16u + u32(sim.hatch[0].y)) >= sim.hatch[0].x {
         return;
@@ -26,8 +40,7 @@ fn hatch(ev: Event) {
     for (var e = 0u; e < n; e++) {
         var count = births(e) - select(0u, births(max(e, 1u) - 1u), e > 0u);
         if sim.mode.x == 3u {
-            let r = rand(ev.id ^ pcg(sim.ids.z), KEY + 32u + e);
-            count = u32(sim.rates[e / 4u][e % 4u] * sim.clock.x + r);
+            count = followers(ev, e, count);
         }
         for (var b = 0u; b < min(count, MAX_HATCH); b++) {
             if atomicLoad(&state.head[0]) <= i32(sim.counts.x - sim.ids.w) {

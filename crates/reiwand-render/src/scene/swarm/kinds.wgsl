@@ -25,6 +25,7 @@ struct Sim {
     rope: vec4<u32>,
     flock: vec4<u32>,
     boids: array<vec4<f32>, 2>,
+    exact: vec4<u32>,
 };
 
 struct Particle {
@@ -56,6 +57,7 @@ struct Event {
     alive: u32,
     depth: f32,
     vz: f32,
+    age: f32,
 };
 
 const TAU: f32 = 6.2831853;

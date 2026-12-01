@@ -106,7 +106,17 @@ The newer fields behave as follows.
   `death` children start the one-time bursts of their emitters (one particle when they have none, at
   most 1000) where each particle is born or dies, in the same step, and `follow` children are born
   `rate` times a second at each living particle, ride along with it unless their system is `world`,
-  and die with it. Shapes of children are placed around the particle, moved by `offset` and turned
+  and die with it. The births of a `follow` child are counted on the age of the particle it follows:
+  when the `rate` of its emitter is a plain number and the emitter has no `audio_gate`, the births of
+  each step are `floor(rate·age) − floor(rate·age one step before)` (the age counted in seconds from
+  the step after the particle is born, with 1/1000 of a birth of slack against rounding), at most
+  `ceil(rate·step)` in a step, so the first child is born `1/rate` seconds after its particle and
+  the frames do not depend on any seed. When the `rate` follows a value or the sound, or the emitter
+  is gated by the sound, each step draws as before: `floor(rate·step + r)` with `r` from 0 to 1
+  drawn from the seeds, the same average with the frames of each birth drawn. The immediate bursts
+  of the emitter of a `follow` child (the ones without `at`, `every` or `on`) fire once, in the first
+  step of the particle it follows, as those of a `spawn` child do (a `follow` child with no bursts
+  starts none there); the other bursts do not act on children. Shapes of children are placed around the particle, moved by `offset` and turned
   by `angle`; `scale` also scales their sizes. `probability` is drawn once per particle and `max`
   limits the children born in a step; at most 1024 births and 1024 deaths of a system start children
   in a step. `points_from` takes the control points of the parent. A child that is born from its
