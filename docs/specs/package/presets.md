@@ -60,7 +60,7 @@ at most 1024 pixels a side and 1 MiB. Without `ext.parts`, every top-level layer
 script and effect is a part. Fragment of a scene (the other fields are written as in `scene.md`):
 
 ```json
-{ "schema": "reiwand.scene/2", "canvas": { "size": [1920, 1080] },
+{ "schema": "reiwand.scene/3", "canvas": { "size": [1920, 1080] },
   "assets": { "flake": { "path": "assets/flake.png" } },
   "layers": [{ "blend_space": "canvas", "id": "snow", "type": "particles", "system": "snow" }],
   "particles": { "snow": { "capacity": 2000, "emitters": [{ "shape": "edge", "rate": 120 }] } },

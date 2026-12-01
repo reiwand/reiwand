@@ -17,7 +17,7 @@ fn assets_packages_are_listed_apart_from_wallpapers() {
         "kind": "assets", "entry": "assets.json", "title": "Parts", "license": "CC0-1.0",
         "origin": { "kind": "original" }, "content": { "rating": "general" }, "photosensitive": false,
         "requires": { "features": ["assets"] } });
-    let scene = json!({ "schema": "reiwand.scene/2", "canvas": { "size": [64, 64] },
+    let scene = json!({ "schema": "reiwand.scene/3", "canvas": { "size": [64, 64] },
         "layers": [{ "blend_space": "canvas", "id": "glow", "type": "solid", "color": "#ffcc00" }] });
     fs::write(source.join("manifest.json"), reiwand_fill::manifests::whole(&manifest.to_string())).unwrap();
     fs::write(source.join("assets.json"), reiwand_fill::whole(&scene.to_string())).unwrap();

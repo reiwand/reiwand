@@ -1753,7 +1753,7 @@
       "type": "mesh"
     }
   },
-  "schema": "reiwand.scene/2",
+  "schema": "reiwand.scene/3",
   "scripts": [
     {
       "events": [

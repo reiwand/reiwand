@@ -3,7 +3,7 @@ mod common;
 use reiwand_format::{Kind, Limits, build, open};
 use std::fs;
 
-const SCENE: &str = r#"{"schema": "reiwand.scene/2", "canvas": {"size": [64, 32]},
+const SCENE: &str = r#"{"schema": "reiwand.scene/3", "canvas": {"size": [64, 32]},
     "assets": {"f": {"path": "assets/big.ttf"}},
     "layers": [{ "blend_space": "canvas", "id": "t", "type": "text", "text": "Hi", "font": "f", "size": 16}]}"#;
 

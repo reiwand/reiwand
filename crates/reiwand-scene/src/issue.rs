@@ -4,6 +4,7 @@ use reiwand_core::message::{Message, said};
 #[derive(Debug, Clone, PartialEq)]
 pub enum Issue {
     Schema(String),
+    Older(String),
     Range { path: String, value: f32, min: f32, max: f32 },
     TooMany { path: String, count: usize, max: usize },
     Empty(String),
@@ -48,6 +49,11 @@ impl Issue {
             Issue::Schema(s) => {
                 said("scene.schema", "unsupported schema \"%1\", expected \"%2\"", &[s, &SCHEMA])
             }
+            Issue::Older(s) => said(
+                "scene.older",
+                "%1 is no longer read: this version reads only %2, so the scene has to be made again in that format",
+                &[s, &SCHEMA],
+            ),
             Issue::Range { path, value, min, max } => {
                 said("scene.range", "%1 is %2, expected %3..=%4", &[path, value, min, max])
             }

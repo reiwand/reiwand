@@ -126,6 +126,7 @@ impl Scene {
         let value: Json = serde_json::from_str(text.trim_start_matches('\u{feff}'))?;
         match value.get("schema").and_then(Json::as_str) {
             Some(SCHEMA) | None => {}
+            Some(other) if older(other) => return Err(SceneError::Invalid(Issue::Older(other.to_owned()))),
             Some(other) => return Err(SceneError::Invalid(Issue::Schema(other.to_owned()))),
         }
         Ok(reiwand_core::explicit::read("scene.json", &value)?)
@@ -180,4 +181,9 @@ impl Scene {
         let effects = effects.chain(ways.flat_map(|p| [p.descriptor.as_str(), p.wgsl.as_str()]));
         assets.chain(self.scripts.iter().map(|s| s.path.as_str())).chain(effects).collect()
     }
+}
+
+fn older(schema: &str) -> bool {
+    let number = |s: &str| s.strip_prefix("reiwand.scene/")?.parse::<u32>().ok();
+    number(schema).zip(number(SCHEMA)).is_some_and(|(found, current)| found < current)
 }
