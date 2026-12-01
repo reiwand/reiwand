@@ -58,8 +58,7 @@ FocusScope {
 
     function caption(p) {
         const parts = [p.count === 1 ? App.tr("1 wallpaper") : App.tr("%1 wallpapers", p.count), every(p.rules.interval)];
-        if (p.outputs.length === 0)
-            parts.push(App.tr("stopped"));
+        parts.push(p.outputs.length === 0 ? App.tr("stopped") : App.tr("rotating"));
         return parts.join(" · ");
     }
 
@@ -113,15 +112,17 @@ FocusScope {
         focus: !shelf.empty
         label: App.tr("Your lists")
         model: shelf.entries
-        onActivated: shelf.entry && shelf.page.start(shelf.entry)
+        onActivated: shelf.entry && shelf.page.act(shelf.entry)
         actions: Row {
             spacing: Look.e3
 
             QQC2.Button {
+                readonly property bool runs: shelf.page.runs(shelf.entry)
+
                 highlighted: !shelf.page.creator.opened
-                icon.name: "play-fill"
-                text: App.outputs.length > 1 ? App.tr("Start on %1", App.screen(shelf.page.target)) : App.trc("playlists", "Start")
-                onClicked: shelf.page.start(shelf.entry)
+                icon.name: runs ? "stop" : "play-fill"
+                text: runs ? App.tr("Pause the list") : App.outputs.length > 1 ? App.tr("Start on %1", App.screen(shelf.page.target)) : App.trc("playlists", "Start")
+                onClicked: shelf.page.act(shelf.entry)
             }
 
             PiecesKey {

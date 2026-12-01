@@ -119,11 +119,23 @@ QtObject {
     }
 
     function shelf() {
-        const main = CheckKit.find(page.shelf, item => item.text === (App.outputs.length > 1 ? App.tr("Start on %1", App.screen(page.target)) : App.trc("playlists", "Start")));
+        const target = page.target;
+        const index = page.shown.findIndex(p => (p.outputs ?? []).length > 0);
+        const idle = page.shown.findIndex(p => (p.outputs ?? []).length === 0);
+        const main = CheckKit.find(page.shelf, item => item.runs !== undefined);
+        page.shelf.covers.currentIndex = index;
+        page.target = page.shown[index].outputs[0];
+        const running = [main.text, main.icon.name, page.shelf.caption(page.shown[index]).includes(App.tr("rotating"))];
+        page.shelf.covers.currentIndex = idle;
+        const stopped = main.text;
         page.creator.open();
         const quiet = main.highlighted;
         page.creator.close();
         const back = main.highlighted;
+        page.shelf.covers.currentIndex = 0;
+        page.target = target;
+        must(running.join() === [App.tr("Pause the list"), "stop", "true"].join(), "a list that rotates offers Start on the shelf: " + running.join());
+        must(stopped !== App.tr("Pause the list"), "a stopped list offers to pause");
         must(!quiet && back, "with New playlist open the shelf keeps its accented Start: " + [quiet, back].join());
     }
 

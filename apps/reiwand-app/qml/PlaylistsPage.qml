@@ -61,6 +61,21 @@ Kirigami.Page {
         App.act("Start", [p.uid, output], "Playlists1");
     }
 
+    function runs(p) {
+        const on = p ? p.outputs ?? [] : [];
+        return App.outputs.length > 1 ? on.includes(target) : on.length > 0;
+    }
+
+    function pause(p) {
+        const outputs = App.outputs.length > 1 ? [target] : p.outputs ?? [];
+        outputs.forEach(output => App.act("Stop", [output], "Playlists1"));
+        applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped.", p.name), "long", App.tr("Resume"), () => outputs.forEach(output => App.act("Start", [p.uid, App.outputs.length > 1 ? output : ""], "Playlists1")));
+    }
+
+    function act(p) {
+        runs(p) ? pause(p) : start(p);
+    }
+
     function remove(p, done, failed) {
         const back = removal.restore;
         removal.take(p, uids => {

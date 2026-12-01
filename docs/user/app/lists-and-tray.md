@@ -10,8 +10,8 @@ What it is for: groups of wallpapers that take turns.
 The screen has the "All" and "Running" filter, "New list…" and a shelf of covers with four
 thumbnails.
 
-The card says how many wallpapers it has, how often it changes and whether it is stopped, with
-"Start" and "Edit ›".
+The card says how many wallpapers it has, how often it changes and whether it is stopped or
+rotating, with "Start" (or "Pause the list" for a list that is already rotating) and "Edit ›".
 
 ### Edit
 
