@@ -19,7 +19,9 @@ ColumnLayout {
                 }, args), gesture);
     }
 
-    SceneRowFit {
+    ColumnLayout {
+        Layout.fillWidth: true
+
         QQC2.Label {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
@@ -27,6 +29,7 @@ ColumnLayout {
         }
 
         QQC2.Button {
+            Layout.fillWidth: true
             objectName: "birthsWrite"
             enabled: births.point
             text: births.table ? App.tr("Change the births…") : App.tr("Write the births…")
@@ -34,6 +37,7 @@ ColumnLayout {
         }
 
         QQC2.Button {
+            Layout.fillWidth: true
             visible: !births.table
             enabled: births.point
             text: App.tr("Births from a table…")
@@ -41,6 +45,7 @@ ColumnLayout {
         }
 
         QQC2.Button {
+            Layout.fillWidth: true
             visible: births.table !== null
             text: App.tr("Let Reiwand draw them")
             onClicked: births.edit({})

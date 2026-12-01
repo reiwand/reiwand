@@ -113,6 +113,10 @@ ColumnLayout {
             QQC2.ToolTip.text: App.tr("Below 1 picks values near the top end more often, above 1 near the bottom end")
             QQC2.ToolTip.visible: hovered
         }
+    }
+
+    ColumnLayout {
+        Layout.fillWidth: true
 
         Repeater {
             model: [0, 1]
@@ -120,6 +124,7 @@ ColumnLayout {
             delegate: QQC2.ComboBox {
                 required property int modelData
 
+                Layout.fillWidth: true
                 model: [modelData === 0 ? App.tr("Low end set here") : App.tr("High end set here")].concat(spread.settings.map(id => App.tr("Follows %1", id)))
                 currentIndex: spread.plain(spread.ends[modelData]) ? 0 : 1 + spread.settings.indexOf(spread.ends[modelData]?.prop ?? "")
                 onActivated: index => {
