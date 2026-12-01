@@ -9,7 +9,11 @@ holds. Keep them apart in hand-written scenes too. A layer may set `transform` (
 relative to that point of the visible part of the canvas), `opacity`, `visible`, `blend`, `mask`,
 `effects` (at most 16), `parallax` (moves the layer with the pointer), `solid` and `cache`.
 Layers without `anchor` are centered on the canvas and `origin` is a fraction of the
-layer's own box (prefilled `[0.5, 0.5]`, or the anchor point).
+layer's own box (prefilled `[0.5, 0.5]`, or the anchor point). `rotation`, `skew` and `scale` turn
+the layer around that point, and a negative `scale` mirrors it there. The box of a `particles`
+layer is the canvas, with the system's `[0, 0]` at its top-left corner, so a mirrored system draws
+on the other side of its `origin` and may fall outside the canvas; it is drawn all the same, and
+`"origin": [0, 0]` mirrors it around the system's `[0, 0]`.
 
 | `type` | Fields |
 |--------|--------|

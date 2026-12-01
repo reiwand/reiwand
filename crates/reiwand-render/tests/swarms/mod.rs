@@ -19,6 +19,7 @@ mod families;
 mod fields;
 mod looks;
 mod minified;
+mod mirrored;
 mod nearplane;
 mod noised;
 mod phased;

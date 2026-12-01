@@ -126,6 +126,16 @@ can draw the same system: the system moves only once per frame and shares its bu
 Positions are canvas pixels; the `transform` of the layer moves, rotates and scales the whole
 system around the center of the canvas.
 
+A negative `scale` mirrors the system around the same point, the layer's `origin`: the box of a
+`particles` layer is the canvas, with the system's `[0, 0]` at its top-left corner, so by default
+it turns around the middle of the canvas. A system drawn far from that point lands as far on the
+other side, and can leave the canvas. For example, a layer moved by `"position": [1920, 1080]` on
+a 1920×1080 canvas draws the system's `[0, 0]` in the middle of the canvas, but turns around the
+corner `[1920, 1080]`; with `"scale": [1, -1]` a particle 300 px above the middle lands 840 px
+below the canvas and nothing shows. To mirror around the system's `[0, 0]` instead, write
+`"origin": [0, 0]` and put that point with `position`, as `"position": [960, 540]`. To read only
+the noise of a `noise_field` upwards, without mirroring the particles, use its `sample_y`.
+
 The `particles` layer:
 
 > In these tables, *Prefill* is the value the editor and the templates write for you. The file still has to contain every field: the loader refuses a missing one and never fills it in (see `../specs/explicit-values.md`).
