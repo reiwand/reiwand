@@ -10,6 +10,8 @@ Column {
     property string action: ""
     property var callback: null
     property var waiting: []
+    property Item origin: null
+    property bool visited: false
     property string dismissed: ""
     property bool told: false
     readonly property string banner: App.backend.banner
@@ -23,6 +25,7 @@ Column {
     readonly property alias refused: refused
     readonly property bool undoable: passive.visible && action === App.tr("Undo") && callback !== null
     readonly property alias undoKey: undoKey
+    readonly property alias tabKey: tabKey
 
     function show(message, timeout, actionText, onAction) {
         const notice = message !== null && typeof message === "object" ? message : {
@@ -32,6 +35,7 @@ Column {
             waiting = waiting.concat([[notice, timeout, actionText, onAction]]);
             return;
         }
+        visited = false;
         text = notice.text ?? "";
         tone = notice.tone ?? "";
         action = actionText ?? notice.action ?? "";
@@ -42,6 +46,7 @@ Column {
 
     function hide() {
         later.stop();
+        origin = null;
         text = "";
         callback = null;
         const next = waiting[0];
@@ -55,6 +60,19 @@ Column {
         hide();
         if (run)
             run();
+    }
+
+    function reach() {
+        origin = Window.activeFocusItem;
+        visited = true;
+        passive.actionButton.forceActiveFocus(Qt.TabFocusReason);
+    }
+
+    function leave(forward) {
+        const from = origin;
+        origin = null;
+        if (from)
+            (forward ? from.nextItemInFocusChain(true) : from).forceActiveFocus(forward ? Qt.TabFocusReason : Qt.BacktabFocusReason);
     }
 
     function clear() {
@@ -75,6 +93,15 @@ Column {
         context: Qt.WindowShortcut
         enabled: notices.undoable && notices.host.kind !== "work"
         onActivated: notices.act()
+    }
+
+    Shortcut {
+        id: tabKey
+
+        sequence: "Tab"
+        context: Qt.WindowShortcut
+        enabled: undoKey.enabled && !notices.visited
+        onActivated: notices.reach()
     }
 
     Timer {
@@ -113,6 +140,8 @@ Column {
         tone: notices.tone
         action: notices.action
         onHeldChanged: held ? later.stop() : notices.text !== "" && later.restart()
+        hands: notices.origin !== null
+        onPassed: forward => notices.leave(forward)
         onActed: notices.act()
         onClosed: notices.hide()
     }
