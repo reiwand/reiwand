@@ -95,25 +95,36 @@ ColumnLayout {
                 }
             }
 
-            QQC2.CheckBox {
-                objectName: "waveShared"
+            RowLayout {
                 Layout.fillWidth: true
-                contentItem: QQC2.Label {
-                    text: parent.text
-                    wrapMode: Text.Wrap
-                    verticalAlignment: Text.AlignVCenter
-                    leftPadding: parent.indicator.width + parent.spacing
+
+                QQC2.CheckBox {
+                    id: shared
+                    objectName: "waveShared"
+                    Accessible.name: sharedWords.text
+                    checked: row.modelData.shared
+                    onToggled: swarm.patch(row.modelData, o => {
+                        if (checked)
+                            o.random = "shared";
+                        else {
+                            delete o.random;
+                            o.number = "force";
+                        }
+                    })
                 }
-                text: App.tr("One random number for speed, size and phase")
-                checked: row.modelData.shared
-                onToggled: swarm.patch(row.modelData, o => {
-                    if (checked)
-                        o.random = "shared";
-                    else {
-                        delete o.random;
-                        o.number = "force";
+
+                QQC2.Label {
+                    id: sharedWords
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                    text: App.tr("One random number for speed, size and phase")
+                    TapHandler {
+                        onTapped: {
+                            shared.toggle();
+                            shared.toggled();
+                        }
                     }
-                })
+                }
             }
 
             QQC2.Label {
