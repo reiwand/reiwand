@@ -6827,6 +6827,14 @@ msgid "removed %1 from the library with their copies"
 msgstr "se quitaron %1 de la biblioteca con sus copias"
 
 #: apps/reiwand-ctl/src/unreading.rs
+msgid "1 imported wallpaper that this version of Reiwand cannot read:"
+msgstr "1 fondo importado que esta versión de Reiwand no puede leer:"
+
+#: apps/reiwand-ctl/src/unreading.rs
+msgid "removed 1 from the library with its copy"
+msgstr "se quitó 1 de la biblioteca con su copia"
+
+#: apps/reiwand-ctl/src/unreading.rs
 msgid "add --yes to remove them without asking"
 msgstr "añade --yes para quitarlos sin preguntar"
 

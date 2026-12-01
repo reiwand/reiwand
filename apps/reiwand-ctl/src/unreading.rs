@@ -31,17 +31,25 @@ pub async fn rm(client: &Client, removal: Lib) -> Result<()> {
         println!("{}", tr(told("no imported wallpaper is left that this version of Reiwand cannot read")));
         return Ok(());
     }
-    eprintln!(
-        "{}",
-        fill(told("%1 imported wallpapers that this version of Reiwand cannot read:"), &[&found.len()])
-    );
+    let one = found.len() == 1;
+    let listed = match one {
+        true => tr(told("1 imported wallpaper that this version of Reiwand cannot read:")),
+        false => {
+            fill(told("%1 imported wallpapers that this version of Reiwand cannot read:"), &[&found.len()])
+        }
+    };
+    eprintln!("{listed}");
     found.iter().for_each(|(_, title)| eprintln!("  {title}"));
     if !yes {
         ask()?;
     }
     let uids: Vec<String> = found.into_iter().map(|(uid, _)| uid).collect();
     lib.remove(&strs(&uids), true).await?;
-    println!("{}", fill(told("removed %1 from the library with their copies"), &[&uids.len()]));
+    let removed = match one {
+        true => tr(told("removed 1 from the library with its copy")),
+        false => fill(told("removed %1 from the library with their copies"), &[&uids.len()]),
+    };
+    println!("{removed}");
     Ok(())
 }
 

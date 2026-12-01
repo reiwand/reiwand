@@ -15,6 +15,8 @@ Column {
 
     function said(entry) {
         const gone = entry.missing === true;
+        if (unread.lost)
+            return entry.kind === "scene" ? App.tr("This version of Reiwand cannot read this scene") : App.tr("This version of Reiwand cannot read this wallpaper");
         switch (entry.kind) {
         case "image":
             return gone ? App.tr("Could not open this picture: the file is missing") : App.tr("Could not open this picture: the file is damaged");

@@ -23440,13 +23440,21 @@ msgid "Add wallpapers from your library with “Add wallpapers…” below; they
 msgstr "Añade fondos de tu biblioteca con «Añadir fondos…», abajo; aparecen aquí en el orden que les des."
 
 #: apps/reiwand-app/qml/LibraryUnread.qml apps/reiwand-app/qml/LibraryMenuCheck.qml
-msgid "Remove all %1 that cannot be read…"
-msgstr "Quitar los %1 que no se pueden leer…"
+msgid "Remove all %1 this version of Reiwand cannot read…"
+msgstr "Quitar los %1 que esta versión de Reiwand no puede leer…"
 
 #: apps/reiwand-app/qml/LibraryUnread.qml apps/reiwand-app/qml/LibraryMenuCheck.qml
-msgid "Remove the %1 imported wallpapers that cannot be read?"
-msgstr "¿Quitar los %1 fondos importados que no se pueden leer?"
+msgid "Remove the %1 imported wallpapers this version of Reiwand cannot read?"
+msgstr "¿Quitar los %1 fondos importados que esta versión de Reiwand no puede leer?"
 
 #: apps/reiwand-app/qml/LibraryUnread.qml
-msgid "This version of Reiwand cannot read them. Their copies in the library are deleted; a newer version of one can be imported again."
-msgstr "Esta versión de Reiwand no puede leerlos. Se borran sus copias en la biblioteca; una versión más nueva de cualquiera se puede volver a importar."
+msgid "Their copies in the library are deleted; a newer version of one can be imported again."
+msgstr "Se borran sus copias en la biblioteca; una versión más nueva de cualquiera se puede volver a importar."
+
+#: apps/reiwand-app/qml/LibraryCard.qml
+msgid "This version of Reiwand cannot read this scene"
+msgstr "Esta versión de Reiwand no puede leer esta escena"
+
+#: apps/reiwand-app/qml/LibraryCard.qml
+msgid "This version of Reiwand cannot read this wallpaper"
+msgstr "Esta versión de Reiwand no puede leer este fondo"

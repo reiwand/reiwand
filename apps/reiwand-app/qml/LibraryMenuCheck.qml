@@ -64,12 +64,28 @@ QtObject {
         const card = Qt.createComponent("LibraryCard.qml").createObject(page, {
             "page": made("scene", "cut short")
         });
+        const damaged = card.said(card.entry);
+        card.unread.lost = true;
+        card.unread.mine = true;
         card.unread.total = 3;
-        const found = [card.unread.visible, card.unread.text, card.unread.confirm.title];
-        card.unread.total = 0;
+        const found = [card.said(card.entry), card.unread.visible, card.unread.text, card.unread.confirm.title];
+        card.unread.total = 1;
         found.push(card.unread.visible);
         card.destroy();
-        must(found.join("|") === ["true", App.tr("Remove all %1 that cannot be read…", 3), App.tr("Remove the %1 imported wallpapers that cannot be read?", 3), "false"].join("|"), "a damaged wallpaper does not offer to remove all that cannot be read: " + found.join("|"));
+        must(damaged === App.tr("Could not open this scene: the file is damaged"), "a damaged scene does not say so: " + damaged);
+        must(found.join("|") === [App.tr("This version of Reiwand cannot read this scene"), "true", App.tr("Remove all %1 this version of Reiwand cannot read…", 3), App.tr("Remove the %1 imported wallpapers this version of Reiwand cannot read?", 3), "false"].join("|"), "a scene this version cannot read does not say so, does not offer to remove all of them, or offers it for one alone: " + found.join("|"));
+        const gone = made("scene", "");
+        gone.entry.missing = true;
+        const others = [gone, made("image", "cut short")].map(fake => {
+            const other = Qt.createComponent("LibraryCard.qml").createObject(page, {
+                "page": fake
+            });
+            other.unread.total = 3;
+            const shown = other.unread.visible;
+            other.destroy();
+            return shown;
+        });
+        must(!others.some(shown => shown), "a wallpaper with a missing file or another fault offers to remove all that cannot be read: " + others.join("|"));
     }
 
     function exercise() {
