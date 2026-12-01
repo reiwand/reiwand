@@ -13,12 +13,16 @@ SmallPanel {
     readonly property alias chips: box.chips
 
     function add() {
+        opener = sources.opener;
         index = -1;
         query = "";
         open();
     }
 
-    function edit(at) {
+    function edit(at, button) {
+        if (!sources.list[at])
+            return;
+        opener = button ?? sources.opener;
         index = at;
         query = sources.list[at].value;
         open();
