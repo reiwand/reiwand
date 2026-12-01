@@ -20,6 +20,7 @@ mod looks;
 mod minified;
 mod nearplane;
 mod noised;
+mod phased;
 mod pixels;
 mod ramps;
 mod repeat;

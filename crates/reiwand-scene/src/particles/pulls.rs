@@ -1,6 +1,8 @@
 use super::{Base, Collider, FULL_WINDOW, Falloff, Force, Operator, Surface, System, Wobble};
 use crate::validate::{Check, Issue};
 
+const MAX_WAVE_PHASE: f32 = 16.0;
+
 impl Check<'_> {
     pub(super) fn operator(&mut self, q: &str, o: &Operator, s: &System) {
         let w = o.window;
@@ -98,7 +100,9 @@ impl Check<'_> {
                 self.range(&format!("{p}/freq/0"), o.freq[0], 0.0, 60.0);
                 self.range(&format!("{p}/freq/1"), o.freq[1], o.freq[0], 60.0);
                 self.range(&format!("{p}/scale/1"), o.scale[1], o.scale[0], 1e5);
-                o.phase.iter().for_each(|v| self.range(&format!("{p}/phase"), *v, 0.0, 1.0));
+                o.phase
+                    .iter()
+                    .for_each(|v| self.range(&format!("{p}/phase"), *v, -MAX_WAVE_PHASE, MAX_WAVE_PHASE));
                 o.mask.iter().for_each(|v| self.range(&format!("{p}/mask"), *v, 0.0, 1.0));
             }
             Force::NoiseField(n) => {
