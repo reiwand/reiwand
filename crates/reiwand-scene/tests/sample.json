@@ -820,6 +820,7 @@
   "schema": "reiwand.scene/5",
   "scripts": [
     {
+      "applies": "next_frame",
       "events": [],
       "params": {},
       "path": "scripts/scene.js",

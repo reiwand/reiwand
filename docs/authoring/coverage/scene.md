@@ -290,6 +290,7 @@
 | `Scene.transition` | [own-transition](../examples/own-transition) |
 | `SceneListen.analysis` | [group-envelope](../examples/group-envelope) |
 | `SceneListen.channel` | [group-envelope](../examples/group-envelope) |
+| `Script.applies` | [group-envelope](../examples/group-envelope) |
 | `Script.events` | [follow-pointer](../examples/follow-pointer) |
 | `Script.params` | [spin-by-value](../examples/spin-by-value) |
 | `Script.uses` | [follow-pointer](../examples/follow-pointer) |
@@ -298,6 +299,8 @@
 | `ScriptApi=effects` | [group-envelope](../examples/group-envelope) |
 | `ScriptApi=pointer` | [follow-pointer](../examples/follow-pointer) |
 | `ScriptApi=timers` | [group-by-setting](../examples/group-by-setting) |
+| `ScriptApplies=next_frame` | [calm-shake](../examples/calm-shake) |
+| `ScriptApplies=same_frame` | [group-envelope](../examples/group-envelope) |
 | `ScriptEvent=init` | [random-at-start](../examples/random-at-start) |
 | `ScriptEvent=properties` | [group-by-setting](../examples/group-by-setting) |
 | `ScriptEvent=update` | [follow-pointer](../examples/follow-pointer) |

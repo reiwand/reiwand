@@ -8,7 +8,10 @@ limits, only when they are at most 1 MiB together, and once per change of their 
 to be slow to compile (tens of thousands of declarations) can still take a few seconds then. On the computer all the modules of a scene share one process, also when several
 screens show the scene with the same settings, and on phones one thread: it has no files, network or other processes, 32 MiB of memory, a
 256 KiB stack, 100 ms to load and to run the first frame, and 4 ms of CPU per frame for all the
-modules together. Results reach the next frame, so a slow script never holds up rendering, and what
+modules together. Results reach the next frame, so a slow script never holds up rendering, unless an
+entry sets `"applies": "same_frame"`: then the engine sends the frame and waits for its answer before
+it draws it, so the frame shows what the scripts returned for it, up to 10 ms on the computer and on
+phones (after that the answer reaches the next frame) and as long as it takes in renders. And what
 a frame sends to the scripts is written in place: numbers and the 64 bands of each channel go as
 they are, the user settings only when they change. What the scripts send back is not compared as
 text: each layer field, effect setting, particle or sound control a script writes is compared with

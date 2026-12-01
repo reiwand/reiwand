@@ -5,6 +5,7 @@ use std::time::{Duration, Instant};
 
 const PATIENCE: Duration = Duration::from_millis(250);
 const SLOW: u32 = 20;
+const POLL: Duration = Duration::from_micros(250);
 
 type Reply = (Result<Option<(String, Vec<u8>)>, Error>, Vec<u8>);
 
@@ -14,6 +15,7 @@ pub struct Local {
     encoder: Encoder,
     waiting: Option<Instant>,
     replied: u64,
+    sent: u64,
     failures: u32,
     progress: (u64, u64),
     first: Duration,
@@ -52,6 +54,7 @@ impl Local {
             encoder,
             waiting,
             replied: 0,
+            sent: 0,
             failures,
             progress,
             first,
@@ -65,6 +68,26 @@ impl Local {
     }
 
     pub fn update(&mut self, frame: &Frame) -> Result<Option<ScriptOutputs>, Error> {
+        self.exchange(Some(frame))
+    }
+
+    pub fn answer(&mut self, frame: &Frame, within: Duration) -> Result<Option<ScriptOutputs>, Error> {
+        let (ends, sent, mut last) = (Instant::now() + within, self.sent, None);
+        loop {
+            let (flying, replied) = (self.sent > sent, self.replied);
+            let out = self.exchange((!flying).then_some(frame))?;
+            if flying && self.replied > replied {
+                return Ok(out);
+            }
+            last = out.or(last);
+            if Instant::now() >= ends {
+                return Ok(last);
+            }
+            std::thread::sleep(POLL);
+        }
+    }
+
+    fn exchange(&mut self, frame: Option<&Frame>) -> Result<Option<ScriptOutputs>, Error> {
         if self.failures >= MAX_FAILURES {
             return Err(Error::Disabled);
         }
@@ -88,16 +111,19 @@ impl Local {
         if let Some(Ok(_)) = reply {
             self.failures = 0;
         }
-        self.progress = (self.progress.0 + 1, self.progress.0);
-        self.encoder.encode(frame);
-        if self.frames.send(std::mem::take(&mut self.encoder.buf)).is_err() {
-            self.failures = MAX_FAILURES;
-            return Err(match reply {
-                Some(Err(e)) => e,
-                _ => Error::Disabled,
-            });
+        self.waiting = None;
+        if let Some(frame) = frame {
+            (self.progress, self.sent) = ((self.progress.0 + 1, self.progress.0), self.sent + 1);
+            self.encoder.encode(frame);
+            if self.frames.send(std::mem::take(&mut self.encoder.buf)).is_err() {
+                self.failures = MAX_FAILURES;
+                return Err(match reply {
+                    Some(Err(e)) => e,
+                    _ => Error::Disabled,
+                });
+            }
+            self.waiting = Some(Instant::now());
         }
-        self.waiting = Some(Instant::now());
         match reply {
             None | Some(Ok(None)) => Ok(None),
             Some(Ok(Some((text, blob)))) => {

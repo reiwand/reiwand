@@ -23790,3 +23790,15 @@ msgstr "En luz"
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "On the stored values"
 msgstr "Sobre los valores guardados"
+
+#: apps/reiwand-app/qml/facade/SceneNames.qml
+msgid "Result shown"
+msgstr "Resultado mostrado"
+
+#: apps/reiwand-app/qml/facade/SceneNames.qml
+msgid "On the next frame"
+msgstr "En el fotograma siguiente"
+
+#: apps/reiwand-app/qml/facade/SceneNames.qml
+msgid "On the same frame"
+msgstr "En el mismo fotograma"

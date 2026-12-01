@@ -281,8 +281,8 @@ per frame. The envelopes keep moving in silence; while the loudest band is under
 results shown are 0 and the averages and last results are kept as they were. The 128 results,
 left then right, go to the `table` parameter `levels` of the scene's own effect `meter`, whose
 shader reads two of them with `table_at(0u, 1u)` and `table_at(0u, 5u)` and draws their mean
-through a smoothstep as grey. A script result comes one frame late, so the script hands over the
-values one step ahead, as if the sound stayed the same for one more frame. Try it with
+through a smoothstep as grey. The script entry sets `"applies": "same_frame"`, so each frame shows
+the levels computed from the table it heard. Try it with
 `reiwand-ctl scene render docs/authoring/examples/group-envelope --simulate --fps 60 --time 1.5
 --audio TRACK -o meter.png`.
 
@@ -333,7 +333,7 @@ function next(last, frame) {
 export function update() {
     for (const side of [0, 1]) audio.heard(side).forEach((v, i) => (amp[side * 64 + i] = v));
     now = next(now, engine.dt);
-    meter.set("levels", next(now, engine.dt).shown);
+    meter.set("levels", now.shown);
 }
 ```
 

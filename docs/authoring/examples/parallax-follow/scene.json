@@ -208,6 +208,7 @@
   "schema": "reiwand.scene/5",
   "scripts": [
     {
+      "applies": "next_frame",
       "events": [
         "update"
       ],

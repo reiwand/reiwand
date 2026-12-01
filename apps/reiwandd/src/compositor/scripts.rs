@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 
 const SCRIPT_HOST: &str = "/proc/self/exe";
 const LEAD: Duration = Duration::from_secs(1);
+const SAME: Duration = Duration::from_millis(10);
 
 pub(super) struct Shared {
     host: Host,
@@ -70,7 +71,7 @@ impl Link {
     pub(super) fn poll<'a>(
         &mut self,
         output: &str,
-        inside: bool,
+        (inside, same): (bool, bool),
         frame: impl FnOnce() -> Frame<'a>,
     ) -> Result<Option<ScriptOutputs>, Error> {
         let mut s = lock(&self.shared);
@@ -79,7 +80,8 @@ impl Link {
         }
         if s.lead.0 == output || s.lead.1.elapsed() > LEAD || inside {
             s.lead = (output.to_owned(), Instant::now());
-            match s.host.update(&frame()) {
+            let answer = if same { s.host.answer(&frame(), SAME) } else { s.host.update(&frame()) };
+            match answer {
                 Ok(Some(out)) => (s.made, s.last) = (s.made + 1, Some(out)),
                 Ok(None) => {}
                 Err(Error::Disabled) => {

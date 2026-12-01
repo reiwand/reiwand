@@ -11,6 +11,7 @@ pub(crate) struct Running {
     pub(crate) replies: Receiver<(u8, Vec<u8>)>,
     pub(crate) since: Instant,
     pub(crate) loaded: bool,
+    pub(crate) idle: bool,
 }
 
 impl Drop for Running {
@@ -34,6 +35,14 @@ impl Running {
         handover: Receiver<ChildStdin>,
         replies: Receiver<(u8, Vec<u8>)>,
     ) -> Running {
-        Running { child: Some(child), input: None, handover, replies, since: Instant::now(), loaded: false }
+        Running {
+            child: Some(child),
+            input: None,
+            handover,
+            replies,
+            since: Instant::now(),
+            loaded: false,
+            idle: false,
+        }
     }
 }

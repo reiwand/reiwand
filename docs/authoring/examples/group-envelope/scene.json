@@ -269,7 +269,8 @@
           "min": null,
           "max": null
         }
-      }
+      },
+      "applies": "same_frame"
     }
   ],
   "effects": {

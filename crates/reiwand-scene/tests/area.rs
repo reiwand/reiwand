@@ -63,9 +63,10 @@ fn layers_that_can_move_or_grow_cost_the_whole_canvas() {
     assert_eq!(area(&s, "p"), 1.0);
     let mut scripted = scene(json!([solid("a", [10.0, 10.0], [5.0, 5.0])]));
     assert!(area(&scripted, "a") < 1e-3);
-    scripted.scripts =
-        serde_json::from_value(json!([{ "path": "move.js", "events": [], "uses": [], "params": {} }]))
-            .unwrap();
+    scripted.scripts = serde_json::from_value(
+        json!([{ "path": "move.js", "events": [], "uses": [], "params": {}, "applies": "next_frame" }]),
+    )
+    .unwrap();
     assert_eq!(area(&scripted, "a"), 1.0);
 }
 

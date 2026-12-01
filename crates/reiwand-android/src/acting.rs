@@ -9,6 +9,7 @@ use std::sync::atomic::{AtomicU32, AtomicU64, Ordering::Relaxed};
 const CALM: u32 = 30;
 const SETTLE: u32 = 3;
 const POLL: f64 = 0.5;
+const SAME: std::time::Duration = std::time::Duration::from_millis(10);
 
 static STATE: AtomicU32 = AtomicU32::new(0);
 static FAILURES: AtomicU64 = AtomicU64::new(0);
@@ -94,6 +95,7 @@ impl Acting {
         let media = self.hears.then(|| rt.media());
         let heard = media.is_some_and(|(_, at)| Some(at) != self.told);
         let eventful = !quiet || timer || heard || self.exposed.as_ref() != Some(props);
+        let same = rt.scene.same_frame();
         let frame = Frame {
             time: rt.time(),
             dt: rt.dt(),
@@ -122,7 +124,7 @@ impl Acting {
             media,
         };
         let before = local.progress().0;
-        let answer = local.update(&frame);
+        let answer = if same { local.answer(&frame, SAME) } else { local.update(&frame) };
         if local.progress().0 > before {
             self.told = media.map(|(_, at)| at).or(self.told);
             self.fired.clear();

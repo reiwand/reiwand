@@ -150,7 +150,7 @@ pub use crate::scripted::{
 };
 pub use crate::scripting::{
     MAX_POOL_LAYERS, MAX_POOL_VERTICES, MAX_POOLS, MAX_SCRIPT_PARAMS, MAX_SCRIPTS2, MAX_TEMPLATES, ParamType,
-    Pool, PoolKind, Script, ScriptApi, ScriptEvent, ScriptParam,
+    Pool, PoolKind, Script, ScriptApi, ScriptApplies, ScriptEvent, ScriptParam,
 };
 pub use crate::seat::Seated;
 pub use crate::shape::{MAX_ARGUMENTS, MAX_BRACKETS, MAX_OPERANDS};

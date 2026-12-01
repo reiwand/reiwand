@@ -141,3 +141,15 @@ fn a_slow_load_within_its_budget_keeps_the_scripts_on() {
     let out = answer(&mut local, &Frame::at(1.0)).expect("a load slower than 250 ms turned the scripts off");
     assert_eq!(text(&out, "a"), "t 1");
 }
+
+#[test]
+fn a_local_script_asked_for_the_same_frame_answers_that_frame() {
+    let scene = json!({ "scripts": [{ "path": "main.js", "uses": ["layers"] }],
+        "layers": [{ "blend_space": "canvas", "id": "a", "type": "text", "text": "", "size": 10, "font": "serif" }] });
+    let source = r#"import { scene } from "reiwand"; export function update(f) { scene.layer("a").text = `${f.time}`; }"#;
+    let mut local = Local::new(&setup(scene, &[("main.js", source)]), Limits::default());
+    for step in 1..6 {
+        let out = local.answer(&Frame::at(step as f64), Duration::from_secs(5)).unwrap();
+        assert_eq!(out.map(|o| text(&o, "a")), Some(step.to_string()), "frame {step}");
+    }
+}

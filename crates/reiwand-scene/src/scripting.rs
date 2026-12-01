@@ -18,6 +18,14 @@ pub struct Script {
     pub events: Vec<ScriptEvent>,
     pub uses: Vec<ScriptApi>,
     pub params: BTreeMap<String, ScriptParam>,
+    pub applies: ScriptApplies,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum ScriptApplies {
+    NextFrame,
+    SameFrame,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema)]
@@ -157,7 +165,8 @@ impl ScriptParam {
 
 impl Script {
     pub fn new(path: impl Into<String>) -> Script {
-        Script { path: path.into(), events: Vec::new(), uses: Vec::new(), params: BTreeMap::new() }
+        let (events, uses, params) = (Vec::new(), Vec::new(), BTreeMap::new());
+        Script { path: path.into(), events, uses, params, applies: ScriptApplies::NextFrame }
     }
 
     pub fn wants(&self, api: ScriptApi) -> bool {

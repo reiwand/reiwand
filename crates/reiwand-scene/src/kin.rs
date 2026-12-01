@@ -28,6 +28,10 @@ impl Scene {
         gyro && self
             .any_layer(|l| !l.parallax.is_zero() || l.effects.iter().any(|e| e.effect == "depth_parallax"))
     }
+
+    pub fn same_frame(&self) -> bool {
+        self.scripts.iter().any(|s| s.applies == crate::ScriptApplies::SameFrame)
+    }
 }
 
 pub(crate) fn origin_of(layer: &Layer, set: &LayerOverride) -> [f32; 2] {

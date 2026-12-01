@@ -45,4 +45,16 @@ impl Remote {
             std::thread::sleep(POLL);
         }
     }
+
+    pub fn step_same(&mut self, frame: &Frame) -> Result<ScriptOutputs, Error> {
+        let ends = Instant::now() + ANSWER;
+        loop {
+            match self.host.answer(frame, ends.saturating_duration_since(Instant::now())) {
+                Ok(Some(out)) => return Ok(out),
+                Err(Error::Host(_)) if Instant::now() < ends => std::thread::sleep(POLL),
+                Ok(None) => return Err(Error::Host("the script host did not answer".into())),
+                Err(e) => return Err(e),
+            }
+        }
+    }
 }

@@ -42,5 +42,5 @@ function next(last, frame) {
 export function update() {
     for (const side of [0, 1]) audio.heard(side).forEach((v, i) => (amp[side * 64 + i] = v));
     now = next(now, engine.dt);
-    meter.set("levels", next(now, engine.dt).shown);
+    meter.set("levels", now.shown);
 }

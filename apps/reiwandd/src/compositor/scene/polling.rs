@@ -51,7 +51,7 @@ impl SceneState {
         let room = MAX_FIRED.saturating_sub(self.fired.len());
         self.fired.extend(fresh.into_iter().take(room));
         let rt = &self.runtime;
-        let inside = rt.pointer().inside;
+        let (inside, same) = (rt.pointer().inside, self.spec.pack.scene.same_frame());
         let Some(host) = self.host.as_ref() else {
             self.pressed.clear();
             self.touches.clear();
@@ -120,7 +120,7 @@ impl SceneState {
         };
         let link = self.host.as_mut()?;
         let before = link.progress().0;
-        let sent = link.poll(output, inside, frame);
+        let sent = link.poll(output, (inside, same), frame);
         let frames = link.progress().0;
         match frames > before {
             true => {

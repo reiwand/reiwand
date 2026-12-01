@@ -15,7 +15,7 @@ fn main() -> ExitCode {
         },
         _ => {}
     }
-    let tests: [(&str, fn()); 8] = [
+    let tests: [(&str, fn()); 9] = [
         ("scripts_tell_the_local_time_of_the_computer", scripts_tell_the_local_time_of_the_computer),
         ("the_sandbox_blocks_files_network_and_processes", the_sandbox_blocks_files_network_and_processes),
         ("the_host_runs_scripts_in_another_process", the_host_runs_scripts_in_another_process),
@@ -24,6 +24,10 @@ fn main() -> ExitCode {
         ("a_host_that_hangs_is_killed_and_then_disabled", a_host_that_hangs_is_killed_and_then_disabled),
         ("a_host_that_answers_between_failures_stays_on", a_host_that_answers_between_failures_stays_on),
         ("a_frame_that_changes_nothing_is_an_answer", a_frame_that_changes_nothing_is_an_answer),
+        (
+            "a_host_asked_for_the_same_frame_answers_that_frame",
+            a_host_asked_for_the_same_frame_answers_that_frame,
+        ),
     ];
     for (name, test) in tests {
         test();
@@ -164,4 +168,19 @@ fn a_frame_that_changes_nothing_is_an_answer() {
         assert!(out.is_ok(), "frame {step} without changes: {out:?}");
         assert!(start.elapsed() < Duration::from_secs(1), "frame {step} waited {:?}", start.elapsed());
     }
+}
+
+fn a_host_asked_for_the_same_frame_answers_that_frame() {
+    let mut host = host(
+        &["--script-host"],
+        "import { scene } from 'reiwand'; \
+        export function update({ time }) { scene.layer('a').rotation = time; }",
+    );
+    let turned = |o: Option<ScriptOutputs>| o.and_then(|o| o.layers.get("a").and_then(|a| a.rotation));
+    for step in 1..6 {
+        let answer = host.answer(&Frame { dt: 0.016, ..Frame::at(step as f64) }, Duration::from_secs(5));
+        assert_eq!(turned(answer.unwrap()), Some(step as f32), "frame {step}");
+    }
+    let late = host.update(&Frame::at(6.0)).unwrap();
+    assert!(turned(late).is_none_or(|r| r == 5.0), "a plain update gives the earlier frame");
 }

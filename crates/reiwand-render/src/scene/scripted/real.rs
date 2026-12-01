@@ -17,6 +17,7 @@ pub fn serve_script_host() {
 pub(crate) struct Scripted {
     remote: Option<Remote>,
     hears: bool,
+    same: bool,
     fired: Vec<Fired>,
     ended: Vec<String>,
     courses: Vec<Course>,
@@ -39,7 +40,8 @@ impl Scripted {
         }
         let setup = Setup::new(scene, &assets.scripts, runtime.seed, (locale, &json!({})));
         let hears = reiwand_script::hears_media(scene);
-        Some(Scripted { remote: Some(Remote::start(&setup, host.cloned())), hears, ..Scripted::default() })
+        let (remote, same) = (Some(Remote::start(&setup, host.cloned())), scene.same_frame());
+        Some(Scripted { remote, hears, same, ..Scripted::default() })
     }
 
     pub(crate) fn warm(&mut self, runtime: &mut Runtime, shown: ([f32; 4], [u32; 2], u32, u8)) {
@@ -87,7 +89,7 @@ impl Scripted {
             media: self.hears.then(|| rt.media()),
             ..Frame::at(rt.time())
         };
-        let answer = remote.step(&frame);
+        let answer = if self.same { remote.step_same(&frame) } else { remote.step(&frame) };
         self.fired.clear();
         self.ended.clear();
         match answer {

@@ -1,6 +1,6 @@
 use crate::running::Running;
 use crate::wire::{receive, send};
-use crate::{Encoder, Error, Frame, Limits, MAX_FAILURES, Script, Setup, patched};
+use crate::{Encoder, Error, Frame, MAX_FAILURES, Setup, patched};
 use reiwand_scene::ScriptOutputs;
 use std::io::BufReader;
 use std::os::unix::process::CommandExt;
@@ -9,38 +9,13 @@ use std::process::{Command, Stdio};
 use std::sync::mpsc::{self, TryRecvError};
 use std::time::{Duration, Instant};
 
+mod same;
+mod serve;
+
+pub use serve::serve;
+
 const PATIENCE: Duration = Duration::from_millis(250);
 const RETRY: Duration = Duration::from_millis(100);
-
-pub fn serve() -> std::io::Result<()> {
-    crate::sandbox()?;
-    let (mut input, mut out) = (std::io::stdin().lock(), std::io::stdout().lock());
-    let (mut script, mut buf): (Option<Script>, Vec<u8>) = (None, Vec::new());
-    while let Some(tag) = receive(&mut input, &mut buf)? {
-        let reply = match tag {
-            b'L' => serde_json::from_slice::<Setup>(&buf)
-                .map_err(|e| Error::Host(e.to_string()))
-                .and_then(|setup| Script::load(&setup, Limits::default()))
-                .map(|loaded| script = Some(loaded.following_zone()))
-                .map(|()| None),
-            b'F' => script.as_mut().ok_or(Error::Disabled).and_then(|s| s.run(&buf)),
-            _ => Err(Error::Host("an unknown message".into())),
-        };
-        match reply {
-            Ok(None) => send(&mut out, 0, &[])?,
-            Ok(Some(text)) => match script.as_ref().map(Script::blob).filter(|b| !b.is_empty()) {
-                Some(blob) => {
-                    let body = [&(text.len() as u32).to_le_bytes()[..], text.as_bytes(), blob].concat();
-                    send(&mut out, 4, &body)?
-                }
-                None => send(&mut out, 1, text.as_bytes())?,
-            },
-            Err(e) => send(&mut out, 2, serde_json::to_string(&e)?.as_bytes())?,
-        }
-    }
-    script.iter_mut().for_each(Script::destroy);
-    Ok(())
-}
 
 pub struct Host {
     command: (PathBuf, Vec<String>),
@@ -53,6 +28,7 @@ pub struct Host {
     kept: ScriptOutputs,
     generation: u64,
     frames: u64,
+    sent: u64,
 }
 
 impl Host {
@@ -72,6 +48,7 @@ impl Host {
             kept,
             generation: 0,
             frames: 0,
+            sent: 0,
         }
     }
 
@@ -88,6 +65,10 @@ impl Host {
     }
 
     pub fn update(&mut self, frame: &Frame) -> Result<Option<ScriptOutputs>, Error> {
+        self.exchange(Some(frame))
+    }
+
+    fn exchange(&mut self, frame: Option<&Frame>) -> Result<Option<ScriptOutputs>, Error> {
         if self.failures >= MAX_FAILURES {
             return Err(Error::Disabled);
         }
@@ -103,11 +84,17 @@ impl Host {
             }
         }
         let Some(running) = &mut self.running else { return Ok(None) };
-        let outcome = match running.replies.try_recv() {
-            Ok(reply) => Ok(Some(reply)),
-            Err(TryRecvError::Empty) if running.since.elapsed() > PATIENCE => Err("no answer within 250 ms"),
-            Err(TryRecvError::Empty) => Ok(None),
-            Err(TryRecvError::Disconnected) => Err("it exited"),
+        let outcome = if running.idle {
+            Ok(None)
+        } else {
+            match running.replies.try_recv() {
+                Ok(reply) => Ok(Some(reply)),
+                Err(TryRecvError::Empty) if running.since.elapsed() > PATIENCE => {
+                    Err("no answer within 250 ms")
+                }
+                Err(TryRecvError::Empty) => Ok(None),
+                Err(TryRecvError::Disconnected) => Err("it exited"),
+            }
         };
         let outcome = outcome.and_then(|reply| {
             if reply.as_ref().is_some_and(|(tag, _)| *tag != 2) {
@@ -115,13 +102,17 @@ impl Host {
             }
             if reply.is_some() {
                 self.progress = (self.progress.0 + 1, self.progress.0);
-                running.since = Instant::now();
-                let input = match &mut running.input {
-                    Some(input) => input,
-                    empty => empty.insert(running.handover.recv().map_err(|_| "its input closed")?),
-                };
-                send(input, b'F', self.encoder.encode(frame)).map_err(|_| "its input closed")?;
             }
+            let Some(frame) = frame.filter(|_| reply.is_some() || running.idle) else {
+                running.idle |= reply.is_some();
+                return Ok(reply);
+            };
+            (running.since, running.idle, self.sent) = (Instant::now(), false, self.sent + 1);
+            let input = match &mut running.input {
+                Some(input) => input,
+                empty => empty.insert(running.handover.recv().map_err(|_| "its input closed")?),
+            };
+            send(input, b'F', self.encoder.encode(frame)).map_err(|_| "its input closed")?;
             Ok(reply)
         });
         let ack = matches!(outcome, Ok(Some((0, _)))) && !std::mem::replace(&mut running.loaded, true);
