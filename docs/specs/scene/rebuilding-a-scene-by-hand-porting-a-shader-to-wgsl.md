@@ -11,8 +11,13 @@ and its fragment and vertex programs entry points of one `.wgsl` file. The rules
   `straight` gives black there, also after an effect that only lowered the alpha. An original that
   keeps the color under a pixel it made transparent, and later gives that pixel alpha again (rays,
   glow or blur spreading over it), takes the color from the `source` input, `straight` of the
-  layer before its effects, and the alpha from its own input. When the layers below show the same
-  picture, setting the layer's `mask` to the same picture also works: it applies after the
+  layer before its effects, and the alpha from its own input. That holds for a pixel the effect
+  made transparent; a pixel that the picture itself has at alpha 0 keeps no color in `source` either
+  (the layer is stored premultiplied before its effects, so `straight` gives black). When that color
+  matters (a ring drawn as white at alpha 0), add the same picture as a `texture` parameter, name it
+  in a pass as `asset:<param>` and read it with `asset_at(aux, uv)`, which follows the scale,
+  rotation and size of the layer; `textureLoad` by `in.uv` is right only for a plain layer. When the layers below show
+  the same picture, setting the layer's `mask` to the same picture also works: it applies after the
   effects and hides what spread past it.
 - Coordinates go from (0, 0) at the top left to (1, 1) at the bottom right, in `in.uv`. Flip `y`
   where the original counts from the bottom (`1.0 - uv.y`).
