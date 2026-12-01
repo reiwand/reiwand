@@ -55,7 +55,7 @@ impl Issue {
             }
             Issue::Older(s) => said(
                 "scene.older",
-                "%1 is no longer read: this version reads only %2, so the scene has to be made again in that format",
+                "This version of Reiwand cannot read this scene: it was made for an older version (%1). To use it again, write in its file the fields that %2 adds and build the package again",
                 &[s, &SCHEMA],
             ),
             Issue::Range { path, value, min, max } => {

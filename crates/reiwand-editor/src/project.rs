@@ -83,6 +83,7 @@ impl Project {
     }
 
     fn write_files(&mut self) -> Result<()> {
+        self.writable()?;
         let pretty = |v: &Value| serde_json::to_string_pretty(v).map(|t| t + "\n");
         let mut files = Vec::new();
         if crate::pages::scened(&self.doc) {

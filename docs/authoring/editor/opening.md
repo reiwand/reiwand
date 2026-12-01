@@ -85,6 +85,8 @@ Steps:
 2. If it is not there, click **Open a project…** and choose the project's folder: the one with its `manifest.json` (and, if it is a scene, its `scene.json`). If you choose another, the notice tells you what was expected.
 3. The app looks at what is inside. A scene or an assets package opens in this editor. A web page, a preset, an image or a video opens on the package page ([package](../package.md)).
 
+A scene written for an older version of Reiwand (an older `schema`, such as `reiwand.scene/3`) opens, and Problems shows one line only: "This version of Reiwand cannot read this scene: it was made for an older version (reiwand.scene/3). To use it again, write in its file the fields that reiwand.scene/4 adds and build the package again". You can look at it and try changes, but **Save** refuses it ("This scene is not saved…"), so the file stays as it was and is never left half in one format and half in the other. Which fields to write: see [Updates and versions](../../user/installation/updates-and-versions.md).
+
 If the folder has unsaved changes from an earlier session, the editor says so when you open it (see [How to save and recover changes](creating-and-saving.md#how-to-save-and-recover-changes)).
 
 In the terminal: `reiwand-ctl scene open DIR` describes the folder. All the `scene` commands take the folder as the first argument. See [cli](../cli.md).

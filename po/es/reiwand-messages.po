@@ -3324,6 +3324,14 @@ msgstr ""
 "hay cambios sin guardar de una sesión anterior; recupéralos o descártalos "
 "antes"
 
+#: crates/reiwand-editor/src/session.rs
+msgid ""
+"This scene is not saved: it is written in a format this version of Reiwand "
+"cannot read (%1), and saving would add fields it never had"
+msgstr ""
+"Esta escena no se guarda: está escrita en un formato que esta versión de "
+"Reiwand no puede leer (%1), y guardar le agregaría campos que nunca tuvo"
+
 #: crates/reiwand-editor/src/shaders.rs
 msgid "%1 is larger than %2 KiB"
 msgstr "%1 ocupa más de %2 KiB"
@@ -6193,8 +6201,14 @@ msgid "unsupported schema \"%1\", expected \"%2\""
 msgstr "esquema no admitido «%1»; se esperaba «%2»"
 
 #: crates/reiwand-scene/src/issue.rs
-msgid "%1 is no longer read: this version reads only %2, so the scene has to be made again in that format"
-msgstr "%1 ya no se lee: esta versión solo lee %2, así que hay que volver a hacer la escena en ese formato"
+msgid ""
+"This version of Reiwand cannot read this scene: it was made for an older "
+"version (%1). To use it again, write in its file the fields that %2 adds and "
+"build the package again"
+msgstr ""
+"Esta versión de Reiwand no puede leer esta escena: se hizo para una versión "
+"anterior (%1). Para volver a usarla, escribe en su archivo los campos que "
+"agrega %2 y vuelve a construir el paquete"
 
 #: crates/reiwand-scene/src/issue.rs
 msgid "%1 is %2, expected %3..=%4"

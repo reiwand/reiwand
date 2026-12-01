@@ -1,6 +1,6 @@
 use crate::{
     Kind, Layer, MAX_ASSETS, MAX_KEYS, MAX_LAYERS, MAX_PARTICLES, MAX_SIZE, MAX_SYSTEMS, MAX_SYSTEMS2,
-    MAX_TIMELINES, Property, SCHEMA, Scene,
+    MAX_TIMELINES, Property, Scene,
 };
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
@@ -35,8 +35,8 @@ impl Scene {
 
     pub(crate) fn check<'a>(&'a self, props: &'a BTreeMap<String, Property>) -> Check<'a> {
         let mut c = Check::new(self, props);
-        if self.schema != SCHEMA {
-            c.issues.push(Issue::Schema(self.schema.clone()));
+        if let Some(issue) = crate::unread_schema(&self.schema) {
+            c.issues.push(issue);
         }
         let [w, h] = self.canvas.size.map(|v| v as f32);
         c.range("/canvas/size/0", w, 1.0, MAX_SIZE as f32);

@@ -25,7 +25,7 @@ pub use crate::custom::{
     CONTRACT, EffectFiles, MAX_EFFECT_FILES, MAX_GRID, MAX_INPUTS, MAX_OPTIONS, MAX_PARAMS, MAX_PASSES,
     MAX_TARGETS, MAX_VARIANTS, MAX_WGSL, MAX_WGSL_TOTAL,
 };
-pub use crate::document::{Color, Scene, SceneError};
+pub use crate::document::{Color, Scene, SceneError, unread_schema};
 pub use crate::drafted::{DEBUG_VIEWS, Drafted};
 pub use crate::drawn::{MEASURED_TRIANGLE_UNIT, TRIANGLE_UNIT, triangle_unit};
 pub use crate::easing::Ease;

@@ -114,6 +114,18 @@ impl Project {
         );
         Ok(())
     }
+
+    pub(crate) fn writable(&self) -> Result<()> {
+        let schema = self.doc["scene"]["schema"].as_str();
+        let Some(schema) = schema.filter(|s| reiwand_scene::unread_schema(s).is_some()) else {
+            return Ok(());
+        };
+        anyhow::bail!(said(
+            "editor.unread_save",
+            "This scene is not saved: it is written in a format this version of Reiwand cannot read (%1), and saving would add fields it never had",
+            &[&schema]
+        ))
+    }
 }
 
 pub(crate) fn write(path: &Path, text: &str, mode: u32) -> Result<()> {

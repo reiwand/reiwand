@@ -83,6 +83,10 @@ pub fn review(doc: &Value, dir: Option<&Path>) -> Vec<Problem> {
         out.extend(crate::findings::problems(doc, dir));
         return out;
     }
+    if let Some(issue) = doc["scene"]["schema"].as_str().and_then(reiwand_scene::unread_schema) {
+        out.push(problem("/scene", issue.message()));
+        return out;
+    }
     match serde_json::from_value::<Scene>(doc["scene"].clone()) {
         Err(e) => {
             let colors = crate::repair::problems(&doc["scene"]["layers"], "/scene/layers");

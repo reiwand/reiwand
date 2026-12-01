@@ -124,10 +124,8 @@ impl Scene {
 
     pub fn from_json(text: &str) -> Result<Scene, SceneError> {
         let value: Json = serde_json::from_str(text.trim_start_matches('\u{feff}'))?;
-        match value.get("schema").and_then(Json::as_str) {
-            Some(SCHEMA) | None => {}
-            Some(other) if older(other) => return Err(SceneError::Invalid(Issue::Older(other.to_owned()))),
-            Some(other) => return Err(SceneError::Invalid(Issue::Schema(other.to_owned()))),
+        if let Some(issue) = value.get("schema").and_then(Json::as_str).and_then(unread_schema) {
+            return Err(SceneError::Invalid(issue));
         }
         Ok(reiwand_core::explicit::read("scene.json", &value)?)
     }
@@ -180,6 +178,14 @@ impl Scene {
         let ways = self.transition.iter().flat_map(|t| t.coming.iter().chain(&t.out));
         let effects = effects.chain(ways.flat_map(|p| [p.descriptor.as_str(), p.wgsl.as_str()]));
         assets.chain(self.scripts.iter().map(|s| s.path.as_str())).chain(effects).collect()
+    }
+}
+
+pub fn unread_schema(schema: &str) -> Option<Issue> {
+    match schema {
+        SCHEMA => None,
+        s if older(s) => Some(Issue::Older(s.to_owned())),
+        s => Some(Issue::Schema(s.to_owned())),
     }
 }
 
