@@ -17,3 +17,4 @@ mod smooth;
 mod straight;
 mod unchanged;
 mod wraps;
+mod zero_alpha;

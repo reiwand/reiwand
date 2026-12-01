@@ -201,6 +201,7 @@ neighbours must be the neighbours on the sheet. A piece that a bone turns by 90�
 - A mesh drawn from several pictures does not run its sheet effects, and the effect is reported as left out.
 - A mesh with `"filter_values": "stored"` and `"posing": "pixels"` smooths the stored values of the result of its sheet effects; with `intermediate` it smooths them in light, and that is reported as left out.
 - A part of the sheet the effects leave as it was keeps the colour the picture stores, also in its invisible pixels, so an effect that returns its input draws the mesh as without it, outline included.
+- A part the effects change takes the colour they return. With `"effect_output": "premultiplied"` that colour is taken as multiplied by alpha, so where an effect leaves alpha 0 it keeps no colour and the posed mesh fades to black there. With `"straight"` the colour is taken as written: an effect that moves the picture can return the colour it read together with alpha 0, and the soft edge of the mesh keeps that colour instead of a dark fringe.
 - In the editor, the effect has a «Runs over» choice, and `scene act` takes `over` in `effects` (`add` and `set`).
 
 ### Quality and cost

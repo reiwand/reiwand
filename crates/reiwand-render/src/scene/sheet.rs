@@ -2,7 +2,7 @@ use super::item::{Item, Rect, ndc};
 use super::paint::Painter;
 use super::pipes::Mode;
 use super::{Op, Src};
-use reiwand_scene::{Affine, Content, EffectDensity, Within};
+use reiwand_scene::{Affine, Content, EffectDensity, EffectOutput, Within};
 
 impl Painter<'_, '_, '_> {
     pub(crate) fn boxed(&self, i: usize) -> bool {
@@ -32,7 +32,12 @@ impl Painter<'_, '_, '_> {
         let picture = self.ext(found);
         let uv = crate::texture::within([0.0, 0.0, 1.0, 1.0], found.crop);
         let given = [picture, Src::White, Src::Clear];
-        self.flat_pass(input, "fs_texture", (uv, [0.0, 0.0, 1.0, f32::from(u8::from(self.srgb))]), given);
+        self.flat_pass(
+            input,
+            "fs_texture",
+            (uv, [0.0, 0.0, 1.0, f32::from(u8::from(self.srgb))], [0.0; 4]),
+            given,
+        );
         self.tap(i, || "loaded".to_owned(), picture, !named.is_some_and(|t| self.molds.contains_key(t)));
         self.tap(i, || "sheet before effects".to_owned(), input, false);
         let full = Rect { x: 0.0, y: 0.0, w: size.0 as f32, h: size.1 as f32 };
@@ -51,7 +56,9 @@ impl Painter<'_, '_, '_> {
         let done = Src::Pool(done);
         let same = f32::from(u8::from(self.size_of(out) == size));
         let size = [found.crop[0], found.crop[1], same, f32::from(u8::from(self.srgb))];
-        self.flat_pass(done, "fs_sheet", ([0.0, 0.0, 1.0, 1.0], size), [out, input, picture]);
+        let straight = self.frame.draws[i].layer.effect_output == Some(EffectOutput::Straight);
+        let shape = [f32::from(u8::from(straight)), 0.0, 0.0, 0.0];
+        self.flat_pass(done, "fs_sheet", ([0.0, 0.0, 1.0, 1.0], size, shape), [out, input, picture]);
         self.tap(i, || "sheet".to_owned(), done, true);
         self.release(out);
         if out != input {
@@ -66,12 +73,13 @@ impl Painter<'_, '_, '_> {
         &mut self,
         target: Src,
         entry: &'static str,
-        (uv, size): ([f32; 4], [f32; 4]),
+        (uv, size, shape): ([f32; 4], [f32; 4], [f32; 4]),
         from: [Src; 3],
     ) {
         let (w, h) = self.size_of(target);
         let full = Rect { x: 0.0, y: 0.0, w: w as f32, h: h as f32 };
-        let mut item = Item { quad: [0.0, 0.0, 1.0, 1.0], uv, size, color: [1.0; 4], ..Item::default() };
+        let mut item =
+            Item { quad: [0.0, 0.0, 1.0, 1.0], uv, size, shape, color: [1.0; 4], ..Item::default() };
         (item.m0, item.m1) = ndc(full, full.affine());
         let slot = self.pool.push(&item);
         self.ops.push(Op::Clear(target, [0.0; 4]));

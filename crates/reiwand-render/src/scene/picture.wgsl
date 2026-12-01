@@ -77,7 +77,7 @@ fn fs_sheet(in: Out) -> @location(0) vec4<f32> {
     let t = textureSample(src_tex, samp, at);
     let given = textureSample(mask_tex, samp, at);
     let o = textureSampleLevel(back_tex, samp, in.uv * item.size.xy, 0.0);
-    var rgb = select(vec3<f32>(0.0), t.rgb / t.a, t.a > 0.0001);
+    var rgb = select(select(vec3<f32>(0.0), t.rgb / t.a, t.a > 0.0001), t.rgb, item.shape.x > 0.5);
     if item.size.w > 0.5 {
         rgb = decode(rgb);
     }
