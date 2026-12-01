@@ -58,12 +58,14 @@ Column {
         reordered(from, to);
     }
 
-    onModelChanged: keep >= 0 && Qt.callLater(() => {
-        const item = repeater.itemAt(keep);
+    function refocus() {
+        const item = repeater.itemAt(Math.min(keep, repeater.count - 1));
         keep = -1;
         if (item)
             item.forceActiveFocus(Qt.TabFocusReason);
-    })
+    }
+
+    onModelChanged: keep >= 0 && Qt.callLater(refocus)
 
     bottomPadding: Look.e2
     Accessible.role: Accessible.List
