@@ -5,7 +5,7 @@ Item {
     id: light
 
     required property var slider
-    property bool keys: slider.visualFocus
+    property bool keys: false
     readonly property bool lit: hover.hovered || keys
     readonly property alias pill: pill
     property real turned: 0

@@ -42,8 +42,12 @@ QtObject {
             must(knob.value > 0.5, "the wheel needs a click first");
             knob.value = 0.5;
             knob.slider.forceActiveFocus(Qt.TabFocusReason);
-            must(knob.lit && knob.pill.visible && knob.pill.radius === knob.pill.height / 2, "the keyboard focus does not light one pill");
-            must(!knob.slider.handle.lit, "its knob draws a second focus ring inside the pill");
+            must(!knob.lit && !knob.pill.visible, "the keyboard focus lights the pill, which says that the pointer is over it");
+            must(knob.slider.handle.lit, "the slider with the keyboard focus has no focus ring of the style");
+            must(!ringed(knob.button), "the speaker shows a focus ring while the slider has the focus");
+            knob.button.forceActiveFocus(Qt.TabFocusReason);
+            must(ringed(knob.button) && !knob.slider.handle.lit && !knob.pill.visible, "the speaker with the keyboard focus does not show the ring alone");
+            knob.slider.forceActiveFocus(Qt.TabFocusReason);
             App.backend.press(Qt.Key_Right, 0);
             const step = knob.value - 0.5;
             must(step > 0, "the arrows do not move a volume slider");
@@ -61,6 +65,11 @@ QtObject {
             knob.destroy();
             page.destroy();
         }
+    }
+
+    function ringed(button) {
+        const ring = CheckKit.find(button.background, item => item.corner !== undefined);
+        return !!ring && ring.visible;
     }
 
     function muted(knob) {
