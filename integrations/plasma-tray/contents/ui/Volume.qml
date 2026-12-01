@@ -10,7 +10,7 @@ Item {
     property alias pressed: level.pressed
     property alias level: level
     property alias speaker: speaker
-    readonly property bool lit: hover.hovered || level.visualFocus || speaker.visualFocus
+    readonly property bool lit: hover.hovered
     readonly property alias pill: pill
     property real turned: 0
 
@@ -68,7 +68,6 @@ Item {
 
             Layout.fillHeight: true
             quiet: true
-            ringed: false
             glyph: volume.muted ? "speaker-slash" : "speaker-high"
             text: ""
             Accessible.name: volume.muted ? i18n("Unmute") : i18n("Mute all")
@@ -79,7 +78,6 @@ Item {
             id: level
 
             Layout.preferredWidth: 84
-            ringed: false
             from: 0
             to: 1
             wheelEnabled: false
