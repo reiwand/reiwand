@@ -31,6 +31,9 @@ pub trait Animate: Clone + PartialEq + Default {
     fn with_comps(&self, _: [f32; 4]) -> Self {
         self.clone()
     }
+    fn flipped(&self) -> Self {
+        self.clone()
+    }
     fn parts(&self) -> ([f32; 4], usize) {
         self.comps()
     }
@@ -72,6 +75,9 @@ impl Animate for bool {
     }
     fn from_signal(x: f32) -> Option<bool> {
         Some(x > 0.5)
+    }
+    fn flipped(&self) -> bool {
+        !self
     }
 }
 

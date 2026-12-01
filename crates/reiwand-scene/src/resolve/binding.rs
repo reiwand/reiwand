@@ -86,7 +86,11 @@ fn prop<T: Animate>(b: &Binding<T>, id: &str, props: &Values) -> T {
 fn shaped<T: Animate>(b: &Binding<T>, raw: T) -> T {
     let (mut comps, n) = raw.comps();
     comps[..n].iter_mut().for_each(|c| *c = b.modify(*c));
-    if n == 0 { raw } else { raw.with_comps(comps) }
+    match n {
+        0 if b.invert => raw.flipped(),
+        0 => raw,
+        _ => raw.with_comps(comps),
+    }
 }
 
 pub(crate) fn key(value: &Json) -> String {
