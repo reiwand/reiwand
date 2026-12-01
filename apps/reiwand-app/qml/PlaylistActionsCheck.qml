@@ -117,4 +117,22 @@ QtObject {
         page.playlists = all;
         must(entry !== undefined && entry.icon !== "" && entry.note === App.tr("Empty"), "the cover of an empty list is a blank rectangle with nothing that says it is empty");
     }
+
+    function fading() {
+        let frame = page.parent;
+        while (frame && frame.seat === undefined)
+            frame = frame.parent;
+        const fade = frame ? CheckKit.find(frame, item => item.below !== undefined && item.seat !== undefined) : null;
+        must(fade !== null, "the options panel has no fade at its foot");
+        const view = page.editor.more.contentItem;
+        page.editor.more.enter();
+        view.contentY = 0;
+        const room = frame.seat.height - view.mapToItem(frame.seat, 0, 0).y;
+        must(view.contentHeight > room, "More fits its panel here, so its foot cannot be checked: " + view.contentHeight + " " + room);
+        const top = fade.visible;
+        view.contentY = view.contentHeight - room;
+        const end = fade.visible;
+        view.contentY = 0;
+        must(top && !end, "the row cut at the foot of the panel does not fade, or the fade stays at the end: " + top + " " + end);
+    }
 }
