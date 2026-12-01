@@ -70,6 +70,13 @@ impl Swarms {
         let cells = crate::scene::sampling::samplings(scene, assets);
         let pixels = |id: &str| masks.get(id).map(|i| (i.width(), i.height(), i.as_raw().as_slice()));
         let sprites = sprites(scene, props);
+        let minified: HashMap<String, Image> = sprites
+            .iter()
+            .flatten()
+            .filter(|id| !cells.get(id.as_str()).is_some_and(|s| s.mipmaps.is_some()))
+            .filter_map(|id| Some((id.clone(), images.get(id)?)))
+            .map(|(id, image)| (id.clone(), r.mipped(image, assets.images.get(&id))))
+            .collect();
         let layers = scene.layers().any(|l| l.lighting.is_some() && matches!(l.kind, Kind::Particles { .. }));
         let lamp = super::Lamp { images, white, layers };
         let kits = renders(scene).into_iter().zip(&sprites).map(|((system, layer, render), sprite)| {
@@ -77,7 +84,7 @@ impl Swarms {
             let grid = |t: &str| scene.assets.get(t).and_then(|a| a.atlas).map_or([1, 1], |[a, b]| [b, a]);
             let pixels = sprite.as_deref().and_then(|t| Some((assets.images.get(t)?.image()?, grid(t))));
             let hull = pixels.and_then(|(image, grid)| super::hull::hull(&image, grid));
-            let sprite = sprite.as_deref().map(|t| (t, images.get(t)));
+            let sprite = sprite.as_deref().map(|t| (t, minified.get(t).or_else(|| images.get(t))));
             let crop = sprite.and_then(|s| s.1).map_or([1.0; 2], |i| i.0.crop);
             let frames = cropped(frames, crop);
             let parts = (sprite, &frames[..], hull);
@@ -91,8 +98,12 @@ impl Swarms {
             Some(Herd { bake: Bake::new(scene, i, tier, !gpu, pixels)?, world })
         });
         let filter = wgpu::FilterMode::Linear;
-        let sampler =
-            wgpu::SamplerDescriptor { mag_filter: filter, min_filter: filter, ..Default::default() };
+        let sampler = wgpu::SamplerDescriptor {
+            mag_filter: filter,
+            min_filter: filter,
+            mipmap_filter: wgpu::MipmapFilterMode::Linear,
+            ..Default::default()
+        };
         let none = buffer(r, 16, B::STORAGE);
         let mut swarms = Swarms {
             canvas: scene.canvas.size.map(|v| v as f32),
