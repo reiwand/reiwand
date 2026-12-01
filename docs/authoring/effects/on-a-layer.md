@@ -91,8 +91,12 @@ A layer with effects always writes `effect_density`, the place where they run:
   which runs once per pixel of the screen. Use it when waves, shake or a mask move a fine picture
   that the screen shrinks: with `screen` the moved areas keep a fixed outline of the smaller
   picture. It costs more, as many texels as the picture shows; the quality levels still lower it
-  (0.75 at Q2, 0.6 at Q1, 0.5 at Q0). On a picture the screen does not shrink, and on a layer with
-  no picture of its own (solid, text, group, adjustment), both words draw the same.
+  (0.75 at Q2, 0.6 at Q1, 0.5 at Q0), keeping at least 4 texels on each side. A picture the
+  screen enlarges also runs on its own texels; with `screen` a turned or stretched image and a mesh
+  run on one and a half times as many. On a mesh, the effects with `"over": "sheet"` run every
+  pass on its picture, the last one included, and the posed mesh reads the result once; with
+  `picture` the quality levels lower that sheet too. On a layer with no picture of its own
+  (solid, text, group, adjustment), both words draw the same.
 
 Scenes made before `reiwand.scene/5` write `screen`, which draws as they did. In the editor it is
 the menu under the layer's effects list: *Effects run on the pixels of the screen* or *Effects run

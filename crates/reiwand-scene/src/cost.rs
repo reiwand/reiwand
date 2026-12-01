@@ -49,7 +49,7 @@ impl Scene {
         let loose = if mesh && quality == Quality::Q3 { 1.5 } else { 1.0 };
         let shown = magnify * quality.render_scale_for(magnify) * self.zoom(l);
         let texels = quality.density() / shown.max(1e-6);
-        if l.effect_density == Some(crate::EffectDensity::Picture) && texels > 1.0 {
+        if l.effect_density == Some(crate::EffectDensity::Picture) {
             return texels;
         }
         (texels * loose).clamp(0.125, 1.0)

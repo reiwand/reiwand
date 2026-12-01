@@ -365,7 +365,7 @@
 
 ### `crates/reiwand-scene/src/layer.rs`
 
-- `pub enum EffectDensity {`: Where the effects of a layer run: on the pixels of the screen (`screen`) or, for a picture the screen shrinks, on the texels of the picture (`picture`).
+- `pub enum EffectDensity {`: Where the effects of a layer run: on the pixels of the screen (`screen`) or on the texels of the picture, shrunk or enlarged, with at least 4 on each side (`picture`).
 - `pub margin: Option<[f32; 4]>,`: Room around the layer for its effects, in layer pixels: `[left, top, right, bottom]`.
 
 ### `crates/reiwand-scene/src/package.rs`

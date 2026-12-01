@@ -5,6 +5,7 @@ use reiwand_scene::{Affine, Content, EffectDensity};
 const LEAST: f32 = 0.125;
 const LOOSE: f32 = 1.5;
 const WHOLE: f32 = 0.995;
+pub(crate) const FEWEST: f32 = 4.0;
 
 impl Painter<'_, '_, '_> {
     fn texels(&self, i: usize) -> Option<[f32; 2]> {
@@ -35,14 +36,16 @@ impl Painter<'_, '_, '_> {
         if dense >= WHOLE && !(picture && dense > 1.0) {
             return (plain, 1.0, plain.size());
         }
-        let dense = dense.max(LEAST);
+        let dense = if picture { dense } else { dense.max(LEAST) };
         let step = [shown[0] / tw, shown[1] / th];
         let image = matches!(self.frame.draws[i].content, Content::Image { .. } | Content::Video { .. });
         let square = m[1].abs() < 1e-4 && m[2].abs() < 1e-4 && (step[0] / step[1] - 1.0).abs() < 1e-3;
         let full = self.frame.quality.density() >= 1.0;
-        if !image || !square || !full {
-            let dense = if full && dense < 1.0 { (dense * LOOSE).min(1.0) } else { dense };
-            return (plain, dense, self.dense_at(plain.size(), dense));
+        if !image || !square || !full || (picture && tw.min(th) < FEWEST) {
+            let dense = if full && dense < 1.0 && !picture { (dense * LOOSE).min(1.0) } else { dense };
+            let (w, h) = self.dense_at(plain.size(), dense);
+            let least = |v: u32| if picture { v.max(FEWEST as u32) } else { v };
+            return (plain, dense, (least(w), least(h)));
         }
         let s = step[0];
         let x0 = m[4] + ((rect.x - m[4]) / s).floor() * s;

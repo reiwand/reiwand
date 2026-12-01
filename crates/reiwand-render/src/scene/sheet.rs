@@ -2,7 +2,7 @@ use super::item::{Item, Rect, ndc};
 use super::paint::Painter;
 use super::pipes::Mode;
 use super::{Op, Src};
-use reiwand_scene::{Affine, Within};
+use reiwand_scene::{Affine, EffectDensity, Within};
 
 impl Painter<'_, '_, '_> {
     pub(crate) fn sheet(&mut self, i: usize, layer: &str, named: Option<&str>) {
@@ -13,14 +13,19 @@ impl Painter<'_, '_, '_> {
         let Some(skin) = skins.get(layer) else { return };
         let Some(found) = named.and_then(|t| self.picture(t)).or(skin.own.as_ref()) else { return };
         let (tw, th) = found.size();
-        let side = |v: u32, c: f32| (v as f32 * c).ceil().max(1.0) as u32;
+        let picture = self.frame.draws[i].layer.effect_density == Some(EffectDensity::Picture);
+        let q = if picture { self.frame.quality.density() } else { 1.0 };
+        let least = if picture { super::paint::FEWEST } else { 1.0 };
+        let side = |v: u32, c: f32| (v as f32 * c * q).ceil().max(least) as u32;
         let size = (side(tw, found.crop[0]), side(th, found.crop[1]));
         let Some(input) = self.acquire(size) else { return };
         let picture = self.ext(found);
         let uv = crate::texture::within([0.0, 0.0, 1.0, 1.0], found.crop);
         self.flat_pass(input, "fs_texture", (uv, [0.0, 0.0, 1.0, f32::from(u8::from(self.srgb))]), picture);
         let full = Rect { x: 0.0, y: 0.0, w: size.0 as f32, h: size.1 as f32 };
+        let outer = std::mem::replace(&mut self.density, q);
         let out = self.effects_over(i, input, full, Affine::IDENTITY, Within::Sheet);
+        self.density = outer;
         let Some(done) = self.borrow(self.size_of(out), wgpu::TextureFormat::Rgba8UnormSrgb) else {
             self.release(out);
             if out != input {

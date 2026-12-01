@@ -17,8 +17,16 @@ fn sheet(shifted: u32) -> RgbaImage {
 }
 
 fn render(over: Option<&str>, shifted: u32, masked: bool) -> Vec<u8> {
+    rendered(over, (shifted, masked), ("screen", Quality::Q3))
+}
+
+pub(super) fn rendered(
+    over: Option<&str>,
+    (shifted, masked): (u32, bool),
+    (density, q): (&str, Quality),
+) -> Vec<u8> {
     let r = renderer().expect("a renderer");
-    let mut layer = mesh(json!({ "effects": [] }));
+    let mut layer = mesh(json!({ "effects": [], "effect_density": density }));
     layer["clips"] =
         json!([{ "id": "bend", "loop": "repeat", "bones": { "arm": { "rotation": [[0, 90]] } } }]);
     layer["animations"] = json!([{ "clip": "bend" }]);
@@ -57,12 +65,12 @@ fn render(over: Option<&str>, shifted: u32, masked: bool) -> Vec<u8> {
         r.scene_view(&scene, &SceneAssets { images, ..Default::default() }, &Values::new()).unwrap();
     let mut runtime = Runtime::new(Arc::new(scene), Values::new());
     runtime.seek(0.0);
-    let frame = runtime.frame(view.view((SIDE, SIDE)), Quality::Q3);
-    let image = r.render_scene(&mut view, &runtime, &frame, (SIDE, SIDE), Quality::Q3, &[]).unwrap();
+    let frame = runtime.frame(view.view((SIDE, SIDE)), q);
+    let image = r.render_scene(&mut view, &runtime, &frame, (SIDE, SIDE), q, &[]).unwrap();
     pixels(r, image)
 }
 
-fn apart(a: &[u8], b: &[u8]) -> usize {
+pub(super) fn apart(a: &[u8], b: &[u8]) -> usize {
     a.chunks(4).zip(b.chunks(4)).filter(|(x, y)| x.iter().zip(*y).any(|(p, q)| p.abs_diff(*q) > 24)).count()
 }
 

@@ -53,3 +53,28 @@ fn a_layer_with_effects_must_say_where_they_run() {
         "{issues:?}"
     );
 }
+
+fn enlarged(kind: &str, density: &str) -> Scene {
+    let picture = match kind {
+        "mesh" => serde_json::json!({ "type": "mesh", "mesh": "m", "texture": "a" }),
+        _ => serde_json::json!({ "type": "image", "image": "a" }),
+    };
+    let mut layer = serde_json::json!({ "blend_space": "canvas", "id": "a", "size": [1000, 500],
+        "transform": { "scale": [16, 16] }, "effects": [{ "effect": "waves" }], "effect_density": density });
+    picture.as_object().unwrap().iter().for_each(|(k, v)| layer[k] = v.clone());
+    let text = serde_json::json!({ "schema": SCHEMA, "canvas": { "size": [1000, 500], "fit": "fill" },
+        "assets": { "a": { "path": "a.png" }, "m": { "path": "m.glb" } }, "layers": [layer] });
+    Scene::from_json(&reiwand_fill::whole(&text.to_string())).unwrap()
+}
+
+#[test]
+fn an_enlarged_picture_with_the_picture_density_runs_on_its_own_texels() {
+    for kind in ["image", "mesh"] {
+        let (picture, screen) = (enlarged(kind, "picture"), enlarged(kind, "screen"));
+        let a = |s: &Scene| s.thin(s.layers().next().unwrap(), Quality::Q3, 1.0);
+        assert!((a(&picture) - 1.0 / 16.0).abs() < 1e-4, "{kind}: picture {}", a(&picture));
+        assert!((a(&screen) - 0.125).abs() < 1e-4, "{kind}: screen {}, as before", a(&screen));
+        let low = picture.thin(picture.layers().next().unwrap(), Quality::Q1, 1.0);
+        assert!(low < a(&picture), "{kind}: the levels still lower it, {low}");
+    }
+}

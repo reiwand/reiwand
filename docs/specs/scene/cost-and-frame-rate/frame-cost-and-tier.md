@@ -43,11 +43,16 @@ screen that does not magnify the canvas. That is the layer's `effect_density` `s
 every layer with effects. With `picture`, a picture the screen shrinks (more than one texel per
 pixel, after the factor of the level) runs every pass of its effects on its own texels except the
 last pass of its last effect, which runs once per pixel of the screen (its mask mix too) and reads
-its input with one bilinear sample; a picture the screen does not shrink draws as with `screen`. The canvas itself renders at full size at Q3 and half size
+its input with one bilinear sample; a picture the screen enlarges runs its passes at the density of
+its own texels too, a turned or stretched image and a mesh included (not one and a half times), and
+every target of `picture` keeps at least 4 texels on each side. A mesh whose effects run `over` its
+`sheet` runs them on a sheet the size of its picture; with `picture` the level lowers that sheet as
+well (at least 4 texels on each side), every pass runs on it, the last one included, and the posed
+mesh reads it once, bilinear, from its one level. The canvas itself renders at full size at Q3 and half size
 at Q0; at Q2 it renders at one pixel per canvas unit, between three quarters and full size, and at Q1
 at 0.85 pixels per unit, between 0.6 and three quarters, so a screen that magnifies the canvas draws
-fewer pixels that hold no more detail. The cost counts each such layer at that density (above one
-texel per pixel for `picture`), from the
+fewer pixels that hold no more detail. The cost counts each such layer at that density (for `picture`, the
+density of its own texels, with no floor), from the
 magnification of the screen (pixels per canvas unit), the fixed scale of the layer and one texel
 per unit of its `size`. A scene
 that costs more at level `q2` than the 8 units of older integrated and phone GPUs gets a warning

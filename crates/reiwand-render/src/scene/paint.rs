@@ -12,6 +12,7 @@ use std::ops::Range;
 
 mod air;
 mod density;
+pub(crate) use density::FEWEST;
 mod far;
 mod geometry;
 mod kept;
