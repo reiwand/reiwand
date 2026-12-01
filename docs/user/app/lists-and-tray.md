@@ -30,7 +30,8 @@ nothing to show says so and gives its turns to the others until it has wallpaper
 asks only for the name; the sources are chosen on the list's page. The same is done from the
 terminal with `reiwand-ctl playlist source`.
 
-At the top are "Changes in", "Pause the list" and "Stop".
+While the list runs, the first row, "Rotating", says when it changes next and offers "Pause the list"
+(its notice offers "Resume") and "Stop", in words.
 
 Ctrl+↑ and Ctrl+↓ move the chosen wallpaper.
 

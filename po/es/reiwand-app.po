@@ -23299,3 +23299,7 @@ msgstr "Peso %1 · %2 %"
 #: apps/reiwand-app/qml/PlaylistSourceRow.qml
 msgid "More about %1"
 msgstr "Más sobre %1"
+
+#: apps/reiwand-app/qml/PlaylistEditor.qml
+msgid "Rotating"
+msgstr "En rotación"

@@ -90,7 +90,6 @@ Kirigami.Page {
     title: playlist ? playlist.name : App.tr("Playlists")
     padding: 0
     background: null
-    actions: playlist ? editor.actions : []
     Component.onCompleted: {
         load();
         if (query)
