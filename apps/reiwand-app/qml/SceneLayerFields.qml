@@ -23,7 +23,7 @@ ColumnLayout {
         })
     property var held: ({})
     property var fields: []
-    readonly property var placed: [].concat(everyday, ["effects", "id", "type"], sections.reduce((all, section) => all.concat(section[2]), []))
+    readonly property var placed: [].concat(everyday, ["effects", "effect_density", "id", "type"], sections.reduce((all, section) => all.concat(section[2]), []))
 
     function head(field) {
         if (!held.pointer)

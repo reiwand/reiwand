@@ -23661,3 +23661,19 @@ msgstr "A ritmo constante"
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "Steady"
 msgstr "Constante"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml
+msgid "Where the effects run"
+msgstr "Dónde corren los efectos"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml
+msgid "Effects run on the pixels of the screen"
+msgstr "Los efectos corren sobre los píxeles de la pantalla"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml
+msgid "Effects run on the texels of the picture"
+msgstr "Los efectos corren sobre los texeles de la imagen"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml
+msgid "On the texels of the picture, a picture shown smaller than its size keeps its own detail under waves, shake and masks, and costs more."
+msgstr "Sobre los texeles de la imagen, una imagen mostrada más chica que su tamaño conserva su propio detalle bajo ondas, sacudidas y máscaras, y cuesta más."

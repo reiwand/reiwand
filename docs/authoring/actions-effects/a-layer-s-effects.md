@@ -16,7 +16,7 @@ This action takes one variant at a time.
 
 #### variant `add`
 
-Adds an effect at the end of the layer's list, or at position `at`.
+Adds an effect at the end of the layer's list, or at position `at`. On a layer that does not say where its effects run yet, it also writes `"effect_density": "screen"`.
 
 | Argument | Type | What it means |
 |---|---|---|
@@ -150,6 +150,19 @@ reiwand-ctl scene act my-scene effects '{"mask":{"layer":"image","index":0,"shap
 reiwand-ctl scene act my-scene effects '{"mask":{"layer":"image","index":0,"invert":true}}'
 reiwand-ctl scene act my-scene effects '{"mask":{"layer":"image","texture":"picture","channel":"luminance","strength":0.8}}'
 reiwand-ctl scene act my-scene effects '{"mask":{"layer":"image","index":0,"off":true}}'
+```
+
+### `layer` with `effect_density`
+
+Chooses where the effects of a layer run. In the app it is the menu under the layer's **Effects** list.
+
+| Argument | Type | What it means |
+|---|---|---|
+| `layer` | text | (required) Layer id. |
+| `density` | text | (required) `screen`, on the pixels of the screen, or `picture`, on the texels of a picture the screen shrinks. Any other word is rejected. |
+
+```sh
+reiwand-ctl scene act my-scene layer '{"effect_density":{"layer":"image","density":"picture"}}'
 ```
 
 ### `effect_rule`

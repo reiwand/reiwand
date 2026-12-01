@@ -113,6 +113,17 @@ QtObject {
             page.editor.select("/scene/layers/0/effects/0");
             if (page.editor.count("/scene/layers/0/effects") !== 2 || !page.fields.some(field => field.key === "effect" && field.value === "film_grain"))
                 throw new Error(kind + ": the effects did not move");
+            const density = () => JSON.parse(page.editor.value("/scene/layers/0/effect_density") || "null");
+            if (density() !== "screen")
+                throw new Error(kind + ": a layer given effects does not say they run on the screen");
+            page.run("layer", {
+                "effect_density": {
+                    "layer": first,
+                    "density": "picture"
+                }
+            });
+            if (density() !== "picture")
+                throw new Error(kind + ": the effects of a layer do not move to the texels of its picture");
             page.editor.select("/scene/layers/0/opacity");
             if (!page.fields.some(field => field.key === "timeline" && field.value === "intro"))
                 throw new Error(kind + ": the keyframes do not show their timeline");
