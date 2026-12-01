@@ -164,7 +164,9 @@ pub use crate::spare::Spare;
 pub use crate::spend::{MAX_STATEFUL, Over, Spend, over};
 pub use crate::sprites::{STAGES_WGSL, defines_pixel, material_shader, particle_shader};
 pub use crate::stage::{IMAGES, VIDEOS};
-pub use crate::strikes::{STOPPED, end_trials, forgive_strikes, keep_strikes, strike, struck, tried, trying};
+pub use crate::strikes::{
+    STOPPED, end_trials, forgive_strikes, keep_strikes, strike, strike_trying, struck, tried, trying,
+};
 pub use crate::surfaces::{MAX_MATERIAL_IMAGES, MAX_MATERIAL_PARAMS, material_images};
 pub use crate::tier::{Gpu, Tier};
 pub use crate::timeline::{

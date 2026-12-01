@@ -68,9 +68,40 @@ pub fn strike(keys: &[u64]) -> std::io::Result<()> {
     edit(&mut book, |lines| keys.iter().for_each(|key| add(lines, *key, at)))
 }
 
+pub fn strike_trying(keys: &[u64]) -> std::io::Result<()> {
+    let mut book = book();
+    let trying: Vec<u64> = keys.iter().copied().filter(|k| book.mine.contains(k)).collect();
+    book.mine.retain(|k| !trying.contains(k));
+    let at = now();
+    edit(&mut book, |lines| trying.iter().for_each(|key| add(lines, *key, at)))
+}
+
 pub fn forgive_strikes() -> std::io::Result<usize> {
     let mut book = book();
     let before = book.lines.iter().filter(|l| matches!(l, Line::Struck(_, s, _) if *s >= STRIKES)).count();
     edit(&mut book, |lines| lines.retain(|l| matches!(l, Line::Trying(..))))?;
     Ok(before)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{book, strike, strike_trying, trying};
+    use crate::book::Line;
+
+    #[test]
+    fn a_cut_build_strikes_only_the_effects_still_being_tried() {
+        let [struck, tried, other] = [0x5c07_0001_u64, 0x5c07_0002, 0x5c07_0003];
+        trying(struck).unwrap();
+        trying(tried).unwrap();
+        strike(&[struck]).unwrap();
+        strike_trying(&[struck, tried, other]).unwrap();
+        let strikes = |key: u64| {
+            let book = book();
+            book.lines.iter().find_map(|l| matches!(l, Line::Struck(k, ..) if *k == key).then(|| l.clone()))
+        };
+        assert!(matches!(strikes(struck), Some(Line::Struck(_, 1, _))), "struck once already, not twice");
+        assert!(matches!(strikes(tried), Some(Line::Struck(_, 1, _))));
+        assert!(strikes(other).is_none(), "never tried here");
+        assert!(!book().mine.contains(&tried));
+    }
 }

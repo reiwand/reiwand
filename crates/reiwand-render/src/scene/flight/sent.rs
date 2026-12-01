@@ -23,6 +23,7 @@ pub(crate) fn sending(device: &Renderer, view: usize, keys: &[u64]) -> Result<u6
     loop {
         let (serial, index, hang) = {
             let mut f = flight();
+            f.moved = Some(Instant::now());
             let v = f.view(view);
             if v.sent.len() < CAP {
                 v.serial += 1;

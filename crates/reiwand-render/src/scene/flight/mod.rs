@@ -1,10 +1,12 @@
 mod sent;
 mod settle;
+mod stuck;
 
 pub(crate) use sent::{done, idle, sending, sent};
 use std::collections::VecDeque;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
+pub(crate) use stuck::stuck;
 
 const STALE: Duration = Duration::from_secs(20);
 
@@ -28,10 +30,11 @@ struct View {
 
 struct Flight {
     views: Vec<View>,
-    building: Vec<u64>,
+    building: Vec<(u64, Instant)>,
+    moved: Option<Instant>,
 }
 
-static FLIGHT: Mutex<Flight> = Mutex::new(Flight { views: Vec::new(), building: Vec::new() });
+static FLIGHT: Mutex<Flight> = Mutex::new(Flight { views: Vec::new(), building: Vec::new(), moved: None });
 
 fn flight() -> MutexGuard<'static, Flight> {
     FLIGHT.lock().unwrap_or_else(PoisonError::into_inner)
@@ -55,7 +58,8 @@ impl Flight {
 pub fn drawn_effects() -> Vec<u64> {
     let f = flight();
     let sent = f.views.iter().flat_map(|v| &v.sent).filter(|s| s.at.elapsed() < STALE);
-    let mut all: Vec<u64> = sent.flat_map(|s| &s.keys).chain(&f.building).copied().collect();
+    let building = f.building.iter().map(|(k, _)| k);
+    let mut all: Vec<u64> = sent.flat_map(|s| &s.keys).chain(building).copied().collect();
     drop(f);
     all.sort_unstable();
     all.dedup();
@@ -71,18 +75,22 @@ pub(crate) fn hanging() -> bool {
 
 pub(crate) fn building(key: u64, on: bool) {
     let mut f = flight();
-    f.building.retain(|k| *k != key);
+    f.building.retain(|(k, _)| *k != key);
     if on {
-        f.building.push(key);
+        f.building.push((key, Instant::now()));
     }
 }
 
 pub(crate) fn built(key: u64) -> bool {
-    !flight().building.contains(&key)
+    let mut f = flight();
+    f.moved = Some(Instant::now());
+    !f.building.iter().any(|(k, _)| *k == key)
 }
 
 pub(crate) fn pending(view: usize, key: u64) {
-    flight().view(view).pending.push(key);
+    let mut f = flight();
+    f.moved = Some(Instant::now());
+    f.view(view).pending.push(key);
 }
 
 pub(crate) fn trial(view: usize) -> bool {

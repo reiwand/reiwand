@@ -178,7 +178,9 @@ pub fn run(command: Rendering) -> Result<()> {
         without_bloom,
         split,
     });
+    let watch = reiwand_render::cut_stuck_builds(1);
     let reel = renderer.rehearse_versus(open, &wanted, versus.as_ref())?;
+    drop(watch);
     let written = reel.write(&out).with_context(|| fill(told("cannot write %1"), &[&out.display()]))?;
     written.iter().for_each(|p: &PathBuf| println!("{}", p.display()));
     reel.left_out.iter().for_each(|l| eprintln!("{l}"));
