@@ -114,7 +114,7 @@ The selector covers these parts of the render: **Stretch**, **Frames**, **Frames
 
 1. Choose when the child starts: **All the time**, **When a particle starts**, **When a particle ends** or **Following each particle**.
 2. Click **New child system**.
-3. On each child, **Child NAME takes from its parent:** check **Color**, **Size**, **Alpha** or **Speed** (and the depth speed when parent and child have perspective). **Every step while it follows** repeats the inheritance. On a child that follows, **Born as if it had followed for N s** sets `prewarm_each` (0 to 10 seconds): the child starts as if its parent particle had already been emitting it for that long.
+3. On each child, **Child NAME takes from its parent:** check **Color**, **Size**, **Alpha** or **Velocity** (its hint says: "Also the speed in depth, when the parent and the child both have perspective"). **Every step while it follows** repeats the inheritance. On a child that follows, the slider under **Born as if it had followed for N s** sets `prewarm_each` (0 to 10 seconds): the child starts as if its parent particle had already been emitting it for that long.
 4. **Remove the child** deletes it.
 5. **Particle shader** chooses a package effect to draw with; if the engine cannot build it or it is too slow, it is left out and the particles are drawn without it.
 

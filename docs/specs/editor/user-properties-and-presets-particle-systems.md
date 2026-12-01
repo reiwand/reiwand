@@ -47,7 +47,7 @@ curve of the output over the input; a cutout with a two-handle range, its opacit
 ramp it gives; toggles and sliders for the direction, turn, noise speed, spread, phase and speed of
 a turbulent start with a picker of the sound band that moves it, and for the distance, size,
 detail, scatter, drift and sides of a fractal offset; the orientation with a dial for its angle; the perspective with its focal length
-and two-handle ranges for the depth and its speed; what each child takes from its parent particle;
+and two-handle ranges for the depth and its speed; what each child takes from its parent particle (Color, Size, Alpha, Velocity) and, on a child that follows, "Born as if it had followed for N s" with a slider named "Warm-up of each child" (`prewarm_each`, 0 to 10 s in steps of 0.1);
 and the particle shaders of the package with a warning that the engine checks them and may leave
 them out. The curve is a component of its own that plots any `{ points, x, y }` the editor computes,
 so other tools can draw their curves with it. `reiwand-ctl scene act DIR particles` prints
@@ -114,7 +114,7 @@ rest of its state; `reiwand-ctl scene preview DIR --quality Q --restart` does th
 budget as JSON.
 
 
-The systems panel has a section with the settings of the system, all through `settings`: the most particles alive (`capacity`, up to 200 000), the `seed` typed, picked at random or taken from the preview, the seconds simulated before it shows (`prewarm`) and whether particles move with the layer or stay where they were born (`space`).
+The systems panel has a section with the settings of the system, all through `settings`: the most particles alive (`capacity`, up to 200 000), the `seed` typed, picked at random or taken from the preview, the seconds simulated before it shows (`prewarm`, 0 to 30 s) and whether particles move with the layer or stay where they were born (`space`).
 
 Each emitter of the inspector has its rate (a live slider through `settings` with the `emitter`; a
 rate that follows keyframes or a link shows it and offers *Fixed rate*, which replaces it) and an
