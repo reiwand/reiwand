@@ -71,7 +71,8 @@ fn every_list_and_click_target_of_the_main_pages_takes_the_keyboard() {
     assert!(control.contains("activeFocusOnTab: !off") && control.contains("Keys.onReturnPressed"));
     let text = read("qml/RepoStatic.qml");
     assert!(text.contains("FocusList {") && !text.contains("ListView {"));
-    assert!(read("qml/PlaylistEditor.qml").contains("PlaylistWallpapers {"));
+    assert!(read("qml/PlaylistEditor.qml").contains("PlaylistHandLevel {"));
+    assert!(read("qml/PlaylistHandLevel.qml").contains("PlaylistWallpapers {"));
     for page in ["PlaylistWallpapers", "PlaylistHistory"] {
         assert!(read(&format!("qml/{page}.qml")).contains("Sublist {"), "{page}");
     }
