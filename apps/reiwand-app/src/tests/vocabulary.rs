@@ -1,8 +1,6 @@
 use super::{literals, qml_files};
 use std::path::Path;
 
-const LEFT_FOR_OTHERS: [&str; 2] = ["PlaylistEditor.qml", "PlaylistMore.qml"];
-
 fn said(text: &str) -> Vec<&str> {
     let plain = [".tr(", "i18n("].into_iter().flat_map(|call| literals(text, call));
     let in_context = [".trc(", "i18nc("].into_iter().flat_map(|call| {
@@ -23,7 +21,7 @@ fn the_interface_calls_a_list_a_list() {
         let name = path.file_name().unwrap().to_string_lossy().into_owned();
         files.push((format!("tray {name}"), std::fs::read_to_string(&path).unwrap_or_default()));
     }
-    for (name, text) in files.iter().filter(|(name, _)| !LEFT_FOR_OTHERS.contains(&name.as_str())) {
+    for (name, text) in files.iter() {
         for found in said(text) {
             assert!(!found.to_lowercase().contains("playlist"), "{name} says playlist: {found:?}");
         }

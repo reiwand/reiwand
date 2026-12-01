@@ -61,7 +61,7 @@ FocusScope {
         App.act(member, [uid].concat(args), "Playlists1", done ?? null, error => {
             if (!editor || error.name !== App.conflict)
                 return;
-            applicationWindow().showPassiveNotification(App.tr("The playlist changed meanwhile; it was reloaded."));
+            applicationWindow().showPassiveNotification(App.tr("The list changed meanwhile; it was reloaded."));
             editor.load();
         });
     }

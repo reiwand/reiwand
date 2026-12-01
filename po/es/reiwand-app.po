@@ -5571,7 +5571,7 @@ msgid "Change"
 msgstr "Cambiar"
 
 #: apps/reiwand-app/qml/PlaylistEditor.qml
-msgid "The playlist changed meanwhile; it was reloaded."
+msgid "The list changed meanwhile; it was reloaded."
 msgstr "La lista cambió entretanto; se ha vuelto a cargar."
 
 #: apps/reiwand-app/qml/PlaylistEditor.qml apps/reiwand-app/qml/PlaylistNew.qml
@@ -5665,7 +5665,7 @@ msgid "an item that was removed"
 msgstr "un elemento que se quitó"
 
 #: apps/reiwand-app/qml/PlaylistMore.qml
-msgid "Manual playlist"
+msgid "Manual list"
 msgstr "Lista manual"
 
 #: apps/reiwand-app/qml/PlaylistMore.qml
