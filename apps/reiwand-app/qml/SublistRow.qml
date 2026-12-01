@@ -25,7 +25,12 @@ FocusScope {
     Accessible.description: owner.movable ? App.tr("Ctrl+Up and Ctrl+Down change its place") : ""
     Keys.onUpPressed: event => owner.step(index, -1, event.modifiers)
     Keys.onDownPressed: event => owner.step(index, 1, event.modifiers)
-    Keys.onDeletePressed: owner.removeText !== "" && (chosen ? owner.chosenRemoved() : owner.removed(index))
+    Keys.onDeletePressed: {
+        if (owner.removeText === "")
+            return;
+        owner.keep = chosen ? Math.min(...owner.chosen) : index;
+        chosen ? owner.chosenRemoved() : owner.removed(index);
+    }
     Keys.onSpacePressed: event => {
         event.accepted = owner.choosable;
         if (event.accepted)

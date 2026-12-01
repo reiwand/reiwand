@@ -65,7 +65,37 @@ QtObject {
         must(heard.join(" ") === "days=Mon,Wed at=07:30,08:00 at= transition_ms=2000 transition_ms=", "the rules do not keep the values they kept before: " + heard.join(" "));
     }
 
+    function refocusing() {
+        const editor = page.editor;
+        const list = editor.list;
+        editor.wallpapers.open = true;
+        const make = uids => uids.map(uid => ({
+                    "uid": uid,
+                    "title": uid.toUpperCase()
+                }));
+        editor.items = make(["a", "b", "c", "d"]);
+        list.forceLayout();
+        list.chosen = [1, 2];
+        list.rows.itemAt(2).forceActiveFocus(Qt.TabFocusReason);
+        App.backend.press(Qt.Key_Delete, 0);
+        editor.items = make(["a", "d"]);
+        list.forceLayout();
+        list.refocus();
+        const middle = list.rows.itemAt(1).activeFocus;
+        list.chosen = [];
+        list.rows.itemAt(1).forceActiveFocus(Qt.TabFocusReason);
+        App.backend.press(Qt.Key_Delete, 0);
+        editor.items = make(["a"]);
+        list.forceLayout();
+        list.refocus();
+        const last = list.rows.itemAt(0).activeFocus;
+        editor.wallpapers.open = false;
+        must(middle, "after Delete of the chosen wallpapers no row keeps the focus");
+        must(last, "after Delete of the last wallpaper the focus does not go to the one before");
+    }
+
     function exercise() {
         ruling();
+        refocusing();
     }
 }

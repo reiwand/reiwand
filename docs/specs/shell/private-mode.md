@@ -148,7 +148,8 @@ thumbnail and a High night ground), Shift+click or Shift+Up/Down chooses the ran
 row chosen, Ctrl+A chooses every row shown; while something is chosen a plain click toggles a row.
 The line then says "N chosen" with "Remove" (`RemoveEntries` with the positions and uids), "Choose
 all" and "Stop choosing" (Esc); Delete on a chosen row removes the chosen ones. The Remove of a row
-always removes only that row, chosen or not. Nothing
+always removes only that row, chosen or not. After Delete (or Enter on the line's "Remove") the
+focus goes to the row that takes the place of the first one removed, or to the last row. Nothing
 is confirmed: the notice ("N wallpapers were removed from “…”.") offers "Undo", which puts them back
 in their places (`InsertEntries`) or, after "Remove all", in their order (`AddItems`). The choice is
 dropped whenever the list is loaded again. The arrows move between the rows of the page and the

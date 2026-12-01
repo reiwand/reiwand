@@ -30,6 +30,11 @@ Selection {
         editor.edit("RemoveEntries", [at, uids], () => bar.told(at.length, () => App.act("InsertEntries", [uid, at, uids], "Playlists1")));
     }
 
+    function keyed() {
+        list.keep = Math.min(...list.chosen);
+        removeChosen();
+    }
+
     function removeAll() {
         const uid = editor.uid;
         editor.edit("ClearEntries", [], reply => bar.told((reply[0] ?? []).length, () => App.act("AddItems", [uid, reply[0] ?? []], "Playlists1")));
@@ -57,8 +62,8 @@ Selection {
         icon.name: "x"
         text: App.tr("Remove")
         Keys.onSpacePressed: event => event.accepted = true
-        Keys.onReturnPressed: clicked()
-        Keys.onEnterPressed: clicked()
+        Keys.onReturnPressed: bar.keyed()
+        Keys.onEnterPressed: bar.keyed()
         onClicked: bar.removeChosen()
     }
 
