@@ -9,6 +9,8 @@ RowLayout {
     property bool quietWhenNone: false
     property bool skipsArrows: false
     default property alias actions: tail.data
+    property alias end: last.data
+    property bool ending: false
     readonly property var widths: {
         const all = [];
         for (let i = 0; i < tail.children.length; i++) {
@@ -72,5 +74,16 @@ RowLayout {
         }
         columnSpacing: Look.e3
         rowSpacing: Look.e2
+    }
+
+    Item {
+        visible: selection.ending
+        Layout.fillWidth: true
+    }
+
+    Row {
+        id: last
+
+        visible: selection.ending
     }
 }
