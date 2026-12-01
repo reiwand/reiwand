@@ -162,6 +162,7 @@ Chooses where the effects of a layer run. In the app it is the menu under the la
 | `density` | text | (required) `screen`, on the pixels of the screen, or `picture`, on the texels of a picture the screen shrinks. Any other word is rejected. |
 
 ```sh
+reiwand-ctl scene act my-scene add_layer '{"kind":"image","file":"picture.png"}'
 reiwand-ctl scene act my-scene layer '{"effect_density":{"layer":"image","density":"picture"}}'
 ```
 
@@ -178,6 +179,7 @@ Choose how the result of the effects of a layer is drawn on the screen at the en
 Any other word is rejected.
 
 ```sh
+reiwand-ctl scene act my-scene add_layer '{"kind":"text","id":"title"}'
 reiwand-ctl scene act my-scene layer '{"effect_edge":{"layer":"title","edge":"inset"}}'
 reiwand-ctl scene act my-scene layer '{"effect_output":{"layer":"title","output":"straight"}}'
 ```
@@ -194,6 +196,7 @@ Choose the plane the effects of a turned layer run in. In the app it is the menu
 Any other word is rejected. A layer that is not turned draws the same with both.
 
 ```sh
+reiwand-ctl scene act my-scene add_layer '{"kind":"text","id":"title"}'
 reiwand-ctl scene act my-scene layer '{"effect_plane":{"layer":"title","plane":"layer"}}'
 ```
 

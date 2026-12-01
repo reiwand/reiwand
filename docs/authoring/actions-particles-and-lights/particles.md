@@ -195,7 +195,7 @@ Gives an emitter at a point the births of a table file, in place of drawing them
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
 reiwand-ctl scene act my-scene particles '{"shape":{"system":"sparks","emitter":0,"shape":{"point":[960,540]}}}'
-printf 'time,offset_x,offset_y,velocity_x,velocity_y,size,life,rotation,spin,frame,red,green,blue,alpha,random\n0,40,0,160,0,10,2,0,0,0,1,0.82,0.48,1,0.04\n0.1,20,34.6,80,138.6,6,2,0,0,0,1,0.48,0.24,1,0.13\n' > my-scene/sparks.csv
+printf 'time,offset_x,offset_y,velocity_x,velocity_y,size,life,rotation,spin,frame,red,green,blue,alpha,random,depth,depth_speed\n0,40,0,160,0,10,2,0,0,0,1,0.82,0.48,1,0.04,0,0\n0.1,20,34.6,80,138.6,6,2,0,0,0,1,0.48,0.24,1,0.13,0,0\n' > my-scene/sparks.csv
 reiwand-ctl scene act my-scene particles '{"births":{"system":"sparks","emitter":0,"file":"sparks.csv","end":"repeat","period":3}}'
 reiwand-ctl scene act my-scene particles '{"births":{"system":"sparks","emitter":0}}'
 ```
