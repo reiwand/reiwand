@@ -45,6 +45,7 @@ pub enum Issue {
     BirthColumn(String),
     BirthOrder(String),
     BornChild(String),
+    OneSide(String),
 }
 
 impl Issue {
@@ -166,6 +167,11 @@ impl Issue {
             Issue::BornChild(p) => said(
                 "scene.born_child",
                 "%1 names a system with a table of births, which a child born from its parent cannot have",
+                &[p],
+            ),
+            Issue::OneSide(p) => said(
+                "scene.one_side",
+                "%1 takes left or right with separate blocks; for the mean of both, average the two results in the script",
                 &[p],
             ),
         }

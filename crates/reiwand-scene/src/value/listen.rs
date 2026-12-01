@@ -121,14 +121,14 @@ impl SceneListen {
     pub fn problems(&self, path: &str) -> Vec<Issue> {
         let mut found = self.listen().problems(path);
         if self.analysis == ListenAnalysis::Blocks {
-            let wrong = [
-                ("kind", self.kind != AudioKind::Absolute),
-                ("unit", self.unit != AudioUnit::Amplitude),
-                ("channel", self.channel == AudioChannel::Average),
-            ];
+            let wrong =
+                [("kind", self.kind != AudioKind::Absolute), ("unit", self.unit != AudioUnit::Amplitude)];
             found.extend(
                 wrong.into_iter().filter(|(_, w)| *w).map(|(f, _)| Issue::Type(format!("{path}/{f}"))),
             );
+            if self.channel == AudioChannel::Average {
+                found.push(Issue::OneSide(format!("{path}/channel")));
+            }
         }
         found
     }

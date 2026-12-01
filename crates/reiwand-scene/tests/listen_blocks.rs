@@ -31,5 +31,5 @@ fn a_listen_on_blocks_takes_only_absolute_amplitude() {
 #[test]
 fn a_listen_on_blocks_leaves_the_mean_to_the_processed_outputs() {
     let found = format!("{:?}", listening(&["left", "average"], "absolute").unwrap_err());
-    assert!(found.contains("/listens/1/channel"), "{found}");
+    assert!(found.contains("/listens/1/channel") && found.contains("OneSide"), "{found}");
 }

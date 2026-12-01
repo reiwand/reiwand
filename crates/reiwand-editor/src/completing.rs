@@ -62,6 +62,7 @@ pub fn complete_all(doc: &Value, ops: Vec<Op>) -> Vec<Op> {
     if let Some(camera) = crate::contextual::camera(doc, &done) {
         done.extend([Op::Add { path: "/scene/camera3d".into(), value: camera }]);
     }
+    done.extend(crate::one_side::step(doc, &done));
     done
 }
 

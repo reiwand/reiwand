@@ -6260,6 +6260,10 @@ msgid "%1 does not fit the type of this field"
 msgstr "%1 no encaja con el tipo de este campo"
 
 #: crates/reiwand-scene/src/issue.rs
+msgid "%1 takes left or right with separate blocks; for the mean of both, average the two results in the script"
+msgstr "%1 toma left o right con bloques separados; para la media de los dos, promedia los dos resultados en el script"
+
+#: crates/reiwand-scene/src/issue.rs
 msgid "%1 keyframe times are not increasing"
 msgstr "los tiempos de los fotogramas clave de %1 no van en aumento"
 

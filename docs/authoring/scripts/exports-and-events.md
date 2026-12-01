@@ -61,7 +61,8 @@ of the scene, each with `kind`, `unit`, `channel` (`average`, `left` or `right`)
 `blocks`: separate blocks every 30 ms, only with `absolute`, `amplitude` and `left` or `right`; for the mean, average your two processed results) and, with `surge`, `window`,
 `reference` and `hold_silence`, and read them with `audio.heard(n)` (64 bands) or `audio.heard(n, 16)`;
 an `n` you did not declare throws `RangeError`. In the editor, *Audio inputs* under the canvas lists
-them, adds one and opens each to choose its fields.
+them, adds one and opens each to choose its fields; with separate blocks its *Channel* offers only left
+and right, and choosing separate blocks on an input that reads the mean moves it to left.
 
 **Timing.** What a script returns shows on the next frame. With `"applies": "same_frame"` on its entry
 (in the editor, *Show what it returns on the same frame* in the script's row) the frame waits for it

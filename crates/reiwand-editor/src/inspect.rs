@@ -95,6 +95,7 @@ pub fn fields_from(dir: Option<&Path>, doc: &Value, pointer: &str, time: f64, ow
             "" => f.default.clone(),
             _ => Value::Null,
         };
+        crate::one_side::options(doc, f);
     }
     out
 }
