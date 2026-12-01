@@ -118,7 +118,17 @@ QtObject {
         must(esc.join() === [App.tr("Stop choosing"), "false", "false"].join(), "while choosing, Esc is shown with two meanings: " + esc.join());
     }
 
+    function shelf() {
+        const main = CheckKit.find(page.shelf, item => item.text === (App.outputs.length > 1 ? App.tr("Start on %1", App.screen(page.target)) : App.trc("playlists", "Start")));
+        page.creator.open();
+        const quiet = main.highlighted;
+        page.creator.close();
+        const back = main.highlighted;
+        must(!quiet && back, "with New playlist open the shelf keeps its accented Start: " + [quiet, back].join());
+    }
+
     function exercise() {
+        shelf();
         ruling();
         steady();
         refocusing();
