@@ -63,7 +63,7 @@ QtObject {
         const pauseFirst = bar.pause.first === true;
         bar.destroy();
         must(text === App.tr("Rotating on your desktop: the list “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the list in the header is not named in full for screen readers: " + text);
-        must(brief === App.tr("List “%1” · %2", "Sea", App.tr("%1 min", 7)), "the list in the header does not say which list and when it changes: " + brief);
+        must(brief === App.tr("List “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the list in the header does not say which list and when it changes next: " + brief);
         must(alone && !loose, "the rotating list shares its row with something else, or is a loose sentence again");
         must(steered.join("|") === [App.tr("Previous"), App.tr("Pause"), App.tr("Next"), App.tr("Pause the list")].join("|"), "the playback group is not Previous, Pause, Next, Pause the list: " + steered.join("|"));
         must(stopIcon !== "pause-fill", "the pause of the list looks like the pause of the wallpaper");
