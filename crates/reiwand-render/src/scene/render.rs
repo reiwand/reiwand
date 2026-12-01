@@ -64,12 +64,9 @@ impl Renderer {
             screen,
             stage: screen.then(reiwand_scene::Affine::scale(v.canvas.map(|v| v as f32))),
             full,
+            shut: false,
             clip: None,
-            moment: {
-                let mut h = std::hash::DefaultHasher::new();
-                bytemuck::bytes_of(&super::item::FrameData { dt: 0.0, ..data }).hash(&mut h);
-                h.finish()
-            },
+            moment: data.moment(),
             srgb,
             format,
             state_format,

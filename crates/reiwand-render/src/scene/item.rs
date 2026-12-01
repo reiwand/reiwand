@@ -83,6 +83,15 @@ pub(crate) struct FrameData {
     pub(crate) rest: [f32; 2],
 }
 
+impl FrameData {
+    pub(crate) fn moment(&self) -> u64 {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::hash::DefaultHasher::new();
+        bytemuck::bytes_of(&FrameData { dt: 0.0, ..*self }).hash(&mut h);
+        h.finish()
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct Rect {
     pub(crate) x: f32,

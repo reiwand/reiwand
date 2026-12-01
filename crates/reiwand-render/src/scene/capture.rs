@@ -46,7 +46,12 @@ impl Painter<'_, '_, '_> {
         let Some(src) = self.under(rect, target) else { return };
         let out = match d.effects.is_empty() {
             true => src,
-            false => self.effects(i, src, rect, invert(grab).then(rect.affine())),
+            false => {
+                let outer = std::mem::replace(&mut self.shut, true);
+                let out = self.effects(i, src, rect, invert(grab).then(rect.affine()));
+                self.shut = outer;
+                out
+            }
         };
         if out != src {
             self.release(src);

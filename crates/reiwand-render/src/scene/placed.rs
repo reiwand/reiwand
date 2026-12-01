@@ -64,7 +64,7 @@ impl Painter<'_, '_, '_> {
 
     pub(crate) fn placed(&self, rect: Rect, (w, h): (u32, u32), fx: Fx) -> Fx {
         let px = scale_of(self.screen) * w as f32 / rect.w.max(1.0);
-        let f = self.full;
+        let f = self.room();
         let (x0, y0) = (((f.x - rect.x) / rect.w).max(0.0), ((f.y - rect.y) / rect.h).max(0.0));
         let (x1, y1) = (((f.x + f.w - rect.x) / rect.w).min(1.0), ((f.y + f.h - rect.y) / rect.h).min(1.0));
         Fx {
@@ -74,6 +74,14 @@ impl Painter<'_, '_, '_> {
             clip: [x0, y0, x1.max(x0), y1.max(y0)],
             ..fx
         }
+    }
+
+    pub(crate) fn room(&self) -> Rect {
+        if self.backdrop.is_some() || self.shut {
+            return self.full;
+        }
+        let corners = [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0]].map(|p| self.stage.apply(p));
+        Rect::around(corners).map_or(self.full, |c| c.union(self.full))
     }
 
     pub(crate) fn base(&mut self, e: &EffectDraw<'_>, layer_uv: Affine) -> (Fx, Src) {

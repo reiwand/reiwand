@@ -112,7 +112,7 @@ impl<'a> Painter<'a, '_, '_> {
     fn isolated(&mut self, i: usize) -> Option<(Src, Rect)> {
         let frame = self.frame;
         let d = &frame.draws[i];
-        let (rect, dense, size) = self.fitted(i, self.extent(i)?.pixels(self.full)?);
+        let (rect, dense, size) = self.fitted(i, self.extent(i)?.pixels(self.room())?);
         let id = d.layer as *const Layer as usize;
         let (fed, moving) = self.feeding(i..d.end);
         let still = !d.dynamic && self.backdrop.is_none() && !moving && !self.shifting(i..d.end);

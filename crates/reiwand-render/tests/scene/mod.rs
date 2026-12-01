@@ -11,6 +11,7 @@ use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+mod canvas_box;
 mod compose;
 mod covers;
 mod gl;
@@ -64,9 +65,13 @@ impl Shot {
     }
 
     fn pixels(&mut self, r: &Renderer) -> Vec<u8> {
-        let frame = self.runtime.frame(self.view.view(SIZE), Quality::Q3);
-        let image = r.render_scene(&mut self.view, &self.runtime, &frame, SIZE, Quality::Q3, &[]).unwrap();
-        let mut target = r.create_target(SIZE.0, SIZE.1).unwrap();
+        self.pixels_at(r, SIZE)
+    }
+
+    fn pixels_at(&mut self, r: &Renderer, size: (u32, u32)) -> Vec<u8> {
+        let frame = self.runtime.frame(self.view.view(size), Quality::Q3);
+        let image = r.render_scene(&mut self.view, &self.runtime, &frame, size, Quality::Q3, &[]).unwrap();
+        let mut target = r.create_target(size.0, size.1).unwrap();
         let mut pixels = Vec::new();
         let layer = Layer {
             image: Some(image),
