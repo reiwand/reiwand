@@ -98,7 +98,7 @@ Fields of an asset:
 | `linear` | `true` for images that are data and not colors: depth maps, normal maps, flow maps, masks. |
 | `filter` | `linear` (smooth) or `nearest` (sharp pixels). |
 | `wrap` | What happens outside the image: `clamp`, `repeat` or `mirror`. With `repeat` or `mirror`, an image layer larger than the image is filled with copies instead of stretching it. |
-| `mipmaps` | `true` or `false` forces the small copies for images that are seen smaller. |
+| `mipmaps` | `true` or `false` forces the small copies for images that are seen smaller; the picture of a particle sprite always has them (unless `false`), so a small sprite is not noisy. |
 | `atlas`, `rects` | A sprite sheet: `[rows, columns]` of equal cells, or up to 256 rectangles `[x, y, width, height]`. Not both at once. |
 | `frames` | How many cells are played, from 1 to 256. |
 | `fps`, `durations` | Frames per second (0.1 to 120) or a duration per frame (0.001 to 60 s). Not both. |

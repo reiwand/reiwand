@@ -20,7 +20,7 @@ reflections of models and the textures of effects through an uncompressed copy o
 padded texture are left out, and the frames of an array whose sides are not a multiple of 4 are
 kept uncompressed. The levels of the file are its mipmaps: the first level no larger than the largest texture the card
 takes is drawn, `mipmaps: false` keeps only that one, and a file of one level is mipped like any
-other picture. `linear`, `filter`, `wrap`, `atlas` and the frames of a sprite sheet apply as to
+other picture, and the sprites of particles read the levels of a picture as a layer does, mixing the two nearest. `linear`, `filter`, `wrap`, `atlas` and the frames of a sprite sheet apply as to
 other pictures. The file stays packed in memory and only becomes plain pixels
 when the CPU needs them (pointer tests against its alpha, particles shaped by it), so a scene of
 KTX2 pictures takes about a quarter of the video memory of the same pictures in PNG. The 512 MiB that

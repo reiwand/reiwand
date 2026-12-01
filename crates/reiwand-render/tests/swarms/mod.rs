@@ -15,6 +15,7 @@ mod drawn;
 mod families;
 mod fields;
 mod looks;
+mod minified;
 mod nearplane;
 mod noised;
 mod pixels;
