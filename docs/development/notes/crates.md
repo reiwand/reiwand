@@ -337,7 +337,7 @@
 
 ### `crates/reiwand-render/tests/skins/grid.rs`
 
-- `assert!(line[lit[0]].abs_diff(227) <= 1, "{line:?}");`: The pixel centre lies 0.109 texel from the centre of the column: 255 * (1 - 0.109) in stored values.
+- `assert!(line[lit[0]].abs_diff(227) <= 1, "{line:?}");`: The pixel centre lies 0.109 texel from the centre of the column: 255 * (1 - 0.109) in stored values; with `filter_values: "light"` the same weight mixed in linear light reads 242.
 
 ### `crates/reiwand-render/tests/swarms/anchors.rs`
 

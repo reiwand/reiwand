@@ -83,8 +83,11 @@ fn warned_off(doc: &Value) -> Vec<String> {
 fn an_image_layer_names_the_file_of_its_picture_for_its_thumbnail() {
     let doc = json!({ "scene": { "assets": { "hills": { "path": "hills.png" } } } });
     let picture = |layer: Value| reiwand_editor::outline::picture(&doc, &layer);
-    assert_eq!(picture(json!({ "type": "image", "image": "hills" })), json!("hills.png"));
-    assert_eq!(picture(json!({ "type": "image", "image": "gone" })), Value::Null);
+    assert_eq!(
+        picture(json!({ "type": "image", "filter_values": "light", "image": "hills" })),
+        json!("hills.png")
+    );
+    assert_eq!(picture(json!({ "type": "image", "filter_values": "light", "image": "gone" })), Value::Null);
     assert_eq!(picture(json!({ "type": "video", "image": "hills" })), Value::Null);
 }
 

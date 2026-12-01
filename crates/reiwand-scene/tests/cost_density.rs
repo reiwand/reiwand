@@ -4,7 +4,7 @@ fn scene(effects: bool) -> Scene {
     let fx = if effects { serde_json::json!([{ "effect": "waves" }]) } else { serde_json::json!([]) };
     let text = serde_json::json!({ "schema": SCHEMA, "canvas": { "size": [1000, 500], "fit": "fill" },
         "assets": { "a": { "path": "a.png" } },
-        "layers": [{ "blend_space": "canvas", "id": "a", "type": "image", "image": "a", "size": [1000, 500], "effects": fx }] });
+        "layers": [{ "blend_space": "canvas", "id": "a", "type": "image", "filter_values": "light", "image": "a", "size": [1000, 500], "effects": fx }] });
     Scene::from_json(&reiwand_fill::whole(&text.to_string())).unwrap()
 }
 
@@ -24,7 +24,7 @@ fn a_magnified_scene_counts_its_layer_effects_at_the_density_of_their_pictures()
 fn shrunk(density: &str) -> Scene {
     let text = serde_json::json!({ "schema": SCHEMA, "canvas": { "size": [1000, 500], "fit": "fill" },
         "assets": { "a": { "path": "a.png" } },
-        "layers": [{ "blend_space": "canvas", "id": "a", "type": "image", "image": "a", "size": [1000, 500],
+        "layers": [{ "blend_space": "canvas", "id": "a", "type": "image", "filter_values": "light", "image": "a", "size": [1000, 500],
             "transform": { "scale": [0.5, 0.5] }, "effects": [{ "effect": "waves" }], "effect_density": density }] });
     Scene::from_json(&reiwand_fill::whole(&text.to_string())).unwrap()
 }
@@ -56,8 +56,10 @@ fn a_layer_with_effects_must_say_where_they_run() {
 
 fn enlarged(kind: &str, density: &str) -> Scene {
     let picture = match kind {
-        "mesh" => serde_json::json!({ "type": "mesh", "alpha_mix": "light", "mesh": "m", "texture": "a" }),
-        _ => serde_json::json!({ "type": "image", "image": "a" }),
+        "mesh" => {
+            serde_json::json!({ "type": "mesh", "alpha_mix": "light", "filter_values": "light", "mesh": "m", "texture": "a" })
+        }
+        _ => serde_json::json!({ "type": "image", "filter_values": "light", "image": "a" }),
     };
     let mut layer = serde_json::json!({ "blend_space": "canvas", "id": "a", "size": [1000, 500],
         "transform": { "scale": [16, 16] }, "effects": [{ "effect": "waves" }], "effect_density": density });

@@ -165,6 +165,7 @@
       },
       "type": "mesh",
       "alpha_mix": "light",
+      "filter_values": "light",
       "visible": true
     }
   ],

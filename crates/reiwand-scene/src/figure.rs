@@ -29,6 +29,7 @@ pub struct MeshLayer {
     pub depth: Option<MeshDepth>,
     pub posing: Posing,
     pub alpha_mix: crate::mixing::AlphaMix,
+    pub filter_values: crate::mixing::FilterValues,
     #[serde(flatten)]
     pub rig: Rig,
 }

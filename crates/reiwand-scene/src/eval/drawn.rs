@@ -14,6 +14,7 @@ pub enum Content<'a> {
         asset: Cow<'a, str>,
         size: Option<[f32; 2]>,
         frame: Option<u32>,
+        filter: crate::FilterValues,
     },
     Video {
         asset: Cow<'a, str>,
@@ -58,6 +59,7 @@ pub enum Content<'a> {
         relief: Option<crate::Relief>,
         posing: crate::Posing,
         mix: crate::AlphaMix,
+        filter: crate::FilterValues,
         sheet: bool,
     },
     Model {

@@ -146,7 +146,7 @@ pub fn effects() -> Value {
     let built =
         reiwand_scene::builtin().iter().filter(|d| reiwand_scene::newer_params(&d.id).next().is_some());
     let set = built.map(whole);
-    let layer = |(i, e): (usize, Value)| json!({ "blend_space": "canvas", "id": format!("e{i}"), "type": "image", "image": "sky", "effects": [e] });
+    let layer = |(i, e): (usize, Value)| json!({ "blend_space": "canvas", "id": format!("e{i}"), "type": "image", "filter_values": "light", "image": "sky", "effects": [e] });
     let layers: Vec<Value> = used.chain(set).enumerate().map(layer).collect();
     json!({ "manifest": { "inputs": ["audio", "pointer", "clicks"] }, "scene": { "layers": layers } })
 }

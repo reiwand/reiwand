@@ -1,7 +1,7 @@
 use super::*;
 
 fn strip(r: &Renderer, rgb: Value, on: bool) -> Option<(u32, u32, Vec<u8>)> {
-    let layers = json!([{ "blend_space": "canvas", "id": "p", "type": "image", "image": "p" }, rgb]);
+    let layers = json!([{ "blend_space": "canvas", "id": "p", "type": "image", "filter_values": "light", "image": "p" }, rgb]);
     let text =
         json!({ "canvas": canvas("#000000"), "assets": { "p": { "path": "p.png" } }, "layers": layers });
     let mut shot = Shot::with(r, text, &[("p", halves([255, 0, 0, 255], [0, 0, 255, 255]))]);
@@ -39,7 +39,7 @@ fn an_rgb_layer_sends_its_capture_shrunk_to_the_strip() {
 #[test]
 fn the_rgb_layer_leaves_the_picture_alone() {
     let Some(r) = renderer() else { return };
-    let layers = |rgb: bool| json!([{ "blend_space": "canvas", "id": "p", "type": "image", "image": "p" }, { "blend_space": "canvas", "id": "rgb", "type": "adjustment", "rgb": rgb }]);
+    let layers = |rgb: bool| json!([{ "blend_space": "canvas", "id": "p", "type": "image", "filter_values": "light", "image": "p" }, { "blend_space": "canvas", "id": "rgb", "type": "adjustment", "rgb": rgb }]);
     let shot = |rgb: bool| {
         let text = json!({ "canvas": canvas("#000000"), "assets": { "p": { "path": "p.png" } }, "layers": layers(rgb) });
         let mut shot = Shot::with(r, text, &[("p", halves([255, 0, 0, 255], [0, 0, 255, 255]))]);

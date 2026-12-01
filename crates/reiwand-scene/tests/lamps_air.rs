@@ -23,7 +23,7 @@ fn spot(id: &str, extra: Json) -> Json {
 }
 
 fn wall(id: &str, lit: bool) -> Json {
-    let mut w = json!({ "blend_space": "canvas", "id": id, "type": "image", "image": "wall" });
+    let mut w = json!({ "blend_space": "canvas", "id": id, "type": "image", "filter_values": "light", "image": "wall" });
     if lit {
         w["lighting"] = json!({});
     }
@@ -113,8 +113,7 @@ fn lamps_carry_their_air_and_picture_and_drop_the_air_at_the_lowest_level() {
     assert_eq!(runtime.frame(view, Quality::Q0).lamps[0].air, None);
     let shown = runtime.frame(view, Quality::Q3);
     assert!(shown.draws.iter().any(|d| d.layer.id == "w"));
-    let hidden =
-        json!({ "blend_space": "canvas", "id": "w", "type": "image", "image": "wall", "visible": false });
+    let hidden = json!({ "blend_space": "canvas", "id": "w", "type": "image", "filter_values": "light", "image": "wall", "visible": false });
     let s = spot("s", json!({ "texture": { "layer": "w" } }));
     let runtime = Runtime::new(Arc::new(scene(json!([hidden, s]))), Values::new());
     let frame = runtime.frame(view, Quality::Q3);

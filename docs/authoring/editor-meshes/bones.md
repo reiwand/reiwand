@@ -105,7 +105,7 @@ reiwand-ctl scene act my-scene parts '{"layer":"doll","depth":{"scale":2}}'
 reiwand-ctl scene act my-scene mesh_depth '{"layer":"doll","by":20,"radius":0.15,"points":[[0.5,0.5]]}'
 ```
 
-## How to choose how soft edges mix
+## How to choose how soft edges mix and how the texture is smoothed
 
 **Where it is:** the mesh's inspector, in the "Mesh" section.
 
@@ -115,11 +115,14 @@ reiwand-ctl scene act my-scene mesh_depth '{"layer":"doll","by":20,"radius":0.15
    blend space is sRGB: **Mixed in light, as before** (`light`) or **Mixed like an image layer**
    (`canvas`), which draws the same pixels as an image layer with that texture. On a linear canvas
    both look the same.
+2. **Texture smoothing** chooses how the texture is mixed between its pixels: **In light**
+   (`light`) or **On the stored values** (`stored`), as image editors that filter encoded pixels do.
 
 **In the terminal:**
 
 ```sh
 reiwand-ctl scene act my-scene set '{"pointer":"/scene/layers/0/alpha_mix","value":"canvas"}'
+reiwand-ctl scene act my-scene set '{"pointer":"/scene/layers/0/filter_values","value":"stored"}'
 ```
 
 ## How to make a chain of bones reach a target

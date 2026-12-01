@@ -13,7 +13,7 @@ fn layers(post: Value) -> Value {
     let spin = json!({ "timeline": "spin", "keys": [[0, 0], [4, 360]] });
     let slide = json!({ "timeline": "spin", "keys": [[0, [30, 60]], [4, [130, 60]]] });
     json!([
-        { "blend_space": "canvas", "id": "back", "type": "image", "image": "photo", "size": [160, 90], "effects": [{ "effect": "blur", "params": { "radius": 4 } }] },
+        { "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "photo", "size": [160, 90], "effects": [{ "effect": "blur", "params": { "radius": 4 } }] },
         { "blend_space": "canvas", "id": "star", "type": "shape", "shape": { "star": { "points": 5, "size": 24 } }, "fill": "#ffcc66",
           "transform": { "position": [40, 30], "rotation": spin } },
         { "blend_space": "canvas", "id": "card", "type": "solid", "color": "#4060ff80", "size": [40, 30], "blend": "overlay", "transform": { "position": [45, 35] } },

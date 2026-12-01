@@ -13,7 +13,7 @@ const BLUE: [u8; 3] = [0, 0, 255];
 
 fn halved(r: &Renderer, mut canvas: Value, more: Value) -> Shot {
     let mut layers = vec![
-        json!({ "blend_space": "canvas", "id": "img", "type": "image", "image": "rb", "size": [100, 50] }),
+        json!({ "blend_space": "canvas", "id": "img", "type": "image", "filter_values": "light", "image": "rb", "size": [100, 50] }),
     ];
     layers.extend(more.as_array().cloned().unwrap_or_default());
     canvas["background"] = json!("#000000");

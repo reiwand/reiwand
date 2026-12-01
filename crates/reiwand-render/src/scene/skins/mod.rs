@@ -15,6 +15,7 @@ pub(crate) mod size;
 mod steady;
 #[cfg(test)]
 mod stitched;
+mod stored;
 mod wave;
 #[cfg(test)]
 mod waved;
@@ -23,6 +24,7 @@ pub(crate) use grid::{Grid, Place};
 pub(crate) use make::Skin;
 
 pub(crate) const FORMAT: Format = Format::Rgba8UnormSrgb;
+pub(crate) const RAW: Format = Format::Rgba8Unorm;
 pub(crate) const DEPTH: Format = Format::Depth24PlusStencil8;
 pub(crate) const BONES: usize = 768;
 pub(crate) const PIECES: usize = 3 + 384;

@@ -21,7 +21,7 @@ Gathers layers. It is for moving, rotating, blending or applying effects to all 
           "visible": true
         },
         {
-          "blend_space": "canvas", "id": "interior", "type": "image", "image": "sky",
+          "blend_space": "canvas", "id": "interior", "type": "image", "filter_values": "light", "image": "sky",
           "size": [1400, 790],
           "transform": {
             "position": {

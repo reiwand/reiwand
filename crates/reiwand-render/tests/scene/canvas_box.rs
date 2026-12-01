@@ -18,7 +18,7 @@ fn red_columns(pixels: &[u8], (w, h): (u32, u32)) -> Vec<u32> {
 fn an_effect_shows_the_part_of_the_canvas_that_the_screen_leaves_out() {
     let Some(r) = renderer() else { return };
     let strip = Pixels::new(RgbaImage::from_fn(160, 90, |x, _| Rgba(if x < 6 { RED } else { GREEN })));
-    let layers = json!([{ "blend_space": "canvas", "id": "i", "type": "image", "image": "strip", "size": [160, 90],
+    let layers = json!([{ "blend_space": "canvas", "id": "i", "type": "image", "filter_values": "light", "image": "strip", "size": [160, 90],
         "effects": [{ "effect": "transform", "params": { "offset": [0.15, 0] } }] }]);
     let canvas = json!({ "size": [160, 90], "background": "#000000" });
     let mut shot = Shot::new(r, canvas, layers, &[("strip", strip)]);
@@ -37,7 +37,7 @@ fn an_effect_shows_the_part_of_the_canvas_that_the_screen_leaves_out() {
 fn without_margin_a_moved_picture_stops_at_the_edge_of_its_layer() {
     let Some(r) = renderer() else { return };
     let red = Pixels::new(RgbaImage::from_pixel(70, 90, Rgba(RED)));
-    let layers = json!([{ "blend_space": "canvas", "id": "i", "type": "image", "image": "red", "size": [70, 90],
+    let layers = json!([{ "blend_space": "canvas", "id": "i", "type": "image", "filter_values": "light", "image": "red", "size": [70, 90],
         "transform": { "position": [45, 45] },
         "effects": [{ "effect": "transform", "params": { "offset": [0.5, 0] } }] }]);
     let canvas = json!({ "size": [160, 90], "background": "#000000" });
@@ -53,7 +53,7 @@ fn an_adjustment_layer_moves_what_is_drawn_under_it_on_any_screen_shape() {
         Rgba(if (40..50).contains(&x) { RED } else { GREEN })
     }));
     let layers = json!([
-        { "blend_space": "canvas", "id": "i", "type": "image", "image": "strip", "size": [160, 90] },
+        { "blend_space": "canvas", "id": "i", "type": "image", "filter_values": "light", "image": "strip", "size": [160, 90] },
         { "blend_space": "canvas", "id": "a", "type": "adjustment",
           "effects": [{ "effect": "transform", "params": { "offset": [0.1, 0] } }] }]);
     let canvas = json!({ "size": [160, 90], "background": "#000000" });
@@ -70,7 +70,7 @@ fn a_captured_backdrop_is_read_only_where_the_screen_drew_it() {
     let Some(r) = renderer() else { return };
     let ramp = Pixels::new(RgbaImage::from_fn(160, 90, |x, _| Rgba([(x * 3 % 256) as u8, 0, 0, 255])));
     let layers = json!([
-        { "blend_space": "canvas", "id": "i", "type": "image", "image": "ramp", "size": [160, 90] },
+        { "blend_space": "canvas", "id": "i", "type": "image", "filter_values": "light", "image": "ramp", "size": [160, 90] },
         { "blend_space": "canvas", "id": "a", "type": "adjustment", "redraw": true,
           "effects": [{ "effect": "transform", "params": { "offset": [0.05, 0] } }] }]);
     let canvas = json!({ "size": [160, 90], "background": "#000000" });

@@ -1,5 +1,5 @@
-use super::{BONES, DEPTH, FORMAT, PIECES, Skinner};
-use crate::texture::{GpuImage, create_texture, gpu_image};
+use super::{BONES, DEPTH, FORMAT, PIECES, RAW, Skinner};
+use crate::texture::{GpuImage, create_texture, create_viewed, gpu_image, next_id};
 use crate::{RenderError, Renderer};
 use reiwand_scene::{MORPH_WIDTH, Rigged, Wrapping};
 use wgpu::{BufferUsages as B, TextureUsages as U};
@@ -9,6 +9,7 @@ pub(crate) struct Skin {
     pub(crate) generation: u64,
     pub(crate) relief: Option<reiwand_scene::Relief>,
     pub(crate) image: GpuImage,
+    pub(crate) raw: GpuImage,
     pub(crate) depth: wgpu::TextureView,
     pub(crate) vertices: wgpu::Buffer,
     pub(crate) indices: wgpu::Buffer,
@@ -54,12 +55,21 @@ impl Renderer {
         self.skinner.get_or_init(|| super::skinner(&self.device))
     }
 
-    pub(crate) fn skin_targets(&self, size: (u32, u32)) -> (GpuImage, wgpu::TextureView) {
+    pub(crate) fn skin_targets(&self, size: (u32, u32)) -> (GpuImage, GpuImage, wgpu::TextureView) {
         let usage = U::RENDER_ATTACHMENT | U::TEXTURE_BINDING | U::COPY_SRC;
-        let image = gpu_image(create_texture(&self.device, "reiwand-render skin", size, FORMAT, usage));
+        let made = create_viewed(&self.device, "reiwand-render skin", size, (FORMAT, &[RAW]), usage);
+        let image = gpu_image(made);
+        let raw = GpuImage {
+            view: image
+                .texture
+                .create_view(&wgpu::TextureViewDescriptor { format: Some(RAW), ..Default::default() }),
+            id: next_id(),
+            format: RAW,
+            ..image.clone()
+        };
         let depth =
             create_texture(&self.device, "reiwand-render skin depth", size, DEPTH, U::RENDER_ATTACHMENT);
-        (image, depth.create_view(&Default::default()))
+        (image, raw, depth.create_view(&Default::default()))
     }
 
     pub(crate) fn fresh_skin(
@@ -69,7 +79,7 @@ impl Renderer {
         atlased: bool,
     ) -> Result<Skin, RenderError> {
         self.scoped(|| {
-            let (image, depth) = self.skin_targets(size);
+            let (image, raw, depth) = self.skin_targets(size);
             let fill = |label, bytes: &[u8], usage| {
                 crate::filled::filled((&self.device, &self.queue), label, bytes, usage)
             };
@@ -107,6 +117,7 @@ impl Renderer {
                 generation: 0,
                 relief: None,
                 image,
+                raw,
                 depth,
                 vertices,
                 indices,

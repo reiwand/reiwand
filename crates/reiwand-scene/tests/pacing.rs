@@ -74,7 +74,7 @@ fn motion_blur_follows_the_layer_and_settles_once_it_stops() {
 fn reduced_motion_wakes_sprite_sheets_and_paced_effects_once_a_minute() {
     let text = json!({ "schema": SCHEMA, "canvas": { "size": [1000, 1000] },
         "assets": { "sheet": { "path": "sheet.png", "atlas": [1, 4], "fps": 8 } },
-        "layers": [{ "blend_space": "canvas", "id": "sprite", "type": "image", "image": "sheet", "size": [40, 40] },
+        "layers": [{ "blend_space": "canvas", "id": "sprite", "type": "image", "filter_values": "light", "image": "sheet", "size": [40, 40] },
             solid("w", json!({ "effects": [{ "effect": "waves" }] }))] });
     let mut runtime = Runtime::new(
         Arc::new(Scene::from_json(&reiwand_fill::whole(&text.to_string())).unwrap()),

@@ -44,7 +44,7 @@ fn every_mesh_the_scene_draws_is_edited_and_models_keep_the_bones_of_their_file(
     std::fs::write(p.dir.join("many.glb"), quads(reiwand_scene::MAX_RIG_PIECES)).unwrap();
     act(&mut p, json!({ "set": { "pointer": "/scene/assets/many", "value": { "path": "many.glb" } } }))
         .unwrap();
-    let layer = json!({ "blend_space": "canvas", "id": "crowd", "type": "mesh", "alpha_mix": "light", "mesh": "many", "size": [256, 64] });
+    let layer = json!({ "blend_space": "canvas", "id": "crowd", "type": "mesh", "alpha_mix": "light", "filter_values": "light", "mesh": "many", "size": [256, 64] });
     act(&mut p, json!({ "add": { "pointer": "/scene/layers/-", "value": layer } })).unwrap();
     assert_eq!(
         info(&p, "crowd")["editable"],

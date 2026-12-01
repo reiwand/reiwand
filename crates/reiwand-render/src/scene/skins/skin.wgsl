@@ -42,7 +42,8 @@ fn stored_at(t: texture_2d<f32>, at: vec2<i32>) -> vec4<f32> {
 
 fn tap(t: texture_2d<f32>, uv: vec2<f32>) -> vec4<f32> {
     if pieces.mode.x < 0.5 {
-        return textureSample(t, smp, uv);
+        let c = textureSample(t, smp, uv);
+        return select(c, vec4<f32>(to_linear(c.rgb), c.a), u32(pieces.mode.y + 0.5) == 1u);
     }
     let at = uv * vec2<f32>(textureDimensions(t)) - 0.5;
     let f = fract(at);
@@ -54,8 +55,9 @@ fn tap(t: texture_2d<f32>, uv: vec2<f32>) -> vec4<f32> {
 }
 
 fn shade(c: vec4<f32>) -> vec4<f32> {
-    let encodes = u32(pieces.mode.y + 0.5) == 2u;
-    return select(vec4<f32>(c.rgb * c.a, c.a), vec4<f32>(to_linear(to_stored(c.rgb) * c.a), c.a), encodes);
+    let looks = u32(pieces.mode.y + 0.5);
+    let shown = select(to_stored(c.rgb), c.rgb, looks == 3u);
+    return select(vec4<f32>(c.rgb * c.a, c.a), vec4<f32>(to_linear(shown * c.a), c.a), looks >= 2u);
 }
 
 @vertex

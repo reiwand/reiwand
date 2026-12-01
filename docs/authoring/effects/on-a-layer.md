@@ -9,7 +9,7 @@ the layer as it is, the second on the result of the first, and so on.
 
 ```json
     {
-      "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
+      "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080], "effect_density": "screen",
       "effects": [
         {
@@ -161,6 +161,7 @@ neighbours must be the neighbours on the sheet. A piece that a bone turns by 90�
 - The mask of a `sheet` effect is a picture (`texture`), read over the sheet. A layer or a shape mask is refused.
 - The effects over the sheet run first, in the order of the list; the ones over the `box` run after, on the posed mesh.
 - A mesh drawn from several pictures does not run its sheet effects, and the effect is reported as left out.
+- A mesh with `"filter_values": "stored"` smooths the result of its sheet effects in light, and that is reported as left out.
 - In the editor, the effect has a «Runs over» choice, and `scene act` takes `over` in `effects` (`add` and `set`).
 
 ### Quality and cost
@@ -186,7 +187,7 @@ A mask limits an effect to a part of the layer, and it can be an image, another 
 
 ```json
     {
-      "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
+      "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080], "effect_density": "screen",
       "effects": [
         {

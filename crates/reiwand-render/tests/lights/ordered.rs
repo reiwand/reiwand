@@ -8,7 +8,7 @@ fn lamp() -> Value {
 }
 
 fn wall() -> Value {
-    json!({ "blend_space": "canvas", "id": "wall", "type": "image", "image": "wall", "size": [160, 90], "transform": { "position": [80, 45] } })
+    json!({ "blend_space": "canvas", "id": "wall", "type": "image", "filter_values": "light", "image": "wall", "size": [160, 90], "transform": { "position": [80, 45] } })
 }
 
 fn shot(layers: Value) -> Option<image::RgbaImage> {

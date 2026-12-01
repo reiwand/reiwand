@@ -113,7 +113,7 @@ fn parallax_adds_a_bound_offset_to_the_pointer_and_layers_may_bind_their_depth()
 #[test]
 fn tints_brightness_and_mask_strength_reach_the_draws() {
     let layers = json!([
-        { "blend_space": "canvas", "id": "img", "type": "image", "image": "a", "color": { "keys": [[0, "#ff0000"], [1, "#ff0000"]] },
+        { "blend_space": "canvas", "id": "img", "type": "image", "filter_values": "light", "image": "a", "color": { "keys": [[0, "#ff0000"], [1, "#ff0000"]] },
           "brightness": 3, "mask": { "shape": { "ellipse": { "size": [5, 5] } }, "strength": 0.25 } },
         { "blend_space": "canvas", "id": "g", "type": "group", "color": "#00ff00", "layers": [box_at("in", json!({}))] }
     ]);

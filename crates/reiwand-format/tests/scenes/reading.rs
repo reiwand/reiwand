@@ -3,7 +3,7 @@ use super::*;
 #[test]
 fn scenes_name_their_newer_features_and_engines_refuse_what_they_cannot_draw() {
     let layers = json!([
-        { "blend_space": "canvas", "id": "sky", "type": "image", "image": "sky", "blend": "linear_burn", "lighting": { "roughness": 0.5 } },
+        { "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": "sky", "blend": "linear_burn", "lighting": { "roughness": 0.5 } },
         { "blend_space": "canvas", "id": "lamp", "type": "light", "light": "point", "intensity": 2, "shadows": true },
         { "blend_space": "canvas", "id": "title", "type": "text", "text": { "media": "title" } },
         { "blend_space": "canvas", "id": "rain", "type": "sound", "sound": "rain", "stream": true }
@@ -31,7 +31,7 @@ fn scenes_name_their_newer_features_and_engines_refuse_what_they_cannot_draw() {
         "{unlisted}"
     );
     let plain = scene(
-        json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "image": "sky", "parallax": [0.2, 0.2] }]),
+        json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": "sky", "parallax": [0.2, 0.2] }]),
         json!({}),
     );
     let package = load(&manifest(&["inputs.pointer"]), &[("scene.json", plain.as_bytes())]);
@@ -42,7 +42,7 @@ fn scenes_name_their_newer_features_and_engines_refuse_what_they_cannot_draw() {
 fn package_effects_are_read_compiled_and_checked() {
     let effects = json!({ "effects": { "ripple": { "descriptor": "effects/ripple.json", "wgsl": "effects/ripple.wgsl" } } });
     let text = scene(
-        json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "image": "sky", "effects": [{ "effect": "ripple" }] }]),
+        json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": "sky", "effects": [{ "effect": "ripple" }] }]),
         effects,
     );
     let descriptor =

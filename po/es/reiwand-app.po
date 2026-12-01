@@ -23741,3 +23741,16 @@ msgstr "Mezclados en luz, como antes"
 #: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "Mixed like an image layer"
 msgstr "Mezclados como en una capa de imagen"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Texture smoothing"
+msgstr "Suavizado de la textura"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "In light"
+msgstr "En luz"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "On the stored values"
+msgstr "Sobre los valores guardados"

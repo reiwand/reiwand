@@ -81,7 +81,7 @@ fn scene(uses: Json) -> Scene {
     let uses = full(uses);
     let text = json!({ "schema": SCHEMA, "canvas": { "size": [64, 32] }, "assets": { "a": { "path": "a.png" } },
         "effects": { "ripple": { "descriptor": "fx/ripple.json", "wgsl": "fx/ripple.wgsl" } },
-        "layers": [{ "blend_space": "canvas", "id": "l", "type": "image", "image": "a", "effects": uses }] });
+        "layers": [{ "blend_space": "canvas", "id": "l", "type": "image", "filter_values": "light", "image": "a", "effects": uses }] });
     Scene::load(&reiwand_fill::whole(&text.to_string()), &BTreeMap::new()).unwrap_or_else(|e| panic!("{e}"))
 }
 

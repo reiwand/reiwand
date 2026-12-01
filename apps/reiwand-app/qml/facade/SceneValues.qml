@@ -146,6 +146,7 @@ QtObject {
             "steady": App.tr("Steady"),
             "step": App.tr("Jump"),
             "stop": App.tr("Stop"),
+            "stored": App.tr("On the stored values"),
             "storage": App.tr("Storage"),
             "stretch": App.tr("Stretch"),
             "sub": App.tr("Subtract"),

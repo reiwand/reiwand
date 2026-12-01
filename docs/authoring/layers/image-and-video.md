@@ -9,7 +9,7 @@ it is stretched to that size.
 
 ```json
     {
-      "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
+      "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080],
       "effect_density": "screen",
       "effects": [
@@ -34,6 +34,7 @@ it is stretched to that size.
 | `image` | required | The id of the asset, or a value: `{ "prop": "picture" }` for a file property or `{ "prop": "style", "map": { "night": "sky" } }` to choose among assets. |
 | `size` | the size of the image | `[width, height]` in pixels, from 0.001 to 100000. |
 | `color` | white | Color that multiplies the image. |
+| `filter_values` | `light` | How the picture is smoothed between its pixels and between its smaller copies. `light` mixes them in linear light; `stored` mixes the values written in the file, as image editors that filter encoded pixels do. In the editor: **Texture smoothing**. |
 | `playback` | | For sprite sheets, GIFs and videos. Below. |
 
 If the asset has `wrap` `repeat` or `mirror` and `size` is larger than the image, the image repeats
@@ -58,7 +59,7 @@ the lowest quality level it stays on the first frame of the stretch.
 
 ```json
     {
-      "blend_space": "canvas", "id": "dance", "type": "image", "image": "ball", "size": [256, 256],
+      "blend_space": "canvas", "id": "dance", "type": "image", "filter_values": "light", "image": "ball", "size": [256, 256],
       "transform": {
         "position": [700, 540], "origin": "anchor", "rotation": 0.0, "scale": [1.0, 1.0],
         "skew": [0.0, 0.0]

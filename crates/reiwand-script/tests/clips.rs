@@ -9,7 +9,7 @@ fn puppet(uses: &[&str]) -> serde_json::Value {
     json!({ "assets": { "rig": { "path": "fox.glb" } },
         "scripts": [{ "path": "main.js", "uses": uses }],
         "layers": [{ "blend_space": "canvas", "id": "a", "type": "text", "text": "", "size": 10, "font": "serif" },
-            { "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "mesh": "rig", "clips": [{ "id": "wave" }] }] })
+            { "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "filter_values": "light", "mesh": "rig", "clips": [{ "id": "wave" }] }] })
 }
 
 const SOURCE: &str = r#"import { scene } from "reiwand";

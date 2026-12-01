@@ -119,11 +119,11 @@ pub fn template(
         found.ok_or_else(|| anyhow!(said("editor.import", "import %1 %2 first", &[&article, &what])))
     };
     let made = match kind {
-        "image" => json!({ "id": id, "type": "image", "image": asset("image")?}),
+        "image" => json!({ "id": id, "type": "image", "filter_values": "light", "image": asset("image")?}),
         "video" => json!({ "id": id, "type": "video", "video": asset("video")?}),
         "sound" => json!({ "id": id, "type": "sound", "sound": asset("sound")?}),
         "mesh" => {
-            json!({ "id": id, "type": "mesh", "alpha_mix": "light", "mesh": asset("model")?})
+            json!({ "id": id, "type": "mesh", "alpha_mix": "light", "filter_values": "light", "mesh": asset("model")?})
         }
         "model" => json!({ "id": id, "type": "model", "model": asset("model")?}),
         "shapes" => {

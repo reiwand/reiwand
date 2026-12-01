@@ -6,12 +6,12 @@ fn effects_render_their_passes() {
     let rb = || halves([255, 0, 0, 255], [0, 0, 255, 255]);
     let gray = json!([{ "blend_space": "canvas", "id": "s", "type": "solid", "color": "#ff0000", "effects": [{ "effect": "color_adjust", "params": { "saturation": 0 } }] }]);
     check(&Shot::new(r, canvas("#000000"), gray, &[]).pixels(r), &[((50, 25), [127, 127, 127])]);
-    let blur = json!([{ "blend_space": "canvas", "id": "i", "type": "image", "image": "rb", "size": [100, 50], "effects": [{ "effect": "blur", "params": { "radius": 12 } }] }]);
+    let blur = json!([{ "blend_space": "canvas", "id": "i", "type": "image", "filter_values": "light", "image": "rb", "size": [100, 50], "effects": [{ "effect": "blur", "params": { "radius": 12 } }] }]);
     let pixels = Shot::new(r, canvas("#000000"), blur, &[("rb", rb())]).pixels(r);
     let [red, _, blue] = at(&pixels, 50, 25);
     assert!(red > 60 && blue > 60 && red < 250 && blue < 250, "blurred edge {:?}", at(&pixels, 50, 25));
     check(&pixels, &[((25, 25), [255, 0, 0]), ((75, 25), [0, 0, 255])]);
-    let waves = json!([{ "blend_space": "canvas", "id": "i", "type": "image", "image": "rb", "size": [100, 50],
+    let waves = json!([{ "blend_space": "canvas", "id": "i", "type": "image", "filter_values": "light", "image": "rb", "size": [100, 50],
         "effects": [{ "effect": "waves", "params": { "amplitude": 10, "frequency": 1, "speed": 0, "direction": 90 } }] }]);
     let pixels = Shot::new(r, canvas("#000000"), waves, &[("rb", rb())]).pixels(r);
     check(&pixels, &[((55, 12), [255, 0, 0]), ((45, 37), [0, 0, 255]), ((25, 25), [255, 0, 0])]);
@@ -55,7 +55,7 @@ fn groups_isolate_and_spectra_follow_audio() {
 fn static_parts_are_cached_and_steady_frames_create_nothing() {
     let Some(r) = renderer() else { return };
     let layers = json!([
-        { "blend_space": "canvas", "id": "img", "type": "image", "image": "rb", "size": [100, 50], "effects": [{ "effect": "blur", "params": { "radius": 4 } }] },
+        { "blend_space": "canvas", "id": "img", "type": "image", "filter_values": "light", "image": "rb", "size": [100, 50], "effects": [{ "effect": "blur", "params": { "radius": 4 } }] },
         { "blend_space": "canvas", "id": "spin", "type": "solid", "color": "#ffffff", "size": [10, 10], "transform": { "rotation": { "keys": [[0, 0], [10, 360]], "loop": "repeat" } } },
         { "blend_space": "canvas", "id": "text", "type": "text", "text": "Hi", "size": 30, "color": "#ffffff", "transform": { "position": [20, 25] } },
         { "blend_space": "canvas", "id": "pulse", "type": "solid", "color": "#00ff00", "size": [20, 20], "effects": [{ "effect": "blur", "params": { "radius": 2 } }],
@@ -87,7 +87,7 @@ fn static_parts_are_cached_and_steady_frames_create_nothing() {
 #[test]
 fn a_view_swaps_only_a_changed_image() {
     let Some(r) = renderer() else { return };
-    let layers = json!([{ "blend_space": "canvas", "id": "img", "type": "image", "image": "photo", "size": [100, 50] }]);
+    let layers = json!([{ "blend_space": "canvas", "id": "img", "type": "image", "filter_values": "light", "image": "photo", "size": [100, 50] }]);
     let (red, blue) =
         (halves([255, 0, 0, 255], [255, 0, 0, 255]), halves([0, 0, 255, 255], [0, 0, 255, 255]));
     let mut shot = Shot::new(r, canvas("#000000"), layers, &[("photo", red.clone())]);

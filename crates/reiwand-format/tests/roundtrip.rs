@@ -14,7 +14,7 @@ const FILES: [&str; 5] =
 
 const SCENE: &str = r#"{"schema": "reiwand.scene/5", "canvas": {"size": [64, 32]},
     "assets": {"sky": {"path": "assets/textures/sky.png"}},
-    "layers": [{ "blend_space": "canvas", "id": "sky", "type": "image", "image": "sky"}, { "blend_space": "canvas", "id": "tint", "type": "solid", "color": {"prop": "tint"}}]}"#;
+    "layers": [{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": "sky"}, { "blend_space": "canvas", "id": "tint", "type": "solid", "color": {"prop": "tint"}}]}"#;
 
 fn source(dir: &Path) -> Manifest {
     let mut manifest = manifest(Kind::Scene);

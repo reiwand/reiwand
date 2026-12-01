@@ -14,6 +14,7 @@ fn shot(r: &Renderer, asset: Value, layer: Value, bytes: Vec<u8>) -> Vec<u8> {
     layer["blend_space"] = json!("canvas");
     layer["id"] = json!("p");
     layer["type"] = json!("image");
+    layer["filter_values"] = json!("light");
     layer["image"] = json!("p");
     layer["size"] = json!([100, 50]);
     let text = json!({ "canvas": canvas("#000000"), "assets": { "p": asset }, "layers": [layer] });

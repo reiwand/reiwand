@@ -27,7 +27,7 @@ fn videos_feed_pictures_masks_and_effect_textures() {
         RgbaImage::from_fn(8, 4, |x, _| if x < 4 { Rgba([255; 4]) } else { Rgba([0, 0, 0, 255]) });
     let video = r.upload_rgba(white_left.as_raw(), 8, 4, 32).unwrap();
     let layers = json!([
-        { "blend_space": "canvas", "id": "pic", "type": "image", "image": "clip", "size": [50, 50], "transform": { "position": [25, 25] } },
+        { "blend_space": "canvas", "id": "pic", "type": "image", "filter_values": "light", "image": "clip", "size": [50, 50], "transform": { "position": [25, 25] } },
         { "blend_space": "canvas", "id": "red", "type": "solid", "color": "#ff0000", "size": [50, 50], "transform": { "position": [75, 25] },
           "mask": { "texture": "clip" } },
         { "blend_space": "canvas", "id": "tex", "type": "adjustment", "effects": [{ "effect": "blend_texture",

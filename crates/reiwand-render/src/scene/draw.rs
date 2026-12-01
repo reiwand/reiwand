@@ -26,7 +26,10 @@ impl Painter<'_, '_, '_> {
             Content::Image { asset, .. } | Content::Video { asset, .. } => {
                 let images = self.images;
                 let video = self.moving(asset);
-                let found = video.or_else(|| images.get(asset.as_ref()).map(|i| &i.0))?;
+                let raw = self.raw(&d.content).filter(|_| video.is_none());
+                let found = video
+                    .or(raw.as_ref().map(|i| &i.0))
+                    .or_else(|| images.get(asset.as_ref()).map(|i| &i.0))?;
                 item.size[2] = f32::from(u8::from(!self.molds.contains_key(asset.as_ref())));
                 let (rect, s) = self.cell(i);
                 let natural = self.natural(i).unwrap_or(size);
@@ -41,6 +44,9 @@ impl Painter<'_, '_, '_> {
                 (item.uv, item.color) = (rect, toned(d.tint, d.brightness, srgb, opacity));
                 item.shape = [1.0 + wrap as u8 as f32, f32::from(u8::from(nearest)), tiles[0], tiles[1]];
                 item.size[0] = f32::from(u8::from(wrap == Wrapping::Repeat && whole && !nearest));
+                if raw.is_some() {
+                    (item.size[3], item.mode[1]) = (0.0, f32::from(u8::from(!srgb)));
+                }
                 Some(("fs_picture", item, self.ext(found)))
             }
             Content::Text { color, ink, .. } => {

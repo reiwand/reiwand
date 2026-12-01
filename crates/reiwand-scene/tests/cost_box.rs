@@ -24,7 +24,7 @@ fn scene(effect: Value, mask: Option<Value>, lit: [u32; 4]) -> Scene {
     let mut text = json!({ "schema": SCHEMA, "canvas": { "size": [1000, 500], "fit": "fill" },
         "assets": { "a": { "path": "a.png" }, "box": { "path": "box.png" } },
         "effects": { "push": { "descriptor": "push.json", "wgsl": "push.wgsl" } },
-        "layers": [{ "id": "a", "type": "image", "image": "a", "size": [1000, 500], "effects": [used] }] });
+        "layers": [{ "id": "a", "type": "image", "filter_values": "light", "image": "a", "size": [1000, 500], "effects": [used] }] });
     reiwand_fill::complete(reiwand_fill::Format::Scene, &mut text);
     let mut s = Scene::from_json(&text.to_string()).unwrap();
     let (json, picture) = (reiwand_fill::descriptors::completed(&effect.to_string()), png(lit));

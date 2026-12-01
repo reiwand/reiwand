@@ -168,7 +168,7 @@ fn groups_with_masked_children_that_feed_each_other_through_effects_draw_once_a_
 fn moving_image_masks_draw_like_still_ones() {
     let mask = json!([{ "effect": "tint", "params": { "color": "#ff0000" }, "mask": { "layer": "fed" } }]);
     let shot = |position: Value| {
-        let fed = json!({ "blend_space": "canvas", "id": "fed", "type": "image", "image": "dot", "size": [24, 16], "visible": false,
+        let fed = json!({ "blend_space": "canvas", "id": "fed", "type": "image", "filter_values": "light", "image": "dot", "size": [24, 16], "visible": false,
             "transform": { "position": position } });
         let fx = Fx::chain(mask.clone()).input(solid(BLUE)).image("dot", ramp(), false).layer(fed);
         let mut run = fx.run()?;
@@ -188,7 +188,7 @@ fn moving_image_masks_draw_like_still_ones() {
 fn small_mask_pictures_keep_their_place_when_drawn_at_their_own_size() {
     let halves = RgbaImage::from_fn(4, 2, |x, _| Rgba(if x < 2 { [255; 4] } else { [0; 4] }));
     let mask = json!([{ "effect": "tint", "params": { "color": "#ff0000" }, "mask": { "layer": "fed" } }]);
-    let fed = json!({ "blend_space": "canvas", "id": "fed", "type": "image", "image": "halves", "size": [W, H], "visible": false,
+    let fed = json!({ "blend_space": "canvas", "id": "fed", "type": "image", "filter_values": "light", "image": "halves", "size": [W, H], "visible": false,
         "transform": { "position": { "keys": [[0, [32, 16]], [9, [32, 16.5]]] } } });
     let fx = Fx::chain(mask).input(solid(BLUE)).image("halves", halves, true).layer(fed);
     let Some(mut run) = fx.run() else { return };

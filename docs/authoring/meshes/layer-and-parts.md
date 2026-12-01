@@ -26,7 +26,7 @@ and is the way to see which names you have to work with.
 
 ```json
     {
-      "blend_space": "canvas", "id": "figure", "type": "mesh", "alpha_mix": "light", "mesh": "doll", "texture": "sky",
+      "blend_space": "canvas", "id": "figure", "type": "mesh", "alpha_mix": "light", "filter_values": "light", "mesh": "doll", "texture": "sky",
       "size": [100, 100], "posing": "pixels",
       "transform": { "scale": [8, 8], "origin": "anchor", "rotation": 0.0, "skew": [0.0, 0.0] },
       "clips": [
@@ -86,6 +86,7 @@ and is the way to see which names you have to work with.
 | `size` | the canvas | The box in pixels that the mesh fills. |
 | `color` | white | Color that multiplies the mesh. |
 | `alpha_mix` | `light` | How soft edges reach a canvas with `blend_space: "srgb"`. `light` mixes the transparency of the texture in linear light, so semi-transparent edges come out lighter than in an image layer, and reads a mask picture as a color. `canvas` draws the same pixels as an image layer showing that texture, mask included. On a `linear` canvas both are the same. |
+| `filter_values` | `light` | How the texture is smoothed between its pixels. `light` mixes them in linear light; `stored` mixes the values written in the file, as image editors that filter encoded pixels do. It applies to the picture named by `texture`; the pictures inside the `.glb` and a video are always smoothed in light, and so is a texture run through effects over the sheet. It applies with both `posing` words. |
 | `parts` | | Per part (the name of a mesh of the file): `order`, `clip_to` and `visible`. |
 | `depth` | | `{ "scale", "cull", "sort" }`: depth of the vertices. |
 | `clips` | | Up to 64 animation stretches. |
@@ -119,7 +120,7 @@ mesh into a picture and the stage draws that picture, resampled, onto the screen
 the mesh straight onto the pixel grid of the screen: a layer drawn upright (no rotation, skew or
 mirror) at full quality is posed into exactly the pixels it touches, so each screen pixel takes
 one bilinear sample of the texture, and a column one texel wide of a picture shown smaller than its
-size stays one pixel wide instead of spreading over its neighbours. A picture without levels, crop or repeat is filtered on the numbers stored in the file, not in linear light, so a thin white line keeps the brightness it has in the file. Use it for detail that has to
+size stays one pixel wide instead of spreading over its neighbours. With `"filter_values": "stored"`, that one sample mixes the numbers stored in the file, not linear light, so a thin white line keeps the brightness it has in the file. Use it for detail that has to
 stay sharp, such as thin lines. A layer that is turned, skewed, mirrored, at reduced quality or
 larger than the largest texture is drawn as `"intermediate"` whatever `posing` says. In the editor
 it is the `Posed on` field of the mesh section; from the terminal,

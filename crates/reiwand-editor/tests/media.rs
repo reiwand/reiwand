@@ -80,7 +80,7 @@ fn a_picture_becomes_the_cover_with_its_placeholder_and_back() {
     act(
         &mut p,
         json!({ "set": { "pointer": "/scene/layers/0", "value":
-        { "blend_space": "canvas", "id": "art", "type": "image", "image": "cover", "size": [200, 200] } } }),
+        { "blend_space": "canvas", "id": "art", "type": "image", "filter_values": "light", "image": "cover", "size": [200, 200] } } }),
     )
     .unwrap();
     let problems = reiwand_editor::package::problems(&p.dir, &p.doc);
@@ -119,7 +119,7 @@ fn choosing_the_cover_for_a_field_never_turns_a_plain_picture_into_one_and_undoe
     act(
         &mut p,
         json!({ "set": { "pointer": "/scene/layers/0", "value":
-        { "blend_space": "canvas", "id": "art", "type": "image", "image": "cover", "size": [64, 64] } } }),
+        { "blend_space": "canvas", "id": "art", "type": "image", "filter_values": "light", "image": "cover", "size": [64, 64] } } }),
     )
     .unwrap();
     let plain = p.doc["scene"]["assets"]["cover"].clone();
@@ -161,7 +161,7 @@ fn the_own_clock_switch_shows_only_where_named_video_files_play() {
     doc["scene"]["pools"] = json!({ "bars": { "type": "mesh", "max": 2, "max_vertices": 8 } });
     doc["scene"]["layers"] = json!([
         { "blend_space": "canvas", "id": "film", "type": "video", "video": "clip", "playback": clock },
-        { "blend_space": "canvas", "id": "still", "type": "image", "image": "sky", "playback": clock },
+        { "blend_space": "canvas", "id": "still", "type": "image", "filter_values": "light", "image": "sky", "playback": clock },
         { "blend_space": "canvas", "id": "bars", "type": "video", "video": "bars", "playback": clock },
         { "blend_space": "canvas", "id": "picked", "type": "video", "video": { "prop": "film", "map": { "x": "clip" } }, "playback": clock },
         { "blend_space": "canvas", "id": "own", "type": "video", "video": { "prop": "film" }, "playback": clock },

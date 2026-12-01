@@ -42,7 +42,7 @@ fn keys_loop_and_sample() {
 #[test]
 fn static_scenes_sleep_and_animated_ones_ask_for_frames() {
     let still = runtime(&scene(
-        json!([{ "blend_space": "canvas", "id": "bg", "type": "image", "image": "a" }, { "blend_space": "canvas", "id": "c", "type": "solid", "color": "#ff0000" }]),
+        json!([{ "blend_space": "canvas", "id": "bg", "type": "image", "filter_values": "light", "image": "a" }, { "blend_space": "canvas", "id": "c", "type": "solid", "color": "#ff0000" }]),
     ));
     let frame = still.frame(VIEW, Quality::Q3);
     assert_eq!(
@@ -58,11 +58,11 @@ fn static_scenes_sleep_and_animated_ones_ask_for_frames() {
     spin.seek(1.5);
     assert_eq!(spin.frame(VIEW, Quality::Q3).wake, Wake::Idle);
     let waves = scene(
-        json!([{ "blend_space": "canvas", "id": "w", "type": "image", "image": "a", "effects": [{ "effect": "waves" }] }]),
+        json!([{ "blend_space": "canvas", "id": "w", "type": "image", "filter_values": "light", "image": "a", "effects": [{ "effect": "waves" }] }]),
     );
     assert_eq!(runtime(&waves).frame(VIEW, Quality::Q0).wake, Wake::Frame);
     let blur = scene(
-        json!([{ "blend_space": "canvas", "id": "b", "type": "image", "image": "a", "effects": [{ "effect": "blur", "optional": true }] }]),
+        json!([{ "blend_space": "canvas", "id": "b", "type": "image", "filter_values": "light", "image": "a", "effects": [{ "effect": "blur", "optional": true }] }]),
     );
     let blur = runtime(&blur);
     let light = |q| blur.frame(VIEW, q).effects.iter().map(|e| e.descriptor.light).collect::<Vec<_>>();

@@ -10,7 +10,7 @@ fn tilted(group: [f32; 2], fox: Value) -> Runtime {
     fox["id"] = json!("fox");
     fox["blend_space"] = json!("canvas");
     (fox["type"], fox["mesh"], fox["size"]) = (json!("mesh"), json!("arm"), json!([64, 64]));
-    fox["alpha_mix"] = json!("light");
+    (fox["alpha_mix"], fox["filter_values"]) = (json!("light"), json!("light"));
     fox["depth"] = json!({ "scale": 1 });
     let rt = layers(json!([{ "blend_space": "canvas", "id": "g", "type": "group",
         "transform": { "position": [32, 32], "tilt": group }, "layers": [fox] }]));
@@ -73,7 +73,7 @@ fn raised_vertices_lean_with_the_tilted_group_around_their_layer() {
 #[test]
 fn a_layer_without_tilt_raises_straight_towards_the_viewer() {
     let rt = layers(
-        json!([{ "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "mesh": "arm", "size": [64, 64],
+        json!([{ "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "filter_values": "light", "mesh": "arm", "size": [64, 64],
         "depth": { "scale": 1 }, "transform": { "position": [40, 30] } }]),
     );
     let mut scene = (*rt.scene).clone();

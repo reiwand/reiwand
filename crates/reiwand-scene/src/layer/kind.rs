@@ -35,6 +35,7 @@ pub enum Kind {
         image: Value<String>,
         size: crate::Ctx<[f32; 2], { crate::SOURCE }>,
         color: Value<Color>,
+        filter_values: crate::FilterValues,
         #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
         #[schemars(extend("x-null" = true, "x-block" = true))]
         playback: Option<Playback>,

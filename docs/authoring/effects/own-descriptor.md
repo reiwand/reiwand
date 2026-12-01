@@ -21,7 +21,7 @@ program's effects), and layers use them like any other:
 
 ```json
     {
-      "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
+      "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080],
       "effect_density": "screen",
       "effects": [

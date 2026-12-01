@@ -34,7 +34,7 @@ manifest = {"schema": "reiwand.wpak/3", "id": "org.example.glow", "version": "1.
             "presets": [{"id": "warm", "values": {"tint": "#ff0000"}}]}
 scene = {"schema": "reiwand.scene/5", "canvas": {"size": [64, 32], "fit": "stretch"},
          "assets": {"backdrop": {"path": "assets/backdrop.png"}},
-         "layers": [{ "blend_space": "canvas", "id": "backdrop", "type": "image", "image": "backdrop"},
+         "layers": [{ "blend_space": "canvas", "id": "backdrop", "type": "image", "filter_values": "light", "image": "backdrop"},
                     { "blend_space": "canvas", "id": "tint", "type": "solid", "color": {"prop": "tint"}, "size": [32, 16]}]}
 with zipfile.ZipFile(sys.argv[1], "w") as package:
     package.writestr("manifest.json", json.dumps(manifest))
@@ -116,7 +116,7 @@ knobs = dict(common, id="org.example.knobs", title="Knobs", kind="scene", entry=
 scene = {"schema": "reiwand.scene/5", "canvas": {"size": [64, 32], "fit": "stretch"},
          "assets": {"backdrop": {"path": "assets/backdrop.png"}},
          "timelines": [{"id": "flash", "duration": 2, "autoplay": False, "trigger": "prop:flash"}],
-         "layers": [{ "blend_space": "canvas", "id": "backdrop", "type": "image", "image": {"prop": "photo"}},
+         "layers": [{ "blend_space": "canvas", "id": "backdrop", "type": "image", "filter_values": "light", "image": {"prop": "photo"}},
                     { "blend_space": "canvas", "id": "tint", "type": "solid", "color": {"prop": "tint"}, "size": [32, 16],
                      "opacity": {"prop": "mood", "map": {"1": 1, "2": 0}}},
                     { "blend_space": "canvas", "id": "flash", "type": "solid", "color": "#ffffff", "size": [64, 32],

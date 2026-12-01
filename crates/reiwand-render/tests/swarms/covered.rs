@@ -10,7 +10,7 @@ fn drop(r: &Renderer, mode: &str, opacity: u8, shift: u32) -> Option<Vec<u8>> {
     let s = json!({ "capacity": 4, "seed": 2, "emitters": [{ "shape": { "point": [80, 40] }, "bursts": [{ "count": 1 }] }],
         "init": { "life": [30, 30], "speed": [0, 0], "size": [56, 56], "color": ["#ffffff", "#ffffff"] }, "render": render });
     let layers = json!([
-        { "blend_space": "canvas", "id": "back", "type": "image", "image": "checks", "size": [160, 80], "transform": { "position": [80, 40] } },
+        { "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "checks", "size": [160, 80], "transform": { "position": [80, 40] } },
         { "blend_space": "canvas", "id": "p", "type": "particles", "system": "s" }]);
     let assets = json!({ "checks": { "path": "checks.png" }, "bump": { "path": "bump.png", "linear": true }, "dot": { "path": "dot.png" } });
     let checks = RgbaImage::from_fn(160, 80, |x, y| {

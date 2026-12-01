@@ -105,7 +105,7 @@ fn a_normal_map_turns_particles_toward_the_light_on_both_sides() {
 
 #[test]
 fn refracting_particles_bend_what_is_behind_them_above_the_low_levels() {
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "mask", "size": [160, 90],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "mask", "size": [160, 90],
         "transform": { "position": [80, 45] } });
     let bend = json!({ "refract": { "normal": "bump", "units": "size", "amount": 1 } });
     for gpu in [false, true] {
@@ -127,7 +127,7 @@ fn refracting_particles_bend_what_is_behind_them_above_the_low_levels() {
 
 #[test]
 fn refraction_in_pixels_ignores_the_sprite_size() {
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "mask", "size": [160, 90],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "mask", "size": [160, 90],
         "transform": { "position": [80, 45] } });
     let size = json!({ "refract": { "normal": "bump", "units": "size", "amount": 1 } });
     let pixels = |shift: u32| json!({ "refract": { "normal": "bump", "units": "pixels", "shift": shift } });
@@ -166,7 +166,7 @@ fn lit_particles_take_the_picture_a_spot_projects() {
 
 #[test]
 fn the_shift_view_paints_the_bend_of_refracting_particles_over_a_dimmed_scene() {
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "wall", "size": [160, 90],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "wall", "size": [160, 90],
         "transform": { "position": [80, 45] } });
     let bend = json!({ "refract": { "normal": "bump", "units": "size", "amount": 1 } });
     for gpu in [false, true] {
@@ -183,7 +183,7 @@ fn the_shift_view_paints_the_bend_of_refracting_particles_over_a_dimmed_scene() 
 
 #[test]
 fn a_refracted_picture_repeats_exactly() {
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "mask", "size": [160, 90],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "mask", "size": [160, 90],
         "transform": { "position": [80, 45] } });
     let bend = json!({ "refract": { "normal": "bump", "units": "size", "amount": 1 } });
     let Some(first) = shot(bend.clone(), vec![back.clone()], false, Quality::Q3) else { return };

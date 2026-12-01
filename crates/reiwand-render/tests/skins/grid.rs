@@ -16,10 +16,10 @@ fn column() -> RgbaImage {
     RgbaImage::from_fn(PICTURE, PICTURE, |x, _| Rgba(if x == COLUMN { [255; 4] } else { [0, 0, 0, 255] }))
 }
 
-fn row(r: &Renderer, posing: &str) -> Vec<u8> {
+fn row(r: &Renderer, posing: &str, filter: &str) -> Vec<u8> {
     let glb = Sketch::cut(&vec![255; (PICTURE * PICTURE) as usize], [PICTURE, PICTURE], Cut::Grid, 8).glb();
     let place = json!({ "position": [300.0, 300.0], "scale": [1.353, 1.353], "rotation": 0.0, "skew": [0.0, 0.0], "origin": [0.5, 0.5] });
-    let layer = json!({ "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "mesh": "mesh", "texture": "pic",
+    let layer = json!({ "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "filter_values": filter, "mesh": "mesh", "texture": "pic",
         "size": [PICTURE, PICTURE], "transform": place, "posing": posing });
     let doc = json!({ "schema": SCHEMA, "canvas": { "size": [CANVAS, CANVAS], "background": "#000000" },
         "assets": { "pic": { "path": "pic.png", "mipmaps": false }, "mesh": { "path": "mesh.glb" } }, "layers": [layer] });
@@ -48,17 +48,19 @@ fn row(r: &Renderer, posing: &str) -> Vec<u8> {
 }
 
 #[test]
-fn a_mesh_posed_on_the_screen_grid_keeps_a_one_texel_column_to_one_pixel() {
+fn a_mesh_posed_on_the_screen_grid_keeps_a_one_texel_column_to_one_pixel_on_its_stored_values() {
     let Some(r) = renderer() else { return };
-    let line = row(r, "pixels");
+    let line = row(r, "pixels", "stored");
     let lit: Vec<usize> = (0..line.len()).filter(|x| line[*x] > 8).collect();
     assert_eq!(lit.len(), 1, "{line:?}");
     assert!(line[lit[0]].abs_diff(227) <= 1, "{line:?}");
+    let light = row(r, "pixels", "light");
+    assert!(light[lit[0]].abs_diff(242) <= 1, "filtered in light: {light:?}");
 }
 
 #[test]
 fn a_mesh_posed_in_its_intermediate_picture_spreads_the_same_column() {
     let Some(r) = renderer() else { return };
-    let line = row(r, "intermediate");
+    let line = row(r, "intermediate", "stored");
     assert!(line.iter().filter(|v| **v > 8).count() > 1, "{line:?}");
 }

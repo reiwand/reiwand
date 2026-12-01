@@ -52,7 +52,7 @@ looks like that.
 
 ```json
     {
-      "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
+      "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080],
       "effect_density": "screen",
       "effects": [

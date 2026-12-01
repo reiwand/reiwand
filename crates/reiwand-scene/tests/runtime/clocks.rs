@@ -71,7 +71,7 @@ fn own_clocks_are_refused_where_no_named_video_file_plays() {
     };
     let clock = json!({ "own_clock": true });
     let refused = [
-        json!({ "blend_space": "canvas", "id": "a", "type": "image", "image": "sky", "playback": clock }),
+        json!({ "blend_space": "canvas", "id": "a", "type": "image", "filter_values": "light", "image": "sky", "playback": clock }),
         json!({ "blend_space": "canvas", "id": "a", "type": "video", "video": "bars", "playback": clock }),
         json!({ "blend_space": "canvas", "id": "a", "type": "video", "video": { "prop": "film" }, "playback": clock }),
         json!({ "blend_space": "canvas", "id": "a", "type": "video", "video": { "prop": "film", "map": { "x": "bars" } }, "playback": clock }),

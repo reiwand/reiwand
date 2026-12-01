@@ -94,7 +94,7 @@ fn bent(r: &Renderer, depth: Option<f32>, tested: bool) -> Vec<u8> {
         RgbaImage::from_fn(16, 16, |x, _| Rgba(if x % 4 < 2 { [0, 255, 0, 255] } else { [0, 0, 255, 255] }));
     let bump = RgbaImage::from_pixel(4, 4, Rgba([255, 128, 255, 255]));
     let images = [("stripes", Pixels::new(stripes)), ("bump", Pixels::new(bump))];
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "stripes", "size": [SIDE, SIDE],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "stripes", "size": [SIDE, SIDE],
         "transform": { "position": [32, 32] }, "depth_test": true });
     let mut layers = group(
         json!({ "blend_space": "canvas", "id": "p", "type": "particles", "system": "s", "depth_test": tested,

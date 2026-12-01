@@ -11,6 +11,7 @@ mod poses;
 mod reach;
 mod settle;
 mod sheet;
+mod sheeted;
 mod smooth;
 mod straight;
 mod wraps;

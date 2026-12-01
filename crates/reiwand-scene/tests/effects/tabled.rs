@@ -11,7 +11,7 @@ fn meter() -> &'static Descriptor {
 fn found(levels: serde_json::Value) -> Vec<String> {
     meter();
     let text = json!({ "schema": SCHEMA, "canvas": { "size": [64, 32] }, "assets": { "a": { "path": "a.png" } },
-        "layers": [{ "blend_space": "canvas", "id": "l", "type": "image", "image": "a",
+        "layers": [{ "blend_space": "canvas", "id": "l", "type": "image", "filter_values": "light", "image": "a",
             "effects": [{ "effect": "probe_table", "params": { "levels": levels } }] }] });
     match Scene::from_json(&reiwand_fill::whole(&text.to_string())) {
         Ok(scene) => scene.validate(&BTreeMap::new()).iter().map(ToString::to_string).collect(),

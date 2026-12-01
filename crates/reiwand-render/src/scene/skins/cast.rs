@@ -5,7 +5,7 @@ use super::{PIECES, Place, Skin};
 use crate::texture::GpuImage;
 use crate::{RenderError, Renderer};
 use reiwand_scene::{
-    Affine, AlphaMix, Content, Frame, Posed, Posing, Relief, Rigged, Runtime, Within, Wrapping,
+    Affine, AlphaMix, Content, FilterValues, Frame, Posed, Posing, Relief, Rigged, Runtime, Within, Wrapping,
 };
 
 const DEEP: f32 = 1.0 / 131_072.0;
@@ -21,7 +21,7 @@ impl Renderer {
         let scale = screen.0[0].abs().max(screen.0[3].abs());
         let mut wave = super::wave::Wave::default();
         for d in &frame.draws {
-            let Content::Mesh { layer, size, pose, texture, relief, posing, mix, sheet, .. } = &d.content
+            let Content::Mesh { layer, size, pose, texture, relief, posing, mix, sheet, filter } = &d.content
             else {
                 continue;
             };
@@ -53,21 +53,27 @@ impl Renderer {
             if video.is_none() {
                 self.mip_skin((&mut view.images, &view.sources, &view.samplings), skin, named, fits);
             }
-            let found =
-                video.or_else(|| named.and_then(|t| view.images.get(t)).map(|i| &i.0)).or(skin.own.as_ref());
+            let image = named.and_then(|t| view.images.get(t)).filter(|_| video.is_none());
+            let wrap = named.and_then(|t| view.samplings.get(t)).map_or(Wrapping::Clamp, |s| s.wrap);
+            let wanted = *filter == FilterValues::Stored;
+            let stored = grid.is_some() && !atlased && video.is_none() && wrap == Wrapping::Clamp;
+            let stored = wanted
+                && stored
+                && image.is_some_and(|p| p.0.crop == [1.0; 2] && p.0.texture.mip_level_count() == 1);
+            let kept = wanted && image.is_some() && !stored;
+            let raw = named.and_then(|t| view.sources.get(t)).filter(|_| kept);
+            let mipped = image.is_some_and(|i| i.0.texture.mip_level_count() > 1);
+            let raw = raw.and_then(|p| self.upload_pixels(p, true, Some(mipped)));
+            let found = video.or(raw.as_ref().or(image).map(|i| &i.0)).or(skin.own.as_ref());
             let white = &view.pool.white;
             let picture = found.map_or((white.id, white.view.clone()), |p| (p.id, p.view.clone()));
             let padded = found.filter(|p| p.crop != [1.0; 2]).cloned();
-            let wrap = named.and_then(|t| view.samplings.get(t)).map_or(Wrapping::Clamp, |s| s.wrap);
-            let stored = grid.is_some() && !atlased && video.is_none() && wrap == Wrapping::Clamp;
-            let stored =
-                stored && found.is_some_and(|p| p.crop == [1.0; 2] && p.texture.mip_level_count() == 1);
-            let looks = u8::from(*mix == AlphaMix::Canvas && view.srgb && !sheet) << 1;
+            let looks = u8::from(kept) | u8::from(*mix == AlphaMix::Canvas && view.srgb && !sheet) << 1;
             if (skin.placed, skin.stored, skin.looks) != (grid, stored, looks) {
                 (skin.placed, skin.stored, skin.looks, skin.generation) = (grid, stored, looks, u64::MAX);
             }
             if skin.image.size() != fits {
-                (skin.image, skin.depth) = self.skin_targets(fits);
+                (skin.image, skin.raw, skin.depth) = self.skin_targets(fits);
                 skin.generation = u64::MAX;
             }
             if skin.generation == *pose
@@ -82,7 +88,12 @@ impl Renderer {
                 let why = "the mesh is drawn from several pictures".to_owned();
                 view.refused.insert(format!("effects over the sheet of {layer}"), why);
             }
+            if asked && !atlased && kept {
+                let why = "the result of its sheet effects is smoothed in light".to_owned();
+                view.refused.insert(format!("stored values over the sheet of {layer}"), why);
+            }
             if asked && !atlased {
+                skin.looks = looks & 2;
                 (skin.generation, skin.relief, skin.sheeted) = (u64::MAX, *relief, true);
                 self.pose_skin(skin, (&p.rig, p.posed()), *size, *relief);
                 skin.calls = calls((&p.rig, p.posed()), *relief);

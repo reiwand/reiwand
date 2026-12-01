@@ -65,7 +65,7 @@ An image, video, text, mesh, model or particles layer receives light if it has `
 
 ```json
     {
-      "blend_space": "canvas", "id": "wall", "type": "image", "image": "stone",
+      "blend_space": "canvas", "id": "wall", "type": "image", "filter_values": "light", "image": "stone",
       "size": [1920, 1080],
       "lighting": {
         "normal": "relief", "roughness": 0.4, "strength": 1, "emissive": 0.0, "reflection": 0.0

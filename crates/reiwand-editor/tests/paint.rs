@@ -110,7 +110,7 @@ fn a_first_mask_on_a_ktx2_picture_is_written_as_ktx2() {
         json!({ "set": { "pointer": "/scene/assets/wall", "value": { "path": "assets/wall.ktx2" } } }),
     )
     .unwrap();
-    let layer = json!([{ "blend_space": "canvas", "id": "w", "type": "image", "image": "wall", "effects": [{ "effect": "blend_gradient", "params": { "texture": "", "map": "", "progress": 0.5, "softness": 0.1 } }] }]);
+    let layer = json!([{ "blend_space": "canvas", "id": "w", "type": "image", "filter_values": "light", "image": "wall", "effects": [{ "effect": "blend_gradient", "params": { "texture": "", "map": "", "progress": 0.5, "softness": 0.1 } }] }]);
     act(&mut project, json!({ "set": { "pointer": "/scene/layers", "value": layer } })).unwrap();
     let pointer = "/scene/layers/0/effects/0/params/map";
     let stroke = json!({ "paint_mask": { "pointer": pointer, "channel": 1, "radius": 0.1, "value": 1.0,
@@ -146,8 +146,7 @@ fn strokes_on_a_ktx2_map_start_from_the_exact_picture_of_the_last_stroke() {
         json!({ "set": { "pointer": "/scene/assets/wall", "value": { "path": "assets/wall.ktx2" } } }),
     )
     .unwrap();
-    let layer =
-        json!([{ "blend_space": "canvas", "id": "w", "type": "image", "image": "wall", "lighting": {} }]);
+    let layer = json!([{ "blend_space": "canvas", "id": "w", "type": "image", "filter_values": "light", "image": "wall", "lighting": {} }]);
     act(&mut project, json!({ "set": { "pointer": "/scene/layers", "value": layer } })).unwrap();
     let stroke = |x: f32| json!({ "paint_map": { "layer": "w", "map": "roughness", "radius": 0.05, "value": 0.3, "points": [[x, 0.5]] } });
     act(&mut project, stroke(0.2)).unwrap();

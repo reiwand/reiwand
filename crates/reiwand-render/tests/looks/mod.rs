@@ -28,8 +28,7 @@ fn picture(w: u32, h: u32, f: impl Fn(u32, u32) -> [u8; 4]) -> Arc<Pixels> {
 }
 
 fn sheet(asset: Value, more: Value) -> Value {
-    let mut layer =
-        json!({ "blend_space": "canvas", "id": "i", "type": "image", "image": "rb", "size": [100, 50] });
+    let mut layer = json!({ "blend_space": "canvas", "id": "i", "type": "image", "filter_values": "light", "image": "rb", "size": [100, 50] });
     layer.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
     json!({ "canvas": canvas("#000000"), "assets": { "rb": asset }, "layers": [layer] })
 }
@@ -39,7 +38,7 @@ fn tints_brightness_parents_and_weak_masks() {
     let Some(r) = renderer() else { return };
     let white = picture(4, 4, |_, _| [255; 4]);
     let layers = json!([
-        { "blend_space": "canvas", "id": "img", "type": "image", "image": "w", "size": [20, 50], "color": "#ff0000", "transform": { "position": [10, 25] } },
+        { "blend_space": "canvas", "id": "img", "type": "image", "filter_values": "light", "image": "w", "size": [20, 50], "color": "#ff0000", "transform": { "position": [10, 25] } },
         { "blend_space": "canvas", "id": "dim", "type": "solid", "color": "#ffffff", "brightness": 0.5, "size": [20, 50], "transform": { "position": [30, 25] } },
         { "blend_space": "canvas", "id": "g", "type": "group", "color": "#00ff00", "layers": [
             { "blend_space": "canvas", "id": "in", "type": "solid", "color": "#ffffff", "size": [20, 50], "transform": { "position": [50, 25] } }] },
@@ -76,8 +75,8 @@ fn pictures_filter_repeat_mirror_and_shrink() {
     let mirror = shot(json!({ "path": "rb.png", "wrap": "mirror" }), &rb);
     check(&mirror, &[((5, 25), [255, 0, 0]), ((25, 25), [0, 0, 255]), ((35, 25), [255, 0, 0])]);
     let tiles = json!({ "path": "rb.png", "wrap": "repeat", "filter": "nearest" });
-    let both = json!([{ "blend_space": "canvas", "id": "r", "type": "image", "image": "rb", "size": [50, 50], "transform": { "position": [25, 25] } },
-        { "blend_space": "canvas", "id": "m", "type": "image", "image": "m", "size": [50, 50], "transform": { "position": [75, 25] } }]);
+    let both = json!([{ "blend_space": "canvas", "id": "r", "type": "image", "filter_values": "light", "image": "rb", "size": [50, 50], "transform": { "position": [25, 25] } },
+        { "blend_space": "canvas", "id": "m", "type": "image", "filter_values": "light", "image": "m", "size": [50, 50], "transform": { "position": [75, 25] } }]);
     let text = json!({ "canvas": canvas("#000000"), "assets": { "rb": tiles, "m": { "path": "m.png", "wrap": "mirror" } },
         "layers": both });
     let lit = picture(20, 10, |x, y| [x as u8 * 12, y as u8 * 25, 255 - x as u8 * 12, 255]);
@@ -89,7 +88,7 @@ fn pictures_filter_repeat_mirror_and_shrink() {
             asset["mipmaps"] = mipmaps;
         }
         let text = json!({ "canvas": canvas("#000000"), "assets": { "c": asset },
-            "layers": [{ "blend_space": "canvas", "id": "c", "type": "image", "image": "c", "size": [20, 20] }] });
+            "layers": [{ "blend_space": "canvas", "id": "c", "type": "image", "filter_values": "light", "image": "c", "size": [20, 20] }] });
         let pixels = Shot::with(r, text, &[("c", checker.clone())]).pixels(r);
         (42..58)
             .flat_map(|x| (17..33).map(move |y| (x, y)))

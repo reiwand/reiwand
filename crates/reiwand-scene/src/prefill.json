@@ -506,6 +506,7 @@
   "Layer.fade_out": 0.0,
   "Layer.fallback": [],
   "Layer.fill": null,
+  "Layer.filter_values": "light",
   "Layer.font": null,
   "Layer.gap": 0.2,
   "Layer.gradient": null,

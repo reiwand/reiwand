@@ -10,7 +10,7 @@ fn particles_bounce_off_the_opaque_shape_of_a_layer_on_both_paths() {
     let wall = json!([{ "bounds": { "layer": { "id": "block" } }, "bounce": 1 }]);
     let systems =
         json!({ "s": system(json!({ "line": [[10, 10], [10, 70]] }), init, json!({ "collide": wall })) });
-    let layers = json!([{ "blend_space": "canvas", "id": "block", "type": "image", "image": "pic", "transform": { "position": [120, 40] } },
+    let layers = json!([{ "blend_space": "canvas", "id": "block", "type": "image", "filter_values": "light", "image": "pic", "transform": { "position": [120, 40] } },
         { "blend_space": "canvas", "id": "p", "type": "particles", "system": "s" }]);
     let assets = json!({ "pic": { "path": "pic.png" } });
     let mut found = [Vec::new(), Vec::new()];

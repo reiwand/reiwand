@@ -135,7 +135,7 @@ fn image_variants_of_another_shape_are_reported() {
     );
     let scene = json!({ "schema": "reiwand.scene/5", "canvas": { "size": [64, 32] },
         "assets": { "day": { "path": "day.png" }, "night": { "path": "night.png" } },
-        "layers": [{ "blend_space": "canvas", "id": "sky", "type": "image", "image": { "prop": "sky", "map": { "day": "day", "night": "night" } } },
+        "layers": [{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": { "prop": "sky", "map": { "day": "day", "night": "night" } } },
                    { "blend_space": "canvas", "id": "veil", "type": "solid", "color": "#000000", "size": [64, 32],
                      "mask": { "texture": { "prop": "sky", "map": { "day": "day", "night": "night" } } } }],
         "particles": { "dust": { "capacity": 10, "emitters": [{ "shape": { "point": [32, 16] }, "rate": 5 }],

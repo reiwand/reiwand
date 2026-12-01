@@ -43,7 +43,7 @@ fn a_directional_light_reaches_everywhere() {
 
 #[test]
 fn a_layer_without_lighting_ignores_lights() {
-    let plain = json!({ "blend_space": "canvas", "id": "wall", "type": "image", "image": "wall", "size": [160, 90], "transform": { "position": [80, 45] } });
+    let plain = json!({ "blend_space": "canvas", "id": "wall", "type": "image", "filter_values": "light", "image": "wall", "size": [160, 90], "transform": { "position": [80, 45] } });
     let Some(img) = once(json!([plain, lamp(json!({}))]), json!({}), UP) else { return };
     assert_eq!(at(&img, 40, 45), at(&img, 140, 80));
 }

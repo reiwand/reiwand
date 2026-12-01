@@ -4,7 +4,7 @@ use super::*;
 fn released_scenes_keep_their_meaning() {
     let look = json!({ "properties": { "look": { "type": "combo", "options": ["media", "audio", "cursor"], "default": "media" } } });
     let mapped = json!({ "prop": "look", "map": { "media": "sky", "audio": "sky", "cursor": "sky" } });
-    let layers = json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "image": mapped },
+    let layers = json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": mapped },
         { "blend_space": "canvas", "id": "time", "type": "text", "text": { "clock": "HH:mm Sydney, Madrid" } }]);
     let package = load(&manifest(&["properties2"], look.clone()), &scene(layers, json!({})), &[]).unwrap();
     assert!(package.facts.inputs.is_empty() && !package.facts.features.contains("clock_dates"));
@@ -16,8 +16,10 @@ fn released_scenes_keep_their_meaning() {
 
 #[test]
 fn released_scenes_keep_their_own_locale_files() {
-    let plain =
-        scene(json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "image": "sky" }]), json!({}));
+    let plain = scene(
+        json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": "sky" }]),
+        json!({}),
+    );
     let files: [(&str, &[u8]); 2] =
         [("locale/data.json", br#"{"stars": 120}"#), ("locale/de.json", br#"{"hello": "x"}"#)];
     let package = load(&manifest(&[], json!({})), &plain, &files).unwrap();

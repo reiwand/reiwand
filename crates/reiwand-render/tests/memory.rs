@@ -31,7 +31,7 @@ fn screens_that_show_one_scene_share_its_textures_and_keep_no_pixels() {
     });
     let assets = SceneAssets { images: [("photo".to_string(), pixels.clone())].into(), ..Default::default() };
     let scene = scene(
-        json!([{ "blend_space": "canvas", "id": "p", "type": "image", "image": "photo", "size": [200, 100] }]),
+        json!([{ "blend_space": "canvas", "id": "p", "type": "image", "filter_values": "light", "image": "photo", "size": [200, 100] }]),
     );
     let runtime = Runtime::new(Arc::new(scene), Values::new());
     let mut first = r.scene_view(&runtime.scene, &assets, runtime.props()).unwrap();

@@ -86,7 +86,7 @@ impl Fx {
             false => (self.effects, None),
         };
         let mut image =
-            json!({ "blend_space": "canvas", "id": "src", "type": "image", "image": "src", "size": [W, H], "effects": effects });
+            json!({ "blend_space": "canvas", "id": "src", "type": "image", "filter_values": "light", "image": "src", "size": [W, H], "effects": effects });
         self.src.as_object().into_iter().flatten().for_each(|(k, v)| image[k] = v.clone());
         let layers: Vec<Value> = std::iter::once(image).chain(self.more).chain(adjustment).collect();
         let mut assets = self.assets;

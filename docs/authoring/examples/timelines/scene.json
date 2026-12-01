@@ -126,6 +126,7 @@
           0.0
         ]
       },
+      "filter_values": "light",
       "type": "image",
       "visible": true
     },
@@ -177,6 +178,7 @@
           0.0
         ]
       },
+      "filter_values": "light",
       "type": "image",
       "visible": true
     },
@@ -945,6 +947,7 @@
           0.0
         ]
       },
+      "filter_values": "light",
       "type": "image",
       "visible": true
     },
@@ -1023,6 +1026,7 @@
           0.0
         ]
       },
+      "filter_values": "light",
       "type": "image",
       "visible": true
     },
@@ -1101,6 +1105,7 @@
           0.0
         ]
       },
+      "filter_values": "light",
       "type": "image",
       "visible": true
     },
@@ -1179,6 +1184,7 @@
           0.0
         ]
       },
+      "filter_values": "light",
       "type": "image",
       "visible": true
     },
@@ -1257,6 +1263,7 @@
           0.0
         ]
       },
+      "filter_values": "light",
       "type": "image",
       "visible": true
     },
@@ -1335,6 +1342,7 @@
           0.0
         ]
       },
+      "filter_values": "light",
       "type": "image",
       "visible": true
     },

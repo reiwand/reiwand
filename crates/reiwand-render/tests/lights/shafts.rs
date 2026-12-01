@@ -12,7 +12,7 @@ fn sized(shafts: f32, radius: u32) -> Value {
 }
 
 fn half() -> Value {
-    json!({ "blend_space": "canvas", "id": "half", "type": "image", "image": "mask", "size": [160, 90], "opacity": 0.3,
+    json!({ "blend_space": "canvas", "id": "half", "type": "image", "filter_values": "light", "image": "mask", "size": [160, 90], "opacity": 0.3,
         "transform": { "position": [80, 45] } })
 }
 
@@ -27,7 +27,7 @@ fn glow(lit: &image::RgbaImage, below: &image::RgbaImage, x: u32) -> i32 {
 
 #[test]
 fn layers_above_a_light_cover_its_air() {
-    let wall = json!({ "blend_space": "canvas", "id": "wall", "type": "image", "image": "wall", "size": [160, 90], "transform": { "position": [80, 45] } });
+    let wall = json!({ "blend_space": "canvas", "id": "wall", "type": "image", "filter_values": "light", "image": "wall", "size": [160, 90], "transform": { "position": [80, 45] } });
     let (Some(under), Some(over), Some(plain)) =
         (shot(json!([lamp(0.0), wall.clone()])), shot(json!([wall.clone(), lamp(0.0)])), shot(json!([wall])))
     else {

@@ -69,7 +69,7 @@ fn ropes_and_trails_take_the_scene_lights() {
 #[test]
 fn ropes_refract_what_is_behind_them() {
     let Some(r) = renderer() else { return };
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "stripes", "size": [160, 80],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "stripes", "size": [160, 80],
         "transform": { "position": [80, 40] } });
     let bend = json!({ "rope": { "width": 12, "subdivide": 2 }, "refract": { "normal": "bump", "units": "size", "amount": 1 } });
     for gpu in [false, true] {
@@ -92,7 +92,7 @@ fn ropes_refract_what_is_behind_them() {
 #[test]
 fn ropes_that_refract_with_color_paint_over_their_bend() {
     let Some(r) = renderer() else { return };
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "stripes", "size": [160, 80],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "stripes", "size": [160, 80],
         "transform": { "position": [80, 40] } });
     let bend = |color: &str| {
         json!({ "rope": { "width": 12, "subdivide": 2 },
@@ -112,7 +112,7 @@ fn particle_shaders_refract_what_is_behind_them() {
         ("effects/same.json", r#"{ "id": "same", "stage": "particle", "cost": {} }"#),
         ("effects/same.wgsl", AWAY),
     ];
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "pair", "size": [160, 80],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "pair", "size": [160, 80],
         "transform": { "position": [80, 40] } });
     let bend = |amount: f32| {
         dot(
@@ -133,7 +133,7 @@ fn particle_shaders_refract_what_is_behind_them() {
 #[test]
 fn ropes_that_refract_as_light_never_darken_what_is_behind_them() {
     let Some(r) = renderer() else { return };
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "stripes", "size": [160, 80],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "stripes", "size": [160, 80],
         "transform": { "position": [80, 40] } });
     let bend = json!({ "rope": { "width": 12, "subdivide": 2 },
         "refract": { "normal": "bump", "units": "size", "amount": 1, "color": "light" } });
@@ -154,7 +154,7 @@ fn ropes_that_refract_as_light_never_darken_what_is_behind_them() {
 fn bend_of_light(r: &Renderer, brightness: f32) -> Option<Vec<u8>> {
     let render = json!({ "rope": { "width": 12, "subdivide": 2 }, "brightness": brightness,
         "refract": { "normal": "bump", "units": "size", "amount": 0.3, "color": "light" } });
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "stripes", "size": [160, 80],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "stripes", "size": [160, 80],
         "transform": { "position": [80, 40] } });
     let flat = RgbaImage::from_pixel(160, 80, Rgba([60, 60, 60, 255]));
     let bump = RgbaImage::from_pixel(8, 8, Rgba([128, 128, 255, 255]));

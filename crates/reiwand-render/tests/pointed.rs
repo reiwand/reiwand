@@ -50,7 +50,7 @@ fn hitboxes_follow_transforms_groups_and_alpha() {
     let Some(r) = renderer() else { return };
     let layers = json!([
         { "blend_space": "canvas", "id": "tilted", "type": "solid", "color": "#ff0000", "size": [40, 20], "solid": true, "transform": { "position": [40, 45], "rotation": 90 } },
-        { "blend_space": "canvas", "id": "pic", "type": "image", "image": "half", "size": [40, 40], "solid": { "alpha": 0.5 }, "transform": { "position": [120, 45] } },
+        { "blend_space": "canvas", "id": "pic", "type": "image", "filter_values": "light", "image": "half", "size": [40, 40], "solid": { "alpha": 0.5 }, "transform": { "position": [120, 45] } },
         { "blend_space": "canvas", "id": "deck", "type": "group", "solid": true, "transform": { "position": [80, 20] }, "layers": [
             { "blend_space": "canvas", "id": "chip", "type": "solid", "color": "#00ff00", "size": [10, 10], "transform": { "position": [0, 0] } }] },
         { "blend_space": "canvas", "id": "plain", "type": "solid", "color": "#0000ff", "size": [10, 10], "transform": { "position": [80, 80] } }]);

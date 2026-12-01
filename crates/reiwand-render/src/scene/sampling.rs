@@ -101,7 +101,7 @@ impl Renderer {
 
     pub(crate) fn shrunk(&self, view: &mut super::SceneView, frame: &Frame<'_>, screen: Affine) {
         for d in &frame.draws {
-            let Content::Image { asset, size, frame: cell } = &d.content else { continue };
+            let Content::Image { asset, size, frame: cell, .. } = &d.content else { continue };
             let s = view.samplings.get(asset.as_ref());
             let Some(image) = view.images.get(asset.as_ref()) else { continue };
             let (gpu, natural) = &**image;

@@ -25,7 +25,7 @@ fn simulated(gpu: bool, color: &str, tint: &str) -> Option<image::RgbaImage> {
         "render": { "refract": refract } });
     let r = renderer()?;
     let assets = json!({ "wall": { "path": "wall.png" }, "bump": { "path": "bump.png", "linear": true } });
-    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "wall", "size": [160, 90],
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": "wall", "size": [160, 90],
         "transform": { "position": [80, 45] } });
     let layers = [back, json!({ "blend_space": "canvas", "id": "p", "type": "particles", "system": "s" })];
     let text = json!({ "schema": SCHEMA, "canvas": { "size": [160, 90], "background": "#000000" }, "assets": assets,
@@ -44,7 +44,7 @@ fn shot(system: Value, back: &str, size: [u32; 2], quality: Quality) -> Option<i
     let r = renderer()?;
     let [w, h] = size;
     let layers = [
-        json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": back, "size": [w, h],
+        json!({ "blend_space": "canvas", "id": "back", "type": "image", "filter_values": "light", "image": back, "size": [w, h],
             "transform": { "position": [w / 2, h / 2] } }),
         json!({ "blend_space": "canvas", "id": "p", "type": "particles", "system": "s" }),
     ];

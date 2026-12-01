@@ -31,7 +31,7 @@ fn streamed_sounds_are_measured_before_they_are_read() {
 fn hostile_package_shaders_are_refused_without_crashing_the_reader() {
     let effects = json!({ "effects": { "ripple": { "descriptor": "effects/ripple.json", "wgsl": "effects/ripple.wgsl" } } });
     let text = scene(
-        json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "image": "sky", "effects": [{ "effect": "ripple" }] }]),
+        json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": "sky", "effects": [{ "effect": "ripple" }] }]),
         effects,
     );
     let descriptor =
@@ -72,7 +72,7 @@ fn only_declared_scripts_name_the_second_script_feature() {
         let more = json!({ "scripts": [declared] });
         write(
             "scene.json",
-            scene(json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "image": "sky" }]), more)
+            scene(json!([{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": "sky" }]), more)
                 .as_bytes(),
         );
         write("manifest.json", manifest(features).to_json().unwrap().as_bytes());

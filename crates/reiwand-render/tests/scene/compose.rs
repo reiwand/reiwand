@@ -4,7 +4,7 @@ use super::*;
 fn layers_compose_in_place() {
     let Some(r) = renderer() else { return };
     let layers = json!([
-        { "blend_space": "canvas", "id": "img", "type": "image", "image": "rb", "size": [100, 50] },
+        { "blend_space": "canvas", "id": "img", "type": "image", "filter_values": "light", "image": "rb", "size": [100, 50] },
         { "blend_space": "canvas", "id": "box", "type": "solid", "color": { "prop": "tone" }, "size": [20, 10], "transform": { "position": [10, 5], "origin": [0, 0] } },
         { "blend_space": "canvas", "id": "dot", "type": "shape", "shape": { "ellipse": { "size": [10, 10] } }, "fill": "#ffffff", "anchor": "bottom_right", "transform": { "origin": [0.5, 0.5], "position": [-10, -10] } },
         { "blend_space": "canvas", "id": "half", "type": "solid", "color": "#ffffff", "opacity": 0.5, "size": [10, 10], "transform": { "position": [80, 10] } }

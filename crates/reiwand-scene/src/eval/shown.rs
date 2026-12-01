@@ -18,10 +18,10 @@ pub(crate) fn content<'a>(
     };
     match &layer.kind {
         Kind::Group { clip, .. } => Content::Group { clip: *clip },
-        Kind::Image { image, size, playback, .. } => {
+        Kind::Image { image, size, playback, filter_values, .. } => {
             let asset = set.file.as_deref().map_or_else(|| named(cx, image), Cow::Borrowed);
             let frame = crate::sheet::frame(cx, &asset, playback.as_ref(), quality);
-            Content::Image { asset, size: boxed(size.0), frame }
+            Content::Image { asset, size: boxed(size.0), frame, filter: *filter_values }
         }
         Kind::Video { video, size, .. } => {
             let picked = || {
@@ -99,6 +99,7 @@ pub(crate) fn content<'a>(
                 relief: None,
                 posing: m.posing,
                 mix: m.alpha_mix,
+                filter: m.filter_values,
                 sheet: cx.scene.sheets.contains_key(&layer.id),
             }
         }
