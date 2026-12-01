@@ -86,7 +86,8 @@ list…" and a shelf of covers made with four thumbnails of the list. The card s
 wallpapers it has, how often it changes and whether it is "stopped" or "rotating", with "Start" (or
 "… on" the chosen screen) or, for a list that already rotates there, "Pause the list" (the stop
 icon of the header; it stops it there and the notice offers "Resume"), Enter for the same, and
-"Edit ›"; while the "New list…" panel is open its "Create" is the only accented button, so the
+"Edit ›". A list with no wallpapers has, in place of the thumbnails, the `TileGlyph` with the icon
+`images`, and the note "Empty"; while the "New list…" panel is open its "Create" is the only accented button, so the
 card's main button goes quiet. Without lists it shows "You have no lists yet" with the path
 from the library (the only "New list…" is the button of the bar) and says that Favorites is not a
 list.

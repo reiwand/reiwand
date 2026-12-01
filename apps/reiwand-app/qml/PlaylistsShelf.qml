@@ -15,8 +15,9 @@ FocusScope {
                 "uid": p.uid,
                 "name": p.name,
                 "caption": shelf.caption(p),
-                "note": shelf.note(p),
-                "noteIcon": "clock",
+                "icon": p.count === 0 ? "images" : "",
+                "note": p.count === 0 ? App.tr("Empty") : shelf.note(p),
+                "noteIcon": p.count === 0 ? "images" : "clock",
                 "pictures": page.pictures[p.uid] ?? [],
                 "picture": (page.pictures[p.uid] ?? [])[0] ?? ""
             }))
@@ -112,6 +113,7 @@ FocusScope {
         focus: !shelf.empty
         label: App.tr("Your lists")
         model: shelf.entries
+        iconRole: "icon"
         onActivated: shelf.entry && shelf.page.act(shelf.entry)
         actions: Row {
             spacing: Look.e3

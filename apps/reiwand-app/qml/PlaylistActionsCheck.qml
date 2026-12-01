@@ -104,4 +104,17 @@ QtObject {
         card.destroy();
         must(!cut, "the foot of a lit cover is cut before it says whether the list runs");
     }
+
+    function emptyCover() {
+        const all = page.playlists;
+        page.playlists = all.concat([Object.assign({}, all[0], {
+                "uid": "empty",
+                "name": "Noche",
+                "count": 0,
+                "outputs": []
+            })]);
+        const entry = page.shelf.entries.find(item => item.uid === "empty");
+        page.playlists = all;
+        must(entry !== undefined && entry.icon !== "" && entry.note === App.tr("Empty"), "the cover of an empty list is a blank rectangle with nothing that says it is empty");
+    }
 }
