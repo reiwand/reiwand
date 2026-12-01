@@ -41,6 +41,7 @@ pub(crate) fn checked(id: &str, json: &str, wgsl: &str) -> Result<Descriptor, St
     if let Some(missing) = entries.iter().find(|e| !module.entry_points.iter().any(|p| p.name == **e)) {
         return Err(format!("its shader has no entry point {missing}"));
     }
+    crate::carried::check(&module, &d.passes, "")?;
     if let Some((name, kind)) = d.stage.function() {
         let typed = |h: naga::Handle<naga::Type>| module.types[h].name.as_deref() == Some(kind);
         let found = module.functions.iter().any(|(_, f)| {
@@ -121,6 +122,7 @@ fn lighter(
     if let Some(missing) = entries.iter().find(|e| !module.entry_points.iter().any(|p| p.name == **e)) {
         return Err(format!("its shader has no entry point {missing} for its lighter variant"));
     }
+    crate::carried::check(module, &lite.passes, " of its lighter variant")?;
     let (sampled, ops, size) = measure(lite, (module, info), &entries)?;
     (lite.reads, lite.ops, lite.size, lite.key) = (sampled, ops, size, key);
     for found in reads(module, &entries) {

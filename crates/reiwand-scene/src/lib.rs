@@ -10,6 +10,7 @@ mod budget;
 mod calendar;
 mod camera;
 mod canvas;
+mod carried;
 mod catalog;
 mod chain;
 mod choice;

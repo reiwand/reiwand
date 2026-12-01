@@ -22,8 +22,12 @@ and its fragment and vertex programs entry points of one `.wgsl` file. The rules
 - Coordinates go from (0, 0) at the top left to (1, 1) at the bottom right, in `in.uv`. Flip `y`
   where the original counts from the bottom (`1.0 - uv.y`).
 - Move what the original computes per vertex but is affine (offsets, scales, rotations of the
-  coordinates) into the fragment entry point; keep a `vertex` entry with a `grid` only to bend the
-  layer itself.
+  coordinates) into the fragment entry point, or keep it at the vertices: a `vertex` entry with a
+  `grid` of 1 × 1 can return a struct of its own with up to 14 coordinates besides `uv`
+  (`@location(1)` to `@location(14)`, each a `vec2<f32>`), which the pixel entry takes as its input.
+  Keep them at the vertices where the result must match the original texel for texel: a coordinate
+  recomputed in the pixel can round to the other texel where it falls on the border between two.
+  A `vertex` entry with a finer `grid` also bends the layer itself.
 - Turn every `#ifdef`, `#if` or combo into an `override` with `options`, or into an `if` on a
   parameter when it changes at run time, and every texture slot into an `inputs` entry and a
   `texture` parameter.

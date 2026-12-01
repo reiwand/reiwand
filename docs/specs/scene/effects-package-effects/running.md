@@ -102,7 +102,16 @@ brightness, linear) and `layer_alpha()` (its opacity),
 `band_left(i)` and `band_right(i)` (64 bands per channel), `band_of(i, n)`, `band_left_of(i, n)`
 and `band_right_of(i, n)` (band `i` of 16, 32 or 64, mixed or per channel), `rotate2(v, degrees)`, `greyscale(rgb)`, `hsv(rgb)`, `from_hsv(hsv)` and `blend_mode(mode, b,
 s, amount)`, which blends straight colors with any of the blend modes. A vertex entry point returns
-`VertexOut(position, uv)`, usually `VertexOut(grid_position(bent), grid_uv(i))`. The six vertices
+`VertexOut(position, uv)`, usually `VertexOut(grid_position(bent), grid_uv(i))`, or a struct of its
+own that carries more values to the pixel: the position, `@location(0) uv: vec2<f32>` and then
+`@location(1)` to `@location(N)`, each a `vec2<f32>`, without gaps, N at most 14 (the 15 locations
+every device has). The card interpolates each one between the vertices, as it does `uv`, so a
+coordinate computed at the corners reaches the pixel exactly as the card would interpolate it,
+which recomputing it in the pixel from `uv` does not guarantee where it falls on the border between
+two texels. The pixel entry of that pass takes the same struct, or a struct with only some of those
+locations, with the same type and interpolation; a pixel entry of a pass without a vertex entry
+reads only `uv` (location 0). The package loader refuses any other shape, naming the pass and the
+location. The six vertices
 of a cell are its corners top-left, top-right, bottom-left, bottom-left, top-right, bottom-right:
 two triangles split along the diagonal from top-right to bottom-left. The grid covers the whole
 box the effect draws into (the layer grown by the `reach` of its effects and its `margin`), so

@@ -3,6 +3,7 @@ use serde_json::{Value as Json, json};
 use std::collections::BTreeMap;
 
 mod adopt;
+mod carried;
 mod contract;
 mod lighter;
 mod passage;
