@@ -29,7 +29,7 @@ Sublist {
     onEverything: chosen = editor.items.map((_, index) => index)
     onUnchosen: chosen = []
     onChosenRemoved: hand.removeChosen()
-    onRemoved: index => editor.edit("RemoveEntries", [[index], [editor.items[index].uid]])
+    onRemoved: index => hand.removeAt([index])
     onReordered: (from, to) => editor.edit("MoveItem", [from, to, editor.items[from].uid])
     onOtherAdded: folder.open()
     onAdded: applicationWindow().showPage(0, {

@@ -50,7 +50,7 @@ To remove several wallpapers chosen by hand at once:
 | Remove the chosen | "Remove" on the line above, or Delete |
 | Leave | "Stop choosing" or Esc |
 
-Removing several, all of them, or "Chosen by hand" with its wallpapers is not asked first: the
+Removing one wallpaper, several, all of them, or "Chosen by hand" with its wallpapers is not asked first: the
 notice offers "Undo" for 30 seconds, which puts them back in their places, and another notice does
 not push it away. The arrows go through the rows and the wallpapers and never stop on "Remove
 all"; reach it with Tab or the pointer. It works with Enter or a click, not with Space, so Space
