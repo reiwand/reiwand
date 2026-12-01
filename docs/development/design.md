@@ -281,6 +281,9 @@ lit row, `off` for a disabled row, `status` and `statusTone` or `note` and `note
 Resting: Night, Mist label. Hover: High night. Lit (`lit`, from `activeFocus`): Frost ground,
 Night bold text, deep state tones, `Shadow { kind: "row" }`. A disabled row is Low mist and
 still shows why. All rows share `rowHeight` and one midline; `reiwand-app --check` fails otherwise.
+`words` puts actions on the row as words with their icon (Enter acts, ← and → choose one); a word
+with `tone: "coral"` is a destructive action that is only offered, so a row that removes is never a
+caret to a second level. A page of rows lights its first shown row when it opens.
 
 `Sublist` (`Sublist.qml`, rows in `SublistRow.qml`) is the list a row unfolds. With `choosable`
 its rows are chosen as covers are: Ctrl+click or Space, Shift for a range, Ctrl+A, Esc to leave. A

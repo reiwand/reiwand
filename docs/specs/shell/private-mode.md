@@ -91,7 +91,8 @@ playlist.
 Edit opens the options skeleton with the path "Lists › Evening": Name, "Changes every" (10 min, 30
 min, 1 h, Every day or "Other…", which admits seconds, minutes or hours), Screen (with several), the
 wallpapers with Remove, "Add wallpapers…" and "Add the pictures of a folder, once…", and More (history, search, rules and
-remove the list). While it runs, the first row is "Rotating" with "Changes in N min" and the words "Pause the list"
+remove the list; its first shown row is lit when it opens, and "Remove the list" offers "Remove" as
+coral words, not a caret). While it runs, the first row is "Rotating" with "Changes in N min" and the words "Pause the list"
 (the icon of the pause of the list in the header; its notice offers "Resume") and "Stop", never in a
 menu of the page. Removing a list offers
 Undo in the notice, which creates it again with its wallpapers and its rules.

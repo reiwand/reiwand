@@ -60,7 +60,7 @@ only chooses.
   one source; with several, the sources are changed in "What it shows".
 - The rules.
 - The History.
-- "Remove the list" (with "Undo" in the notice).
+- "Remove the list", with "Remove" in coral words; it is not asked first, the notice offers "Undo".
 
 ## Changing the wallpaper with a preview
 
