@@ -61,7 +61,9 @@ only chooses.
 - Search (a list with a search fills itself) and "Make manual", for a list of one source; with
   several, the sources are changed in "What it shows". A folder that keeps adding what arrives in it
   is a source: "Add › Folder…".
-- The rules.
+- The rules. "Days" are chips: turn on the days it may change (none means every day). "Change
+  at" lists each time as a chip (a click removes it); type a time as HH:MM and press Enter to add
+  one. "Transition length" goes from "Default" to 10 s in steps of half a second.
 - The History.
 - "Remove the list", with "Remove" in coral words; it is not asked first, the notice offers "Undo".
 

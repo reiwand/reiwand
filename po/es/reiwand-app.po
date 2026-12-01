@@ -19282,6 +19282,10 @@ msgid "Transition"
 msgstr "Transición"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
+msgid "Transition length"
+msgstr "Duración de la transición"
+
+#: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Transition length (ms)"
 msgstr "Duración de la transición (ms)"
 
@@ -19360,8 +19364,8 @@ msgid "Automatic frame rate"
 msgstr "Fotogramas por segundo automáticos"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
-msgid "Change at (HH:MM, …)"
-msgstr "Cambiar a las (HH:MM, …)"
+msgid "Change at"
+msgstr "Cambiar a las"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Days"

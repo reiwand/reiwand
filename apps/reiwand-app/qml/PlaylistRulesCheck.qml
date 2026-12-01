@@ -1,0 +1,71 @@
+import QtQuick
+import io.github.reiwand.app
+
+QtObject {
+    id: check
+
+    required property var page
+
+    function must(ok, text) {
+        if (!ok)
+            throw new Error(text);
+    }
+
+    function rule(rules, key) {
+        for (let at = 0; at < rules.rows.count; at++) {
+            if (rules.rows.itemAt(at).key === key)
+                return rules.rows.itemAt(at);
+        }
+        return null;
+    }
+
+    function type(field, time) {
+        field.forceActiveFocus(Qt.TabFocusReason);
+        field.text = time;
+        App.backend.press(Qt.Key_Return, 0);
+        field.clear();
+    }
+
+    function ruling() {
+        const rules = page.editor.more.rules;
+        const kept = rules.playlist;
+        rules.playlist = Object.assign({}, kept, {
+            "rules": Object.assign({}, kept.rules ?? {}, {
+                "at": ["08:00"],
+                "days": ["Mon"],
+                "transition_ms": 1500
+            })
+        });
+        const heard = [];
+        const hear = (key, value) => heard.push(key + "=" + value);
+        rules.ruled.connect(hear);
+        const raw = Array.from({
+            "length": rules.rows.count
+        }, (_, at) => rules.rows.itemAt(at).row.text).filter(text => text.includes("(") || text.includes("HH:MM"));
+        const days = rule(rules, "days");
+        const wed = CheckKit.find(days.chips, item => item.text === rules.days.Wed);
+        const shown = [days.chips.visible, days.row.value, wed.checkable];
+        wed.clicked();
+        const at = rule(rules, "at");
+        const times = [at.chips.visible, at.row.value, at.time.visible];
+        type(at.time, "25:00");
+        type(at.time, "07:30");
+        CheckKit.find(at.chips, item => item.text === "08:00").clicked();
+        const length = rule(rules, "transition_ms");
+        const lengths = [length.row.kind, length.row.options[0], length.row.options[length.row.current]];
+        length.row.step(1);
+        length.row.current = 0;
+        length.row.chosen(0);
+        rules.ruled.disconnect(hear);
+        rules.playlist = kept;
+        must(raw.length === 0, "the rules of a list still ask for raw formats: " + raw.join(" | "));
+        must(shown.join() === ["true", rules.days.Mon, "true"].join(), "the days of a list are not chips that say which are on: " + shown.join());
+        must(times.join() === "true,08:00,true", "the times of a list are not chips with a place to add one: " + times.join());
+        must(lengths[0] === "choice" && lengths[1] === App.tr("Default") && lengths[2] === Number(1.5).toLocaleString(Qt.locale(), "f", 1) + " s", "the transition is not a choice of seconds with a default: " + lengths.join());
+        must(heard.join(" ") === "days=Mon,Wed at=07:30,08:00 at= transition_ms=2000 transition_ms=", "the rules do not keep the values they kept before: " + heard.join(" "));
+    }
+
+    function exercise() {
+        ruling();
+    }
+}
