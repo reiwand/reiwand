@@ -146,8 +146,8 @@ impl Fonts {
         let names = std::iter::once(font.unwrap_or_default()).chain(fallback.iter().map(String::as_str));
         let mut found: Vec<FontArc> = names.filter_map(|n| self.one(n)).collect();
         found.extend(self.one(""));
-        let mut added = Vec::new();
-        for c in text.chars().filter(|c| !c.is_whitespace() && !c.is_control()) {
+        let (mut added, mut seen) = (Vec::new(), vec![0u64; (char::MAX as usize >> 6) + 1]);
+        for c in text.chars().filter(|c| !c.is_whitespace() && !c.is_control() && first(&mut seen, *c)) {
             if found.iter().any(|f| f.glyph_id(c).0 != 0) {
                 continue;
             }
@@ -161,6 +161,13 @@ impl Fonts {
         }
         found
     }
+}
+
+fn first(seen: &mut [u64], c: char) -> bool {
+    let (word, bit) = (&mut seen[c as usize >> 6], 1u64 << (c as u32 & 63));
+    let new = *word & bit == 0;
+    *word |= bit;
+    new
 }
 
 pub fn families() -> Vec<String> {

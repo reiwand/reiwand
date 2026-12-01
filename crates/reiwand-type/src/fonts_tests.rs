@@ -28,3 +28,14 @@ fn text_the_listed_fonts_cover_adds_no_system_font() {
     assert_eq!(fonts.chain(Some("cover"), &[], "Cover art").len(), plain);
     assert!(fonts.holders.is_empty());
 }
+
+#[test]
+fn a_megabyte_of_text_looks_each_character_up_once() {
+    let mut fonts = Fonts::from_faces([("cover", 0, LATIN)]);
+    let text = "Cover art ".repeat(100_000);
+    let started = std::time::Instant::now();
+    let chain = fonts.chain(Some("cover"), &[], &text);
+    let took = started.elapsed();
+    assert_eq!(chain.len(), fonts.chain(Some("cover"), &[], "Cover art").len());
+    assert!(took.as_millis() < 300, "choosing the fonts of a megabyte took {took:?}");
+}
