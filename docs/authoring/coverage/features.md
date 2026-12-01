@@ -57,6 +57,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `feature:properties2` | [properties](../examples/properties) |
 | `feature:quality_settings` | [properties](../examples/properties) |
 | `feature:relative_values` | [values](../examples/values) |
+| `feature:script_camera` | [parallax-follow](../examples/parallax-follow) |
 | `feature:scripts` | [clock](../examples/clock) |
 | `feature:scripts2` | [group-by-setting](../examples/group-by-setting) |
 | `feature:shadows` | [model-3d](../examples/model-3d) |

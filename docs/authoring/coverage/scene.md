@@ -278,6 +278,7 @@
 | `Script.params` | [spin-by-value](../examples/spin-by-value) |
 | `Script.uses` | [follow-pointer](../examples/follow-pointer) |
 | `ScriptApi=audio` | [sound-reaction](../examples/sound-reaction) |
+| `ScriptApi=camera` | [parallax-follow](../examples/parallax-follow) |
 | `ScriptApi=pointer` | [follow-pointer](../examples/follow-pointer) |
 | `ScriptApi=timers` | [group-by-setting](../examples/group-by-setting) |
 | `ScriptEvent=init` | [random-at-start](../examples/random-at-start) |

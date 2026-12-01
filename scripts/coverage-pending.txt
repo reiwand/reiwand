@@ -346,7 +346,6 @@ Scene.pools
 Scene.templates
 ScriptApi=animations
 ScriptApi=bloom
-ScriptApi=camera
 ScriptApi=clicks
 ScriptApi=console
 ScriptApi=effects
@@ -500,7 +499,6 @@ feature:particle_steering
 feature:particle_values
 feature:rgb
 feature:script_animations
-feature:script_camera
 feature:script_folders
 feature:script_geometry
 feature:script_hierarchy
