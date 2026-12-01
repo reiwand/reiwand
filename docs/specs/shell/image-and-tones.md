@@ -27,7 +27,7 @@ inside Settings, in the Screens tab. The menu is a single block for the keyboard
 | Skeleton | Pages | Parts |
 |---|---|---|
 | title | Library, Explore, Lists, Sources, Create | left column with logo and menu under its veil; "now" place at the top right (see "Now block"); band veil at the bottom; the page to the right of the menu or, if it asks for it, in the low band; a place for notices; shortcut line at the bottom right |
-| options | Settings, Account | the image as a strip with its veil; the menu; an opaque panel in Night with the page title, its actions, section words and the path with "Esc back"; the page; notices at the top right, under the actions; shortcuts always at the foot |
+| options | Settings, Account | the image as a strip with its veil; the menu; an opaque panel in Night with the page title, its actions, section words and the path with "Esc back"; the page; notices at the right of the foot of the panel, above the shortcuts; shortcuts always at the foot |
 | work | wallpaper editor, scene editor, packager | top bar in Night with the way back ("‹ Library", "‹ Create"…), the title and the actions; the page takes the rest; notices at the top right of the canvas |
 
 The size steps of `look.md` (compact up to 800 px of height, wide from 1800 × 1000) apply by
@@ -65,10 +65,10 @@ notice and last the passing notice (`showPassiveNotification`), which goes away 
 that comes while it shows waits and appears when it goes. All three are drawn with the same `Toast` piece (see
 `settings-pieces.md`): the service error in Coral and with a cross (hidden until it changes), the
 passing one with its action ("Undo", for example) and its tone. While the pointer or focus is on the
-notice it does not go away. Notices go in the top right corner, the same as the progress of tasks,
-aligned to the right edge and stacked one under another: in title skeletons, below the "now" block
-(and the page's action bar, if it has one); in options ones, below the title and the actions of the
-panel; in work ones, to the right of the canvas, below its bar. If the text and the button do not
+notice it does not go away. Notices go on the right edge, the same as the progress of tasks,
+aligned to it and stacked one under another: in title skeletons, below the "now" block
+(and the page's action bar, if it has one); in options ones, at the foot of the panel, aligned to its right
+edge and above the shortcuts (growing upwards); in work ones, to the right of the canvas, below its bar. If the text and the button do not
 fit in one row, the button drops to a second row so that the text uses the full width.
 
 ## Size
