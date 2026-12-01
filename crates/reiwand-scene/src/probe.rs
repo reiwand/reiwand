@@ -3,7 +3,14 @@ mod signal;
 use crate::signal::CLOCKS;
 use crate::validate::{Check, Issue};
 use crate::value::{Binding, Param, Value, Vec2, Vec3};
-use crate::{Color, Ease};
+use crate::{Color, Ease, Property, Scene};
+use std::collections::{BTreeMap, BTreeSet};
+
+impl Scene {
+    pub fn notes(&self) -> Vec<String> {
+        self.check(&BTreeMap::new()).notes
+    }
+}
 
 pub(crate) trait Probe: Sized {
     const TEXT: bool = false;
@@ -69,7 +76,12 @@ impl Probe for Param {
     }
 }
 
-impl Check<'_> {
+impl<'a> Check<'a> {
+    pub(crate) fn new(scene: &'a Scene, props: &'a BTreeMap<String, Property>) -> Check<'a> {
+        let (issues, found, notes) = (Vec::new(), BTreeSet::new(), Vec::new());
+        Check { issues, scene, props, found, kept: None, notes }
+    }
+
     pub(crate) fn value<T: Probe>(&mut self, path: &str, value: &Value<T>) {
         let b = match value {
             Value::Fixed(v) => return T::probe(self, path, v),
@@ -87,6 +99,9 @@ impl Check<'_> {
         let heard = b.audio.is_some() || b.cursor.is_some();
         if misplaced || (T::TEXT && heard) || (b.layer.is_some() && !T::PARAM) {
             self.issues.push(Issue::Type(path.into()));
+        }
+        if b.invert && T::TEXT {
+            self.notes.push(format!("{path}/invert does nothing on a text value, so it is left out"));
         }
         self.uses(b.clock.is_some() && !T::TEXT, "clock_values");
         self.uses(b.date.is_some(), "clock_dates");

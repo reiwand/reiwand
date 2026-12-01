@@ -127,7 +127,8 @@ pub fn facts(manifest: &Manifest, scene: Option<&Scene>, size: Option<[u32; 2]>)
     let missing = |i: &&Input| !manifest.inputs.contains(i);
     let found =
         scene.map_or(Vec::new(), |s| inputs.iter().filter(missing).map(|i| (*i, place(s, *i))).collect());
-    Facts { features, inputs, facets, found, notes: Vec::new(), heavy: None, unclamped: Vec::new() }
+    let notes = scene.map_or(Vec::new(), Scene::notes);
+    Facts { features, inputs, facets, found, notes, heavy: None, unclamped: Vec::new() }
 }
 
 fn place(scene: &Scene, input: Input) -> String {

@@ -21,6 +21,7 @@ pub(crate) struct Check<'a> {
     pub(crate) props: &'a BTreeMap<String, Property>,
     pub(crate) found: BTreeSet<&'static str>,
     pub(crate) kept: Option<&'a Layer>,
+    pub(crate) notes: Vec<String>,
 }
 
 impl Scene {
@@ -32,8 +33,8 @@ impl Scene {
         self.check(&BTreeMap::new()).found
     }
 
-    fn check<'a>(&'a self, props: &'a BTreeMap<String, Property>) -> Check<'a> {
-        let mut c = Check { issues: Vec::new(), scene: self, props, found: BTreeSet::new(), kept: None };
+    pub(crate) fn check<'a>(&'a self, props: &'a BTreeMap<String, Property>) -> Check<'a> {
+        let mut c = Check::new(self, props);
         if self.schema != SCHEMA {
             c.issues.push(Issue::Schema(self.schema.clone()));
         }

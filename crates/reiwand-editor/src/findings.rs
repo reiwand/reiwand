@@ -35,6 +35,9 @@ pub(crate) fn manifest_problem(e: Error) -> Problem {
 }
 
 fn at(field: &str) -> String {
+    if let Some(path) = field.split(' ').next().filter(|p| p.starts_with("/layers/")) {
+        return format!("/scene{path}");
+    }
     match field {
         f if f.starts_with("inputs") => "/manifest/inputs",
         f if f.starts_with("the scene costs") => "/scene/layers",

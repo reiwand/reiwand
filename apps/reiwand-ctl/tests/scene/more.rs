@@ -121,3 +121,17 @@ fn importing_a_module_again_says_what_changed() {
     assert!(said.contains("scripts/bars.js kept its 1 settings"), "{said}");
     assert_eq!(show(dir, "/scene/scripts/0/params/speed/default"), 1);
 }
+
+#[test]
+fn invert_on_a_text_binding_is_a_warning_of_pack_check_and_not_a_problem() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    ok(dir, &["scene", "new", "clock", "--from", "clock"]);
+    ok(
+        dir,
+        &["scene", "act", "clock", "set", r#"{"pointer": "/scene/layers/1/text/invert", "value": true}"#],
+    );
+    let checked = ok(dir, &["pack", "check", "clock"]);
+    let warned = "warning: /layers/1/text/invert does nothing on a text value, so it is left out";
+    assert!(checked.starts_with("ok ") && checked.contains(warned), "{checked}");
+}
