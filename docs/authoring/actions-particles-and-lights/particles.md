@@ -178,6 +178,26 @@ reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
 reiwand-ctl scene act my-scene particles '{"pace":{"system":"sparks","max_per_step":4}}'
 ```
 
+#### variant `births`
+
+Gives an emitter at a point the births of a table file, in place of drawing them, or gives the drawing back to the engine. The file is a CSV inside the scene folder whose first line names the columns `time`, `offset_x`, `offset_y`, `velocity_x`, `velocity_y`, `size`, `life`, `rotation`, `spin`, `frame`, `red`, `green`, `blue`, `alpha` and `random`, in any order; each next line is one birth. It also sets what the table needs: `rate` 0 and no `bursts`, `duration`, `periodic`, `max_per_step` or `audio_gate`. A file that misses a column or a number changes nothing and says which.
+
+| Argument | Type | What it means |
+|---|---|---|
+| `system` | text | (required) Id of the system. |
+| `emitter` | integer | (required) Emitter it applies to; it must be a `point`. |
+| `file` | text | The CSV file, relative to the scene folder. With no value, the emitter goes back to `"engine"`: the engine draws its births again. |
+| `end` | `stop` or `repeat` | After the last birth: no more (`stop`, the default) or starting over every `period` seconds. Without `file`, it changes how the table already written ends. |
+| `period` | number | Seconds between two passes of a `repeat` table; not shorter than the table. |
+
+```sh
+reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
+reiwand-ctl scene act my-scene particles '{"shape":{"system":"sparks","emitter":0,"shape":{"point":[960,540]}}}'
+printf 'time,offset_x,offset_y,velocity_x,velocity_y,size,life,rotation,spin,frame,red,green,blue,alpha,random\n0,40,0,160,0,10,2,0,0,0,1,0.82,0.48,1,0.04\n0.1,20,34.6,80,138.6,6,2,0,0,0,1,0.48,0.24,1,0.13\n' > my-scene/sparks.csv
+reiwand-ctl scene act my-scene particles '{"births":{"system":"sparks","emitter":0,"file":"sparks.csv","end":"repeat","period":3}}'
+reiwand-ctl scene act my-scene particles '{"births":{"system":"sparks","emitter":0}}'
+```
+
 #### variant `point`
 
 Sets, moves or removes a control point (`p0` to `p7`), a place that shapes, forces and children can name. The points missing before the one you set start at `[0, 0]`.

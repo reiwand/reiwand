@@ -46,8 +46,12 @@ fn place(doc: &Value, system: &str, level: usize) -> Option<(usize, usize)> {
 }
 
 pub(super) fn salt(doc: &Value, system: &str) -> (u32, u64) {
-    let clock = clock_seed(doc);
-    let own = doc.pointer(&format!("/scene/particles/{}/seed", escape(system))).and_then(Value::as_u64);
+    let path = format!("/scene/particles/{}", escape(system));
+    let emitters = doc.pointer(&format!("{path}/emitters")).and_then(Value::as_array);
+    let written =
+        emitters.is_some_and(|all| all.iter().any(|e| e.get("births").is_some_and(Value::is_object)));
+    let clock = if written { 0 } else { clock_seed(doc) };
+    let own = doc.pointer(&format!("{path}/seed")).and_then(Value::as_u64);
     let (depth, link) = place(doc, system, 0).unwrap_or((0, 0));
     (reiwand_scene::particle_salt(own.unwrap_or(0), clock, depth, link), clock)
 }

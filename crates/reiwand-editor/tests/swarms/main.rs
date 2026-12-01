@@ -25,6 +25,7 @@ mod streaks;
 mod targets;
 mod tends;
 mod volume;
+mod written;
 
 fn state() {
     static STATE: OnceLock<TempDir> = OnceLock::new();

@@ -117,6 +117,16 @@ pub enum ParticleEdit {
         #[serde(default)]
         off: bool,
     },
+    Births {
+        system: String,
+        emitter: usize,
+        #[serde(default)]
+        file: Option<String>,
+        #[serde(default)]
+        end: Option<reiwand_scene::BirthsEnd>,
+        #[serde(default)]
+        period: Option<f64>,
+    },
     Pace {
         system: String,
         #[serde(default)]

@@ -4342,6 +4342,26 @@ msgstr "%1 no encaja: %2"
 msgid "the system has no emitter %1"
 msgstr "el sistema no tiene el emisor %1"
 
+#: crates/reiwand-editor/src/swarms/written.rs
+msgid "%1 has no column %2"
+msgstr "%1 no tiene la columna %2"
+
+#: crates/reiwand-editor/src/swarms/written.rs
+msgid "line %1 of %2 has no number for %3"
+msgstr "la línea %1 de %2 no tiene un número para %3"
+
+#: crates/reiwand-editor/src/swarms/written.rs
+msgid "%1 has no births"
+msgstr "%1 no tiene nacimientos"
+
+#: crates/reiwand-editor/src/swarms/written.rs
+msgid "only an emitter at a point can carry births"
+msgstr "solo un emisor en un punto puede llevar nacimientos"
+
+#: crates/reiwand-editor/src/swarms/written.rs
+msgid "the emitter has no table of births"
+msgstr "el emisor no tiene una tabla de nacimientos"
+
 #: crates/reiwand-editor/src/swarms/emits.rs
 msgid "%1 is not a value of an emitter: %2"
 msgstr "%1 no es un valor de un emisor: %2"

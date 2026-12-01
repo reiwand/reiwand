@@ -22,6 +22,7 @@ mod streaks;
 mod tend;
 mod view;
 mod walls;
+mod written;
 
 use crate::action::ParticleEdit;
 use crate::ops::{Op, apply, escape, set};
@@ -162,6 +163,9 @@ pub(crate) fn edit(dir: &Path, doc: &Value, e: &ParticleEdit) -> Result<Vec<Op>>
         }
         ParticleEdit::Offset { system: s, offset, off } => {
             fields::offset(doc, &system(doc, s)?, offset.as_ref(), *off)?
+        }
+        ParticleEdit::Births { system: s, emitter, file, end, period } => {
+            written::births((dir, doc), &system(doc, s)?, *emitter, (file.as_deref(), *end, *period))?
         }
         ParticleEdit::Pace { system: s, emitter, max_per_step } => {
             fields::pace(doc, &system(doc, s)?, *emitter, *max_per_step)?
