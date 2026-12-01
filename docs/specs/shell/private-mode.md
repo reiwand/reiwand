@@ -88,7 +88,7 @@ wallpapers it has, how often it changes and whether it is "stopped" or "rotating
 icon of the header; it stops it there and the notice offers "Resume"), Enter for the same, and
 "Edit ›". A list with no wallpapers has, in place of the thumbnails, the `TileGlyph` with the icon
 `images`, and the note "Empty"; while the "New list…" panel is open its "Create" is the only accented button, so the
-card's main button goes quiet. Without lists it shows "You have no lists yet" with the path
+card's main button goes quiet. Going back from a list to the shelf lights that list's cover. Without lists it shows "You have no lists yet" with the path
 from the library (the only "New list…" is the button of the bar) and says that Favorites is not a
 list.
 

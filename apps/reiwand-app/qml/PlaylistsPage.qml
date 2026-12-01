@@ -99,7 +99,10 @@ Kirigami.Page {
     function routeBack() {
         if (level !== "")
             return level = "";
+        const was = shown.findIndex(p => p.uid === opened);
         opened = "";
+        if (was >= 0)
+            shelf.covers.currentIndex = was;
         Qt.callLater(() => page && shelf.forceActiveFocus());
     }
 

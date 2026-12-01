@@ -55,8 +55,22 @@ QtObject {
         must(taken.length === 4, "the wallpapers chosen by hand are cut by the count the page had before, so Ctrl+A misses the last: " + taken.length);
     }
 
+    function returning() {
+        const first = page.opened;
+        const level = page.level;
+        const second = page.shown[1].uid;
+        page.level = "";
+        page.opened = second;
+        page.routeBack();
+        const lit = page.shelf.covers.currentIndex;
+        page.opened = first;
+        page.level = level;
+        must(lit === 1, "back on the shelf, the lit cover is not the list just left: " + lit);
+    }
+
     function exercise() {
         entering();
         everything();
+        returning();
     }
 }
