@@ -90,6 +90,18 @@ takes the colour the effects wrote as already multiplied by alpha; `straight` re
 alpha with one bilinear sample each and draws their product. `exact` and `premultiplied` are how
 every scene drew before; both are refused as missing on a layer with effects.
 
+It also writes `effect_plane`, the plane its effects run in when the layer is turned. `screen`
+runs them in the plane of the screen, the turn already applied, as every scene drew before.
+`layer` runs them in the layer's own plane: the turn of the layer (and of its parents and the
+camera) is taken out before the passes and put back in the last draw, which turns the result
+around the layer position and reads it with one bilinear sample per pixel of the screen. With
+`effect_density` `picture` the passes of a turned image then run on its own texels, so each pixel
+of the screen is one bilinear sample of the turned result. An effect that moves or lights the
+picture in one direction of the screen turns with the layer under `layer`. A skew stays in the
+plane, and a layer with `tilt` or `z` keeps its projection and runs its passes at the density of
+the screen, as before. A layer that is not turned draws the same with both words. `screen` is
+refused as missing on a layer with effects like the other two.
+
 A layer with `tilt` or `z` is drawn as a projected quadrilateral: one 3 × 3 projective transform
 instead of the flat one, so the GPU spreads its picture with the right perspective and it costs
 nothing more. The projection follows the camera, so zooming the camera zooms a tilted layer as a

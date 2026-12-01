@@ -127,7 +127,8 @@ impl<'a> Painter<'a, '_, '_> {
             self.kept.push(id);
             return Some((Src::Cache(id), shown(self, Src::Cache(id))));
         }
-        let outer = self.swapped((dense, high / dense, (dense.max(high) > 1.0).then_some(1.0), snap));
+        let close = (dense.max(high) > 1.0 && !self.own_plane(i)).then_some(1.0);
+        let outer = self.swapped((dense, high / dense, close, snap));
         self.wide.set(far);
         let layer = self.geometry(i).map_or(rect.affine(), |(size, _)| self.local(i, size));
         let uv = invert(layer).then(rect.affine());

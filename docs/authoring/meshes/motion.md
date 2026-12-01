@@ -48,6 +48,7 @@ A clip is a named stretch of animation. It can come from the file or carry keys 
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "waves", "enabled": true, "optional": false, "over": "sheet",

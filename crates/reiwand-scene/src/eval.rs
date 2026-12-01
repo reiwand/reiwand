@@ -7,6 +7,7 @@ use std::borrow::Cow;
 mod drawn;
 mod lamp3d;
 pub(crate) mod lamps;
+mod plane;
 mod rest;
 mod shown;
 pub(crate) mod staged;
@@ -164,11 +165,12 @@ fn emit<'a>(
     let index = frame.draws.len();
     let (blend, mask) = (layer.blend, layer.mask.as_ref());
     let mask_strength = strength(cx, mask);
+    let (world, lean) = plane::plane(layer, place.world, place.lean);
     let draw = Draw {
         layer,
         end: index + 1,
-        world: place.world,
-        lean: place.lean,
+        world,
+        lean,
         origin,
         opacity,
         blend,

@@ -123,6 +123,7 @@
 | `EffectDensity=screen` | [depth](../examples/depth) |
 | `EffectEdge=exact` | [depth](../examples/depth) |
 | `EffectOutput=premultiplied` | [depth](../examples/depth) |
+| `EffectPlane=screen` | [depth](../examples/depth) |
 | `EffectUse.enabled` | [stacked-effects](../examples/stacked-effects) |
 | `EffectUse.mask` | [stacked-effects](../examples/stacked-effects) |
 | `EffectUse.name` | [stacked-effects](../examples/stacked-effects) |

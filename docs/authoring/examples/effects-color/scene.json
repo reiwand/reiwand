@@ -125,6 +125,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "chroma_key",
@@ -221,6 +222,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "color_lut",
@@ -273,6 +275,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "tint",
@@ -327,6 +330,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "posterize",
@@ -379,6 +383,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "local_contrast",
@@ -432,6 +437,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "edges",

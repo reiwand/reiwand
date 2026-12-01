@@ -70,7 +70,8 @@ pub use crate::input::{
     surge, usual_key,
 };
 pub use crate::layer::{
-    Anchor, EffectDensity, EffectEdge, EffectOutput, Inherit, Kind, Layer, Parallax, Solid, Transform,
+    Anchor, EffectDensity, EffectEdge, EffectOutput, EffectPlane, Inherit, Kind, Layer, Parallax, Solid,
+    Transform,
 };
 pub use crate::lean::Lean;
 pub use crate::lens::{Camera3d, CameraKey, CameraPath, Fade, FadeTo, MAX_PATHS, PathOrder};

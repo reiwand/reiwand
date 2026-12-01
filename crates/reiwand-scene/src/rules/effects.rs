@@ -9,6 +9,7 @@ impl Check<'_> {
             ("effect_density", layer.effect_density.is_some()),
             ("effect_edge", layer.effect_edge.is_some()),
             ("effect_output", layer.effect_output.is_some()),
+            ("effect_plane", layer.effect_plane.is_some()),
         ];
         for (name, _) in written.iter().filter(|(_, w)| !layer.effects.is_empty() && !w) {
             self.issues.push(Issue::Required(format!("{p}/{name}")));

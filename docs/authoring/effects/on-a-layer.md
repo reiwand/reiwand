@@ -11,7 +11,7 @@ the layer as it is, the second on the result of the first, and so on.
     {
       "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080], "effect_density": "screen",
-      "effect_edge": "exact", "effect_output": "premultiplied",
+      "effect_edge": "exact", "effect_output": "premultiplied", "effect_plane": "screen",
       "effects": [
         {
           "effect": "color_adjust", "name": "color",
@@ -117,6 +117,16 @@ written on a layer with effects:
 
 `exact` and `premultiplied` are how scenes drew before; the first effect writes them.
 
+A third value, `effect_plane`, says in which plane the effects of a turned layer run:
+
+- `screen`: in the plane of the screen, after the turn, as scenes drew before.
+- `layer`: in the layer's own plane. The turn is put back when the result is drawn, with one
+  bilinear sample per pixel of the screen. With `"effect_density": "picture"`, a turned image runs
+  its effects on its own texels, as an image that is not turned does. An effect that shifts or
+  lights the picture towards one side of the screen turns with the layer.
+
+A layer that is not turned draws the same with both. The first effect writes `screen`.
+
 ### Effects on everything below
 
 An adjustment layer (`adjustment`) applies its effects to everything below it. It is the way to
@@ -125,7 +135,7 @@ give a finish to the whole scene, like the glow and the grain of the example:
 ```json
     {
       "blend_space": "canvas", "id": "screen", "type": "adjustment", "effect_density": "screen",
-      "effect_edge": "exact", "effect_output": "premultiplied",
+      "effect_edge": "exact", "effect_output": "premultiplied", "effect_plane": "screen",
       "effects": [
         {
           "effect": "bloom",
@@ -203,7 +213,7 @@ A mask limits an effect to a part of the layer, and it can be an image, another 
     {
       "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080], "effect_density": "screen",
-      "effect_edge": "exact", "effect_output": "premultiplied",
+      "effect_edge": "exact", "effect_output": "premultiplied", "effect_plane": "screen",
       "effects": [
         {
           "effect": "color_adjust", "name": "color",

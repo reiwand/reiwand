@@ -502,6 +502,7 @@
   "Layer.effect_density": null,
   "Layer.effect_edge": null,
   "Layer.effect_output": null,
+  "Layer.effect_plane": null,
   "Layer.effects": [],
   "Layer.env": null,
   "Layer.fade_in": 0.0,

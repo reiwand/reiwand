@@ -32,6 +32,7 @@ Gathers layers. It is for moving, rotating, blending or applying effects to all 
           "effect_density": "screen",
           "effect_edge": "exact",
           "effect_output": "premultiplied",
+          "effect_plane": "screen",
           "effects": [
             {
               "effect": "color_adjust",
@@ -75,6 +76,7 @@ its group).
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "vignette",

@@ -97,6 +97,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "clouds",
@@ -335,6 +336,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "god_rays",
@@ -694,6 +696,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "vignette",

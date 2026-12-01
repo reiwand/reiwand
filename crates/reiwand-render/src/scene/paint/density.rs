@@ -1,6 +1,6 @@
 use super::super::item::Rect;
 use super::Painter;
-use reiwand_scene::{Affine, Content, EffectDensity};
+use reiwand_scene::{Affine, Content, EffectDensity, EffectPlane};
 
 const LEAST: f32 = 0.125;
 const LOOSE: f32 = 1.5;
@@ -15,7 +15,7 @@ impl Painter<'_, '_, '_> {
         if d.effects.is_empty()
             || self.backdrop.is_some()
             || self.lean(i).is_some()
-            || self.flat.get().is_some()
+            || (self.flat.get().is_some() && !self.own_plane(i))
         {
             return None;
         }
@@ -24,6 +24,13 @@ impl Painter<'_, '_, '_> {
             Content::Mesh { texture: Some(t), .. } => self.images.get(t.as_ref()).map(|image| image.1),
             _ => None,
         }
+    }
+
+    pub(crate) fn own_plane(&self, i: usize) -> bool {
+        let d = &self.frame.draws[i];
+        let flat = |l: reiwand_scene::Lean| l.0[6] == 0.0 && l.0[7] == 0.0 && l.0[8] == 1.0;
+        let own = self.flat.get().is_some_and(|(l, _)| Some(l) == d.lean && flat(l));
+        own && d.layer.effect_plane == Some(EffectPlane::Layer)
     }
 
     pub(crate) fn fitted(&self, i: usize, rect: Rect) -> (Rect, [f32; 2], (u32, u32)) {

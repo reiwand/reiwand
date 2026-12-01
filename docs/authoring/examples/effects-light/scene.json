@@ -156,6 +156,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "pulse",
@@ -232,6 +233,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "electric",
@@ -294,6 +296,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "electric",
@@ -356,6 +359,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "spin",
@@ -423,6 +427,7 @@
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "shine",

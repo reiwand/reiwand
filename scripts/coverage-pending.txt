@@ -109,6 +109,7 @@ EffectEdge=inset
 EffectEmitter.angle
 EffectEmitter.to
 EffectOutput=straight
+EffectPlane=layer
 EmitShape:between
 EmitShape:circle
 EmitShape:circle.circle.at

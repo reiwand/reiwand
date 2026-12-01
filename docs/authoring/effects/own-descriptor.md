@@ -26,6 +26,7 @@ program's effects), and layers use them like any other:
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "duotone",

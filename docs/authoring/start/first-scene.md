@@ -198,6 +198,7 @@ The scene you just made is the [`examples/first-scene`](../examples/first-scene)
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "waves",

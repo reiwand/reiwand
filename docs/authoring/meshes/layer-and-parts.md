@@ -66,6 +66,7 @@ and is the way to see which names you have to work with.
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "waves", "enabled": true, "optional": false, "over": "sheet",
