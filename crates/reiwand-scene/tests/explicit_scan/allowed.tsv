@@ -228,8 +228,9 @@ render/scene/rehearse/wall.rs	2	renderer: runtime state, GPU resources, caches a
 render/scene/sampling.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/scripted/real.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/skins/atlas.rs	4	renderer: runtime state, GPU resources, caches and computation over data already validated
-render/scene/skins/cast.rs	4	renderer: runtime state, GPU resources, caches and computation over data already validated
-render/scene/skins/make.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/skins/calls.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/skins/cast.rs	3	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/skins/make.rs	6	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/skins/mipped.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/skins/wave.rs	3	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/solids/calls.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
