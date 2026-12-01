@@ -26,6 +26,7 @@ impl Renderer {
         let reach = scale[0].abs().max(scale[3].abs());
         view.pool.profile = super::super::profile::Profile::begin(&self.device, view.timed);
         self.skins(view, (runtime, frame), videos, reiwand_scene::Affine(scale))?;
+        self.shrunk(view, frame, reiwand_scene::Affine(scale));
         self.stored_pictures(view, frame);
         self.solid_stages(view, (&runtime.scene, frame), reach)
     }

@@ -11,7 +11,8 @@ impl Renderer {
             let id = asset.as_ref();
             let Some(pixels) = view.sources.get(id) else { continue };
             let mipped = view.images.get(id).is_some_and(|i| i.0.texture.mip_level_count() > 1);
-            if let Some(raw) = self.upload_pixels(pixels, true, Some(mipped)) {
+            let raw = self.upload_pixels(pixels, true, Some(mipped));
+            if let Some(raw) = raw.map(|raw| if mipped { self.mipped(&raw, Some(pixels)) } else { raw }) {
                 view.pool.stored.insert(id.to_owned(), raw);
                 used.insert(id);
             }

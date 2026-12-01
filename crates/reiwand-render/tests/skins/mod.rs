@@ -12,6 +12,7 @@ mod reach;
 mod settle;
 mod sheet;
 mod sheeted;
+mod shrunk;
 mod smooth;
 mod straight;
 mod wraps;
