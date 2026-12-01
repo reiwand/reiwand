@@ -68,11 +68,18 @@ impl Painter<'_, '_, '_> {
                 } else {
                     self.sealed(i..d.end, (d.hidden, moment, fed, flocks), false)
                 };
-                let rect = if d.hidden { None } else { self.extent(i) };
+                let rect = if d.hidden { None } else { self.reached(i) };
                 out.push((std::ptr::from_ref::<Layer>(d.layer) as usize, key, rect, reach));
             }
             i = d.end;
         }
+    }
+
+    fn reached(&self, i: usize) -> Option<Rect> {
+        let loose = self.frame.draws[i..self.frame.draws[i].end]
+            .iter()
+            .any(|d| matches!(d.content, Content::Particles { .. }) && !d.hidden);
+        if loose { Some(self.full) } else { self.extent(i) }
     }
 
     fn ticking(&self, range: Range<usize>) -> (bool, u64) {
@@ -138,7 +145,7 @@ impl Painter<'_, '_, '_> {
     pub(crate) fn skip(&mut self, i: usize, target: super::paint::Target) -> bool {
         let Some(clip) = self.clip.filter(|_| target.src == super::Src::Canvas) else { return false };
         let d = &self.frame.draws[i];
-        if self.extent(i).is_some_and(|r| r.meets(clip)) || self.air_meets(i..d.end, clip) {
+        if self.reached(i).is_some_and(|r| r.meets(clip)) || self.air_meets(i..d.end, clip) {
             return false;
         }
         let ids = self.frame.draws[i..d.end].iter().map(|d| std::ptr::from_ref::<Layer>(d.layer) as usize);

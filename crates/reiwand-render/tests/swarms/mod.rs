@@ -22,6 +22,7 @@ mod minified;
 mod mirrored;
 mod nearplane;
 mod noised;
+mod outside;
 mod phased;
 mod pixels;
 mod ramps;

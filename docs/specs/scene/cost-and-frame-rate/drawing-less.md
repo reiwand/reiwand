@@ -53,7 +53,9 @@ pixel when a change reaches them. When that covers less than half of the screen,
 previous frame is kept; when nothing changed, nothing is drawn, and on the desktop the frame is not
 composed onto the screen or sent to a stream either, unless a stream would otherwise go without
 frames. Layer masks that use other layers redraw everything. Particles count as changed only when
-their simulation took a step, so a held scene or particles at rest leave the damage to what moves,
+their simulation took a step, and then they redraw the whole screen: they are not
+clipped to the box of their layer, so a moved or scaled particles layer can draw anywhere. A held
+scene or particles at rest leave the damage to what moves,
 and a view whose memory was freed while the scene stood still stays clean until something changes,
 when it redraws everything.
 
