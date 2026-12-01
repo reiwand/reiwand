@@ -15219,6 +15219,14 @@ msgid "Turn sprites in depth"
 msgstr "Girar los sprites en profundidad"
 
 #: apps/reiwand-app/qml/SceneSwarmTilt.qml
+msgid "Lean of the turns"
+msgstr "Sesgo de los giros"
+
+#: apps/reiwand-app/qml/SceneSwarmTilt.qml
+msgid "%1: above 1 more sprites take angles near From, below 1 near To"
+msgstr "%1: por encima de 1 más sprites toman ángulos cerca de Desde, por debajo de 1 cerca de Hasta"
+
+#: apps/reiwand-app/qml/SceneSwarmTilt.qml
 msgid "From %1"
 msgstr "Desde %1"
 

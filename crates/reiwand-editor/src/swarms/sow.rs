@@ -98,7 +98,9 @@ fn start(doc: &Value, sys: &str, ranges: &Map<String, Value>, clear: &[String]) 
     if let Some(tilt) = ranges.get("tilt") {
         crate::completing::require(doc, &format!("{at}/tilt"), tilt)?;
     }
-    init.entry("tilt").or_insert_with(|| json!({"angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]]}));
+    init.entry("tilt").or_insert_with(
+        || json!({"angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]]}),
+    );
     for (k, v) in ranges {
         let v = super::ends::kept(&init, k, v)?;
         init.insert(k.clone(), v);

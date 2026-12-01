@@ -3,7 +3,7 @@ use super::*;
 fn lamp(at: [f32; 2], velocity: [f32; 2], render: Value) -> Value {
     json!({ "capacity": 8, "seed": 5, "emitters": [{ "shape": { "point": at }, "bursts": [{ "count": 1 }] }],
         "init": { "life": [30, 30], "velocity": [velocity, velocity], "size": [24, 24],
-            "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }, "color": ["#ffffff", "#ffffff"] },
+            "tilt": { "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] }, "color": ["#ffffff", "#ffffff"] },
         "render": render })
 }
 

@@ -178,7 +178,7 @@ The scene you just made is the [`examples/first-scene`](../examples/first-scene)
 
 ```json
 {
-  "schema": "reiwand.scene/6",
+  "schema": "reiwand.scene/7",
   "canvas": {
     "size": [1920, 1080], "fit": "fill", "background": "#000000", "blend_space": "linear",
     "clear": true, "hdr": false

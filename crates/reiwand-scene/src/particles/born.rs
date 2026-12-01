@@ -86,7 +86,6 @@ impl Check<'_> {
             ("init/inherit", i.inherit.is_some()),
             ("init/depth", i.depth.is_some()),
             ("init/depth_speed", i.depth_speed.is_some()),
-            ("init/tilt", i.tilt.turned()),
         ];
         drawn
             .iter()

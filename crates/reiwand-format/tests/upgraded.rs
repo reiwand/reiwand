@@ -12,15 +12,14 @@ fn scene() -> Value {
         "init": { "life": [1, 1], "speed": [0, 0], "size": [2, 2] },
         "perspective": { "focal": 500, "near": 1, "drag": "plane" } });
     let layers = json!([{ "blend_space": "canvas", "id": "p", "type": "particles", "system": "s" }]);
-    let text = json!({ "schema": "reiwand.scene/6", "canvas": { "size": [64, 32] }, "layers": layers,
+    let text = json!({ "schema": "reiwand.scene/7", "canvas": { "size": [64, 32] }, "layers": layers,
         "particles": { "s": system } });
     serde_json::from_str(&common::whole(&text.to_string())).unwrap()
 }
 
 fn previous(mut doc: Value) -> String {
-    doc["schema"] = json!("reiwand.scene/5");
-    doc["particles"]["s"].as_object_mut().unwrap().remove("drag_law");
-    doc["particles"]["s"]["perspective"].as_object_mut().unwrap().remove("drag");
+    doc["schema"] = json!("reiwand.scene/6");
+    doc["particles"]["s"]["init"]["tilt"].as_object_mut().unwrap().remove("angle_exponent");
     doc.to_string()
 }
 

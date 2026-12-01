@@ -68,6 +68,11 @@ QtObject {
         high.moved();
         if (init().tilt.angle[1][1] !== 60)
             throw new Error("tilt: the slider did not write the angle: " + JSON.stringify(init().tilt));
+        const lean = find("tilt_angle_exponent");
+        lean.value = 2;
+        lean.moved();
+        if (init().tilt.angle_exponent !== 2 || init().tilt.angle[1][1] !== 60)
+            throw new Error("tilt: the lean slider did not write the exponent: " + JSON.stringify(init().tilt));
         find("waveAdd").clicked();
         tools.load();
         if (tools.info.waves.length !== 1 || tools.info.waves[0].from !== "floor")

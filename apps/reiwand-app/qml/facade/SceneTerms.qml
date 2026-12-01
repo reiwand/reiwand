@@ -12,6 +12,7 @@ QtObject {
             "births.time": App.tr("Instant"),
             "blended": App.tr("Over what is behind"),
             "drag_law": App.tr("Drag law"),
+            "angle_exponent": App.tr("Lean of the turns"),
             "effect_density": App.tr("Where effects run"),
             "effect_edge": App.tr("How the effects are drawn at the end"),
             "effect_edge.exact": App.tr("Edge to edge"),

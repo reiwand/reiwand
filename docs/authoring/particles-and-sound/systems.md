@@ -127,8 +127,8 @@ sends twelve sparks out of a ring, again every 3 seconds.
 - Every column has as many values as `time`: at most 16 384 births per emitter and 65 536 per scene.
 - The emitter must be a `point`, with `rate` 0 and no `bursts`, `duration`, `periodic`,
   `max_per_step` or `audio_gate`: the table already says how many and when.
-- A system with a table does not use `turbulent`, `offset_noise`, `radial`, `inherit`, `tilt` or
-  depth in `init` (the table has its own `depth` columns), and does not mix the seed of the clock into its other draws. A child born from
+- A system with a table does not use `turbulent`, `offset_noise`, `radial`, `inherit` or
+  depth in `init` (it may turn its sprites with `tilt`: each birth turns by its own `random`) (the table has its own `depth` columns), and does not mix the seed of the clock into its other draws. A child born from
   its parent cannot carry one.
 - The table restarts with the system, and emits from inputs or scripts do not add to it.
 - To give the drawing back to the engine, write `"births": "engine"`.

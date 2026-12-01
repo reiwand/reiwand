@@ -163,7 +163,6 @@ Init.inherit
 Init.offset_noise
 Init.palette
 Init.radial
-Init.tilt
 Init.turbulent
 Init.velocity
 Instance.color
@@ -425,6 +424,7 @@ Taper.size
 Taper.speed
 Target:Follow
 Text:string
+Tilt.angle_exponent
 Tonemap=aces
 Tonemap=none
 Tonemap=srgb_to_linear

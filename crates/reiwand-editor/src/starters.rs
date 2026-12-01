@@ -26,7 +26,7 @@ fn layers(starter: &str) -> Result<(Value, Value, Value)> {
                 "emitters": [{"shape": {"box": {"from": [0, -40], "to": [1920, 0]}}, "rate": {"prop": "density"}}],
                 "init": {"life": [8, 14, 1], "speed": [40, 90, 1], "angle": [80, 100, 1], "size": [3, 9, 1],
                     "color": ["#ffffff", "#bcd4ff", 1],
-                    "tilt": {"angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]]}},
+                    "tilt": {"angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]]}},
                 "forces": [{"turbulence": {"strength": 24, "scale": 0.003}}, {"drag": 0.1}],
                 "render": {"aspect": 1, "size_over_life": [[0, 0], [0.1, 1], [0.9, 1], [1, 0]]}}));
             let props = json!({"density": {"type": "slider", "label": {"en": "Density", "es": "Densidad"},

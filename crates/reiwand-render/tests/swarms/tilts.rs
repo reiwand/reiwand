@@ -16,7 +16,7 @@ fn extent(pixels: &[u8], around: [u32; 2]) -> [u32; 2] {
 }
 
 fn tilt(angle: [f32; 2], spin: [f32; 2]) -> Value {
-    json!({ "angle": [angle, angle], "spin": [spin, spin] })
+    json!({ "angle": [angle, angle], "angle_exponent": 1.0, "spin": [spin, spin] })
 }
 
 #[test]
@@ -90,5 +90,29 @@ fn a_perspective_turn_makes_the_near_edge_larger() {
         let pixels = run.frame(r, 1.0 / 30.0);
         let heights: Vec<u32> = [38, 42].iter().map(|x| extent(&pixels, [*x, 40])[1]).collect();
         assert!(heights[0] != heights[1], "gpu {gpu}: {heights:?}");
+    }
+}
+
+#[test]
+fn the_lean_draws_the_start_angles_toward_one_end() {
+    let Some(r) = renderer() else { return };
+    let leaned =
+        |e: f32| json!({ "angle": [[0, 0], [0, 80]], "angle_exponent": e, "spin": [[0, 0], [0, 0]] });
+    let systems = json!({
+        "far": flake([30.0, 40.0], leaned(0.1), json!({})),
+        "even": flake([80.0, 40.0], leaned(1.0), json!({})),
+        "near": flake([130.0, 40.0], leaned(10.0), json!({})) });
+    let layers = json!(["far", "even", "near"].map(
+        |id| json!({ "blend_space": "canvas", "id": id, "type": "particles", "system": id, "blend": "add" })
+    ));
+    for gpu in [false, true] {
+        let Some(mut run) = Run::new(r, systems.clone(), layers.clone(), gpu) else { return };
+        run.frame(r, 0.0);
+        let pixels = run.frame(r, 1.0 / 30.0);
+        let widths = [30, 80, 130].map(|x| extent(&pixels, [x, 40])[0]);
+        assert!(
+            widths[0] <= widths[1] && widths[1] <= widths[2] && widths[0] < widths[2],
+            "gpu {gpu}: {widths:?}"
+        );
     }
 }

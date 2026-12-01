@@ -84,18 +84,18 @@ fn handles_draw_a_near_and_a_far_drop_with_the_chosen_depth() {
 fn a_tilt_is_a_start_range_with_both_ends_required() {
     let root = tempfile::tempdir().unwrap();
     let mut p = project(&root);
-    let tilt = json!({ "angle": [[0, 0], [90, 90]], "spin": [[-90, -90], [90, 90]] });
+    let tilt = json!({ "angle": [[0, 0], [90, 90]], "angle_exponent": 1.0, "spin": [[-90, -90], [90, 90]] });
     edit(&mut p, "start", json!({ "ranges": { "tilt": tilt } })).unwrap();
     assert!(edit(&mut p, "start", json!({ "ranges": { "tilt": { "angle": [[0, 0], [90, 90]] } } })).is_err());
     assert!(
         edit(
             &mut p,
             "start",
-            json!({ "ranges": { "tilt": { "angle": [[0, 0], [9, 9]], "spin": [[5, 0], [1, 0]] } } })
+            json!({ "ranges": { "tilt": { "angle": [[0, 0], [9, 9]], "angle_exponent": 1.0, "spin": [[5, 0], [1, 0]] } } })
         )
         .is_err()
     );
     assert!(edit(&mut p, "start", json!({ "clear": ["tilt"] })).is_err());
-    let zeros = json!({ "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] });
+    let zeros = json!({ "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] });
     edit(&mut p, "start", json!({ "ranges": { "tilt": zeros } })).unwrap();
 }

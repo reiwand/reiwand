@@ -53,7 +53,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
         "life": [1.1, 1.5, 1], "speed": [700, 850, 1], "angle": [255, 285, 1], "size": [10, 12, 1],
         "color": ["#ffe9a8", "#ffb347", 1], "frame": [0.0, 0.0, 1], "gradient": [], "remap": [],
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
-        "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
+        "tilt": { "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] }
       },
       "drag_law": "exponential",
       "first_step": "at_start",
@@ -110,7 +110,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
         ],
         "color": ["#ffffff", "#ffffff", 1], "frame": [0.0, 0.0, 1], "gradient": [],
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
-        "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
+        "tilt": { "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] }
       },
       "drag_law": "exponential",
       "first_step": "at_start",
@@ -154,7 +154,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
         "life": [0.9, 1.6, 1], "speed": [80, 320, 1], "angle": [0, 360, 1], "size": [5, 9, 1],
         "color": ["#ffffff", "#9ad1ff", 1], "frame": [0.0, 0.0, 1], "gradient": [], "remap": [],
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
-        "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
+        "tilt": { "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] }
       },
       "drag_law": "exponential",
       "first_step": "at_start",
@@ -268,6 +268,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
               0
             ]
           ],
+          "angle_exponent": 1.0,
           "spin": [
             [
               0,

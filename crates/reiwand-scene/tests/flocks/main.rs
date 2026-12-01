@@ -20,6 +20,7 @@ mod paced;
 mod ramps;
 mod spaces;
 mod tables;
+mod tilted_tables;
 mod timing;
 mod warmed;
 

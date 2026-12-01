@@ -180,6 +180,7 @@
 | `Init.size` | [advanced-particles](../examples/advanced-particles) |
 | `Init.speed` | [advanced-particles](../examples/advanced-particles) |
 | `Init.spin` | [advanced-particles](../examples/advanced-particles) |
+| `Init.tilt` | [advanced-particles](../examples/advanced-particles) |
 | `Instance.alpha` | [advanced-particles](../examples/advanced-particles) |
 | `Instance.brightness` | [advanced-particles](../examples/advanced-particles) |
 | `Instance.count` | [advanced-particles](../examples/advanced-particles) |

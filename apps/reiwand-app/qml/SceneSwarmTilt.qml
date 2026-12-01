@@ -12,7 +12,7 @@ SceneGrid {
         tools.info;
         return JSON.parse(tools.page.editor.value(SceneSwarmKnobs.pointer(tools.system, "/init")) || "null") ?? {};
     }
-    readonly property var value: init.tilt ?? {"angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]]}
+    readonly property var value: init.tilt ?? {"angle": [[0, 0], [0, 0]], "angle_exponent": 1, "spin": [[0, 0], [0, 0]]}
     readonly property var rows: [["angle", 0, App.tr("Turn about the horizontal line"), 180], ["angle", 1, App.tr("Turn about the vertical line"), 180], ["spin", 0, App.tr("Spin about the horizontal line, per second"), 720], ["spin", 1, App.tr("Spin about the vertical line, per second"), 720]]
 
     function put(group, which, end, number) {
@@ -22,6 +22,16 @@ SceneGrid {
             next[group][1][which] = Math.max(next[group][1][which], number);
         else
             next[group][0][which] = Math.min(next[group][0][which], number);
+        tools.edit("start", {
+                "ranges": {
+                    "tilt": next
+                }
+            }, true);
+    }
+
+    function lean(number) {
+        const next = JSON.parse(JSON.stringify(value));
+        next.angle_exponent = number;
         tools.edit("start", {
                 "ranges": {
                     "tilt": next
@@ -78,6 +88,25 @@ SceneGrid {
         }
     }
 
+    QQC2.Label {
+        Layout.columnSpan: 2
+        text: App.tr("Lean of the turns")
+    }
+
+    SceneSlider {
+        objectName: "tilt_angle_exponent"
+        Layout.columnSpan: 2
+        Layout.fillWidth: true
+        editor: tilt.tools.page.editor
+        from: 0.1
+        to: 10
+        value: tilt.value.angle_exponent
+        QQC2.ToolTip.visible: hovered
+        QQC2.ToolTip.text: App.tr("%1: above 1 more sprites take angles near From, below 1 near To", value.toFixed(1))
+        Accessible.name: App.tr("Lean of the turns")
+        onMoved: tilt.lean(Math.round(value * 10) / 10)
+    }
+
     SceneRowFit {
         id: preview
 
@@ -93,6 +122,7 @@ SceneGrid {
 
                 required property real modelData
                 readonly property var ends: tilt.value.angle
+                readonly property real drawn: Math.pow(step.modelData, tilt.value.angle_exponent)
 
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -102,8 +132,8 @@ SceneGrid {
                     readonly property real full: Math.min(step.width, step.height) * 0.8
 
                     anchors.centerIn: parent
-                    width: Math.max(full * tilt.across(step.ends[0][1] + (step.ends[1][1] - step.ends[0][1]) * step.modelData), 1)
-                    height: Math.max(full * tilt.across(step.ends[0][0] + (step.ends[1][0] - step.ends[0][0]) * step.modelData), 1)
+                    width: Math.max(full * tilt.across(step.ends[0][1] + (step.ends[1][1] - step.ends[0][1]) * step.drawn), 1)
+                    height: Math.max(full * tilt.across(step.ends[0][0] + (step.ends[1][0] - step.ends[0][0]) * step.drawn), 1)
                     color: Kirigami.Theme.highlightColor
                     opacity: 0.8
                 }

@@ -3,25 +3,16 @@ use serde_json::{Value, json};
 
 fn current() -> Value {
     let mut doc: Value = serde_json::from_str(SAMPLE).unwrap();
-    let systems = doc["particles"].as_object_mut().unwrap();
-    let first = systems.values_mut().next().unwrap();
-    first["perspective"] = json!({ "focal": 500, "near": 1, "drag": "plane" });
-    let noise = json!({ "strength": { "min": 10, "max": 40 }, "phase": { "min": 0, "max": 100 }, "scale": 0.01,
-        "drift": 5, "mask": [1, 1, 0], "sample_y": "down", "sample_depth": "away" });
-    first["forces"].as_array_mut().unwrap().push(json!({ "noise_field": noise }));
+    let first = doc["particles"].as_object_mut().unwrap().values_mut().next().unwrap();
+    first["init"]["tilt"] =
+        json!({ "angle": [[0, 0], [30, 60]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] });
     doc
 }
 
 fn before(mut doc: Value) -> Value {
     doc["schema"] = json!(upgrade::FROM);
     for system in doc["particles"].as_object_mut().unwrap().values_mut() {
-        system.as_object_mut().unwrap().remove("drag_law");
-        if let Some(seen) = system["perspective"].as_object_mut() {
-            seen.remove("drag");
-        }
-        for force in system["forces"].as_array_mut().into_iter().flatten() {
-            force.get_mut("noise_field").and_then(Value::as_object_mut).map(|n| n.remove("sample_depth"));
-        }
+        system["init"]["tilt"].as_object_mut().map(|t| t.remove("angle_exponent"));
     }
     doc
 }

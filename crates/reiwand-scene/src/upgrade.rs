@@ -1,7 +1,7 @@
 use crate::SCHEMA;
 use serde_json::{Map, Value};
 
-pub const FROM: &str = "reiwand.scene/5";
+pub const FROM: &str = "reiwand.scene/6";
 
 pub fn convert(text: &str) -> Result<Option<String>, String> {
     let mut doc: Value =
@@ -13,13 +13,9 @@ pub fn convert(text: &str) -> Result<Option<String>, String> {
     let systems =
         doc.get_mut("particles").and_then(Value::as_object_mut).into_iter().flat_map(Map::values_mut);
     for system in systems.filter_map(Value::as_object_mut) {
-        system.entry("drag_law").or_insert_with(|| Value::from("exponential"));
-        if let Some(seen) = system.get_mut("perspective").and_then(Value::as_object_mut) {
-            seen.entry("drag").or_insert_with(|| Value::from("plane"));
-        }
-        let forces = system.get_mut("forces").and_then(Value::as_array_mut).into_iter().flatten();
-        for noise in forces.filter_map(|f| f.get_mut("noise_field").and_then(Value::as_object_mut)) {
-            noise.entry("sample_depth").or_insert_with(|| Value::from("away"));
+        let tilt = system.get_mut("init").and_then(|i| i.get_mut("tilt")).and_then(Value::as_object_mut);
+        if let Some(tilt) = tilt {
+            tilt.entry("angle_exponent").or_insert_with(|| Value::from(1.0));
         }
     }
     serde_json::to_string_pretty(&doc).map(|t| Some(t + "\n")).map_err(|e| e.to_string())

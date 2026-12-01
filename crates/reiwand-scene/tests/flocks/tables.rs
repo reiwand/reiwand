@@ -1,6 +1,6 @@
 use super::*;
 
-fn table(n: usize) -> Json {
+pub(super) fn table(n: usize) -> Json {
     json!({ "end": "stop", "period": 0,
         "time": (0..n).map(|k| k as f32 * 0.5).collect::<Vec<_>>(),
         "offset": vec![[0, 0]; n], "velocity": vec![[0, 0]; n], "size": vec![4; n], "life": vec![2; n],
@@ -8,13 +8,13 @@ fn table(n: usize) -> Json {
         "alpha": vec![1; n], "random": vec![0.5; n], "depth": vec![0; n], "depth_speed": vec![0; n] })
 }
 
-fn tabled(births: Json, more: Json) -> Json {
+pub(super) fn tabled(births: Json, more: Json) -> Json {
     let mut s = still(json!({ "emitters": [{ "shape": { "point": [100, 50] }, "births": births }] }));
     more.as_object().unwrap().iter().for_each(|(k, v)| s[k] = v.clone());
     s
 }
 
-fn issues(systems: Json) -> Vec<Issue> {
+pub(super) fn issues(systems: Json) -> Vec<Issue> {
     let text = json!({ "schema": SCHEMA, "canvas": { "size": [200, 100] }, "layers": layer("a"),
         "particles": prefill::all(systems) });
     Scene::from_json(&reiwand_fill::whole(&text.to_string())).unwrap().validate(&BTreeMap::new())
@@ -87,9 +87,9 @@ fn a_repeated_table_needs_a_period_that_does_not_overlap_it() {
 #[test]
 fn a_system_with_a_table_draws_nothing_the_table_does_not_hold() {
     let init = json!({ "life": [10, 10], "speed": [0, 0], "size": [2, 2], "radial": [1, 2],
-        "tilt": { "angle": [[0, 0], [10, 10]], "spin": [[0, 0], [0, 0]] } });
+        "tilt": { "angle": [[0, 0], [10, 10]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] } });
     let wrong = issues(json!({ "a": tabled(table(2), json!({ "init": init })) }));
-    assert!(found(&wrong, "/init/radial") && found(&wrong, "/init/tilt"), "{wrong:?}");
+    assert!(found(&wrong, "/init/radial") && !found(&wrong, "/init/tilt"), "{wrong:?}");
 }
 
 #[test]

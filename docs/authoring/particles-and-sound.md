@@ -39,7 +39,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         "life": [2, 5, 1], "speed": [200, 500, 1], "angle": [250, 290, 1], "size": [4, 12, 1],
         "color": ["#ffd27a", "#ff7a3d", 1], "frame": [0.0, 0.0, 1], "gradient": [], "remap": [],
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
-        "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
+        "tilt": { "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] }
       },
       "drag_law": "exponential",
       "first_step": "at_start",
@@ -76,7 +76,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         "life": [8, 12, 1], "speed": [40, 90, 1], "angle": [80, 100, 1], "size": [3, 8, 1],
         "color": ["#ffffff", "#cfe6ff", 1], "frame": [0.0, 0.0, 1], "gradient": [], "remap": [],
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
-        "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
+        "tilt": { "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] }
       },
       "forces": [
         { "gravity": [12, 0], "window": [0, 0, 1, 1] }, { "noise": 6, "window": [0, 0, 1, 1] }
@@ -100,7 +100,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         "life": [7, 12, 1], "speed": [60, 140, 1], "angle": [255, 285, 1], "size": [8, 22, 2],
         "color": ["#ffc070", "#ff6a2a", 1], "frame": [0.0, 0.0, 1], "gradient": [], "remap": [],
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
-        "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
+        "tilt": { "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] }
       },
       "drag_law": "exponential",
       "first_step": "at_start",

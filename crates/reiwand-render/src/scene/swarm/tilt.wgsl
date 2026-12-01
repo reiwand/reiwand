@@ -11,6 +11,8 @@ fn tilt_fold(a: f32) -> vec2<f32> {
 
 fn tilt_of(seed: u32, age: f32) -> vec4<f32> {
     let u = vec4<f32>(tilt_unit(seed, 1u), tilt_unit(seed, 2u), tilt_unit(seed, 3u), tilt_unit(seed, 4u));
-    let angle = mix(look.tilt[0].xy, look.tilt[0].zw, u.xy) + mix(look.tilt[1].xy, look.tilt[1].zw, u.zw) * age;
+    let e = look.tilt[2].w;
+    let drawn = select(pow(u.xy, vec2<f32>(e)), u.xy, e == 1.0);
+    let angle = mix(look.tilt[0].xy, look.tilt[0].zw, drawn) + mix(look.tilt[1].xy, look.tilt[1].zw, u.zw) * age;
     return vec4<f32>(tilt_fold(angle.x), tilt_fold(angle.y));
 }

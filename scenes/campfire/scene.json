@@ -796,6 +796,7 @@
               0
             ]
           ],
+          "angle_exponent": 1.0,
           "spin": [
             [
               0,
@@ -1033,6 +1034,7 @@
               0
             ]
           ],
+          "angle_exponent": 1.0,
           "spin": [
             [
               0,
@@ -1173,6 +1175,7 @@
               0
             ]
           ],
+          "angle_exponent": 1.0,
           "spin": [
             [
               0,
@@ -1221,7 +1224,7 @@
     }
   },
   "pools": {},
-  "schema": "reiwand.scene/6",
+  "schema": "reiwand.scene/7",
   "scripts": [],
   "templates": {},
   "timelines": []
