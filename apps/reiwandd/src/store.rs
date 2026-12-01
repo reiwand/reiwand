@@ -49,6 +49,11 @@ impl Store {
         self.data.join("files")
     }
 
+    pub fn holds(&self, path: &Path) -> bool {
+        let files = self.files();
+        path.starts_with(&files) || std::fs::canonicalize(&files).is_ok_and(|real| path.starts_with(real))
+    }
+
     fn unavailable(&self) -> Error {
         failed(self.error.clone().unwrap_or_else(|| "the library is not available".into()))
     }
@@ -112,5 +117,18 @@ mod tests {
         assert_eq!(dangling(&lib, &mut config), ["profile", "outputs.DP-1.playlist"]);
         assert!(config.default.preset.is_some() && config.profile.is_none());
         assert!(dangling(&lib, &mut config).is_empty());
+    }
+
+    #[test]
+    fn an_imported_copy_is_known_also_through_a_linked_data_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let real = dir.path().join("real");
+        std::fs::create_dir_all(real.join("reiwand/files")).unwrap();
+        std::os::unix::fs::symlink(&real, dir.path().join("link")).unwrap();
+        let store = Store::at(dir.path().join("link/reiwand"), dir.path().join("cache"));
+        let copy = std::fs::canonicalize(store.files()).unwrap().join("p.wpak");
+        assert!(store.holds(&copy), "a copy named by its real path is not seen as imported");
+        assert!(store.holds(&store.files().join("p.wpak")));
+        assert!(!store.holds(&real.join("reiwand/other/p.wpak")));
     }
 }

@@ -67,7 +67,7 @@ impl Daemon {
         relinked.inspect_err(|_| drop(fs::remove_file(&copied)))?;
         self.repoint(&old, &copied)?;
         self.forget_files(&[before]);
-        if old.starts_with(self.store.files()) {
+        if self.store.holds(&old) {
             fs::remove_file(&old).ok();
         }
         Ok(Brought::Added(uid))

@@ -66,14 +66,13 @@ impl Daemon {
             Ok::<_, Error>((lib.hashed()?, lists))
         })?;
         let by_path: HashMap<_, _> = installed.iter().map(|i| (&i.path, i)).collect();
-        let files = self.store.files();
         let (mut uids, mut names, mut own) = (HashMap::new(), HashMap::new(), BTreeMap::new());
         let (mut favourites, mut ratings, mut tags) = (BTreeSet::new(), Vec::new(), Vec::new());
         for (entry, hash) in &entries {
             let key = match by_path.get(&entry.path) {
                 Some(i) if self.is_examples(&i.repo_id) => continue,
                 Some(i) => Item { repo_id: Some(i.repo_id.clone()), id: i.id.clone() },
-                None if entry.path.starts_with(&files) && !entry.missing => {
+                None if self.store.holds(&entry.path) && !entry.missing => {
                     let name = entry.path.file_name().map(|n| n.to_string_lossy().into_owned());
                     let id = hex(hash);
                     let file = OwnFile { id: id.clone(), name: name.unwrap_or_else(|| id.clone()) };

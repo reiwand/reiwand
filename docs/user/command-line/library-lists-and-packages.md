@@ -75,6 +75,9 @@ reiwand-ctl pkg install org.example.dawn --wait    # install a package from a re
 reiwand-ctl pkg import wallpaper.wpak other.wpak --wait  # import local packages; --allow-older accepts an older version
 ```
 
+Importing another version of a package that is already imported updates the same item, with its
+lists and settings, and removes the copy of the old version from the folder of imported copies.
+
 ## Jobs and live changes
 
 ```sh

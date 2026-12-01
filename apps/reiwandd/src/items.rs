@@ -46,7 +46,7 @@ impl Daemon {
     pub fn summary(&self, item: Item) -> Result<ItemSummary> {
         let (installed, path) = (self.installed(&item), item.path.clone());
         let removable = installed.is_none() && !rescanned(&item);
-        let (imported, thumb) = (item.path.starts_with(self.store.files()), self.thumbs.cached(&item, 256));
+        let (imported, thumb) = (self.store.holds(&item.path), self.thumbs.cached(&item, 256));
         let revoked = installed.and_then(|i| i.revoked);
         let (exposes, provider) = (self.exposes(&item), self.untitled_photo(&item));
         let extra = json!({"revoked": revoked, "removable": removable, "imported": imported, "thumb": thumb, "provider": null});
@@ -150,14 +150,14 @@ impl Daemon {
 
     pub fn remove_items(&self, uids: &[String], delete_files: bool) -> Result<()> {
         limited(uids, MAX_UIDS)?;
-        let (files, refs) = (self.store.files(), uids.iter().map(String::as_str).collect::<Vec<_>>());
+        let refs = uids.iter().map(String::as_str).collect::<Vec<_>>();
         let installed: Vec<_> = self.state().installed.iter().map(|i| i.path.clone()).collect();
         let refused = |item: &Item| match () {
             () if installed.contains(&item.path) => {
                 Some("is installed from a repository; use Repos1.Uninstall")
             }
             () if rescanned(item) => Some("is in a source; remove the file or the folder"),
-            () if delete_files && !item.path.starts_with(&files) => {
+            () if delete_files && !self.store.holds(&item.path) => {
                 Some("is not an imported copy; refusing to delete files outside the imported-files folder")
             }
             () => None,
