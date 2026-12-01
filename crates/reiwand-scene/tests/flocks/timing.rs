@@ -135,7 +135,9 @@ fn the_first_step_lands_on_the_first_frame_or_one_step_in() {
         let mut fly = Fly::of(json!({ "a": still(json!({ "first_step": word })) }));
         fly.frame(0.0);
         assert_eq!(fly.rt.swarm(0).unwrap().count(), first, "{word}");
-        (0..120).for_each(|_| drop(fly.frame(1.0 / 60.0)));
+        for _ in 0..120 {
+            fly.frame(1.0 / 60.0);
+        }
         let swarm = fly.rt.swarm(0).unwrap();
         let begun = swarm.sim(swarm.count() - 1, 0).clock[1];
         assert!((begun - last as f32 * STEP).abs() < 1e-3, "{word}: the last step began at {begun}");
