@@ -144,6 +144,31 @@ reiwand-ctl scene act my-scene particles '{"force":{"system":"embers","index":0,
 
 See [actions](../actions.md).
 
+## How to make particles fall toward or away from the viewer
+
+**Where it is.** The parts list of the system, **Forces**: choose the gravity and its values open in
+the Inspector.
+
+**Steps**
+
+1. **In the plane (x, y)** is the pull on the screen, in pixels per second squared, as before.
+2. **In depth (z; more is farther)** is the pull in depth: a positive number makes the particles
+   fall away from the viewer and shrink, a negative one brings them closer. It acts only on a
+   system with a perspective; `0` is what every gravity did before `reiwand.scene/7`, and opening
+   an older scene writes it so.
+3. Each step adds the gravity times the step to the speed, and the particle then moves by the new
+   speed, in the plane and in depth alike.
+
+**In the terminal.** The `particles` action, key `force`, with
+`{"gravity": {"plane": [x, y], "depth": z}}`; both parts are always written, and the old
+`{"gravity": [x, y]}` is refused:
+
+```bash
+reiwand-ctl scene act my-scene particles '{"force":{"system":"snow","force":{"gravity":{"plane":[0,40],"depth":120}}}}'
+```
+
+See [actions](../actions.md).
+
 ## How to make particles move in a flock
 
 **Where it is.** **Pulls, distances and flocks** block.

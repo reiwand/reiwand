@@ -66,6 +66,8 @@ QtObject {
             "glow": App.tr("Glow"),
             "gradient": App.tr("Gradient"),
             "gravity": App.tr("Gravity"),
+            "gravity.depth": App.tr("In depth (z; more is farther)"),
+            "gravity.plane": App.tr("In the plane (x, y)"),
             "group": App.tr("Group"),
             "gusts": App.tr("Gusts"),
             "gyro": App.tr("Phone tilt"),

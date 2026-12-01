@@ -23671,6 +23671,14 @@ msgstr "Sentido de y"
 msgid "Sense of depth"
 msgstr "Sentido de la profundidad"
 
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "In depth (z; more is farther)"
+msgstr "En profundidad (z; más es más lejos)"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "In the plane (x, y)"
+msgstr "En el plano (x, y)"
+
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Overlapping windows"
 msgstr "Ventanas solapadas"
