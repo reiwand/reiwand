@@ -11,7 +11,7 @@ private val BACKENDS = listOf("auto" to R.string.automatic, "vulkan" to R.string
 private val HDRS = listOf("auto" to R.string.hdr_auto, "on" to R.string.hdr_on, "off" to R.string.hdr_off)
 private val CONVERTS = listOf("auto" to R.string.convert_auto, "keep" to R.string.convert_keep, "off" to R.string.never)
 private val ANIMATIONS = listOf("60" to R.string.motion_fluid, "30" to R.string.motion_medium, "15" to R.string.motion_saving, "10" to R.string.motion_least)
-private val LEVELS = listOf(
+private val QUALITY_LEVELS = listOf(
     Triple("auto", R.string.quality_automatic, R.string.quality_automatic_sub),
     Triple("q3", R.string.level_q3, 0),
     Triple("q2", R.string.level_q2, 0),
@@ -58,8 +58,6 @@ fun colorWords() = words(COLORS)
 fun backendWords() = words(BACKENDS)
 
 @Composable
-
-@Composable
 fun hdrWords() = words(HDRS)
 
 @Composable
@@ -69,7 +67,7 @@ fun convertWords() = words(CONVERTS)
 fun qualityWords() = subbed(QUALITIES)
 
 @Composable
-fun allLevels() = subbed(LEVELS)
+fun allLevels() = subbed(QUALITY_LEVELS)
 
 @Composable
 fun animationWords() = ANIMATIONS.map { (value, text) -> Word(value, stringResource(text), stringResource(R.string.fps, value.toInt())) }
