@@ -13,8 +13,12 @@ fn layers() -> Value {
 }
 
 fn noisy(more: Value) -> Value {
+    sensed(more, "down")
+}
+
+fn sensed(more: Value, sense: &str) -> Value {
     let field = json!({ "strength": { "min": STRENGTH[0], "max": STRENGTH[1] }, "phase": { "min": PHASE[0], "max": PHASE[1] },
-        "scale": SCALE, "drift": DRIFT, "mask": MASK });
+        "scale": SCALE, "drift": DRIFT, "mask": MASK, "sample_y": sense });
     let mut s =
         system(json!({ "box": { "from": [20, 15], "to": [140, 65] } }), json!({ "life": [30, 30] }), more);
     s["emitters"] =
@@ -23,20 +27,30 @@ fn noisy(more: Value) -> Value {
     s
 }
 
-fn formula(p: &mut Particle, t: f64) {
+fn formula(p: &mut Particle, t: f64, up: bool) {
     let lerp = |[a, b]: [f32; 2], u: f32| a * (1.0 - u) + b * u;
     let (strength, phase) = (lerp(STRENGTH, p.rand), lerp(PHASE, p.rand));
     let moved = (f64::from(DRIFT) * f64::from(SCALE) * t).rem_euclid(SIMPLEX_PERIOD) as f32;
-    let n = simplex_field([p.pos[0], p.pos[1], 0.0].map(|v| (v + phase) * SCALE + moved));
-    let acc = [0, 1].map(|i| strength * MASK[i] * n[i]);
+    let sense = if up { [1.0, -1.0] } else { [1.0, 1.0] };
+    let n = simplex_field([p.pos[0], sense[1] * p.pos[1], 0.0].map(|v| (v + phase) * SCALE + moved));
+    let acc = [0, 1].map(|i| strength * sense[i] * MASK[i] * n[i]);
     p.vel = [0, 1].map(|i| p.vel[i] + acc[i] * STEP);
     p.pos = [0, 1].map(|i| p.pos[i] + p.vel[i] * STEP);
 }
 
 #[test]
 fn forty_particles_move_on_the_gpu_as_the_noise_field_formula_says() {
+    follow("down");
+}
+
+#[test]
+fn forty_particles_move_on_the_gpu_as_the_formula_says_with_the_noise_read_upwards() {
+    follow("up");
+}
+
+fn follow(sense: &str) {
     let Some(r) = renderer() else { return };
-    let Some(mut run) = Run::new(r, json!({ "s": noisy(json!({})) }), layers(), true) else { return };
+    let Some(mut run) = Run::new(r, json!({ "s": sensed(json!({}), sense) }), layers(), true) else { return };
     drop(run.frame(r, 1.0 / 30.0));
     let mut want = alive(r, &run);
     assert_eq!(want.len(), 40);
@@ -44,12 +58,12 @@ fn forty_particles_move_on_the_gpu_as_the_noise_field_formula_says() {
     (0..frames).for_each(|_| drop(run.frame(r, 1.0 / 30.0)));
     let found = alive(r, &run);
     for step in 0..2 * frames {
-        want.iter_mut().for_each(|p| formula(p, f64::from(STEP) * (1 + step) as f64));
+        want.iter_mut().for_each(|p| formula(p, f64::from(STEP) * (1 + step) as f64, sense == "up"));
     }
     assert_eq!(found.iter().map(|p| p.id).collect::<Vec<_>>(), want.iter().map(|p| p.id).collect::<Vec<_>>());
     let far = found.iter().zip(&want).map(|(g, w)| (g.pos[0] - w.pos[0]).hypot(g.pos[1] - w.pos[1]));
     let worst = far.fold(0.0f32, f32::max);
-    assert!(worst < 0.05, "the GPU strays {worst} px from the formula");
+    assert!(worst < 0.05, "{sense}: the GPU strays {worst} px from the formula");
     let speeds: Vec<f32> = found.iter().map(|p| p.vel[0].hypot(p.vel[1])).collect();
     assert!(speeds.iter().all(|v| *v > 0.0) && found.iter().all(|p| p.depth == [0.0, 0.0]));
 }
@@ -59,6 +73,8 @@ fn the_noise_field_agrees_on_both_paths_in_the_plane_and_in_depth() {
     let Some(r) = renderer() else { return };
     let Some(flat) = both(r, &json!({ "s": noisy(json!({})) }), &layers(), 20) else { return };
     agree("noise field", &flat, 0.05);
+    let Some(up) = both(r, &json!({ "s": sensed(json!({}), "up") }), &layers(), 20) else { return };
+    agree("noise field read upwards", &up, 0.05);
     let mut deep = noisy(json!({ "perspective": { "focal": 600, "near": 1 } }));
     deep["init"]["depth"] = json!([0, 200]);
     deep["forces"][0]["noise_field"]["mask"] = json!([1, 1, 1]);

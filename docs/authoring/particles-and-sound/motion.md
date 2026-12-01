@@ -46,7 +46,7 @@ A list of up to 16, applied at each step:
 | `{ "vortex": { "axis", "center", "strength" } }` | Makes them spin around the line that passes through the center with the direction `axis` (required, length 1; `[0, 0, 1]` spins on the screen). With `canvas.perspective` it also pushes in depth; without it the z part is ignored. Also `inner`, `outer` and `ring`. |
 | `{ "orbit": { "center", "strength" } }` | Makes them orbit. |
 | `{ "noise": strength }` | A random jitter. |
-| `{ "noise_field": { "strength", "phase", "scale", "drift", "mask" } }` | Pushes each particle along a smooth 3D noise at a strength of its own, so particles bunch up and spread out like embers or dust (`turbulence` swirls them but never gathers them). `strength` and `phase` are `{ "min", "max" }`; see below. Needs `particle_noise`. |
+| `{ "noise_field": { "strength", "phase", "scale", "drift", "mask", "sample_y" } }` | Pushes each particle along a smooth 3D noise at a strength of its own, so particles bunch up and spread out like embers or dust (`turbulence` swirls them but never gathers them). `strength` and `phase` are `{ "min", "max" }`; see below. Needs `particle_noise`. |
 | `{ "oscillate": { "what", "from", "freq", "scale", "phase", "mask" } }` | Makes them oscillate in position, opacity or size. `from` is `top` (goes down from the full value) or `floor` (goes up from a random floor between the two scales; not valid for position). Add `"random": "shared"` to draw the frequency, scale and phase of each particle from one random number, so the fast ones also swing widest and latest (the editor's *One random number for speed, size and phase* in *Fades and pulses*); without it, or with `"separate"`, each comes from its own. Needs `oscillate_random`. `phase` is a range of turns from -16 to 16 (a range wider than one turn is for `shared`, where one draw gives the frequency, the scale and the phase: `[0, 2]` spreads the phases over two turns for the draw that `[0, 1]` spreads over one; a fixed phase repeats every turn, so for it `2` is `0`). |
 | `{ "cap": speed }` | Limits the speed. |
 | `{ "torque": k }`, `{ "spin_drag": k }` | Change and slow down the spin. |
@@ -64,7 +64,11 @@ the seconds of the system's own clock, so a `scale` of 0.01 makes swirls about 1
 `drift` slides the whole field, in pixels per second. The push along x, y and depth is the noise at
 that point read three ways, `[N(x, y, z), N(z, x, y), N(y, z, x)]`, times `mask` (each 0 to 1). A
 system without `perspective` reads it at depth 0 and ignores the third part of `mask`; with
-`perspective` the third part pushes the depth. Every field is written. The `embers` system of
+`perspective` the third part pushes the depth. `sample_y` says which way the noise counts y:
+`"down"`, as the canvas does, or `"up"`, which reads the noise at `-y` and turns its y push the same
+way, so the swirls are the mirror image of `down` while the particles, the emitters and the other
+forces keep their sense (a system made in a program that counts y upwards keeps its noise with
+`up`). Every field is written. The `embers` system of
 [`examples/particles`](../examples/particles/scene.json) rises with this one, which only starts after
 the first 15 % of each life: each ember picks its own strength and phase, so they bunch into
 drifting wisps instead of moving as one.
@@ -73,7 +77,7 @@ drifting wisps instead of moving as one.
 {
   "noise_field": {
     "strength": { "min": 40, "max": 160 }, "phase": { "min": 0, "max": 600 },
-    "scale": 0.003, "drift": 20, "mask": [1, 0.6, 0]
+    "scale": 0.003, "drift": 20, "mask": [1, 0.6, 0], "sample_y": "down"
   },
   "ramp": "linear", "window": [0, 0.15, 1, 1]
 }

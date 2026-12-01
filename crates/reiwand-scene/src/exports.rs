@@ -102,11 +102,11 @@ pub use crate::particles::{
     Moment, NoiseField, OffsetNoise, Operator, Orient, Oscillate, OscillateRandom, PARTICLE_EVENTS, Palette,
     Part, Particle, Periodic, Perspective, Placement, Play, REMAP_INPUTS, ROPE_POINTS, Ramp, Refract,
     RefractColor, Refresh, Remap, RemapOp, RemapOutput, Render, Ring, Rope, SIMPLEX_PERIOD, STEP, SUBSTEPS,
-    Sim, SlowNear, Source, Spread, Stack, Strand, Stretch, StretchAnchor, StretchDepth, StretchMode, Surface,
-    Swarm, Sweep, System, SystemBlend, Taper, Target, Tilt, Trail, Tunable, Turbulent, WARM, WARM_WORK, Wall,
-    Wave, Wobble, alive, bin, cells, distance_field, fbm, flocks, fractal, gradient, hash, largest, lives,
-    mark, noise1, particle_salt, remap_input, remap_table, remapped, ring_point, seen, simplex,
-    simplex_field, stacked, strung, swirl, taper, toward_axis, turbulent_ray, turn,
+    SampleY, Sim, SlowNear, Source, Spread, Stack, Strand, Stretch, StretchAnchor, StretchDepth, StretchMode,
+    Surface, Swarm, Sweep, System, SystemBlend, Taper, Target, Tilt, Trail, Tunable, Turbulent, WARM,
+    WARM_WORK, Wall, Wave, Wobble, alive, bin, cells, distance_field, fbm, flocks, fractal, gradient, hash,
+    largest, lives, mark, noise1, particle_salt, remap_input, remap_table, remapped, ring_point, seen,
+    simplex, simplex_field, stacked, strung, swirl, taper, toward_axis, turbulent_ray, turn,
 };
 pub use crate::passage::shader::{MAX_TRANSITION_UNITS, transition_shader};
 pub use crate::passage::{

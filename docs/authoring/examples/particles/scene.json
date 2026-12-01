@@ -508,7 +508,8 @@
               1,
               0.6,
               0
-            ]
+            ],
+            "sample_y": "down"
           },
           "ramp": "linear",
           "window": [

@@ -108,3 +108,26 @@ fn the_noise_field_phase_of_time_wraps_without_a_jump() {
         assert!((moved - 0.3 / 60.0).abs() < 1e-4, "at {t} s the noise moved {moved}");
     }
 }
+
+#[test]
+fn the_noise_field_read_upwards_moves_a_particle_as_the_mirror_of_one_read_downwards() {
+    let at = |y: f32, sense: &str| {
+        let mut f = field([40.0, 120.0], 12.0);
+        f["sample_y"] = json!(sense);
+        let mut s = noisy(f);
+        s["emitters"][0]["shape"]["box"] = json!({ "from": [60, y], "to": [140, y] });
+        let all = run(&scene(s, true), 60, Quality::Q3).particles;
+        all.into_iter().filter(|p| p.age < p.life).collect::<Vec<_>>()
+    };
+    let (down, up) = (at(40.0, "down"), at(-40.0, "up"));
+    assert_eq!(up.len(), 40);
+    for (d, u) in down.iter().zip(&up) {
+        assert!(
+            (u.pos[0] - d.pos[0]).abs() < 1e-3 && (u.pos[1] + d.pos[1]).abs() < 1e-3,
+            "{d:?} against {u:?}"
+        );
+        assert!((u.vel[1] + d.vel[1]).abs() < 1e-3, "the y push turns with the reading");
+    }
+    let same = at(-40.0, "down");
+    assert!(same.iter().zip(&up).any(|(a, b)| (a.pos[0] - b.pos[0]).abs() > 0.5), "up reads other noise");
+}

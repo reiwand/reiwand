@@ -4,6 +4,7 @@ pub(super) fn value(def: &str, name: &str) -> Option<Value> {
     Some(match (def, name) {
         ("Layer", "blend_space") => json!("canvas"),
         ("Oscillate", "from") => json!("top"),
+        ("NoiseField", "sample_y") => json!("down"),
         ("Stretch", "mode") => json!("add"),
         ("Refract", "color") => json!("none"),
         ("Stretch", "depth") => json!("flat"),

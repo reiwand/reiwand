@@ -105,7 +105,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         {
           "noise_field": {
             "strength": { "min": 40, "max": 160 }, "phase": { "min": 0, "max": 600 },
-            "scale": 0.003, "drift": 20, "mask": [1, 0.6, 0]
+            "scale": 0.003, "drift": 20, "mask": [1, 0.6, 0], "sample_y": "down"
           },
           "ramp": "linear", "window": [0, 0.15, 1, 1]
         },
