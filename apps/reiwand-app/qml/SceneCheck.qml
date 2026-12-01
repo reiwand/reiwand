@@ -134,7 +134,7 @@ QtObject {
                 ran("SceneLightsCheck.qml", "particles");
             }
             if (kind === "empty")
-                for (const check of ["SceneMeshCheck.qml", "SceneHandleCheck.qml", "SceneTimingCheck.qml", "SceneScriptCheck.qml", "SceneMediaCheck.qml", "SceneTouchCheck.qml", "SceneBandCheck.qml", "SceneBindCheck.qml", "SceneBindMenusCheck.qml", "SceneProblemsCheck.qml", "SceneLevelCheck.qml", "SceneLightsCheck.qml", "SceneHearingCheck.qml", "SceneTextPasteCheck.qml", "SceneShaderCheck.qml", "SceneTransitionCheck.qml", "SceneMenuCheck.qml", "SceneLayerKeysCheck.qml"])
+                for (const check of ["SceneMeshCheck.qml", "SceneHandleCheck.qml", "SceneTimingCheck.qml", "SceneScriptCheck.qml", "SceneMediaCheck.qml", "SceneTouchCheck.qml", "SceneBandCheck.qml", "SceneBindCheck.qml", "SceneBindMenusCheck.qml", "SceneBindShapeCheck.qml", "SceneProblemsCheck.qml", "SceneLevelCheck.qml", "SceneLightsCheck.qml", "SceneHearingCheck.qml", "SceneTextPasteCheck.qml", "SceneShaderCheck.qml", "SceneTransitionCheck.qml", "SceneMenuCheck.qml", "SceneLayerKeysCheck.qml"])
                     ran(check);
             if (kind === "parallax") {
                 ran("SceneManifestCheck.qml");

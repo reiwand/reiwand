@@ -56,6 +56,20 @@ While the link is chosen, the **Curves** panel shows the same graph and controls
 
 **In the terminal.** The `set` action on the link's `smooth` field. `reiwand-ctl scene ask DIR response` gives the graph's points (argument `smooth`, a number or `{ "up", "down" }`). See [actions](../actions.md).
 
+## How to turn around, multiply, add or limit a link
+
+**Where it is.** The field's link menu, **Try and shape the response**, **Turn around, scale or limit…**. It is available on every link.
+
+**Steps**
+
+1. Turn on **Turn it around** so that 0 becomes 1 and 1 becomes 0. On a yes/no field it reads **Turn yes into no and no into yes**, and it is the only choice.
+2. On a number, a pair of numbers or a color, type **Multiply by** and **Then add**. Empty means none.
+3. Turn on **Keep between** and type the lowest and the highest value.
+
+The changes are saved as you make them; close the dialog when done.
+
+**In the terminal.** The `set` action on the link's `invert`, `scale`, `offset` or `clamp` field; `null` removes one. See [actions](../actions.md).
+
 ## How to test a link to the pointer
 
 **Where it is.** The field's link menu, **Try and shape the response**, **Try the pointer**. It only appears on fields that follow the pointer.

@@ -21,10 +21,10 @@ QQC2.ToolButton {
     function sourced(request) {
         const base = field.source === "audio" || field.source === "cursor" ? field.value : ({});
         const reply = JSON.parse(page.editor.rig("", JSON.stringify({
-                    "bands": Object.assign({
-                        "base": base
-                    }, request)
-                })) || "null");
+                        "bands": Object.assign({
+                                "base": base
+                            }, request)
+                    })) || "null");
         if (reply?.source)
             bound(reply.source);
     }
@@ -69,6 +69,13 @@ QQC2.ToolButton {
 
         page: bind.page
         source: bind.field.value ?? ({})
+    }
+
+    SceneBindShape {
+        id: shape
+
+        page: bind.page
+        field: bind.field
     }
 
     QQC2.Menu {
@@ -140,6 +147,7 @@ QQC2.ToolButton {
             page: bind.page
             field: bind.field
             onWatch: meter.open()
+            onShape: shape.open()
         }
 
         SceneBindSound {
@@ -178,22 +186,11 @@ QQC2.ToolButton {
             onPicked: source => bind.bound(source)
         }
 
-        QQC2.Menu {
-            title: App.tr("Follow the pointer")
+        SceneBindPointer {
             enabled: !bind.listed
-
-            Repeater {
-                model: [["x", App.tr("Horizontal position")], ["y", App.tr("Vertical position")], ["inside", App.tr("Over the screen")], ["speed", App.tr("Speed")]]
-
-                delegate: QQC2.MenuItem {
-                    required property var modelData
-
-                    text: modelData[1]
-                    onTriggered: bind.sourced({
-                            "direction": modelData[0]
-                        })
-                }
-            }
+            onPicked: direction => bind.sourced({
+                        "direction": direction
+                    })
         }
     }
 }

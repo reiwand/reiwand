@@ -85,6 +85,12 @@ The menu of a bound field has *Try and shape the response*:
   response of the smoothing to a step up and then down, with the seconds it takes to settle
   (three times the constant). The query `response` (`smooth`: a number or `{ "up", "down" }`, 0 to
   60 s) returns the points of the plot.
+- *Turn around, scale or limit* opens the dialog `SceneBindShape.qml` on any bound
+  value. `invert` is a check on every binding, worded for a yes/no value ("Turn yes into no and no
+  into yes"), the only modifier that acts there. On a number, a pair of numbers or a color, the
+  dialog also has `scale` (Multiply by), `offset` (Then add) and `clamp` (Keep between, lowest and
+  highest), in the order the engine applies them. An empty box writes `null`, which removes the
+  modifier; a comma is read as a decimal point; the two ends of `clamp` are stored in order.
 
 Next to the menus for scripts (*Follow a script* lists every script and function of the scene, with
 its settings) and the media player (above), these complete the entries of the binding menu.

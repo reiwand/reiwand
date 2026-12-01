@@ -23494,3 +23494,39 @@ msgstr "Cuánto de lado a lado"
 #: apps/reiwand-app/qml/SceneSwarmWaves.qml
 msgid "How much up and down"
 msgstr "Cuánto de arriba abajo"
+
+#: apps/reiwand-app/qml/SceneBindShape.qml
+msgid "Shape the value"
+msgstr "Dar forma al valor"
+
+#: apps/reiwand-app/qml/SceneBindShape.qml
+msgid "Turn yes into no and no into yes"
+msgstr "Convertir sí en no y no en sí"
+
+#: apps/reiwand-app/qml/SceneBindShape.qml
+msgid "Turn it around: 0 becomes 1 and 1 becomes 0"
+msgstr "Darle la vuelta: 0 pasa a 1 y 1 pasa a 0"
+
+#: apps/reiwand-app/qml/SceneBindShape.qml
+msgid "Then, in this order:"
+msgstr "Después, en este orden:"
+
+#: apps/reiwand-app/qml/SceneBindShape.qml
+msgid "Multiply by"
+msgstr "Multiplicar por"
+
+#: apps/reiwand-app/qml/SceneBindShape.qml
+msgid "Then add"
+msgstr "Después sumar"
+
+#: apps/reiwand-app/qml/SceneBindShape.qml
+msgid "Lowest"
+msgstr "Más bajo"
+
+#: apps/reiwand-app/qml/SceneBindShape.qml
+msgid "up to"
+msgstr "hasta"
+
+#: apps/reiwand-app/qml/SceneBindTry.qml
+msgid "Turn around, scale or limit…"
+msgstr "Dar la vuelta, escalar o limitar…"

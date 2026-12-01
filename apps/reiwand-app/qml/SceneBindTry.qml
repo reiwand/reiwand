@@ -11,6 +11,7 @@ QQC2.Menu {
     readonly property bool shaped: ["number", "integer", "vec2", "color", "rgb"].includes(field.widget)
 
     signal watch
+    signal shape
 
     function smooth() {
         if (field.value?.smooth === undefined)
@@ -44,5 +45,11 @@ QQC2.Menu {
         text: App.tr("Smooth the changes…")
         enabled: menu.shaped
         onTriggered: menu.smooth()
+    }
+
+    QQC2.MenuItem {
+        objectName: "bindShape"
+        text: App.tr("Turn around, scale or limit…")
+        onTriggered: menu.shape()
     }
 }
