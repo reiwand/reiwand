@@ -77,4 +77,10 @@ QtObject {
         must(main, "the empty list has no main action to add wallpapers");
         must(opened, "Add a source of the empty list does not open the menu of sources beside it");
     }
+
+    function folders() {
+        const rows = Array.from(page.editor.more.rows.children);
+        const follow = rows.filter(row => row.visible && row.text === "Follow a folder…");
+        must(follow.length === 0, "More still offers a third way to add a folder");
+    }
 }

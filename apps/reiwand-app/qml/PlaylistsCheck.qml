@@ -173,9 +173,10 @@ QtObject {
         page.level = "more";
         must(page.route.length === 3, "the More level of a playlist has no route");
         const rules = (App.schema.rules ?? []).length - 1;
-        must(page.editor.more.rows.children.filter(row => row.kind !== undefined).length >= 4, "the More level does not show search, folder and removal as rows");
+        must(page.editor.more.rows.children.filter(row => row.kind !== undefined).length >= 3, "the More level does not show search and removal as rows");
         must(rules > 0 && page.editor.more.rules.count === rules, "the More level does not show every rule of the playlist as a row");
         actions.more();
+        actions.folders();
         page.routeBack();
         must(page.level === "" && page.opened === first.uid, "going back from More closes the playlist");
         page.routeBack();

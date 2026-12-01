@@ -135,7 +135,7 @@ itself, so it reaches far in a long list) or with Ctrl+Up and Ctrl+Down on the c
 chosen row keeps focus while moving. If the list changed meanwhile, the notice says so and loads it
 again. A list with a search shows its wallpapers without handles or Remove. "Add the pictures of a folder, once…"
 copies the wallpapers of the folder as they are now; following it so that new files come in by
-themselves is "Folder…" in Add, or More, "Follow a folder…". Up to 500 wallpapers are shown.
+themselves is a source, "Add › Folder…". Up to 500 wallpapers are shown.
 
 With two or more wallpapers chosen by hand, a `Selection` line sits above them. With nothing chosen
 it says "Ctrl+click, Shift or Space chooses several" and, apart at the right end of the line
@@ -155,8 +155,7 @@ buttons of the line are reached with Tab or the pointer; "Remove all" and "Remov
 and a click, never Space, which on a row only chooses it.
 
 More is built with rows: Search (empty is a manual list; with text it says how many wallpapers
-match), "Make manual" in a list with a search, "Follow a folder…" (these three only for a list of
-one source), one row per rule of the list
+match), "Make manual" in a list with a search (these two only for a list of one source), one row per rule of the list
 (switch, choice or field depending on the rule), History (a fold with what it showed recently, the
 most recent first, and the screen when there are several) and "Remove the list". At the bottom the
 keys Move around, Change and Back are seen.
