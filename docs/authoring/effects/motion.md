@@ -53,6 +53,8 @@ Parameters: `bursts` (number, default 0; 0 to 10); `beat` (yes/no, default no); 
 
 Parameters: `speed` (`[x, y]`, default `[0.01, 0]`; -4 to 4); `repeat_x` (yes/no, default yes); `repeat_y` (yes/no, default yes).
 
+The repeat happens over the whole layer, also over the part of a layer that lies beyond the edge of the screen. `scroll`, `spin` and `transform` read points of the layer far from the pixel they draw, so for a layer larger than the screen they keep a picture of all of it, up to 16 million pixels and 8192 on a side; a bigger layer is limited to what the screen shows and the repeat then shows flat bands.
+
 **`shake`** (Shake, light). Shakes the image along a direction or a painted flow map, with noise or with a periodic push.
 
 Parameters: `strength` (number, default 0; 0 to 256); `speed` (number, default 2; 0 to 60); `direction` (`[x, y]`, default `[1, 1]`; -1 to 1); `noise` (number, default 0; 0 to 1); `friction` (number, default 0; 0 to 1); `bounds` (`[x, y]`, default `[1, 1]`; 0 to 1); `phase` (image); `flow` (image); `motion` (choice, default 0): 0 noise, 1 periodic push; `side` (choice, default 0): 0 both ways, 1 forward only, 2 backward only. The periodic push is a soft push with the return set by `friction`, not the exact sawtooth of the package effect `flow_shake`; when migrating a package you can keep its effect.

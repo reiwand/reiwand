@@ -29,8 +29,7 @@ impl Renderer {
         let data = frame_data(runtime, frame, size, view.srgb, quality);
         self.queue.write_buffer(&view.uniform, 0, bytemuck::bytes_of(&data));
         self.figures(view, (runtime, frame), videos, view.screen(size).0)?;
-        let created = (view.pool.created, pipes::compiled(0));
-        let format = targets::output_format(view);
+        let (created, format) = ((view.pool.created, pipes::compiled(0)), targets::output_format(view));
         if view.target.as_ref().is_none_or(|(t, out)| t.size() != size || out.format != format) {
             retarget(self, view, size);
         }
@@ -86,7 +85,8 @@ impl Renderer {
             more: super::stops::frame(runtime),
             backdrop: None,
             flocks: &scratch.flocks,
-            flat: std::cell::Cell::new(None),
+            flat: Default::default(),
+            wide: Default::default(),
             aired: 0,
             density: 1.0,
             virt: None,

@@ -12,6 +12,7 @@ use std::ops::Range;
 
 mod air;
 mod density;
+mod far;
 mod geometry;
 mod kept;
 mod passes;
@@ -58,6 +59,7 @@ pub(crate) struct Painter<'a, 'p, 'f> {
     pub(crate) swarms: Option<&'p mut super::swarm::Swarms>,
     pub(crate) flocks: &'a [u64],
     pub(crate) flat: std::cell::Cell<Option<(reiwand_scene::Lean, reiwand_scene::Lean)>>,
+    pub(crate) wide: std::cell::Cell<Option<Rect>>,
     pub(crate) aired: usize,
     pub(crate) density: f32,
     pub(crate) virt: Option<super::straight::Virtual>,

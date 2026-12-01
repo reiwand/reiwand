@@ -112,7 +112,7 @@ impl<'a> Painter<'a, '_, '_> {
     fn isolated(&mut self, i: usize) -> Option<(Src, Rect)> {
         let frame = self.frame;
         let d = &frame.draws[i];
-        let (rect, dense, size) = self.fitted(i, self.extent(i)?.pixels(self.room())?);
+        let ((rect, dense, size), far) = self.fit_layer(i, self.extent(i)?)?;
         let id = d.layer as *const Layer as usize;
         let (fed, moving) = self.feeding(i..d.end);
         let still = !d.dynamic && self.backdrop.is_none() && !moving && !self.shifting(i..d.end);
@@ -124,14 +124,15 @@ impl<'a> Painter<'a, '_, '_> {
             return Some((Src::Cache(id), rect));
         }
         let outer = std::mem::replace(&mut self.density, dense);
+        self.wide.set(far);
         let layer = self.geometry(i).map_or(rect.affine(), |(size, _)| self.local(i, size));
         let uv = invert(layer).then(rect.affine());
         let Some(out) = self.read_straight(i, size, rect, uv).or_else(|| self.drawn_apart(i, size, rect, uv))
         else {
-            self.density = outer;
+            (self.density, self.wide) = (outer, None.into());
             return None;
         };
-        self.density = outer;
+        (self.density, self.wide) = (outer, None.into());
         let room = self.caches.values().map(|c| c.tex.bytes()).sum::<u64>() < BUDGET;
         let Some(key) = key.filter(|_| room) else { return Some((out, rect)) };
         let size = self.size_of(out);

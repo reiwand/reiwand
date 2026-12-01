@@ -90,7 +90,7 @@ impl<'a> Painter<'a, '_, '_> {
         self.map(i, Affine::IDENTITY).bounds([x0, y0, x1, y1])
     }
 
-    fn level(&self, i: usize) -> Option<Rect> {
+    pub(crate) fn level(&self, i: usize) -> Option<Rect> {
         let frame = self.frame;
         let d = &frame.draws[i];
         let rect = match &d.content {
