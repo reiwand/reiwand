@@ -221,7 +221,8 @@ render/scene/pool/tex.rs	1	renderer: runtime state, GPU resources, caches and co
 render/scene/poster.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/profile.rs	8	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/profile/tests.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
-render/scene/rehearse.rs	9	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/rehearse.rs	3	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/rehearse/asked.rs	7	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/rehearse/filmed.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/rehearse/reel.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/rehearse/versus.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
@@ -268,6 +269,8 @@ render/scene/swarm/paint.rs	1	renderer: runtime state, GPU resources, caches and
 render/scene/swarm/stage.rs	1	text of an error message
 render/scene/swarm/staging.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/swarm/step.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/swarm/trace.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/tap.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/uploads.rs	10	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/view.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/warm.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
