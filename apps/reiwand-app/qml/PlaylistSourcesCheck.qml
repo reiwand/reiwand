@@ -57,7 +57,15 @@ QtObject {
         const idle = rows.filter(row => row.idle);
         sources.menu.open();
         const menu = [sources.menu.opener === sources.adder, sources.menu.options[3].off === true];
+        const hand = sources.menu.options[3];
+        sources.menu.providers = [];
+        const gone = sources.menu.options[0];
+        sources.menu.providers = ["wallhaven"];
+        const enabled = sources.menu.options[0];
         sources.menu.close();
+        must(gone.off === true && gone.note === App.tr("Set up a provider in Sources first"), "a disabled provider option does not say why: " + gone.note);
+        must(enabled.off !== true && enabled.note === App.tr("at random"), "an enabled provider option lost its note: " + enabled.note);
+        must(hand.off === true ? hand.note === App.tr("This list already has one") : hand.note === App.tr("one by one"), "the hand option does not say why it is disabled: " + hand.note);
         sources.library.add();
         sources.library.chips.toggle("tag:sea");
         sources.library.chips.toggle("kind:scene");
