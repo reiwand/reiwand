@@ -98,7 +98,7 @@ wallpapers with Remove, "Add wallpapers…" and "Add the pictures of a folder, o
 remove the list; its first shown row is lit when it opens, and "Remove the list" offers "Remove" as
 coral words, not a caret). While it runs, the first row is "Rotating" with "Changes in N min" and the words "Pause the list"
 (the icon of the pause of the list in the header; its notice offers "Resume") and "Stop", never in a
-menu of the page. Esc from More gives the focus back to the row "More". Removing a list offers
+menu of the page. Esc from More gives the focus back to the row "More"; "Edit…" of a library source opens its panel attached to the row's "More" and gives the focus to the panel, and Esc there closes it and lights the source again. Removing a list offers
 Undo in the notice, which creates it again with its wallpapers and its rules.
 
 "New list…" asks only for the name (a list made from a library search takes that search); the

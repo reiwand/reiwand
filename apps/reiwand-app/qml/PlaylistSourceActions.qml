@@ -49,8 +49,11 @@ OptionMenu {
         if (act === "edit" && source.kind === "hand") {
             opener = null;
             sources.openHand();
-        } else if (act === "edit")
-            Qt.callLater(() => sources.library.edit(at));
+        } else if (act === "edit") {
+            const button = opener;
+            opener = null;
+            Qt.callLater(() => sources.library.edit(at, button));
+        }
         else if (act === "remove")
             Qt.callLater(() => sources.drop(at, opener));
         else

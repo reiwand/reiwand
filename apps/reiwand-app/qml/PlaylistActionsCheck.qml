@@ -143,4 +143,28 @@ QtObject {
         page.editor.more.departed();
         must(page.level === "" && page.editor.moreRow.activeFocus, "going back from More leaves the list page without the focus on More");
     }
+
+    function editing() {
+        const editor = page.editor;
+        const kept = editor.playlist;
+        editor.playlist = Object.assign({}, kept, {
+            "sources": kept.sources.concat([{
+                    "count": 1,
+                    "kind": "library",
+                    "value": "fav:yes",
+                    "weight": 1
+                }])
+        });
+        const section = CheckKit.find(editor.rows, item => item.adder !== undefined && item.actions !== undefined);
+        const button = section.adder;
+        section.actions.ask(1, button);
+        section.actions.choose(0);
+        const given = section.actions.opener;
+        section.library.edit(1, button);
+        const attached = section.library.opener === button;
+        section.library.close();
+        section.actions.opener = null;
+        editor.playlist = kept;
+        must(given === null && attached, "Edit… of a source gives the focus back to its row instead of to the panel it opens");
+    }
 }
