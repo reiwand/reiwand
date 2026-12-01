@@ -58,13 +58,13 @@ While the link is chosen, the **Curves** panel shows the same graph and controls
 
 ## How to turn around, multiply, add or limit a link
 
-**Where it is.** The field's link menu, **Try and shape the response**, **Turn around, scale or limit…**. It is available on every link.
+**Where it is.** The field's link menu, **Try and shape the response**, **Turn around, scale or limit…**. It opens the **Shape the value** dialog, on every link.
 
 **Steps**
 
-1. Turn on **Turn it around** so that 0 becomes 1 and 1 becomes 0. On a yes/no field it reads **Turn yes into no and no into yes**, and it is the only choice.
-2. On a number, a pair of numbers or a color, type **Multiply by** and **Then add**. Empty means none.
-3. Turn on **Keep between** and type the lowest and the highest value.
+1. Turn on **Turn it around: 0 becomes 1 and 1 becomes 0**. On a yes/no field it reads **Turn yes into no and no into yes**, and it is the only choice.
+2. On a number, a pair of numbers or a color, under **Then, in this order:**, type **Multiply by** and **Then add**. Empty means none; a comma counts as a decimal point.
+3. Turn on **Keep between** and type the lowest value, then the highest after **up to**.
 
 The changes are saved as you make them; close the dialog when done.
 

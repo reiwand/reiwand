@@ -96,10 +96,13 @@ A value that is not fixed accepts, in this order: `bounds`, `exponent`, `invert`
 |-------|--------------|
 | `bounds: [a, b]` | Takes the value to (x − a) / (b − a), clamped to 0 and 1. |
 | `exponent` | From 0.1 to 10: raises the value, curves it. |
-| `invert` | Flips it (1 − value). |
+| `invert` | Flips it (1 − value). On a yes/no value it turns yes into no and no into yes, and it is the only tweak that acts there. On a text it does nothing: the scene still loads, and `reiwand-ctl pack check` and the editor ("Turn around does nothing on a text, so it is left out") warn, naming the field. |
 | `scale`, `offset` | Multiplies and adds. |
 | `clamp: [min, max]` | Clamps it. |
 | `smooth` | Seconds of smoothing, or `{ "up": 0.05, "down": 0.4 }` to rise and fall at different speeds. |
+
+In the editor, `invert`, `scale`, `offset` and `clamp` are set from the field's link menu: see
+[how to turn around, multiply, add or limit a link](../editor-particles-and-sound/sound-response.md#how-to-turn-around-multiply-add-or-limit-a-link).
 
 ### Layer as texture
 
