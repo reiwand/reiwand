@@ -25,7 +25,7 @@ Column {
     function brief() {
         if (remaining < 0)
             return App.tr("List “%1”", playlist ? playlist.name : "");
-        return App.tr("List “%1” · %2", playlist.name, span());
+        return App.tr("List “%1” · next in %2", playlist.name, span());
     }
 
     function open() {

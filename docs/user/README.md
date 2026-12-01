@@ -45,7 +45,7 @@ list's page, or with `reiwand-ctl playlist source` (see [Library, lists and pack
 ## Pausing
 
 At the top right, on every page: if the screen is rotating a list, a row of its own names it ("List
-“…” · 25 min", when the next wallpaper comes; a press opens the list). Then the playback controls:
+“…” · next in 25 min", when the next wallpaper comes; a press opens the list). Then the playback controls:
 "Previous", "Pause" (it stops the wallpaper and resumes it), "Next", "Pause the list" (it stops only
 the changing) and the volume; "Previous", "Next" and "Pause the list" only while a list rotates.
 Below them are the controls of the wallpaper: "Favorite", "Fit setting", "Filter" and "Options ›". In Settings › Screens, the "Pause" row decides
