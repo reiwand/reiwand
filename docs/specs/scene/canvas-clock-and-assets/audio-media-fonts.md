@@ -17,7 +17,7 @@ band meter of the sound panel draws the bands against that reference live.
 
 | Asset field | Meaning | Feature |
 |-------------|---------|---------|
-| `filter` | always written: `linear` or `nearest` (sharp pixels) sampling of a picture | `texture_options` |
+| `filter` | always written: `linear` or `nearest` (sharp pixels, also when the layer has effects) sampling of a picture | `texture_options` |
 | `wrap` | always written: `clamp`, `repeat` or `mirror` outside the picture: with `repeat` or `mirror`, an `image` layer whose `size` is larger than the picture (or than one frame of a sheet) fills it with copies at the picture's own size instead of stretching it, and a picture that replaces the textures of a `mesh` repeats or mirrors over the parts whose texture coordinates go outside 0 to 1, as many times as they reach | `texture_options` |
 | `mipmaps` | `true` or `false` overrides whether smaller copies are made for pictures drawn smaller than they are; they are made once, the first time a picture is drawn at less than three quarters of its size; the picture of a particle sprite gets them once when the scene loads (its size changes with every particle) and is read like any other, mixing the two nearest levels | `texture_options` |
 | `atlas`, `rects` | a sprite sheet as `[rows, columns]` of equal cells (1 to 256 each; as for particles) or as at most 256 `[x, y, width, height]` rectangles in pixels, not both | `animated_textures` with the fields below |

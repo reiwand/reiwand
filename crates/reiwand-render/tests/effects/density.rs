@@ -40,3 +40,20 @@ fn a_still_layer_drawn_at_a_lower_level_is_drawn_again_when_the_level_rises_at_t
     let (most, mean) = apart(&high, &want);
     assert!(most <= 3 && mean < 0.5, "most {most}, mean {mean}");
 }
+
+fn blocks() -> RgbaImage {
+    RgbaImage::from_fn(W, H, |x, y| if (x / 4 + y / 4) % 2 == 0 { Rgba([0, 0, 0, 255]) } else { Rgba([255; 4]) })
+}
+
+#[test]
+fn a_neutral_effect_keeps_the_blocks_of_a_magnified_nearest_picture() {
+    let neutral = json!({ "exposure": 0, "contrast": 1, "saturation": 1, "hue": 0 });
+    for k in [2, 4] {
+        let size = (W * k, H * k);
+        let Some(mut adjusted) = Fx::new("color_adjust", neutral.clone()).input(blocks()).nearest().run() else { return };
+        let Some(mut plain) = Fx::chain(json!([])).input(blocks()).nearest().run() else { return };
+        let (a, b) = (adjusted.shot_at(size), plain.shot_at(size));
+        let off = a.0.pixels().zip(b.0.pixels()).filter(|(p, q)| p != q).count();
+        assert_eq!(off, 0, "x{k}: pixels differ from the picture without the effect");
+    }
+}

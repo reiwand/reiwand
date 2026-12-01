@@ -41,6 +41,11 @@ impl Fx {
         self
     }
 
+    pub fn nearest(mut self) -> Fx {
+        self.assets.insert("src".into(), json!({ "path": "src.png", "filter": "nearest" }));
+        self
+    }
+
     pub fn background(self, background: &'static str) -> Fx {
         Fx { background, ..self }
     }
@@ -85,7 +90,7 @@ impl Fx {
         self.src.as_object().into_iter().flatten().for_each(|(k, v)| image[k] = v.clone());
         let layers: Vec<Value> = std::iter::once(image).chain(self.more).chain(adjustment).collect();
         let mut assets = self.assets;
-        assets.insert("src".into(), json!({ "path": "src.png" }));
+        assets.entry("src").or_insert_with(|| json!({ "path": "src.png" }));
         let canvas = json!({ "size": [W, H], "background": self.background, "blend_space": self.space });
         let own: Map<String, Value> = self
             .own

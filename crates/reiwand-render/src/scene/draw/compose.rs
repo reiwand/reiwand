@@ -19,6 +19,13 @@ impl Painter<'_, '_, '_> {
         let color = if group { toned(d.tint, d.brightness, self.srgb, d.opacity) } else { [d.opacity; 4] };
         let mut item =
             Item { quad: self.trimmed(i, rect), uv: [0.0, 0.0, 1.0, 1.0], color, ..Item::default() };
+        let entry = match self.blocky(i, src, rect) {
+            true => {
+                item.shape = [1.0; 4];
+                "fs_picture"
+            }
+            false => "fs_texture",
+        };
         quad.place(&mut item, target.rect);
         let (m, size) = self
             .geometry(i)
@@ -28,15 +35,19 @@ impl Painter<'_, '_, '_> {
             self.mask(&mut item, (d.mask, d.mask_texture.as_deref(), d.mask_strength), m, size, target);
         let (mode, back) = self.blend(&mut item, (d.blend, d.space), bounds, target, atop);
         let slot = self.pool.push(&item);
-        self.ops.push(Op::Draw {
-            target: target.src,
-            entry: "fs_texture",
-            mode,
-            slot,
-            tex: [src, masked, back],
-        });
+        self.ops.push(Op::Draw { target: target.src, entry, mode, slot, tex: [src, masked, back] });
         self.release(masked);
         self.release(back);
+    }
+
+    fn blocky(&self, i: usize, src: Src, rect: Rect) -> bool {
+        let image = match &self.frame.draws[i].content {
+            Content::Image { asset, .. } => self.moving(asset).is_none(),
+            _ => false,
+        };
+        let (w, h) = self.size_of(src);
+        let grows = (w as f32) < rect.w - 0.5 || (h as f32) < rect.h - 0.5;
+        image && grows && self.cell(i).1.is_some_and(|s| s.nearest)
     }
 
     fn trimmed(&self, i: usize, rect: Rect) -> [f32; 4] {

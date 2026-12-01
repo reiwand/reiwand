@@ -32,7 +32,8 @@ since it is drawn on its own at most once a frame. Particles add their overdraw 
 An image, video or mesh layer with effects runs them at the density of its picture: its target holds
 at most one texel of the picture per pixel of the screen, so a picture that the screen magnifies
 (a 2560×1440 canvas filling a 1440×3040 phone shows each texel on 2.1 pixels) runs its effects on
-its own texels and the composite scales the result up, as it scales the picture itself. At Q3 an
+its own texels and the composite scales the result up, as it scales the picture itself (with sharp
+pixels for a `nearest` image that is not a video, so an effect that changes nothing changes no pixel). At Q3 an
 image that is neither turned nor stretched lines its target up with its texels, so the picture is
 copied as it is and only the effects change; a turned image or a mesh keeps one and a half times
 that density. Lower levels multiply the density by 0.75 at Q2, 0.6 at Q1 and 0.5 at Q0, also on a
