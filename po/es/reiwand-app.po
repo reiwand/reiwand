@@ -5794,6 +5794,10 @@ msgid "stopped"
 msgstr "detenida"
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
+msgid "rotating"
+msgstr "rotando"
+
+#: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgid "Changes in %1 min"
 msgstr "Cambia en %1 min"
 

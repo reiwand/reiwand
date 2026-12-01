@@ -83,9 +83,11 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
 
 The lists page uses the low band: filter All and Running (each word with its number), "New
 list…" and a shelf of covers made with four thumbnails of the list. The card says how many
-wallpapers it has, how often it changes and whether it is stopped, with "Start" (or "… on" the
-chosen screen), Enter and "Edit ›"; while the "New list…" panel is open its "Create" is the only
-accented button, so the card's main button goes quiet. Without lists it shows "You have no lists yet" with the path
+wallpapers it has, how often it changes and whether it is "stopped" or "rotating", with "Start" (or
+"… on" the chosen screen) or, for a list that already rotates there, "Pause the list" (the stop
+icon of the header; it stops it there and the notice offers "Resume"), Enter for the same, and
+"Edit ›"; while the "New list…" panel is open its "Create" is the only accented button, so the
+card's main button goes quiet. Without lists it shows "You have no lists yet" with the path
 from the library (the only "New list…" is the button of the bar) and says that Favorites is not a
 list.
 
