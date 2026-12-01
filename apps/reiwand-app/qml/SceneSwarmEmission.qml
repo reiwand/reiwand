@@ -11,6 +11,7 @@ ColumnLayout {
     readonly property var emitter: (tools.info, JSON.parse(tools.page.editor.value(SceneSwarmKnobs.pointer(tools.system, "/emitters/" + index)) || "null")) ?? ({})
     readonly property bool driven: emitter.rate !== undefined && typeof emitter.rate === "object"
     readonly property var cues: ["", "beat", "click"]
+    readonly property bool written: typeof emitter.births === "object" && emitter.births !== null
 
     function put(values, gesture) {
         tools.edit("emit", {
@@ -34,7 +35,14 @@ ColumnLayout {
             }, gesture);
     }
 
+    SceneSwarmBirths {
+        Layout.fillWidth: true
+        emission: emission
+    }
+
     SceneRowFit {
+        visible: !emission.written
+
         QQC2.Label {
             text: emission.driven ? App.tr("Rate follows keyframes or a link") : App.tr("%1 a second", Math.round((emission.emitter.rate ?? App.fill("Emitter.rate")) * 10) / 10)
         }
@@ -56,6 +64,8 @@ ColumnLayout {
     }
 
     SceneRowFit {
+        visible: !emission.written
+
         QQC2.CheckBox {
             text: App.tr("Most particles started in one step")
             checked: emission.emitter.max_per_step !== undefined
@@ -74,11 +84,13 @@ ColumnLayout {
 
     SceneSwarmEmitLane {
         Layout.fillWidth: true
+        visible: !emission.written
         emission: emission
     }
 
     SceneSwarmBursts {
         Layout.fillWidth: true
+        visible: !emission.written
         emission: emission
     }
 
@@ -92,6 +104,7 @@ ColumnLayout {
         }
 
         QQC2.CheckBox {
+            visible: !emission.written
             text: App.tr("Only while sound plays")
             checked: emission.emitter.audio_gate === true
             onToggled: emission.put({

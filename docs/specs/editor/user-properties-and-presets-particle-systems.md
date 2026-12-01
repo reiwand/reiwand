@@ -9,7 +9,11 @@ under a selected system. `scene act DIR particles` prints the same warning on st
 with the action to run: `scene act DIR particles '{"scripts":{"from":"OLD","to":"NEW"}}'`. The query
 `{"script_uses": {"name": ID}}` of `rig` lists the `path` and `line` where a script names an id.
 Each emitter section has *Most particles started in one step* (`pace` for that emitter) next to its
-rate, bursts, timeline, pointer, sound gate and inherit controls.
+rate, bursts, timeline, pointer, sound gate and inherit controls. Its first row says where its births
+come from: *Births drawn by the engine*, with *Births from a table…* (a CSV file, through the action
+`births`; only for a `point` emitter, else a line says so), or the count of births a table writes,
+with *Start over* and its period, and *Let the engine draw them*. While a table is written, the rate,
+most per step, timeline, bursts and sound gate are hidden.
 
 Selecting a particle system, or a particles layer, draws its tools over the preview in pixels of
 the canvas, through the transform of the layer: every emitter shape with handles (the point; the

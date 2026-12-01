@@ -14076,6 +14076,42 @@ msgstr "Tras %1 s"
 msgid "Every %1 s"
 msgstr "Cada %1 s"
 
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Births drawn by the engine"
+msgstr "Nacimientos sorteados por el motor"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "%1 births written in the scene, again every %2 s"
+msgstr "%1 nacimientos escritos en la escena, de nuevo cada %2 s"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "%1 births written in the scene, once"
+msgstr "%1 nacimientos escritos en la escena, una vez"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Births from a table…"
+msgstr "Nacimientos de una tabla…"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Let the engine draw them"
+msgstr "Que los sortee el motor"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Only an emitter at a point can take its births from a table."
+msgstr "Solo un emisor en un punto puede tomar sus nacimientos de una tabla."
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Start over"
+msgstr "Empezar de nuevo"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Births from a table"
+msgstr "Nacimientos de una tabla"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Tables of births"
+msgstr "Tablas de nacimientos"
+
 #: apps/reiwand-app/qml/SceneSwarmCollider.qml
 #: apps/reiwand-app/qml/facade/SceneWords.qml
 msgid "Bounce"

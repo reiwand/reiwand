@@ -134,6 +134,9 @@ QtObject {
         Qt.createComponent("SceneEmitCheck.qml").createObject(page, {
             "page": page
         }).exercise(check);
+        Qt.createComponent("SceneBirthsCheck.qml").createObject(page, {
+            "page": page
+        }).exercise(check);
         Qt.createComponent("SceneKeptCheck.qml").createObject(page, {
             "page": page
         }).exercise();

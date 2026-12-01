@@ -121,6 +121,19 @@ If the layer cannot be read pixel by pixel (a 3D model or a dynamic text like a 
 
 **In the terminal.** The `particles` actions: `settings` (with `emitter` and `rate`), `pace` and `emit`. See [actions](../actions.md).
 
+## How to give an emitter births written in a table
+
+**Where it is.** At the top of each **Emitter** block, the first line says where its births come from: **Births drawn by the engine**, or how many births a table writes and whether it starts over.
+
+**Steps**
+
+1. Give the emitter the shape **point**: only an emitter at a point can take its births from a table.
+2. Click **Births from a table…** and choose a CSV file whose first line names `time`, `offset_x`, `offset_y`, `velocity_x`, `velocity_y`, `size`, `life`, `rotation`, `spin`, `frame`, `red`, `green`, `blue`, `alpha` and `random`, one birth per line. The emitter writes the table, its rate goes to 0, and the rows the table makes meaningless (rate, most per step, timeline, bursts, sound) are hidden.
+3. Check **Start over** for the table to begin again every so many seconds, and move the slider; it does not go below the length of the table.
+4. **Let the engine draw them** gives the births back to the engine.
+
+**In the terminal.** The `particles` action `births`. See [actions](../actions.md).
+
 ## How to give an emitter bursts and pauses
 
 **Where it is.** Inside each **Emitter**: a short timeline and the **Bursts** list.
