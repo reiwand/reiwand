@@ -118,7 +118,7 @@ FocusScope {
             spacing: Look.e3
 
             QQC2.Button {
-                highlighted: true
+                highlighted: !shelf.page.creator.opened
                 icon.name: "play-fill"
                 text: App.outputs.length > 1 ? App.tr("Start on %1", App.screen(shelf.page.target)) : App.trc("playlists", "Start")
                 onClicked: shelf.page.start(shelf.entry)
