@@ -109,6 +109,7 @@ QtObject {
         Qt.createComponent("PlaylistRowCheck.qml").createObject(check, {
             "page": page
         }).exercise();
+        must(page.height === page.parent.height && page.height < applicationWindow().height, "the options page of a list is taller than its seat: " + page.height + " against " + page.parent.height);
         page.level = "more";
         must(page.route.length === 3, "the More level of a playlist has no route");
         const rules = (App.schema.rules ?? []).length - 1;
