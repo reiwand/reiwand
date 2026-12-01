@@ -11,7 +11,45 @@ fn nearness(z: f32) -> f32 {
     return select(0.0, focal / f, f > sim.hatch[1].w);
 }
 
+fn cell(base: u32, k: u32) -> f32 {
+    return points[base + k / 2u][k % 2u];
+}
+
+fn written(e: u32, id: u32, order: u32) -> Particle {
+    let t = sim.emitters[e * 4u + 1u];
+    let n = u32(t.y);
+    let base = u32(t.x) + 8u * (order % n);
+    let lap = f32(order / n) - f32(sim.orders[e / 4u][e % 4u] / n);
+    let late = max(t.w - (cell(base, 0u) + lap * t.z), 0.0);
+    let pl = sim.emitters[e * 4u + 2u];
+    let q = sim.emitters[e * 4u + 3u];
+    let lin = mat2x2<f32>(pl.xy, pl.zw);
+    let a = sim.emitters[e * 4u];
+    var p: Particle;
+    p.pos = lin * (a.xy + vec2<f32>(cell(base, 1u), cell(base, 2u))) + q.xy;
+    p.vel = lin * vec2<f32>(cell(base, 3u), cell(base, 4u)) + q.zw;
+    p.age = 0.0;
+    p.life = cell(base, 6u);
+    p.size = cell(base, 5u) * sim.hatch[1].x;
+    p.rot = cell(base, 7u);
+    p.spin = cell(base, 8u);
+    p.frame = cell(base, 9u);
+    p.rand = cell(base, 14u);
+    p.id = id;
+    p.color = vec4<f32>(cell(base, 10u), cell(base, 11u), cell(base, 12u), cell(base, 13u));
+    p.host = vec2<u32>(0u);
+    p.look = vec2<f32>(1.0);
+    p.depth = vec2<f32>(0.0);
+    p.spare = vec2<f32>(0.0);
+    remap(&p);
+    p.pos += p.vel * late;
+    return p;
+}
+
 fn spawn(e: u32, id: u32, ev: Event, hatched: bool, order: u32) -> Particle {
+    if sim.shapes[e / 4u][e % 4u] == 0u && sim.emitters[e * 4u + 1u].y >= 1.0 {
+        return written(e, id, order);
+    }
     let i = sim.init;
     let pl = sim.emitters[e * 4u + 2u];
     let q = sim.emitters[e * 4u + 3u];

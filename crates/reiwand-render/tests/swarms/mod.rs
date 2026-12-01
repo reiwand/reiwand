@@ -32,6 +32,7 @@ mod strokes;
 mod strung;
 mod subpixel;
 mod swings;
+mod tables;
 mod tilts;
 mod timed;
 mod volume;
