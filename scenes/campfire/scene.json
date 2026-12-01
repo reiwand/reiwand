@@ -664,7 +664,16 @@
           "delay": 0,
           "duration": null,
           "inherit": 0,
-          "rate": 30,
+          "rate": {
+            "invert": false,
+            "kind": "relative",
+            "unit": "db",
+            "audio": "level",
+            "scale": 15,
+            "offset": 30,
+            "smooth": 0.25,
+            "clamp": [30, 45]
+          },
           "shape": {
             "box": {
               "from": [
@@ -888,7 +897,16 @@
           "delay": 0,
           "duration": null,
           "inherit": 0,
-          "rate": 40,
+          "rate": {
+            "invert": false,
+            "kind": "relative",
+            "unit": "db",
+            "audio": "bass",
+            "scale": 40,
+            "offset": 40,
+            "smooth": 0.15,
+            "clamp": [40, 80]
+          },
           "shape": {
             "box": {
               "from": [
