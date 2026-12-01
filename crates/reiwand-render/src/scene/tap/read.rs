@@ -11,7 +11,7 @@ impl Renderer {
         let mut stages = Vec::new();
         for t in taps.taken {
             let texture = match &t.held {
-                Held::Image(image) => Some(image.texture.clone()),
+                Held::Image(texture) => Some(texture.clone()),
                 Held::Copy(id) => view.caches.get(id).map(|c| c.tex.texture.clone()),
             };
             let Some(texture) = texture else { continue };
@@ -66,12 +66,13 @@ impl Renderer {
 fn picture(format: F, (w, h): (u32, u32), mut rows: Vec<u8>) -> Option<DynamicImage> {
     match format {
         F::Rgba16Float => {
-            let half = |c: &[u8]| half::f16::from_le_bytes([c[0], c[1]]).to_f32();
-            let wide = rows.chunks_exact(2).map(|c| (half(c).clamp(0.0, 1.0) * 65535.0).round() as u16);
+            let half = |c: &[u8; 2]| half::f16::from_le_bytes(*c).to_f32();
+            let wide =
+                rows.as_chunks::<2>().0.iter().map(|c| (half(c).clamp(0.0, 1.0) * 65535.0).round() as u16);
             ImageBuffer::<Rgba<u16>, _>::from_raw(w, h, wide.collect()).map(DynamicImage::ImageRgba16)
         }
         F::Bgra8Unorm | F::Bgra8UnormSrgb => {
-            rows.chunks_exact_mut(4).for_each(|p| p.swap(0, 2));
+            rows.as_chunks_mut::<4>().0.iter_mut().for_each(|p| p.swap(0, 2));
             image::RgbaImage::from_raw(w, h, rows).map(DynamicImage::ImageRgba8)
         }
         _ => image::RgbaImage::from_raw(w, h, rows).map(DynamicImage::ImageRgba8),

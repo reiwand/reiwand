@@ -1,7 +1,6 @@
 use super::item::Item;
 use super::paint::Painter;
 use super::{Cached, Op, Src};
-use crate::GpuImage;
 use reiwand_scene::{Content, EffectDraw, EffectOutput, Within};
 use std::ops::Range;
 
@@ -37,7 +36,7 @@ struct Taken {
 }
 
 enum Held {
-    Image(GpuImage),
+    Image(wgpu::Texture),
     Copy(usize),
 }
 
@@ -88,7 +87,7 @@ impl Painter<'_, '_, '_> {
             return;
         }
         let held = match src {
-            Src::Ext(k) => Held::Image(self.exts[k].clone()),
+            Src::Ext(k) => Held::Image(self.exts[k].texture.clone()),
             Src::Pool(_) | Src::Cache(_) | Src::State(..) | Src::Canvas => {
                 let (size, format) = (self.size_of(src), self.format_of(src));
                 let id = TAPPED - self.taps.taken.len();
