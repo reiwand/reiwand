@@ -23802,3 +23802,23 @@ msgstr "En el fotograma siguiente"
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "On the same frame"
 msgstr "En el mismo fotograma"
+
+#: apps/reiwand-app/qml/SceneListens.qml
+msgid "Scripts read the sound with audio.heard(n) from the inputs listed here."
+msgstr "Los scripts leen el sonido con audio.heard(n) de las entradas que figuran aquí."
+
+#: apps/reiwand-app/qml/SceneListens.qml
+msgid "Add an audio input"
+msgstr "Añadir una entrada de sonido"
+
+#: apps/reiwand-app/qml/SceneScriptApplies.qml
+msgid "Show what it returns on the same frame"
+msgstr "Mostrar lo que devuelve en el mismo fotograma"
+
+#: apps/reiwand-app/qml/SceneScriptApplies.qml
+msgid ""
+"The frame waits for the script, up to 10 ms while shown, so it shows what "
+"the script returned for that frame"
+msgstr ""
+"El fotograma espera al script, hasta 10 ms mientras se muestra, para mostrar "
+"lo que el script devolvió para ese fotograma"

@@ -14,6 +14,12 @@ ColumnLayout {
         page: shaping.page
     }
 
+    SceneListens {
+        Layout.fillWidth: true
+        visible: shaping.pointer === "/scene/canvas" || /^\/scene\/listens\/\d+$/.test(shaping.pointer)
+        page: shaping.page
+    }
+
     SceneSwarmInstance {
         Layout.fillWidth: true
         page: shaping.page

@@ -26,6 +26,8 @@ fn an_imported_script_applies_on_the_next_frame_until_it_is_set_to_the_same_fram
     assert_eq!(applies.options, vec![json!("next_frame"), json!("same_frame")]);
     act(&mut project, json!({"set": {"pointer": "/scene/scripts/0/applies", "value": "same_frame"}}));
     assert_eq!(project.doc.pointer("/scene/scripts/0/applies"), Some(&json!("same_frame")));
+    let listed = reiwand_editor::scripts::listing(&dir, &project.doc);
+    assert_eq!(listed["scripts"][0]["applies"], json!("same_frame"), "the script row reads it");
     let found = reiwand_editor::check::review(&project.doc, Some(&dir));
     assert!(found.iter().all(|p| p.warning), "{found:?}");
 }

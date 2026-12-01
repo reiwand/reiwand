@@ -181,6 +181,11 @@ ColumnLayout {
             report: row.script.audit
         }
 
+        SceneScriptApplies {
+            page: row.page
+            script: row.script
+        }
+
         SceneScriptParams {
             Layout.fillWidth: true
             page: row.page

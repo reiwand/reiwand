@@ -41,7 +41,7 @@ pub fn listing(dir: &Path, doc: &Value) -> Value {
             let text = read(dir, path);
             let found = audit(dir, doc, path).unwrap_or_else(|_| json!({}));
             json!({"path": path, "pointer": format!("/scene/scripts/{i}"), "size": text.as_ref().map_or(0, String::len),
-                "missing": text.is_none(), "events": s["events"], "uses": s["uses"],
+                "missing": text.is_none(), "events": s["events"], "uses": s["uses"], "applies": s["applies"],
                 "params": s.get("params").cloned().unwrap_or_else(|| json!({})),
                 "functions": text.as_deref().map(functions).unwrap_or_default(),
                 "bound": bound(doc, path), "synced": found["synced"], "audit": found})

@@ -57,9 +57,15 @@ user turns on for each screen. The keyboard never reaches a scene.
 `audio.bands()` and `audio.buffers()`. It is the `audio` input; without it (or without sound)
 everything is 0. Those values are relative and in decibels. For another reading (absolute, or a
 `surge` that jumps when the music comes back after a silence) declare up to 4 `listens` at the root
-of the scene, each with `kind`, `unit`, `channel` (`average`, `left` or `right`) and, with `surge`, `window`, `reference` and `hold_silence`,
-and read them with `audio.heard(n)` (64 bands) or `audio.heard(n, 16)`; an `n` you did not declare
-throws `RangeError`.
+of the scene, each with `kind`, `unit`, `channel` (`average`, `left` or `right`), `analysis` (`bands`, or
+`blocks`: separate blocks every 30 ms, only with `absolute` and `amplitude`) and, with `surge`, `window`,
+`reference` and `hold_silence`, and read them with `audio.heard(n)` (64 bands) or `audio.heard(n, 16)`;
+an `n` you did not declare throws `RangeError`. In the editor, *Audio inputs* under the canvas lists
+them, adds one and opens each to choose its fields.
+
+**Timing.** What a script returns shows on the next frame. With `"applies": "same_frame"` on its entry
+(in the editor, *Show what it returns on the same frame* in the script's row) the frame waits for it
+and shows what it returned for that frame.
 
 **Properties.** `props.get(id)` at any time, or the `properties(changed)` function, which is only
 called when something changed. `props.pressed(id)` reports a button.
