@@ -68,7 +68,8 @@ QtObject {
     function refocusing() {
         const editor = page.editor;
         const list = editor.list;
-        editor.wallpapers.open = true;
+        const level = page.level;
+        page.level = "hand";
         const make = uids => uids.map(uid => ({
                     "uid": uid,
                     "title": uid.toUpperCase()
@@ -89,7 +90,7 @@ QtObject {
         list.forceLayout();
         list.refocus();
         const last = list.rows.itemAt(0).activeFocus;
-        editor.wallpapers.open = false;
+        page.level = level;
         must(middle, "after Delete of the chosen wallpapers no row keeps the focus");
         must(last, "after Delete of the last wallpaper the focus does not go to the one before");
     }
