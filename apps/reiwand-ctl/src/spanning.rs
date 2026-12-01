@@ -64,6 +64,7 @@ fn poster(dir: &Path, edge: u32, time: Option<f64>) -> Result<RgbaImage> {
     let props = reiwand_scene::effective(&properties, &[]);
     let renderer = Renderer::new()?;
     let time = time.unwrap_or(f64::from(scene.clock.poster_time));
+    let _watch = reiwand_render::cut_stuck_builds(1);
     Ok(renderer.still(&scene, &assets, &props, (reiwand_render::local_wall(), "en"), (edge, time))?)
 }
 

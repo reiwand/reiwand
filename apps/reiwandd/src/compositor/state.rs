@@ -83,12 +83,9 @@ impl State {
     }
 
     pub(super) fn run(&mut self, rx: &mpsc::Receiver<Command>) {
-        let limit = watch::limit(self.renderer.gpu_timeout());
-        let stuck = |held: std::time::Duration, step| {
-            let held = held.as_secs();
-            crate::fatal(&format!("the render thread has been stuck in {step} for {held} s"))
-        };
-        watch::watch(&self.beat, limit, stuck)
+        let all = watch::limit(self.renderer.gpu_timeout());
+        let limits = watch::Limits { all, build: reiwand_render::build_timeout() };
+        watch::watch(&self.beat, limits, reiwand_render::stuck_builds, watch::stuck)
             .unwrap_or_else(|e| tracing::warn!("cannot watch the render thread: {e}"));
         self.serve(rx);
         self.pages.clear();

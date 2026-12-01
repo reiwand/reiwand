@@ -123,8 +123,14 @@ stops the other builds, waits at most a second for the driver and then exits at 
 exit handlers that would race the driver. The 10 s wait only holds while the thread that draws
 runs. No lock the builds share with that thread is kept across a call into the driver (shader
 modules and pipelines are made and dropped outside it), so a build stuck in the driver costs the
-thread that draws only that wait, and the effect is left out; a driver can still hold that thread
-itself, behind its own locks. So `reiwand-ctl scene render` watches its builds from a thread of its own: a package
-shader still building at twice the limit, while drawing has not moved for the limit, ends the
-render with exit status 1 and a message on the error output, and each stuck effect not struck yet
-by the 10 s wait is struck once, like a slow one, before it exits.
+thread that draws only that wait, and the effect is left out. A driver can still hold that thread
+itself, behind its own locks. So `reiwand-ctl scene render`, `scene bench` and
+`folder preview --layout` watch their builds from a thread of their own: a package shader still
+building at twice the limit, while drawing has not moved for the limit, ends the command with exit status 1 and `Error: the render
+stopped: a package shader was still building after 20 s and drawing had stopped; ...` on the error
+output, and each stuck effect not struck yet by the 10 s wait is struck once, like a slow one,
+before it exits. The daemon's render thread has a watch too: when it has been held for the limit
+while a package shader has been building for twice the limit, the daemon strikes that effect twice,
+so that it is left out with `the graphics card or the program stopped twice while it built or drew
+this effect`, and exits for the service manager to start it again; the wallpaper is held at most
+about 20 s instead of the 60 s after which the watch ends a render thread stuck anywhere else.

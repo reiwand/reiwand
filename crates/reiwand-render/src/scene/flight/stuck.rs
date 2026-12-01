@@ -6,6 +6,16 @@ pub(crate) fn stuck(now: Instant, limit: Duration) -> Vec<u64> {
     overdue(&f.building, f.moved, now, limit)
 }
 
+pub fn stuck_builds(older: Duration) -> Vec<u64> {
+    let Ok(f) = FLIGHT.try_lock() else { return Vec::new() };
+    let now = Instant::now();
+    f.building
+        .iter()
+        .filter(|(_, since)| now.saturating_duration_since(*since) > older)
+        .map(|(k, _)| *k)
+        .collect()
+}
+
 fn overdue(building: &[(u64, Instant)], moved: Option<Instant>, now: Instant, limit: Duration) -> Vec<u64> {
     let late = |since: Instant, by: Duration| now.saturating_duration_since(since) > by;
     if moved.is_some_and(|moved| !late(moved, limit)) {

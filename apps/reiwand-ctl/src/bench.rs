@@ -93,7 +93,9 @@ pub fn run(command: SceneCommand) -> Result<()> {
         r.force_tier(Some(serde_json::from_value(json!(t))?));
     }
     let runtime = Runtime::new(Arc::new(scene), values);
+    let watch = reiwand_render::cut_stuck_builds(1);
     let mut report = reiwand_render::scene_bench(&r, runtime, assets, &bench)?;
+    drop(watch);
     (report["path"], report["unit_ms"]) = (json!(path), json!(unit_ms));
     if json {
         println!("{report}");

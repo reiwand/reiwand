@@ -3,13 +3,47 @@ use std::sync::mpsc;
 
 const SHORT: Duration = Duration::from_millis(200);
 
-fn watched(beat: &Beat) -> mpsc::Receiver<(Duration, &'static str)> {
+type Heard = mpsc::Receiver<(Duration, &'static str, Vec<u64>)>;
+
+fn watching(beat: &Beat, limits: Limits, stuck: Vec<u64>) -> Heard {
     let (told, heard) = mpsc::channel();
-    watch(beat, SHORT, move |held, step| {
-        let _ = told.send((held, step));
+    let build = limits.build;
+    let builds = move |older: Duration| if older == build * 2 { stuck.clone() } else { Vec::new() };
+    watch(beat, limits, builds, move |held, step, builds| {
+        let _ = told.send((held, step, builds));
     })
     .unwrap();
     heard
+}
+
+fn watched(beat: &Beat) -> mpsc::Receiver<(Duration, &'static str)> {
+    let heard = watching(beat, Limits { all: SHORT, build: SHORT * 100 }, Vec::new());
+    let (told, plain) = mpsc::channel();
+    std::thread::spawn(move || {
+        for (held, step, _) in heard {
+            let _ = told.send((held, step));
+        }
+    });
+    plain
+}
+
+#[test]
+fn a_package_shader_build_holding_the_render_thread_is_reported_before_the_long_limit() {
+    let beat = Beat::new();
+    let heard = watching(&beat, Limits { all: SHORT * 100, build: SHORT }, vec![7]);
+    beat.busy();
+    beat.at(Step::Drawing);
+    let (held, step, builds) =
+        heard.recv_timeout(SHORT * 10).expect("the held render thread was not noticed");
+    assert!(held >= SHORT && held < SHORT * 100, "{held:?}");
+    assert_eq!((step, builds), ("drawing", vec![7]));
+    let idle = Beat::new();
+    let heard = watching(&idle, Limits { all: SHORT * 100, build: SHORT }, vec![7]);
+    std::thread::sleep(SHORT * 3);
+    assert!(
+        heard.try_recv().is_err(),
+        "a build in flight while the render thread waits for work is left to its wait"
+    );
 }
 
 #[test]

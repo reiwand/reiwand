@@ -54,22 +54,45 @@ pub(in crate::compositor) fn limit(gpu_timeout: Duration) -> Duration {
     (gpu_timeout * 4).max(LEAST)
 }
 
+pub(in crate::compositor) struct Limits {
+    pub(in crate::compositor) all: Duration,
+    pub(in crate::compositor) build: Duration,
+}
+
 pub(in crate::compositor) fn watch(
     beat: &Beat,
-    limit: Duration,
-    stuck: impl FnOnce(Duration, &'static str) + Send + 'static,
+    limits: Limits,
+    builds: impl Fn(Duration) -> Vec<u64> + Send + 'static,
+    stuck: impl FnOnce(Duration, &'static str, Vec<u64>) + Send + 'static,
 ) -> std::io::Result<()> {
     let watched = Arc::downgrade(&beat.0);
     let spawned = std::thread::Builder::new().name("reiwand-render-watch".into()).spawn(move || {
         loop {
-            std::thread::sleep(limit / LOOKS);
+            std::thread::sleep(limits.all.min(limits.build) / LOOKS);
             let Some(beat) = watched.upgrade().map(Beat) else { return };
-            if let Some((held, step)) = beat.stuck().filter(|(held, _)| *held >= limit) {
-                return stuck(held, step);
+            let Some((held, step)) = beat.stuck() else { continue };
+            let held_by = if held >= limits.build { builds(limits.build * 2) } else { Vec::new() };
+            if held >= limits.all || !held_by.is_empty() {
+                return stuck(held, step, held_by);
             }
         }
     });
     spawned.map(drop)
+}
+
+pub(in crate::compositor) fn stuck(held: Duration, step: &'static str, builds: Vec<u64>) {
+    let held = held.as_secs();
+    if builds.is_empty() {
+        crate::fatal(&format!("the render thread has been stuck in {step} for {held} s"))
+    }
+    for _ in 0..reiwand_scene::STRIKES {
+        if let Err(e) = reiwand_scene::strike(&builds) {
+            tracing::warn!("cannot remember the package shaders that held the render thread: {e}");
+        }
+    }
+    crate::fatal(&format!(
+        "the render thread has been held for {held} s by a package shader build that never ended; its effect is left out from now on"
+    ))
 }
 
 #[cfg(test)]

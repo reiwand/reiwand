@@ -66,7 +66,8 @@ pub use builders::{Watch, cut_stuck_builds, finish_builds, finish_gpu, stop_buil
 pub use clock::{Stamping, set_gpu_budget};
 pub use flight::drawn_effects;
 pub(crate) use flight::hanging;
-pub use packages::{MAX_SCENE_BUILD, set_build_timeout};
+pub use flight::stuck_builds;
+pub use packages::{MAX_SCENE_BUILD, build_timeout, set_build_timeout};
 pub(crate) use pipes::Pipes;
 use pipes::{Mode, Shader};
 use pool::Tex;

@@ -7,6 +7,7 @@ use std::collections::VecDeque;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 pub(crate) use stuck::stuck;
+pub use stuck::stuck_builds;
 
 const STALE: Duration = Duration::from_secs(20);
 
