@@ -5,7 +5,7 @@ use crate::Renderer;
 impl Renderer {
     pub(crate) fn skin_pass(&self, encoder: &mut wgpu::CommandEncoder, skin: &Skin, group: &wgpu::BindGroup) {
         let color = wgpu::RenderPassColorAttachment {
-            view: &skin.image.view,
+            view: if skin.looks >= 2 { &skin.raw.view } else { &skin.image.view },
             depth_slice: None,
             resolve_target: None,
             ops: wgpu::Operations {
@@ -20,6 +20,7 @@ impl Renderer {
             ..Default::default()
         });
         let skinner = self.skinner();
+        let pipes = if skin.looks >= 2 { &skinner.raws } else { &skinner.pipes };
         pass.set_bind_group(0, group, &[]);
         pass.set_vertex_buffer(0, skin.vertices.slice(..));
         pass.set_index_buffer(skin.indices.slice(..), wgpu::IndexFormat::Uint32);
@@ -27,7 +28,7 @@ impl Renderer {
         for c in &skin.calls {
             if set != Some(c.pipe) {
                 set = Some(c.pipe);
-                pass.set_pipeline(&skinner.pipes[c.pipe]);
+                pass.set_pipeline(&pipes[c.pipe]);
             }
             pass.set_stencil_reference(c.stencil);
             pass.draw_indexed(c.first..c.first + c.count, 0, c.order..c.order + 1);

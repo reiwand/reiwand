@@ -57,7 +57,7 @@ fn tap(t: texture_2d<f32>, uv: vec2<f32>) -> vec4<f32> {
 fn shade(c: vec4<f32>) -> vec4<f32> {
     let looks = u32(pieces.mode.y + 0.5);
     let shown = select(to_stored(c.rgb), c.rgb, looks == 3u);
-    return select(vec4<f32>(c.rgb * c.a, c.a), vec4<f32>(to_linear(shown * c.a), c.a), looks >= 2u);
+    return select(vec4<f32>(c.rgb * c.a, c.a), vec4<f32>(shown * c.a, c.a), looks >= 2u);
 }
 
 @vertex

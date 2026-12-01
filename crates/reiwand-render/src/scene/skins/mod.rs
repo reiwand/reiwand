@@ -32,6 +32,7 @@ pub(crate) const PIECES: usize = 3 + 384;
 pub(crate) struct Skinner {
     pub(crate) layout: wgpu::BindGroupLayout,
     pub(crate) pipes: [wgpu::RenderPipeline; 10],
+    pub(crate) raws: [wgpu::RenderPipeline; 10],
     pub(crate) wave: wgpu::BindGroupLayout,
     pub(crate) waves: [wgpu::RenderPipeline; wave::WAVE - 1],
 }
@@ -69,8 +70,8 @@ fn layout(device: &wgpu::Device, more: u32) -> wgpu::BindGroupLayout {
 fn pipeline(
     device: &wgpu::Device,
     layout: &wgpu::BindGroupLayout,
-    k: usize,
-    n: usize,
+    (k, n): (usize, usize),
+    format: Format,
 ) -> wgpu::RenderPipeline {
     let (clipped, deep, cull, edge) = (k % 2 == 1, k >= 2, matches!(k, 4 | 5 | 8 | 9), k >= 6);
     let entry = if n > 1 {
@@ -126,7 +127,7 @@ fn pipeline(
             module: &shader,
             entry_point: Some(entry),
             compilation_options: Default::default(),
-            targets: &vec![Some(wgpu::ColorTargetState { blend, ..FORMAT.into() }); n],
+            targets: &vec![Some(wgpu::ColorTargetState { blend, ..format.into() }); n],
         }),
         primitive: wgpu::PrimitiveState { cull_mode: cull.then_some(wgpu::Face::Back), ..Default::default() },
         depth_stencil,
@@ -138,7 +139,8 @@ fn pipeline(
 
 pub(crate) fn skinner(device: &wgpu::Device) -> Skinner {
     let (layout, wave) = (layout(device, 0), layout(device, wave::WAVE as u32 - 1));
-    let pipes = std::array::from_fn(|k| pipeline(device, &layout, k, 1));
-    let waves = std::array::from_fn(|n| pipeline(device, &wave, 0, n + 2));
-    Skinner { layout, pipes, wave, waves }
+    let pipes = std::array::from_fn(|k| pipeline(device, &layout, (k, 1), FORMAT));
+    let raws = std::array::from_fn(|k| pipeline(device, &layout, (k, 1), RAW));
+    let waves = std::array::from_fn(|n| pipeline(device, &wave, (0, n + 2), FORMAT));
+    Skinner { layout, pipes, raws, wave, waves }
 }
