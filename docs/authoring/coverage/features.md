@@ -217,6 +217,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `Layer:mesh.ik` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Layer:mesh.parts` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Layer:mesh.physics` | [mesh-with-bones](../examples/mesh-with-bones) |
+| `Layer:mesh.posing` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Layer:mesh.rules` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Layer:mesh.shapes` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Layer:mesh.size` | [mesh-with-bones](../examples/mesh-with-bones) |

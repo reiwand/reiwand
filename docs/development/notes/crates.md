@@ -335,6 +335,10 @@
 
 - `struct Halves;`: A video one second long: red in its first half, blue in its second.
 
+### `crates/reiwand-render/tests/skins/grid.rs`
+
+- `assert!(line[lit[0]].abs_diff(227) <= 1, "{line:?}");`: The pixel centre lies 0.109 texel from the centre of the column: 255 * (1 - 0.109) in stored values.
+
 ### `crates/reiwand-render/tests/swarms/anchors.rs`
 
 - `fn dash(anchor: Option<&str>) -> Value {`: One white square of side 6 moving right at 30 px/s; a stretch of 1 s adds 30 px of trail.

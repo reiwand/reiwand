@@ -2,7 +2,9 @@ use reiwand_scene::VERTEX_FLOATS;
 use wgpu::TextureFormat as Format;
 
 mod atlas;
+mod calls;
 mod cast;
+mod grid;
 mod make;
 mod mipped;
 #[cfg(test)]
@@ -16,12 +18,13 @@ mod wave;
 #[cfg(test)]
 mod waved;
 
+pub(crate) use grid::{Grid, Place};
 pub(crate) use make::Skin;
 
 pub(crate) const FORMAT: Format = Format::Rgba8UnormSrgb;
 pub(crate) const DEPTH: Format = Format::Depth24PlusStencil8;
 pub(crate) const BONES: usize = 768;
-pub(crate) const PIECES: usize = 2 + 384;
+pub(crate) const PIECES: usize = 3 + 384;
 
 pub(crate) struct Skinner {
     pub(crate) layout: wgpu::BindGroupLayout,
@@ -46,7 +49,7 @@ fn layout(device: &wgpu::Device, more: u32) -> wgpu::BindGroupLayout {
     let sampler = wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering);
     let entries: Vec<_> = [
         entry(0, vertex, uniform),
-        entry(1, vertex, uniform),
+        entry(1, vertex | fragment, uniform),
         entry(2, vertex, texture(false)),
         entry(3, fragment, texture(true)),
         entry(4, fragment, sampler),

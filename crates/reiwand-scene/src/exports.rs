@@ -44,7 +44,7 @@ pub use crate::extrude::Relief;
 pub use crate::eye::{Eye, IDENTITY4, Mat4, apply4, mul4, placement, unit3, widen};
 pub use crate::figure::{
     Attach, Coverage, Cull, Follows, MATERIALS, MAX_FIGURES, MAX_SHADOWS, Material, MeshDepth, MeshLayer,
-    MeshPart, ModelLayer, Space,
+    MeshPart, ModelLayer, Posing, Space,
 };
 pub use crate::film::{film_file, film_seconds};
 pub use crate::finish_maps::{LINEAR_SLOTS as LINEAR_MAP_SLOTS, MaterialMaps};

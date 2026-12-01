@@ -25,7 +25,7 @@ impl Renderer {
     ) -> Result<(), RenderError> {
         let reach = scale[0].abs().max(scale[3].abs());
         view.pool.profile = super::super::profile::Profile::begin(&self.device, view.timed);
-        self.skins(view, (runtime, frame), videos, reach)?;
+        self.skins(view, (runtime, frame), videos, reiwand_scene::Affine(scale))?;
         self.solid_stages(view, (&runtime.scene, frame), reach)
     }
 

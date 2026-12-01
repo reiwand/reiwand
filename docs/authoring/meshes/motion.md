@@ -9,7 +9,7 @@ A clip is a named stretch of animation. It can come from the file or carry keys 
 ```json
     {
       "blend_space": "canvas", "id": "figure", "type": "mesh", "mesh": "doll", "texture": "sky",
-      "size": [100, 100],
+      "size": [100, 100], "posing": "pixels",
       "transform": { "scale": [8, 8], "origin": "anchor", "rotation": 0.0, "skew": [0.0, 0.0] },
       "clips": [
         {

@@ -18,7 +18,11 @@ impl<'a> Painter<'a, '_, '_> {
                 Some((size, [-rx, -ry, 1.0 + rx, 1.0 + ry]))
             }
             Content::Mesh { layer, size, .. } => {
-                let [mx, my] = self.skins.get(*layer).map_or([0.0; 2], |s| margins(*size, s.extent));
+                let skin = self.skins.get(*layer);
+                if let Some(g) = skin.and_then(|s| s.placed) {
+                    return Some((*size, self.pinned(i, *size, g.rect)));
+                }
+                let [mx, my] = skin.map_or([0.0; 2], |s| margins(*size, s.extent));
                 Some((*size, [-mx, -my, 1.0 + mx, 1.0 + my]))
             }
             Content::Solid { size, .. } | Content::Model { size, .. } => Some((*size, unit)),
@@ -32,6 +36,18 @@ impl<'a> Painter<'a, '_, '_> {
             }
             _ => None,
         }
+    }
+
+    pub(crate) fn pinned_uv(&self, i: usize) -> Option<[f32; 4]> {
+        let [x0, y0, x1, y1] = self.geometry(i)?.1;
+        Some([-x0 / (x1 - x0), -y0 / (y1 - y0), 1.0 / (x1 - x0), 1.0 / (y1 - y0)])
+    }
+
+    fn pinned(&self, i: usize, size: [f32; 2], [x, y, w, h]: [i32; 4]) -> [f32; 4] {
+        let back = self.local(i, size).inverse();
+        let [x0, y0] = back.apply([x as f32, y as f32]);
+        let [x1, y1] = back.apply([(x + w) as f32, (y + h) as f32]);
+        [x0, y0, x1, y1]
     }
 
     pub(crate) fn lettered(&self, i: usize) -> Option<([f32; 2], [f32; 2])> {

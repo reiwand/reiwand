@@ -27,8 +27,16 @@ pub struct MeshLayer {
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub depth: Option<MeshDepth>,
+    pub posing: Posing,
     #[serde(flatten)]
     pub rig: Rig,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Posing {
+    Intermediate,
+    Pixels,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema)]

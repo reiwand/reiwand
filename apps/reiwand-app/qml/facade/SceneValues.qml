@@ -61,6 +61,7 @@ QtObject {
             "hold": App.tr("Hold"),
             "init": App.tr("Started"),
             "inside": App.tr("Over the screen"),
+            "intermediate": App.tr("Intermediate picture"),
             "inverse_square": App.tr("Inverse square"),
             "largest": App.tr("Largest on top"),
             "layer": App.tr("Like its layer"),

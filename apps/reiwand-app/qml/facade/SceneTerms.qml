@@ -158,6 +158,7 @@ QtObject {
             "over.box": App.tr("The layer box"),
             "over.sheet": App.tr("The mesh sheet"),
             "overscan": App.tr("Overscan"),
-            "period": App.tr("Period")
+            "period": App.tr("Period"),
+            "posing": App.tr("Posed on")
         })
 }

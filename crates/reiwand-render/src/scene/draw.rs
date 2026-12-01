@@ -79,8 +79,11 @@ impl Painter<'_, '_, '_> {
                     self.sheet(i, layer, texture.as_deref());
                 }
                 let room = margins(size, skin.extent);
-                item.size[2] = 0.0;
-                (item.color, item.shape) = (toned(d.tint, d.brightness, srgb, opacity), [1.0, 0.0, 1.0, 1.0]);
+                let toned = toned(d.tint, d.brightness, srgb, opacity);
+                (item.size[2], item.color, item.shape) = (0.0, toned, [1.0, 0.0, 1.0, 1.0]);
+                if let Some(uv) = skin.placed.and_then(|_| self.pinned_uv(i)) {
+                    return Some(("fs_texture", Item { uv, ..item }, self.ext(&skin.image)));
+                }
                 if room == [0.0; 2] {
                     return Some(("fs_picture", item, self.ext(&skin.image)));
                 }

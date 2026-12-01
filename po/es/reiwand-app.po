@@ -14131,6 +14131,10 @@ msgstr "Instante"
 msgid "Period"
 msgstr "Período"
 
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Posed on"
+msgstr "Se posa sobre"
+
 #: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
 msgid "gives its particles births written in the scene"
 msgstr "da a sus partículas nacimientos escritos en la escena"
@@ -23705,6 +23709,10 @@ msgstr "Contando y hacia arriba, en espejo"
 #: apps/reiwand-app/qml/SceneSwarmNoise.qml
 msgid "Upwards reads the noise as a program that counts y upwards does: the swirls come out mirrored top to bottom, while the particles keep their way"
 msgstr "Hacia arriba lee el ruido como un programa que cuenta y hacia arriba: los remolinos salen en espejo de arriba abajo, y las partículas mantienen su sentido"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "Intermediate picture"
+msgstr "Imagen intermedia"
 
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "Mesh sheet"

@@ -9,6 +9,7 @@ mod outside;
 mod parts;
 mod pins;
 mod points;
+mod posing;
 mod refs;
 mod revisions;
 mod rules;

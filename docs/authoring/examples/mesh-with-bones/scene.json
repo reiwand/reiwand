@@ -203,6 +203,7 @@
           "wind": 0.0
         }
       ],
+      "posing": "pixels",
       "rules": [
         {
           "bone": "neck",

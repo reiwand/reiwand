@@ -27,7 +27,7 @@ and is the way to see which names you have to work with.
 ```json
     {
       "blend_space": "canvas", "id": "figure", "type": "mesh", "mesh": "doll", "texture": "sky",
-      "size": [100, 100],
+      "size": [100, 100], "posing": "pixels",
       "transform": { "scale": [8, 8], "origin": "anchor", "rotation": 0.0, "skew": [0.0, 0.0] },
       "clips": [
         {
@@ -110,6 +110,19 @@ whose weights add up to 1 (with a margin of 0.02).
 The engine draws the mesh once and only draws it again when the pose, the blend shapes, the order
 of the parts or a texture video change. A still skeleton asks for no frames. At the lowest quality
 level, a moving skeleton asks for at most 30 frames per second.
+
+### Where the mesh is posed
+
+`posing` says where the posed mesh is drawn, and it is always written. `"intermediate"` poses the
+mesh into a picture and the stage draws that picture, resampled, onto the screen. `"pixels"` poses
+the mesh straight onto the pixel grid of the screen: a layer drawn upright (no rotation, skew or
+mirror) at full quality is posed into exactly the pixels it touches, so each screen pixel takes
+one bilinear sample of the texture, and a column one texel wide of a picture shown smaller than its
+size stays one pixel wide instead of spreading over its neighbours. A picture without levels, crop or repeat is filtered on the numbers stored in the file, not in linear light, so a thin white line keeps the brightness it has in the file. Use it for detail that has to
+stay sharp, such as thin lines. A layer that is turned, skewed, mirrored, at reduced quality or
+larger than the largest texture is drawn as `"intermediate"` whatever `posing` says. In the editor
+it is the `Posed on` field of the mesh section; from the terminal,
+`reiwand-ctl scene act MY-FOLDER set '{"pointer":"/scene/layers/0/posing","value":"pixels"}'`.
 
 ### File limits
 

@@ -70,7 +70,7 @@ impl Renderer {
         let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
             label: Some("reiwand-render skins"),
             color_attachments: &colors[..count],
-            depth_stencil_attachment: Some(super::cast::cleared(&skin.depth)),
+            depth_stencil_attachment: Some(super::calls::cleared(&skin.depth)),
             ..Default::default()
         });
         if let Some((_, group)) = &skin.merged {

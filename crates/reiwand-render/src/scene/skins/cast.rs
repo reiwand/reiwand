@@ -1,9 +1,10 @@
 use super::super::SceneView;
-use super::size::{expanded, extent, sized};
-use super::{PIECES, Skin};
+use super::calls::{calls, cleared};
+use super::size::{expanded, extent, margins, sized};
+use super::{PIECES, Place, Skin};
 use crate::texture::GpuImage;
 use crate::{RenderError, Renderer};
-use reiwand_scene::{Content, Frame, Posed, Relief, Rigged, Runtime, Within, Wrapping};
+use reiwand_scene::{Affine, Content, Frame, Posed, Posing, Relief, Rigged, Runtime, Within, Wrapping};
 
 const DEEP: f32 = 1.0 / 131_072.0;
 
@@ -13,11 +14,12 @@ impl Renderer {
         view: &mut SceneView,
         (runtime, frame): (&Runtime, &Frame<'_>),
         videos: &[(&str, &GpuImage)],
-        scale: f32,
+        screen: Affine,
     ) -> Result<(), RenderError> {
+        let scale = screen.0[0].abs().max(screen.0[3].abs());
         let mut wave = super::wave::Wave::default();
         for d in &frame.draws {
-            let Content::Mesh { layer, size, pose, texture, relief } = &d.content else { continue };
+            let Content::Mesh { layer, size, pose, texture, relief, posing } = &d.content else { continue };
             let Some(p) = runtime.puppet(layer) else { continue };
             let edge = self.max_edge();
             let atlased = texture.is_none() && (p.rig.pictures.len() > 1 || super::atlas::repeated(&p.rig));
@@ -27,6 +29,9 @@ impl Renderer {
                 view.skins.insert(layer.to_string(), made);
             }
             let skin = view.skins.get_mut(*layer).expect("made above");
+            let (room, unit) = (margins(*size, skin.extent), *size);
+            let place = Place { screen, world: d.world, origin: d.origin, size: unit, room };
+            let grid = (*posing == Posing::Pixels).then(|| place.grid(frame.quality, edge)).flatten();
             let big = expanded(*size, skin.extent);
             let size = &big;
             let named = texture.as_deref();
@@ -36,7 +41,10 @@ impl Renderer {
                 .or_else(|| named.and_then(|t| view.images.get(t)).map(|i| i.0.size()));
             let pixels = sized_as.or(skin.own.as_ref().map(GpuImage::size)).unwrap_or((1, 1));
             let k = scale * super::size::grown(d.world, *size, scale, pixels);
-            let fits = sized(*size, k, frame.quality, edge);
+            let fits = grid.map_or_else(
+                || sized(*size, k, frame.quality, edge),
+                |g| (g.rect[2] as u32, g.rect[3] as u32),
+            );
             if video.is_none() {
                 self.mip_skin((&mut view.images, &view.sources, &view.samplings), skin, named, fits);
             }
@@ -46,6 +54,12 @@ impl Renderer {
             let picture = found.map_or((white.id, white.view.clone()), |p| (p.id, p.view.clone()));
             let padded = found.filter(|p| p.crop != [1.0; 2]).cloned();
             let wrap = named.and_then(|t| view.samplings.get(t)).map_or(Wrapping::Clamp, |s| s.wrap);
+            let stored = grid.is_some() && !atlased && video.is_none() && wrap == Wrapping::Clamp;
+            let stored =
+                stored && found.is_some_and(|p| p.crop == [1.0; 2] && p.texture.mip_level_count() == 1);
+            if (skin.placed, skin.stored) != (grid, stored) {
+                (skin.placed, skin.stored, skin.generation) = (grid, stored, u64::MAX);
+            }
             if skin.image.size() != fits {
                 (skin.image, skin.depth) = self.skin_targets(fits);
                 skin.generation = u64::MAX;
@@ -72,8 +86,9 @@ impl Renderer {
             self.bind_skin(skin, (picture.0, &picture.1, padded.as_ref()), wrap);
             (skin.generation, skin.relief) = (*pose, *relief);
             let clips = p.posed().draws.iter().any(|d| d.clip.is_some());
-            let plain =
-                relief.is_none() && video.is_none() && padded.is_none() && !clips && wrap == Wrapping::Clamp;
+            let plain = relief.is_none()
+                && (video.is_none() && padded.is_none() && !clips && wrap == Wrapping::Clamp)
+                && grid.is_none();
             if plain && wave.joins(p, *size, fits) {
                 wave.add(layer, picture);
                 continue;
@@ -110,9 +125,11 @@ impl Renderer {
     ) {
         self.queue.write_buffer(&skin.bones, 0, bytemuck::cast_slice(&posed.palette));
         skin.scratch.clear();
-        skin.scratch.push([w, h, if relief.is_some() { DEEP } else { 0.0 }, 0.0]);
+        let ([w, h], [sx, sy]) = skin.placed.map_or(([w, h], [0.0; 2]), |g| (g.cover, g.shift));
+        skin.scratch.push([w, h, if relief.is_some() { DEEP } else { 0.0 }, sy]);
         let [x, y, z] = relief.map_or([0.0; 3], |r| r.lift);
-        skin.scratch.push([x, y, z, 0.0]);
+        skin.scratch.push([x, y, z, sx]);
+        skin.scratch.push([f32::from(u8::from(skin.stored)), 0.0, 0.0, 0.0]);
         for (piece, slots) in rig.pieces.iter().zip(&posed.morphs) {
             skin.scratch.push([piece.base as f32, 0.0, 0.0, 0.0]);
             let pairs = slots.chunks(2).map(|p| [p[0].0 as f32, p[0].1, p[1].0 as f32, p[1].1]);
@@ -169,29 +186,4 @@ impl Renderer {
             pass.draw_indexed(c.first..c.first + c.count, 0, c.order..c.order + 1);
         }
     }
-}
-
-pub(super) fn calls((rig, posed): (&Rigged, &Posed), relief: Option<Relief>) -> Vec<super::make::Call> {
-    let deep = relief.map_or(0, |r| 2 + 2 * usize::from(r.cull));
-    let mut out = Vec::new();
-    for round in if deep > 0 { [0, 4].as_slice() } else { &[0] } {
-        for (order, d) in (0u32..).zip(&posed.draws) {
-            let Some(piece) = rig.pieces.get(d.piece as usize) else { continue };
-            out.push(super::make::Call {
-                pipe: usize::from(d.clip.is_some()) + deep + round,
-                stencil: u32::from(d.clip.unwrap_or(d.part)) % 255 + 1,
-                first: piece.first,
-                count: piece.count,
-                order,
-            });
-        }
-    }
-    out
-}
-
-pub(super) fn cleared(view: &wgpu::TextureView) -> wgpu::RenderPassDepthStencilAttachment<'_> {
-    let store = wgpu::StoreOp::Discard;
-    let depth_ops = Some(wgpu::Operations { load: wgpu::LoadOp::Clear(1.0), store });
-    let stencil_ops = Some(wgpu::Operations { load: wgpu::LoadOp::Clear(0), store });
-    wgpu::RenderPassDepthStencilAttachment { view, depth_ops, stencil_ops }
 }

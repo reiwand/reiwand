@@ -283,6 +283,7 @@ Playback.start
 Pool.size
 Pool.texture
 PoolKind=mesh
+Posing=intermediate
 Property.icon
 Property.quality.q2
 Property.quality.q3

@@ -1,3 +1,4 @@
+mod grid;
 mod halos;
 mod kit;
 mod leveled;

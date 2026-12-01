@@ -23,6 +23,8 @@ pub(crate) struct Skin {
     pub(crate) scratch: Vec<[f32; 4]>,
     pub(crate) calls: Vec<Call>,
     pub(crate) sheeted: bool,
+    pub(crate) placed: Option<super::Grid>,
+    pub(crate) stored: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -118,6 +120,8 @@ impl Renderer {
                 scratch: Vec::with_capacity(PIECES),
                 calls: Vec::new(),
                 sheeted: false,
+                placed: None,
+                stored: false,
             }
         })
     }

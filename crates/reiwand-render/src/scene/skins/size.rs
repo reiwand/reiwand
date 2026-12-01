@@ -24,6 +24,10 @@ pub(crate) fn expanded(size: [f32; 2], extent: [f32; 2]) -> [f32; 2] {
     [size[0] * (1.0 + 2.0 * mx), size[1] * (1.0 + 2.0 * my)]
 }
 
+pub(super) fn shrunk(quality: Quality) -> bool {
+    shrink(quality) < 1.0
+}
+
 fn shrink(quality: Quality) -> f32 {
     match quality {
         Quality::Q0 => 0.5,

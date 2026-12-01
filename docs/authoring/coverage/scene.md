@@ -250,6 +250,7 @@
 | `Playback.end:end` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Playback.own_clock` | [video](../examples/video) |
 | `Playback.rate` | [video](../examples/video) |
+| `Posing=pixels` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Ramp=linear` | [particles](../examples/particles) |
 | `Reach:Value` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Reduce=max` | [values](../examples/values) |

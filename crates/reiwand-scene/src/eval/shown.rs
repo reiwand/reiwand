@@ -97,6 +97,7 @@ pub(crate) fn content<'a>(
                 pose,
                 texture,
                 relief: None,
+                posing: m.posing,
             }
         }
         Kind::Model(m) => {

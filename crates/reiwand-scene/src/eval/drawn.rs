@@ -56,6 +56,7 @@ pub enum Content<'a> {
         pose: u64,
         texture: Option<Cow<'a, str>>,
         relief: Option<crate::Relief>,
+        posing: crate::Posing,
     },
     Model {
         layer: &'a str,
