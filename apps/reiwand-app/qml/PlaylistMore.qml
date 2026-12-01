@@ -23,7 +23,7 @@ QQC2.ScrollView {
     }
 
     function enter() {
-        rows.children[0].forceActiveFocus(Qt.TabFocusReason);
+        Array.from(rows.children).find(row => row.visible && row.kind !== undefined)?.forceActiveFocus(Qt.TabFocusReason);
     }
 
     onVisibleChanged: visible && Qt.callLater(() => more && more.enter())
@@ -74,8 +74,12 @@ QQC2.ScrollView {
         ListRow {
             text: App.tr("Remove the list")
             note: App.tr("You can undo it right after")
-            kind: "page"
-            onOpened: more.page.remove(more.playlist)
+            words: [{
+                    "text": App.tr("Remove"),
+                    "icon": "trash",
+                    "tone": "coral"
+                }]
+            onWorded: more.page.remove(more.playlist)
         }
     }
 

@@ -28,7 +28,7 @@ Row {
                 anchors.verticalCenter: parent.verticalCenter
                 name: word.modelData.icon ?? ""
                 sourceSize: Qt.size(Look.icon, Look.icon)
-                color: wordList.lit ? Look.night : Look.frost
+                color: Tone.of(word.modelData.tone ?? "", wordList.lit, wordList.lit ? Look.night : Look.frost)
             }
 
             Text {
@@ -38,7 +38,7 @@ Row {
                 font.pixelSize: Look.tValue
                 font.weight: Font.Bold
                 font.underline: word.on
-                color: wordList.lit ? Look.night : Look.frost
+                color: Tone.of(word.modelData.tone ?? "", wordList.lit, wordList.lit ? Look.night : Look.frost)
             }
 
             TapHandler {
