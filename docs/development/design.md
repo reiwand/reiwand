@@ -287,6 +287,10 @@ its rows are chosen as covers are: Ctrl+click or Space, Shift for a range, Ctrl+
 chosen row has the round check badge before its thumbnail and a High night ground, and the
 `Selection` line above it ("N chosen" and what can be done with them) takes its `head`.
 
+A value that cannot change anything is not shown. The owner decided (1 December 2026) that a list
+of one source shows no weight: no "Weight 1 · 100 %" and no arrows, and Left and Right do nothing
+on that row; the weight comes back when the list has two sources or more.
+
 Phone: `Setting`, `Group`, `Fold`, `Flip` and `Seam` in `Rows.kt`. Server `.rows > .row` with
 `.row-name`, `.row-value`, `.row-action`: the name, the state in words (`.status`), a detail after
 a "·", and the button that fixes it beside it. `.row.lit` or `:focus-within` lights it and every

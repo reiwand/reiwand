@@ -16,14 +16,10 @@ FocusScope {
     readonly property bool lit: activeFocus
     readonly property color ink: lit ? Look.night : Look.frost
     readonly property color soft: lit ? Look.night : Look.mist
-    readonly property string weighed: App.tr("Weight %1 · %2 %", source.weight, sources.share(source))
+    readonly property bool weighable: sources.list.length > 1
+    readonly property string weighed: weighable ? App.tr("Weight %1 · %2 %", source.weight, sources.share(source)) : ""
     readonly property alias more: more
-    readonly property var icons: ({
-            "provider": "globe",
-            "library": "books",
-            "folder": "folder-simple",
-            "hand": "images"
-        })
+    readonly property var icons: ({"provider": "globe", "library": "books", "folder": "folder-simple", "hand": "images"})
 
     function shift(by, modifiers) {
         const to = index + by;
@@ -37,14 +33,14 @@ FocusScope {
     activeFocusOnTab: true
     Keys.onUpPressed: event => shift(-1, event.modifiers)
     Keys.onDownPressed: event => shift(1, event.modifiers)
-    Keys.onLeftPressed: sources.weigh(index, -1)
-    Keys.onRightPressed: sources.weigh(index, 1)
+    Keys.onLeftPressed: weighable && sources.weigh(index, -1)
+    Keys.onRightPressed: weighable && sources.weigh(index, 1)
     Keys.onReturnPressed: sources.actions.ask(index, more)
     Keys.onEnterPressed: sources.actions.ask(index, more)
     Keys.onMenuPressed: sources.actions.ask(index, more)
     Keys.onDeletePressed: sources.list.length > 1 && sources.drop(index, more)
     Accessible.role: Accessible.ListItem
-    Accessible.name: [sources.name(source), sources.detail(source), weighed].join(", ")
+    Accessible.name: [sources.name(source), sources.detail(source), weighed].filter(part => part !== "").join(", ")
     Accessible.description: source.kind === "folder" ? source.value : ""
 
     component Caret: IconImage {
@@ -139,6 +135,7 @@ FocusScope {
         }
 
         RowLayout {
+            visible: row.weighable
             spacing: Look.valueGap
 
             Caret {
