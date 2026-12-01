@@ -10,8 +10,11 @@ pub fn kind(doc: &Value, list: &str) -> Option<String> {
 }
 
 pub fn sample_in(doc: &Value, list: &str, keys: &[Value], t: f64) -> Option<Value> {
-    let kind = kind(doc, list);
-    reiwand_scene::sample_json_as(keys, t, kind.as_deref()).or_else(|| crate::keys::sample(keys, t))
+    sample_as(kind(doc, list).as_deref(), keys, t)
+}
+
+pub fn sample_as(kind: Option<&str>, keys: &[Value], t: f64) -> Option<Value> {
+    reiwand_scene::sample_json_as(keys, t, kind).or_else(|| crate::keys::sample(keys, t))
 }
 
 pub fn shown(doc: &Value, pointer: &str, value: &Value, t: f64) -> Value {

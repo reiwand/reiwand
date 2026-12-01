@@ -1,7 +1,7 @@
 use super::hands;
 use super::parts::{names, parts};
 use crate::keys::time_of;
-use crate::kinded::sample_in;
+use crate::kinded::{kind, sample_as};
 use serde_json::{Value, json};
 
 fn handle(keys: &[Value], i: usize, name: &str) -> Value {
@@ -62,8 +62,10 @@ pub fn curves(doc: &Value, q: &Value) -> Value {
         })
         .collect();
     let at = |i: usize| from + (to - from) * i as f64 / (samples - 1) as f64;
-    let sampled: Vec<(f64, Option<Vec<f64>>)> =
-        (0..samples).map(|i| (at(i), sample_in(doc, &list, &keys, at(i)).as_ref().and_then(parts))).collect();
+    let kind = kind(doc, &list);
+    let sampled: Vec<(f64, Option<Vec<f64>>)> = (0..samples)
+        .map(|i| (at(i), sample_as(kind.as_deref(), &keys, at(i)).as_ref().and_then(parts)))
+        .collect();
     let tracks: Vec<Value> = named
         .iter()
         .enumerate()
@@ -78,7 +80,6 @@ pub fn curves(doc: &Value, q: &Value) -> Value {
     let picked: Vec<f64> = q["picked"].as_array().into_iter().flatten().filter_map(Value::as_f64).collect();
     let bounds = super::bounds::bounds(&rows, &tracks, &picked);
     let unit = crate::schema::at(doc, pointer).and_then(|s| s["x-unit"].as_str().map(String::from));
-    let kind = crate::kinded::kind(doc, &list);
     json!({ "pointer": pointer, "list": list, "offset": offset, "range": [from, to], "keys": rows, "tracks": tracks,
         "kind": kind, "unit": unit.unwrap_or_default(), "bounds": bounds })
 }

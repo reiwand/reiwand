@@ -179,3 +179,16 @@ fn the_curves_query_frames_all_keys_and_the_picked_ones() {
     let none = reiwand_editor::graph::curves(&p.doc, &json!({"pointer": PLACE}));
     assert_eq!(none["bounds"]["picked"], json!(null));
 }
+
+#[test]
+fn the_curves_of_a_wide_graph_are_sampled_without_walking_the_schema_at_each_sample() {
+    let root = tempfile::tempdir().unwrap();
+    let mut p = project(&root);
+    keyed(&mut p, PLACE, &[(0.0, json!([0, 0])), (1.0, json!([10, 20])), (2.0, json!([30, 40]))]);
+    let started = std::time::Instant::now();
+    let curves = reiwand_editor::graph::curves(&p.doc, &json!({"pointer": PLACE, "samples": 512}));
+    let took = started.elapsed();
+    assert_eq!(curves["tracks"][0]["points"].as_array().map(Vec::len), Some(512));
+    assert_eq!(curves["tracks"][1]["points"][511], json!([2.0, 40.0]));
+    assert!(took.as_millis() < 300, "512 samples took {took:?}");
+}
