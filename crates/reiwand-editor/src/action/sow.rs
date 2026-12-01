@@ -88,6 +88,8 @@ pub enum SowEdit {
         cycles: Option<u32>,
         #[serde(default)]
         order: Option<String>,
+        #[serde(default)]
+        blend: Option<String>,
     },
     Emit {
         system: String,

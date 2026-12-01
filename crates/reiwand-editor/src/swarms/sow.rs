@@ -164,10 +164,8 @@ pub(super) fn edit(doc: &Value, e: &S) -> Result<Vec<Op>> {
             })?
         }
         S::Scope { system: s, layer, own } => super::scopes::switch(doc, &system(doc, s)?, layer, *own)?,
-        S::Render { system: s, layer, stretch, frames, fps, mix, brightness, cycles, order } => {
-            if let Some(o) = order.as_deref().filter(|o| *o != "none") {
-                parsed::<reiwand_scene::Stack>(&json!(o), "order")?;
-            }
+        S::Render { system: s, layer, stretch, frames, fps, mix, brightness, cycles, order, blend } => {
+            super::streaks::words(order.as_deref(), blend.as_deref())?;
             super::streaks::checked(stretch.as_ref())?;
             if let Some(look) = stretch.as_ref().filter(|v| v.is_object()) {
                 crate::completing::require(doc, &format!("{}/render/stretch", system(doc, s)?), look)?;
@@ -184,6 +182,7 @@ pub(super) fn edit(doc: &Value, e: &S) -> Result<Vec<Op>> {
                     brightness.iter().for_each(|b| keep(r, "brightness", Some(json!(b))));
                     cycles.iter().for_each(|c| keep(r, "cycles", (*c > 0).then(|| json!(c))));
                     order.iter().for_each(|o| keep(r, "order", (o != "none").then(|| json!(o))));
+                    blend.iter().for_each(|b| keep(r, "blend", Some(json!(b))));
                 })
             })?
         }

@@ -77,3 +77,10 @@ pub(super) fn checked(stretch: Option<&Value>) -> Result<()> {
         .filter(|s| s.as_str() != Some("none"))
         .map_or(Ok(()), |s| parsed::<reiwand_scene::Stretch>(s, "stretch"))
 }
+
+pub(super) fn words(order: Option<&str>, blend: Option<&str>) -> Result<()> {
+    if let Some(o) = order.filter(|o| *o != "none") {
+        parsed::<reiwand_scene::Stack>(&json!(o), "order")?;
+    }
+    blend.map_or(Ok(()), |b| parsed::<reiwand_scene::SystemBlend>(&json!(b), "blend"))
+}

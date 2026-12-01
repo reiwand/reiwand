@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 use std::sync::OnceLock;
 use tempfile::TempDir;
 
+mod blends;
 mod edits;
 mod emits;
 mod emitters;
