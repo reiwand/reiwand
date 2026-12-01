@@ -25,6 +25,7 @@ fn item(at: usize) -> Value {
         "revoked": null,
         "removable": false,
         "imported": false,
+        "unread": false,
         "sound_muted": null,
         "sound_volume": null,
         "thumb": null,

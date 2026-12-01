@@ -83,6 +83,7 @@ model! {
         pub revoked: Option<Reason>,
         pub removable: bool,
         pub imported: bool,
+        pub unread: bool,
         #[serde(deserialize_with = "crate::explicit::null")]
         pub sound_muted: Option<bool>,
         #[serde(deserialize_with = "crate::explicit::null")]

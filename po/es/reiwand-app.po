@@ -23451,10 +23451,10 @@ msgstr "¿Quitar los %1 fondos importados que esta versión de Reiwand no puede 
 msgid "Their copies in the library are deleted; a newer version of one can be imported again."
 msgstr "Se borran sus copias en la biblioteca; una versión más nueva de cualquiera se puede volver a importar."
 
-#: apps/reiwand-app/qml/LibraryCard.qml
+#: apps/reiwand-app/qml/LibraryCard.qml apps/reiwand-app/src/covers.rs
 msgid "This version of Reiwand cannot read this scene"
 msgstr "Esta versión de Reiwand no puede leer esta escena"
 
-#: apps/reiwand-app/qml/LibraryCard.qml
+#: apps/reiwand-app/qml/LibraryCard.qml apps/reiwand-app/src/covers.rs
 msgid "This version of Reiwand cannot read this wallpaper"
 msgstr "Esta versión de Reiwand no puede leer este fondo"

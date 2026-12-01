@@ -48,6 +48,10 @@ pub fn note(item: &ItemSummary) -> (String, &'static str, &'static str) {
     let flashing = item.package.as_ref().is_some_and(|p| p.flash_disabled);
     if item.missing {
         (tr("The file is missing"), "warning-circle", "coral")
+    } else if item.unread && grid::kind(item) == "scene" {
+        (tr("This version of Reiwand cannot read this scene"), "warning-circle", "coral")
+    } else if item.unread {
+        (tr("This version of Reiwand cannot read this wallpaper"), "warning-circle", "coral")
     } else if item.error.is_some() {
         (tr("The file is damaged"), "warning-circle", "coral")
     } else if item.revoked.is_some() {
@@ -109,6 +113,17 @@ mod tests {
         let fine =
             items().into_iter().find(|i| !i.missing && i.error.is_none() && i.revoked.is_none()).unwrap();
         assert!(note(&fine).0.is_empty() || note(&fine).2 == "amber");
+    }
+
+    #[test]
+    fn a_package_this_version_cannot_read_says_so_and_a_damaged_file_still_says_damaged() {
+        let fine =
+            items().into_iter().find(|i| !i.missing && i.error.is_none() && i.revoked.is_none()).unwrap();
+        let damaged = ItemSummary { error: Some("cut short".into()), ..fine.clone() };
+        let unread = ItemSummary { unread: true, ..damaged.clone() };
+        assert_eq!(note(&damaged).0, tr("The file is damaged"));
+        assert_eq!(note(&unread).0, tr("This version of Reiwand cannot read this wallpaper"));
+        assert_eq!(note(&unread).2, "coral");
     }
 
     #[test]

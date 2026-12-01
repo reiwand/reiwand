@@ -42,7 +42,7 @@ kept="[r['item'][k] for k in ('uid', 'error', 'favorite', 'rating')], r['item'][
 [ "$(reply "r['items'][0]['uid']" Library1 Search suu "in:Kept" 0 1)" = "$dusk" ] || fail "the replaced entry left its playlist"
 if ctl lib rm --unread </dev/null >"$WORK/out/unread.out" 2>&1; then fail "lib rm --unread removed without asking"; fi
 grep -q "^1 imported wallpaper that this version of Reiwand cannot read:$" "$WORK/out/unread.out" || fail "lib rm --unread does not show what it removes: $(cat "$WORK/out/unread.out")"
-grep -q "add --yes to remove them without asking" "$WORK/out/unread.out" || fail "lib rm --unread does not ask: $(cat "$WORK/out/unread.out")"
+grep -q "add --yes to remove it without asking" "$WORK/out/unread.out" || fail "lib rm --unread does not ask: $(cat "$WORK/out/unread.out")"
 [ -e "$copy" ] || fail "lib rm --unread deleted a copy without consent"
 [ "$(reply "r['total']" Library1 Search suu "local:yes" 0 0)" = 2 ] || fail "lib rm --unread removed without consent"
 [ "$(ctl lib rm --unread --yes 2>/dev/null)" = "removed 1 from the library with its copy" ] || fail "lib rm --unread --yes"

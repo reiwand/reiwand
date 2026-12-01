@@ -4,7 +4,7 @@ use super::*;
 fn search_pages_show_the_normalized_query_and_aligned_items() {
     let waves = json!({"uid": "01J9Z0X9Z6Q7X4F3K5E1V0R9ZZ", "kind": "video", "title": "Waves", "width": 1920,
         "height": 1080, "duration_ms": 95000, "color": null, "tags": [], "rating": 0, "favorite": false,
-        "missing": true, "error": "cannot decode", "revoked": "malware", "removable": true, "imported": true,
+        "missing": true, "error": "cannot decode", "revoked": "malware", "removable": true, "imported": true, "unread": false,
         "sound_muted": null, "sound_volume": null, "thumb": null, "package": null, "provider": null});
     let items = [summary("01J9Z0X9Z6Q7X4F3K5E1V0R1AB", "Harbour"), waves];
     let page = reply(json!({"query": "tag:sea sort:random:7", "total": 42, "offset": 2, "items": items}));

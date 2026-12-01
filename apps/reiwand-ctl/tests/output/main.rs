@@ -16,7 +16,7 @@ fn reply(fields: Value) -> String {
 fn summary(uid: &str, title: &str) -> Value {
     json!({"uid": uid, "kind": "image", "title": title, "width": 3840, "height": 2160, "duration_ms": null,
         "color": 3368703, "tags": ["sea", "blue"], "rating": 4, "favorite": true, "missing": false, "error": null,
-        "revoked": null, "removable": false, "imported": false, "sound_muted": null, "sound_volume": null,
+        "revoked": null, "removable": false, "imported": false, "unread": false, "sound_muted": null, "sound_volume": null,
         "thumb": null, "package": null, "provider": null})
 }
 

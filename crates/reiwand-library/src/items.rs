@@ -51,6 +51,7 @@ pub struct Item {
     pub used_at: Option<i64>,
     pub use_count: u32,
     pub missing: bool,
+    pub unread: bool,
     pub sound_muted: Option<bool>,
     pub sound_volume: Option<u8>,
 }
@@ -75,6 +76,8 @@ pub(crate) fn item_row(row: &Row<'_>) -> rusqlite::Result<Item> {
         None => None,
     };
     let tags: Option<String> = row.get("tag_list")?;
+    let (error, facets): (Option<String>, Option<String>) = (row.get("error")?, row.get("facets")?);
+    let unread = row.get::<_, Kind>("kind")? == Kind::Package && error.is_some() && facets.is_none();
     Ok(Item {
         uid: row.get("uid")?,
         source: row.get("source")?,
@@ -89,7 +92,7 @@ pub(crate) fn item_row(row: &Row<'_>) -> rusqlite::Result<Item> {
             duration_ms: row.get("duration_ms")?,
             audio: row.get("audio")?,
             color: row.get("color")?,
-            error: row.get("error")?,
+            error,
         },
         package,
         tags: tags.map(|t| t.split('\u{1f}').map(String::from).collect()).unwrap_or_default(),
@@ -99,6 +102,7 @@ pub(crate) fn item_row(row: &Row<'_>) -> rusqlite::Result<Item> {
         used_at: row.get("used_at")?,
         use_count: row.get("use_count")?,
         missing: row.get("missing")?,
+        unread,
         sound_muted: row.get("sound_muted")?,
         sound_volume: row.get("sound_volume")?,
     })

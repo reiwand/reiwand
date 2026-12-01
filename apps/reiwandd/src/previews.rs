@@ -141,6 +141,7 @@ impl Daemon {
             used_at: None,
             use_count: 0,
             missing: false,
+            unread: false,
             sound_muted: None,
             sound_volume: None,
         };

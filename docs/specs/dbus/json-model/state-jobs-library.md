@@ -126,7 +126,7 @@ struct ItemSummary {
     uid: Uid, kind: ItemKind, title: String, width: Option<u32>, height: Option<u32>,
     duration_ms: Option<u32>, color: Option<u32>, tags: Vec<String>, rating: u8, favorite: bool,
     missing: bool, error: Option<String>, revoked: Option<Reason>, removable: bool, imported: bool,
-    thumb: Option<PathBuf>, package: Option<PackageInfo>,
+    unread: bool, thumb: Option<PathBuf>, package: Option<PackageInfo>,
 }
 struct SearchPage {
     model: u32, serial: u64, query: String, total: u32, offset: u32, items: Vec<ItemSummary>, away: Vec<Away>,

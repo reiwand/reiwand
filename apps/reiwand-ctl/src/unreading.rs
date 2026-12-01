@@ -41,7 +41,7 @@ pub async fn rm(client: &Client, removal: Lib) -> Result<()> {
     eprintln!("{listed}");
     found.iter().for_each(|(_, title)| eprintln!("  {title}"));
     if !yes {
-        ask()?;
+        ask(one)?;
     }
     let uids: Vec<String> = found.into_iter().map(|(uid, _)| uid).collect();
     lib.remove(&strs(&uids), true).await?;
@@ -53,11 +53,21 @@ pub async fn rm(client: &Client, removal: Lib) -> Result<()> {
     Ok(())
 }
 
-fn ask() -> Result<()> {
+fn ask(one: bool) -> Result<()> {
+    let (hint, question) = match one {
+        true => (
+            told("add --yes to remove it without asking"),
+            told("Remove it and its copy from the library? [y/N] "),
+        ),
+        false => (
+            told("add --yes to remove them without asking"),
+            told("Remove them and their copies from the library? [y/N] "),
+        ),
+    };
     if !io::stdin().is_terminal() {
-        return Err(usage(tr(told("add --yes to remove them without asking"))));
+        return Err(usage(tr(hint)));
     }
-    eprint!("{}", tr(told("Remove them and their copies from the library? [y/N] ")));
+    eprint!("{}", tr(question));
     let mut answer = String::new();
     io::stdin().lock().read_line(&mut answer)?;
     match crate::consent::agreed(&answer) {

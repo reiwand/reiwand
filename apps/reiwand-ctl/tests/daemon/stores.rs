@@ -18,7 +18,7 @@ impl Playlists {
         let item = |i: u32| {
             json!({"uid": UIDS[i as usize % 5], "kind": "image", "title": "Sea", "width": null, "height": null,
             "duration_ms": null, "color": null, "tags": [], "rating": 0, "favorite": false, "missing": false,
-            "error": null, "revoked": null, "removable": true, "imported": false, "sound_muted": null, "sound_volume": null, "thumb": null, "package": null, "provider": null})
+            "error": null, "revoked": null, "removable": true, "imported": false, "unread": false, "sound_muted": null, "sound_volume": null, "thumb": null, "package": null, "provider": null})
         };
         let items: Vec<_> = (offset..600.min(offset.saturating_add(limit))).map(item).collect();
         json!({"model": 1, "serial": 9, "playlist": info, "total": 600, "offset": offset, "items": items})
