@@ -88,13 +88,6 @@ impl Default for PointerState {
     }
 }
 
-pub(crate) fn first_glide(glide: Option<&crate::Glide>, pointer: PointerState) -> PointerState {
-    match glide.map(|g| g.follow) {
-        Some(crate::GlideFollow::Steady) => PointerState { smooth: [0.0, 1.0], ..pointer },
-        _ => pointer,
-    }
-}
-
 impl PointerState {
     pub fn moving(&self) -> bool {
         let settling =

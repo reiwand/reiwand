@@ -12,7 +12,7 @@ fn runtime(follow: &str) -> Runtime {
 }
 
 fn crossing(rt: &mut Runtime, fps: f64) -> f32 {
-    let (dt, mut p, mut worst) = (1.0 / fps, [0.0_f32, 1.0], 0.0_f32);
+    let (dt, mut p, mut worst) = (1.0 / fps, [0.5_f32; 2], 0.0_f32);
     for frame in 0..60 {
         let x = 0.1 + 0.8 * frame as f32 / 59.0;
         rt.advance(dt);
@@ -34,4 +34,14 @@ fn a_steady_parallax_moves_a_share_of_the_way_to_the_pointer_each_frame() {
     assert_eq!(crossing(&mut runtime("steady"), 30.0), 0.0);
     assert_eq!(crossing(&mut runtime("steady"), 4.0), 0.0, "long frames take the whole interval");
     assert!(crossing(&mut runtime("spring"), 30.0) > 1e-3, "the spring stays as it was");
+}
+
+#[test]
+fn a_steady_parallax_starts_at_rest_in_the_middle() {
+    let mut rt = runtime("steady");
+    for _ in 0..10 {
+        rt.advance(1.0 / 60.0);
+        rt.set_pointer(PointerState::default());
+        assert_eq!(rt.parallax(), [0.0, 0.0]);
+    }
 }

@@ -1,7 +1,7 @@
 import { scene, input, engine } from "reiwand";
 
 const rate = 6.667;
-let p = [0, 1];
+let p = [0.5, 0.5];
 
 export function update() {
     const goal = [input.cursor.x, input.cursor.y];
