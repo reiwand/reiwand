@@ -86,7 +86,7 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
 - **Limits.** A scene simulates at most 64 systems, counting children and layers with particles of
   their own, and their capacities share the 200 000 particles. A system and its children warm
   together for the longest `prewarm` among them, each starting its emitters once the longest minus
-  its own has passed. `prewarm` runs in steps of 1/15 s, at most 30 million particle steps for the
+  its own has passed. A child of `on` `spawn`, `death` or `follow` is born from the particles of its parent, which exist only from the moment the parent starts emitting, so a child warmer than its parent gains nothing from the difference: with the parent at 0 and the child at 2 a `follow` child is empty in the first frame, and only a `static` child, which has emitters of its own, is full. `prewarm` runs in steps of 1/15 s, at most 30 million particle steps for the
   whole scene, and stops once it takes more than 200 ms.
   On the processor, when a frame has more than one step to take for some systems (a seek, or a
   jump of the clock), those systems share the 200 ms evenly, in their order, each passing on what it

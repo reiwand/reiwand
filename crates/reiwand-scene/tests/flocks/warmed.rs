@@ -36,3 +36,22 @@ fn a_child_is_never_colder_than_the_system_it_hangs_from() {
     let (root, kids) = kin([0.0, 2.0], 30.0, "spawn");
     assert!(root <= 2 && kids <= 2, "a hatched child is born only from its host: {root} {kids}");
 }
+
+fn trailing(warm: [f32; 2]) -> (usize, usize) {
+    let life = json!({ "life": [30, 30], "speed": [0, 0], "size": [2, 2] });
+    let flow = |r: f32| json!([{ "shape": { "point": [100, 50] }, "rate": r }]);
+    let root = still(json!({ "prewarm": warm[0], "emitters": flow(1000.0), "capacity": 1, "init": life,
+        "children": [{ "system": "b", "on": "follow" }] }));
+    let child = still(json!({ "prewarm": warm[1], "emitters": flow(30.0), "init": life }));
+    let mut fly = Fly::of(json!({ "a": root, "b": child }));
+    fly.frame(0.0);
+    (fly.alive(0).len(), fly.alive(1).len())
+}
+
+#[test]
+fn a_child_that_follows_is_no_older_than_the_particle_it_follows() {
+    let (root, kids) = trailing([2.0, 0.0]);
+    assert!(root == 1 && kids >= 55, "a warm root gives its follower a full start: {root} {kids}");
+    let (root, kids) = trailing([0.0, 2.0]);
+    assert!(root <= 1 && kids <= 2, "its own prewarm gains a follower nothing: {root} {kids}");
+}
