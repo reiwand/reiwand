@@ -23,7 +23,7 @@ QQC2.ScrollView {
     }
 
     function enter() {
-        const first = item => !item.visible ? null : item.kind !== undefined ? item : Array.from(item.children).map(first).find(found => found) ?? null;
+        const first = item => !item.visible ? null : item.lit !== undefined ? item : Array.from(item.children).map(first).find(found => found) ?? null;
         first(rows)?.forceActiveFocus(Qt.TabFocusReason);
     }
 

@@ -43,7 +43,7 @@ QtObject {
         view.forceActiveFocus(Qt.TabFocusReason);
         view.enter();
         const shown = [];
-        const walk = item => item.visible && (item.kind !== undefined ? shown.push(item) : Array.from(item.children).forEach(walk));
+        const walk = item => item.visible && (item.lit !== undefined ? shown.push(item) : Array.from(item.children).forEach(walk));
         walk(view.rows);
         const top = shown.map(row => row.mapToItem(view.rows, 0, 0).y).reduce((a, b) => Math.min(a, b), Infinity);
         const lit = shown.find(row => row.activeFocus);
