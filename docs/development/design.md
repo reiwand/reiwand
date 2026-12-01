@@ -394,10 +394,13 @@ for a source; the sentences live in `src/faults.rs`), the tray with `Faults.qml`
 - `Progress`: words, a rail, and "Stop" when it can be stopped.
 - `VolumeSlider` (`VolumeSlider.qml`; the tray's `Volume.qml`; a scene's own volume row through
   `ListRow.volume`): every volume slider, with its speaker button when it mutes. Its pointer rules
-  live in `VolumeLight`: a round pill (a Frost tint at 0.1, a 2 px Night ring) lights while the pointer
-  is over it, which says that the wheel works there, or while it has the keyboard focus, and stands
-  for the focus rings of its pieces; the wheel over it moves it by the step of the arrows with no
-  click first, and the page under it does not scroll at the same time.
+  live in `VolumeLight`: a round pill (a Frost tint at 0.1, a 2 px Night ring) lights only while the
+  pointer is over it, which says that the wheel works there. The keyboard focus is the normal focus
+  ring of the style on the piece that has it, the speaker or the slider, never the pill (owner,
+  01-12); a scene's own volume row keeps the pill because its whole row is the lit thing. The
+  wheel over it moves it by the step of the arrows with no click first, and the page under it does
+  not scroll at the same time. Its speaker shows an icon with its tooltip, with no word beside it:
+  the guide does not ask for a label there (owner, 01-12).
 - Tray panel: the controls of the wallpaper (*Next*, *Choose…*, then pause and volume) come right
   after its one-line title, and its notes come after them, so they never move with the length of a
   note. Permission questions sit in a band at the foot (`Asks.qml`), never above the content: one

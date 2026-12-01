@@ -37,7 +37,6 @@ Item {
 
         anchors.fill: parent
         slider: level
-        keys: level.visualFocus || button.visualFocus
     }
 
     Row {
@@ -59,13 +58,6 @@ Item {
             QQC2.ToolTip.text: volume.speakerTip
             QQC2.ToolTip.visible: hovered && volume.speakerTip !== ""
             onClicked: volume.speakerClicked()
-
-            background: Rectangle {
-                implicitWidth: Look.toolHeight
-                implicitHeight: Look.toolHeight
-                radius: Look.radiusSmall
-                color: button.down ? Look.night : button.hovered ? Look.nightLine : "transparent"
-            }
         }
 
         SceneSlider {
@@ -77,12 +69,6 @@ Item {
             wheelEnabled: false
             Accessible.name: volume.name
             onMoved: volume.moved()
-
-            Binding {
-                target: level.handle
-                property: "lit"
-                value: false
-            }
 
             Binding {
                 target: level

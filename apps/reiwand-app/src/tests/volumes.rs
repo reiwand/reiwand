@@ -5,7 +5,11 @@ fn the_tray_volume_follows_the_rules_of_the_app_slider() {
     let light = read("qml/VolumeLight.qml");
     let (app, tray) =
         (read("qml/VolumeSlider.qml"), read("../../integrations/plasma-tray/contents/ui/Volume.qml"));
-    assert!(app.contains("VolumeLight {") && app.contains("keys: level.visualFocus || button.visualFocus"));
+    assert!(app.contains("VolumeLight {") && !app.contains("keys:"), "the keyboard lights the pill again");
+    assert!(
+        !app.contains("background: Rectangle") && !app.contains("property: \"lit\""),
+        "a piece of the app volume hides the focus ring of the style"
+    );
     for (name, text) in [("app", &light), ("tray", &tray)] {
         assert!(text.contains("HoverHandler {") && text.contains("WheelHandler {"), "{name} pointer rule");
         assert!(text.contains("hover.hovered || "), "the {name} pill does not light under the pointer");

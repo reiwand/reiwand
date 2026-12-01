@@ -17,7 +17,8 @@ The line at the bottom right shows only the keys that work where you are.
 > **Note:** In the editors, Esc does not leave: the back word at the top does.
 
 Focus is shown with a light ring. A volume slider lights as one pill with its speaker when the
-pointer is over it or the keyboard reaches it; the arrows move it, and so does the mouse wheel with
+pointer is over it, and the keyboard shows the normal focus ring on the speaker or on the slider,
+whichever has it; the arrows move it, and so does the mouse wheel with
 the pointer over it, with no click first. While you move it, it stays where you leave it: the
 volume the service reports only moves it again once the service reaches the last value you chose,
 or after three seconds with no answer, so a fast wheel never makes it jump back to an old value.
