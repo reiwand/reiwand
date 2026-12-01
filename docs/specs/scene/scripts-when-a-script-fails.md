@@ -9,7 +9,11 @@ a module whose functions throw in three frames in a row stops alone, with its ti
 screen reports "A script of this scene stopped and the scene goes on without it: <module>: <error>"
 in the language of the desktop, as does `reiwand-ctl state`. A module that does not load stops the same
 way. A frame that runs out of time or memory fails as a whole, and after three such frames in a row
-the scripts of the scene are off and the screen says so; the scene keeps drawing without them. On
+the scripts of the scene are off and the screen says so; the scene keeps drawing without them. A frame
+in which the scripts change nothing is an answer like any other: a render (`reiwand-ctl scene render`, the
+renders of the editor and the poster of a scene) keeps what the scripts set before and goes on. When
+the script process itself fails, the notice says why ("the scripts stopped because the sandboxed
+script host failed: <cause>"). On
 phones the scripts run in a thread of their own with the same limits, and the diagnostics of the app
 say when a module stopped or the scripts are off.
 

@@ -30,10 +30,11 @@ impl Remote {
     }
 
     pub fn step(&mut self, frame: &Frame) -> Result<ScriptOutputs, Error> {
-        let ends = Instant::now() + ANSWER;
+        let (ends, before) = (Instant::now() + ANSWER, self.host.frames());
         loop {
             match self.host.update(frame) {
                 Ok(Some(out)) => return Ok(out),
+                Ok(None) if self.host.frames() > before => return Ok(self.host.unchanged()),
                 Ok(None) => {}
                 Err(Error::Host(_)) if Instant::now() < ends => {}
                 Err(e) => return Err(e),

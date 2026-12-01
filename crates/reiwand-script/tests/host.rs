@@ -1,5 +1,5 @@
 use reiwand_scene::ScriptOutputs;
-use reiwand_script::{Error, Frame, Host, Setup};
+use reiwand_script::{Error, Frame, Host, Remote, Setup};
 use std::process::{Command, ExitCode};
 use std::time::{Duration, Instant};
 
@@ -15,7 +15,7 @@ fn main() -> ExitCode {
         },
         _ => {}
     }
-    let tests: [(&str, fn()); 7] = [
+    let tests: [(&str, fn()); 8] = [
         ("scripts_tell_the_local_time_of_the_computer", scripts_tell_the_local_time_of_the_computer),
         ("the_sandbox_blocks_files_network_and_processes", the_sandbox_blocks_files_network_and_processes),
         ("the_host_runs_scripts_in_another_process", the_host_runs_scripts_in_another_process),
@@ -23,6 +23,7 @@ fn main() -> ExitCode {
         ("scripts_that_do_not_load_are_disabled", scripts_that_do_not_load_are_disabled),
         ("a_host_that_hangs_is_killed_and_then_disabled", a_host_that_hangs_is_killed_and_then_disabled),
         ("a_host_that_answers_between_failures_stays_on", a_host_that_answers_between_failures_stays_on),
+        ("a_frame_that_changes_nothing_is_an_answer", a_frame_that_changes_nothing_is_an_answer),
     ];
     for (name, test) in tests {
         test();
@@ -150,5 +151,17 @@ fn a_host_that_answers_between_failures_stays_on() {
     for _ in 0..5 {
         drive(&mut host, |r| matches!(r, Err(Error::Host(_)) | Err(Error::Disabled)));
         assert!(matches!(drive_once(&mut host), Ok(()) | Err(Error::Host(_))), "the host was disabled");
+    }
+}
+
+fn a_frame_that_changes_nothing_is_an_answer() {
+    let setup = Setup::plain(&[("main.js".into(), "".into())]);
+    let host = Some((std::env::current_exe().unwrap(), vec!["--script-host".to_owned()]));
+    let mut remote = Remote::start(&setup, host);
+    for step in 0..3 {
+        let start = Instant::now();
+        let out = remote.step(&Frame::at(step as f64));
+        assert!(out.is_ok(), "frame {step} without changes: {out:?}");
+        assert!(start.elapsed() < Duration::from_secs(1), "frame {step} waited {:?}", start.elapsed());
     }
 }

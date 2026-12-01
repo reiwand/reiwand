@@ -5,7 +5,7 @@ use serde_json::json;
 use std::path::PathBuf;
 
 const WARMUP: usize = 3;
-const NOT_RUN: &str = "the scripts did not run because the sandboxed script host could not start";
+const NOT_RUN: &str = "the scripts stopped because the sandboxed script host failed";
 
 pub type ScriptHost = (PathBuf, Vec<String>);
 
@@ -99,7 +99,8 @@ impl Scripted {
             }
             Err(e) => {
                 let why = match (&e, self.console.is_empty()) {
-                    (Error::Host(_) | Error::Disabled, true) => NOT_RUN.to_owned(),
+                    (Error::Host(why), true) => format!("{NOT_RUN}: {why}"),
+                    (Error::Disabled, true) => format!("{NOT_RUN} too many times"),
                     _ => e.to_string(),
                 };
                 if !self.stopped.contains(&why) {
