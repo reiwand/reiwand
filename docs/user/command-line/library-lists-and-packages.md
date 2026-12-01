@@ -13,8 +13,22 @@ reiwand-ctl lib search 'provider:yes kind:image'   # only the photos that the ph
 reiwand-ctl lib apply 1R1AB2 -o DP-1               # show an item (uid or its last 6+)
 reiwand-ctl lib sources                            # the folders; `lib scan` and `lib unsource` accept the short id it shows or the path
 reiwand-ctl lib import *.wpak *.jpg --wait          # import several: counts those imported, those already there and those that failed, with the reason for each
-reiwand-ctl lib rm --unread                        # list the imported wallpapers this version cannot read and, once you answer yes (or with --yes), remove them with their copies
+reiwand-ctl lib rm --unread                        # list the imported wallpapers this version cannot read and, once you answer yes (or with --yes), remove them and delete their copies for good
 ```
+
+`lib rm --unread` lists, by title, every imported wallpaper this version of Reiwand cannot read:
+- a scene made for an earlier scene format (every `reiwand.scene/3` scene after the update to
+  1.7.0, not only the `reiwand.scene/2` ones);
+- a package in a format it does not know, or one whose file is damaged.
+
+Images, videos and the packages it opens (web pages among them) are never listed, nor the
+wallpapers of a library folder or those installed from a repository; `lib search 'unread:yes local:yes'`
+shows the same ones. It asks "Remove them and their copies from the library? [y/N]"; with yes
+(or `--yes`) it removes them and deletes their copies for good, and prints `removed N from the
+library with their copies`. To keep a scene, first import a version made for this one
+(`reiwand-ctl lib import new.wpak`): it takes the place of the old entry with its rating,
+favorite, tags and playlists. After the removal the only way back is importing such a version,
+as a new wallpaper.
 
 The app's library asks again only for the items that each change names, with `uid:`.
 `reiwand-ctl lib search 'uid:<uid>,<uid>'` also accepts it, with full uids. When changing or

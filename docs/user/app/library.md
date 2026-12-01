@@ -77,12 +77,27 @@ The package is checked for damage or tampering:
 - If it has no known signature it is imported anyway and its card says "Unverified signature".
 - Importing a newer version updates the wallpaper you already have, with its rating, favorite,
   tags and playlists, also when this version of Reiwand no longer reads the one you have.
-- The card of an imported wallpaper this version of Reiwand no longer reads, for example a scene
-  made in a format it no longer reads, says "This version of Reiwand cannot read this scene" ("…
-  this wallpaper" for another kind). When
-  two or more imported wallpapers are like that, it also offers "Remove all N this version of
-  Reiwand cannot read…". It asks first, then removes them with their copies; the filter
-  `unread:yes` shows them. A wallpaper whose file is missing or damaged does not offer it.
+- The card of an imported wallpaper this version of Reiwand no longer reads says "This version of
+  Reiwand cannot read this scene" ("… this wallpaper" for another kind). "Cannot read" covers:
+  - a scene made for an earlier scene format, for example every scene made for
+    `reiwand.scene/3` once you update to 1.7.0, not only the `reiwand.scene/2` ones that 1.5.0
+    left behind;
+  - a package in a format this version does not know, or whose file is damaged so that it does
+    not open.
+
+  It never covers an image or a video, a web page or any other package this version opens, a
+  package it reads but this computer cannot show, or a wallpaper of a library folder or installed
+  from a repository. The filter `unread:yes` shows them.
+- When two or more imported wallpapers are like that, the card also offers "Remove all N this
+  version of Reiwand cannot read…". It asks "Remove the N imported wallpapers this version of
+  Reiwand cannot read?" ("Their copies in the library are deleted; a newer version of one can be
+  imported again."). On "Remove" it removes them from the library and **deletes their copies for
+  good**: nothing is kept to bring back, and their rating, favorite, tags and playlists go too. A
+  wallpaper whose file is missing or damaged does not offer it.
+- Such a scene comes back only by importing a version made for this one, for example one the
+  importer made again for `reiwand.scene/4`. Import it **before** removing the old one: the new
+  version then takes the place of the old entry and keeps its rating, favorite, tags and
+  playlists. After a removal it comes back as a new wallpaper.
 - With an older one the app warns and offers "Use the older one".
 
 The **Local** filter of the shelf shows only these wallpapers. They are removed from their cover

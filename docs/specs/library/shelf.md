@@ -53,8 +53,15 @@
 - The card of an imported wallpaper this version cannot read (`ItemSummary.unread`) says "This
   version of Reiwand cannot read this scene" ("… this wallpaper" for another kind); with two or
   more like it, it also offers "Remove all N this version of Reiwand cannot read…", which asks
-  "Remove the N imported wallpapers this version of Reiwand cannot read?" before removing them with
-  their copies (`reiwand-ctl lib rm --unread`). The card of a damaged file has "Details" with the
+  "Remove the N imported wallpapers this version of Reiwand cannot read?" before removing them and
+  deleting their copies for good (`reiwand-ctl lib rm --unread`). "Cannot read" is `unread:yes
+  local:yes`: imported packages that do not open, which includes every scene made for an earlier
+  scene format (`reiwand.scene/3` once the current format is `reiwand.scene/4`, not only
+  `reiwand.scene/2`), packages in an unknown format and damaged files. It never includes images,
+  videos, packages that open (web pages among them), folder items or repository installs. Nothing
+  is kept: such a scene comes back only by importing a version made for the current format, which
+  replaces the entry in place, with its rating, favorite, tags and playlists, while the entry
+  still exists. The card of a damaged file has "Details" with the
   reason, and its main action is "Show in folder".
 - When the window is too short for the lit card, the part of the library under the band scrolls: it
   shows a scroll bar, clips, and brings the focused control into sight, with the rest of its card
