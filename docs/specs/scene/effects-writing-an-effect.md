@@ -81,7 +81,7 @@ Every shader starts from one prelude. `frame` holds `time`, `dt`, `resolution`, 
 `lut_tex` is the 3D texture of the first `lut` parameter, read with `lut(rgb)`. Helpers: `tap(uv)`,
 `sample(t, uv)`, `px(pixels)`, `mask_at(uv)`, `layer_uv(uv)` and its inverse `from_layer(uv)`,
 `asset_at(t, uv)` (an asset placed on the layer, such as a depth map), `cursor_uv()`,
-`screen_uv(uv)`, `to_linear` and `from_linear` (they convert between the values the effect reads and linear light according to `canvas.blend_space`: with `linear`, the values already are linear and both return their input unchanged; with `srgb` they decode and encode the sRGB curve), `straight`, `oklab`, `from_oklab`, `gauss`, `hash`,
+`screen_uv(uv)`, `to_linear` and `from_linear` (they convert between the values the effect reads and linear light according to `canvas.blend_space`: with `linear`, the values already are linear and both return their input unchanged; with `srgb` they decode and encode the sRGB curve), `straight`, `oklab`, `from_oklab`, `gauss` (one direction of a Gaussian of two fifths of the radius that weighs every pixel within the radius, two pixels per fetch, at most 65 fetches: past 130 pixels it reads every second pair), `hash`,
 `hash2`, `noise1`, `value_noise`, `gradient_noise`, `fbm(p, octaves)`, `bayer(pixel)`,
 `layer_extent()` (the size of the layer in output pixels), `time_phase(t, uv)` (the brightness of a
 `phase` picture at that point), `outside_layer(uv)` (the point, or `OUTSIDE_UV` when it is off the

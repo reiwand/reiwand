@@ -6,7 +6,7 @@ On this page: blur, distortion, style, blending and transformation.
 
 **`blur`** (Blur, medium). Blurs the image with a fixed radius. `blend` and `amount` mix the blurred image with the sharp one.
 
-Parameters: `radius` (number, default 8; 0 to 128); `blend` (blend mode, default `normal`); `amount` (number, default 1; 0 to 1).
+Parameters: `radius` (number, default 8; 0 to 128: how far it blurs, a Gaussian two fifths of the radius wide that counts every pixel up to 64, so a thin line blurs evenly; wider, it reads every second pair of pixels and a thin line blurs into fine stripes); `blend` (blend mode, default `normal`); `amount` (number, default 1; 0 to 1).
 
 **`blur_motion`** (Motion blur, medium). Blurs in one direction, as if moving fast. With `follow` it does so according to the real movement of the layer, in pixels per second times `shutter`, up to `length`.
 
@@ -18,11 +18,11 @@ Parameters: `center` (`[x, y]`, default `[0.5, 0.5]`; -1 to 2); `strength` (numb
 
 **`local_contrast`** (Local contrast, medium). Adds contrast around edges without changing the overall exposure; it is a good idea to mark it `optional`.
 
-Parameters: `radius` (number, default 8; 1 to 64); `amount` (number, default 0.5; 0 to 4); `luma_only` (yes/no, default yes).
+Parameters: `radius` (number, default 8; 1 to 64: how far around it compares, a Gaussian two fifths of the radius wide); `amount` (number, default 0.5; 0 to 4); `luma_only` (yes/no, default yes).
 
 **`tilt_shift`** (Tilt-shift, medium). Blurs outside a focused band, like a miniature photo; with `depth` it blurs according to a depth image.
 
-Parameters: `focus` (number, default 0.5; 0 to 1); `width` (number, default 0.15; 0 to 1); `softness` (number, default 0.25; 0 to 1); `angle` (number, default 0; -360 to 360); `radius` (number, default 12; 0 to 64); `depth` (image).
+Parameters: `focus` (number, default 0.5; 0 to 1); `width` (number, default 0.15; 0 to 1); `softness` (number, default 0.25; 0 to 1); `angle` (number, default 0; -360 to 360); `radius` (number, default 12; 0 to 64: the blur outside the band, a Gaussian two fifths of the radius wide); `depth` (image).
 
 ## Distortion
 
