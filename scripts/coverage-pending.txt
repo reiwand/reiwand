@@ -414,6 +414,8 @@ Surface:mask
 Surface:mask.mask.threshold
 Surface:segment
 Sweep=mirror
+System.drag_law
+System.drag_law=linear
 System.first_step
 System.first_step=one_step_in
 System.lock

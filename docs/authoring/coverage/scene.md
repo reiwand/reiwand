@@ -341,6 +341,7 @@
 | `Sweep=repeat` | [advanced-particles](../examples/advanced-particles) |
 | `System.children` | [advanced-particles](../examples/advanced-particles) |
 | `System.collide` | [particles](../examples/particles) |
+| `System.drag_law=exponential` | [advanced-particles](../examples/advanced-particles) |
 | `System.first_step=at_start` | [advanced-particles](../examples/advanced-particles) |
 | `System.forces` | [advanced-particles](../examples/advanced-particles) |
 | `System.init` | [advanced-particles](../examples/advanced-particles) |
