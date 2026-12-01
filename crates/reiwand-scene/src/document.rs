@@ -32,7 +32,7 @@ pub struct Scene {
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub audio: Option<Hearing>,
-    pub listens: Vec<crate::value::Listen>,
+    pub listens: Vec<crate::value::SceneListen>,
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub camera3d: Option<Camera3d>,

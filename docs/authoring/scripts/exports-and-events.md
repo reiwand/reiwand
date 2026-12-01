@@ -57,7 +57,7 @@ user turns on for each screen. The keyboard never reaches a scene.
 `audio.bands()` and `audio.buffers()`. It is the `audio` input; without it (or without sound)
 everything is 0. Those values are relative and in decibels. For another reading (absolute, or a
 `surge` that jumps when the music comes back after a silence) declare up to 4 `listens` at the root
-of the scene, each with `kind`, `unit` and, with `surge`, `window`, `reference` and `hold_silence`,
+of the scene, each with `kind`, `unit`, `channel` (`average`, `left` or `right`) and, with `surge`, `window`, `reference` and `hold_silence`,
 and read them with `audio.heard(n)` (64 bands) or `audio.heard(n, 16)`; an `n` you did not declare
 throws `RangeError`.
 

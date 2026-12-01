@@ -208,9 +208,6 @@ Lighting.env
 Lighting.reflection
 Lighting.roughness_map
 Lighting.strength
-Listen.hold_silence
-Listen.reference
-Listen.window
 MaskChannel=b
 MaskChannel=g
 MaskChannel=luminance
@@ -350,6 +347,10 @@ Scene.ext
 Scene.listens
 Scene.pools
 Scene.templates
+SceneListen.channel
+SceneListen.hold_silence
+SceneListen.reference
+SceneListen.window
 ScriptApi=animations
 ScriptApi=bloom
 ScriptApi=clicks

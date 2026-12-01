@@ -11,7 +11,7 @@ mod listen;
 
 pub use emitters::{EMITTER_TEXELS, EffectEmitter, MAX_EFFECT_EMITTERS, emitter_key, emitter_texels};
 pub use kinds::{AudioChannel, AudioKind, AudioUnit, Axis, Band, Level, Param, Reference, Vec2, Vec3};
-pub use listen::{Listen, MAX_LISTENS, MAX_SCRIPT_LISTENS};
+pub use listen::{Listen, MAX_LISTENS, MAX_SCRIPT_LISTENS, SceneListen};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(untagged)]

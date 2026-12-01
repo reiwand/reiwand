@@ -1,4 +1,4 @@
-use super::{AudioKind, AudioUnit, Band, Binding, Reference};
+use super::{AudioChannel, AudioKind, AudioUnit, Band, Binding, Reference};
 use crate::Issue;
 use crate::input::{AudioFrame, BANDS, Usual, read};
 use reiwand_core::explicit::block;
@@ -61,5 +61,48 @@ impl Listen {
             found.push(Issue::Range { path: format!("{path}/window"), value: w, min: 0.05, max: 60.0 });
         }
         found
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SceneListen {
+    pub kind: AudioKind,
+    pub unit: AudioUnit,
+    pub channel: AudioChannel,
+    #[schemars(extend("x-unit" = "s", "x-range" = [0.05, 60]))]
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
+    #[schemars(extend("x-null" = true, "x-block" = true))]
+    pub window: Option<f32>,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
+    #[schemars(extend("x-null" = true, "x-block" = true))]
+    pub reference: Option<Reference>,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
+    #[schemars(extend("x-null" = true, "x-block" = true))]
+    pub hold_silence: Option<bool>,
+}
+
+impl SceneListen {
+    pub fn listen(&self) -> Listen {
+        let (kind, unit, window, reference, hold_silence) =
+            (self.kind, self.unit, self.window, self.reference, self.hold_silence);
+        Listen { kind, unit, window, reference, hold_silence }
+    }
+
+    pub fn binding(&self) -> Binding<()> {
+        Binding { channel: Some(self.channel), ..self.listen().binding() }
+    }
+
+    pub fn surging(&self) -> bool {
+        self.kind == AudioKind::Surge
+    }
+
+    pub fn bands(&self, audio: &AudioFrame, usual: Option<&Usual>) -> [f32; BANDS] {
+        let b = self.binding();
+        std::array::from_fn(|i| read(audio, usual, &b, Band::Index(i as u32)))
+    }
+
+    pub fn problems(&self, path: &str) -> Vec<Issue> {
+        self.listen().problems(path)
     }
 }

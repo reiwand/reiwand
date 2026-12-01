@@ -19,8 +19,8 @@ say when a module stopped or the scripts are off.
 
 ## Listening to the audio from a script
 
-A scene lists at most 4 `listens` at its root, each `{ "kind", "unit", "window", "reference", "hold_silence" }` with
-the fields of an audio binding (`window`, `reference` and `hold_silence` required with `surge`, refused otherwise).
+A scene lists at most 4 `listens` at its root, each `{ "kind", "unit", "channel", "window", "reference", "hold_silence" }` with
+the fields of an audio binding (`channel` always written: `average`, the mean of both, `left` or `right`) (`window`, `reference` and `hold_silence` required with `surge`, refused otherwise).
 `audio.heard(slot, count)` returns the 64 bands (or 16 or 32, averaged) of entry `slot` as a `Float32Array`,
 read as that kind and unit would give them, and throws a `RangeError` for a slot the scene does not list. A
 `surge` slot rises above 1 when the music returns after quiet and decays back. `audio.bass`, `mid`,
