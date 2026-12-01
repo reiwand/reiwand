@@ -25,6 +25,10 @@ Kirigami.Dialog {
         return isFinite(n) ? n : null;
     }
 
+    function shown(value) {
+        return value === undefined || value === null ? "" : String(value);
+    }
+
     function kept(low, high) {
         const a = number(low) ?? 0;
         const b = number(high) ?? 1;
@@ -58,7 +62,7 @@ Kirigami.Dialog {
 
             QQC2.TextField {
                 objectName: "shapeScale"
-                text: dialog.source.scale ?? ""
+                text: dialog.shown(dialog.source.scale)
                 placeholderText: "1"
                 Accessible.name: App.tr("Multiply by")
                 onEditingFinished: dialog.put("scale", dialog.number(text))
@@ -70,7 +74,7 @@ Kirigami.Dialog {
 
             QQC2.TextField {
                 objectName: "shapeOffset"
-                text: dialog.source.offset ?? ""
+                text: dialog.shown(dialog.source.offset)
                 placeholderText: "0"
                 Accessible.name: App.tr("Then add")
                 onEditingFinished: dialog.put("offset", dialog.number(text))
@@ -90,7 +94,7 @@ Kirigami.Dialog {
                     id: low
 
                     objectName: "shapeLow"
-                    text: dialog.clamp ? dialog.clamp[0] : ""
+                    text: dialog.shown(dialog.clamp ? dialog.clamp[0] : null)
                     Accessible.name: App.tr("Lowest")
                     onEditingFinished: dialog.kept(low.text, high.text)
                 }
@@ -103,7 +107,7 @@ Kirigami.Dialog {
                     id: high
 
                     objectName: "shapeHigh"
-                    text: dialog.clamp ? dialog.clamp[1] : ""
+                    text: dialog.shown(dialog.clamp ? dialog.clamp[1] : null)
                     Accessible.name: App.tr("Highest")
                     onEditingFinished: dialog.kept(low.text, high.text)
                 }

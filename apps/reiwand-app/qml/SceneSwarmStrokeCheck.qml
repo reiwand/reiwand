@@ -97,6 +97,9 @@ QtObject {
         tools.load();
         if (pulse()?.phase?.[0] !== -12 || pulse()?.what !== "position" || pulse()?.from !== "top")
             throw new Error("waves: the phase or the position oscillation were not written: " + JSON.stringify(pulse()));
+        const said = CheckKit.find(tools, item => String(item.text ?? "").startsWith(App.tr("Where in the swing it starts, in turns") + " · "));
+        if (!said || said.text.indexOf(Number(12).toLocaleString(Qt.locale(), "f", 2)) < 0)
+            throw new Error("waves: the phase of a pulse is not shown as a number: " + said?.text);
         find("kinMoment").currentIndex = 3;
         find("kinAdd").clicked();
         tools.load();

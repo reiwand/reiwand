@@ -44,7 +44,7 @@ ColumnLayout {
         Layout.fillWidth: true
         wrapMode: Text.Wrap
         visible: SceneLook.calm
-        text: App.tr("With reduced motion the parallax and the camera shake stand still")
+        text: App.tr("With reduced motion the parallax and the camera shake stand still; scripts can read it and keep what they move still")
     }
 
     QQC2.Label {

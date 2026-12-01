@@ -56,8 +56,11 @@ QtObject {
         const n = shaped("number", {
                 "cursor": "x",
                 "invert": false,
+                "scale": 0.005,
                 "clamp": [0.2, 0.8]
             });
+        if (n.find("shapeScale").text !== "0.005")
+            throw new Error("bind: the scale of a link is shown as " + n.find("shapeScale").text);
         if (!n.offered)
             throw new Error("bind: a bound value has no way to shape its response");
         n.find("shapeInvert").toggle();

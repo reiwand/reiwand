@@ -3,11 +3,16 @@ use anyhow::Result;
 use serde_json::{Value, json};
 use std::f64::consts::TAU;
 
-const SAMPLES: usize = 48;
+const SAMPLES: usize = 96;
+const SPAN: f64 = 2.0;
 
 fn mean(range: &Value) -> f64 {
     let end = |i: usize| range[i].as_f64().unwrap_or(0.0);
     (end(0) + end(1)) / 2.0
+}
+
+fn mean_or(range: &Value, none: f64) -> f64 {
+    if range.is_array() { mean(range) } else { range.as_f64().unwrap_or(none) }
 }
 
 fn drop(system: &Value, s: &Value, speed: f64, z: f64) -> Value {
@@ -64,10 +69,11 @@ pub(super) fn waves(system: &Value) -> Vec<Value> {
         let o = f.get("oscillate")?;
         let (what, from) = (o["what"].as_str()?, o["from"].as_str().unwrap_or(""));
         let scale = [o["scale"][0].as_f64()?, o["scale"][1].as_f64()?];
-        let curve = |u: f64| -> Vec<f64> {
-            (0..=SAMPLES).map(|i| wave(what, from, scale, u, TAU * i as f64 / SAMPLES as f64)).collect()
-        };
-        Some(json!({ "index": index, "what": what, "from": from, "scale": scale,
+        let (freq, phase) = (mean_or(&o["freq"], 1.0), mean_or(&o["phase"], 0.0));
+        let turn = |i: usize| TAU * (freq * SPAN * i as f64 / SAMPLES as f64 + phase);
+        let curve =
+            |u: f64| -> Vec<f64> { (0..=SAMPLES).map(|i| wave(what, from, scale, u, turn(i))).collect() };
+        Some(json!({ "index": index, "what": what, "from": from, "scale": scale, "seconds": SPAN,
             "shared": o["random"] == "shared", "curves": [curve(0.0), curve(0.5), curve(1.0)] }))
     })
     .collect()

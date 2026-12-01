@@ -12266,9 +12266,12 @@ msgstr ""
 "segundo"
 
 #: apps/reiwand-app/qml/ScenePreviewEffects.qml
-msgid "With reduced motion the parallax and the camera shake stand still"
+msgid ""
+"With reduced motion the parallax and the camera shake stand still; scripts can "
+"read it and keep what they move still"
 msgstr ""
-"Con menos movimiento el paralaje y el temblor de la cámara se quedan quietos"
+"Con menos movimiento el paralaje y el temblor de la cámara se quedan quietos; "
+"los scripts pueden leerlo y dejar quieto lo que mueven"
 
 #: apps/reiwand-app/qml/ScenePreviewEffects.qml
 msgid "The glare above white is drawn"
@@ -14077,8 +14080,8 @@ msgid "Every %1 s"
 msgstr "Cada %1 s"
 
 #: apps/reiwand-app/qml/SceneSwarmBirths.qml
-msgid "Births drawn by the engine"
-msgstr "Nacimientos sorteados por el motor"
+msgid "Births drawn by Reiwand"
+msgstr "Nacimientos sorteados por Reiwand"
 
 #: apps/reiwand-app/qml/SceneSwarmBirths.qml
 msgid "%1 births written in the scene, again every %2 s"
@@ -23469,7 +23472,7 @@ msgstr "Escritos en una tabla"
 
 #: apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "Drawn by Reiwand"
-msgstr "Los dibuja Reiwand"
+msgstr "Sorteados por Reiwand"
 
 #: apps/reiwand-app/qml/SceneSwarmKin.qml
 msgid "Born as if it had followed for %1 s"
@@ -23530,3 +23533,7 @@ msgstr "hasta"
 #: apps/reiwand-app/qml/SceneBindTry.qml
 msgid "Turn around, scale or limit…"
 msgstr "Dar la vuelta, escalar o limitar…"
+
+#: apps/reiwand-app/qml/SceneSwarmWavePlot.qml
+msgid "The first %1 seconds"
+msgstr "Los primeros %1 segundos"

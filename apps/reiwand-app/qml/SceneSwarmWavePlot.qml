@@ -39,4 +39,13 @@ Canvas {
             ctx.stroke();
         });
     }
+
+    Text {
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: 4
+        color: Kirigami.Theme.disabledTextColor
+        font: Kirigami.Theme.smallFont
+        text: plot.wave ? App.tr("The first %1 seconds", plot.wave.seconds ?? 2) : ""
+    }
 }

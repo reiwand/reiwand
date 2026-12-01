@@ -25,6 +25,11 @@ ColumnLayout {
         return JSON.parse(tools.page.editor.value(SceneSwarmKnobs.pointer(tools.system, "/forces/" + index)) || "null");
     }
 
+    function span(pair, digits) {
+        const ends = (pair ?? [0, 0]).map(v => Number(v).toLocaleString(Qt.locale(), "f", digits));
+        return ends[0] === ends[1] ? ends[0] : App.tr("%1 to %2", ends[0], ends[1]);
+    }
+
     function patch(wave, change, gesture) {
         const v = force(wave.index);
         change(v.oscillate);
@@ -103,7 +108,7 @@ ColumnLayout {
             }
 
             QQC2.Label {
-                text: App.tr("How far it swings")
+                text: App.tr("How far it swings") + " · " + waves.span(row.modelData.scale, row.moves ? 0 : 2)
             }
 
             SceneRangeSlider {
@@ -120,7 +125,7 @@ ColumnLayout {
             }
 
             QQC2.Label {
-                text: App.tr("Swings a second")
+                text: App.tr("Swings a second") + " · " + waves.span(row.live.freq, 2)
             }
 
             SceneRangeSlider {
@@ -137,7 +142,7 @@ ColumnLayout {
             }
 
             QQC2.Label {
-                text: App.tr("Where in the swing it starts, in turns")
+                text: App.tr("Where in the swing it starts, in turns") + " · " + waves.span(row.live.phase, 2)
             }
 
             SceneRangeSlider {
@@ -168,7 +173,7 @@ ColumnLayout {
                     visible: row.moves
 
                     QQC2.Label {
-                        text: axis.modelData
+                        text: axis.modelData + " · " + Math.round((row.live.mask ?? [1, 1])[axis.index] * 100) + " %"
                     }
 
                     SceneSlider {

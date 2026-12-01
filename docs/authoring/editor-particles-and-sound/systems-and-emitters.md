@@ -123,7 +123,7 @@ If the layer cannot be read pixel by pixel (a 3D model or a dynamic text like a 
 
 ## How to give an emitter births written in a table
 
-**Where it is.** At the top of each **Emitter** block, the first line says where its births come from: **Births drawn by the engine**, or how many births a table writes and whether it starts over.
+**Where it is.** At the top of each **Emitter** block, the first line says where its births come from: **Births drawn by Reiwand**, or how many births a table writes and whether it starts over.
 
 **Steps**
 

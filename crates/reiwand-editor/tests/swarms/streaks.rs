@@ -34,6 +34,27 @@ fn handles_report_the_stretched_sprite_and_the_oscillation_curves() {
 }
 
 #[test]
+fn the_drawn_pulse_follows_its_frequency_and_its_phase() {
+    let root = tempfile::tempdir().unwrap();
+    let mut p = project(&root);
+    let drawn = |p: &mut _, freq: f64, phase: f64| {
+        let o = json!({ "what": "alpha", "from": "floor", "freq": [freq, freq], "phase": [phase, phase], "scale": [0, 1] });
+        edit(p, "force", json!({ "index": 0, "force": { "oscillate": o } })).unwrap();
+        handles(p)["waves"][0]["curves"][2].clone()
+    };
+    edit(
+        &mut p,
+        "force",
+        json!({ "force": { "oscillate": { "what": "alpha", "freq": [1, 1], "scale": [0, 1] } } }),
+    )
+    .unwrap();
+    let base = drawn(&mut p, 1.0, 0.0);
+    assert_ne!(base, drawn(&mut p, 2.0, 0.0), "the drawing does not change with the frequency");
+    assert_ne!(base, drawn(&mut p, 1.0, 0.25), "the drawing does not change with the phase");
+    assert_eq!(handles(&p)["waves"][0]["seconds"], 2.0);
+}
+
+#[test]
 fn handles_draw_a_near_and_a_far_drop_with_the_chosen_depth() {
     let root = tempfile::tempdir().unwrap();
     let mut p = project(&root);

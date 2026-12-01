@@ -23,7 +23,7 @@ ColumnLayout {
         QQC2.Label {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
-            text: !births.table ? App.tr("Births drawn by the engine") : births.table.end === "repeat" ? App.tr("%1 births written in the scene, again every %2 s", births.count, Math.round(births.table.period * 100) / 100) : App.tr("%1 births written in the scene, once", births.count)
+            text: !births.table ? App.tr("Births drawn by Reiwand") : births.table.end === "repeat" ? App.tr("%1 births written in the scene, again every %2 s", births.count, Math.round(births.table.period * 100) / 100) : App.tr("%1 births written in the scene, once", births.count)
         }
 
         QQC2.Button {
