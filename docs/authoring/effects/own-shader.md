@@ -67,6 +67,7 @@ Coordinates go from (0, 0) at the top left to (1, 1) at the bottom right. What t
 |------|------------|
 | `param(n)` | Parameter number *n* (from `0u`), in `.x`, `.xy` or `.rgb`. |
 | `tap(uv)`, `sample(t, uv)` | `tap` reads the first input of the pass; `sample(aux0, uv)` to `sample(aux3, uv)` read the second to the fifth, in the order of `inputs`; `sample` reads any texture. |
+| `table_at(i, k)` | Number `k` of a `table` parameter given as input `asset:<id>`, read through `aux<i>`, exactly as written. |
 | `mask_at(uv)` | The mask of the use, from 0 to 1. |
 | `px(pixels)` | Pixels converted to coordinate space. |
 | `straight(c)` | Removes the alpha premultiplication. |
@@ -193,7 +194,7 @@ carries a curve (`curve`, the same names as the keys) and fixed values for its p
 that was being seen, `after(uv)` the one coming in and `c.progress` goes from 0 to 1; the color it
 leaves is drawn opaque. See [`examples/own-transition`](../examples/own-transition/scene.json).
 
-A transition cannot use images, color tables, masks or emitters, and it costs at most 8 units: a
+A transition cannot use images, color tables, masks, emitters or tables of numbers, and it costs at most 8 units: a
 light one is seen at all quality levels and a medium one only at levels 2 and 3. If it does not
 pass the checks, the scene still opens: `reiwand-ctl pack check` says why and the wallpaper comes
 in with the usual fade. What the user chooses rules: without a transition, the change is direct,

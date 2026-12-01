@@ -75,6 +75,7 @@ pub enum Param {
     Color(Color),
     Text(String),
     Emitters(Vec<super::EffectEmitter>),
+    Table(Vec<f32>),
     Auto,
 }
 

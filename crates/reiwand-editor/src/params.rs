@@ -35,6 +35,7 @@ pub(crate) fn param(doc: &Value, p: &ParamDef, value: &Value, base: &str, depth:
         ParamKind::Int => ("integer", None),
         ParamKind::Enum | ParamKind::Blend => ("enum", None),
         ParamKind::Emitters => ("emitters", None),
+        ParamKind::Table => ("table", None),
     };
     let listed = match p.kind {
         ParamKind::Blend => {

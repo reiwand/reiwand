@@ -34,7 +34,12 @@ fn info(layer: &Layer, scene: &Scene) -> Json {
         .map(|e| {
             let params = scene.shader(&e.effect).into_iter().flat_map(|d| &d.params);
             let params: serde_json::Map<String, Json> = params
-                .map(|p| (p.id.clone(), json!({ "kind": p.kind, "min": p.min, "max": p.max })))
+                .map(|p| {
+                    let size = reiwand_scene::table_values(&p.prefill)
+                        .map(|l| l.len())
+                        .filter(|_| p.kind == reiwand_scene::ParamKind::Table);
+                    (p.id.clone(), json!({ "kind": p.kind, "min": p.min, "max": p.max, "size": size }))
+                })
                 .collect();
             json!({ "effect": e.effect, "name": e.name, "params": params })
         })

@@ -31,11 +31,14 @@ pub(crate) fn check(d: &Descriptor) -> Result<(), String> {
         return Ok(());
     }
     let pictured = |p: &&crate::ParamDef| {
-        matches!(p.kind, ParamKind::Texture | ParamKind::Lut | ParamKind::Mask | ParamKind::Emitters)
+        matches!(
+            p.kind,
+            ParamKind::Texture | ParamKind::Lut | ParamKind::Mask | ParamKind::Emitters | ParamKind::Table
+        )
     };
     if let Some(p) = d.params.iter().find(pictured) {
         return Err(format!(
-            "a transition takes no picture, lut, mask or emitters parameter such as {}",
+            "a transition takes no picture, lut, mask, emitters or table parameter such as {}",
             p.id
         ));
     }

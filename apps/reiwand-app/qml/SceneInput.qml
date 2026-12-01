@@ -26,6 +26,7 @@ ColumnLayout {
             "condition": hosts.condition,
             "vec2": editors.pair,
             "numbers": editors.numbers,
+            "table": editors.table,
             "curve": editors.curve,
             "stops": hosts.pairs,
             "points": hosts.pairs,

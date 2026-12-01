@@ -25,7 +25,7 @@ effects/defs.rs	4	Default builds the value in code (templates, editor prefill, t
 effects/handles.rs	2	field of runtime type Hold, not part of a saved format (and 1 more kinds)
 effects/parts.rs	3	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields
 eval.rs	5	lookup or text computation over runtime values (and 3 more kinds)
-eval/drawn.rs	26	field of runtime type Content, not part of a saved format (and 5 more kinds)
+eval/drawn.rs	27	field of runtime type Content, not part of a saved format (and 5 more kinds)
 eval/lamp3d.rs	1	internal computation over runtime values
 eval/lamps.rs	7	field of runtime type Lamp, not part of a saved format (and 1 more kinds)
 eval/shown.rs	5	size null means the canvas (and 2 more kinds)

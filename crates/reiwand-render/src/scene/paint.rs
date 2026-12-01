@@ -152,7 +152,16 @@ impl<'a> Painter<'a, '_, '_> {
             for e in effects {
                 let (id, slots, scale, mask) =
                     (&e.descriptor.id, e.slots, e.scale, (e.mask, &e.mask_texture));
-                let rest = (e.mask_strength, e.reach, e.chain, &e.textures, e.velocity, e.variant);
+                let rest = (
+                    e.mask_strength,
+                    e.reach,
+                    e.chain,
+                    &e.textures,
+                    e.velocity,
+                    e.variant,
+                    &e.emitters,
+                    &e.tables,
+                );
                 let _ = write!(h, "{:p}{id}{slots:?}{scale}{mask:?}{rest:?}", e.effect);
             }
         }

@@ -67,7 +67,8 @@ QtObject {
             "mask": App.tr("Mask"),
             "enum": App.tr("Choice"),
             "blend": App.tr("Blend mode"),
-            "emitters": App.tr("Emitters")
+            "emitters": App.tr("Emitters"),
+            "table": App.tr("Table of numbers")
         })
 
     function type(kind) {

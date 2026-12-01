@@ -55,7 +55,9 @@ impl Check<'_> {
                     {
                         self.texture(&path, id, lut)
                     }
-                    Value::Bound(b) if def.kind == ParamKind::Emitters => self.emitted(&path, def, b),
+                    Value::Bound(b) if matches!(def.kind, ParamKind::Emitters | ParamKind::Table) => {
+                        self.emitted(&path, def, b)
+                    }
                     Value::Bound(b) if b.layer.is_some() => self.fed(&path, def, b),
                     Value::Bound(b) if def.kind.asset() => {
                         match (&b.map, b.prop.as_ref().and_then(|p| self.props.get(p))) {

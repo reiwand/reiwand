@@ -93,7 +93,7 @@ reads in turn, redraws the layers that read it.
 
 The contract is the prelude above plus `aux4` to `aux7` (eight auxiliary textures in all), `mask_rgb(i, uv)` (every
 channel of `aux<i>` placed on the layer, for `mask` parameters, which the scene editor paints one channel at a time), `PI`,
-`tex_size(i)` (size in pixels of `aux<i>`), `daytime()` (0 at midnight to 1, in steps of a
+`tex_size(i)` (size in pixels of `aux<i>`), `table_at(i, k)` (number `k` of the `table` parameter read through `aux<i>`, exactly as written; past the end it gives the last one), `daytime()` (0 at midnight to 1, in steps of a
 minute), `parallax()` (the current parallax shift, before each layer's own depth), `cursor_last()`
 (the pointer one frame earlier, in fractions of the output), `grid_uv(i)` (the corner of the grid
 that vertex `i` of a pass with `grid` draws, six vertices a cell), `grid_position(uv)` (that point

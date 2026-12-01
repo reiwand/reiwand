@@ -81,6 +81,7 @@ pub struct EffectDraw<'a> {
     pub chain: usize,
     pub textures: Vec<(&'a str, String)>,
     pub emitters: Vec<(&'a str, Vec<crate::EffectEmitter>)>,
+    pub tables: Vec<(&'a str, Vec<f32>)>,
     pub velocity: [f32; 2],
     pub variant: u32,
     pub frozen: bool,
@@ -144,7 +145,8 @@ pub struct Frame<'a> {
     pub looks: Vec<super::Look<'a>>,
 }
 
-type Inputs<'a> = (Vec<(&'a str, String)>, Vec<(&'a str, Vec<crate::EffectEmitter>)>);
+type Lists<'a> = (Vec<(&'a str, Vec<crate::EffectEmitter>)>, Vec<(&'a str, Vec<f32>)>);
+type Inputs<'a> = (Vec<(&'a str, String)>, Lists<'a>);
 
 pub(super) fn inputs<'a>(
     cx: &crate::resolve::Context<'a>,
@@ -165,5 +167,12 @@ pub(super) fn inputs<'a>(
         crate::Param::Emitters(list) => (p.id.as_str(), list.clone()),
         _ => (p.id.as_str(), Vec::new()),
     });
-    (textures.collect(), lists.collect())
+    let tables = d.params.iter().filter(|p| p.kind == crate::ParamKind::Table);
+    let tables = tables.map(|p| {
+        let held = found(&p.id)
+            .and_then(|v| crate::table_values(&v))
+            .filter(|l| p.accepts(&crate::Param::Table(l.clone())));
+        (p.id.as_str(), held.or_else(|| crate::table_values(&p.prefill)).unwrap_or_default())
+    });
+    (textures.collect(), (lists.collect(), tables.collect()))
 }

@@ -137,3 +137,20 @@ fn mask_rgb(i: u32, uv: vec2<f32>) -> vec4<f32> {
         default: { return textureSampleLevel(aux7, samp, l, 0.0); }
     }
 }
+
+fn table_at(i: u32, at: u32) -> f32 {
+    let p = vec2<i32>(i32(min(at, u32(max(tex_size(i).x, 1.0)) - 1u)), 0);
+    var t: vec4<f32>;
+    switch i {
+        case 0u: { t = textureLoad(aux0, p, 0); }
+        case 1u: { t = textureLoad(aux1, p, 0); }
+        case 2u: { t = textureLoad(aux2, p, 0); }
+        case 3u: { t = textureLoad(aux3, p, 0); }
+        case 4u: { t = textureLoad(aux4, p, 0); }
+        case 5u: { t = textureLoad(aux5, p, 0); }
+        case 6u: { t = textureLoad(aux6, p, 0); }
+        default: { t = textureLoad(aux7, p, 0); }
+    }
+    let b = vec4<u32>(round(t * 255.0));
+    return bitcast<f32>(b.x | (b.y << 8u) | (b.z << 16u) | (b.w << 24u));
+}

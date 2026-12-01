@@ -79,7 +79,7 @@ program's effects), and layers use them like any other:
 |-------|--------------|
 | `id` | The same as in `effects` of the scene. |
 | `name` | The name, a text or one per language: `{ "en": "Duotone", "de": "Zweifarbig" }`. |
-| `params` | Up to 24 parameters: `float`, `int`, `bool`, `color`, `vec2`, `texture`, `lut`, `enum`, `blend`, `position`, `mask` and `emitters`. Each with `id`, `prefill` (the value the editor fills it with), `min` and `max`. |
+| `params` | Up to 24 parameters: `float`, `int`, `bool`, `color`, `vec2`, `texture`, `lut`, `enum`, `blend`, `position`, `mask`, `emitters` and `table` (a list of up to 256 numbers, as many as its `prefill`, that the shader reads with `table_at(i, k)` from input `asset:<id>`). Each with `id`, `prefill` (the value the editor fills it with), `min` and `max`. |
 | `passes` | The drawing passes. Without `fuse`, at least one: `{ "entry": "fs_haze" }`. |
 | `fuse` | `color` or `uv`, for single-pass effects that can be fused with their neighbors. |
 | `cost` | **Required**: `{ "taps", "passes", "scale" }`: image reads per pixel, number of passes and size of the passes as a fraction of the layer. |

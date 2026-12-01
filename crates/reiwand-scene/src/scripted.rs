@@ -56,6 +56,7 @@ fn finite<const N: usize>(v: Option<[f32; N]>, lo: f32, hi: f32) -> Option<[f32;
 
 fn listed(p: &Param) -> bool {
     !matches!(p, Param::Emitters(l) if l.len() > crate::MAX_EFFECT_EMITTERS || !l.iter().all(crate::EffectEmitter::fits))
+        && !matches!(p, Param::Table(l) if !crate::table_fits(l, l.len()))
 }
 
 fn one(v: Option<f32>, lo: f32, hi: f32) -> Option<f32> {

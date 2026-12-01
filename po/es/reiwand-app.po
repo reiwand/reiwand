@@ -23733,3 +23733,11 @@ msgstr "Velocidad en profundidad (px/s)"
 #: apps/reiwand-app/qml/SceneSwarmBirthMore.qml
 msgid "Depth needs Perspective, under Look."
 msgstr "La profundidad necesita Perspectiva, en Aspecto."
+
+#: apps/reiwand-app/qml/facade/SceneEffects.qml
+msgid "Table of numbers"
+msgstr "Tabla de números"
+
+#: apps/reiwand-app/qml/SceneTable.qml
+msgid "%1 numbers, from %2 to %3, set by keys or by a script"
+msgstr "%1 números, de %2 a %3, puestos por claves o por un script"

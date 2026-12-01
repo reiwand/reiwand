@@ -68,6 +68,8 @@ export function paramValue(def, value, id) {
             return String(value);
         case "emitters":
             return emitterList(value, id);
+        case "table":
+            return numbers(value, def.size, id).map(clamp);
         default:
             throw new TypeError(`${id} cannot be set by a script`);
     }

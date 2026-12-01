@@ -35,10 +35,14 @@ pub(crate) fn check(d: &Descriptor) -> Result<(), String> {
     if d.stage != Stage::Material {
         return Ok(());
     }
-    let unusable =
-        |p: &&crate::ParamDef| matches!(p.kind, ParamKind::Lut | ParamKind::Mask | ParamKind::Emitters);
+    let unusable = |p: &&crate::ParamDef| {
+        matches!(p.kind, ParamKind::Lut | ParamKind::Mask | ParamKind::Emitters | ParamKind::Table)
+    };
     if let Some(p) = d.params.iter().find(unusable) {
-        return Err(format!("a material shader takes no lut, mask or emitters parameter such as {}", p.id));
+        return Err(format!(
+            "a material shader takes no lut, mask, emitters or table parameter such as {}",
+            p.id
+        ));
     }
     if d.params.len() > MAX_MATERIAL_PARAMS {
         return Err(format!("a material shader has at most {MAX_MATERIAL_PARAMS} parameters"));

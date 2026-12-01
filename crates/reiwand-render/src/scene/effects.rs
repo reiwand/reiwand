@@ -170,7 +170,9 @@ impl Painter<'_, '_, '_> {
                     }
                     Some(("asset", p)) => at.fed.get(p).or_else(|| {
                         let drawn = self.asset(at.e, p, ParamKind::Texture);
-                        drawn.or_else(|| self.asset(at.e, p, ParamKind::Emitters))
+                        drawn
+                            .or_else(|| self.asset(at.e, p, ParamKind::Emitters))
+                            .or_else(|| self.asset(at.e, p, ParamKind::Table))
                     }),
                     _ => None,
                 }

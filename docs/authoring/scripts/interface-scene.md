@@ -108,7 +108,7 @@ Other members of a layer:
 **Effects.** `layer.effect(0)` or `layer.effect("glow")` (the name is put in `uses`,
 `[a-z0-9_]{1,32}`) gives `enabled`, `set(parameter, value)`, `get(parameter)`, `reset()`, `index`,
 `name` and `effect`. `set` accepts numbers, vectors, colors, switches, blend modes and lists of
-emitters (up to 64 `{ from, to, angle, strength }`), checks them against the description of the
+emitters (up to 64 `{ from, to, angle, strength }`) and tables (a list or a `Float32Array` of as many numbers as the `prefill` of the parameter), checks them against the description of the
 effect and clamps them to its range. The images of an effect cannot be changed. What you set lasts
 until you change it.
 

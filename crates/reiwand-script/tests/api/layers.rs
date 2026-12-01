@@ -135,3 +135,29 @@ fn scripts_set_fluid_emitters_clamped_and_refuse_lists_that_are_no_emitters() {
     assert_eq!(list, &vec![point, line]);
     assert_eq!(text(&out, "pic"), "TypeError TypeError TypeError TypeError 0.5");
 }
+
+#[test]
+fn scripts_set_a_table_of_its_size_from_a_list_or_a_typed_array() {
+    let d = r#"{ "id": "script_table", "params": [{ "id": "levels", "type": "table", "prefill": [0, 0, 0] }],
+        "passes": [{ "entry": "fs_a", "inputs": ["previous", "asset:levels"] }] }"#;
+    let d = reiwand_scene::Descriptor::parse(&reiwand_fill::descriptors::completed(d), "").unwrap();
+    reiwand_scene::register(d).unwrap();
+    let source = r#"
+        import { scene } from "reiwand";
+        const meter = scene.layer("pic").effect(0);
+        const errors = [];
+        for (const bad of [3, [1, 2], [1, 2, Number.NaN], "loud"]) {
+            try { meter.set("levels", bad); } catch (e) { errors.push(e.constructor.name); }
+        }
+        meter.set("levels", new Float32Array([0.5, 2, -1]));
+        export function update() { scene.layer("pic").text = errors.join(" "); }
+    "#;
+    let scene = json!({
+        "scripts": [{ "path": "main.js", "uses": ["effects"] }],
+        "layers": [{ "blend_space": "canvas", "id": "pic", "type": "solid", "color": "#808080",
+            "effects": [{ "effect": "script_table", "params": { "levels": [0, 0, 0] } }] }]
+    });
+    let out = at(&mut staged(scene, &[("main.js", source)]), 0.0).unwrap();
+    assert_eq!(out.effects["pic"][0].params["levels"], reiwand_scene::Param::Table(vec![0.5, 2.0, -1.0]));
+    assert_eq!(text(&out, "pic"), "TypeError TypeError TypeError TypeError");
+}

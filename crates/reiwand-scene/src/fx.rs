@@ -174,7 +174,9 @@ impl Descriptor {
         match input.split_once(':') {
             Some(("pass", k)) => k.parse::<usize>().is_ok_and(|k| k < n),
             Some(("asset", p)) => {
-                [ParamKind::Texture, ParamKind::Mask, ParamKind::Emitters].into_iter().any(|k| kind(p, k))
+                [ParamKind::Texture, ParamKind::Mask, ParamKind::Emitters, ParamKind::Table]
+                    .into_iter()
+                    .any(|k| kind(p, k))
             }
             Some(("target", t)) => self.targets.contains_key(t),
             Some(_) => false,

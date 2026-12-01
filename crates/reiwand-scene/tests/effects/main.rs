@@ -12,6 +12,7 @@ mod lighter;
 mod locality;
 mod spoken;
 mod spread;
+mod tabled;
 
 const VIEW: [f32; 4] = [0.0, 0.0, 64.0, 32.0];
 

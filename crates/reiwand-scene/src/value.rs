@@ -8,10 +8,12 @@ use std::collections::BTreeMap;
 mod emitters;
 mod kinds;
 mod listen;
+mod tables;
 
 pub use emitters::{EMITTER_TEXELS, EffectEmitter, MAX_EFFECT_EMITTERS, emitter_key, emitter_texels};
 pub use kinds::{AudioChannel, AudioKind, AudioUnit, Axis, Band, Level, Param, Reference, Vec2, Vec3};
 pub use listen::{Listen, MAX_LISTENS, MAX_SCRIPT_LISTENS, SceneListen};
+pub use tables::{MAX_TABLE, table_fits, table_key, table_texels, table_values};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(untagged)]

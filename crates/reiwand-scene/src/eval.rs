@@ -101,7 +101,7 @@ fn emit<'a>(
         else {
             continue;
         };
-        let (textures, emitters) = drawn::inputs(cx, d, effect, &found);
+        let (textures, (emitters, tables)) = drawn::inputs(cx, d, effect, &found);
         let mask_texture = masked(cx, mask);
         let mask_strength = strength(cx, mask);
         let follows = d.velocity.as_ref().and_then(|v| d.param(v)).is_some_and(|i| slots[i][0] != 0.0);
@@ -126,6 +126,7 @@ fn emit<'a>(
             chain,
             textures,
             emitters,
+            tables,
             velocity,
             heard: cx.listened(&d.audio),
         };

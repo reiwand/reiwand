@@ -2,9 +2,9 @@ use anyhow::{Result, anyhow, ensure};
 use reiwand_core::message::said;
 use serde_json::{Map, Value, json};
 
-pub const KINDS: [&str; 12] = [
+pub const KINDS: [&str; 13] = [
     "float", "vec2", "color", "bool", "texture", "lut", "int", "enum", "blend", "position", "mask",
-    "emitters",
+    "emitters", "table",
 ];
 pub const FIELDS: [&str; 19] = [
     "name",
@@ -55,6 +55,7 @@ fn default_of(kind: &str) -> Value {
         "texture" | "mask" => json!("white"),
         "lut" => json!(""),
         "emitters" => json!([]),
+        "table" => json!([0.0]),
         _ => json!(0),
     }
 }

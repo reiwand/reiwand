@@ -2,7 +2,7 @@ use crate::scripted::{Extent, LayerRead};
 use crate::{Kind, Layer, LayerOverride, MAX_LAYERS, MAX_SPAWNED, ParamKind, Runtime, ScriptOutputs};
 use std::collections::HashMap;
 
-const SCRIPTED: [ParamKind; 9] = [
+const SCRIPTED: [ParamKind; 10] = [
     ParamKind::Float,
     ParamKind::Int,
     ParamKind::Enum,
@@ -12,6 +12,7 @@ const SCRIPTED: [ParamKind; 9] = [
     ParamKind::Bool,
     ParamKind::Blend,
     ParamKind::Emitters,
+    ParamKind::Table,
 ];
 
 impl Runtime {

@@ -12,6 +12,9 @@ impl Animate for Param {
             (Param::Emitters(a), Param::Emitters(b)) if a.len() == b.len() => {
                 Param::Emitters(a.iter().zip(b).map(|(a, b)| a.lerp(b, f)).collect())
             }
+            (Param::Table(a), Param::Table(b)) if a.len() == b.len() => {
+                Param::Table(a.iter().zip(b).map(|(a, b)| a + (b - a) * f).collect())
+            }
             _ if f < 1.0 => self.clone(),
             _ => to.clone(),
         }
@@ -26,6 +29,12 @@ impl Animate for Param {
                     .ok()
                     .filter(|l: &Vec<crate::EffectEmitter>| !l.is_empty())
                     .map(Param::Emitters)
+                    .or_else(|| {
+                        serde_json::from_value(v.clone())
+                            .ok()
+                            .filter(|l: &Vec<f32>| l.len() > 2)
+                            .map(Param::Table)
+                    })
             }),
         }
     }

@@ -129,4 +129,5 @@ pub enum ParamKind {
     Position,
     Mask,
     Emitters,
+    Table,
 }

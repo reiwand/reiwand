@@ -17,6 +17,9 @@ impl ParamDef {
             (ParamKind::Emitters, Param::Emitters(list)) => {
                 list.len() <= crate::MAX_EFFECT_EMITTERS && list.iter().all(crate::EffectEmitter::fits)
             }
+            (ParamKind::Table, value) => crate::table_values(value).is_some_and(|l| {
+                crate::table_values(&self.prefill).is_some_and(|d| crate::table_fits(&l, d.len()))
+            }),
             (kind, value) => matches!(
                 (kind, value),
                 (ParamKind::Float, Param::Number(_))
@@ -57,6 +60,9 @@ impl ParamDef {
                 [if blows { list.len().min(crate::MAX_EFFECT_EMITTERS) as f32 } else { 0.0 }, 0.0, 0.0, 0.0]
             }
             (ParamKind::Texture | ParamKind::Lut | ParamKind::Mask, _) => [0.0; 4],
+            (ParamKind::Table, _) => {
+                [crate::table_values(&self.prefill).map_or(0.0, |d| d.len() as f32), 0.0, 0.0, 0.0]
+            }
             _ => self.slot(&self.prefill),
         }
     }

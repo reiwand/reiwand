@@ -25,7 +25,7 @@ every layer kind, variant and list item and fails when an option or a shown valu
 translation or a raw JSON field holds a plain text. Effect parameters come from the descriptor of
 the effect, with its `label` as `title` and its `help` as `help` (a tooltip) in the language of the
 desktop; a `texture` or `mask` parameter offers the image assets and every other layer, written as
-`{ "layer": "<id>" }`, and every entry of `options` is a field of its own, with its values as
+`{ "layer": "<id>" }`, a `table` parameter shows its numbers as a line, with how many there are and the lowest and highest, and is written with `set` (whole lists, keys or a `map`) or by a script, and every entry of `options` is a field of its own, with its values as
 choices and bindable to a property. A parameter that has a handle on the canvas draws it
 while the effect use or that field is selected, placed where the renderer puts it under the parents,
 groups, anchor, origin and parallax of the layer, and the query `effect_handles` (`layer`, `index`,

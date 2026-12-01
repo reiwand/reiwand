@@ -18,6 +18,7 @@ Item {
     readonly property Component mask: maskEditor
     readonly property Component rig: rigEditor
     readonly property Component refs: refsEditor
+    readonly property Component table: tableEditor
 
     visible: false
 
@@ -150,6 +151,11 @@ Item {
     Component {
         id: maskEditor
         SceneMask { input: host.input }
+    }
+
+    Component {
+        id: tableEditor
+        SceneTable { input: host.input }
     }
 
     Component {
