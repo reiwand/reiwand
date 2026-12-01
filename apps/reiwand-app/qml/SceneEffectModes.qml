@@ -46,6 +46,15 @@ ColumnLayout {
             "texts": [App.tr("With the screen"), App.tr("In the layer's plane")],
             "tip": "",
             "kinds": []
+        },
+        {
+            "key": "effect_input",
+            "arg": "input",
+            "words": ["premultiplied", "blended"],
+            "name": App.tr("What the effects of a text are given"),
+            "texts": [App.tr("Multiplied by alpha"), App.tr("Over what is behind")],
+            "tip": App.tr("Over what is behind, the colour of the text is mixed over what is behind the layer and the effects get the coverage squared as alpha."),
+            "kinds": ["text"]
         }
     ]
 

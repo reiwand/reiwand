@@ -152,6 +152,13 @@ pub(crate) fn edit(dir: &Path, doc: &Value, e: &L) -> Result<Vec<Op>> {
         L::EffectPlane { layer: id, plane } => {
             set(doc, &format!("{}/effect_plane", layer(doc, id)?.0), json!(plane))
         }
+        L::EffectInput { layer: id, input } => {
+            let (path, found) = layer(doc, id)?;
+            let text =
+                said("editor.input_not_text", "only a text layer chooses what its effects are given", &[]);
+            ensure!(found["type"] == "text", text);
+            set(doc, &format!("{path}/effect_input"), json!(input))
+        }
         L::Depth { layer: id, depth, replace } => super::glide::depth(doc, id, *depth, *replace)?,
         L::Instance { layer: id, values, clear } => {
             let (path, found) = layer(doc, id)?;

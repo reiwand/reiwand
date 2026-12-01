@@ -200,6 +200,23 @@ reiwand-ctl scene act my-scene add_layer '{"kind":"text","id":"title"}'
 reiwand-ctl scene act my-scene layer '{"effect_plane":{"layer":"title","plane":"layer"}}'
 ```
 
+### `layer` with `effect_input`
+
+Choose what the effects of a text are given. In the app it is the last menu under **Effects** of a text layer: **Multiplied by alpha** or **Over what is behind**.
+
+| Argument | Type | What it means |
+|---|---|---|
+| `layer` | text | (required) Layer id of a text layer. |
+| `input` | text | (`effect_input`, required) `premultiplied` gives the colour already multiplied by the coverage of each pixel, as scenes drew before; `blended` gives the colour of the text mixed over what is behind the layer by that coverage, with the coverage squared as alpha. |
+
+Any other word, and any layer that is not a text, is rejected.
+
+```sh
+reiwand-ctl scene act my-scene add_layer '{"kind":"text","id":"title"}'
+reiwand-ctl scene act my-scene effects '{"add":{"layer":"title","effect":"vignette"}}'
+reiwand-ctl scene act my-scene layer '{"effect_input":{"layer":"title","input":"blended"}}'
+```
+
 ### `effect_rule`
 
 Changes what a parameter of a package effect asks for in order to animate: an input (time, the pointer, sound or clicks), another parameter that must be on, or another parameter that takes over from it. The scene only spends frames on what someone asks for. It only applies to the package's own effects; the built-in ones keep their rules. In the app, the effect's **Asks for** section. Whatever you do not name stays; empty text removes that rule.

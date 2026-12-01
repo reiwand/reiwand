@@ -3440,6 +3440,10 @@ msgstr "over \"sheet\" solo vale en una capa de malla"
 msgid "a sound or light layer takes no effects"
 msgstr "una capa de sonido o de luz no lleva efectos"
 
+#: crates/reiwand-editor/src/shaping/layers.rs
+msgid "only a text layer chooses what its effects are given"
+msgstr "solo una capa de texto elige qué reciben sus efectos"
+
 #: crates/reiwand-editor/src/shaping/glide.rs
 msgid "a parallax depth goes from -10 to 10"
 msgstr "una profundidad de paralaje va de -10 a 10"

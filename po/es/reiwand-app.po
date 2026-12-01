@@ -23710,6 +23710,18 @@ msgstr "Con la pantalla"
 msgid "In the layer's plane"
 msgstr "En el plano de la capa"
 
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "What the effects of a text are given"
+msgstr "Qué reciben los efectos de un texto"
+
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Over what is behind"
+msgstr "Sobre lo que hay detrás"
+
+#: apps/reiwand-app/qml/SceneEffectModes.qml
+msgid "Over what is behind, the colour of the text is mixed over what is behind the layer and the effects get the coverage squared as alpha."
+msgstr "Sobre lo que hay detrás, el color del texto se mezcla sobre lo que hay detrás de la capa y los efectos reciben la cobertura al cuadrado como alfa."
+
 #: apps/reiwand-app/qml/SceneEffectModes.qml
 msgid "On the texels of the picture, a picture shown smaller than its size keeps its own detail under waves, shake and masks, and costs more."
 msgstr "Sobre los texeles de la imagen, una imagen mostrada más chica que su tamaño conserva su propio detalle bajo ondas, sacudidas y máscaras, y cuesta más."

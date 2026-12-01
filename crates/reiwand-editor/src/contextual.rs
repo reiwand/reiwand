@@ -8,6 +8,11 @@ pub(crate) const EFFECT_WORDS: [(&str, &str); 4] = [
     ("effect_plane", "screen"),
 ];
 
+pub(crate) fn words_of(kind: Option<&Value>) -> impl Iterator<Item = (&'static str, &'static str)> {
+    let text = (kind.and_then(Value::as_str) == Some("text")).then_some(("effect_input", "premultiplied"));
+    EFFECT_WORDS.into_iter().chain(text)
+}
+
 pub(crate) fn fill(value: &mut Value) {
     match value {
         Value::Array(list) => list.iter_mut().for_each(fill),
@@ -15,7 +20,8 @@ pub(crate) fn fill(value: &mut Value) {
             map.values_mut().for_each(fill);
             let effects = map.get("effects").and_then(Value::as_array).is_some_and(|e| !e.is_empty());
             if effects && map.get("type").is_some_and(Value::is_string) {
-                for (key, word) in EFFECT_WORDS {
+                let kind = map.get("type").cloned();
+                for (key, word) in words_of(kind.as_ref()) {
                     if map.get(key).is_none_or(Value::is_null) {
                         map.insert(key.into(), json!(word));
                     }
@@ -92,7 +98,7 @@ pub(crate) fn effect_words(doc: &Value, ops: &[Op]) -> Vec<Op> {
         else {
             continue;
         };
-        for (key, word) in EFFECT_WORDS {
+        for (key, word) in words_of(layer.get("type")) {
             let path = format!("{at}/{key}");
             let given = ops.iter().chain(&more).filter_map(written).any(|(p, _)| *p == path);
             if layer.get(key).is_none_or(Value::is_null) && !given {
