@@ -82,7 +82,8 @@ language of whoever uses the wallpaper, use `time.format(...)` (below).
 2. List it in `scene.json`, in `scripts`:
 
 ```json
-"scripts": [{ "path": "scripts/follow.js", "events": ["update"], "uses": ["pointer"], "params": {} }]
+"scripts": [{ "path": "scripts/follow.js", "events": ["update"], "uses": ["pointer"], "params": {},
+              "applies": "next_frame" }]
 ```
 
 There are two ways to do it without editing the JSON by hand:

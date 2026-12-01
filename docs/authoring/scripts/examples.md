@@ -193,7 +193,8 @@ export const spin = (degrees, { params }) => ((degrees ?? 0) + params.speed * en
 
 ```json
 "scripts": [{ "path": "scripts/spin.js", "events": ["update"], "uses": [],
-              "params": { "speed": { "type": "number", "default": 30, "min": -720, "max": 720 } } }]
+              "params": { "speed": { "type": "number", "default": 30, "min": -720, "max": 720 } },
+              "applies": "next_frame" }]
 ```
 
 The `blade_slow` layer spins at the speed from `params` and `blade_fast` changes its own:
