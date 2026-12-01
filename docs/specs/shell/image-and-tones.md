@@ -62,7 +62,9 @@ A single place per skeleton and one notice at a time: first the service error, t
 notice and last the passing notice (`showPassiveNotification`), which goes away by itself after 7 s
 (`Look.noticeShort`, or the milliseconds it is given), 30 s when it is given `"long"`
 (`Look.noticeLong`), or with its close button. A notice that offers "Undo" is not replaced: a notice
-that comes while it shows waits and appears when it goes. All three are drawn with the same `Toast` piece (see
+that comes while it shows waits and appears when it goes. While such a notice shows (outside the
+work skeleton, whose Ctrl+Z is the editor's), Ctrl+Z takes its "Undo" from wherever the focus is,
+the keys at the foot add "Ctrl+Z Undo", and its button and close are in the Tab order. All three are drawn with the same `Toast` piece (see
 `settings-pieces.md`): the service error in Coral and with a cross (hidden until it changes), the
 passing one with its action ("Undo", for example) and its tone. While the pointer or focus is on the
 notice it does not go away. Notices go on the right edge, the same as the progress of tasks,
