@@ -27,6 +27,12 @@ fn glyphs(here: &Path) -> BTreeMap<String, PathBuf> {
     found
 }
 
+fn put(path: &Path, contents: &str) {
+    if fs::read_to_string(path).ok().as_deref() != Some(contents) {
+        fs::write(path, contents).unwrap();
+    }
+}
+
 fn file(qrc: &mut String, alias: &str, path: &Path) {
     writeln!(qrc, "<file alias=\"{alias}\">{}</file>", path.display()).unwrap();
 }
@@ -40,7 +46,7 @@ pub fn write(here: &Path, out: &Path) -> PathBuf {
     let mut names: BTreeMap<String, PathBuf> = BTreeMap::new();
     for (name, source) in &glyphs {
         let target = drawn.join(format!("{name}.svg"));
-        fs::write(&target, fs::read_to_string(source).unwrap().replace("currentColor", &ink)).unwrap();
+        put(&target, &fs::read_to_string(source).unwrap().replace("currentColor", &ink));
         names.insert(name.clone(), target);
     }
     for line in fs::read_to_string(here.join("icons/names.txt")).unwrap().lines() {
@@ -54,7 +60,7 @@ pub fn write(here: &Path, out: &Path) -> PathBuf {
         }
     }
     let theme = out.join("look-index.theme");
-    fs::write(&theme, THEME).unwrap();
+    put(&theme, THEME);
     let mut qrc =
         String::from("<!DOCTYPE RCC><RCC version=\"1.0\">\n<qresource prefix=\"/icons/reiwand\">\n");
     file(&mut qrc, "index.theme", &theme);
@@ -75,6 +81,6 @@ pub fn write(here: &Path, out: &Path) -> PathBuf {
     }
     qrc.push_str("</qresource>\n</RCC>\n");
     let path = out.join("look.qrc");
-    fs::write(&path, qrc).unwrap();
+    put(&path, &qrc);
     path
 }
