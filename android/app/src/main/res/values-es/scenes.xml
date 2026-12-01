@@ -55,10 +55,9 @@
     <string name="level_chosen">Nivel elegido por ti: se mantiene aunque el teléfono no se esté cargando o esté caliente.</string>
     <string name="level_over">Esta escena cuesta %1$s unidades por fotograma en este nivel, más de las %2$s que se calcula que aguanta este teléfono: puede perder fotogramas y gastar más batería.</string>
     <string name="frames_slow">Sus fotogramas tardan %1$s ms en el procesador gráfico, más que los %2$s ms que tiene cada fotograma: se pierden fotogramas y se gasta más batería.</string>
-    <string name="auto_would_stop">La calidad automática la dejaría quieta en su póster.</string>
+    <string name="auto_heavy_lowest">Sigue siendo pesada en el nivel más bajo, así que puede perder fotogramas en cualquier nivel.</string>
     <string name="auto_would_lower">La calidad automática la bajaría.</string>
-    <string name="level_stopped">Esta escena es demasiado pesada para este teléfono, así que la calidad automática la deja quieta en su póster. Un nivel fijo la reproduce igual, con menos fotogramas por segundo y más gasto de batería.</string>
-    <string name="level_triangles">Esta escena dibuja más triángulos de modelos de los que aguanta este teléfono: puede perder fotogramas y gastar más batería. La calidad automática la dejaría quieta en su póster.</string>
+    <string name="level_triangles">Esta escena dibuja más triángulos de modelos de los que aguanta este teléfono: puede perder fotogramas y gastar más batería en cualquier nivel.</string>
     <string name="level_kept">Los efectos que quedan fuera para proteger la GPU siguen fuera en todos los niveles: %1$d</string>
     <string name="frame_measured">Tiempo de GPU medido: %1$s ms por fotograma, con un objetivo de %2$s ms. %3$s</string>
     <string name="frame_unmeasured">Tiempo de GPU sin medir todavía. %1$s</string>
@@ -66,7 +65,7 @@
     <string name="verdict_fits">Los fotogramas caben: el nivel se mantiene.</string>
     <string name="verdict_lower">Los fotogramas tardan más que el objetivo: la próxima vez que la escena no se vea baja un nivel.</string>
     <string name="verdict_room">A los fotogramas les sobra tiempo: la próxima vez que la escena no se vea prueba el nivel de arriba.</string>
-    <string name="verdict_still">Ni el nivel más bajo alcanza: la próxima vez que la escena no se vea queda quieta en su póster.</string>
+    <string name="verdict_lowest">Los fotogramas tardan más que el objetivo en el nivel más bajo: la escena sigue moviéndose, con menos fotogramas por segundo.</string>
     <string name="hdr_output">HDR en las pantallas que lo admiten</string>
     <string name="hdr_auto">Automático: en pantallas HDR, mientras se carga, para escenas con colores brillantes en la calidad más alta</string>
     <string name="hdr_on">Siempre que la pantalla lo admita, también con batería</string>

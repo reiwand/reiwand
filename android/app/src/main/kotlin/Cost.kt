@@ -10,9 +10,8 @@ import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 
 fun costWords(auto: String, over: Boolean): Int? = when {
-    over -> if (auto == "stop") R.string.auto_would_stop else R.string.auto_would_lower
-    auto == "stop" -> R.string.level_triangles
-    auto == "still" -> R.string.level_stopped
+    over -> if (auto == "heavy") R.string.auto_heavy_lowest else R.string.auto_would_lower
+    auto == "heavy" -> R.string.level_triangles
     else -> null
 }
 
@@ -21,7 +20,7 @@ fun verdictWords(verdict: String): Int? = when (verdict) {
     "fits" -> R.string.verdict_fits
     "lower" -> R.string.verdict_lower
     "room" -> R.string.verdict_room
-    "still" -> R.string.verdict_still
+    "lowest" -> R.string.verdict_lowest
     else -> null
 }
 

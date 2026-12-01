@@ -44,10 +44,9 @@ class CostWarningTest {
         compose.onNodeWithText(context.getString(id, *args), substring = true).assertIsDisplayed()
 
     @Test
-    fun aStillSceneTellsWhyUnderTheQualitySetting() {
-        shown("""{ "auto": "still", "over": null, "slow": null, "left_out": [], "verdict": "still", "frame_ms": 70.0, "period_ms": 16.7 }""")
-        told(R.string.level_stopped)
-        told(R.string.frame_measured, "70.0", "16.7", context.getString(R.string.verdict_still))
+    fun aSceneTooSlowAtTheLowestLevelSaysItKeepsPlaying() {
+        shown("""{ "auto": "", "over": null, "slow": null, "left_out": [], "verdict": "lowest", "frame_ms": 70.0, "period_ms": 16.7 }""")
+        told(R.string.frame_measured, "70.0", "16.7", context.getString(R.string.verdict_lowest))
     }
 
     @Test

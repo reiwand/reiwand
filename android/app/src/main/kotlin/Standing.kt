@@ -41,7 +41,6 @@ fun standing(watched: Boolean): JSONObject {
 @Composable
 fun Standing(report: JSONObject) {
     val (ph, title, text) = when {
-        report.optString("auto") == "still" -> Triple(Ph.Pause, R.string.still_heavy, R.string.still_heavy_why)
         report.optString("reason") in BATTERY -> Triple(Ph.BatteryLow, R.string.lowered_battery, R.string.lowered_battery_why)
         report.optString("reason") == "heat" -> Triple(Ph.ThermometerHot, R.string.lowered_heat, R.string.lowered_heat_why)
         else -> return

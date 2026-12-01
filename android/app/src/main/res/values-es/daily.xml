@@ -2,10 +2,6 @@
 <resources>
     <string name="kind_web">Página web</string>
 
-    <string name="still_heavy">Quieta porque es pesada</string>
-
-    <string name="still_heavy_why">Se ve su imagen fija para cuidar la batería y la temperatura.</string>
-
     <string name="lowered_battery">Calidad reducida por la batería</string>
 
     <string name="lowered_battery_why">Vuelve sola al cargar.</string>
