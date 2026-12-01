@@ -7,7 +7,8 @@ fn spaced(steps: f64, offset: f64, n: usize, end: Json) -> Json {
     json!({ "end": end["end"], "period": end["period"], "time": time,
         "offset": vec![[0, 0]; n], "velocity": vec![[600, 0]; n], "size": (0..n).map(|k| k + 1).collect::<Vec<_>>(),
         "life": vec![30; n], "rotation": vec![0; n], "spin": vec![0; n], "frame": vec![0; n],
-        "color": vec![[1, 1, 1]; n], "alpha": vec![1; n], "random": vec![0.5; n] })
+        "color": vec![[1, 1, 1]; n], "alpha": vec![1; n], "random": vec![0.5; n],
+        "depth": vec![0; n], "depth_speed": vec![0; n] })
 }
 
 fn frames(births: Json, prewarm: f64, count: usize) -> Vec<Vec<Particle>> {
