@@ -96,6 +96,7 @@ impl Runtime {
         let mut mattes = BTreeSet::new();
         holds(&scene.layers, &targets, &mut mattes);
         let (audio, pointer, script, memo) = Default::default();
+        let glide = crate::input::first_glide(scene.canvas.parallax.as_ref(), pointer);
         let wake = Cell::new(Wake::Frame);
         let fresh = || std::time::UNIX_EPOCH.elapsed().map_or(0, |d| d.as_nanos() as u64 ^ d.as_secs() << 32);
         let (seed, size) = (scene.clock.seed.unwrap_or_else(fresh), scene.canvas.size);
@@ -133,7 +134,7 @@ impl Runtime {
             peak: crate::MIN_PEAK,
             pointer,
             media: Default::default(),
-            glide: pointer,
+            glide,
             glided: 0.0,
             tilt: [0.0; 2],
             still: false,

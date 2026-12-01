@@ -12,7 +12,7 @@ fn runtime(follow: &str) -> Runtime {
 }
 
 fn crossing(rt: &mut Runtime, fps: f64) -> f32 {
-    let (dt, mut p, mut worst) = (1.0 / fps, [0.5_f32; 2], 0.0_f32);
+    let (dt, mut p, mut worst) = (1.0 / fps, [0.0_f32, 1.0], 0.0_f32);
     for frame in 0..60 {
         let x = 0.1 + 0.8 * frame as f32 / 59.0;
         rt.advance(dt);

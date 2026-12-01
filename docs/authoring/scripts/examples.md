@@ -237,7 +237,7 @@ export function update() {
 
 *Folder `parallax-follow`.* The four layers move with the pointer at their own `parallax` depth, but
 the script decides how the scene follows the pointer instead of the spring of `canvas.parallax.delay`:
-each frame it moves its own point a share `min(1, rate × dt)` of the way to the pointer. It writes
+each frame it moves its own point, which starts at the bottom-left corner, a share `min(1, rate × dt)` of the way to the pointer. It writes
 `scene.parallax` with `pointer: 0`, so the engine adds nothing of its own, and an `offset` of
 `2 × (point − 0.5)`, which the engine halves, so the scene moves exactly as the point does. It
 declares `"uses": ["camera", "pointer"]`. The result comes one frame late, as every script result
@@ -251,11 +251,10 @@ script and on the same frame. Try it with `reiwand-ctl scene render docs/authori
 import { scene, input, engine } from "reiwand";
 
 const rate = 6.667;
-let p = null;
+let p = [0, 1];
 
 export function update() {
     const goal = [input.cursor.x, input.cursor.y];
-    p ??= goal;
     const step = Math.min(1, rate * engine.dt);
     p = p.map((v, i) => v + (goal[i] - v) * step);
     scene.parallax = { pointer: 0, offset: p.map((v) => 2 * (v - 0.5)) };

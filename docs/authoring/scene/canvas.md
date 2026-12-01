@@ -53,7 +53,7 @@ Limits of `hdr` and `tonemap`: output brighter than white was not checked on a r
 |-------|---------|-------|--------------|
 | `amount` | 1 | 0 to 4 | How much they move in total. |
 | `delay` | 0.15 | 0 to 2 s | How smoothly the layers follow the pointer, with `follow` `spring`. |
-| `follow` | `spring` | `spring`, `steady` | How the layers follow the pointer: `spring` settles softly in about `delay` seconds; `steady` moves each frame a share of the way that is left, `rate` times the time of the frame (all of it at most). |
+| `follow` | `spring` | `spring`, `steady` | How the layers follow the pointer: `spring` settles softly in about `delay` seconds; `steady` moves each frame a share of the way that is left, `rate` times the time of the frame (all of it at most), starting from the bottom-left corner when the scene loads. |
 | `rate` | 6.67 | 0.1 to 60 per second | How fast `steady` follows; 6.67 takes about two thirds of the way in 0.15 s. Written with `spring` too, where it does nothing. |
 | `pointer` | 1 | 0 to 1 | How much the pointer counts. With 0 no pointer is needed. |
 | `offset` | `[0, 0]` | -1 to 1 each | A fixed offset, as if the pointer were at that place. |
