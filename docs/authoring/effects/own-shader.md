@@ -71,7 +71,7 @@ Coordinates go from (0, 0) at the top left to (1, 1) at the bottom right. What t
 | `px(pixels)` | Pixels converted to coordinate space. |
 | `straight(c)` | Removes the alpha premultiplication. |
 | `to_linear`, `from_linear` | Convert between the effect's values and linear light according to `canvas.blend_space`; effects do not read the `blend_space` of the layer. |
-| `frame.time`, `frame.dt` | The time and what has passed since the last frame. |
+| `frame.time`, `frame.dt` | The time and what has passed since the last frame: all of it, even for a long frame, up to 600 s. |
 | `frame.cursor`, `frame.inside`, `frame.buttons` | The pointer. |
 | `frame.bass`, `mid`, `treble`, `level`, `beat`, `band(i)` | The sound. |
 | `layer_uv(uv)`, `layer_extent()` | Where the point falls inside the layer, and its size. |

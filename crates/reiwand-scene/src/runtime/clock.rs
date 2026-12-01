@@ -29,7 +29,8 @@ impl Runtime {
     }
 
     pub fn advance(&mut self, dt: f64) {
-        let mut left = dt.clamp(0.0, MAX_GAP);
+        let whole = dt.clamp(0.0, MAX_GAP);
+        let mut left = whole;
         loop {
             let step = left.min(MAX_STEP);
             (self.t, self.dt, left) = (self.t + step, step as f32, left - step);
@@ -40,6 +41,7 @@ impl Runtime {
                 break;
             }
         }
+        self.dt = whole as f32;
         self.pose_puppets();
     }
 

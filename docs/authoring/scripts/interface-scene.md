@@ -10,7 +10,7 @@ Everything comes from `import { ... } from "reiwand"`.
 
 | Field | What it gives |
 |-------|---------------|
-| `time`, `dt` | The scene time and what has passed since the previous frame, in seconds. |
+| `time`, `dt` | The scene time and what has passed since the previous frame, in seconds: all of it, even for a long frame, up to 600. |
 | `daytime` | The local time of day, from 0 (midnight) to almost 1. |
 | `fps`, `quality` | The frame rate and the quality level (0 to 3). |
 | `reducedMotion` | `true` while the scene is drawn with reduced motion. The engine stops nothing that your script moves: keep shakes, flashes and fast movement still yourself (see [example 8](examples.md#8-a-shake-that-keeps-still-with-reduced-motion)). |
