@@ -85,3 +85,18 @@ fn a_radius_in_screen_pixels_keeps_its_width_on_a_canvas_twice_the_screen() {
     let reach = |p: &[u8]| (54..80).map(|x| u32::from(at(p, x, 25)[0])).sum::<u32>();
     assert!(reach(&in_canvas) < reach(&wide));
 }
+
+#[test]
+fn the_glow_of_a_thin_line_falls_without_bands_at_any_radius() {
+    let Some(r) = renderer() else { return };
+    let line = json!([{ "blend_space": "canvas", "id": "l", "type": "solid", "color": "#ffffff", "size": [1, 80],
+        "transform": { "position": [100.5, 50] } }]);
+    for radius in [24, 40, 48] {
+        let bloom = json!({ "threshold": 0.4, "knee": 1, "strength": 8, "radius": radius, "limit": 1 });
+        let canvas =
+            json!({ "size": [300, 100], "background": "#000000", "blend_space": "linear", "bloom": bloom });
+        let p = Shot::new(r, canvas, line.clone(), &[]).pixels_at(r, (300, 100));
+        let row: Vec<u8> = (101..100 + radius).map(|x| p[(50 * 300 + x) * 4 + 2]).collect();
+        assert!(row[0] > 20 && row.windows(2).all(|w| w[1] <= w[0]), "radius {radius}: {row:?}");
+    }
+}

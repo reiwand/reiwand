@@ -90,7 +90,7 @@ All the fields are always saved; the "Default" column is what the editor propose
 |-------|---------|-------|--------------|
 | `threshold` | 0.8 | 0 to 4 | From what brightness it starts to glow. |
 | `strength` | 1 | 0 to 8 | How much it glows. With 0 it costs nothing. |
-| `radius` | 16 | 0 to 128 | How far it spreads, in the unit of `radius_unit`. |
+| `radius` | 16 | 0 to 128 | How far it spreads, in the unit of `radius_unit`: the halo fades like a Gaussian two fifths of the radius wide and ends at the radius, evenly around lines one pixel thin too. |
 | `radius_unit` | `canvas` | `canvas` or `screen` | With `screen`, `radius` is screen pixels: a canvas twice the screen keeps the same halo on it. |
 | `knee` | 0.5 | 0 to 1 | The part of the threshold where the cutoff is softened; with 0 the cutoff is hard and what is under the threshold is not touched. |
 | `saturation` | 1 | 0 to 4 | Mixes the bright part with its gray before the blur: 0 gives a gray glow, 4 a vivid one. |
