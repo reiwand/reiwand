@@ -46,6 +46,11 @@ pub(super) fn follows(def: &str, name: &str, map: &Map<String, Value>, root: &Va
         {
             json!("end")
         }
+        ("Layer", "effect_density")
+            if map.get("effects").and_then(Value::as_array).is_some_and(|e| !e.is_empty()) =>
+        {
+            json!("screen")
+        }
         ("Layer", "size") if matches!(kind, "image" | "video") => json!("source"),
         ("Layer", "size") if matches!(kind, "solid" | "adjustment" | "mesh" | "model") => json!("canvas"),
         ("Layer", "color")

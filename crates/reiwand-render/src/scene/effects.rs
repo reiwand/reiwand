@@ -51,7 +51,8 @@ impl Painter<'_, '_, '_> {
             }
             let n = list[k].chain.clamp(1, list.len() - k);
             let n = if list[k..k + n].iter().any(|e| self.cut(i, e)) { 1 } else { n };
-            let region = if n == 1 {
+            self.close.1 = k + n == list.len();
+            let region = if n == 1 && !(self.close.1 && self.close.0.is_some()) {
                 self.region(&list[k], (rect, layer_uv), self.size_of(current))
             } else {
                 Region::Whole
@@ -128,13 +129,13 @@ impl Painter<'_, '_, '_> {
         }
         self.outputs.resize(base + step, current);
         for (n, pass) in d.passes.iter().enumerate().skip(step) {
-            previous = self.step_pass(&at, n, pass, 0, previous);
+            previous = self.closing(n == last, |p| p.step_pass(&at, n, pass, 0, previous));
             self.outputs.push(previous);
         }
         if d.mask_mode == MaskMode::Mix && e.mask.is_some() {
             let mut tex = EMPTY;
             (tex[0], tex[1], tex[2]) = (previous, mask, current);
-            previous = self.bare("fs_mask_mix", rect, tex, fx);
+            previous = self.closing(true, |p| p.bare("fs_mask_mix", rect, tex, fx));
         }
         while self.outputs.len() > base {
             let out = self.outputs.pop().expect("longer than base");

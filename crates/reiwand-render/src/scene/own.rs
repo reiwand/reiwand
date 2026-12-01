@@ -114,7 +114,8 @@ impl Painter<'_, '_, '_> {
                 let out = front.filter(|_| state).map(|(id, side)| Src::State(id, 1 - side)).or(written);
                 let scale = if n == last || written.is_some() { pass.scale } else { pass.scale * e.scale };
                 let fx = Fx { info: [fx.info[0], k as f32, n as f32, 0.0], ..fx };
-                let Some((target, slot)) = self.place(rect, out, scale.clamp(0.05, 1.0), tex[0], fx) else {
+                let place = |p: &mut Self| p.place(rect, out, scale.clamp(0.05, 1.0), tex[0], fx);
+                let Some((target, slot)) = self.closing(n == last, place) else {
                     break;
                 };
                 let load = written.is_some_and(|w| !self.unclear(w, start));
@@ -128,7 +129,7 @@ impl Painter<'_, '_, '_> {
         if d.mask_mode == MaskMode::Mix && e.mask.is_some() {
             let mut tex = super::effects::EMPTY;
             (tex[0], tex[1], tex[2]) = (previous, mask, current);
-            previous = self.bare("fs_mask_mix", rect, tex, fx);
+            previous = self.closing(true, |p| p.bare("fs_mask_mix", rect, tex, fx));
         }
         let kept = [previous, current, source];
         for k in base..self.outputs.len() {

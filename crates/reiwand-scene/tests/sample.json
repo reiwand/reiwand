@@ -115,6 +115,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "waves",
@@ -526,6 +527,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "bloom",

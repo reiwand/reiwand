@@ -94,6 +94,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "clouds",
@@ -328,6 +329,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "god_rays",
@@ -684,6 +686,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "vignette",

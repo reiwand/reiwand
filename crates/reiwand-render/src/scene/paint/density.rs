@@ -1,6 +1,6 @@
 use super::super::item::Rect;
 use super::Painter;
-use reiwand_scene::{Affine, Content};
+use reiwand_scene::{Affine, Content, EffectDensity};
 
 const LEAST: f32 = 0.125;
 const LOOSE: f32 = 1.5;
@@ -31,7 +31,8 @@ impl Painter<'_, '_, '_> {
         let m = self.local(i, size).0;
         let shown = [m[0].hypot(m[1]), m[2].hypot(m[3])];
         let dense = (tw / shown[0].max(1e-6)).max(th / shown[1].max(1e-6)) * self.frame.quality.density();
-        if dense >= WHOLE {
+        let picture = self.frame.draws[i].layer.effect_density == Some(EffectDensity::Picture);
+        if dense >= WHOLE && !(picture && dense > 1.0) {
             return (plain, 1.0, plain.size());
         }
         let dense = dense.max(LEAST);
@@ -40,7 +41,7 @@ impl Painter<'_, '_, '_> {
         let square = m[1].abs() < 1e-4 && m[2].abs() < 1e-4 && (step[0] / step[1] - 1.0).abs() < 1e-3;
         let full = self.frame.quality.density() >= 1.0;
         if !image || !square || !full {
-            let dense = if full { (dense * LOOSE).min(1.0) } else { dense };
+            let dense = if full && dense < 1.0 { (dense * LOOSE).min(1.0) } else { dense };
             return (plain, dense, self.dense_at(plain.size(), dense));
         }
         let s = step[0];
@@ -68,6 +69,14 @@ impl Painter<'_, '_, '_> {
             ((t * (need / shown).abs() * q - 1e-3).ceil().max(1.0) as u32).min(n)
         };
         (side(tw, m[0], l[0], w), side(th, m[3], l[3], h))
+    }
+
+    pub(crate) fn closing<T>(&mut self, last: bool, draw: impl FnOnce(&mut Self) -> T) -> T {
+        let Some(screen) = self.close.0.filter(|_| last && self.close.1) else { return draw(self) };
+        let texels = std::mem::replace(&mut self.density, screen);
+        let done = draw(self);
+        self.density = texels;
+        done
     }
 
     pub(crate) fn dense(&self, size: (u32, u32)) -> (u32, u32) {

@@ -261,6 +261,10 @@
 
 ## crates / reiwand-render
 
+### `crates/reiwand-render/src/scene/paint/density.rs`
+
+- `pub(crate) fn closing<T>(&mut self, last: bool, draw: impl FnOnce(&mut Self) -> T) -> T {`: Runs `draw` at the density of the screen when it is the last pass of the last effect of a layer that runs its other passes on the texels of its picture.
+
 ### `crates/reiwand-render/src/scene/paint/geometry.rs`
 
 - `let [l, t, r, b] = d.layer.margin.map_or([0.0; 4], |m| m.map(|v| v.max`: The layer's margin widens the box its effects draw into, on each side in layer pixels.
@@ -361,6 +365,7 @@
 
 ### `crates/reiwand-scene/src/layer.rs`
 
+- `pub enum EffectDensity {`: Where the effects of a layer run: on the pixels of the screen (`screen`) or, for a picture the screen shrinks, on the texels of the picture (`picture`).
 - `pub margin: Option<[f32; 4]>,`: Room around the layer for its effects, in layer pixels: `[left, top, right, bottom]`.
 
 ### `crates/reiwand-scene/src/package.rs`

@@ -10,7 +10,7 @@ the layer as it is, the second on the result of the first, and so on.
 ```json
     {
       "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
-      "size": [1920, 1080],
+      "size": [1920, 1080], "effect_density": "screen",
       "effects": [
         {
           "effect": "color_adjust", "name": "color",
@@ -80,6 +80,26 @@ reiwand-ctl scene act MY-FOLDER effects '{"remove":{"layer":"background","index"
 (`set`, `move` and `remove` take the place of the effect in the list, starting from 0.)
 In the editor this is done from the layer's effects list, with *Add an effect*.
 
+### Where the effects run
+
+A layer with effects always writes `effect_density`, the place where they run:
+
+- `screen`: on the pixels of the screen. A picture the screen shows smaller than its size is
+  first brought down to the screen, and its effects read that smaller picture.
+- `picture`: on the texels of the picture itself. An image, video or mesh shown smaller than its
+  size runs every pass of its effects on its own texels, except the last pass of the last effect,
+  which runs once per pixel of the screen. Use it when waves, shake or a mask move a fine picture
+  that the screen shrinks: with `screen` the moved areas keep a fixed outline of the smaller
+  picture. It costs more, as many texels as the picture shows; the quality levels still lower it
+  (0.75 at Q2, 0.6 at Q1, 0.5 at Q0). On a picture the screen does not shrink, and on a layer with
+  no picture of its own (solid, text, group, adjustment), both words draw the same.
+
+Scenes made before `reiwand.scene/5` write `screen`, which draws as they did. In the editor it is
+the menu under the layer's effects list: *Effects run on the pixels of the screen* or *Effects run
+on the texels of the picture*; with `reiwand-ctl scene act` it is
+`layer '{"effect_density":{"layer":"background","density":"picture"}}'`. Adding the first effect
+to a layer writes `screen`.
+
 ### Effects on everything below
 
 An adjustment layer (`adjustment`) applies its effects to everything below it. It is the way to
@@ -87,7 +107,7 @@ give a finish to the whole scene, like the glow and the grain of the example:
 
 ```json
     {
-      "blend_space": "canvas", "id": "screen", "type": "adjustment",
+      "blend_space": "canvas", "id": "screen", "type": "adjustment", "effect_density": "screen",
       "effects": [
         {
           "effect": "bloom",
@@ -163,7 +183,7 @@ A mask limits an effect to a part of the layer, and it can be an image, another 
 ```json
     {
       "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
-      "size": [1920, 1080],
+      "size": [1920, 1080], "effect_density": "screen",
       "effects": [
         {
           "effect": "color_adjust", "name": "color",

@@ -152,6 +152,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "pulse",
@@ -224,6 +225,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "electric",
@@ -282,6 +284,7 @@
       "cache": false,
       "color": "#ffb0f0",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "electric",
@@ -340,6 +343,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "spin",
@@ -403,6 +407,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "shine",

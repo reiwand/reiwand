@@ -97,6 +97,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "displace",
@@ -182,6 +183,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "twirl",
@@ -268,6 +270,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "sway",
@@ -329,6 +332,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "perspective",
@@ -515,6 +519,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "lens_distort",

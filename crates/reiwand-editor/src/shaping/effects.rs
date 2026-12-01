@@ -86,7 +86,11 @@ pub(crate) fn effects(dir: &Path, doc: &Value, e: &E) -> Result<Vec<Op>> {
             let value = json!({ "effect": effect, "name": named, "enabled": true, "mask": null,
                 "optional": *optional, "over": over.unwrap_or(reiwand_scene::Within::Box),
                 "params": params(&Value::Null, &p).unwrap_or_else(|| json!({})) });
-            refused(dir, doc, vec![Op::Add { path: format!("{path}/effects/{at}"), value }])
+            let mut ops = vec![Op::Add { path: format!("{path}/effects/{at}"), value }];
+            if found.get("effect_density").is_none_or(Value::is_null) {
+                ops.extend(set(doc, &format!("{path}/effect_density"), json!("screen")));
+            }
+            refused(dir, doc, ops)
         }
         E::Set { layer: id, index, params: p, enabled, name, optional, over } => {
             let (at, old) = slot(doc, id, *index)?;

@@ -727,6 +727,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "blur_motion",
@@ -907,6 +908,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "depth_parallax",
@@ -1034,6 +1036,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "vignette",

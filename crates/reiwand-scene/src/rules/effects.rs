@@ -5,6 +5,9 @@ use crate::{Layer, MAX_EFFECTS, ParamDef, ParamKind};
 impl Check<'_> {
     pub(super) fn effects(&mut self, p: &str, layer: &Layer) {
         self.count(&format!("{p}/effects"), layer.effects.len(), MAX_EFFECTS);
+        if !layer.effects.is_empty() && layer.effect_density.is_none() {
+            self.issues.push(Issue::Required(format!("{p}/effect_density")));
+        }
         for (i, effect) in layer.effects.iter().enumerate() {
             let e = format!("{p}/effects/{i}");
             self.value(&format!("{e}/enabled"), &effect.enabled);

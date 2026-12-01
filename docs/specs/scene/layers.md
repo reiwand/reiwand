@@ -70,6 +70,12 @@ layer `opacity`.
 | `solid` | `true` or `{ "alpha" (0 to 1) }`: the layer takes the pointer for `click:`, `enter:` and `leave:` triggers and script pointer events, over its box or, with `alpha`, only where it is at least that opaque (pictures by the alpha of their pixels, the other kinds by their color and opacity); a solid group takes the pointer over the boxes of its layers; layers are tested from the top down, as they were drawn in the last frame, with their transforms, parents and parallax, and hidden layers never take it | `layer_events` with `alpha` |
 | `depth_test` | inside a group with `space: 3d`, a flat layer hides behind the models in front of it instead of covering them | `model3d` |
 
+A layer with effects writes `effect_density`, `screen` or `picture`, with no feature: `screen`
+runs them at the density of the screen, as scenes did before `reiwand.scene/5`; `picture` runs
+them on the texels of a picture the screen shrinks, its last pass once per pixel of the screen
+(see "Frame cost and tier"). It is refused as missing on a layer with effects and may be absent
+on a layer without them.
+
 A layer with `tilt` or `z` is drawn as a projected quadrilateral: one 3 × 3 projective transform
 instead of the flat one, so the GPU spreads its picture with the right perspective and it costs
 nothing more. The projection follows the camera, so zooming the camera zooms a tilted layer as a

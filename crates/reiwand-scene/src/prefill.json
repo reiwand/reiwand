@@ -497,6 +497,7 @@
   "Layer.cone": [30.0, 60.0],
   "Layer.depth": null,
   "Layer.depth_test": false,
+  "Layer.effect_density": null,
   "Layer.effects": [],
   "Layer.env": null,
   "Layer.fade_in": 0.0,

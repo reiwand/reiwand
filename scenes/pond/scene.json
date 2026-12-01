@@ -530,6 +530,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "water_ripple",

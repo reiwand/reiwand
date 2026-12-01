@@ -55,6 +55,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "color_adjust",
@@ -154,6 +155,7 @@
       "blend_space": "canvas",
       "cache": false,
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "bloom",

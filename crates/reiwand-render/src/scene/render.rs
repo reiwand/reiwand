@@ -89,6 +89,7 @@ impl Renderer {
             wide: Default::default(),
             aired: 0,
             density: 1.0,
+            close: (None, false),
             virt: None,
             sheets: &mut scratch.sheets,
         };

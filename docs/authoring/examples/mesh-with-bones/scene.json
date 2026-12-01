@@ -136,6 +136,7 @@
       "colliders": [],
       "color": "#ffffff",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "waves",

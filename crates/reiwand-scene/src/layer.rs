@@ -13,6 +13,13 @@ mod transform;
 pub use kind::{Kind, Solid};
 pub use transform::{Anchor, Inherit, Parallax, Transform};
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum EffectDensity {
+    Screen,
+    Picture,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct Layer {
     pub id: String,
@@ -56,6 +63,9 @@ pub struct Layer {
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub margin: Option<[f32; 4]>,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
+    #[schemars(extend("x-null" = true, "x-block" = true))]
+    pub effect_density: Option<EffectDensity>,
     #[serde(flatten)]
     pub kind: Kind,
 }
@@ -85,6 +95,7 @@ impl Layer {
             attach,
             depth_test: false,
             margin: None,
+            effect_density: None,
             kind,
         }
     }

@@ -39,10 +39,15 @@ that with a `margin` the edge blends with the empty margin over one texel, where
 image that is neither turned nor stretched lines its target up with its texels, so the picture is
 copied as it is and only the effects change; a turned image or a mesh keeps one and a half times
 that density. Lower levels multiply the density by 0.75 at Q2, 0.6 at Q1 and 0.5 at Q0, also on a
-screen that does not magnify the canvas. The canvas itself renders at full size at Q3 and half size
+screen that does not magnify the canvas. That is the layer's `effect_density` `screen`, written on
+every layer with effects. With `picture`, a picture the screen shrinks (more than one texel per
+pixel, after the factor of the level) runs every pass of its effects on its own texels except the
+last pass of its last effect, which runs once per pixel of the screen (its mask mix too) and reads
+its input with one bilinear sample; a picture the screen does not shrink draws as with `screen`. The canvas itself renders at full size at Q3 and half size
 at Q0; at Q2 it renders at one pixel per canvas unit, between three quarters and full size, and at Q1
 at 0.85 pixels per unit, between 0.6 and three quarters, so a screen that magnifies the canvas draws
-fewer pixels that hold no more detail. The cost counts each such layer at that density, from the
+fewer pixels that hold no more detail. The cost counts each such layer at that density (above one
+texel per pixel for `picture`), from the
 magnification of the screen (pixels per canvas unit), the fixed scale of the layer and one texel
 per unit of its `size`. A scene
 that costs more at level `q2` than the 8 units of older integrated and phone GPUs gets a warning

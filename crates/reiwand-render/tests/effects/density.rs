@@ -71,3 +71,56 @@ fn a_neutral_effect_keeps_the_edges_of_a_magnified_linear_picture() {
         assert!(most <= 3, "x{k}: the edge differs by {most}");
     }
 }
+
+fn line() -> RgbaImage {
+    RgbaImage::from_fn(W * 2, H * 2, |x, _| if x == 42 { Rgba([255; 4]) } else { Rgba([0, 0, 0, 255]) })
+}
+
+fn shifted(density: &str) -> Option<Shot> {
+    let wgsl = "@fragment fn fs_right(in: VertexOut) -> @location(0) vec4<f32> {
+    return tap(in.uv + vec2<f32>(1.0 / 128.0, 0.0));
+}";
+    let json = json!({ "id": "right", "cost": {}, "params": [], "passes": [{ "entry": "fs_right" }] });
+    let src = json!({ "effect_density": density });
+    Fx::new("right", json!({})).own(json, wgsl).input(line()).src(src).shot()
+}
+
+#[test]
+fn a_shrunk_picture_runs_its_effects_on_its_own_texels_with_the_picture_density() {
+    let (Some(picture), Some(screen)) = (shifted("picture"), shifted("screen")) else { return };
+    let at = |s: &Shot, x: u32| s.0.get_pixel(x, H / 2).0[0];
+    let (left, right) = (at(&picture, 20), at(&picture, 21));
+    assert!(left.abs_diff(188) <= 3 && right <= 3, "picture: columns 20 and 21 are {left} and {right}");
+    let (left, right) = (at(&screen, 20), at(&screen, 21));
+    assert!(left == right && left > 3, "screen: columns 20 and 21 are {left} and {right}, as before");
+}
+
+fn shrunk_copy(density: &str) -> Option<Shot> {
+    let right = "@fragment fn fs_right(in: VertexOut) -> @location(0) vec4<f32> {
+    return tap(from_layer(layer_uv(in.uv) + vec2<f32>(1.0 / 128.0, 0.0)));
+}";
+    let copy = "@fragment fn fs_shrink(in: VertexOut) -> @location(0) vec4<f32> {
+    let k = vec2<f32>(1.0) - vec2<f32>(0.3 / 128.0, 0.3 / 64.0);
+    return tap(from_layer(vec2<f32>(0.5) + (layer_uv(in.uv) - vec2<f32>(0.5)) * k));
+}";
+    let pass = |id: &str, entry: &str| json!({ "id": id, "cost": {}, "params": [], "passes": [{ "entry": entry }] });
+    let chain = json!([{ "effect": "right", "params": {} }, { "effect": "shrink", "params": {} }]);
+    Fx::chain(chain)
+        .own(pass("right", "fs_right"), right)
+        .own(pass("shrink", "fs_shrink"), copy)
+        .input(line())
+        .space("srgb")
+        .src(json!({ "effect_density": density }))
+        .shot()
+}
+
+#[test]
+fn a_shrunk_picture_on_an_srgb_canvas_mixes_its_last_sample_on_stored_values() {
+    let (Some(picture), Some(screen)) = (shrunk_copy("picture"), shrunk_copy("screen")) else { return };
+    let at = |s: &Shot, x: u32| s.0.get_pixel(x, H / 2).0[0];
+    let row = |s: &Shot| [19, 20, 21].map(|x| at(s, x));
+    let [before, line, after] = row(&picture);
+    assert!(line.abs_diff(141) <= 2 && before <= 2 && after <= 2, "picture: columns 19 to 21 are {:?}", row(&picture));
+    let [_, line, after] = row(&screen);
+    assert!(after > 3 && line > 3, "screen: columns 19 to 21 are {:?}, spread as before", row(&screen));
+}

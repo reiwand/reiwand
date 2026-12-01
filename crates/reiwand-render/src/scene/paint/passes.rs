@@ -123,16 +123,18 @@ impl<'a> Painter<'a, '_, '_> {
             self.kept.push(id);
             return Some((Src::Cache(id), rect));
         }
-        let outer = std::mem::replace(&mut self.density, dense);
+        let screen = (dense > 1.0).then_some(1.0);
+        let outer =
+            (std::mem::replace(&mut self.density, dense), std::mem::replace(&mut self.close.0, screen));
         self.wide.set(far);
         let layer = self.geometry(i).map_or(rect.affine(), |(size, _)| self.local(i, size));
         let uv = invert(layer).then(rect.affine());
         let Some(out) = self.read_straight(i, size, rect, uv).or_else(|| self.drawn_apart(i, size, rect, uv))
         else {
-            (self.density, self.wide) = (outer, None.into());
+            (self.density, self.close.0, self.wide) = (outer.0, outer.1, None.into());
             return None;
         };
-        (self.density, self.wide) = (outer, None.into());
+        (self.density, self.close.0, self.wide) = (outer.0, outer.1, None.into());
         let room = self.caches.values().map(|c| c.tex.bytes()).sum::<u64>() < BUDGET;
         let Some(key) = key.filter(|_| room) else { return Some((out, rect)) };
         let size = self.size_of(out);

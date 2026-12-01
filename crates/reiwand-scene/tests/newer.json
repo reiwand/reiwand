@@ -687,6 +687,7 @@
       "cache": false,
       "color": "#ff000080",
       "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "depth_parallax",

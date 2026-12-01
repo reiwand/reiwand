@@ -48,7 +48,11 @@ impl Scene {
         }
         let loose = if mesh && quality == Quality::Q3 { 1.5 } else { 1.0 };
         let shown = magnify * quality.render_scale_for(magnify) * self.zoom(l);
-        (quality.density() * loose / shown.max(1e-6)).clamp(0.125, 1.0)
+        let texels = quality.density() / shown.max(1e-6);
+        if l.effect_density == Some(crate::EffectDensity::Picture) && texels > 1.0 {
+            return texels;
+        }
+        (texels * loose).clamp(0.125, 1.0)
     }
 
     fn units(&self, l: &Layer, quality: Quality, (magnify, unit): (f32, f32)) -> f32 {

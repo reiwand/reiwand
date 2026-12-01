@@ -127,6 +127,7 @@ Kind.stroke	block
 Layer.anchor	block
 Layer.attach	block
 Layer.brightness	block
+Layer.effect_density	block
 Layer.inherit	block
 Layer.lighting	block
 Layer.margin	block

@@ -23,7 +23,7 @@ completed silently and the engine keeps no hidden value for a field of the forma
   file the fields that reiwand.scene/5 adds and build the package again», by every reader and by the editor's
   checks; the editor does not save it, so that no file mixes fields of two formats; any other
   schema is refused (`unsupported schema`). No program reads or converts an older one: the author writes the new
-  fields (`3` adds `render.blend`, see `particles.md`, and `births` on every emitter, `"engine"` for the births the engine draws; `4` adds `prewarm_each` on every child of a particle system, `0.0` for none; `5` adds `over` on every effect use, `"box"` for the layer box as before) and builds and signs the package again.
+  fields (`3` adds `render.blend`, see `particles.md`, and `births` on every emitter, `"engine"` for the births the engine draws; `4` adds `prewarm_each` on every child of a particle system, `0.0` for none; `5` adds `canvas.parallax.follow` and `canvas.parallax.rate`, `"spring"` and `6.67` for how the layers followed the pointer before, `over` on every effect use, `"box"` for the layer box as before, and `effect_density` on every layer with effects, `"screen"` for how it drew before) and builds and signs the package again.
 
 Fragment of a scene (a whole one has every field of its blocks; see `docs/authoring/examples`):
 

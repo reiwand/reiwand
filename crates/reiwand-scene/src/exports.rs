@@ -69,7 +69,7 @@ pub use crate::input::{
     SoundControl, StageSet, TimelineCommand, Tuning, Usual, UsualKey, VideoCommand, VideoControl, read,
     surge, usual_key,
 };
-pub use crate::layer::{Anchor, Inherit, Kind, Layer, Parallax, Solid, Transform};
+pub use crate::layer::{Anchor, EffectDensity, Inherit, Kind, Layer, Parallax, Solid, Transform};
 pub use crate::lean::Lean;
 pub use crate::lens::{Camera3d, CameraKey, CameraPath, Fade, FadeTo, MAX_PATHS, PathOrder};
 pub use crate::light::{Beam, Light, Lighting, MAX_LIGHTS, MAX_PROJECTIONS, Volumetric};
