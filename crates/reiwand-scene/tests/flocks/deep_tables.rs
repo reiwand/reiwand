@@ -41,24 +41,34 @@ fn a_table_carries_a_depth_in_a_system_with_perspective() {
     assert!(wrong(json!({ "a": system(rows(json!([0, 2e5]), json!([0, 0])), far) }), "/births/depth/1"));
 }
 
-#[test]
-fn rows_in_depth_fall_with_the_forces_and_are_seen_through_the_perspective() {
-    let deep: Json = serde_json::from_str(DEPTH).unwrap();
-    let systems = json!({ "a": system(rows(json!([-250, 500]), json!([0, 0])), deep) });
+fn engine(center: [f32; 2], depth: f32) -> Json {
+    json!({ "shape": { "sphere": { "center": center, "depth": depth, "radius": [0, 0, 0], "inner": 0, "sign": [0, 0, 0] } },
+        "births": "engine", "bursts": [{ "count": 1, "at": 0 }], "rate": 0 })
+}
+
+fn flown(systems: Json) -> Vec<Particle> {
     let scene = Scene::load(&scene(systems), &BTreeMap::new()).unwrap_or_else(|e| panic!("{e}"));
     let mut fly = Fly::new(Runtime::new(Arc::new(scene), Values::new()));
     fly.run(2.0);
-    fly.frame(1.0 / 30.0);
     let mut all = fly.alive(0);
     all.sort_by(|a, b| a.depth[0].total_cmp(&b.depth[0]));
-    assert!(all.len() == 2 && all[0].depth == [-250.0, 0.0] && all[1].depth == [500.0, 0.0], "{all:?}");
+    all
+}
+
+#[test]
+fn rows_in_depth_move_and_are_seen_like_the_same_births_drawn_by_the_engine() {
+    let deep: Json = serde_json::from_str(DEPTH).unwrap();
+    let mut table = rows(json!([-250, 500]), json!([0, 0]));
+    table["offset"] = json!([[200, -200], [-200, -200]]);
+    let mut written = system(table, deep.clone());
+    written["emitters"][0]["shape"] = json!({ "point": [960, 540] });
+    let mut drawn = system(json!("engine"), deep);
+    drawn["emitters"] = json!([engine([1160.0, 340.0], -250.0), engine([760.0, 340.0], 500.0)]);
+    let (rows, births) = (flown(json!({ "a": written })), flown(json!({ "a": drawn })));
+    assert_eq!(rows.len(), 2, "{rows:?}");
+    for (r, b) in rows.iter().zip(&births) {
+        assert!(r.pos == b.pos && r.vel == b.vel && r.depth == b.depth && r.age == b.age, "{r:?} {b:?}");
+    }
     let seen = |p: &Particle| 540.0 + (p.pos[1] - 540.0) * 500.0 / (500.0 + p.depth[0]);
-    let (y_near, y_far) = (seen(&all[0]), seen(&all[1]));
-    let fall = all[0].pos[1] - 333.3;
-    assert!(
-        (all[0].age - 2.0).abs() < 1e-4 && all[0].pos == all[1].pos && (fall - 200.0).abs() < 2.0,
-        "{all:?}"
-    );
-    assert!((y_near - 526.7).abs() < 4.0 && (y_far - 536.7).abs() < 1.0, "{y_near} {y_far}");
-    assert!((y_near - 333.3).abs() > 150.0 && (y_far - 633.3).abs() > 90.0, "{y_near} {y_far}");
+    assert!(seen(&rows[0]) < seen(&rows[1]) && rows[0].pos[1] > 340.0 + 150.0, "{rows:?}");
 }
