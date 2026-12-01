@@ -190,9 +190,14 @@
 
 - `rusty() {`: xgettext reads Rust as C++: raw strings (r#"…"#), strings over several lines and lifetimes ('a) would look like unterminated literals, so a copy without them is read, at the same paths.
 
+### `scripts/gradle-retry.sh`
+
+- `network=`: runs a Gradle command up to three times, waiting 30 s and then 60 s, but only when its output shows that something could not be downloaded (a plugin "not found in any of the following sources", "Could not resolve/GET/HEAD", a time-out, a reset connection or a 5xx answer); any other failure ends at once with its own exit code. On 1 December 2026 the release of 1.3.1 failed with the Kotlin Compose plugin "not found" fourteen seconds into the APK build (`--refresh-dependencies` asks the repositories again even with a warm cache), and the same job passed when run again.
+
 ### `scripts/wait-artifact.sh`
 
-- `count=$(gh api "$run/artifacts?name=$name" --jq .total_count) || { sle`: an empty or broken answer from the API is asked again, not taken as an end
+- `fresh() {`: waits for the artifact that the named job uploads in this run and downloads it into the folder, instead of leaving that to `actions/download-artifact`. The REST list shows an artifact a moment before the artifact service can hand it out: on 1 December 2026 the Fedora job saw the AppImage one second after Package uploaded it and `download-artifact` answered "Artifact not found" three seconds later. A failed download is tried again every 10 s. Only an artifact created after the job started counts, so a run attempted again never takes the one of an earlier attempt; one of a job that was not run again is still found
+- `id=$(fresh) || { sleep 15; continue; }`: an empty or broken answer from the API is asked again, not taken as an end
 
 ### `scripts/web-engine-test.sh`
 
