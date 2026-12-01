@@ -70,7 +70,7 @@ provider plugin, which a test of `crates/reiwand-plugin` installs and runs.
 | [`shapes`](examples/shapes/), [`text`](examples/text/), [`video`](examples/video/), [`groups-and-masks`](examples/groups-and-masks/) | The layers. |
 | [`animation-and-interaction`](examples/animation-and-interaction/) | Sprite sheets, clicks, and sound that plays on an event. |
 | [`values`](examples/values/) | Values that follow the sound, the pointer, the clock and keys. |
-| [`stacked-effects`](examples/stacked-effects/), [`own-effect`](examples/own-effect/), [`own-transition`](examples/own-transition/) | Effects, masks, your own effects and your own transition. |
+| [`stacked-effects`](examples/stacked-effects/), [`own-effect`](examples/own-effect/), [`vertex-values`](examples/vertex-values/), [`own-transition`](examples/own-transition/) | Effects, masks, your own effects (with values computed at the vertices) and your own transition. |
 | [`effects-distort`](examples/effects-distort/) | A portal in a nebula: `twirl`, `spin`, `displace`, `blur_radial`, `sway`, `perspective`, `transform` and a `lens_distort` masked to a circle. |
 | [`effects-reveal`](examples/effects-reveal/) | A valley from day to night: `blend_gradient`, `blend_texture`, `reveal`, `iris`, `dissolve`, and an effect masked by another layer. |
 | [`effects-color`](examples/effects-color/) | One harbour in five grades (`color_lut` with a `.cube` table, `tint`, `posterize`, `local_contrast`, `edges`), a `chroma_key` on a green-screen video and a layer mixed in sRGB. |

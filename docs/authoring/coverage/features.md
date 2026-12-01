@@ -22,6 +22,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `feature:clock_dates` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `feature:clock_values` | [values](../examples/values) |
 | `feature:custom_effects` | [own-effect](../examples/own-effect) |
+| `feature:custom_effects2` | [vertex-values](../examples/vertex-values) |
 | `feature:effect_masks` | [stacked-effects](../examples/stacked-effects) |
 | `feature:folder` | [properties](../examples/properties) |
 | `feature:folder2` | [properties](../examples/properties) |
@@ -75,6 +76,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `feature:tracks` | [values](../examples/values) |
 | `feature:transition` | [own-transition](../examples/own-transition) |
 | `feature:user_videos` | [scenes/orbits](../../../scenes/orbits) |
+| `feature:vertex_effects` | [vertex-values](../examples/vertex-values) |
 | `feature:video_clocks` | [video](../examples/video) |
 | `feature:volumetric_lights` | [lights](../examples/lights) |
 | `feature:web` | [web-clock](../examples/web-clock) |

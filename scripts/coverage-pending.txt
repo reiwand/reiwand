@@ -485,7 +485,6 @@ export:settings
 export:timelineEvent
 feature:attach
 feature:boids
-feature:custom_effects2
 feature:effect_options
 feature:folder_lists
 feature:ktx2
@@ -513,7 +512,6 @@ feature:script_storage
 feature:stretch_anchor
 feature:text_advances
 feature:tonemap_srgb_to_linear
-feature:vertex_effects
 feature:video_textures
 format:bmp
 format:exr

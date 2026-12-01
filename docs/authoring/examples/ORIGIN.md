@@ -14,8 +14,8 @@ The other pictures, models and the video were drawn with code when the examples 
 the code that drew them was not kept; they hold nothing taken from elsewhere:
 
 - `sky.png` (the same file in `canvas-and-clock`, `depth`, `first-scene`, `groups-and-masks`,
-  `mesh-with-bones`, `own-effect`, `properties` and `stacked-effects`): a blue gradient with white
-  discs.
+  `mesh-with-bones`, `own-effect`, `properties`, `stacked-effects` and `vertex-values`): a blue
+  gradient with white discs.
 - `depth/assets/depth.png`: a vertical grey ramp used as a depth map.
 - `lights/assets/stone.png` and `relief.png`: blurred brown noise and a diagonal normal-map pattern.
 - `stacked-effects/assets/stain.png`: a radial white-to-black blur.

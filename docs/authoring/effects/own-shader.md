@@ -98,6 +98,54 @@ a constant (`for (var i = 0u; i < 16u; i++)`), and at most 1,024 iterations; `wh
 allowed. The work it can do is checked before it reaches the graphics driver. If something fails,
 the program says what: `/effects/duotone: ...` with the line and column of the error.
 
+## Values computed at the vertices
+
+A pass with a `vertex` entry and a `grid` can work out values at the corners and hand them to the
+pixel, where the card interpolates each one between the vertices, as it does `uv`. Declare a struct
+of your own: the position, `@location(0) uv: vec2<f32>` and then `@location(1)` to at most
+`@location(14)`, each a `vec2<f32>`, without gaps. The vertex entry returns it and the pixel entry
+takes it (or a struct with only some of those locations). From
+[`examples/vertex-values`](../examples/vertex-values/scene.json), a blur whose four neighbours are
+computed at the vertices:
+
+```wgsl
+struct Taps {
+    @builtin(position) position: vec4<f32>,
+    @location(0) uv: vec2<f32>,
+    @location(1) left: vec2<f32>,
+    @location(2) right: vec2<f32>,
+    @location(3) up: vec2<f32>,
+    @location(4) down: vec2<f32>,
+};
+
+@vertex
+fn vs_taps(@builtin(vertex_index) i: u32) -> Taps {
+    let uv = grid_uv(i);
+    let step = px(param(0u).x);
+    let across = vec2<f32>(step.x, 0.0);
+    let along = vec2<f32>(0.0, step.y);
+    return Taps(grid_position(uv), uv, uv - across, uv + across, uv - along, uv + along);
+}
+
+@fragment
+fn fs_taps(in: Taps) -> @location(0) vec4<f32> {
+    let around = (tap(in.left) + tap(in.right) + tap(in.up) + tap(in.down)) * 0.25;
+    return mix(tap(in.uv), around, param(1u).x * mask_at(in.uv));
+}
+```
+
+Its pass names both entries and a grid of one cell:
+
+```json
+{"blend": null, "copy": null, "entry": "fs_taps", "grid": [1, 1], "inputs": ["previous"], "output": "next", "scale": 1, "swap": null, "target": null, "vertex": "vs_taps"}
+```
+
+Computing the four coordinates in the pixel from `in.uv` gives almost the same picture; where one
+falls exactly on the border between two texels, the card may round it to the other texel. Carried
+from the vertices, they are what the card interpolates. A pixel entry that reads a location its
+vertex entry does not give, or anything but `uv` in a pass without a vertex entry, does not pass
+`reiwand-ctl pack check`, which names the pass and the location.
+
 ## Trying it
 
 ```
