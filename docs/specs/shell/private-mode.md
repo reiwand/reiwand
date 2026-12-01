@@ -125,10 +125,13 @@ hand" (off when the list has one). Each change goes through `AddSource`, `SetSou
 attached to "More", "Remove “Chosen by hand”": "Keep its wallpapers" (`RemoveSource`; they come back
 with the source) or "Forget its N wallpapers" (`ForgetSource`), whose notice offers "Undo"
 (`AddSource` with the same weight, `AddItems` with the uids it returned, `MoveSource` back to its
-place). "Wallpapers" (named "Chosen by hand" with several sources) shows
-only the hand-chosen entries and only when the list has that source.
+place). The hand-chosen entries are not a section of the page: "Edit…" in the "More" of the
+"Chosen by hand" row opens them as a second level (`page.level === "hand"`, `PlaylistHandLevel`),
+with the route "Playlists › name › Chosen by hand" ("Wallpapers" when it is the only source). Esc
+goes back to the page with the focus on that row.
 
-"Wallpapers" unfolds at the same level: each wallpaper brings its thumbnail, "on screen now" if it
+The level starts with a row that says how many there are and "Drag to change the order"; each
+wallpaper brings its thumbnail, "on screen now" if it
 is being shown and Remove. In a manual list the order is changed by dragging the handle of the row
 (it is dropped where it is wanted; when brought near the top or bottom edge the view scrolls by
 itself, so it reaches far in a long list) or with Ctrl+Up and Ctrl+Down on the chosen wallpaper; the

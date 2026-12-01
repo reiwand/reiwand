@@ -138,9 +138,31 @@ QtObject {
         must(!said.includes(App.tr("Weight %1 · %2 %", 1, 100)), "a list of one source still says the weight of that source: " + said);
     }
 
+    function opening() {
+        const editor = page.editor;
+        const kept = editor.playlist;
+        const rows = mixed(editor);
+        const sources = CheckKit.find(editor, item => item.most === 8 && item.actions !== undefined);
+        const folded = all(editor.rows, item => item.kind === "expand" && item.visible).length;
+        sources.actions.ask(0, rows[0].more);
+        const offered = sources.actions.options.findIndex(option => option.text === App.tr("Edit…"));
+        if (offered >= 0)
+            sources.actions.chosen(offered);
+        sources.actions.close();
+        const opened = [page.level, page.route[page.route.length - 1], editor.list.visible];
+        page.routeBack();
+        sources.focusHand();
+        const back = [page.level, rows[0].activeFocus];
+        editor.playlist = kept;
+        must(folded === 0, "the wallpapers chosen by hand are still a section of the list's page");
+        must(opened.join() === "hand," + App.tr("Chosen by hand") + ",true", "Edit… on the source chosen by hand does not open its wallpapers as a second level: " + opened.join());
+        must(back.join() === ",true", "going back from the wallpapers chosen by hand does not return to their source: " + back.join());
+    }
+
     function exercise() {
         shaping();
         walking();
         alone();
+        opening();
     }
 }

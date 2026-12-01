@@ -15,7 +15,7 @@ QtObject {
         const editor = page.editor;
         const list = editor.list;
         const hand = list.hand;
-        editor.wallpapers.open = true;
+        page.level = "hand";
         editor.items = ["a", "b", "c", "d", "e", "f"].map(uid => ({
                     "uid": uid,
                     "title": uid.toUpperCase()
@@ -37,7 +37,7 @@ QtObject {
         const left = list.chosen.length;
         list.tap(0, 0);
         const plain = list.chosen.length;
-        editor.wallpapers.open = false;
+        page.level = "";
         must(idle.join() === "true,0,true", "the bar of the wallpapers chosen by hand is missing above them: " + idle.join());
         must(ranged === "123", "Space and Shift+Down do not choose a range of wallpapers: " + ranged);
         must(at.join() === "1,2,3,5" && uids.join("") === "bcdf", "Ctrl+click does not add a wallpaper to the chosen ones: " + at.join());
@@ -48,7 +48,7 @@ QtObject {
         const editor = page.editor;
         const list = editor.list;
         const hand = list.hand;
-        editor.wallpapers.open = true;
+        page.level = "hand";
         editor.items = ["a", "b", "c"].map(uid => ({
                     "uid": uid,
                     "title": uid.toUpperCase()
@@ -58,18 +58,18 @@ QtObject {
         let clicks = 0;
         const count = () => clicks++;
         all.clicked.connect(count);
-        editor.wallpapers.forceActiveFocus(Qt.TabFocusReason);
+        editor.hand.heading.forceActiveFocus(Qt.TabFocusReason);
         App.backend.press(Qt.Key_Down, 0);
         const down = list.rows.itemAt(0).activeFocus;
         App.backend.press(Qt.Key_Up, 0);
-        const up = editor.wallpapers.activeFocus;
+        const up = editor.hand.heading.activeFocus;
         all.forceActiveFocus(Qt.TabFocusReason);
         App.backend.press(Qt.Key_Space, 0);
         const spaced = clicks;
         App.backend.press(Qt.Key_Down, 0);
         const left = list.rows.itemAt(0).activeFocus;
         all.clicked.disconnect(count);
-        editor.wallpapers.open = false;
+        page.level = "";
         must(down, "Down from the wallpapers chosen by hand stops on a button of their bar instead of the first wallpaper");
         must(up, "Up from the first wallpaper chosen by hand stops on a button of their bar");
         must(spaced === 0, "Space on Remove all removes every wallpaper of the list");
@@ -80,7 +80,7 @@ QtObject {
         const editor = page.editor;
         const list = editor.list;
         const hand = list.hand;
-        editor.wallpapers.open = true;
+        page.level = "hand";
         editor.items = ["a", "b", "c"].map(uid => ({
                     "uid": uid,
                     "title": uid.toUpperCase()
@@ -93,7 +93,7 @@ QtObject {
         list.tap(0, Qt.ControlModifier);
         list.unchosen();
         const back = hand.ending && all.visible;
-        editor.wallpapers.open = false;
+        page.level = "";
         const rows = Qt.createComponent("Sublist.qml").createObject(page, {
             "width": 600,
             "choosable": true,

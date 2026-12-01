@@ -83,6 +83,16 @@ ColumnLayout {
         }
     }
 
+    function openHand() {
+        editor.page.level = "hand";
+    }
+
+    function focusHand() {
+        const at = list.findIndex(source => source.kind === "hand");
+        if (editor.page.level === "" && at >= 0)
+            rows.itemAt(at)?.forceActiveFocus(Qt.TabFocusReason);
+    }
+
     function move(index, to) {
         keep = to;
         editor.edit("MoveSource", [index, to]);

@@ -299,6 +299,10 @@ A value that cannot change anything is not shown. The owner decided (1 December 
 of one source shows no weight: no "Weight 1 · 100 %" and no arrows, and Left and Right do nothing
 on that row; the weight comes back when the list has two sources or more.
 
+What a row stands for opens from that row. The owner decided (1 December 2026) that the wallpapers
+chosen by hand are not a section of the list's page: they open as a second level from "Edit…" of
+their source row, as a library source opens its chips, and Esc returns to that row.
+
 Phone: `Setting`, `Group`, `Fold`, `Flip` and `Seam` in `Rows.kt`. Server `.rows > .row` with
 `.row-name`, `.row-value`, `.row-action`: the name, the state in words (`.status`), a detail after
 a "·", and the button that fixes it beside it. `.row.lit` or `:focus-within` lights it and every
