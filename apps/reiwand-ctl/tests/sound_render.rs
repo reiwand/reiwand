@@ -122,3 +122,31 @@ fn a_simulated_render_hears_the_track_from_second_0_up_to_its_time() {
     let lit = image::open(home.path().join("lit.png")).unwrap().to_rgba8();
     assert!(lit.pixels().any(|p| p.0[0] > 0), "the kick at 0.3 s lights the lamp");
 }
+
+#[test]
+fn a_script_of_a_render_hears_the_track() {
+    if !has_gpu() {
+        return;
+    }
+    let home = tempfile::tempdir().unwrap();
+    let folder = lamp(home.path());
+    let mut doc: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(folder.join("scene.json")).unwrap()).unwrap();
+    doc["layers"][0]["opacity"] = serde_json::json!(0);
+    doc["scripts"] =
+        serde_json::json!([{ "path": "glow.js", "uses": ["audio"], "events": [], "params": {} }]);
+    std::fs::write(folder.join("scene.json"), whole::scene(&doc.to_string())).unwrap();
+    let glow = "import { audio, scene } from \"reiwand\";\nexport function update() { scene.layer(\"lamp\").opacity = audio.level > 0 ? 1 : 0; }\n";
+    std::fs::write(folder.join("glow.js"), glow).unwrap();
+    let track = home.path().join("kicks.wav");
+    wav(&track, 44_100, &kicks(44_100));
+    let mut command = ctl(home.path());
+    command.args(["scene", "render"]).arg(&folder).arg("-o").arg(home.path().join("lit.png"));
+    command
+        .args(["--time-of-day", "12:00", "--time", "0.5", "--simulate", "--fps", "30", "--audio"])
+        .arg(&track);
+    let done = command.output().unwrap();
+    assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+    let lit = image::open(home.path().join("lit.png")).unwrap().to_rgba8();
+    assert!(lit.pixels().any(|p| p.0[0] > 0), "the script lights the lamp while the track plays");
+}

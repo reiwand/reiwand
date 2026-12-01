@@ -68,6 +68,8 @@ impl Scripted {
             dt: rt.dt(),
             wall: rt.wall(),
             props: rt.props(),
+            audio: rt.uses().audio.then(|| rt.audio()),
+            heard: rt.heard(),
             pointer: rt.pointer(),
             view,
             screen,
