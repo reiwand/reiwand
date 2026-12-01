@@ -4,6 +4,7 @@
 |---------|----------|
 | `Align=center` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Align=left` | [text](../examples/text) |
+| `Align=right` | [scenes/cover](../../../scenes/cover) |
 | `Anchor=bottom` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Anchor=bottom_left` | [text](../examples/text) |
 | `Anchor=bottom_right` | [text](../examples/text) |
@@ -63,6 +64,7 @@
 | `BonePhysics.stiffness` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Burst.at` | [advanced-particles](../examples/advanced-particles) |
 | `Burst.every` | [advanced-particles](../examples/advanced-particles) |
+| `Burst.on` | [scenes/campfire](../../../scenes/campfire) |
 | `Camera.center` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Camera.center:canvas` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Camera.rotation` | [canvas-extras](../examples/canvas-extras) |
@@ -103,6 +105,7 @@
 | `ControlPoint.at` | [advanced-particles](../examples/advanced-particles) |
 | `ControlPoint.follow` | [advanced-particles](../examples/advanced-particles) |
 | `Cover=current` | [values-extras](../examples/values-extras) |
+| `Cue=beat` | [scenes/campfire](../../../scenes/campfire) |
 | `Ease:array4` | [values-extras](../examples/values-extras) |
 | `Ease=in_back` | [timelines](../examples/timelines) |
 | `Ease=in_cubic` | [own-transition](../examples/own-transition) |
@@ -123,6 +126,7 @@
 | `EmitShape:box` | [particles](../examples/particles) |
 | `EmitShape:line` | [particles](../examples/particles) |
 | `EmitShape:point` | [advanced-particles](../examples/advanced-particles) |
+| `Emitter.births` | [written-births](../examples/written-births) |
 | `Emitter.bursts` | [advanced-particles](../examples/advanced-particles) |
 | `Emitter.delay` | [advanced-particles](../examples/advanced-particles) |
 | `Emitter.inherit` | [advanced-particles](../examples/advanced-particles) |
@@ -191,10 +195,12 @@
 | `Material.shader` | [model-3d](../examples/model-3d) |
 | `Media=artist` | [values-extras](../examples/values-extras) |
 | `Media=duration` | [values-extras](../examples/values-extras) |
+| `Media=playing` | [scenes/cover](../../../scenes/cover) |
 | `Media=position` | [values-extras](../examples/values-extras) |
 | `Media=primary` | [values-extras](../examples/values-extras) |
 | `Media=progress` | [values-extras](../examples/values-extras) |
 | `Media=secondary` | [values-extras](../examples/values-extras) |
+| `Media=tertiary` | [scenes/cover](../../../scenes/cover) |
 | `Media=text` | [values-extras](../examples/values-extras) |
 | `Media=title` | [values-extras](../examples/values-extras) |
 | `MeshPart.order` | [mesh-with-bones](../examples/mesh-with-bones) |
@@ -218,6 +224,7 @@
 | `Operator:vortex.vortex.inner` | [propeller](../examples/propeller) |
 | `Operator:vortex.vortex.radius` | [propeller](../examples/propeller) |
 | `Order=sequence` | [animation-and-interaction](../examples/animation-and-interaction) |
+| `Orient=screen` | [scenes/campfire](../../../scenes/campfire) |
 | `Oscillate.mask` | [advanced-particles](../examples/advanced-particles) |
 | `Oscillate.random` | [advanced-particles](../examples/advanced-particles) |
 | `OscillateRandom=shared` | [advanced-particles](../examples/advanced-particles) |
@@ -245,11 +252,15 @@
 | `Remap.op` | [advanced-particles](../examples/advanced-particles) |
 | `RemapOp=mul` | [advanced-particles](../examples/advanced-particles) |
 | `RemapOutput=size` | [advanced-particles](../examples/advanced-particles) |
+| `Render.blend=layer` | [advanced-particles](../examples/advanced-particles) |
 | `Render.brightness` | [particles](../examples/particles) |
 | `Render.color_over_life` | [advanced-particles](../examples/advanced-particles) |
 | `Render.cutout` | [advanced-particles](../examples/advanced-particles) |
+| `Render.lit` | [scenes/kabe](../../../scenes/kabe) |
 | `Render.order` | [advanced-particles](../examples/advanced-particles) |
+| `Render.orient` | [scenes/campfire](../../../scenes/campfire) |
 | `Render.size_over_life` | [advanced-particles](../examples/advanced-particles) |
+| `Render.texture` | [scenes/campfire](../../../scenes/campfire) |
 | `Render.trail` | [advanced-particles](../examples/advanced-particles) |
 | `Scene.assets` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Scene.audio` | [sound](../examples/sound) |
@@ -294,6 +305,7 @@
 | `Space=3d` | [model-3d](../examples/model-3d) |
 | `SpectrumStyle=bars` | [sound](../examples/sound) |
 | `SpectrumStyle=circle` | [sound](../examples/sound) |
+| `SpectrumStyle=wave` | [scenes/cover](../../../scenes/cover) |
 | `Spread:array3` | [advanced-particles](../examples/advanced-particles) |
 | `Stack=newest` | [advanced-particles](../examples/advanced-particles) |
 | `Stroke.color` | [shapes](../examples/shapes) |
@@ -332,10 +344,12 @@
 | `Transform.position` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Transform.rotation` | [lights](../examples/lights) |
 | `Transform.scale` | [animation-and-interaction](../examples/animation-and-interaction) |
+| `Transform.skew` | [scenes/kabe](../../../scenes/kabe) |
 | `Transform.tilt` | [depth](../examples/depth) |
 | `Transform.z` | [depth](../examples/depth) |
 | `Transition.in` | [own-transition](../examples/own-transition) |
 | `Transition.out` | [own-transition](../examples/own-transition) |
+| `Valign=bottom` | [scenes/cover](../../../scenes/cover) |
 | `Valign=center` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Valign=top` | [text](../examples/text) |
 | `Volumetric.density` | [lights](../examples/lights) |

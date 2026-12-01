@@ -75,6 +75,7 @@ On this page: values, triggers, file types, properties and script interfaces.
 | `format:jpg` | [blend-modes](../examples/blend-modes) |
 | `format:ogg` | [scenes/pond](../../../scenes/pond) |
 | `format:png` | [animation-and-interaction](../examples/animation-and-interaction) |
+| `format:ttf` | [scenes/cover](../../../scenes/cover) |
 | `format:wav` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `format:webm` | [video](../examples/video) |
 | `format:webp` | [timelines](../examples/timelines) |

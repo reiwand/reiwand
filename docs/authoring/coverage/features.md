@@ -25,6 +25,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `feature:effect_masks` | [stacked-effects](../examples/stacked-effects) |
 | `feature:folder` | [properties](../examples/properties) |
 | `feature:folder2` | [properties](../examples/properties) |
+| `feature:fonts2` | [scenes/cover](../../../scenes/cover) |
 | `feature:fresh_seed` | [random-at-start](../examples/random-at-start) |
 | `feature:hdr` | [canvas-extras](../examples/canvas-extras) |
 | `feature:ik` | [mesh-with-bones](../examples/mesh-with-bones) |
@@ -33,6 +34,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `feature:layer_events` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `feature:layer_playback` | [video](../examples/video) |
 | `feature:layer_textures` | [values-extras](../examples/values-extras) |
+| `feature:light_textures` | [scenes/kabe](../../../scenes/kabe) |
 | `feature:lighting2d` | [lights](../examples/lights) |
 | `feature:lights` | [lights](../examples/lights) |
 | `feature:mask_strength` | [stacked-effects](../examples/stacked-effects) |
@@ -47,6 +49,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `feature:particle_births` | [written-births](../examples/written-births) |
 | `feature:particle_children` | [advanced-particles](../examples/advanced-particles) |
 | `feature:particle_fields` | [advanced-particles](../examples/advanced-particles) |
+| `feature:particle_lighting` | [scenes/kabe](../../../scenes/kabe) |
 | `feature:particle_looks` | [advanced-particles](../examples/advanced-particles) |
 | `feature:particle_noise` | [particles](../examples/particles) |
 | `feature:particles2` | [advanced-particles](../examples/advanced-particles) |
@@ -200,6 +203,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `Layer:light.shadow_bias` | [lights](../examples/lights) |
 | `Layer:light.shadow_resolution` | [model-3d](../examples/model-3d) |
 | `Layer:light.shadows` | [model-3d](../examples/model-3d) |
+| `Layer:light.texture` | [scenes/kabe](../../../scenes/kabe) |
 | `Layer:light.volumetric` | [lights](../examples/lights) |
 | `Layer:light.z` | [lights](../examples/lights) |
 | `Layer:mesh` | [mesh-with-bones](../examples/mesh-with-bones) |
@@ -254,6 +258,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `Layer:text.align` | [text](../examples/text) |
 | `Layer:text.background` | [text](../examples/text) |
 | `Layer:text.color` | [canvas-and-clock](../examples/canvas-and-clock) |
+| `Layer:text.fallback` | [scenes/cover](../../../scenes/cover) |
 | `Layer:text.font` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Layer:text.letter_spacing` | [text](../examples/text) |
 | `Layer:text.line_height` | [text](../examples/text) |

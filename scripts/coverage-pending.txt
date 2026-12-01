@@ -1,7 +1,6 @@
 # Features of the scene format that no example shows yet (see scripts/coverage.py)
 Advances=exact
 Advances=whole
-Align=right
 Anchor=left
 Anchor=right
 AnimClip.from
@@ -54,7 +53,6 @@ BonePhysics.rotation
 BonePhysics.translation
 BonePhysics.wind
 Bow.side
-Burst.on
 Camera.center:Value
 Camera3d.fade
 Camera3d.far
@@ -81,7 +79,6 @@ Coverage=add
 Coverage=blend
 Coverage=mask
 Coverage=opaque
-Cue=beat
 Cue=click
 Cull=back
 Cull=front
@@ -176,7 +173,6 @@ Layer.margin
 Layer:adjustment.redraw
 Layer:adjustment.rgb
 Layer:image.size:source
-Layer:light.texture
 Layer:mesh.colliders
 Layer:mesh.depth
 Layer:mesh.expressions
@@ -198,7 +194,6 @@ Layer:sound.sounds
 Layer:sound.stream
 Layer:text.advances
 Layer:text.blur
-Layer:text.fallback
 Layer:video.size:source
 LayerSpace=linear
 Level=mid
@@ -236,9 +231,7 @@ Media=album_artist
 Media=contrast
 Media=genres
 Media=kind
-Media=playing
 Media=subtitle
-Media=tertiary
 MeshDepth.cull
 MeshDepth.scale
 MeshDepth.sort
@@ -268,7 +261,6 @@ Operator:vortex.vortex.outer
 Operator:vortex.vortex.ring
 Order=random
 Orient=fixed
-Orient=screen
 Orient=velocity
 Oscillate.phase
 OscillateRandom=separate
@@ -329,18 +321,21 @@ RemapOutput=speed
 RemapOutput=spin
 Render.angle
 Render.aspect
+Render.blend
+Render.blend=add
+Render.blend=exclusion
+Render.blend=multiply
+Render.blend=normal
+Render.blend=screen
 Render.cycles
 Render.fps
 Render.frames
-Render.lit
 Render.mix
 Render.normal
-Render.orient
 Render.refract
 Render.rope
 Render.shader
 Render.stretch
-Render.texture
 Rope.smooth
 Rope.subdivide
 Rope.uv_scale
@@ -388,7 +383,6 @@ Source.inherit
 Source.jitter
 Source.refresh
 Source.threshold
-SpectrumStyle=wave
 Spread:array2
 Spread:array2_bound
 Spread:array3_bound
@@ -424,7 +418,6 @@ Tonemap=none
 Tonemap=srgb_to_linear
 Trail.segments
 Trail.textured
-Transform.skew
 Tunable=alpha
 Tunable=brightness
 Tunable=color
@@ -446,7 +439,6 @@ Turbulent.scale
 Turbulent.speed
 Turbulent.unit
 Turbulent.window
-Valign=bottom
 Volumetric.samples
 Wave=noise
 Wave=sine
@@ -496,16 +488,13 @@ feature:boids
 feature:custom_effects2
 feature:effect_options
 feature:folder_lists
-feature:fonts2
 feature:ktx2
 feature:layer_margin
-feature:light_textures
 feature:lighter_effects
 feature:material_shaders
 feature:particle_collisions
 feature:particle_depth
 feature:particle_layers
-feature:particle_lighting
 feature:particle_push
 feature:particle_ropes
 feature:particle_shaders
@@ -539,7 +528,6 @@ format:opus
 format:otc
 format:otf
 format:ttc
-format:ttf
 format:woff2
 play_on:beat
 play_on:click:
