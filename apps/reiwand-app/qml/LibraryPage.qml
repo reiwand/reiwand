@@ -133,7 +133,7 @@ Kirigami.Page {
             total: library.total
             all: page.all
             onChanged: page.search()
-            onTurned: (dx, dy) => page.all || covers.shelf.turn(dx, dy)
+            onTurned: (dx, dy) => page.all || scroll.roll(dx, dy) || covers.shelf.turn(dx, dy)
             onFlipped: page.all = !page.all
         }
 

@@ -6,6 +6,7 @@ Collection {
 
     property Component actions
     property Component selection
+    property var first: null
     property alias currentIndex: list.currentIndex
     readonly property Item cardItem: list.currentItem?.cardItem ?? null
     readonly property real place: Look.inset + Look.ring + Look.cover + Look.shelfGap
@@ -53,6 +54,7 @@ Collection {
                 id: wheel
 
                 row: list
+                first: shelf.first
             }
             model: shelf.model
             Keys.onPressed: event => shelf.press(event)

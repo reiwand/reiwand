@@ -102,6 +102,7 @@ FocusScope {
         height: implicitHeight
         focus: !covers.all
         label: App.tr("Your library")
+        first: (dx, dy) => covers.page.scroll.roll(dx, dy)
         model: covers.page.library
         pictureRole: "thumb"
         nameRole: "title"

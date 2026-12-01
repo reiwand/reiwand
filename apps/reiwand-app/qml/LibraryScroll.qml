@@ -44,6 +44,16 @@ Flickable {
         contentY = Math.max(0, Math.min(y, contentHeight - height));
     }
 
+    function roll(dx, dy) {
+        if (!over || dy === 0 || Math.abs(dx) > Math.abs(dy))
+            return false;
+        const y = Math.max(0, Math.min(contentY - dy / 2, contentHeight - height));
+        if (Math.abs(y - contentY) < 0.5)
+            return false;
+        contentY = y;
+        return true;
+    }
+
     visible: page.opened === ""
     x: (placed ? page.band.x : 0) - Look.margin
     y: (placed ? page.band.y : 0) - Look.ringRoom

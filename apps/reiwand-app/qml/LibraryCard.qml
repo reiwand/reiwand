@@ -12,15 +12,19 @@ Column {
     readonly property alias copy: copy
     readonly property alias unread: unread
     readonly property alias deeds: deeds
+    readonly property alias more: more
     readonly property Item hints: applicationWindow()?.shell?.hints ?? null
     readonly property bool crowds: {
-        const seen = [card.Window.width, card.Window.height, card.x, card.y, deeds.width, hints ? hints.x + hints.y + hints.width + hints.height : 0];
+        const seen = [card.Window.width, card.Window.height, card.x, card.y, deeds.width, more.open, more.height, hints ? hints.x + hints.y + hints.width + hints.height : 0];
         for (let up = card.parent; up; up = up.parent)
             seen.push(up.x, up.y);
         if (!hints || !card.visible || seen.length === 0)
             return false;
-        const at = hints.mapToItem(deeds, 0, 0);
-        return at.x < deeds.width + Look.e4 && at.y < deeds.height && at.y + hints.height > 0;
+        const near = item => {
+            const at = hints.mapToItem(item, 0, 0);
+            return at.x < item.width + Look.e4 && at.y < item.height && at.y + hints.height > 0;
+        };
+        return near(deeds) || (more.visible && more.open && near(more));
     }
     readonly property bool hurt: !!entry && (entry.missing === true || String(entry.broken ?? "") !== "")
     readonly property string screen: App.outputs.length > 1 ? page.target : ""
@@ -126,6 +130,8 @@ Column {
     }
 
     Details {
+        id: more
+
         width: Math.max(said.implicitWidth, deeds.implicitWidth, Math.min(sixty.width + 2 * Look.e3, card.Window.width / 2))
         visible: card.hurt && String(card.entry.broken ?? "") !== ""
         details: Faults.told("", card.entry ? card.entry.broken ?? "" : "")

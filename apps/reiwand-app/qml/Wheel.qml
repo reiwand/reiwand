@@ -4,6 +4,7 @@ WheelHandler {
     id: wheel
 
     property Item row
+    property var first: null
     property real wheeled: 0
     readonly property bool turning: still.running
     readonly property Timer still: Timer {
@@ -34,5 +35,5 @@ WheelHandler {
 
     target: null
     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-    onWheel: event => turn(event.angleDelta.x, event.angleDelta.y)
+    onWheel: event => (first && first(event.angleDelta.x, event.angleDelta.y)) || turn(event.angleDelta.x, event.angleDelta.y)
 }
