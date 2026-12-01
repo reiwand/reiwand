@@ -25,6 +25,7 @@ FocusScope {
     readonly property alias list: hand.list
     readonly property alias more: more
     readonly property alias empty: empty
+    readonly property bool choosing: page.level === "hand" && list.chosen.length > 0
     readonly property var hints: [{
             "keys": ["up", "down"],
             "text": App.tr("Move around")
@@ -33,7 +34,7 @@ FocusScope {
             "text": App.tr("Change")
         }, {
             "keys": ["Esc"],
-            "text": App.tr("Back")
+            "text": choosing ? App.tr("Stop choosing") : App.tr("Back")
         }]
     function load() {
         if (uid !== "")

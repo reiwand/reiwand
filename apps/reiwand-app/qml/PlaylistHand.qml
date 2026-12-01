@@ -53,6 +53,7 @@ Selection {
     count: list.chosen.length
     quietWhenNone: true
     skipsArrows: true
+    size: Look.tBody
     ending: count === 0
 
     Text {
@@ -107,10 +108,5 @@ Selection {
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
         }
-    }
-
-    PiecesKey {
-        visible: bar.count > 0
-        text: App.trc("key", "Esc")
     }
 }

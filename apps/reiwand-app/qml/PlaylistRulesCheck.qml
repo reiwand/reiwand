@@ -95,8 +95,32 @@ QtObject {
         must(last, "after Delete of the last wallpaper the focus does not go to the one before");
     }
 
+    function steady() {
+        const editor = page.editor;
+        const list = editor.list;
+        const level = page.level;
+        page.level = "hand";
+        editor.items = ["a", "b", "c"].map(uid => ({
+                    "uid": uid,
+                    "title": uid.toUpperCase(),
+                    "thumb": ""
+                }));
+        list.forceLayout();
+        const row = list.rows.itemAt(1);
+        list.tap(1, Qt.ControlModifier);
+        list.forceLayout();
+        const count = CheckKit.find(list.hand, item => item.text === App.trc("covers", "1 chosen"));
+        const esc = [editor.hints[2].text, page.backHinted, !!CheckKit.find(list.hand, item => item.text === App.trc("key", "Esc"))];
+        const shown = [row.badge.visible, row.badge.parent === row, count.font.pixelSize < Look.tRow];
+        list.unchosen();
+        page.level = level;
+        must(shown.join() === "true,true,true", "the chosen mark takes room beside the thumbnail (it moves it) or “N chosen” is bigger than its row: " + shown.join());
+        must(esc.join() === [App.tr("Stop choosing"), "false", "false"].join(), "while choosing, Esc is shown with two meanings: " + esc.join());
+    }
+
     function exercise() {
         ruling();
+        steady();
         refocusing();
     }
 }

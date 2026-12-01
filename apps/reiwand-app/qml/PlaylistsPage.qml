@@ -25,6 +25,7 @@ Kirigami.Page {
     property rect band
     property rect upper
     readonly property var keyHints: playlist ? editor.hints : shelf.hints
+    readonly property bool backHinted: !(playlist && editor.choosing)
     readonly property alias shelf: shelf
     readonly property alias editor: editor
     readonly property alias creator: creator
