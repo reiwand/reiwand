@@ -88,4 +88,20 @@ QtObject {
         const follow = rows.filter(row => row.visible && row.text === "Follow a folder…");
         must(follow.length === 0, "More still offers a third way to add a folder");
     }
+
+    function foot() {
+        const text = page.shelf.caption({
+            "count": 12,
+            "rules": {
+                "interval": "30m"
+            },
+            "outputs": []
+        });
+        const card = Qt.createQmlObject("import QtQuick; import io.github.reiwand.app; Card { title: \"Costa\"; Item { width: 200; height: 40 } }", page);
+        card.caption = text;
+        const shown = CheckKit.find(card, item => item.text === text && item.truncated !== undefined);
+        const cut = shown === null || shown.truncated;
+        card.destroy();
+        must(!cut, "the foot of a lit cover is cut before it says whether the list runs");
+    }
 }

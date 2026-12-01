@@ -31,8 +31,10 @@ Column {
 
     Text {
         visible: cardItem.caption !== ""
-        width: Math.min(implicitWidth, cardItem.width)
+        width: Math.min(implicitWidth, Look.coverFocus + Look.cover)
         text: cardItem.caption
+        wrapMode: Text.Wrap
+        maximumLineCount: 2
         elide: Text.ElideRight
         font.family: Look.textFont
         font.pixelSize: Look.tBody

@@ -277,7 +277,9 @@ Server `.nav`: the same words, with the mark under `.current`; "Sign out" is a f
 `lit: true` makes it larger, undimmed, ringed in Frost, with `Shadow { kind: "focus" }`, and the
 title, caption and "Set as wallpaper" (the main button) below it. "In use" is the small accent
 label inside the cover (`inUse`). `chosen` shows a round check badge. There is never a banner, a
-featured cover, a rating or a popularity badge. Phone: `Cover` and `Thumb` in `Cover.kt`.
+featured cover, a rating or a popularity badge. The caption below a lit cover (`Card`) is never cut
+by the width of its buttons: it takes the width of the cover and wraps to a second line, so its end
+(a list's "stopped") is always read. Phone: `Cover` and `Thumb` in `Cover.kt`.
 
 ### Rows
 
