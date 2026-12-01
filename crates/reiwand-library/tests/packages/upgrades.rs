@@ -165,3 +165,25 @@ fn a_package_no_longer_read_keeps_its_id_version_and_kind_also_when_read_again()
     assert_eq!(library.reread().unwrap(), 1);
     assert_eq!(kept(&library), dusk);
 }
+
+#[test]
+fn a_package_whose_analysis_failed_is_analysed_again_after_an_upgrade() {
+    let dir = TempDir::new().unwrap();
+    let (db, root) = (dir.path().join("library.db"), dir.path().join("pictures"));
+    package(&root, "clip", Rating::General, false);
+    let mut library = Library::open(&db).unwrap();
+    let source = library.add_folder(&root, true).unwrap();
+    library.scan(&source, NOW).unwrap();
+    let uid = library.search("", NOW, 0, 1).unwrap().remove(0).uid;
+    let failed = reiwand_library::Meta {
+        error: Some("Read-only file system (os error 30) at path \"/tmp/.tmpAb12Cd.mp4\"".into()),
+        ..Default::default()
+    };
+    library.set_meta(&uid, &failed).unwrap();
+    assert_eq!(library.reread().unwrap(), 0);
+    assert!(library.unanalyzed(10).unwrap().is_empty(), "the same version does not try the analysis again");
+    Connection::open(&db).unwrap().execute("UPDATE items SET pkg_read = '1.4.0'", []).unwrap();
+    assert_eq!(library.reread().unwrap(), 1);
+    let again: Vec<String> = library.unanalyzed(10).unwrap().into_iter().map(|i| i.uid).collect();
+    assert_eq!((again, library.item(&uid).unwrap().meta.error), (vec![uid], None));
+}
