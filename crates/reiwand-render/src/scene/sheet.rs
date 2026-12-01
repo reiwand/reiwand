@@ -1,0 +1,62 @@
+use super::item::{Item, Rect, ndc};
+use super::paint::Painter;
+use super::pipes::Mode;
+use super::{Op, Src};
+use reiwand_scene::{Affine, Within};
+
+impl Painter<'_, '_, '_> {
+    pub(crate) fn sheet(&mut self, i: usize, layer: &str, named: Option<&str>) {
+        if self.sheets.iter().any(|(l, _)| l == layer) {
+            return;
+        }
+        let skins = self.skins;
+        let Some(skin) = skins.get(layer) else { return };
+        let Some(found) = named.and_then(|t| self.picture(t)).or(skin.own.as_ref()) else { return };
+        let (tw, th) = found.size();
+        let side = |v: u32, c: f32| (v as f32 * c).ceil().max(1.0) as u32;
+        let size = (side(tw, found.crop[0]), side(th, found.crop[1]));
+        let Some(input) = self.acquire(size) else { return };
+        let picture = self.ext(found);
+        let uv = crate::texture::within([0.0, 0.0, 1.0, 1.0], found.crop);
+        self.flat_pass(input, "fs_texture", (uv, [0.0, 0.0, 1.0, f32::from(u8::from(self.srgb))]), picture);
+        let full = Rect { x: 0.0, y: 0.0, w: size.0 as f32, h: size.1 as f32 };
+        let out = self.effects_over(i, input, full, Affine::IDENTITY, Within::Sheet);
+        let Some(done) = self.borrow(self.size_of(out), wgpu::TextureFormat::Rgba8UnormSrgb) else {
+            self.release(out);
+            if out != input {
+                self.release(input);
+            }
+            return;
+        };
+        let done = Src::Pool(done);
+        self.flat_pass(
+            done,
+            "fs_sheet",
+            ([0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 0.0, f32::from(u8::from(self.srgb))]),
+            out,
+        );
+        self.release(out);
+        if out != input {
+            self.release(input);
+        }
+        self.sheets.push((layer.to_owned(), done));
+        self.ops.push(Op::Skin { k: self.sheets.len() as u32 - 1 });
+        self.release(done);
+    }
+
+    fn flat_pass(&mut self, target: Src, entry: &'static str, (uv, size): ([f32; 4], [f32; 4]), from: Src) {
+        let (w, h) = self.size_of(target);
+        let full = Rect { x: 0.0, y: 0.0, w: w as f32, h: h as f32 };
+        let mut item = Item { quad: [0.0, 0.0, 1.0, 1.0], uv, size, color: [1.0; 4], ..Item::default() };
+        (item.m0, item.m1) = ndc(full, full.affine());
+        let slot = self.pool.push(&item);
+        self.ops.push(Op::Clear(target, [0.0; 4]));
+        self.ops.push(Op::Draw {
+            target,
+            entry,
+            mode: Mode::Replace,
+            slot,
+            tex: [from, Src::White, Src::Clear],
+        });
+    }
+}

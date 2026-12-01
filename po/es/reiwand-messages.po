@@ -3433,6 +3433,10 @@ msgid "%1 of the effect %2 goes from %3 to %4"
 msgstr "%1 del efecto %2 va de %3 a %4"
 
 #: crates/reiwand-editor/src/shaping/effects.rs
+msgid "over \"sheet\" is valid only on a mesh layer"
+msgstr "over \"sheet\" solo vale en una capa de malla"
+
+#: crates/reiwand-editor/src/shaping/effects.rs
 msgid "a sound or light layer takes no effects"
 msgstr "una capa de sonido o de luz no lleva efectos"
 

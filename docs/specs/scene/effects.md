@@ -1,6 +1,6 @@
 # Effects
 
-An effect use is `{ "effect", "enabled", "mask", "params", "optional" }`. The built-in effects are
+An effect use is `{ "effect", "enabled", "mask", "params", "optional", "over" }`. The built-in effects are
 the descriptors in `crates/reiwand-scene/effects/`, which list every parameter with its type, range
 and prefilled value (`prefill`). `texture` parameters take the id of an image asset and `lut` parameters the id of a
 `.cube` asset, both as literals, and a `texture` parameter may also take a layer (`{ "layer" }`,
@@ -13,6 +13,15 @@ half or a quarter of their size, use the cheaper settings of their descriptor or
 `optional` ones first; the pass that writes the result of an effect keeps its full size. An effect
 dropped at the current level needs no input, and neither does one whose `enabled` or input
 parameter is bound to a property that currently turns it off.
+
+`over` says where an effect runs and is written on every use. `"box"` runs it over the layer as drawn, on a
+mesh over the posed picture in the layer box. `"sheet"` runs it, only on a mesh layer, over the texture sheet
+before the mesh is posed: the effect sees the sheet in its own pixels (`uv` is the sheet, and an offset
+along `x` is along the sheet's `x` for a piece turned by a bone as for one that is still) and the mesh is then
+drawn from the result. The effects of one layer run in list order within each place, those over the sheet first. A
+sheet effect takes only a picture mask (`texture`), read over the sheet; a layer or shape mask is refused. A mesh
+drawn from several pictures (an atlas) does not run its sheet effects: the layer is drawn as without them
+and the effect is reported as left out. An effect over the sheet is never fused with its neighbours.
 
 Positions such as `center` and `source` are fractions of the layer (of the canvas on an adjustment
 layer, which also places its masks and images there), and a `follow` flag hands them to the pointer

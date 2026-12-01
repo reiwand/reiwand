@@ -1,6 +1,7 @@
-use super::super::item::Item;
+use super::super::item::{Item, Rect};
 use super::super::pool::{Pool, Tex};
-use super::super::{SceneView, Scratch};
+use super::super::state::Sim;
+use super::super::{SceneStats, SceneView, Scratch, TEXT_FRAMES, pipes};
 use crate::Renderer;
 use crate::texture::GpuImage;
 use reiwand_scene::Runtime;
@@ -80,6 +81,39 @@ impl Scratch {
         self.chains.clear();
         self.chains.resize(draws, None);
         self.flocks.clear();
+        self.sheets.clear();
         self.flocks.extend((0..).map_while(|i| runtime.swarm(i).map(|w| w.stamp ^ u64::from(w.epoch) << 40)));
+    }
+}
+
+type Swarm = Option<(u32, u32, u32, u32)>;
+
+impl Renderer {
+    pub(super) fn settle(
+        &self,
+        v: &mut SceneView,
+        mut counted: SceneStats,
+        (compiled, reused, clip, full): (u32, u32, Option<Rect>, Rect),
+        (made, swarm): (u32, Swarm),
+    ) {
+        let painted = v.pool.frame;
+        let old = |_: &usize, sim: &mut Sim| painted - sim.used >= TEXT_FRAMES;
+        v.states.extract_if(old).for_each(|(_, sim)| sim.tex.into_iter().for_each(|t| v.pool.give(t)));
+        v.pool.end_frame();
+        let now = v.pool.frame;
+        v.texts.retain(|_, r| now - r.used < TEXT_FRAMES);
+        counted.compiled = pipes::compiled(0).wrapping_sub(compiled);
+        (counted.created, counted.reused, counted.textures) =
+            (v.pool.created - made + counted.compiled, reused, v.pool.textures() as u32);
+        counted.damage = clip.map_or(100, |c| ((c.w * c.h * 100.0) / (full.w * full.h)).ceil() as u32);
+        if let Some((created, steps, slots, micros)) = swarm {
+            (counted.created, counted.steps) = (counted.created + created, steps);
+            (counted.particles, counted.sim_us) = (slots, micros);
+        }
+        v.swarms.iter_mut().for_each(|s| s.sent());
+        counted.in_flight = super::super::flight::flying(v.id);
+        (counted.gpu_us, counted.sim_gpu_us) =
+            ((v.clock.gpu_ms * 1000.0) as u32, (v.clock.sim_ms * 1000.0) as u32);
+        v.stats = counted;
     }
 }

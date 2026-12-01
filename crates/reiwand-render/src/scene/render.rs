@@ -1,7 +1,7 @@
 use super::damage::Damage;
 use super::item::{Rect, frame_data, linear};
 use super::paint::Painter;
-use super::{SceneStats, SceneView, Src, TEXT_FRAMES, encode, pipes, timed};
+use super::{SceneStats, SceneView, Src, encode, pipes, timed};
 use crate::texture::GpuImage;
 use crate::{RenderError, Renderer};
 use reiwand_scene::{Frame, Quality, Runtime};
@@ -90,6 +90,7 @@ impl Renderer {
             aired: 0,
             density: 1.0,
             virt: None,
+            sheets: &mut scratch.sheets,
         };
         if frame.draws.iter().any(|d| !d.layer.solid.is_off()) {
             painter.hitboxes(&v.sources, &mut v.covers, &mut v.hitboxes);
@@ -159,7 +160,20 @@ impl Renderer {
         let (caches, states, luts, swarms) = (&v.caches, &v.states, &v.luts, v.swarms.as_ref());
         let (exts, sets) = (&scratch.exts, &scratch.sets);
         let scissor = clip.map(|c| [c.x as u32, c.y as u32, c.w as u32, c.h as u32]);
-        let sources = encode::Sources { caches, states, luts, exts, canvas, output, swarms, scissor, sets };
+        let (skins, sheets) = (&v.skins, &scratch.sheets);
+        let sources = encode::Sources {
+            caches,
+            states,
+            luts,
+            exts,
+            canvas,
+            output,
+            swarms,
+            scissor,
+            sets,
+            skins,
+            sheets,
+        };
         let (clock, at) = ((&v.clock, timing), (v.id, serial, v.timed));
         let encoded = self.scoped(|| self.encode_scene(pool, &sources, &scratch.ops, resolve, clock, at));
         let index = encoded.as_ref().ok().map(|(_, index, _)| index.clone());
@@ -169,29 +183,12 @@ impl Renderer {
             let ids = frame.effects.iter().filter(|e| scratch.drawn.contains(&e.descriptor.key));
             ids.for_each(|d| drop(v.refused.insert(d.descriptor.id.clone(), e.to_string())));
         }
-        let (mut counted, index, at) = encoded?;
+        let (counted, index, at) = encoded?;
         if quiet {
             self.watch((&mut v.clock, &mut v.refused), frame, &scratch.drawn, (index, at));
         }
-        let painted = pool.frame;
-        let old = |_: &usize, sim: &mut super::state::Sim| painted - sim.used >= TEXT_FRAMES;
-        v.states.extract_if(old).for_each(|(_, sim)| sim.tex.into_iter().for_each(|t| pool.give(t)));
-        pool.end_frame();
-        let now = pool.frame;
-        v.texts.retain(|_, r| now - r.used < TEXT_FRAMES);
-        counted.compiled = pipes::compiled(0).wrapping_sub(created.1);
-        (counted.created, counted.reused, counted.textures) =
-            (pool.created - created.0 + counted.compiled, reused, pool.textures() as u32);
-        counted.damage = clip.map_or(100, |c| ((c.w * c.h * 100.0) / (full.w * full.h)).ceil() as u32);
-        if let Some(s) = swarms {
-            (counted.created, counted.steps) = (counted.created + s.created, s.steps);
-            (counted.particles, counted.sim_us) = (s.slots(), s.micros);
-        }
-        v.swarms.iter_mut().for_each(|s| s.sent());
-        counted.in_flight = super::flight::flying(v.id);
-        (counted.gpu_us, counted.sim_gpu_us) =
-            ((v.clock.gpu_ms * 1000.0) as u32, (v.clock.sim_ms * 1000.0) as u32);
-        v.stats = counted;
+        let swarm = swarms.map(|s| (s.created, s.steps, s.slots(), s.micros));
+        self.settle(v, counted, (created.1, reused, clip, full), (created.0, swarm));
         v.scratch = scratch;
         Ok(&view.target.as_ref().expect("created above").1)
     }

@@ -1,5 +1,4 @@
 mod deep;
-
 use super::{Op, SceneAssets, SceneView, encode, pipes};
 use crate::allocations::allocations;
 use crate::{Pixels, Renderer};
@@ -69,12 +68,14 @@ fn frame(r: &Renderer, view: &mut SceneView, runtime: &mut Runtime, spare: &mut 
     r.finish().unwrap();
     [evaluated, spent]
 }
-
 fn replay(r: &Renderer, view: &mut SceneView, ops: &[Op], data: &[u8]) -> u64 {
-    let SceneView { pool, caches, states, luts, target, swarms, scratch, uniform, clock, id, .. } = view;
+    let SceneView { pool, caches, states, luts, target, swarms, scratch, uniform, clock, id, skins, .. } =
+        view;
     let (canvas, output) = target.as_ref().unwrap();
     let sources = encode::Sources {
         caches,
+        skins,
+        sheets: &[],
         states,
         luts,
         exts: &scratch.exts,
@@ -146,11 +147,13 @@ fn steady_scene_frames_allocate_nothing_beyond_their_gpu_calls() {
         for op in &draws {
             let Op::Draw { entry, mode, tex, .. } = op else { continue };
             drop(r.pipes().get(&r.device, pipes::Shader::Scene(entry), *mode, view.format));
-            let SceneView { pool, caches, states, luts, target, swarms, scratch, .. } = &mut view;
+            let SceneView { pool, caches, states, luts, target, swarms, scratch, skins, .. } = &mut view;
             let (canvas, output) = target.as_ref().unwrap();
             let exts = &scratch.exts;
             let sources = encode::Sources {
                 caches,
+                skins,
+                sheets: &[],
                 states,
                 luts,
                 exts,

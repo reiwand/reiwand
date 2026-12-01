@@ -130,3 +130,18 @@ fn adding_to_the_end_of_a_missing_list_creates_it() {
         .is_err()
     );
 }
+
+#[test]
+fn an_effect_says_whether_it_runs_over_the_layer_box_or_the_mesh_sheet() {
+    let root = tempfile::tempdir().unwrap();
+    let mut p = project(&root);
+    let path = reiwand_editor::layers::find(&p.doc, "card").unwrap();
+    act(&mut p, effects(json!({"add": {"layer": "card", "effect": "vignette"}}))).unwrap();
+    assert_eq!(at(&p, &format!("{path}/effects/0/over")), "box");
+    let sheet = json!({"set": {"layer": "card", "index": 0, "over": "sheet"}});
+    assert!(refused(&mut p, effects(sheet)).contains("mesh"));
+    assert_eq!(at(&p, &format!("{path}/effects/0/over")), "box");
+    act(&mut p, effects(json!({"set": {"layer": "card", "index": 0, "over": "box"}}))).unwrap();
+    let add = json!({"add": {"layer": "card", "effect": "film_grain", "over": "sheet"}});
+    assert!(refused(&mut p, effects(add)).contains("mesh"));
+}

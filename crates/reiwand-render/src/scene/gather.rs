@@ -8,7 +8,7 @@ fn writes(op: &Op) -> Option<Src> {
         | Op::Particles { target: t, .. } => Some(*t),
         Op::Effect(f) => Some(f.target),
         Op::Copy { to, .. } => Some(*to),
-        Op::Read { .. } | Op::Strip { .. } => None,
+        Op::Read { .. } | Op::Strip { .. } | Op::Skin { .. } => None,
     }
 }
 
@@ -16,6 +16,7 @@ fn reads(op: &Op, sets: &[[Src; 11]], s: Src) -> bool {
     match op {
         Op::Clear(..) => false,
         Op::Copy { from, .. } | Op::Read { from, .. } | Op::Strip { from } => *from == s,
+        Op::Skin { .. } => true,
         Op::Draw { target, tex, .. } => *target == s || tex.contains(&s),
         Op::Lit { target, tex, maps, .. } => *target == s || tex.contains(&s) || maps.contains(&s),
         Op::Effect(f) => f.load && f.target == s || sets.get(f.tex as usize).is_none_or(|t| t.contains(&s)),
@@ -24,7 +25,7 @@ fn reads(op: &Op, sets: &[[Src; 11]], s: Src) -> bool {
 }
 
 fn fixed(op: &Op) -> bool {
-    matches!(op, Op::Read { .. } | Op::Strip { .. })
+    matches!(op, Op::Read { .. } | Op::Strip { .. } | Op::Skin { .. })
 }
 
 fn apart(a: &Op, b: &Op, sets: &[[Src; 11]]) -> bool {

@@ -95,6 +95,15 @@ impl Renderer {
                     pool.strip.read(self, &mut encoder, &texture);
                     k += 1;
                 }
+                Op::Skin { k: n } => {
+                    let (layer, picture) = &src.sheets[*n as usize];
+                    if let Some(skin) = src.skins.get(layer) {
+                        let view = src.get(pool, *picture).1;
+                        let group = self.skin_group(skin, &view, reiwand_scene::Wrapping::Clamp);
+                        self.skin_pass(&mut encoder, skin, &group);
+                    }
+                    k += 1;
+                }
                 Op::Read { from, map, size } => {
                     let texture = src.get(pool, *from).2;
                     src.swarms.iter().for_each(|s| s.read(&mut encoder, &texture, *map, *size));

@@ -1,7 +1,6 @@
-use reiwand_scene::MaskChannel;
+use reiwand_scene::{MaskChannel, Within};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum MaskHold {
@@ -27,7 +26,7 @@ pub enum EffectsEdit {
         #[serde(default)]
         optional: bool,
         #[serde(default)]
-        over: Option<reiwand_scene::Within>,
+        over: Option<Within>,
     },
     Set {
         layer: String,
@@ -41,7 +40,7 @@ pub enum EffectsEdit {
         #[serde(default)]
         optional: Option<bool>,
         #[serde(default)]
-        over: Option<reiwand_scene::Within>,
+        over: Option<Within>,
     },
     Remove {
         layer: String,

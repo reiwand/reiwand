@@ -67,6 +67,7 @@ pub(crate) fn label(op: &Op, size: (u32, u32), format: wgpu::TextureFormat) -> S
         Op::Draw { entry, .. } | Op::Lit { entry, .. } => format!("draw {entry}"),
         Op::Strip { .. } => "strip".to_owned(),
         Op::Read { .. } => "read".to_owned(),
+        Op::Skin { .. } => "sheet skin".to_owned(),
     };
     format!("{kind} {}x{} {format:?}", size.0, size.1)
 }
@@ -77,7 +78,7 @@ pub(crate) fn target(op: &Op) -> Option<Src> {
         Op::Effect(f) => Some(f.target),
         Op::Particles { target, .. } | Op::Draw { target, .. } | Op::Lit { target, .. } => Some(*target),
         Op::Clear(target, _) => Some(*target),
-        Op::Strip { .. } | Op::Read { .. } => None,
+        Op::Strip { .. } | Op::Read { .. } | Op::Skin { .. } => None,
     }
 }
 

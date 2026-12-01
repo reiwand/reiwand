@@ -4,7 +4,7 @@ use super::item::{Fx, Rect};
 use super::paint::Painter;
 use super::pipes::Shader;
 use super::region::Region;
-use reiwand_scene::{Affine, EffectDraw, MaskMode, Output, ParamKind, PassDef, drawn_builtin};
+use reiwand_scene::{Affine, EffectDraw, MaskMode, Output, ParamKind, PassDef, Within, drawn_builtin};
 
 pub(crate) const EMPTY: [Src; 7] =
     [Src::Clear, Src::White, Src::Clear, Src::Clear, Src::Clear, Src::Clear, Src::Void];
@@ -27,10 +27,25 @@ struct At<'f, 'e> {
 
 impl Painter<'_, '_, '_> {
     pub(crate) fn effects(&mut self, i: usize, input: Src, rect: Rect, layer_uv: Affine) -> Src {
+        self.effects_over(i, input, rect, layer_uv, Within::Box)
+    }
+
+    pub(crate) fn effects_over(
+        &mut self,
+        i: usize,
+        input: Src,
+        rect: Rect,
+        layer_uv: Affine,
+        over: Within,
+    ) -> Src {
         let frame = self.frame;
         let list = &frame.effects[frame.draws[i].effects.clone()];
         let (mut current, mut k) = (input, 0);
         while k < list.len() {
+            if list[k].effect.over != over {
+                k += 1;
+                continue;
+            }
             if k > 0 && self.virt.is_some_and(|v| v.0 == current) {
                 return current;
             }

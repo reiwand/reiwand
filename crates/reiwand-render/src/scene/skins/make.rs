@@ -21,6 +21,17 @@ pub(crate) struct Skin {
     pub(crate) group: Option<(u64, wgpu::BindGroup)>,
     pub(crate) merged: Option<([u64; super::wave::WAVE], wgpu::BindGroup)>,
     pub(crate) scratch: Vec<[f32; 4]>,
+    pub(crate) calls: Vec<Call>,
+    pub(crate) sheeted: bool,
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct Call {
+    pub(crate) pipe: usize,
+    pub(crate) stencil: u32,
+    pub(crate) first: u32,
+    pub(crate) count: u32,
+    pub(crate) order: u32,
 }
 
 fn embedded(r: &Renderer, rig: &Rigged, atlased: bool) -> (Option<GpuImage>, Option<Vec<f32>>) {
@@ -105,6 +116,8 @@ impl Renderer {
                 group: None,
                 merged: None,
                 scratch: Vec::with_capacity(PIECES),
+                calls: Vec::new(),
+                sheeted: false,
             }
         })
     }
@@ -120,6 +133,15 @@ impl Renderer {
         }
         let exact = padded.and_then(|p| self.exact(p));
         let picture = exact.as_ref().map_or(picture, |e| &e.view);
+        skin.group = Some((id, self.skin_group(skin, picture, wrap)));
+    }
+
+    pub(crate) fn skin_group(
+        &self,
+        skin: &Skin,
+        picture: &wgpu::TextureView,
+        wrap: Wrapping,
+    ) -> wgpu::BindGroup {
         let entries = [
             wgpu::BindGroupEntry { binding: 0, resource: skin.bones.as_entire_binding() },
             wgpu::BindGroupEntry { binding: 1, resource: skin.pieces.as_entire_binding() },
@@ -130,12 +152,11 @@ impl Renderer {
                 resource: wgpu::BindingResource::Sampler(self.wrapping(wrap)),
             },
         ];
-        let group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+        self.device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("reiwand-render skin"),
             layout: &self.skinner().layout,
             entries: &entries,
-        });
-        skin.group = Some((id, group));
+        })
     }
 
     pub(crate) fn wrapping(&self, wrap: Wrapping) -> &wgpu::Sampler {

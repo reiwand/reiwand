@@ -136,7 +136,24 @@
       "colliders": [],
       "color": "#ffffff",
       "depth_test": false,
-      "effects": [],
+      "effects": [
+        {
+          "effect": "waves",
+          "enabled": true,
+          "optional": false,
+          "over": "sheet",
+          "params": {
+            "amplitude": 4,
+            "angle2": 90.0,
+            "count": 1.0,
+            "direction": 0.0,
+            "frequency": 3,
+            "perspective": 0.0,
+            "phase": "",
+            "speed": 1.0
+          }
+        }
+      ],
       "expressions": {},
       "hit": [],
       "id": "figure",

@@ -15,6 +15,8 @@ pub(crate) struct Sources<'a> {
     pub(crate) swarms: Option<&'a super::swarm::Swarms>,
     pub(crate) scissor: Option<[u32; 4]>,
     pub(crate) sets: &'a [[Src; 11]],
+    pub(crate) skins: &'a HashMap<String, super::skins::Skin>,
+    pub(crate) sheets: &'a [(String, Src)],
 }
 
 impl Sources<'_> {

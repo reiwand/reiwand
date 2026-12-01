@@ -154,6 +154,9 @@ QtObject {
             "outer": App.tr("Outer radius"),
             "outline": App.tr("Outline"),
             "output": App.tr("Output"),
+            "over": App.tr("Runs over"),
+            "over.box": App.tr("The layer box"),
+            "over.sheet": App.tr("The mesh sheet"),
             "overscan": App.tr("Overscan"),
             "period": App.tr("Period")
         })

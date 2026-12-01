@@ -7,6 +7,7 @@ mod parts;
 mod poses;
 mod reach;
 mod settle;
+mod sheet;
 mod smooth;
 mod straight;
 mod wraps;

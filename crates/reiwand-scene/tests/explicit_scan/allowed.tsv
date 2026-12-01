@@ -188,6 +188,7 @@ render/scene/clock/slow.rs	1	renderer: runtime state, GPU resources, caches and 
 render/scene/clock/stamps.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/crop.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/damage.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/device.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/draw.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/draw/gobo.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/draw/lit.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated

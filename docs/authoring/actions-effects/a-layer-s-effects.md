@@ -26,6 +26,7 @@ Adds an effect at the end of the layer's list, or at position `at`.
 | `at` | integer | Position in the list (0 is the first). With no value, it goes at the end. |
 | `params` | object | Initial parameter values, `{"radius": 6}`. A parameter the effect does not have, or one out of its range, is rejected. |
 | `optional` | yes/no | If `true`, the effect is among the first to be left out when the machine is short on power. Default `false`. |
+| `over` | `box` or `sheet` | Where the effect runs: `box` over the layer as drawn (the default), `sheet` over the picture of a mesh before it is posed. `sheet` is accepted only on mesh layers. |
 
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"image","file":"picture.png"}'
@@ -44,6 +45,7 @@ Changes an effect that is already on the layer: its parameters, whether it is on
 | `enabled` | yes/no | `false` turns the effect off without removing it. |
 | `name` | text | New name; empty text removes it. |
 | `optional` | yes/no | Marks or unmarks the effect as optional. |
+| `over` | `box` or `sheet` | Changes where the effect runs; see `add`. |
 
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"image","file":"picture.png"}'

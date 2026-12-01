@@ -124,6 +124,21 @@ give a finish to the whole scene, like the glow and the grain of the example:
 The canvas also has a glow of its own, `canvas.bloom`, which does the same as a `bloom` at the very
 top (see [scene.md](../scene.md)).
 
+### Effects on the sheet of a mesh
+
+Every effect says in `over` where it runs. `"box"` is the usual place: the layer as it is drawn. On a mesh
+layer, `"sheet"` runs the effect over the picture the mesh is cut from, before the bones turn and move its
+pieces, and the mesh is then drawn from the result. Use it when an effect should act along the sheet and not
+along the screen: a `waves` or `shake` effect with a picture mask drawn over the sheet, or an effect whose
+neighbours must be the neighbours on the sheet. A piece that a bone turns by 90° then shifts along its own
+`y`, as the sheet does, and not along the screen's `x`.
+
+- `sheet` is accepted only on a mesh layer; on any other layer the scene is refused.
+- The mask of a `sheet` effect is a picture (`texture`), read over the sheet. A layer or a shape mask is refused.
+- The effects over the sheet run first, in the order of the list; the ones over the `box` run after, on the posed mesh.
+- A mesh drawn from several pictures does not run its sheet effects, and the effect is reported as left out.
+- In the editor, the effect has a «Runs over» choice, and `scene act` takes `over` in `effects` (`add` and `set`).
+
 ### Quality and cost
 
 The quality level goes down with battery, heat or the power of the computer. Then effects change

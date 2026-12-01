@@ -21509,6 +21509,18 @@ msgid "Output"
 msgstr "Salida"
 
 #: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Runs over"
+msgstr "Se aplica sobre"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "The layer box"
+msgstr "El recuadro de la capa"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "The mesh sheet"
+msgstr "La hoja de la malla"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "Overscan"
 msgstr "Margen extra"
 

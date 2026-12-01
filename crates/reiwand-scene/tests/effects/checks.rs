@@ -72,3 +72,25 @@ fn descriptors_are_checked_and_tuned_per_quality() {
         assert!(register(d).is_err());
     }
 }
+
+#[test]
+fn an_effect_over_the_sheet_is_valid_only_on_a_mesh_layer() {
+    let sheet = |mask: serde_json::Value| {
+        let mut effect = json!({ "effect": "blur", "over": "sheet", "params": { "radius": 2 } });
+        if !mask.is_null() {
+            effect["mask"] = mask;
+        }
+        scene(json!([effect]))
+    };
+    let reasons = |scene: Scene| {
+        scene.validate(&BTreeMap::new()).into_iter().filter_map(|i| match i {
+            Issue::Effect { path, reason } => Some((path, reason)),
+            _ => None,
+        })
+    };
+    let wrong = reasons(sheet(json!(null))).collect::<Vec<_>>();
+    assert_eq!(wrong.len(), 1, "{wrong:?}");
+    assert_eq!(wrong[0].0, "/layers/0/effects/0/over");
+    let boxed = scene(json!([{ "effect": "blur", "over": "box", "params": { "radius": 2 } }]));
+    assert_eq!(reasons(boxed).count(), 0);
+}

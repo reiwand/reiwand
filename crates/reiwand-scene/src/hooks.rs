@@ -123,11 +123,8 @@ impl Check<'_> {
             self.uses(true, "layer_events");
             self.range(&format!("{p}/solid/alpha"), alpha, 0.0, 1.0);
         }
+        self.sheeted(p, layer);
         for (i, e) in layer.effects.iter().enumerate() {
-            if e.over == crate::Within::Sheet && !matches!(layer.kind, Kind::Mesh(_)) {
-                let reason = "over \"sheet\" is valid only on mesh layers".to_owned();
-                self.issues.push(Issue::Effect { path: format!("{p}/effects/{i}/over"), reason });
-            }
             let Some(name) = &e.name else { continue };
             self.uses(true, "scripts2");
             self.id(&format!("{p}/effects/{i}/name"), name);

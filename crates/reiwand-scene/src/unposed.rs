@@ -26,7 +26,9 @@ fn posed(mesh: &mut Layer, taken: &mut Taken) -> Vec<Layer> {
     }
     let source = mesh.clone();
     let mut fed: Vec<(String, Layer)> = Vec::new();
-    let masks = mesh.mask.iter_mut().chain(mesh.effects.iter_mut().filter_map(|e| e.mask.as_mut()));
+    let masks = mesh.mask.iter_mut().chain(
+        mesh.effects.iter_mut().filter(|e| e.over == crate::Within::Box).filter_map(|e| e.mask.as_mut()),
+    );
     for mask in masks {
         let Some(texture) = pictured(mask).map(String::from) else { continue };
         let id = match fed.iter().find(|(t, _)| *t == texture) {

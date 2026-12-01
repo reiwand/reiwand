@@ -3,7 +3,7 @@ use super::size::{expanded, extent, sized};
 use super::{PIECES, Skin};
 use crate::texture::GpuImage;
 use crate::{RenderError, Renderer};
-use reiwand_scene::{Content, Frame, Posed, Relief, Rigged, Runtime, Wrapping};
+use reiwand_scene::{Content, Frame, Posed, Relief, Rigged, Runtime, Within, Wrapping};
 
 const DEEP: f32 = 1.0 / 131_072.0;
 
@@ -57,6 +57,18 @@ impl Renderer {
             {
                 continue;
             }
+            let asked = frame.effects[d.effects.clone()].iter().any(|e| e.effect.over == Within::Sheet);
+            if asked && atlased {
+                let why = "the mesh is drawn from several pictures".to_owned();
+                view.refused.insert(format!("effects over the sheet of {layer}"), why);
+            }
+            if asked && !atlased {
+                (skin.generation, skin.relief, skin.sheeted) = (u64::MAX, *relief, true);
+                self.pose_skin(skin, (&p.rig, p.posed()), *size, *relief);
+                skin.calls = calls((&p.rig, p.posed()), *relief);
+                continue;
+            }
+            skin.sheeted = false;
             self.bind_skin(skin, (picture.0, &picture.1, padded.as_ref()), wrap);
             (skin.generation, skin.relief) = (*pose, *relief);
             let clips = p.posed().draws.iter().any(|d| d.clip.is_some());
@@ -119,7 +131,15 @@ impl Renderer {
         relief: Option<Relief>,
     ) -> wgpu::CommandBuffer {
         self.pose_skin(skin, (rig, posed), size, relief);
+        skin.calls = calls((rig, posed), relief);
         let mut encoder = self.device.create_command_encoder(&Default::default());
+        if let Some((_, group)) = &skin.group {
+            self.skin_pass(&mut encoder, skin, group);
+        }
+        encoder.finish()
+    }
+
+    pub(crate) fn skin_pass(&self, encoder: &mut wgpu::CommandEncoder, skin: &Skin, group: &wgpu::BindGroup) {
         let color = wgpu::RenderPassColorAttachment {
             view: &skin.image.view,
             depth_slice: None,
@@ -136,27 +156,37 @@ impl Renderer {
             ..Default::default()
         });
         let skinner = self.skinner();
-        if let Some((_, group)) = &skin.group {
-            pass.set_bind_group(0, group, &[]);
-            pass.set_vertex_buffer(0, skin.vertices.slice(..));
-            pass.set_index_buffer(skin.indices.slice(..), wgpu::IndexFormat::Uint32);
-            let deep = relief.map_or(0, |r| 2 + 2 * usize::from(r.cull));
-            for round in if deep > 0 { [0, 4].as_slice() } else { &[0] } {
-                let mut clipped = None;
-                for (order, d) in (0u32..).zip(&posed.draws) {
-                    let Some(piece) = rig.pieces.get(d.piece as usize) else { continue };
-                    if clipped != Some(d.clip.is_some()) {
-                        clipped = Some(d.clip.is_some());
-                        pass.set_pipeline(&skinner.pipes[usize::from(d.clip.is_some()) + deep + round]);
-                    }
-                    pass.set_stencil_reference(u32::from(d.clip.unwrap_or(d.part)) % 255 + 1);
-                    pass.draw_indexed(piece.first..piece.first + piece.count, 0, order..order + 1);
-                }
+        pass.set_bind_group(0, group, &[]);
+        pass.set_vertex_buffer(0, skin.vertices.slice(..));
+        pass.set_index_buffer(skin.indices.slice(..), wgpu::IndexFormat::Uint32);
+        let mut set = None;
+        for c in &skin.calls {
+            if set != Some(c.pipe) {
+                set = Some(c.pipe);
+                pass.set_pipeline(&skinner.pipes[c.pipe]);
             }
+            pass.set_stencil_reference(c.stencil);
+            pass.draw_indexed(c.first..c.first + c.count, 0, c.order..c.order + 1);
         }
-        drop(pass);
-        encoder.finish()
     }
+}
+
+pub(super) fn calls((rig, posed): (&Rigged, &Posed), relief: Option<Relief>) -> Vec<super::make::Call> {
+    let deep = relief.map_or(0, |r| 2 + 2 * usize::from(r.cull));
+    let mut out = Vec::new();
+    for round in if deep > 0 { [0, 4].as_slice() } else { &[0] } {
+        for (order, d) in (0u32..).zip(&posed.draws) {
+            let Some(piece) = rig.pieces.get(d.piece as usize) else { continue };
+            out.push(super::make::Call {
+                pipe: usize::from(d.clip.is_some()) + deep + round,
+                stencil: u32::from(d.clip.unwrap_or(d.part)) % 255 + 1,
+                first: piece.first,
+                count: piece.count,
+                order,
+            });
+        }
+    }
+    out
 }
 
 pub(super) fn cleared(view: &wgpu::TextureView) -> wgpu::RenderPassDepthStencilAttachment<'_> {

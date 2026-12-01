@@ -122,6 +122,7 @@
 | `EffectUse.mask` | [stacked-effects](../examples/stacked-effects) |
 | `EffectUse.name` | [stacked-effects](../examples/stacked-effects) |
 | `EffectUse.optional` | [stacked-effects](../examples/stacked-effects) |
+| `EffectUse.over` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `EffectUse.params` | [depth](../examples/depth) |
 | `EmitShape:around` | [advanced-particles](../examples/advanced-particles) |
 | `EmitShape:box` | [particles](../examples/particles) |
@@ -359,6 +360,8 @@
 | `Volumetric.density` | [lights](../examples/lights) |
 | `Volumetric.shafts` | [lights](../examples/lights) |
 | `Wave=none` | [advanced-particles](../examples/advanced-particles) |
+| `Within=box` | [depth](../examples/depth) |
+| `Within=sheet` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Wobble=alpha` | [advanced-particles](../examples/advanced-particles) |
 | `Words:Text` | [text](../examples/text) |
 | `Words:Value` | [animation-and-interaction](../examples/animation-and-interaction) |

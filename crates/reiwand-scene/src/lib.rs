@@ -108,6 +108,7 @@ mod seat;
 mod shader;
 mod shape;
 mod sheet;
+mod sheeted;
 mod signal;
 mod sites;
 mod sound;

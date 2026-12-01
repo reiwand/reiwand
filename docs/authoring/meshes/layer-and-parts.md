@@ -63,7 +63,15 @@ and is the way to see which names you have to work with.
       "rules": [{ "bone": "neck", "parent": "hip", "weight": 1 }],
       "parts": { "chest": { "order": 1 }, "legs": { "order": 0 } }, "shapes": { "smile": 0.2 },
       "blend": "normal", "cache": false, "colliders": [], "color": "#ffffff", "depth_test": false,
-      "effects": [], "expressions": {}, "hit": [], "opacity": 1.0, "parallax": [0, 0],
+      "effects": [
+        {
+          "effect": "waves", "enabled": true, "optional": false, "over": "sheet",
+          "params": {
+            "amplitude": 4, "angle2": 90.0, "count": 1.0, "direction": 0.0, "frequency": 3,
+            "perspective": 0.0, "phase": "", "speed": 1.0
+          }
+        }
+      ], "expressions": {}, "hit": [], "opacity": 1.0, "parallax": [0, 0],
       "solid": false, "visible": true
     }
 ```

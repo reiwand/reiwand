@@ -73,8 +73,11 @@ impl Painter<'_, '_, '_> {
                 (item.color, item.shape) = (toned(d.tint, d.brightness, srgb, opacity), [1.0, 0.0, 1.0, 1.0]);
                 Some(("fs_picture", item, self.ext(image)))
             }
-            Content::Mesh { layer, .. } => {
+            Content::Mesh { layer, texture, .. } => {
                 let skin = self.skins.get(*layer)?;
+                if skin.sheeted {
+                    self.sheet(i, layer, texture.as_deref());
+                }
                 let room = margins(size, skin.extent);
                 item.size[2] = 0.0;
                 (item.color, item.shape) = (toned(d.tint, d.brightness, srgb, opacity), [1.0, 0.0, 1.0, 1.0]);

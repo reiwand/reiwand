@@ -70,3 +70,13 @@ fn fs_kept(in: Out) -> @location(0) vec4<f32> {
     let at = clamp(in.uv, item.quad.xy + room, item.quad.zw - room);
     return finish(styled(textureSample(src_tex, samp, at)) * item.color, in);
 }
+
+@fragment
+fn fs_sheet(in: Out) -> @location(0) vec4<f32> {
+    let t = textureSample(src_tex, samp, item.uv.xy + in.uv * item.uv.zw);
+    var rgb = select(vec3<f32>(0.0), t.rgb / t.a, t.a > 0.0001);
+    if item.size.w > 0.5 {
+        rgb = decode(rgb);
+    }
+    return vec4<f32>(rgb, t.a);
+}
