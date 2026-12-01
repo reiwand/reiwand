@@ -35,16 +35,19 @@ fn given(module: &Module, n: usize, vertex: &str, place: &str) -> Result<Option<
     let last = slots.keys().next_back().copied().unwrap_or(0);
     if last > MAX_CARRIED {
         return Err(format!(
-            "the vertex entry {vertex} of pass {n}{place} gives location {last}; at most {MAX_CARRIED} values go besides uv"
+            "the vertex entry {vertex} of pass {n}{place} gives location {last}; locations go from 0 to {MAX_CARRIED}"
         ));
     }
-    for at in 0..=last {
-        let ok = slots.get(&at).is_some_and(|(ty, ..)| pair(module, *ty));
-        if !ok {
-            return Err(format!(
-                "the vertex entry {vertex} of pass {n}{place} needs location {at} as a vec2<f32>: uv is location 0 and the values it carries follow it without gaps"
-            ));
+    let number = |ty: Handle<Type>| match module.types[ty].inner {
+        TypeInner::Scalar(s) | TypeInner::Vector { scalar: s, .. } => {
+            matches!(s, Scalar::F32 | Scalar::I32 | Scalar::U32)
         }
+        _ => false,
+    };
+    if let Some(at) = slots.iter().find(|(_, (ty, ..))| !number(*ty)).map(|(at, _)| at) {
+        return Err(format!(
+            "the vertex entry {vertex} of pass {n}{place} gives location {at} as something other than a number or a vector of 2 to 4 numbers"
+        ));
     }
     Ok(Some(slots))
 }

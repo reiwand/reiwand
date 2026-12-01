@@ -102,8 +102,9 @@ the program says what: `/effects/duotone: ...` with the line and column of the e
 
 A pass with a `vertex` entry and a `grid` can work out values at the corners and hand them to the
 pixel, where the card interpolates each one between the vertices, as it does `uv`. Declare a struct
-of your own: the position, `@location(0) uv: vec2<f32>` and then `@location(1)` to at most
-`@location(14)`, each a `vec2<f32>`, without gaps. The vertex entry returns it and the pixel entry
+of your own: the position, `@location(0) uv: vec2<f32>` and other locations up to `@location(14)`,
+each a number (`f32`, or `i32` and `u32` with `@interpolate(flat)`) or a vector of 2 to 4 numbers.
+The vertex entry returns it and the pixel entry
 takes it (or a struct with only some of those locations). From
 [`examples/vertex-values`](../examples/vertex-values/scene.json), a blur whose four neighbours are
 computed at the vertices:

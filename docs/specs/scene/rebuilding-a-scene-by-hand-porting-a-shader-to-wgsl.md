@@ -23,8 +23,8 @@ and its fragment and vertex programs entry points of one `.wgsl` file. The rules
   where the original counts from the bottom (`1.0 - uv.y`).
 - Move what the original computes per vertex but is affine (offsets, scales, rotations of the
   coordinates) into the fragment entry point, or keep it at the vertices: a `vertex` entry with a
-  `grid` of 1 × 1 can return a struct of its own with up to 14 coordinates besides `uv`
-  (`@location(1)` to `@location(14)`, each a `vec2<f32>`), which the pixel entry takes as its input.
+  `grid` of 1 × 1 can return a struct of its own with up to 14 values besides `uv` (`@location(1)`
+  to `@location(14)`, each a number or a vector of 2 to 4), which the pixel entry takes as its input.
   Keep them at the vertices where the result must match the original texel for texel: a coordinate
   recomputed in the pixel can round to the other texel where it falls on the border between two.
   A `vertex` entry with a finer `grid` also bends the layer itself.
