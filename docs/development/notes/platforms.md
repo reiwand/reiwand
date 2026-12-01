@@ -128,7 +128,9 @@
 
 ### `scripts/ci-apt.sh`
 
-- `try() {`: a mirror that trickles never trips the timeouts above: give each call fifteen minutes and try it again; a call cut while dpkg was configuring leaves it half done, so dpkg finishes that before the next try
+- `try() {`: a mirror that trickles never trips apt's own timeouts, so each call gets its own limit (90 s for `apt-get update`, 240 s for `apt-get install`, `CI_APT_BRIEF` and `CI_APT_PATIENCE`) and three tries; a call cut while dpkg was configuring leaves it half done, so dpkg finishes that before the next try
+- `elsewhere() {`: the next try must not go back to the mirror that trickled: with the runner's mirror list (`/etc/apt/apt-mirrors.txt`, `CI_APT_MIRRORS`) its first mirror is dropped; with plain sources a regional `*.archive.ubuntu.com` becomes `archive.ubuntu.com`. On 1 December 2026 the EC2 mirror served `libclang-18-dev` (28.8 MB) in eight minutes, and Clippy and a test shard ran out of their 20 minutes installing packages
+- `.github/actions/apt`: the *Checks* jobs install through this action, which restores the downloads master saved (`apt-<job>-<hash of the packages>`, a pull request can read the caches of master) and saves them only on master; the step stops at 14 minutes so a job names it when it gives up
 
 ### `scripts/discard.sh`
 
