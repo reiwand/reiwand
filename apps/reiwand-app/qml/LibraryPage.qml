@@ -8,6 +8,8 @@ Kirigami.Page {
 
     property bool all: false
     property bool choosing: false
+    property Item crowder: null
+    readonly property bool crowded: crowder !== null
     property var chosen: []
     property var into: null
     property string opened

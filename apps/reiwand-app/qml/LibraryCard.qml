@@ -9,6 +9,17 @@ Column {
     readonly property var entry: page.entry
     readonly property alias copy: copy
     readonly property alias unread: unread
+    readonly property alias deeds: deeds
+    readonly property Item hints: applicationWindow()?.shell?.hints ?? null
+    readonly property bool crowds: {
+        const seen = [card.Window.width, card.Window.height, card.x, card.y, deeds.width, hints ? hints.x + hints.y + hints.width + hints.height : 0];
+        for (let up = card.parent; up; up = up.parent)
+            seen.push(up.x, up.y);
+        if (!hints || !card.visible || seen.length === 0)
+            return false;
+        const at = hints.mapToItem(deeds, 0, 0);
+        return at.x < deeds.width + Look.e4 && at.y < deeds.height && at.y + hints.height > 0;
+    }
     readonly property bool hurt: !!entry && (entry.missing === true || String(entry.broken ?? "") !== "")
     readonly property string screen: App.outputs.length > 1 ? page.target : ""
     readonly property string main: hurt ? App.tr("Show in folder") : screen !== "" ? App.tr("Set as wallpaper on %1", App.screen(screen)) : App.tr("Set as wallpaper")
@@ -29,6 +40,16 @@ Column {
     }
 
     spacing: Look.e3
+    function claim() {
+        if (crowds)
+            page.crowder = card;
+        else if (page.crowder === card)
+            page.crowder = null;
+    }
+
+    onCrowdsChanged: claim()
+    Component.onCompleted: claim()
+    Component.onDestruction: page && page.crowder === card && (page.crowder = null)
 
     TextMetrics {
         id: sixty

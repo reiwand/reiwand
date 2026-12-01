@@ -91,6 +91,10 @@ maximizes.
   valid keys are `left`, `right`, `up`, `down`, `Enter`, `Esc` and `Tab`. Without it the line shows
   "Tab Next part" and "Esc Menu", except while a pop-up menu has focus: then it shows only "Esc
   Close".
+- `crowded` (optional): while true the shortcut line hides. The library sets it while the action
+  row of the lit card would reach the line (a narrow or short window, a long text such as the
+  Spanish one), so the actions are never drawn under the keys; the line comes back when the card
+  is clear of it.
 - `route` and `routeBack()` (optional, options pages): the steps of the path and what Esc does.
 - `full` (optional, title skeleton): the page takes the whole height; the "now" block and its veils
   are hidden, and an even veil in Night covers the image (the Library in "See all").

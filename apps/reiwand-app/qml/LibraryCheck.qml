@@ -78,6 +78,7 @@ QtObject {
     function exercise() {
         bars.scrolling();
         bars.shelf();
+        bars.card();
         screens();
         ring();
         several();

@@ -156,7 +156,7 @@ FocusScope {
         z: 3
         x: shell.kind === "title" ? (shell.active?.hintsAt?.x ?? 0) - width : (shell.active?.hintsAt?.x ?? 0)
         y: (shell.active?.hintsAt?.y ?? 0) - height
-        visible: shell.kind !== "work" && model.length > 0
+        visible: shell.kind !== "work" && model.length > 0 && shell.page?.crowded !== true
         model: shell.keyHints
     }
 
