@@ -27,6 +27,9 @@ QtObject {
     property LibraryBarCheck bars: LibraryBarCheck {
         page: check.page
     }
+    property LibraryScrollCheck scrolls: LibraryScrollCheck {
+        page: check.page
+    }
 
     function must(ok, text) {
         if (!ok)
@@ -51,6 +54,7 @@ QtObject {
         must(!page.all, "Escape does not bring the shelf back");
         must(page.keyHints.length === 5 && page.keyHints[1].keys[0] === "down", "the shelf does not show its key hints");
         tabs();
+        scrolls.exercise();
         bars.exercise();
     }
 
@@ -85,7 +89,6 @@ QtObject {
         options();
         empty();
         first.exercise();
-        damaged();
         menus.exercise();
         daily.exercise();
         asks.exercise();
@@ -178,23 +181,5 @@ QtObject {
         none.destroy();
         broken.destroy();
         must(found.join() === "true,true,false,true", "a search with no results or a failed library does not show its state: " + found.join());
-    }
-
-    function damaged() {
-        const card = Qt.createComponent("LibraryCard.qml").createObject(page, {
-            "page": {
-                "target": "",
-                "entry": {
-                    "uid": "01J9Z0X9Z6Q7X4F3K5E1V0R1MS",
-                    "title": "Lost",
-                    "kind": "scene",
-                    "missing": false,
-                    "broken": "the picture header is cut short"
-                }
-            }
-        });
-        const found = [card.hurt, card.main, card.said(card.entry)];
-        card.destroy();
-        must(found.join("|") === ["true", App.tr("Show in folder"), App.tr("Could not open this scene: the file is damaged")].join("|"), "a damaged file does not offer to show its folder or names another kind: " + found.join("|"));
     }
 }

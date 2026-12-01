@@ -20,6 +20,7 @@ Kirigami.Page {
     readonly property alias covers: covers
     readonly property alias order: order
     readonly property alias bar: bar
+    readonly property alias scroll: scroll
     readonly property alias host: host
     readonly property var entry: covers.view.view?.currentItem?.model ?? null
     readonly property string skeleton: opened !== "" ? "options" : ""
@@ -28,7 +29,7 @@ Kirigami.Page {
     readonly property bool showsOptions: opened === ""
     readonly property real bandLow: opened !== "" ? 0 : state.alone ? state.low : all ? 0 : bar.height + Look.e4 + covers.implicitHeight
     readonly property real bandHigh: bandLow
-    readonly property real bandFrom: state.alone ? lower.y : lower.y + bar.y
+    readonly property real bandFrom: scroll.y + scroll.lower.y + (state.alone ? 0 : bar.y - scroll.contentY)
     property rect band
     property rect upper
     readonly property var route: opened !== "" ? [App.tr("Library"), Names.of(host.item)].concat(level !== "" ? [panel.levelName] : []) : []
@@ -117,16 +118,11 @@ Kirigami.Page {
         page: page
     }
 
-    Item {
-        id: lower
+    LibraryScroll {
+        id: scroll
 
-        visible: page.opened === ""
-        readonly property bool placed: page.bandLow > 0 && page.band.width > 0
-
-        x: placed ? page.band.x : 0
-        y: placed ? page.band.y : 0
-        width: placed ? page.band.width : page.width
-        height: placed ? page.band.height : page.height
+        page: page
+        deep: covers.visible && !page.all && !state.alone ? scroll.lower.y + covers.y + covers.height : 0
 
         LibraryBar {
             id: bar
@@ -146,7 +142,7 @@ Kirigami.Page {
 
             visible: library.total > 0
             page: page
-            y: page.all ? bar.height + Look.e5 : Math.max(bar.height + Look.e4, lower.height - height)
+            y: page.all ? bar.height + Look.e5 : Math.max(bar.height + Look.e4, parent.height - height)
             width: parent.width
         }
 

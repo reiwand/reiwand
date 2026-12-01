@@ -5,6 +5,8 @@ import io.github.reiwand.app
 Column {
     id: card
 
+    objectName: "libraryCard"
+
     required property var page
     readonly property var entry: page.entry
     readonly property alias copy: copy
