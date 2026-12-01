@@ -23134,6 +23134,14 @@ msgstr "Elegidos a mano"
 msgid "one by one"
 msgstr "uno por uno"
 
+#: apps/reiwand-app/qml/PlaylistAddSource.qml
+msgid "Set up a provider in Sources first"
+msgstr "Primero configura un proveedor en Fuentes"
+
+#: apps/reiwand-app/qml/PlaylistAddSource.qml
+msgid "This list already has one"
+msgstr "Esta lista ya tiene una"
+
 #: apps/reiwand-app/qml/PlaylistSources.qml
 msgid "Which provider"
 msgstr "Qué proveedor"
