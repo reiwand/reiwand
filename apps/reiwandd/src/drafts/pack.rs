@@ -55,6 +55,10 @@ impl Daemon {
                         ),
                         _ => self.scene_pixels(&path)?,
                     };
+                    let level = |p: &str| {
+                        std::fs::read(file(p).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+                    };
+                    let image = reiwand_render::own_levels(asset, image, level).map_err(invalid)?;
                     decoded += u64::from(image.size().0) * u64::from(image.size().1) * 4;
                     ensure!(
                         decoded <= DECODED,

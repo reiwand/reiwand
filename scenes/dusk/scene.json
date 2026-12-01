@@ -7,6 +7,7 @@
       "filter": "linear",
       "fps": null,
       "frames": null,
+      "levels": "built",
       "linear": true,
       "mipmaps": null,
       "path": "depth.png",

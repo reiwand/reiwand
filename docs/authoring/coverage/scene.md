@@ -25,6 +25,7 @@
 | `Asset.filter` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Asset.fps` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Asset.frames` | [animation-and-interaction](../examples/animation-and-interaction) |
+| `Asset.levels` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Asset.linear` | [depth](../examples/depth) |
 | `Asset.media` | [values-extras](../examples/values-extras) |
 | `Asset.wrap` | [animation-and-interaction](../examples/animation-and-interaction) |
@@ -190,6 +191,7 @@
 | `Level=bass` | [sound](../examples/sound) |
 | `Level=beat` | [values-extras](../examples/values-extras) |
 | `Level=level` | [sound](../examples/sound) |
+| `Levels:built` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Lighting.normal` | [lights](../examples/lights) |
 | `Lighting.roughness` | [lights](../examples/lights) |
 | `ListenAnalysis=blocks` | [group-envelope](../examples/group-envelope) |

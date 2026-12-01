@@ -8,6 +8,7 @@
       "filter": "linear",
       "fps": null,
       "frames": null,
+      "levels": "built",
       "linear": false,
       "media": null,
       "mipmaps": null,

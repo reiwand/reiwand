@@ -88,7 +88,7 @@ pub use save::{FORMATS, save};
 pub use scene::{
     Films, LayerStage, MAX_FONT, MAX_SCENE_BUILD, Opened, Pixels, RGB_MOST, Reel, Rehearsal, SceneAssets,
     SceneStats, SceneView, ScriptHost, Stages, Stamping, Trace, Versus, Watch, build_timeout,
-    cut_stuck_builds, drawn_effects, finish_builds, finish_gpu, font, lit, local_wall, on_today,
+    cut_stuck_builds, drawn_effects, finish_builds, finish_gpu, font, lit, local_wall, on_today, own_levels,
     profiled_passes, reset_profiled_passes, retry_effects, serve_script_host, set_build_timeout,
     set_gpu_budget, split, stop_builds, stop_effects, stuck_builds, swarm::set_step_budget,
     swarm::trace_particles,

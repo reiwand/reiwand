@@ -12,6 +12,8 @@ fn current() -> Value {
 
 fn before(mut doc: Value) -> Value {
     doc["schema"] = json!(upgrade::FROM);
+    let assets = doc["assets"].as_object_mut().unwrap().values_mut();
+    assets.for_each(|a| drop(a.as_object_mut().unwrap().remove("levels")));
     for system in doc["particles"].as_object_mut().unwrap().values_mut() {
         for force in system["forces"].as_array_mut().into_iter().flatten() {
             if let Some(o) = force.get_mut("oscillate").and_then(Value::as_object_mut) {

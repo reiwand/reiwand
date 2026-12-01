@@ -23867,3 +23867,15 @@ msgstr "Su nacimiento"
 #: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "One step before its birth"
 msgstr "Un paso antes de su nacimiento"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Built from the picture"
+msgstr "Hechas desde la imagen"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Own pictures"
+msgstr "Imágenes propias"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Smaller copies come from"
+msgstr "Las copias reducidas salen de"

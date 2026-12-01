@@ -72,8 +72,8 @@ The assets are the files the scene uses. Each has an id of up to 32 lowercase le
 ```json
   "assets": {
     "sky": { "path": "assets/sky.png", "filter": "linear", "wrap": "clamp", "linear": false,
-               "mipmaps": null, "face": null, "rects": [], "frames": null, "fps": null, "durations": [],
-               "animated": false, "shapes": {} }
+               "mipmaps": null, "levels": "built", "face": null, "rects": [], "frames": null, "fps": null,
+               "durations": [], "animated": false, "shapes": {} }
   }
 ```
 
@@ -99,6 +99,7 @@ Fields of an asset:
 | `filter` | `linear` (smooth) or `nearest` (sharp pixels). |
 | `wrap` | What happens outside the image: `clamp`, `repeat` or `mirror`. With `repeat` or `mirror`, an image layer larger than the image is filled with copies instead of stretching it. With `repeat` the soft edge of the picture blends into its opposite side, so a seamless picture stays seamless at its border and between copies, even when it is only enlarged; a frame of a sprite sheet keeps its own edge. In the editor: select the asset in Assets and set **Texture edges**. |
 | `mipmaps` | `true` or `false` forces the small copies for images that are seen smaller; the picture of a particle sprite always has them (unless `false`), so a small sprite is not noisy. |
+| `levels` | `"built"` makes the small copies from the image. `{"own": ["half.png", "quarter.png"]}` uses your own pictures instead, one per level: the first is half the size of the image (sizes rounded down, never under 1 pixel), the next half of that, and so on. Needs `"mipmaps": true` and still PNG, WebP, BMP or JPEG files. |
 | `atlas`, `rects` | A sprite sheet: `[rows, columns]` of equal cells, or up to 256 rectangles `[x, y, width, height]`. Not both at once. |
 | `frames` | How many cells are played, from 1 to 256. |
 | `fps`, `durations` | Frames per second (0.1 to 120) or a duration per frame (0.001 to 60 s). Not both. |

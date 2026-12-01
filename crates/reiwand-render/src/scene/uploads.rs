@@ -12,6 +12,7 @@ pub struct Pixels {
     kept: Mutex<Option<Arc<RgbaImage>>>,
     reload: Option<Reload>,
     packed: Option<Arc<Vec<u8>>>,
+    levels: Vec<Arc<RgbaImage>>,
 }
 
 type Entry = (Weak<Pixels>, [bool; 2], Weak<(crate::GpuImage, [f32; 2])>);
@@ -27,7 +28,24 @@ impl Pixels {
             kept: Mutex::new(Some(image)),
             reload: None,
             packed: None,
+            levels: Vec::new(),
         })
+    }
+
+    pub fn leveled(image: impl Into<Arc<RgbaImage>>, levels: Vec<RgbaImage>) -> Arc<Pixels> {
+        let image = image.into();
+        let levels = levels.into_iter().map(Arc::new).collect();
+        Arc::new(Pixels {
+            size: image.dimensions(),
+            kept: Mutex::new(Some(image)),
+            reload: None,
+            packed: None,
+            levels,
+        })
+    }
+
+    pub fn levels(&self) -> &[Arc<RgbaImage>] {
+        &self.levels
     }
 
     pub fn ktx2(bytes: Vec<u8>) -> Result<Arc<Pixels>, reiwand_ktx2::Error> {
@@ -36,7 +54,13 @@ impl Pixels {
         let held = packed.clone();
         let reload: Reload = Box::new(move || reiwand_ktx2::rgba(&held, reiwand_ktx2::MAX_SIDE).ok());
         let size = info.picture(0);
-        Ok(Arc::new(Pixels { size, kept: source, reload: Some(reload), packed: Some(packed) }))
+        Ok(Arc::new(Pixels {
+            size,
+            kept: source,
+            reload: Some(reload),
+            packed: Some(packed),
+            levels: Vec::new(),
+        }))
     }
 
     pub fn packed(&self) -> Option<&Arc<Vec<u8>>> {
@@ -49,7 +73,7 @@ impl Pixels {
     ) -> Arc<Pixels> {
         let image = image.into();
         let (size, kept) = (image.dimensions(), Mutex::new(Some(image)));
-        Arc::new(Pixels { size, kept, reload: Some(Box::new(reload)), packed: None })
+        Arc::new(Pixels { size, kept, reload: Some(Box::new(reload)), packed: None, levels: Vec::new() })
     }
 
     pub fn size(&self) -> (u32, u32) {

@@ -59,6 +59,11 @@ impl Renderer {
         if let Some(found) = pixels.and_then(|p| self.uploaded(p, flags)) {
             return found;
         }
+        if let Some(p) = pixels.filter(|p| !p.levels().is_empty()) {
+            let made = self.leveled(image, p);
+            self.keep(p, flags, &made);
+            return made;
+        }
         let texture = self.device.create_texture(&wgpu::TextureDescriptor {
             label: Some("reiwand-scene mipmaps"),
             size: wgpu::Extent3d { width: w, height: h, depth_or_array_layers: 1 },

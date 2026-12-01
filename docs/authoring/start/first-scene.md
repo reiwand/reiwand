@@ -187,8 +187,8 @@ The scene you just made is the [`examples/first-scene`](../examples/first-scene)
   "assets": {
     "sky": {
       "path": "assets/sky.png", "animated": false, "durations": [], "face": null,
-      "filter": "linear", "fps": null, "frames": null, "linear": false, "mipmaps": null, "rects": [],
-      "shapes": {}, "wrap": "clamp"
+      "filter": "linear", "fps": null, "frames": null, "levels": "built", "linear": false, "mipmaps": null,
+      "rects": [], "shapes": {}, "wrap": "clamp"
     }
   },
   "layers": [

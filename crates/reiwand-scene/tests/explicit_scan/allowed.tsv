@@ -2,7 +2,7 @@ adopt.rs	1	poisoned lock recovery
 adopt/models.rs	1	lookup or text computation over runtime values
 animate/param.rs	1	runtime type, not serialized as a format
 area/mod.rs	1	field of runtime type ?, not part of a saved format
-asset.rs	2	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields
+asset.rs	3	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields
 blend.rs	1	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields
 bones.rs	2	internal computation over runtime values (and 1 more kinds)
 bones/tracks.rs	1	field of runtime type ?, not part of a saved format

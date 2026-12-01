@@ -2755,6 +2755,10 @@ msgid "%1 is not a still picture that can become KTX2"
 msgstr "%1 no es una imagen fija que pueda pasar a KTX2"
 
 #: crates/reiwand-editor/src/packing/source.rs
+msgid "%1 brings its own smaller pictures, which KTX2 would lose"
+msgstr "%1 trae sus propias imágenes más pequeñas, que KTX2 perdería"
+
+#: crates/reiwand-editor/src/packing/source.rs
 msgid "a cube map takes six square pictures of one size, not %1"
 msgstr "un mapa cúbico lleva seis imágenes cuadradas de un mismo tamaño, no %1"
 

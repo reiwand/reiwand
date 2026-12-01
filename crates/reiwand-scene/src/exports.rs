@@ -2,7 +2,7 @@ pub use crate::adopt::Files;
 pub use crate::affine::Affine;
 pub use crate::animate::Animate;
 pub use crate::area::{Bounds, covered};
-pub use crate::asset::{Asset, COLLECTIONS, Filter, MAX_FRAMES, Wrapping};
+pub use crate::asset::{Asset, COLLECTIONS, Filter, Levels, MAX_FRAMES, MAX_LEVELS, Wrapping};
 pub use crate::blend::{BLENDS, Blend};
 pub use crate::book::{FORGIVEN, STRIKES};
 pub use crate::budget::{Budget, Heat};

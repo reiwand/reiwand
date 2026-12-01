@@ -39,6 +39,7 @@
   "Asset.filter": "linear",
   "Asset.fps": null,
   "Asset.frames": null,
+  "Asset.levels": "built",
   "Asset.linear": false,
   "Asset.media": null,
   "Asset.mipmaps": null,

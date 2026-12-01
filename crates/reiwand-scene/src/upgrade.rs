@@ -20,5 +20,9 @@ pub fn convert(text: &str) -> Result<Option<String>, String> {
             wave.entry("counted_from").or_insert_with(|| Value::from("birth"));
         }
     }
+    let assets = doc.get_mut("assets").and_then(Value::as_object_mut).into_iter().flat_map(Map::values_mut);
+    for asset in assets.filter_map(Value::as_object_mut) {
+        asset.entry("levels").or_insert_with(|| Value::from("built"));
+    }
     serde_json::to_string_pretty(&doc).map(|t| Some(t + "\n")).map_err(|e| e.to_string())
 }

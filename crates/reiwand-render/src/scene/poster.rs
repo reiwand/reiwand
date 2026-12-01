@@ -26,6 +26,7 @@ impl SceneAssets {
     ) -> Result<SceneAssets, String> {
         let mut assets = SceneAssets::default();
         let mut decoded = crate::Pictures::default();
+        let mut levels = 0u64;
         for (id, asset) in &scene.assets {
             let ext = Path::new(&asset.path).extension().and_then(|e| e.to_str()).unwrap_or_default();
             let ext = ext.to_ascii_lowercase();
@@ -33,7 +34,16 @@ impl SceneAssets {
                 let total = decoded
                     .add::<Failure>((&mut assets, id, asset), || Ok(read(&asset.path)?), still)
                     .map_err(|e| e.to_string())?;
-                (total <= DECODED)
+                if let Some(pixels) =
+                    assets.images.get(id).filter(|_| !asset.levels.own().is_empty()).cloned()
+                {
+                    let leveled = super::own_levels(asset, pixels, &mut read)?;
+                    let more =
+                        leveled.levels().iter().map(|l| u64::from(l.width()) * u64::from(l.height()) * 4);
+                    levels += more.sum::<u64>();
+                    assets.images.insert(id.clone(), leveled);
+                }
+                (total + levels <= DECODED)
                     .then_some(())
                     .ok_or("the images of the scene are too large once decoded")?;
             } else if FONTS.contains(&ext.as_str()) {
@@ -67,7 +77,8 @@ impl SceneAssets {
     ) {
         let (open, mut made) = (Arc::new(open), HashMap::new());
         for (id, pixels) in &mut self.images {
-            let Some(asset) = scene.assets.get(id).filter(|_| pixels.packed().is_none()) else { continue };
+            let plain = pixels.packed().is_none() && pixels.levels().is_empty();
+            let Some(asset) = scene.assets.get(id).filter(|_| plain) else { continue };
             let (path, animated, linear, open) =
                 (asset.path.clone(), asset.animated, asset.linear, open.clone());
             let reload = move || {

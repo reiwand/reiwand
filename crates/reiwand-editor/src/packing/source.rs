@@ -32,6 +32,10 @@ fn entry<'a>(doc: &'a Value, id: &str) -> Result<(&'a Value, String)> {
         asset_kind(&path) == "image" && ext != "ktx2",
         said("editor.ktx2_picture", "%1 is not a still picture that can become KTX2", &[&id])
     );
+    ensure!(
+        asset["levels"].is_null() || asset["levels"] == "built",
+        said("editor.ktx2_levels", "%1 brings its own smaller pictures, which KTX2 would lose", &[&id])
+    );
     Ok((asset, path))
 }
 

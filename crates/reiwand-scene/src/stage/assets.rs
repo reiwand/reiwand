@@ -38,6 +38,16 @@ impl Check<'_> {
             for (name, _) in wrong.filter(|(_, w)| *w) {
                 self.issues.push(Issue::Type(format!("{p}/{name}")));
             }
+            let own = a.levels.own();
+            let flat = |path: &str| {
+                crate::asset::LEVELED.iter().any(|e| path.to_ascii_lowercase().ends_with(&format!(".{e}")))
+            };
+            let leveled = own.is_empty()
+                || a.mipmaps == Some(true) && !a.moves() && flat(&a.path) && own.iter().all(|f| flat(f));
+            if !leveled || own.len() > crate::asset::MAX_LEVELS {
+                self.issues.push(Issue::Type(format!("{p}/levels")));
+            }
+            own.iter().enumerate().for_each(|(i, f)| self.filled(&format!("{p}/levels/own/{i}"), f));
             if a.media.is_some() {
                 self.uses(true, "media_info");
                 if !picture || a.moves() {

@@ -34,6 +34,7 @@ pub(super) fn corrected(def: &str, name: &str) -> Option<Value> {
         ("Clock", "step") => json!(60),
         ("Asset", "filter") => json!("linear"),
         ("Asset", "wrap") => json!("clamp"),
+        ("Asset", "levels") => json!("built"),
         ("Layer", "solid") => json!(false),
         ("Property", "mode") => json!("one"),
         ("Property", "max_files") => json!(1000),

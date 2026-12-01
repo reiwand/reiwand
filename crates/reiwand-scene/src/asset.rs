@@ -3,6 +3,8 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 pub const MAX_FRAMES: u32 = 256;
+pub const MAX_LEVELS: usize = 15;
+pub const LEVELED: [&str; 5] = ["png", "webp", "bmp", "jpg", "jpeg"];
 pub const COLLECTIONS: [&str; 3] = ["ttc", "otc", "woff2"];
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -18,6 +20,7 @@ pub struct Asset {
     #[serde(deserialize_with = "null")]
     #[schemars(required, extend("x-null" = true))]
     pub mipmaps: Option<bool>,
+    pub levels: Levels,
     #[schemars(extend("x-range" = [0, 255]))]
     #[serde(deserialize_with = "null")]
     #[schemars(required, extend("x-null" = true))]
@@ -49,6 +52,23 @@ pub enum Filter {
     Nearest,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Levels {
+    #[default]
+    Built,
+    Own(Vec<String>),
+}
+
+impl Levels {
+    pub fn own(&self) -> &[String] {
+        match self {
+            Levels::Built => &[],
+            Levels::Own(files) => files,
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Wrapping {
@@ -69,7 +89,10 @@ impl Asset {
     }
 
     pub fn sampled(&self) -> bool {
-        self.filter != Filter::default() || self.wrap != Wrapping::default() || self.mipmaps.is_some()
+        self.filter != Filter::default()
+            || self.wrap != Wrapping::default()
+            || self.mipmaps.is_some()
+            || self.levels != Levels::Built
     }
 
     pub fn collection(&self) -> bool {

@@ -87,6 +87,9 @@ QtObject {
             "lead": App.tr("Seconds ahead for each unit of the number"),
             "counted_from": App.tr("Sways from"),
             "birth": App.tr("Its birth"),
-            "one_step_before_birth": App.tr("One step before its birth")
+            "one_step_before_birth": App.tr("One step before its birth"),
+            "assets.levels": App.tr("Smaller copies come from"),
+            "built": App.tr("Built from the picture"),
+            "own": App.tr("Own pictures")
         })
 }

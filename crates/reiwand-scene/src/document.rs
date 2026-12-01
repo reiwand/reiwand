@@ -173,6 +173,8 @@ impl Scene {
 
     pub fn paths(&self) -> BTreeSet<&str> {
         let shapes = self.assets.values().flat_map(|a| a.shapes.values().map(String::as_str));
+        let shapes =
+            shapes.chain(self.assets.values().flat_map(|a| a.levels.own().iter().map(String::as_str)));
         let assets = self.assets.values().map(|a| a.path.as_str()).chain(shapes);
         let effects = self.effects.values().flat_map(|f| [f.descriptor.as_str(), f.wgsl.as_str()]);
         let ways = self.transition.iter().flat_map(|t| t.coming.iter().chain(&t.out));
