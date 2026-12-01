@@ -141,11 +141,14 @@ QtObject {
             });
             if (last("effect_edge") !== "inset" || last("effect_output") !== "straight")
                 throw new Error(kind + ": the last draw of the effects did not change");
-            if (last("effect_plane") !== "screen")
-                throw new Error(kind + ": a layer given effects does not say in which plane they run");
+            if (last("effect_plane") !== "screen" || last("effect_area") !== "canvas")
+                throw new Error(kind + ": a layer given effects does not say where they run and what they see");
             page.run("layer", { "effect_plane": { "layer": first, "plane": "layer" } });
             if (last("effect_plane") !== "layer")
                 throw new Error(kind + ": the effects did not move to the plane of the layer");
+            page.run("layer", { "effect_area": { "layer": first, "area": "layer" } });
+            if (last("effect_area") !== "layer")
+                throw new Error(kind + ": the effects did not come to see the whole layer");
             page.editor.select("/scene/layers/0/opacity");
             if (!page.fields.some(field => field.key === "timeline" && field.value === "intro"))
                 throw new Error(kind + ": the keyframes do not show their timeline");

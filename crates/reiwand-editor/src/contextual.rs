@@ -1,11 +1,12 @@
 use crate::ops::Op;
 use serde_json::{Value, json};
 
-pub(crate) const EFFECT_WORDS: [(&str, &str); 4] = [
+pub(crate) const EFFECT_WORDS: [(&str, &str); 5] = [
     ("effect_density", "screen"),
     ("effect_edge", "exact"),
     ("effect_output", "premultiplied"),
     ("effect_plane", "screen"),
+    ("effect_area", "canvas"),
 ];
 
 pub(crate) fn words_of(kind: Option<&Value>) -> impl Iterator<Item = (&'static str, &'static str)> {

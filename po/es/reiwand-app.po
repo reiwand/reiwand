@@ -23879,3 +23879,28 @@ msgstr "Imágenes propias"
 #: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "Smaller copies come from"
 msgstr "Las copias reducidas salen de"
+
+#: apps/reiwand-app/qml/SceneEffectModes.qml
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "What of the layer the effects see"
+msgstr "Qué parte de la capa ven los efectos"
+
+#: apps/reiwand-app/qml/SceneEffectModes.qml
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Only inside the canvas"
+msgstr "Solo dentro del lienzo"
+
+#: apps/reiwand-app/qml/SceneEffectModes.qml
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "The whole layer"
+msgstr "Toda la capa"
+
+#: apps/reiwand-app/qml/SceneEffectModes.qml
+msgid ""
+"The whole layer lets a wave, shake or shift on a layer larger than the "
+"canvas show its own pixels past the canvas edge instead of a flat band, and "
+"costs more."
+msgstr ""
+"Toda la capa deja que una onda, una sacudida o un desplazamiento en una capa"
+" más grande que el lienzo muestre sus propios píxeles más allá del borde del"
+" lienzo en lugar de una franja plana, y cuesta más."

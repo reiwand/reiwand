@@ -1,4 +1,6 @@
-use reiwand_scene::{Blend, EffectDensity, EffectEdge, EffectInput, EffectOutput, EffectPlane, LayerSpace};
+use reiwand_scene::{
+    Blend, EffectArea, EffectDensity, EffectEdge, EffectInput, EffectOutput, EffectPlane, LayerSpace,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
@@ -84,6 +86,10 @@ pub enum LayerEdit {
     EffectPlane {
         layer: String,
         plane: EffectPlane,
+    },
+    EffectArea {
+        layer: String,
+        area: EffectArea,
     },
     EffectInput {
         layer: String,

@@ -152,6 +152,9 @@ pub(crate) fn edit(dir: &Path, doc: &Value, e: &L) -> Result<Vec<Op>> {
         L::EffectPlane { layer: id, plane } => {
             set(doc, &format!("{}/effect_plane", layer(doc, id)?.0), json!(plane))
         }
+        L::EffectArea { layer: id, area } => {
+            set(doc, &format!("{}/effect_area", layer(doc, id)?.0), json!(area))
+        }
         L::EffectInput { layer: id, input } => {
             let (path, found) = layer(doc, id)?;
             let text =

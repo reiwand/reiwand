@@ -181,6 +181,8 @@ fn a_value_with_a_word_of_its_own_field_shows_that_word() {
         ("effect_output", "straight"),
         ("effect_plane", "screen"),
         ("effect_plane", "layer"),
+        ("effect_area", "canvas"),
+        ("effect_area", "layer"),
         ("effect_input", "premultiplied"),
         ("effect_input", "blended"),
     ];

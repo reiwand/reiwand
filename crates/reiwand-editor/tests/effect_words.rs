@@ -30,8 +30,10 @@ fn every_way_of_giving_a_layer_its_first_effect_writes_how_it_drew_before() {
     act(&mut p, json!({ "add": { "pointer": added, "value": vignette } })).unwrap();
     for id in ["whole", "set", "added"] {
         let l = &p.doc["scene"]["layers"][at(&p, id)];
-        let words = ["effect_density", "effect_edge", "effect_output", "effect_plane"].map(|k| l[k].clone());
-        assert_eq!(words, [json!("screen"), json!("exact"), json!("premultiplied"), json!("screen")], "{id}");
+        let words = ["effect_density", "effect_edge", "effect_output", "effect_plane", "effect_area"]
+            .map(|k| l[k].clone());
+        let old = [json!("screen"), json!("exact"), json!("premultiplied"), json!("screen"), json!("canvas")];
+        assert_eq!(words, old, "{id}");
     }
     let left = reiwand_editor::package::problems(&p.dir, &p.doc);
     let words: Vec<_> = left

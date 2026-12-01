@@ -23,7 +23,7 @@ ColumnLayout {
         })
     property var held: ({})
     property var fields: []
-    readonly property var placed: [].concat(everyday, ["effects", "effect_density", "effect_edge", "effect_output", "effect_plane", "effect_input", "id", "type"], sections.reduce((all, section) => all.concat(section[2]), []))
+    readonly property var placed: [].concat(everyday, ["effects", "effect_density", "effect_edge", "effect_output", "effect_plane", "effect_area", "effect_input", "id", "type"], sections.reduce((all, section) => all.concat(section[2]), []))
 
     function head(field) {
         if (!held.pointer)
@@ -86,7 +86,7 @@ ColumnLayout {
         visible: groups.held.type !== "sound" && !groups.page.layout?.groupOf("effects")
         page: groups.page
         node: groups.held
-        rows: groups.rows(["effects", "effect_density", "effect_edge", "effect_output", "effect_plane"])
+        rows: groups.rows(["effects", "effect_density", "effect_edge", "effect_output", "effect_plane", "effect_area"])
     }
 
     SceneFold {

@@ -48,6 +48,15 @@ ColumnLayout {
             "kinds": []
         },
         {
+            "key": "effect_area",
+            "arg": "area",
+            "words": ["canvas", "layer"],
+            "name": App.tr("What of the layer the effects see"),
+            "texts": [App.tr("Only inside the canvas"), App.tr("The whole layer")],
+            "tip": App.tr("The whole layer lets a wave, shake or shift on a layer larger than the canvas show its own pixels past the canvas edge instead of a flat band, and costs more."),
+            "kinds": []
+        },
+        {
             "key": "effect_input",
             "arg": "input",
             "words": ["premultiplied", "blended"],
