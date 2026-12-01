@@ -130,6 +130,7 @@ impl Daemon {
             true => self.configure_all(),
             false => drop(self.configure_output(output)),
         }
+        self.publish();
         Ok(())
     }
 

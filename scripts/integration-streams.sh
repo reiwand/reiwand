@@ -46,6 +46,33 @@ ctl background '#102030' -o TEST-3 && expect "s['outputs']['TEST-3']['background
 cp "$ROOT/tests/fixtures/green-64x32.png" "$WORK/green #1.png"
 ctl set "file://$WORK/green%20%231.png" -o TEST-3
 expect "s['outputs']['TEST-3']['image'].endswith('/green #1.png')" True
+python3 - "$WORK/noise.png" <<'NOISE'
+import os, struct, sys, zlib
+width, height = 3000, 2000
+rows = b"".join(b"\0" + os.urandom(width * 3) for _ in range(height))
+chunk = lambda name, body: struct.pack(">I", len(body)) + name + body + struct.pack(">I", zlib.crc32(name + body))
+header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+data = chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(rows, 1)) + chunk(b"IEND", b"")
+open(sys.argv[1], "wb").write(b"\x89PNG\r\n\x1a\n" + data)
+NOISE
+ctl set "$WORK/noise.png" -o TEST-3
+python3 - "$WORK/seen" <<'WATCH' & pids+=($!)
+import json, subprocess, sys
+def call(member, *args):
+    command = ["busctl", "--user", "--json=short", "call", "io.github.reiwand.Daemon", "/io/github/reiwand/Daemon"]
+    reply = subprocess.run(command + ["io.github.reiwand.Daemon1", member, *args], capture_output=True, text=True)
+    return json.loads(reply.stdout)["data"]
+serial = 0
+while True:
+    serial, topics = call("WaitChanged", "tu", str(serial), "20000")
+    if "state" in topics:
+        shown = json.loads(call("GetState")[0])["outputs"].get("TEST-3", {}).get("shown_fit", "")
+        open(sys.argv[1], "w").write(shown)
+WATCH
+for fit in stretch fit stretch fit; do
+  ctl fit "$fit" -o TEST-3
+  wait_for 5 grep -qx "$fit" "$WORK/seen" || fail "a client that follows the changes saw $(cat "$WORK/seen") for $fit"
+done
 ctl release TEST-3 && expect "list(s['outputs'])" "[]"
 echo "fit, background and file URI checks passed"
 
