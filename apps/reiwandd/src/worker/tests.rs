@@ -172,5 +172,7 @@ fn a_video_package_is_read_when_the_temporary_folder_cannot_be_written() {
     let response = handle(&Request { path: wpak, kind: Kind::Package, thumbs, draw: 0 });
     assert_eq!((response.meta.error, response.meta.width, response.written), (None, Some(64), vec![256]));
     let scratch = root.join("cache").join("reiwand").join("scratch");
-    assert_eq!(std::fs::read_dir(scratch).unwrap().count(), 0, "the copy of the video is left behind");
+    let runs = std::fs::read_dir(scratch).unwrap().map(|e| e.unwrap().path()).filter(|p| p.is_dir());
+    let left: Vec<_> = runs.flat_map(|run| std::fs::read_dir(run).unwrap()).collect();
+    assert!(left.is_empty(), "the copy of the video is left behind: {left:?}");
 }

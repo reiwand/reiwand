@@ -42,7 +42,8 @@ The download cache is kept in a private folder.
 | The view of the image editor | the runtime folder of your session (`XDG_RUNTIME_DIR`, or the temporary folder if there is none) | a `0600` file |
 
 The view of the image editor is deleted when the next one is drawn or when the editor is closed. A
-working copy is deleted as soon as the work that needed it ends.
+working copy is deleted as soon as the work that needed it ends. What a program stopped by force
+leaves there is deleted when the service starts; the copies of a program still running are kept.
 
 Thumbnails and the analysis of the library (size, duration, color) are done by a separate process
 with the lowest CPU and disk priority.

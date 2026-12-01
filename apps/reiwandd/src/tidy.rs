@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 impl Daemon {
     pub fn tidy(self: &Arc<Self>) {
+        reiwand_core::scratch::sweep();
         self.offer_examples();
         self.store.write(|lib| lib.mark_providers(self.store.cache.join("providers"))).ok();
         crate::compositor::stops::recheck(self);
