@@ -72,6 +72,7 @@ impl Swarm {
         match c {
             ParticleCommand::Play => {
                 (self.play, self.start) = (Play::Playing, self.sim);
+                self.late.clear();
                 self.feeds.iter_mut().flatten().for_each(|f| *f = Feed { rate: f.rate, ..Feed::default() });
             }
             ParticleCommand::Pause => self.play = Play::Paused,

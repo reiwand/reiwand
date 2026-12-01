@@ -97,9 +97,17 @@ impl Swarm {
                     .seeked
                     .filter(|t| now <= *t + 1e-9)
                     .map_or(0.0, |_| (now.max(0.0) * self.scale) as f32);
-                let warm = (root.prewarm.clamp(0.0, MAX_PREWARM2) + held).min(MAX_PREWARM2);
-                match warm > 0.0 && (root.prewarm > 0.0 || warm >= WARM) {
-                    true => (((warm / WARM).round() as usize).clamp(1, self.warm), WARM),
+                let own = super::warmth::own(systems, flock);
+                let most = own.iter().copied().fold(0.0, f32::max);
+                let warm = (most + held).min(MAX_PREWARM2);
+                match warm > 0.0 && (most > 0.0 || warm >= WARM) {
+                    true => {
+                        let n = ((warm / WARM).round() as usize).clamp(1, self.warm);
+                        let share = n as f32 * WARM / warm;
+                        let late = |w: &f32| f64::from((warm - (w + held).min(MAX_PREWARM2)) * share);
+                        self.late = own.iter().map(late).collect();
+                        (n, WARM)
+                    }
                     false => (1, STEP),
                 }
             }

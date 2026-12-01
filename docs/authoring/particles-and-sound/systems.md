@@ -34,7 +34,7 @@ life of the particles (`init.life`): the snow starting point, with lives of 12 t
 |-------|---------|-------|--------------|
 | `capacity` | | 1 to 200000 | How many particles fit alive at once. |
 | `seed` | 0 | | The seed of the system, which is mixed with that of `clock.seed`. |
-| `prewarm` | 0 | 0 to 30 s | Seconds simulated before the first time it is seen. |
+| `prewarm` | 0 | 0 to 30 s | Seconds simulated before the first time it is seen. A child system warms at least as long as its parent; a `static` child can warm longer on its own. |
 | `space` | `local` | `local`, `world` | In `world` the `transform` of the layer only places the particles when they are born; afterwards it no longer moves them. |
 | `emitters` | | up to 8 | Where and how many are born. |
 | `init` | | | How they come out. |

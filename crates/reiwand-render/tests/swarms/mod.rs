@@ -34,6 +34,7 @@ mod swings;
 mod tilts;
 mod timed;
 mod volume;
+mod warmed;
 
 const SIZE: (u32, u32) = (160, 80);
 

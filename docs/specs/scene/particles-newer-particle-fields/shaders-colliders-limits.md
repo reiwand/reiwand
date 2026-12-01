@@ -84,8 +84,10 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   and 0 fewer points between them. With `textured` and a texture, the ribbon shows it along its
   length, `uv_scale` times from head to tail, moving `uv_scroll` times a second.
 - **Limits.** A scene simulates at most 64 systems, counting children and layers with particles of
-  their own, and their capacities share the 200 000 particles. `prewarm` runs in steps of 1/15 s,
-  at most 30 million particle steps for the whole scene, and stops once it takes more than 200 ms.
+  their own, and their capacities share the 200 000 particles. A system and its children warm
+  together for the longest `prewarm` among them, each starting its emitters once the longest minus
+  its own has passed. `prewarm` runs in steps of 1/15 s, at most 30 million particle steps for the
+  whole scene, and stops once it takes more than 200 ms.
   On the processor, when a frame has more than one step to take for some systems (a seek, or a
   jump of the clock), those systems share the 200 ms evenly, in their order, each passing on what it
   leaves to the next, so a later system is not left without particles; a frame of one step per

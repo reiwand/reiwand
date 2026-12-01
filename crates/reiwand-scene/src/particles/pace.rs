@@ -17,6 +17,13 @@ impl Swarm {
         }
     }
 
+    fn late(&self, p: usize) -> f64 {
+        match self.late.get(p) {
+            Some(t) => *t,
+            None => 0.0,
+        }
+    }
+
     pub fn alive(&self) -> bool {
         self.death.iter().any(|d| self.sim < *d)
     }
@@ -31,7 +38,7 @@ impl Swarm {
         for (p, part) in flock.parts.iter().enumerate().filter(|(p, _)| self.frames[*p].mode[0] == 0) {
             for (e, em) in systems[part.system].emitters.iter().take(MAX_EMITTERS2).enumerate() {
                 let f = &self.feeds[p][e];
-                let start = self.start + f64::from(em.delay);
+                let start = self.start + self.late(p) + f64::from(em.delay);
                 let end = start + em.duration.filter(|d| *d > 0.0).map_or(f64::INFINITY, f64::from);
                 due = due.min(match () {
                     _ if self.play != Play::Playing => f64::INFINITY,
@@ -75,7 +82,7 @@ impl Swarm {
     }
 
     pub(super) fn timing(&mut self, p: usize, e: usize, em: &Emitter) {
-        let (seed, t, start) = (self.bases[p].ids[0], self.sim, self.start);
+        let (seed, t, start) = (self.bases[p].ids[0], self.sim, self.start + self.late(p));
         let f = &mut self.feeds[p][e];
         let begin = start + f64::from(em.delay);
         let length = em.duration.filter(|d| *d > 0.0).map_or(f64::INFINITY, f64::from);
