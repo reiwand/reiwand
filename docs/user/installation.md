@@ -11,3 +11,5 @@ updates.
   the tray icon, the filter and the app's pages.
 - [Updates and versions](installation/updates-and-versions.md): automatic updates, data from
   another version, and how versions are numbered and published.
+- [Where the logs are](installation/logs.md): reading what the service wrote, with the AppImage
+  and with Flatpak.
