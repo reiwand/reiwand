@@ -1,7 +1,5 @@
 use super::*;
 
-/// The reference records a child with a prewarm of 4.55 s per instance: when its parent particle is born, four
-/// children, 60 px apart (1 s of their own speed), already formed; the next one 26 frames later.
 fn parent() -> Json {
     still(
         json!({ "capacity": 4, "emitters": [{ "shape": { "point": [100, 50] }, "bursts": [{ "count": 1 }] }],

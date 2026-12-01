@@ -3,9 +3,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 pub const MAX_CHILDREN: usize = 4;
-/// Most seconds a `follow` child may be advanced when its parent particle is born.
 pub const MAX_PREWARM_EACH: f32 = 10.0;
-/// Most particles the advance may make at once for one parent particle (sum over the emitters of rate x seconds).
 pub const MAX_EACH_BIRTHS: usize = 100;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

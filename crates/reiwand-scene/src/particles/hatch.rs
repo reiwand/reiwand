@@ -105,7 +105,6 @@ fn followers(s: &Sim, e: usize, ev: &Event, seed: u32) -> u32 {
     steady + if ev.age - dt < dt * 0.5 { s.births[e] - first } else { 0 }
 }
 
-/// How many births of emitter `e` are the steady ones the advance of a `follow` child gives in the first step.
 fn first_steady(s: &Sim, e: usize, ev: &Event) -> u32 {
     let (rate, dt, each) = (s.rates[e], s.clock[0], f32::from_bits(s.exact[1]));
     if each <= 0.0 || s.exact[0] >> e & 1 == 0 || ev.age - dt >= dt * 0.5 {
@@ -114,7 +113,6 @@ fn first_steady(s: &Sim, e: usize, ev: &Event) -> u32 {
     (((rate * (ev.age + each) + SLACK).floor()).max(0.0) as u32).min(MAX_HATCH)
 }
 
-/// Age of the `b`-th steady child of the first step: the seconds since its birth inside the advance.
 fn aged(s: &Sim, e: usize, ev: &Event, b: u32, steady: u32) -> f32 {
     if b >= steady {
         return 0.0;
