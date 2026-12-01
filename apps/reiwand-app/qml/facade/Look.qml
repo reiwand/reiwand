@@ -99,6 +99,8 @@ QtObject {
     readonly property int markHeight: 4
     readonly property int menuIndent: 30
     readonly property int toastWidth: compact ? 440 : 480
+    readonly property int noticeShort: 7000
+    readonly property int noticeLong: 30000
     readonly property int topHeight: 52
     readonly property int tTop: 18
     readonly property int sideLeft: 280

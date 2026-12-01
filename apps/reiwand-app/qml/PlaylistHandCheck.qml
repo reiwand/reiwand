@@ -44,6 +44,54 @@ QtObject {
         must(every === 6 && left === 0 && plain === 0, "Ctrl+A, Esc or a plain click do not choose all, none and none: " + [every, left, plain].join());
     }
 
+    function arrows() {
+        const editor = page.editor;
+        const list = editor.list;
+        const hand = list.hand;
+        editor.wallpapers.open = true;
+        editor.items = ["a", "b", "c"].map(uid => ({
+                    "uid": uid,
+                    "title": uid.toUpperCase()
+                }));
+        list.forceLayout();
+        const all = CheckKit.find(hand, item => item.text === App.tr("Remove all"));
+        let clicks = 0;
+        const count = () => clicks++;
+        all.clicked.connect(count);
+        editor.wallpapers.forceActiveFocus(Qt.TabFocusReason);
+        App.backend.press(Qt.Key_Down, 0);
+        const down = list.rows.itemAt(0).activeFocus;
+        App.backend.press(Qt.Key_Up, 0);
+        const up = editor.wallpapers.activeFocus;
+        all.forceActiveFocus(Qt.TabFocusReason);
+        App.backend.press(Qt.Key_Space, 0);
+        const spaced = clicks;
+        App.backend.press(Qt.Key_Down, 0);
+        const left = list.rows.itemAt(0).activeFocus;
+        all.clicked.disconnect(count);
+        editor.wallpapers.open = false;
+        must(down, "Down from the wallpapers chosen by hand stops on a button of their bar instead of the first wallpaper");
+        must(up, "Up from the first wallpaper chosen by hand stops on a button of their bar");
+        must(spaced === 0, "Space on Remove all removes every wallpaper of the list");
+        must(left, "Down from Remove all does not go on to the first wallpaper");
+    }
+
+    function lasting() {
+        const notices = applicationWindow().shell.notices;
+        notices.clear();
+        let undone = 0;
+        notices.show("removed", "long", App.tr("Undo"), () => undone++);
+        const lasted = notices.clock.interval;
+        notices.show("later", 0);
+        const kept = [notices.text, notices.action];
+        notices.hide();
+        const next = notices.text;
+        notices.clear();
+        must(lasted >= 30000, "a long notice with Undo goes away after " + lasted + " ms");
+        must(kept.join() === "removed," + App.tr("Undo"), "a later notice throws away the pending Undo: " + kept.join());
+        must(next === "later", "the notice that came while an Undo was pending is lost: " + next);
+    }
+
     function undoing() {
         const notices = applicationWindow().shell.notices;
         page.editor.list.hand.told(3, () => {});
@@ -87,6 +135,8 @@ QtObject {
 
     function exercise() {
         choosing();
+        arrows();
+        lasting();
         undoing();
         dropping();
     }

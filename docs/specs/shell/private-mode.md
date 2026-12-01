@@ -129,7 +129,11 @@ The line then says "N chosen" with "Remove" (`RemoveEntries` with the positions 
 all" and "Stop choosing" (Esc); Delete or the Remove of a chosen row removes the chosen ones. Nothing
 is confirmed: the notice ("N wallpapers were removed from “…”.") offers "Undo", which puts them back
 in their places (`InsertEntries`) or, after "Remove all", in their order (`AddItems`). The choice is
-dropped whenever the list is loaded again.
+dropped whenever the list is loaded again. The arrows move between the rows of the page and the
+wallpapers and never stop on a button of that line (`Selection.skipsArrows`, `Keyboard.arrow`):
+Down from "Chosen by hand" goes to the first wallpaper and Up from it goes back to the row. The
+buttons of the line are reached with Tab or the pointer; "Remove all" and "Remove" answer Enter
+and a click, never Space, which on a row only chooses it.
 
 More is built with rows: Search (empty is a manual list; with text it says how many wallpapers
 match), "Make manual" in a list with a search, "Follow a folder…" (these three only for a list of

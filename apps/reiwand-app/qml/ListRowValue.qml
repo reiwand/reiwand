@@ -169,8 +169,8 @@ RowLayout {
         Keys.onEscapePressed: valueBox.back(field)
         Keys.onReturnPressed: valueBox.back(field)
         Keys.onEnterPressed: valueBox.back(field)
-        Keys.onUpPressed: valueBox.row.nextItemInFocusChain(false)?.forceActiveFocus(Qt.TabFocusReason)
-        Keys.onDownPressed: valueBox.row.nextItemInFocusChain(true)?.forceActiveFocus(Qt.TabFocusReason)
+        Keys.onUpPressed: Keyboard.arrow(valueBox.row, false)
+        Keys.onDownPressed: Keyboard.arrow(valueBox.row, true)
         onEditingFinished: {
             if (text !== valueBox.row.fieldText) {
                 valueBox.row.fieldText = text;

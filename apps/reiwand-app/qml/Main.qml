@@ -48,7 +48,7 @@ Kirigami.ApplicationWindow {
     }
 
     function hidePassiveNotification() {
-        shell.notices.hide();
+        shell.notices.clear();
     }
 
     function showPage(index, properties) {

@@ -48,7 +48,7 @@ Column {
                 anchor = index;
             return tap(next, Qt.ShiftModifier);
         }
-        repeater.itemAt(index).nextItemInFocusChain(by > 0).forceActiveFocus(Qt.TabFocusReason);
+        Keyboard.arrow(repeater.itemAt(index), by > 0);
     }
 
     function move(from, to) {

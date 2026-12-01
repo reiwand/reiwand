@@ -19,13 +19,15 @@ Item {
     }
 
     QQC2.Button {
+        id: adding
+
         x: Look.e4
         anchors.verticalCenter: parent.verticalCenter
         flat: true
         text: footText.sublist.addText
         icon.name: "plus"
-        Keys.onUpPressed: nextItemInFocusChain(false)?.forceActiveFocus(Qt.TabFocusReason)
-        Keys.onDownPressed: nextItemInFocusChain(true)?.forceActiveFocus(Qt.TabFocusReason)
+        Keys.onUpPressed: Keyboard.arrow(adding, false)
+        Keys.onDownPressed: Keyboard.arrow(adding, true)
         onClicked: footText.sublist.added()
     }
 

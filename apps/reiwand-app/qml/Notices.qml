@@ -9,6 +9,7 @@ Column {
     property string tone: ""
     property string action: ""
     property var callback: null
+    property var waiting: []
     property string dismissed: ""
     property bool told: false
     readonly property string banner: App.backend.banner
@@ -18,17 +19,22 @@ Column {
     readonly property bool refusing: refusal !== "" && refusal !== banner && refusal !== waved && !told
     readonly property bool busy: failing
     readonly property alias passive: passive
+    readonly property alias clock: later
     readonly property alias refused: refused
 
     function show(message, timeout, actionText, onAction) {
         const notice = message !== null && typeof message === "object" ? message : {
             "text": message
         };
+        if (text !== "" && callback && action === App.tr("Undo")) {
+            waiting = waiting.concat([[notice, timeout, actionText, onAction]]);
+            return;
+        }
         text = notice.text ?? "";
         tone = notice.tone ?? "";
         action = actionText ?? notice.action ?? "";
         callback = onAction ?? notice.undo ?? null;
-        later.interval = typeof timeout === "number" && timeout > 0 ? timeout : 7000;
+        later.interval = typeof timeout === "number" && timeout > 0 ? timeout : timeout === "long" ? Look.noticeLong : Look.noticeShort;
         later.restart();
     }
 
@@ -36,6 +42,15 @@ Column {
         later.stop();
         text = "";
         callback = null;
+        const next = waiting[0];
+        waiting = waiting.slice(1);
+        if (next)
+            show(next[0], next[1], next[2], next[3]);
+    }
+
+    function clear() {
+        waiting = [];
+        hide();
     }
 
     width: Look.toastWidth

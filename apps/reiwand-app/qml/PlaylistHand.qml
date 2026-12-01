@@ -39,6 +39,7 @@ Selection {
     width: list.width - x - Look.rowEnd
     count: list.chosen.length
     quietWhenNone: true
+    skipsArrows: true
 
     Text {
         visible: bar.count === 0
@@ -55,6 +56,9 @@ Selection {
         flat: true
         icon.name: "x"
         text: App.tr("Remove all")
+        Keys.onSpacePressed: event => event.accepted = true
+        Keys.onReturnPressed: clicked()
+        Keys.onEnterPressed: clicked()
         onClicked: bar.removeAll()
     }
 
@@ -64,6 +68,9 @@ Selection {
         visible: bar.count > 0
         icon.name: "x"
         text: App.tr("Remove")
+        Keys.onSpacePressed: event => event.accepted = true
+        Keys.onReturnPressed: clicked()
+        Keys.onEnterPressed: clicked()
         onClicked: bar.removeChosen()
     }
 

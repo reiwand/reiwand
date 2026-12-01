@@ -7,6 +7,7 @@ RowLayout {
 
     property int count
     property bool quietWhenNone: false
+    property bool skipsArrows: false
     default property alias actions: tail.data
     readonly property var widths: {
         const all = [];
@@ -33,6 +34,16 @@ RowLayout {
     spacing: Look.e3
     Accessible.role: Accessible.Grouping
     Accessible.name: chosen.text
+    Keys.onUpPressed: event => {
+        event.accepted = skipsArrows;
+        if (event.accepted)
+            Keyboard.arrow(Window.activeFocusItem, false);
+    }
+    Keys.onDownPressed: event => {
+        event.accepted = skipsArrows;
+        if (event.accepted)
+            Keyboard.arrow(Window.activeFocusItem, true);
+    }
 
     Text {
         id: chosen

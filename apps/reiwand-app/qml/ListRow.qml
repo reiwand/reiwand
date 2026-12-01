@@ -100,8 +100,8 @@ FocusScope {
     Accessible.checkable: kind === "switch"
     Accessible.checked: checked
     Accessible.focusable: true
-    Keys.onUpPressed: nextItemInFocusChain(false)?.forceActiveFocus(Qt.TabFocusReason)
-    Keys.onDownPressed: nextItemInFocusChain(true)?.forceActiveFocus(Qt.TabFocusReason)
+    Keys.onUpPressed: Keyboard.arrow(row, false)
+    Keys.onDownPressed: Keyboard.arrow(row, true)
     Keys.onLeftPressed: step(-1)
     Keys.onRightPressed: step(1)
     Keys.onSpacePressed: act()
