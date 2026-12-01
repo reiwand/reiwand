@@ -137,7 +137,7 @@ fn every_value_and_label_the_scene_editor_shows_is_translated() {
                 "ref:language" => words.get("M.languages", language),
                 _ if !named => continue,
                 _ if f.key == "inputs" => words.get("M.inputs", option).or_else(|| words.value(option)),
-                _ => words.value(option),
+                _ => words.get("S.words", &format!("{}.{option}", f.key)).or_else(|| words.value(option)),
             };
             wanted.push((format!("{} {option}", f.pointer), text));
         }
@@ -169,4 +169,19 @@ fn every_value_and_label_the_scene_editor_shows_is_translated() {
         .map(|(what, id)| format!("{what} ({})", id.unwrap_or_default()))
         .collect();
     assert!(missing.is_empty(), "the scene editor shows these without a Spanish translation: {missing:#?}");
+}
+
+#[test]
+fn a_value_with_a_word_of_its_own_field_shows_that_word() {
+    let words = Words(tables());
+    let own = [
+        ("effect_edge", "exact"),
+        ("effect_edge", "inset"),
+        ("effect_output", "premultiplied"),
+        ("effect_output", "straight"),
+    ];
+    for (field, value) in own {
+        let word = words.get("S.words", &format!("{field}.{value}"));
+        assert!(word.is_some(), "{field} shows {value} with another field's word");
+    }
 }

@@ -45,4 +45,44 @@ SceneFold {
         QQC2.ToolTip.visible: hovered
         QQC2.ToolTip.text: App.tr("On the texels of the picture, a picture shown smaller than its size keeps its own detail under waves, shake and masks, and costs more.")
     }
+
+    QQC2.ComboBox {
+        id: edge
+
+        readonly property var words: ["exact", "inset"]
+        readonly property string word: card.page.fields.find(field => field.key === "effect_edge")?.value || "exact"
+
+        Layout.fillWidth: true
+        visible: stack.list.length > 0
+        enabled: !card.node.locked
+        Accessible.name: App.tr("How the effects are drawn at the end")
+        model: [App.tr("Drawn from edge to edge"), App.tr("Drawn from 0.15 texel inside each edge")]
+        currentIndex: Math.max(0, words.indexOf(word))
+        onActivated: index => card.page.run("layer", {
+                "effect_edge": {
+                    "layer": card.node.id,
+                    "edge": edge.words[index]
+                }
+            })
+    }
+
+    QQC2.ComboBox {
+        id: output
+
+        readonly property var words: ["premultiplied", "straight"]
+        readonly property string word: card.page.fields.find(field => field.key === "effect_output")?.value || "premultiplied"
+
+        Layout.fillWidth: true
+        visible: stack.list.length > 0
+        enabled: !card.node.locked
+        Accessible.name: App.tr("How the colour of the effects is read")
+        model: [App.tr("Colour already multiplied by alpha"), App.tr("Colour multiplied by alpha at the end")]
+        currentIndex: Math.max(0, words.indexOf(word))
+        onActivated: index => card.page.run("layer", {
+                "effect_output": {
+                    "layer": card.node.id,
+                    "output": output.words[index]
+                }
+            })
+    }
 }

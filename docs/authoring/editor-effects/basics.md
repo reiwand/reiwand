@@ -61,3 +61,10 @@ The effects you write in the package appear in the same list, with their categor
 On a picture shown at its size or larger, both choices draw the same. The first effect you add to a layer chooses **the pixels of the screen**.
 
 **In the terminal:** the `layer` action with `effect_density`; also `reiwand-ctl scene act DIR layer '{"effect_density":{"layer":"background","density":"picture"}}'`. See [actions](../actions.md).
+
+Two more menus under the effects choose how the result of the effects is drawn on the screen at the end:
+
+- **Drawn from edge to edge** or **Drawn from 0.15 texel inside each edge**: the second reads the result a little inside every side, stretched over the same box, as some other programs do. This is `effect_edge`, `exact` or `inset`.
+- **Colour already multiplied by alpha** or **Colour multiplied by alpha at the end**: the second takes the colour the effects wrote as it is and multiplies it by their alpha while drawing, each read on its own. This is `effect_output`, `premultiplied` or `straight`.
+
+The first effect you add writes **from edge to edge** and **already multiplied**, as every scene drew before. In the terminal: `reiwand-ctl scene act DIR layer '{"effect_edge":{"layer":"title","edge":"inset"}}'` and `'{"effect_output":{"layer":"title","output":"straight"}}'`.

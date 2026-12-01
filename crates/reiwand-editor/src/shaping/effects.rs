@@ -87,8 +87,12 @@ pub(crate) fn effects(dir: &Path, doc: &Value, e: &E) -> Result<Vec<Op>> {
                 "optional": *optional, "over": over.unwrap_or(reiwand_scene::Within::Box),
                 "params": params(&Value::Null, &p).unwrap_or_else(|| json!({})) });
             let mut ops = vec![Op::Add { path: format!("{path}/effects/{at}"), value }];
-            if found.get("effect_density").is_none_or(Value::is_null) {
-                ops.extend(set(doc, &format!("{path}/effect_density"), json!("screen")));
+            for (key, word) in
+                [("effect_density", "screen"), ("effect_edge", "exact"), ("effect_output", "premultiplied")]
+            {
+                if found.get(key).is_none_or(Value::is_null) {
+                    ops.extend(set(doc, &format!("{path}/{key}"), json!(word)));
+                }
             }
             refused(dir, doc, ops)
         }

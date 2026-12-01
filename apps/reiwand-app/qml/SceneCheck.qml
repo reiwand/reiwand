@@ -124,6 +124,23 @@ QtObject {
             });
             if (density() !== "picture")
                 throw new Error(kind + ": the effects of a layer do not move to the texels of its picture");
+            const last = key => JSON.parse(page.editor.value("/scene/layers/0/" + key) || "null");
+            if (last("effect_edge") !== "exact" || last("effect_output") !== "premultiplied")
+                throw new Error(kind + ": a layer given effects does not say how they are drawn at the end");
+            page.run("layer", {
+                "effect_edge": {
+                    "layer": first,
+                    "edge": "inset"
+                }
+            });
+            page.run("layer", {
+                "effect_output": {
+                    "layer": first,
+                    "output": "straight"
+                }
+            });
+            if (last("effect_edge") !== "inset" || last("effect_output") !== "straight")
+                throw new Error(kind + ": the last draw of the effects did not change");
             page.editor.select("/scene/layers/0/opacity");
             if (!page.fields.some(field => field.key === "timeline" && field.value === "intro"))
                 throw new Error(kind + ": the keyframes do not show their timeline");

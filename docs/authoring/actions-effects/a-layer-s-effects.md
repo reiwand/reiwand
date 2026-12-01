@@ -16,7 +16,7 @@ This action takes one variant at a time.
 
 #### variant `add`
 
-Adds an effect at the end of the layer's list, or at position `at`. On a layer that does not say where its effects run yet, it also writes `"effect_density": "screen"`.
+Adds an effect at the end of the layer's list, or at position `at`. On a layer that does not say where its effects run yet, it also writes `"effect_density": "screen"`, `"effect_edge": "exact"` and `"effect_output": "premultiplied"`.
 
 | Argument | Type | What it means |
 |---|---|---|
@@ -163,6 +163,23 @@ Chooses where the effects of a layer run. In the app it is the menu under the la
 
 ```sh
 reiwand-ctl scene act my-scene layer '{"effect_density":{"layer":"image","density":"picture"}}'
+```
+
+### `layer` with `effect_edge` and `effect_output`
+
+Choose how the result of the effects of a layer is drawn on the screen at the end. In the app they are the two menus under **Effects**, below the one of `effect_density`.
+
+| Argument | Type | What it means |
+|---|---|---|
+| `layer` | text | (required) Layer id. |
+| `edge` | text | (`effect_edge`, required) `exact` reads the result from edge to edge; `inset` reads it from 0.15 texel inside every side, stretched over the same box. |
+| `output` | text | (`effect_output`, required) `premultiplied` takes the colour as already multiplied by alpha; `straight` multiplies the colour the effects wrote by their alpha while drawing. |
+
+Any other word is rejected.
+
+```sh
+reiwand-ctl scene act my-scene layer '{"effect_edge":{"layer":"title","edge":"inset"}}'
+reiwand-ctl scene act my-scene layer '{"effect_output":{"layer":"title","output":"straight"}}'
 ```
 
 ### `effect_rule`

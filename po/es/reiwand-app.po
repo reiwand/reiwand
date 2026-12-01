@@ -23650,6 +23650,30 @@ msgstr "Los efectos corren sobre los píxeles de la pantalla"
 msgid "Effects run on the texels of the picture"
 msgstr "Los efectos corren sobre los texeles de la imagen"
 
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "How the effects are drawn at the end"
+msgstr "Cómo se dibujan los efectos al final"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Drawn from edge to edge"
+msgstr "Dibujados de borde a borde"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "Drawn from 0.15 texel inside each edge"
+msgstr "Dibujados desde 0,15 texel dentro de cada borde"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "How the colour of the effects is read"
+msgstr "Cómo se lee el color de los efectos"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "Colour already multiplied by alpha"
+msgstr "Color ya multiplicado por el alfa"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "Colour multiplied by alpha at the end"
+msgstr "Color multiplicado por el alfa al final"
+
 #: apps/reiwand-app/qml/SceneEffectsCard.qml
 msgid "On the texels of the picture, a picture shown smaller than its size keeps its own detail under waves, shake and masks, and costs more."
 msgstr "Sobre los texeles de la imagen, una imagen mostrada más chica que su tamaño conserva su propio detalle bajo ondas, sacudidas y máscaras, y cuesta más."
