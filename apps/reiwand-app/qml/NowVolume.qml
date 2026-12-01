@@ -13,6 +13,7 @@ ControlButton {
         id: volume
 
         railWidth: Look.e8 + Look.e7
+        muted: control.muted
         speaker: control.muted ? "speaker-slash" : "speaker-high"
         speakerText: App.tr("Mute everything")
         name: App.tr("Overall volume")
