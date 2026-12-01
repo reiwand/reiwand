@@ -126,6 +126,7 @@ QtObject {
             "set": App.tr("Set"),
             "settings": App.tr("Settings changed"),
             "shared": App.tr("Shared values"),
+            "sheet": App.tr("Mesh sheet"),
             "shortcuts": App.tr("Shortcuts"),
             "sine": App.tr("Sine"),
             "smallest": App.tr("Smallest on top"),
