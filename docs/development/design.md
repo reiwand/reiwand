@@ -320,7 +320,7 @@ child turns Night, except `.button.danger` (stays coral) and `pre.fact` (stays M
 ### Panels and small surfaces
 
 Whatever a button opens (Add, +, More, Choose…, a menu, a list) appears next to that button and
-carries a beak: a small triangle on its near edge, like the tail of a speech bubble, pointing at the
+carries a beak: a triangle 12 px high (`Look.e3`; at 8 px it was not seen at scale 1) on its near edge, like the tail of a speech bubble, pointing at the
 centre of the button that opened it, above or below as room allows (`Callout`; in the tray,
 `Callout` in `contents/ui`). That beak is the visual link; a box that appears far from its button,
 or without one, breaks it. A question the app asks by itself, or a panel opened from a menu entry

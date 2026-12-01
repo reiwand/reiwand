@@ -12,7 +12,7 @@ Item {
     property color fill: Look.night
     property color edge: Look.nightLine
     property real corner: Look.panelRadius
-    readonly property real beak: Look.e2
+    readonly property real beak: Look.e3
     readonly property real topBeak: side === "top" ? beak : 0
     readonly property real bottomBeak: side === "bottom" ? beak : 0
     readonly property real point: Math.max(corner + beak, Math.min(width - corner - beak, tip))
