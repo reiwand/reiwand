@@ -104,7 +104,12 @@ wallpapers), never cut, whose carets change the weight from 1 to 10, then "More 
 menu attached to it with only what applies: "Edit…" (a library source), "Move up", "Move down" and
 "Remove" (with more than one source). A source with nothing to show says, under its line, with the
 amber warning icon and Mist text, "Nothing to show: its turns go to the other sources until it has
-wallpapers." "Add" (off at 8) opens a menu attached to the button: "Provider…"
+wallpapers." A source row takes the arrows like a `ListRow` (`Keyboard.arrow`): it lights with the
+Frost ground when it has the focus, Up and Down go from row to row (from the row above "What it shows"
+straight to the first source; "Add" has `skipsArrows` and is reached with Tab), Left and Right change
+its weight, Enter or the menu key open "More", Delete removes it and Ctrl+Up and Ctrl+Down move it;
+after a change of weight or place the list is read again and the same source keeps the focus.
+"Add" (off at 8) opens a menu attached to the button: "Provider…"
 (then the providers set up), "From my library…" (a panel with the shared FilterChips, Type, Tags and
 Only, and how many match; it adds or saves the search), "Folder…" (a folder chooser) and "Chosen by
 hand" (off when the list has one). Each change goes through `AddSource`, `SetSource`,

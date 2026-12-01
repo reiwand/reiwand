@@ -51,6 +51,6 @@ OptionMenu {
         else if (act === "remove")
             Qt.callLater(() => sources.drop(at, opener));
         else
-            sources.editor.edit("MoveSource", [at, act === "up" ? at - 1 : at + 1]);
+            sources.move(at, act === "up" ? at - 1 : at + 1);
     }
 }
