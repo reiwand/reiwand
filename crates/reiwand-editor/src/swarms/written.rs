@@ -64,18 +64,20 @@ fn table(rows: &[[f64; 15]], end: BirthsEnd, period: f64) -> Value {
         "alpha": col(13), "random": col(14) })
 }
 
+pub(super) type BirthsHow<'a> = (Option<&'a str>, Option<&'a [Value]>, Option<BirthsEnd>, Option<f64>);
+
 pub(super) fn births(
     (dir, doc): (&Path, &Value),
     sys: &str,
     emitter: usize,
-    (file, end, period): (Option<&str>, Option<BirthsEnd>, Option<f64>),
+    (file, groups, end, period): BirthsHow,
 ) -> Result<Vec<Op>> {
     let at = format!("{sys}/emitters/{emitter}");
     ensure!(
         doc.pointer(&at).is_some(),
         said("editor.no_emitter", "the system has no emitter %1", &[&emitter])
     );
-    let Some(file) = file else {
+    if file.is_none() && groups.is_none() {
         let Some(end) = end else { return Ok(set(doc, &format!("{at}/births"), json!("engine"))) };
         let table = doc.pointer(&format!("{at}/births")).is_some_and(Value::is_object);
         ensure!(table, said("editor.births_none", "the emitter has no table of births", &[]));
@@ -83,12 +85,21 @@ pub(super) fn births(
         let mut ops = set(doc, &format!("{at}/births/end"), json!(end));
         ops.extend(set(doc, &format!("{at}/births/period"), json!(period)));
         return Ok(ops);
-    };
+    }
     let shape = doc.pointer(&format!("{at}/shape/point"));
     ensure!(shape.is_some(), said("editor.births_point", "only an emitter at a point can carry births", &[]));
-    let rows = read(dir, file)?;
-    let end = end.unwrap_or(BirthsEnd::Stop);
-    let period = if end == BirthsEnd::Stop { 0.0 } else { period.unwrap_or(0.0) };
+    let rows = match (file, groups) {
+        (Some(file), _) => read(dir, file)?,
+        (None, Some(groups)) => super::groups::expand(groups)?,
+        (None, None) => unreachable!(),
+    };
+    let kept = doc.pointer(&format!("{at}/births")).filter(|b| b.is_object() && file.is_none());
+    let end = end
+        .or_else(|| kept.and_then(|b| serde_json::from_value(b["end"].clone()).ok()))
+        .unwrap_or(BirthsEnd::Stop);
+    let period = period.or_else(|| kept.and_then(|b| b["period"].as_f64()));
+    let span = rows.last().map_or(0.0, |r| r[0]) - rows.first().map_or(0.0, |r| r[0]);
+    let period = if end == BirthsEnd::Stop { 0.0 } else { period.unwrap_or(0.0).max(span.max(1.0 / 60.0)) };
     let mut ops = set(doc, &format!("{at}/births"), table(&rows, end, period));
     let still = [
         ("rate", json!(0.0)),

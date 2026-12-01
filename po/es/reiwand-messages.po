@@ -6456,3 +6456,19 @@ msgstr "fija cuánto avanza cada letra de un texto hasta la siguiente"
 #: crates/reiwand-format/src/scenery.rs
 msgid "maps its final colors, glow included, through the sRGB curve"
 msgstr "lleva sus colores finales, brillo incluido, por la curva sRGB"
+
+#: crates/reiwand-editor/src/swarms/groups.rs
+msgid "group %1 has no number for %2"
+msgstr "al grupo %1 le falta un número para %2"
+
+#: crates/reiwand-editor/src/swarms/groups.rs
+msgid "group %1 needs a count from 1 to %2"
+msgstr "el grupo %1 necesita un número de 1 a %2"
+
+#: crates/reiwand-editor/src/swarms/groups.rs
+msgid "the table has no group of births"
+msgstr "la tabla no tiene ningún grupo de nacimientos"
+
+#: crates/reiwand-editor/src/swarms/groups.rs
+msgid "%1 births are more than the %2 a table holds"
+msgstr "%1 nacimientos son más de los %2 que caben en una tabla"

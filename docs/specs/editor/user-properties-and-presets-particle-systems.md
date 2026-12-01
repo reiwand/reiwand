@@ -12,7 +12,11 @@ Each emitter section has *Most particles started in one step* (`pace` for that e
 rate, bursts, timeline, pointer, sound gate and inherit controls. Its first row says where its births
 come from: *Births drawn by Reiwand*, with *Births from a table…* (a CSV file, through the action
 `births`; only for a `point` emitter, else a line says so), or the count of births a table writes,
-with *Start over* and its period, and *Let the engine draw them*. While a table is written, the rate,
+with *Start over* and its period, and *Let Reiwand draw them*. *Write the births…* (*Change the
+births…* while a table is written) opens a dialog of groups in time order: each has a time, how many
+births, size, life and opacity, and under *More* the offset, velocity, turn, spin, frame, color and
+random number; *Save* writes them through `births` `rows`, and is off with no group or more than
+16384 births. A written table opens with births next to each other with the same values in one group. While a table is written, the rate,
 most per step, timeline, bursts and sound gate are hidden.
 
 Selecting a particle system, or a particles layer, draws its tools over the preview in pixels of

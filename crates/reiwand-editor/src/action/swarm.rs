@@ -123,6 +123,8 @@ pub enum ParticleEdit {
         #[serde(default)]
         file: Option<String>,
         #[serde(default)]
+        rows: Option<Vec<Value>>,
+        #[serde(default)]
         end: Option<reiwand_scene::BirthsEnd>,
         #[serde(default)]
         period: Option<f64>,

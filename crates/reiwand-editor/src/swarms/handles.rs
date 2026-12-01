@@ -120,6 +120,7 @@ pub fn heard(dir: &Path, doc: &Value, system: &str, layer: Option<&str>, (t, sou
         "sprite": super::proportion::sprite(s, render),
         "stretch": super::streaks::stretch(s, render),
         "waves": super::streaks::waves(s),
+        "births": super::groups::listed(s),
         "noises": super::steers::noises(s),
         "orient": { "mode": render.get("orient").filter(|o| !o.is_null()).unwrap_or(&json!("screen")), "angle": render["angle"].as_f64().unwrap_or(0.0) },
         "children": children.collect::<Vec<_>>(),

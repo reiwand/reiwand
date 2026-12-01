@@ -14096,8 +14096,8 @@ msgid "Births from a table…"
 msgstr "Nacimientos de una tabla…"
 
 #: apps/reiwand-app/qml/SceneSwarmBirths.qml
-msgid "Let the engine draw them"
-msgstr "Que los sortee el motor"
+msgid "Let Reiwand draw them"
+msgstr "Que los sortee Reiwand"
 
 #: apps/reiwand-app/qml/SceneSwarmBirths.qml
 msgid "Only an emitter at a point can take its births from a table."
@@ -23537,3 +23537,103 @@ msgstr "Dar la vuelta, escalar o limitar…"
 #: apps/reiwand-app/qml/SceneSwarmWavePlot.qml
 msgid "The first %1 seconds"
 msgstr "Los primeros %1 segundos"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "Time (s)"
+msgstr "Tiempo (s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "How many"
+msgstr "Cuántas"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "Size (px)"
+msgstr "Tamaño (px)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "Life (s)"
+msgstr "Vida (s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Remove the group"
+msgstr "Quitar el grupo"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Offset (px)"
+msgstr "Desplazamiento (px)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Offset across (px)"
+msgstr "Desplazamiento a lo ancho (px)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Offset up and down (px)"
+msgstr "Desplazamiento arriba y abajo (px)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Velocity (px/s)"
+msgstr "Velocidad (px/s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Velocity across (px/s)"
+msgstr "Velocidad a lo ancho (px/s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Velocity up and down (px/s)"
+msgstr "Velocidad arriba y abajo (px/s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Turn and spin (°, °/s)"
+msgstr "Giro y vueltas (°, °/s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Turn (°)"
+msgstr "Giro (°)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Spin (°/s)"
+msgstr "Vueltas (°/s)"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Frame, color and random"
+msgstr "Fotograma, color y azar"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRow.qml
+msgid "Random number"
+msgstr "Número al azar"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "Births written in the scene"
+msgstr "Nacimientos escritos en la escena"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "Each group starts that many particles at its time, all with these values. The groups are kept in time order."
+msgstr "Cada grupo hace nacer esas partículas en su tiempo, todas con estos valores. Los grupos se mantienen en orden de tiempo."
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "Add a group"
+msgstr "Añadir un grupo"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "Add at least one group"
+msgstr "Añade al menos un grupo"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "%1 births in %2 groups, at most %3"
+msgstr "%1 nacimientos en %2 grupos, como mucho %3"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Change the births…"
+msgstr "Cambiar los nacimientos…"
+
+#: apps/reiwand-app/qml/SceneSwarmBirths.qml
+msgid "Write the births…"
+msgstr "Escribir los nacimientos…"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "%1 births in 1 group, at most %2"
+msgstr "%1 nacimientos en 1 grupo, como mucho %2"
+
+#: apps/reiwand-app/qml/SceneSwarmBirthRows.qml
+msgid "1 birth in 1 group, at most %1"
+msgstr "1 nacimiento en 1 grupo, como mucho %1"

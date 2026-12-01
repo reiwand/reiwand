@@ -27,6 +27,13 @@ ColumnLayout {
         }
 
         QQC2.Button {
+            objectName: "birthsWrite"
+            enabled: births.point
+            text: births.table ? App.tr("Change the births…") : App.tr("Write the births…")
+            onClicked: rows.open()
+        }
+
+        QQC2.Button {
             visible: !births.table
             enabled: births.point
             text: App.tr("Births from a table…")
@@ -35,7 +42,7 @@ ColumnLayout {
 
         QQC2.Button {
             visible: births.table !== null
-            text: App.tr("Let the engine draw them")
+            text: App.tr("Let Reiwand draw them")
             onClicked: births.edit({})
         }
     }
@@ -89,5 +96,12 @@ ColumnLayout {
                 "file": App.path(selectedFile),
                 "end": "stop"
             })
+    }
+
+    SceneSwarmBirthRows {
+        id: rows
+
+        tools: births.emission.tools
+        emitter: births.emission.index
     }
 }
