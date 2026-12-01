@@ -57,6 +57,8 @@ pub(crate) fn content<'a>(
                     whole: t.whole(),
                     hinted: t.hinting == crate::typeset::Hinting::Auto,
                     boxed: t.letters == crate::typeset::Letters::OwnBoxes,
+                    valign: t.valign,
+                    origin: crate::kin::origin_of(layer, set)[1],
                 },
                 ink,
             }

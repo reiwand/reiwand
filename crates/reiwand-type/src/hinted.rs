@@ -3,7 +3,7 @@ use crate::hint::{Hinter, Shape};
 use crate::text::Plan;
 use ab_glyph::{Font, FontArc, GlyphId, point};
 use image::{Rgba, RgbaImage};
-use reiwand_scene::Align;
+use reiwand_scene::{Align, Layout, Valign};
 
 const MAX_EDGE: i32 = 4096;
 
@@ -47,7 +47,7 @@ pub(crate) fn hinted(
     plan: &Plan,
     align: Align,
     hinter: &Hinter,
-    boxed: bool,
+    layout: &Layout,
 ) -> (RgbaImage, [f32; 2]) {
     let step = plan.advance.round() as i32;
     let rise = plan.ascent.ceil() as i32;
@@ -64,7 +64,7 @@ pub(crate) fn hinted(
     let (ox, top) = (mx - low[0], my - low[1]);
     let width = (2 * mx + high[0] - low[0]).clamp(1, MAX_EDGE);
     let height = (2 * my + high[1] - low[1]).clamp(1, MAX_EDGE);
-    let shift = [0.0, (low[1] + high[1] + rise - rows * step) as f32 / 2.0];
+    let shift = [0.0, baseline(plan, layout, rows * step) + edge(low[1] - my, high[1] + my, layout)];
     let mut image = RgbaImage::from_pixel(width as u32, height as u32, Rgba([255, 255, 255, 0]));
     let mut put = |x: i32, y: i32, c: u8| {
         if x >= 0
@@ -95,7 +95,7 @@ pub(crate) fn hinted(
             )
         });
     }
-    if boxed {
+    if layout.boxed {
         cut(&mut image, &boxes);
     }
     (image, shift)
@@ -104,3 +104,17 @@ pub(crate) fn hinted(
 #[cfg(test)]
 #[path = "hinted_tests.rs"]
 mod tests;
+
+fn baseline(plan: &Plan, layout: &Layout, below: i32) -> f32 {
+    let (rise, fall) = (plan.ascent.ceil(), (-plan.descent).ceil());
+    match layout.valign {
+        Valign::Top => rise,
+        Valign::Center => (rise - below as f32) / 2.0,
+        Valign::Bottom => -fall - below as f32,
+    }
+}
+
+fn edge(top: i32, bottom: i32, layout: &Layout) -> f32 {
+    let (top, bottom) = (top as f32 + layout.reach, bottom as f32 - layout.reach);
+    top + layout.origin * (bottom - top)
+}

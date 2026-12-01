@@ -28,7 +28,7 @@ pub fn placed(
     let scale = plan.set.scale;
     let [margin, bx, by] = plan.margin;
     if layout.hinted {
-        return Some(hinted(fonts, &plan, align, &Hinter::new(fonts, scale), layout.boxed));
+        return Some(hinted(fonts, &plan, align, &Hinter::new(fonts, scale), layout));
     }
     let mut image = RgbaImage::from_pixel(plan.width, plan.height, Rgba([255, 255, 255, 0]));
     let mut boxes = Vec::new();

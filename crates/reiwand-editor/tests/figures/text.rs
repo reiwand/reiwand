@@ -75,6 +75,8 @@ fn the_box_counts_the_outline_the_padding_and_the_wrap() {
         whole: false,
         hinted: false,
         boxed: false,
+        valign: reiwand_scene::Valign::default(),
+        origin: 0.5,
     };
     let want = drawn("one two three four five six seven", 60.0, &layout);
     assert!(near(seat(&p, "t").size, want, 1e-6), "{:?} {want:?}", seat(&p, "t").size);

@@ -82,5 +82,7 @@ pub(super) fn layout(layer: &Value, t: f64) -> Layout {
         whole: layer["advances"] == "whole",
         hinted: layer["hinting"] == "auto",
         boxed: layer["letters"] == "own_boxes",
+        valign: reiwand_scene::Valign::default(),
+        origin: 0.5,
     }
 }

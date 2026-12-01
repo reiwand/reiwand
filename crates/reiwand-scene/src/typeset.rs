@@ -19,6 +19,8 @@ pub struct Layout {
     pub whole: bool,
     pub hinted: bool,
     pub boxed: bool,
+    pub valign: Valign,
+    pub origin: f32,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]

@@ -50,6 +50,8 @@ impl Renderer {
                     layout.whole,
                     layout.hinted,
                     layout.boxed,
+                    layout.valign as u8,
+                    layout.origin.to_bits(),
                 );
                 (text, font, fallback, px.to_bits(), *align as u8, wrap, spacing, styled).hash(&mut h);
                 h.finish()

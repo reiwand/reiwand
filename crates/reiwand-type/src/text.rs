@@ -114,6 +114,7 @@ pub(crate) struct Plan<'f> {
     pub(crate) block: f32,
     pub(crate) advance: f32,
     pub(crate) ascent: f32,
+    pub(crate) descent: f32,
     pub(crate) margin: [f32; 3],
     pub(crate) width: u32,
     pub(crate) height: u32,
@@ -161,8 +162,8 @@ pub(crate) fn plan<'f>(
     let margin = (layout.padding + layout.reach) * k + 1.0;
     let width = ((block + 2.0 * (bx + margin)).ceil() as u32).min(MAX_EDGE);
     let height = ((advance * lines.len().max(1) as f32 + 2.0 * (by + margin)).ceil() as u32).min(MAX_EDGE);
-    let ascent = first.ascent();
-    Some(Plan { set, lines, block, advance, ascent, margin: [margin, bx, by], width, height })
+    let (ascent, descent) = (first.ascent(), first.descent());
+    Some(Plan { set, lines, block, advance, ascent, descent, margin: [margin, bx, by], width, height })
 }
 
 pub(crate) fn ppem(font: &FontArc, scale: PxScale) -> Option<f32> {
