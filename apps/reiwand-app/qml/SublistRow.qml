@@ -14,6 +14,7 @@ FocusScope {
     readonly property bool lit: activeFocus
     readonly property bool chosen: owner.chosen.includes(index)
     readonly property alias handle: handle
+    readonly property alias badge: badge
 
     x: Look.rowSide
     width: owner.width - Look.rowSide
@@ -75,6 +76,8 @@ FocusScope {
     }
 
     RowLayout {
+        id: line
+
         anchors.fill: parent
         anchors.leftMargin: Look.e4
         anchors.rightMargin: Look.rowEnd
@@ -98,23 +101,9 @@ FocusScope {
             }
         }
 
-        Rectangle {
-            visible: item.chosen
-            Layout.preferredWidth: Look.icon
-            Layout.preferredHeight: Look.icon
-            radius: width / 2
-            color: item.lit ? Look.night : Look.frost
-
-            IconImage {
-                anchors.centerIn: parent
-                sourceSize.width: Look.icon * 0.7
-                sourceSize.height: Look.icon * 0.7
-                name: "check"
-                color: item.lit ? Look.frost : Look.night
-            }
-        }
-
         Photo {
+            id: photo
+
             visible: item.modelData.picture !== undefined
             Layout.preferredWidth: Look.thumbnail
             Layout.preferredHeight: Look.thumbnail * 9 / 16
@@ -173,6 +162,26 @@ FocusScope {
                 font: remove.font
                 color: item.lit ? Look.night : Look.frost
             }
+        }
+    }
+
+    Rectangle {
+        id: badge
+
+        visible: item.chosen && photo.visible
+        x: line.x + photo.x - width / 3
+        y: line.y + photo.y - height / 3
+        width: Look.icon
+        height: Look.icon
+        radius: width / 2
+        color: item.lit ? Look.night : Look.frost
+
+        IconImage {
+            anchors.centerIn: parent
+            sourceSize.width: Look.icon * 0.7
+            sourceSize.height: Look.icon * 0.7
+            name: "check"
+            color: item.lit ? Look.frost : Look.night
         }
     }
 }

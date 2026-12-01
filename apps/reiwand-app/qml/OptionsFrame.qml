@@ -174,6 +174,7 @@ Item {
                 }
 
                 Hints {
+                    visible: !frame.page || frame.page.backHinted !== false
                     Layout.leftMargin: Look.e3
                     model: [{
                             "keys": ["Esc"],

@@ -8,6 +8,7 @@ RowLayout {
     property int count
     property bool quietWhenNone: false
     property bool skipsArrows: false
+    property real size: Look.tFocus
     default property alias actions: tail.data
     property alias end: last.data
     property bool ending: false
@@ -54,9 +55,9 @@ RowLayout {
         rightPadding: Look.e2
         text: selection.count === 1 ? App.trc("covers", "1 chosen") : App.trc("covers", "%1 chosen", selection.count)
         font.family: Look.titleFont
-        font.pixelSize: Look.tFocus
+        font.pixelSize: selection.size
         font.weight: Font.Bold
-        font.letterSpacing: Look.tFocus * Look.tight
+        font.letterSpacing: selection.size * Look.tight
         color: Look.frost
     }
 
