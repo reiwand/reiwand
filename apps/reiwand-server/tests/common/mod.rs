@@ -1,7 +1,8 @@
 #![allow(dead_code)]
 
-use reiwand_format::{Content, Descriptor, Fetch, Limits, Manifest, Origin, Previews, Rating, SCHEMA};
+use reiwand_format::{Content, Descriptor, Limits, Manifest, Origin, Previews, Rating, SCHEMA};
 use reiwand_server::{App, Config};
+use reiwand_store::Fetch;
 use reqwest::header::{CONTENT_TYPE, SET_COOKIE};
 use reqwest::{Client, Method, Response, StatusCode};
 use serde_json::{Value, json};

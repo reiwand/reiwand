@@ -292,6 +292,8 @@ root window background and the same pause.
 | `crates/reiwand-render` | wgpu renderer, windowless or over Wayland, X11 and Android surfaces, with scenes and YUV video conversion |
 | `crates/reiwand-depth` | Depth maps: model on demand, computation with ONNX Runtime and cache |
 | `crates/reiwand-scene` | Scene model: layers, bound values, timelines and effects, without a GPU, and its JSON schema |
+| `crates/reiwand-format` | The `.wpak` package: manifest, validation, reading, building and signing |
+| `crates/reiwand-store` | Signed repositories of packages: the local store (adding, updating, browsing and installing) and the repository side (roots, catalog, publishing, featured, authors), on top of `reiwand-format` |
 | `crates/reiwand-editor` | Scene editor shared by the app and `reiwand-ctl scene`: operations, history, starting points, inspector and scene folders |
 | `crates/reiwand-pipewire` | Export of PipeWire video streams |
 | `crates/reiwand-video` | Looping video playback and scene sound with GStreamer |

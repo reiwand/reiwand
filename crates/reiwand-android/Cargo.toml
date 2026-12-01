@@ -17,6 +17,7 @@ reiwand-carry.workspace = true
 reiwand-core.workspace = true
 reiwand-depth = { workspace = true, features = ["infer"] }
 reiwand-format = { workspace = true, features = ["sign"] }
+reiwand-store = { workspace = true, features = ["sign"] }
 reiwand-library.workspace = true
 reiwand-mix.workspace = true
 reiwand-plugin.workspace = true

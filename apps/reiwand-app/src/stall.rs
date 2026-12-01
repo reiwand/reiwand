@@ -56,7 +56,7 @@ use crate::stallwork::{added, changed, chartered, published, rooted};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
 use qobject::Stall;
-use reiwand_format::stall;
+use reiwand_store::stall;
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use std::pin::Pin;

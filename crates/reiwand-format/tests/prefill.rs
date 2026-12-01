@@ -1,5 +1,5 @@
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 const TABLE: &str = include_str!("../src/prefill.tsv");
 
@@ -16,15 +16,20 @@ fn every_row_names_its_format_its_class_and_a_null_prefill() {
     }
 }
 
+fn source(file: &str) -> PathBuf {
+    let crates = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let own = crates.join(format!("reiwand-format/src/{file}.rs"));
+    if own.exists() { own } else { crates.join(format!("reiwand-store/src/{file}.rs")) }
+}
+
 const FILES: [&str; 9] =
     ["catalog", "charter", "entry", "featured", "index", "parts", "record", "release", "repo"];
 
 #[test]
 fn every_option_of_the_repository_files_has_a_row() {
-    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
     let mut written: BTreeMap<String, usize> = BTreeMap::new();
     for file in FILES {
-        let text = std::fs::read_to_string(src.join(format!("{file}.rs"))).unwrap();
+        let text = std::fs::read_to_string(source(file)).unwrap();
         written.insert(
             file.to_owned(),
             text.matches("explicit::null").count() + text.matches("explicit::block").count(),
@@ -47,7 +52,7 @@ fn every_class_is_the_one_the_source_declares() {
             let (ty, field) = row[1].split_once('.').unwrap();
             (src.clone(), Some(ty), field)
         } else {
-            (src.join(format!("{}.rs", row[0])), None, row[1])
+            (source(row[0]), None, row[1])
         };
         let want = if row[2] == "block" { "block" } else { "value" };
         let scene = src.join("../../reiwand-scene/src");

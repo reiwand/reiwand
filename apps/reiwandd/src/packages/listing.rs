@@ -3,21 +3,21 @@ use crate::error::Result;
 use crate::items::reply;
 use crate::repos::newer;
 use reiwand_core::model::{InstalledPackage, InstalledReply, MODEL};
-use reiwand_format::Installed;
+use reiwand_store::Installed;
 use std::collections::HashMap;
 
 impl Daemon {
     pub fn latest(&self) -> Result<HashMap<(String, String), (String, String)>> {
         let langs = reiwand_core::locale::languages();
         let notes =
-            |r: &reiwand_format::Release| r.changes.as_ref().map(|c| c.pick(&langs)).unwrap_or_default();
-        let items = reiwand_format::browse(&self.store.data, "")?.into_iter();
+            |r: &reiwand_store::Release| r.changes.as_ref().map(|c| c.pick(&langs)).unwrap_or_default();
+        let items = reiwand_store::browse(&self.store.data, "")?.into_iter();
         Ok(items.map(|i| ((i.repo_id, i.id), (notes(&i.release), i.release.version))).collect())
     }
 
     pub fn list_installed(&self) -> Result<String> {
         let serial = self.changes.serial();
-        let (list, latest) = (reiwand_format::installed(&self.store.data)?, self.latest()?);
+        let (list, latest) = (reiwand_store::installed(&self.store.data)?, self.latest()?);
         let model = |record: &Installed| {
             let newest =
                 list.iter().filter(|i| i.id == record.id).all(|i| !newer(&i.version, &record.version));

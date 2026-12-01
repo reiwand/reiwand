@@ -5,7 +5,7 @@ use crate::jobs::now;
 use crate::repos::fetcher;
 use progress::{Dry, Progress};
 use reiwand_core::model::{InstalledPackage, JobKind};
-use reiwand_format::{Installed, current, install};
+use reiwand_store::{Installed, current, install};
 use std::io;
 use std::path::Path;
 use std::sync::{Arc, Mutex};
@@ -70,7 +70,7 @@ impl Daemon {
             Err(e) => return Err(e.into()),
         };
         self.library_ready()?;
-        let offers = reiwand_format::browse_with(&data, id, true)?;
+        let offers = reiwand_store::browse_with(&data, id, true)?;
         let offer = offers.into_iter().find(|o| o.id == id && repo.as_ref().is_none_or(|r| *r == o.repo_id));
         let (repo_id, version, size) = match (&done, offer) {
             (Some(done), _) => (done.repo_id.clone(), done.version.clone(), done.size),
@@ -122,7 +122,7 @@ impl Daemon {
 
     fn link(self: &Arc<Self>, record: &Installed) -> Result<String> {
         let path = |p: &Path| p.to_str().map(String::from).unwrap_or_default();
-        let siblings: Vec<String> = reiwand_format::installed(&self.store.data)?
+        let siblings: Vec<String> = reiwand_store::installed(&self.store.data)?
             .into_iter()
             .filter(|i| i.repo_id == record.repo_id && i.id == record.id && i.version != record.version)
             .map(|i| path(&i.path))
@@ -138,7 +138,7 @@ impl Daemon {
         self.library_ready()?;
         let _packages = lock(&PACKAGES);
         let data = &self.store.data;
-        let all = reiwand_format::installed(data)?;
+        let all = reiwand_store::installed(data)?;
         let gone: Vec<&Installed> =
             all.iter().filter(|i| i.id == id && (version.is_empty() || i.version == version)).collect();
         if gone.is_empty() {
@@ -149,9 +149,9 @@ impl Daemon {
             self.store.read(|lib| lib.resolve_item(i.path.to_str().unwrap_or_default())).ok()
         };
         let linked = gone.iter().find_map(resolve);
-        reiwand_format::remove(data, id, Some(version).filter(|v| !v.is_empty()))?;
+        reiwand_store::remove(data, id, Some(version).filter(|v| !v.is_empty()))?;
         if let Some(uid) = linked {
-            let rest = reiwand_format::installed(data)?.into_iter().filter(|i| i.id == id);
+            let rest = reiwand_store::installed(data)?.into_iter().filter(|i| i.id == id);
             let newest = rest.max_by_key(|i| semver::Version::parse(&i.version).ok());
             let old = self.store.read(|lib| lib.item(&uid))?;
             let removed = match newest {

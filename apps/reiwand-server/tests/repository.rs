@@ -1,7 +1,8 @@
 mod common;
 
 use common::{HttpFetch, Who, content_type, package, start, upload};
-use reiwand_format::{Reason, add_repo, install, installed, keygen, sign_source, update_repo};
+use reiwand_format::{keygen, sign_source};
+use reiwand_store::{Reason, add_repo, install, installed, update_repo};
 use reqwest::multipart::{Form, Part};
 use reqwest::{Method, StatusCode};
 use serde_json::json;

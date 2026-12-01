@@ -1,4 +1,4 @@
-use reiwand_format::stall;
+use reiwand_store::stall;
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -35,7 +35,7 @@ pub fn rooted(dir: &Path, key: &Path, password: Option<String>) -> anyhow::Resul
 }
 
 pub fn chartered(dir: &Path, charter: &str, fresh: bool) -> anyhow::Result<Value> {
-    let charter = serde_json::from_str::<reiwand_format::Charter>(charter)?;
+    let charter = serde_json::from_str::<reiwand_store::Charter>(charter)?;
     Ok(match fresh {
         true => done(stall::made(dir, charter, now()?)?, "created"),
         false => done(stall::rotated(dir, charter, now()?)?, "rotated"),

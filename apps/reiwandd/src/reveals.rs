@@ -24,7 +24,7 @@ impl Daemon {
     pub fn reveal(&self, spec: &str) -> Result<()> {
         let (repo, rest) = spec.rsplit_once('/').unwrap_or(("", spec));
         let id = rest.split('@').next().unwrap_or(rest);
-        let found = reiwand_format::browse(&self.store.data, "")?;
+        let found = reiwand_store::browse(&self.store.data, "")?;
         let mut found = found.into_iter().filter(|i| i.id == id && i.repo_id.starts_with(repo));
         let item = found.next().ok_or_else(|| not_found(format!("package {spec:?} not found")))?;
         if found.next().is_some() {

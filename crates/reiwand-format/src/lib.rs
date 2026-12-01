@@ -1,28 +1,12 @@
 mod about;
-mod admin;
 mod archive;
-mod asks;
-mod authors;
-mod broken;
-mod browse;
 mod build;
-#[cfg(feature = "sign")]
-mod bundled;
-mod catalog;
-mod charter;
 mod check;
-mod client;
 mod closer;
 mod contents;
 mod display;
-mod download;
-mod entry;
 mod facts;
-mod featured;
 pub mod features;
-mod fetch;
-mod index;
-mod install;
 #[cfg(feature = "sign")]
 mod keys;
 mod license;
@@ -33,30 +17,20 @@ pub mod media;
 mod meta;
 mod names;
 mod needs;
-mod online;
 mod origin;
 pub mod page;
 mod parts;
-#[cfg(feature = "sign")]
-mod publish;
+mod place;
 mod read;
-mod record;
 mod refusal;
-mod registry;
-mod release;
 mod renames;
-mod repo;
 mod said;
 mod scenery;
 mod scenetexts;
-mod settings;
 mod shape;
 mod sign;
 mod source;
-pub mod stall;
-mod store;
-mod strict;
-mod update;
+pub mod strict;
 mod validate;
 pub mod values;
 mod version;
@@ -64,32 +38,13 @@ mod video;
 mod web;
 mod weigh;
 
-#[cfg(feature = "sign")]
-pub use admin::sign_root;
-pub use admin::{RootStatus, init, rotate_root, status};
-pub use archive::{Header, extract, header, peek, thumbnail};
-pub use asks::asks;
-pub use authors::{AUTHORS_FORMAT, Authors, ONLINE, OnlineAuthor, Rotation, Trusted, rotation_text};
-pub use browse::{Item, browse, browse_with};
+pub use archive::{Header, MAX_THUMBNAIL, extract, header, peek, thumbnail};
 pub use build::{build, build_staged, build_with, sha256, sha256_file};
-#[cfg(feature = "sign")]
-pub use bundled::{Bundled, bundled};
-pub use catalog::{Added, add, hide, list, revoke, revoke_key, unrevoke};
-pub use charter::{Charter, key_text};
-pub use client::{Outcome, RepoInfo, Update, add_repo, remove_repo, repos, update_repo, verify};
 pub use closer::{PHONE_BYTES, PHONE_PIXELS, PHONE_SIDE, phone_note};
 pub use display::{Accent, Display, Flip, Follow, FrameRate, Span};
-pub use download::{animated, preview, previews, release};
-pub use entry::{Blob, ENTRY_FORMAT, Entry, Pin};
 pub use facts::Facts;
-pub use featured::{FEATURED_FORMAT, Featured, MAX_FEATURED, Pick, feature, featured};
-pub use fetch::{Anchor, Fetch, FileFetch};
-pub use index::{
-    KINDS_FORMAT, KeyRevocation, Listing, REVOKED_FORMAT, Reason, Revocation, Revoked, Shard, shard_of,
-};
-pub use install::{Installed, current, install, installed, remove, remove_from};
 #[cfg(feature = "sign")]
-pub use keys::{Keypair, Signer, keygen, sign_source};
+pub use keys::{Keypair, Signer, keygen, sign_rotation, sign_source};
 pub use license::{Derivatives, derivatives};
 pub use licenses::{KNOWN as KNOWN_LICENSES, condition as license_condition, describe as describe_license};
 pub use locale::{ENGINE, LOCALE, MAX_LOCALE_FILE, locale_file, valid_tag};
@@ -97,28 +52,22 @@ pub use manifest::{Kind, Manifest, SCHEMA, Strings, manifest_schema};
 pub use meta::{Content, Credit, Descriptor, Links, Previews, Rating, Source};
 pub use names::{MAX_ASKED, MAX_VOTED, server_repo_name, valid_id, vote_queries, voted};
 pub use needs::{Dependency, Gpu, Input, Network, Permissions, Platform, Requires, origin};
-#[cfg(feature = "sign")]
-pub use online::sign_rotation;
-pub use online::{anchors, drop_author_key, register_author, rotate_author};
 pub use origin::{Ancestor, Origin, OriginKind, PROVIDER_LICENSES, Provider};
 pub use parts::{MAX_PARTS, PART_KINDS, Part, exists, parts};
-#[cfg(feature = "sign")]
-pub use publish::{Published, publish};
+pub use place::{Temp, place};
 pub use read::{Package, open, read};
 pub use refusal::Refusal;
 pub use reiwand_core::markup;
 pub use reiwand_scene::{Choice, Condition, Control, Preset, Property, Scene, Slider, Text};
-pub use release::{Needs, Preview, Rated, Release, Wanted};
 pub use renames::{Renames, rename_json};
-pub use repo::{Author, Key, Policy, ROOT_FORMAT, Role, Roles, Root, Time, comment};
-pub use settings::{Settings, settings};
 pub use sign::{
-    fingerprint, manifest_comment, manifest_note, noted_hash, public_key, source_digest, threshold,
-    verify_blocks, verify_package,
+    fingerprint, key_text, manifest_comment, manifest_note, noted_hash, public_key, rotation_text,
+    source_digest, threshold, verify_blocks, verify_package,
 };
 pub use source::{Folder, fill, inspect, locale_names, with_strings};
-pub use stall::{Shelved, Stocked, stock};
-pub use validate::{FileEntry, Limits, MANIFEST, SIGNATURE, check_path, validate};
+pub use validate::{
+    FileEntry, Limits, MANIFEST, MAX_ANIMATED, SIGNATURE, check_path, extension, validate, within,
+};
 pub use version::{DATA_VERSION, check_data};
 pub use video::{Playback, VIDEO_PROPERTIES};
 pub use web::{PresetFile, Web, kept_allowance, web_notice, web_restrict};

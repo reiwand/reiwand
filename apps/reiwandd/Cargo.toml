@@ -36,6 +36,7 @@ clap.workspace = true
 reiwand-library.workspace = true
 reiwand-palette.workspace = true
 reiwand-format = { workspace = true, features = ["sign"] }
+reiwand-store = { workspace = true, features = ["sign"] }
 blake3.workspace = true
 dirs.workspace = true
 libc.workspace = true
@@ -59,6 +60,7 @@ reiwand-rgb.workspace = true
 roxmltree.workspace = true
 smithay-client-toolkit.workspace = true
 reiwand-format = { workspace = true, features = ["sign"] }
+reiwand-store = { workspace = true, features = ["sign"] }
 wiremock.workspace = true
 reiwand-ktx2 = { workspace = true, features = ["encode"] }
 reiwand-fill.workspace = true

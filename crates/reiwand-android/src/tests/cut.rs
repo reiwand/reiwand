@@ -28,7 +28,7 @@ fn every_action(url: &str) -> Vec<Value> {
     let added = repos::add(&anchored, None).unwrap_or_else(|e| e.reply());
     let offered = asked(json!({ "op": "add_repo", "url": url }));
     let api = net::api(url, None).map_or_else(|e| e.reply(), |_| json!({}));
-    let fetched = net::fetch().map(|f| reiwand_format::Fetch::get(&f, url, "index.json", 64).is_err());
+    let fetched = net::fetch().map(|f| reiwand_store::Fetch::get(&f, url, "index.json", 64).is_err());
     vec![added, offered, api, json!(fetched.unwrap_or(true))]
 }
 

@@ -1,9 +1,8 @@
 mod common;
 
 use common::{HttpFetch, package, start, upload};
-use reiwand_format::{
-    Error, Keypair, Signer, add, add_repo, install, keygen, sign_rotation, sign_source, update_repo,
-};
+use reiwand_format::{Error, Keypair, Signer, keygen, sign_rotation, sign_source};
+use reiwand_store::{add, add_repo, install, update_repo};
 use reqwest::{Method, StatusCode};
 use serde_json::json;
 use std::fs;
@@ -56,11 +55,11 @@ async fn online_authors_register_rotate_and_survive_a_stolen_online_key() {
     assert!(pointed.contains("\"authors\":{"), "{pointed}");
 
     let thief = keygen(None).unwrap();
-    reiwand_format::register_author(&repo, &author, &thief.public).unwrap();
+    reiwand_store::register_author(&repo, &author, &thief.public).unwrap();
     add(&repo, &signed(server.dir.path(), "1.1.0", &thief), None, later(0)).unwrap();
     let online =
         Signer::new(&fs::read_to_string(server.dir.path().join("data/keys/main.online.key")).unwrap(), None);
-    reiwand_format::publish(&repo, &online.unwrap(), 7, later(0)).unwrap();
+    reiwand_store::publish(&repo, &online.unwrap(), 7, later(0)).unwrap();
     let refused = {
         let (data, repo_id) = (data.clone(), repo_id.clone());
         tokio::task::spawn_blocking(move || {

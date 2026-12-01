@@ -1,5 +1,5 @@
-use reiwand_format::Fetch;
 use reiwand_providers::{HttpFetch, Provider, WebDav, client};
+use reiwand_store::Fetch;
 use std::sync::Arc;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;

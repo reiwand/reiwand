@@ -33,7 +33,7 @@ pub(crate) struct Kept {
     pub(crate) title: String,
 }
 
-pub(crate) fn newer(found: &[reiwand_format::Item], kept: &[Kept]) -> Vec<Value> {
+pub(crate) fn newer(found: &[reiwand_store::Item], kept: &[Kept]) -> Vec<Value> {
     let update = |k: &Kept| {
         let have = Version::parse(&k.version).ok()?;
         let offered = found.iter().filter(|i| i.id == k.id && i.repo_id == k.repo);
@@ -58,14 +58,14 @@ fn kept() -> Result<Vec<Kept>, Error> {
 
 fn list() -> Result<Value, Error> {
     let dir = repos::dir()?;
-    let found = if dir.is_dir() { reiwand_format::browse_with(&dir, "", true)? } else { Vec::new() };
+    let found = if dir.is_dir() { reiwand_store::browse_with(&dir, "", true)? } else { Vec::new() };
     Ok(json!(held::mark(newer(&found, &kept()?))))
 }
 
 fn refresh(force: bool) -> Result<Value, Error> {
     let (dir, now) = (repos::dir()?, library::now());
     let last = fs::read_to_string(dir.join(REFRESHED)).ok().and_then(|t| t.trim().parse::<i64>().ok());
-    let known = if dir.is_dir() { reiwand_format::repos(&dir, now)? } else { Vec::new() };
+    let known = if dir.is_dir() { reiwand_store::repos(&dir, now)? } else { Vec::new() };
     if known.is_empty()
         || crate::net::private()
         || (!force && last.is_some_and(|at| (0..DAY).contains(&(now - at))))
@@ -74,7 +74,7 @@ fn refresh(force: bool) -> Result<Value, Error> {
     }
     let fetch = repos::fetch()?;
     for repo in known.iter().filter(|r| r.broken.is_none()) {
-        if let Err(e) = reiwand_format::update_repo(&dir, &fetch, &repo.repo_id, now) {
+        if let Err(e) = reiwand_store::update_repo(&dir, &fetch, &repo.repo_id, now) {
             log::warn!("cannot refresh a repository: {e}");
         }
     }
@@ -98,7 +98,7 @@ fn automatic() -> Result<Value, Error> {
 
 fn forget_older(id: &str, version: &str) {
     let Ok(dir) = repos::dir() else { return };
-    if let Err(e) = reiwand_format::remove(&dir, id, Some(version)) {
+    if let Err(e) = reiwand_store::remove(&dir, id, Some(version)) {
         log::warn!("cannot forget an older version: {e}");
     }
 }

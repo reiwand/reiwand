@@ -2,7 +2,7 @@ use crate::App;
 use crate::db::{now, one, rows};
 use crate::error::{Problem, Res, require};
 use crate::validate::Report;
-use reiwand_format::Reason;
+use reiwand_store::Reason;
 use rusqlite::params;
 use semver::Version;
 use serde::Deserialize;

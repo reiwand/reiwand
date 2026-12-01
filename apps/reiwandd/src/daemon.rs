@@ -13,9 +13,9 @@ use crate::thumbs::Thumbs;
 use anyhow::Context;
 use image::RgbaImage;
 use reiwand_core::{Config, Models};
-use reiwand_format::Installed;
 use reiwand_pipewire::Exporter;
 use reiwand_render::Renderer;
+use reiwand_store::Installed;
 pub(crate) use setup::{output_name, settings};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -122,7 +122,7 @@ impl Daemon {
             crate::inputs::poke();
             changed.notify_one();
         })?;
-        let installed = reiwand_format::installed(&store.data).unwrap_or_default();
+        let installed = reiwand_store::installed(&store.data).unwrap_or_default();
         let state = State { config, config_path, config_error, installed, ..State::default() };
         let props = watch::Sender::new(state.props());
         let (jobs, thumbs, folders) = (Jobs::new(), Arc::new(Thumbs::new(&store.cache)), Folders::new());
@@ -174,7 +174,7 @@ impl Daemon {
             let loaded = load(&st.config_path, &self.store, false)
                 .inspect_err(|e| st.config_error = Some(e.to_string()))?;
             (st.config, st.config_error) = (loaded, None);
-            st.installed = reiwand_format::installed(&self.store.data).unwrap_or_default();
+            st.installed = reiwand_store::installed(&self.store.data).unwrap_or_default();
             settings(&st.config)
         };
         self.compositor.set_settings(settings);

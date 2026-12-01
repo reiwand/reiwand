@@ -1,7 +1,7 @@
 mod common;
 
 use common::{HttpFetch, Who, package, start};
-use reiwand_format::{add_repo, browse, install};
+use reiwand_store::{add_repo, browse, install};
 use reqwest::multipart::{Form, Part};
 use reqwest::{Method, StatusCode};
 use serde_json::json;

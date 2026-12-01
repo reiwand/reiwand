@@ -14,6 +14,7 @@ reiwand-client.workspace = true
 reiwand-depth = { workspace = true, features = ["fetch", "infer"] }
 reiwand-editor.workspace = true
 reiwand-format.workspace = true
+reiwand-store = { workspace = true, features = ["sign"] }
 reiwand-render = { workspace = true, features = ["avif"] }
 reiwand-scene.workspace = true
 reiwand-palette.workspace = true

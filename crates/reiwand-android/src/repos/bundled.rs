@@ -49,9 +49,9 @@ pub(crate) fn due(stamp: i64) -> Result<bool, Error> {
     if current.repo_id.is_empty() || current.stamp != stamp {
         return Ok(true);
     }
-    let renewed = reiwand_format::bundled(&repo, &keys, NAME, &[], now())?;
+    let renewed = reiwand_store::bundled(&repo, &keys, NAME, &[], now())?;
     if renewed.changed {
-        reiwand_format::update_repo(&dir()?, &fetch()?, &renewed.repo_id, now())?;
+        reiwand_store::update_repo(&dir()?, &fetch()?, &renewed.repo_id, now())?;
     }
     Ok(false)
 }
@@ -79,12 +79,12 @@ pub(crate) fn offer(source: &Path, stamp: i64, force: bool) -> Result<Value, Err
     let wpaks = built(source, work.path())?;
     let (repo, keys) = places()?;
     std::fs::create_dir_all(dir()?)?;
-    let bundle = reiwand_format::bundled(&repo, &keys, NAME, &wpaks, now())?;
+    let bundle = reiwand_store::bundled(&repo, &keys, NAME, &wpaks, now())?;
     keep(&Record { repo_id: bundle.repo_id.clone(), declined: false, stamp })?;
     if added().contains(&bundle.repo_id) {
-        reiwand_format::update_repo(&dir()?, &fetch()?, &bundle.repo_id, now())?;
+        reiwand_store::update_repo(&dir()?, &fetch()?, &bundle.repo_id, now())?;
     } else {
-        reiwand_format::add_repo(&dir()?, &fetch()?, &bundle.url, now())?;
+        reiwand_store::add_repo(&dir()?, &fetch()?, &bundle.url, now())?;
         store::changed();
     }
     Ok(json!({"repo_id": bundle.repo_id}))

@@ -35,7 +35,7 @@ pub(crate) fn installed() -> BTreeMap<String, (String, String)> {
 }
 
 pub(crate) fn added() -> std::collections::HashSet<String> {
-    let known = dir().ok().and_then(|d| reiwand_format::repos(&d, now()).ok()).unwrap_or_default();
+    let known = dir().ok().and_then(|d| reiwand_store::repos(&d, now()).ok()).unwrap_or_default();
     known.into_iter().map(|r| r.repo_id).collect()
 }
 
@@ -44,7 +44,7 @@ pub(crate) fn add(url: &str, trust: Option<&str>) -> Result<Value, Error> {
 }
 
 pub(crate) fn list() -> Result<Value, Error> {
-    let repos = reiwand_format::repos(&dir()?, now()).unwrap_or_default();
+    let repos = reiwand_store::repos(&dir()?, now()).unwrap_or_default();
     let repos: Vec<Value> = repos
         .iter()
         .map(|r| {
@@ -59,19 +59,19 @@ pub(crate) fn list() -> Result<Value, Error> {
 
 pub(crate) fn remove(repo_id: &str) -> Result<Value, Error> {
     preview::forget(repo_id);
-    reiwand_format::remove_repo(&dir()?, repo_id)?;
+    reiwand_store::remove_repo(&dir()?, repo_id)?;
     bundled::declined(repo_id);
     store::changed();
     Ok(Value::Null)
 }
 
 pub(crate) fn browse(query: &str) -> Result<Value, Error> {
-    Ok(listed(reiwand_format::browse(&dir()?, query)?, library::hidden(), &library::languages()))
+    Ok(listed(reiwand_store::browse(&dir()?, query)?, library::hidden(), &library::languages()))
 }
 
-pub(crate) fn listed(found: Vec<reiwand_format::Item>, hide: bool, languages: &[String]) -> Value {
+pub(crate) fn listed(found: Vec<reiwand_store::Item>, hide: bool, languages: &[String]) -> Value {
     let mature =
-        |i: &reiwand_format::Item| i.release.content.as_ref().is_some_and(reiwand_format::Rated::mature);
+        |i: &reiwand_store::Item| i.release.content.as_ref().is_some_and(reiwand_store::Rated::mature);
     let items = found.iter().filter(|i| !hide || !mature(i)).take(200).map(|i| {
         json!({"repo_id": i.repo_id, "repo": i.repo_name, "id": i.id,
         "version": i.release.version, "title": i.release.title.pick(languages), "kind": i.release.kind,

@@ -4,8 +4,8 @@ use crate::jobs::now;
 use reiwand_core::model::{
     ItemDetails, ItemSummary, MODEL, PlaylistRef, Preset, SearchPage, SourcesReply, Tag, TagsReply,
 };
-use reiwand_format::Installed;
 use reiwand_library::{Error as LibraryError, Item, Kind, Library};
+use reiwand_store::Installed;
 use serde::Serialize;
 use serde_json::{Value, json};
 use std::hash::{BuildHasher, RandomState};

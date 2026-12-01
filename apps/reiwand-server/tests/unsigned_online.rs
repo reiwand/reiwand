@@ -1,7 +1,8 @@
 mod common;
 
 use common::{HttpFetch, package, start, upload};
-use reiwand_format::{Keypair, Signer, add_repo, install, keygen, sign_source, update_repo};
+use reiwand_format::{Keypair, Signer, keygen, sign_source};
+use reiwand_store::{add_repo, install, update_repo};
 use reqwest::Method;
 use serde_json::json;
 use std::path::Path;
@@ -46,7 +47,7 @@ async fn an_unsigned_update_of_a_signed_online_package_is_never_served() {
     let held = upload(&server, &ana, &bare).await;
     assert_eq!(held["state"], "pending_review", "{held}");
     let repo = server.dir.path().join("data/repos/main");
-    let refused = reiwand_format::add(&repo, &bare, None, later(1));
+    let refused = reiwand_store::add(&repo, &bare, None, later(1));
     assert!(matches!(&refused, Err(e) if e.to_string().contains("differs from the author")), "{refused:?}");
     server.json(Method::POST, "/api/v1/admin/repo/publish", &admin, None).await;
     let (kept, first) = tokio::task::spawn_blocking(move || {

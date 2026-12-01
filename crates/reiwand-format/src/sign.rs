@@ -110,3 +110,11 @@ pub fn verify_package<R: Read + Seek>(package: &mut Package<R>, keys: &[(&str, &
     let verified = threshold(&package.read_file(MANIFEST)?, &sig, &comment, keys, 1)?;
     Ok(verified.into_iter().next().unwrap_or_default())
 }
+
+pub fn key_text(key: &str) -> Result<String> {
+    Ok(if Path::new(key).is_file() { std::fs::read_to_string(key)? } else { key.into() })
+}
+
+pub fn rotation_text(author: &str, from: &str, to: &str) -> String {
+    format!("wpak-author-rotate {author} {from} {to}")
+}

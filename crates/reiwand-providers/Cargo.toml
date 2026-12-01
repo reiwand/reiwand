@@ -19,6 +19,7 @@ thiserror.workspace = true
 tokio = { workspace = true, features = ["fs", "io-util"] }
 reiwand-core = { workspace = true, features = ["http"] }
 reiwand-format.workspace = true
+reiwand-store.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

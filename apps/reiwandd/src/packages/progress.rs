@@ -1,4 +1,4 @@
-use reiwand_format::Fetch;
+use reiwand_store::Fetch;
 use std::io::{self, Write};
 
 pub struct Dry;

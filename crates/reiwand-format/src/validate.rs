@@ -24,7 +24,7 @@ const COMMON: &[&str] = &["txt"];
 const DATA: &[&str] = &["json"];
 const THUMBNAILS: &[&str] = &["png", "jpg", "jpeg", "webp"];
 const ANIMATED: &[&str] = &["gif", "webp"];
-pub(crate) const MAX_ANIMATED: u64 = 8 << 20;
+pub const MAX_ANIMATED: u64 = 8 << 20;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Limits {
@@ -126,11 +126,11 @@ pub fn validate(manifest: &Manifest, files: &[FileEntry], limits: &Limits) -> Re
     })
 }
 
-pub(crate) fn within(what: &'static str, actual: u64, limit: u64) -> Result<()> {
+pub fn within(what: &'static str, actual: u64, limit: u64) -> Result<()> {
     ensure(actual <= limit, || Error::Limit { what, actual, limit })
 }
 
-pub(crate) fn extension(path: &str) -> Option<String> {
+pub fn extension(path: &str) -> Option<String> {
     Path::new(path).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase)
 }
 

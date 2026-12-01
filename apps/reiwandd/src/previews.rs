@@ -22,7 +22,7 @@ static NEXT: AtomicU64 = AtomicU64::new(0);
 pub const PREVIEW: &str = "preview-";
 pub const ANIMATED: &str = "animated:";
 
-type Offer = (String, String, String, Option<reiwand_format::Preview>);
+type Offer = (String, String, String, Option<reiwand_store::Preview>);
 
 fn text(path: PathBuf) -> String {
     path.to_string_lossy().into_owned()
@@ -55,7 +55,7 @@ impl Daemon {
     fn offer_of(&self, spec: &str, animated: bool) -> Result<Offer> {
         let (repo, id, version) = parse_spec(spec)?;
         let repo = repo.map(|r| self.repo_id(r)).transpose()?;
-        let offers = reiwand_format::browse_with(&self.store.data, id, true)?.into_iter();
+        let offers = reiwand_store::browse_with(&self.store.data, id, true)?.into_iter();
         let offers: Vec<_> =
             offers.filter(|o| o.id == id && repo.as_ref().is_none_or(|r| *r == o.repo_id)).collect();
         let [offer] = offers.as_slice() else {
@@ -64,7 +64,7 @@ impl Daemon {
         let version = version.map_or_else(|| offer.release.version.clone(), String::from);
         let release = match version == offer.release.version {
             true => offer.release.clone(),
-            false => reiwand_format::release(&self.store.data, &offer.repo_id, id, &version)?,
+            false => reiwand_store::release(&self.store.data, &offer.repo_id, id, &version)?,
         };
         let preview = if animated { release.animated } else { release.preview };
         Ok((offer.repo_id.clone(), id.to_owned(), version, preview))
@@ -167,7 +167,7 @@ impl Daemon {
         let fetch =
             crate::repos::pinned(self, HttpFetch::new(Arc::default()).ok()?.within(&self.bases(&repo_id)))
                 .ok()?;
-        let found = reiwand_format::preview(&self.store.data, &fetch, &repo_id, &id, &version, &download);
+        let found = reiwand_store::preview(&self.store.data, &fetch, &repo_id, &id, &version, &download);
         if !found.inspect_err(|_| tracing::debug!("cannot download a preview")).ok()? {
             return None;
         }

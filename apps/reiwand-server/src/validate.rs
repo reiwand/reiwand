@@ -84,7 +84,7 @@ pub fn check(wpak: &Path, keys: &[String], require_signature: bool, thumb: &Path
         content: rating.map(|r| if r == Rating::General { "general" } else { "mature" }.into()),
         photosensitive: m.photosensitive,
         facets,
-        asks: reiwand_format::asks(&package.manifest).into_iter().collect(),
+        asks: reiwand_store::asks(&package.manifest).into_iter().collect(),
     })
 }
 

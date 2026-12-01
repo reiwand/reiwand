@@ -2,8 +2,9 @@ use super::*;
 use crate::error::Error;
 use crate::repos::newer;
 use reiwand_core::dbus::error::{EXISTS, NOT_FOUND, STALE};
-use reiwand_format::{Keypair, Limits, Settings, Signer, add, build, init, keygen, publish, sign_root};
+use reiwand_format::{Keypair, Limits, Signer, build, keygen};
 use reiwand_providers::HttpFetch;
+use reiwand_store::{Settings, add, init, publish, sign_root};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -81,9 +82,9 @@ async fn repositories_install_over_http_with_progress() {
     let dest = tmp.path().join("preview");
     tokio::task::spawn_blocking(move || {
         let fetch = HttpFetch::new(Arc::default()).unwrap();
-        let info = reiwand_format::add_repo(&data, &fetch, &url, now()).unwrap();
+        let info = reiwand_store::add_repo(&data, &fetch, &url, now()).unwrap();
         assert_eq!((info.packages, info.hosts.len()), (1, 1));
-        assert_eq!(name(reiwand_format::add_repo(&data, &fetch, &url, now()).unwrap_err()), EXISTS);
+        assert_eq!(name(reiwand_store::add_repo(&data, &fetch, &url, now()).unwrap_err()), EXISTS);
         let needs = |version: &str| reiwand_format::Dependency {
             id: "org.example.dawn".into(),
             version: version.into(),
@@ -95,20 +96,20 @@ async fn repositories_install_over_http_with_progress() {
             "the newest release that matches"
         );
         assert!(crate::variants::matching(&data, &info.repo_id, &needs("^2")).is_err());
-        let dry = reiwand_format::install(&data, &Dry, "org.example.dawn", now(), false, false);
+        let dry = reiwand_store::install(&data, &Dry, "org.example.dawn", now(), false, false);
         assert!(matches!(dry, Err(reiwand_format::Error::Io(e)) if e.kind() == io::ErrorKind::WouldBlock));
-        let missing = reiwand_format::install(&data, &Dry, "org.example.dusk", now(), false, false);
+        let missing = reiwand_store::install(&data, &Dry, "org.example.dusk", now(), false, false);
         assert_eq!(name(missing.unwrap_err()), NOT_FOUND);
         let seen = AtomicU64::new(0);
         let progress = Progress(fetch, |done| seen.store(done, Ordering::Relaxed));
         let spec = format!("{}/org.example.dawn@1.0.0", info.repo_id);
-        let record = reiwand_format::install(&data, &progress, &spec, now(), false, false).unwrap();
+        let record = reiwand_store::install(&data, &progress, &spec, now(), false, false).unwrap();
         assert_eq!((seen.load(Ordering::Relaxed), record.version.as_str()), (record.size, "1.0.0"));
-        reiwand_format::install(&data, &progress, "org.example.dawn", now(), false, false).unwrap();
-        let older = reiwand_format::install(&data, &Dry, &spec, now(), false, false).unwrap_err();
+        reiwand_store::install(&data, &progress, "org.example.dawn", now(), false, false).unwrap();
+        let older = reiwand_store::install(&data, &Dry, &spec, now(), false, false).unwrap_err();
         assert!(Error::from(older).to_string().contains("confirm the downgrade"));
         assert!(
-            reiwand_format::preview(&data, &progress.0, &info.repo_id, "org.example.dawn", "1.1.0", &dest)
+            reiwand_store::preview(&data, &progress.0, &info.repo_id, "org.example.dawn", "1.1.0", &dest)
                 .unwrap()
         );
         assert!(image::ImageReader::open(&dest).unwrap().with_guessed_format().unwrap().decode().is_ok());

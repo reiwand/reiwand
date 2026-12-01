@@ -38,7 +38,7 @@ pub(crate) fn keep_back(
     old: &Path,
     new: &Path,
 ) -> Result<Option<Vec<String>>, Error> {
-    let asks = |path: &Path| reiwand_format::peek(path).map(|m| (reiwand_format::asks(&m), m.version));
+    let asks = |path: &Path| reiwand_format::peek(path).map(|m| (reiwand_store::asks(&m), m.version));
     let before = asks(old).map(|(asks, _)| asks).unwrap_or_default();
     let (after, version) = asks(new)?;
     let added: Vec<String> = after.difference(&before).cloned().collect();
@@ -51,7 +51,7 @@ pub(crate) fn keep_back(
     }
     library::with(|lib| Ok(lib.remove_items(&[fresh])?))?;
     drop(fs::remove_file(new));
-    drop(reiwand_format::remove(&repos::dir()?, id, Some(&version)));
+    drop(reiwand_store::remove(&repos::dir()?, id, Some(&version)));
     let mut installed = repos::installed();
     installed.remove(fresh);
     store::write(&repos::dir()?.join(repos::ITEMS), &serde_json::to_vec(&installed)?)?;

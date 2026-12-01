@@ -6,7 +6,7 @@ use reiwand_providers::HttpFetch;
 use serde_json::{Value, json};
 
 fn link_of(repo: &str) -> Link {
-    let known = reiwand_format::repos(&repos::dir().unwrap_or_default(), now()).unwrap_or_default();
+    let known = reiwand_store::repos(&repos::dir().unwrap_or_default(), now()).unwrap_or_default();
     let found = known.iter().find(|r| clean(&r.url) == clean(repo) || r.repo_id == repo);
     Link {
         url: found.map_or_else(|| clean(repo), |r| clean(&r.url)),
@@ -25,7 +25,7 @@ pub(crate) fn with_tokens(mut fetch: HttpFetch) -> Result<HttpFetch, Error> {
         return Ok(fetch);
     }
     let tokens = book::tokens();
-    let known = reiwand_format::repos(&repos::dir()?, now()).unwrap_or_default();
+    let known = reiwand_store::repos(&repos::dir()?, now()).unwrap_or_default();
     for rec in recs {
         let Some(token) = tokens.get(&rec.id) else { continue };
         for link in &rec.links {
@@ -101,7 +101,7 @@ pub(crate) fn remove(account: &str) -> Result<Value, Error> {
 }
 
 pub(crate) fn resolve() {
-    let known = reiwand_format::repos(&repos::dir().unwrap_or_default(), now()).unwrap_or_default();
+    let known = reiwand_store::repos(&repos::dir().unwrap_or_default(), now()).unwrap_or_default();
     let open = book::file().accounts.iter().flat_map(|r| &r.links).any(|l| l.repo_id.is_none());
     if !open {
         return;

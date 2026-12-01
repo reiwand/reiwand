@@ -10,7 +10,7 @@ impl Daemon {
             return Ok(Link { url: clean(repo), repo_id: None });
         }
         let id = self.repo_id(repo)?;
-        let known = reiwand_format::repos(&self.store.data, now())?;
+        let known = reiwand_store::repos(&self.store.data, now())?;
         let url = known.iter().find(|r| r.repo_id == id).map(|r| clean(&r.url)).unwrap_or_default();
         Ok(Link { url, repo_id: Some(id) })
     }
@@ -102,7 +102,7 @@ impl Daemon {
         if !self.account_list().iter().flat_map(|r| &r.links).any(|l| l.repo_id.is_none()) {
             return;
         }
-        let known = reiwand_format::repos(&self.store.data, now()).unwrap_or_default();
+        let known = reiwand_store::repos(&self.store.data, now()).unwrap_or_default();
         let done = self.edit_accounts(|file| {
             for link in file.accounts.iter_mut().flat_map(|r| r.links.iter_mut()) {
                 let wanted = clean(&link.url);

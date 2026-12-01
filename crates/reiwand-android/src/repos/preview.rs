@@ -38,17 +38,17 @@ pub(crate) fn evict(folder: &Path, limit: u64) {
 
 pub(crate) fn thumb(spec: &str) -> Result<Value, Error> {
     let [repo_id, id, version] = spec.splitn(3, '/').collect::<Vec<_>>()[..] else { return Ok(Value::Null) };
-    let release = reiwand_format::release(&dir()?, repo_id, id, version)?;
-    let mature = release.content.as_ref().is_some_and(reiwand_format::Rated::mature);
+    let release = reiwand_store::release(&dir()?, repo_id, id, version)?;
+    let mature = release.content.as_ref().is_some_and(reiwand_store::Rated::mature);
     let Some(preview) = release.preview.filter(|_| !mature || settings::config().library.show_mature) else {
         return Ok(Value::Null);
     };
     let kept = folder()?.join(format!("{}.{}", preview.sha256, preview.ext));
     if !kept.is_file() {
-        let hosts = reiwand_format::repos(&dir()?, now())?.into_iter().find(|r| r.repo_id == repo_id);
+        let hosts = reiwand_store::repos(&dir()?, now())?.into_iter().find(|r| r.repo_id == repo_id);
         let fetch = fetch()?.within(&hosts.map(|r| r.hosts).unwrap_or_default());
         let part = kept.with_extension("part");
-        let found = reiwand_format::preview(&dir()?, &fetch, repo_id, id, version, &part)?;
+        let found = reiwand_store::preview(&dir()?, &fetch, repo_id, id, version, &part)?;
         if !found {
             return Ok(Value::Null);
         }
@@ -59,7 +59,7 @@ pub(crate) fn thumb(spec: &str) -> Result<Value, Error> {
 }
 
 pub(crate) fn forget(repo_id: &str) {
-    let shas = reiwand_format::previews(&dir().unwrap_or_default(), repo_id).unwrap_or_default();
+    let shas = reiwand_store::previews(&dir().unwrap_or_default(), repo_id).unwrap_or_default();
     let Ok(folder) = folder() else { return };
     let named = fs::read_dir(folder).into_iter().flatten().flatten();
     for entry in

@@ -71,13 +71,13 @@ pub(super) fn chosen_files_and_folders() {
 
 #[test]
 fn mature_packages_in_repositories_are_labelled_and_hidden_when_asked() {
-    let rated = |id: &str, rating: Option<&str>| reiwand_format::Item {
+    let rated = |id: &str, rating: Option<&str>| reiwand_store::Item {
         repo_id: "r".into(),
         repo_name: "Studio".into(),
         id: id.into(),
         author: None,
-        release: reiwand_format::Release {
-            content: rating.map(|r| reiwand_format::Rated { rating: r.into(), descriptors: Vec::new() }),
+        release: reiwand_store::Release {
+            content: rating.map(|r| reiwand_store::Rated { rating: r.into(), descriptors: Vec::new() }),
             ..Default::default()
         },
         versions: Vec::new(),

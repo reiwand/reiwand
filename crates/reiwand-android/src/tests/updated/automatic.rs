@@ -1,7 +1,8 @@
 use super::repository::{account, operate, serve, uid_of};
 use crate::tests::FIXTURES;
 use crate::{library, repos, settings, store};
-use reiwand_format::{Limits, Settings, Signer, build, init, keygen, sign_root};
+use reiwand_format::{Limits, Signer, build, keygen};
+use reiwand_store::{Settings, init, sign_root};
 use serde_json::{Value, json};
 use std::fs;
 use std::path::{Path, PathBuf};

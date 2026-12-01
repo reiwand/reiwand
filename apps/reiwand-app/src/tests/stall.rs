@@ -1,9 +1,8 @@
 use crate::stall::queued;
 use crate::stallwork::{added, changed, chartered, published, rooted};
-use reiwand_format::stall::{featured, key_revoked, listed, opened, revoked, unrevoked};
-use reiwand_format::{
-    Kind, Limits, Manifest, Settings, Signer, Text, build, fingerprint, init, keygen, sign_root,
-};
+use reiwand_format::{Kind, Limits, Manifest, Signer, Text, build, fingerprint, keygen};
+use reiwand_store::stall::{featured, key_revoked, listed, opened, revoked, unrevoked};
+use reiwand_store::{Settings, init, sign_root};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc;

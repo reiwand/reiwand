@@ -8,13 +8,13 @@ mod plugged;
 mod provided;
 mod repository;
 
-fn offered(repo: &str, id: &str, versions: &[&str]) -> reiwand_format::Item {
-    reiwand_format::Item {
+fn offered(repo: &str, id: &str, versions: &[&str]) -> reiwand_store::Item {
+    reiwand_store::Item {
         repo_id: repo.into(),
         repo_name: "Studio".into(),
         id: id.into(),
         author: None,
-        release: reiwand_format::Release {
+        release: reiwand_store::Release {
             version: versions.last().copied().unwrap_or_default().into(),
             ..Default::default()
         },

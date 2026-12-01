@@ -1,6 +1,6 @@
 use crate::{Error, net, said};
 use reiwand_account::origin;
-use reiwand_format::Fetch;
+use reiwand_store::Fetch;
 use serde_json::{Value, json};
 
 pub(crate) fn https(url: &str) -> Result<(), Error> {

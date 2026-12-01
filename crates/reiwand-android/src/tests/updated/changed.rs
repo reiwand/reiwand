@@ -1,7 +1,8 @@
 use super::repository::{operate, serve, uid_of, wpak};
 use crate::tests::ask;
 use crate::{repos, store};
-use reiwand_format::{Settings, Signer, init, keygen, sign_root};
+use reiwand_format::{Signer, keygen};
+use reiwand_store::{Settings, init, sign_root};
 use serde_json::json;
 use std::fs;
 use std::path::Path;

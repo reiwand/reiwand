@@ -201,14 +201,28 @@
 
 - `pub(crate) type Ends = (Vec<u8>, Vec<u8>, u64);`: The head and tail of a sound file and the size of the tag in front of its sound.
 
+### `crates/reiwand-format/src/place.rs`
+
+- `pub fn place(dest: &Path, private: bool, fill: impl FnOnce(&mut File) -> Result<()>) -> Result<()> {`: A file written beside its place and renamed over it whole. Here and not in reiwand-store because the author's source folder writes its manifest this way too.
+
 ### `crates/reiwand-format/src/source.rs`
 
 - `let invalid = |e: reiwand_scene::SceneError| Error::Invalid {`: The message of the scene starts with "invalid scene" itself: the reason is what follows.
-- `crate::store::place(&source.join(MANIFEST), false, |file| Ok(file.writ`: The author's manifest stays whole, old or new, if the write is stopped midway.
+- `crate::place::place(&source.join(MANIFEST), false, |file| Ok(file.writ`: The author's manifest stays whole, old or new, if the write is stopped midway.
 
 ### `crates/reiwand-format/tests/fields/texts.rs`
 
 - `let docs = include_str!("../../../../docs/specs/package/features.md");`: The table of features is a page of its own since the package reference was split into pages.
+
+## crates / reiwand-store
+
+### `crates/reiwand-store/src/lib.rs`
+
+- Module: The repository side of the package format, split out of reiwand-format so a change to the store rebuilds only the programs that use it (reiwandd, reiwand-ctl, the app, the server, the phone library, reiwand-providers), not the editor nor the library. It uses one error type with reiwand-format, `reiwand_format::Error`.
+
+### `crates/reiwand-store/tests/signed.rs`
+
+- `#[path = "../../reiwand-format/tests/common/mod.rs"]`: The helpers that build packages for the format tests, shared rather than copied.
 
 ## crates / reiwand-ktx2
 

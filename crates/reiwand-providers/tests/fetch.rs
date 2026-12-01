@@ -1,5 +1,5 @@
-use reiwand_format::Fetch;
 use reiwand_providers::HttpFetch;
+use reiwand_store::Fetch;
 use std::fs;
 use std::io::{self, Read, Write};
 use std::net::TcpListener;

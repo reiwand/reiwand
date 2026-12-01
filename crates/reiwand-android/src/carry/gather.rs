@@ -16,8 +16,8 @@ pub(super) struct Gathered {
 }
 
 fn repositories() -> Result<Vec<Repository>, Error> {
-    let known = reiwand_format::repos(&repos::dir()?, now())?;
-    let mine = |r: &reiwand_format::RepoInfo| r.broken.is_none() && !repos::bundled::is_bundled(&r.repo_id);
+    let known = reiwand_store::repos(&repos::dir()?, now())?;
+    let mine = |r: &reiwand_store::RepoInfo| r.broken.is_none() && !repos::bundled::is_bundled(&r.repo_id);
     let found = known.into_iter().filter(mine);
     Ok(found
         .map(|r| Repository {

@@ -1,7 +1,7 @@
 use crate::{Error, said, settings};
 use reiwand_account::Api;
-use reiwand_format::Fetch;
 use reiwand_providers::HttpFetch;
+use reiwand_store::Fetch;
 use std::io::{self, Write};
 use std::sync::Arc;
 

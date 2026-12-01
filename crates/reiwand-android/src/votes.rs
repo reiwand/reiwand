@@ -2,7 +2,8 @@ use crate::account::using::{needed, token_for};
 use crate::library::now;
 use crate::{Error, said, settings};
 use reiwand_account::{Api, origin};
-use reiwand_format::{RepoInfo, server_repo_name, vote_queries, voted};
+use reiwand_format::{server_repo_name, vote_queries, voted};
+use reiwand_store::RepoInfo;
 use serde_json::{Map, Value, json};
 
 fn runtime() -> Result<tokio::runtime::Runtime, Error> {
@@ -11,7 +12,7 @@ fn runtime() -> Result<tokio::runtime::Runtime, Error> {
 
 fn voting() -> Vec<(RepoInfo, String, String)> {
     let known =
-        crate::repos::dir().ok().and_then(|d| reiwand_format::repos(&d, now()).ok()).unwrap_or_default();
+        crate::repos::dir().ok().and_then(|d| reiwand_store::repos(&d, now()).ok()).unwrap_or_default();
     let named = known.into_iter().filter_map(|r| {
         let name = server_repo_name(&r.url)?.to_owned();
         let site = origin(&r.url)?;

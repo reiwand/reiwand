@@ -36,7 +36,7 @@ fn providers(map: &BTreeMap<String, toml::Value>) -> Vec<Provider> {
 
 impl Daemon {
     pub fn carry_state(&self) -> Result<Gathered> {
-        let repos = reiwand_format::repos(&self.store.data, now())?;
+        let repos = reiwand_store::repos(&self.store.data, now())?;
         let pins = self.repo_pins();
         let repositories = repos
             .into_iter()

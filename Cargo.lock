@@ -4457,6 +4457,7 @@ dependencies = [
  "reiwand-scene",
  "reiwand-schedule",
  "reiwand-script",
+ "reiwand-store",
  "reqwest",
  "rquickjs",
  "rquickjs-sys",
@@ -4500,6 +4501,7 @@ dependencies = [
  "reiwand-qr",
  "reiwand-render",
  "reiwand-scene",
+ "reiwand-store",
  "serde",
  "serde_json",
  "tempfile",
@@ -4601,6 +4603,7 @@ dependencies = [
  "reiwand-qr",
  "reiwand-render",
  "reiwand-scene",
+ "reiwand-store",
  "reiwand-video",
  "reiwand-web",
  "reqwest",
@@ -4791,6 +4794,7 @@ dependencies = [
  "percent-encoding",
  "reiwand-core",
  "reiwand-format",
+ "reiwand-store",
  "reqwest",
  "roxmltree 0.21.1",
  "serde",
@@ -4916,6 +4920,7 @@ dependencies = [
  "reiwand-format",
  "reiwand-palette",
  "reiwand-scene",
+ "reiwand-store",
  "reqwest",
  "rusqlite",
  "rustix",
@@ -4930,6 +4935,24 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "x509-parser",
+]
+
+[[package]]
+name = "reiwand-store"
+version = "1.0.0"
+dependencies = [
+ "base64 0.23.1",
+ "chrono",
+ "image",
+ "reiwand-core",
+ "reiwand-fill",
+ "reiwand-format",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "tempfile",
+ "zip",
 ]
 
 [[package]]
@@ -5063,6 +5086,7 @@ dependencies = [
  "reiwand-scene",
  "reiwand-schedule",
  "reiwand-script",
+ "reiwand-store",
  "reiwand-video",
  "reiwand-wayland",
  "reiwand-web",

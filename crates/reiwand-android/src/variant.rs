@@ -143,7 +143,7 @@ pub(crate) fn needing(path: &Path, depth: u32, fetch: &mut Fetch) -> Needs {
 
 pub(crate) fn matching(repo: Option<&str>, dependency: &Dependency) -> Result<String, Error> {
     let wanted = wanted(dependency)?;
-    let offers = reiwand_format::browse_with(&repos::dir()?, &dependency.id, true)?;
+    let offers = reiwand_store::browse_with(&repos::dir()?, &dependency.id, true)?;
     let best = offers
         .into_iter()
         .filter(|o| o.id == dependency.id && repo.is_none_or(|r| o.repo_id == r))

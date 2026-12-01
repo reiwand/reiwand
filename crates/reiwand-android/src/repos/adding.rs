@@ -24,7 +24,7 @@ pub(super) fn add(url: &str, trust: Option<&str>) -> Result<Value, Error> {
     let extra = site.as_deref().zip(trust.as_deref());
     std::fs::create_dir_all(super::dir()?)?;
     let fetch = net::fetch_with(extra)?;
-    match reiwand_format::add_repo(&super::dir()?, &fetch, url, now()) {
+    match reiwand_store::add_repo(&super::dir()?, &fetch, url, now()) {
         Ok(info) => {
             if let Some((site, print)) = extra {
                 pins::pin(site, print)?;

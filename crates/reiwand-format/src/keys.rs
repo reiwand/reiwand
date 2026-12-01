@@ -64,3 +64,8 @@ pub fn sign_source(dir: impl AsRef<Path>, signer: &Signer) -> Result<String> {
     fs::write(dir.join(SIGNATURE), signer.sign_noted(&json, &comment, &manifest_note(&json))?)?;
     Ok(signer.fingerprint.clone())
 }
+
+pub fn sign_rotation(signer: &crate::Signer, author: &str, to_key: &str) -> Result<String> {
+    let text = crate::rotation_text(author, &signer.fingerprint, &fingerprint(to_key)?);
+    signer.sign(text.as_bytes(), &text)
+}

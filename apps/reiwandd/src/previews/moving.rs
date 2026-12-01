@@ -25,7 +25,7 @@ impl Daemon {
         let fetch =
             crate::repos::pinned(self, HttpFetch::new(Arc::default()).ok()?.within(&self.bases(&repo_id)))
                 .ok()?;
-        let got = reiwand_format::animated(&self.store.data, &fetch, &repo_id, &id, &version, &download);
+        let got = reiwand_store::animated(&self.store.data, &fetch, &repo_id, &id, &version, &download);
         let check =
             |data: Vec<u8>| reiwand_format::media::preview(true, &format!("p.{}", found.ext), &data).is_ok();
         let fine = got.unwrap_or(false) && std::fs::read(&download).is_ok_and(check);

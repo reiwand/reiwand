@@ -1,6 +1,7 @@
 use crate::config::Config;
 use anyhow::Context;
-use reiwand_format::{Added, Entry, Published, Reason, Signer, fingerprint, settings};
+use reiwand_format::{Signer, fingerprint};
+use reiwand_store::{Added, Entry, Published, Reason, settings};
 use serde_json::{Value, json};
 use std::collections::HashSet;
 use std::fs::{self, DirBuilder, OpenOptions};
@@ -63,14 +64,14 @@ impl Repo {
 
     pub fn add(&self, wpak: &Path, now: i64, shown: listed::Shown) -> reiwand_format::Result<Added> {
         let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
-        let added = reiwand_format::add(&self.dir, wpak, None, now / 1000)?;
+        let added = reiwand_store::add(&self.dir, wpak, None, now / 1000)?;
         shown.mark(&self.dir, &added.id, &added.release.version)?;
         Ok(added)
     }
 
     pub fn revoke(&self, id: &str, version: &str, reason: Reason, note: &str) -> reiwand_format::Result<()> {
         let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
-        reiwand_format::revoke(&self.dir, id, Some(version), reason, note)?;
+        reiwand_store::revoke(&self.dir, id, Some(version), reason, note)?;
         let catalog: Value = serde_json::from_slice(&fs::read(self.dir.join("catalog.json"))?)?;
         let list = |v: &Value, key: &str| v[key].as_array().cloned().unwrap_or_default();
         let revoked = list(&catalog, "revoked");
@@ -94,7 +95,7 @@ impl Repo {
 
     pub fn hide(&self, id: &str, hidden: bool) -> reiwand_format::Result<()> {
         let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
-        reiwand_format::hide(&self.dir, id, hidden)
+        reiwand_store::hide(&self.dir, id, hidden)
     }
 
     pub fn restore(
@@ -107,18 +108,18 @@ impl Repo {
     ) -> anyhow::Result<()> {
         let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
         let dest = self.dir.join("packages").join(id).join(format!("{version}.wpak"));
-        reiwand_format::add(&self.dir, held, None, now / 1000)?;
+        reiwand_store::add(&self.dir, held, None, now / 1000)?;
         shown.mark(&self.dir, id, version)?;
         DirBuilder::new().recursive(true).mode(0o700).create(dest.parent().context("bad path")?)?;
         fs::copy(held, &dest)?;
-        Ok(reiwand_format::unrevoke(&self.dir, id, version)?)
+        Ok(reiwand_store::unrevoke(&self.dir, id, version)?)
     }
 
     pub fn publish(&self, days: u32, now: i64) -> anyhow::Result<Published> {
         let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
         let signer = Signer::new(&fs::read_to_string(&self.key)?, None)?;
         let days = days.min(settings(&self.dir)?.entry_max_days);
-        Ok(reiwand_format::publish(&self.dir, &signer, days, now / 1000)?)
+        Ok(reiwand_store::publish(&self.dir, &signer, days, now / 1000)?)
     }
 
     pub fn authors(&self) -> Option<(Vec<String>, bool, bool)> {
@@ -133,21 +134,21 @@ impl Repo {
 
     pub fn register(&self, user: i64, key: &str) -> reiwand_format::Result<String> {
         let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
-        reiwand_format::register_author(&self.dir, &author(user), key)
+        reiwand_store::register_author(&self.dir, &author(user), key)
     }
 
     pub fn rotate(&self, user: i64, from: &str, key: &str, sig: &str) -> reiwand_format::Result<String> {
         let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
-        reiwand_format::rotate_author(&self.dir, &author(user), from, key, sig)
+        reiwand_store::rotate_author(&self.dir, &author(user), from, key, sig)
     }
 
     pub fn drop_key(&self, user: i64, fp: &str) -> reiwand_format::Result<()> {
         let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
-        reiwand_format::drop_author_key(&self.dir, &author(user), fp)
+        reiwand_store::drop_author_key(&self.dir, &author(user), fp)
     }
 
     pub fn info(&self, cfg: &Config) -> Option<Value> {
-        let root = reiwand_format::status(&self.dir).ok()?;
+        let root = reiwand_store::status(&self.dir).ok()?;
         let latest =
             fs::read_to_string(self.dir.join("entry/latest")).ok().and_then(|t| t.trim().parse::<u64>().ok());
         let entry = latest.and_then(|n| fs::read(self.dir.join(format!("entry/{n}.json"))).ok());

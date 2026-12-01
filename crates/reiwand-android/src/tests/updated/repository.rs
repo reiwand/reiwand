@@ -1,6 +1,7 @@
 use crate::tests::{FIXTURES, ask};
 use crate::{library, repos, store, variant};
-use reiwand_format::{Limits, Settings, Signer, build, init, keygen, sign_root};
+use reiwand_format::{Limits, Signer, build, keygen};
+use reiwand_store::{Settings, init, sign_root};
 use serde_json::{Value, json};
 use std::fs;
 use std::io::{Read, Write};
@@ -69,12 +70,12 @@ pub(super) fn operate(repo: &Path, op: Value) -> Value {
     match op["op"].as_str() {
         Some("add") => {
             let files: Vec<PathBuf> = serde_json::from_value(op["files"].clone()).unwrap();
-            reiwand_format::stall::added(repo, &files, false, now).unwrap()
+            reiwand_store::stall::added(repo, &files, false, now).unwrap()
         }
         _ => {
             let key = zeroize::Zeroizing::new(op["key"].as_str().unwrap().to_owned());
             let signer = Signer::new(&key, op["password"].as_str().map(str::to_owned)).unwrap();
-            reiwand_format::stall::published(repo, &signer, op["days"].as_u64().unwrap() as u32, now).unwrap()
+            reiwand_store::stall::published(repo, &signer, op["days"].as_u64().unwrap() as u32, now).unwrap()
         }
     }
 }
@@ -148,7 +149,7 @@ pub(super) fn dependencies_and_updates_follow_a_repository() {
     assert_eq!(item.package.map(|p| p.version), Some("1.1.0".to_owned()));
     assert_ne!(item.path, before, "the item points at the new file");
     assert!(!before.exists(), "the old file went away");
-    let records = reiwand_format::installed(&repos::dir().unwrap()).unwrap();
+    let records = reiwand_store::installed(&repos::dir().unwrap()).unwrap();
     let base: Vec<&str> =
         records.iter().filter(|i| i.id == "org.example.base").map(|i| i.version.as_str()).collect();
     assert_eq!(base, ["1.1.0"], "only the new version stays installed");

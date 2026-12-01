@@ -3,7 +3,7 @@ use crate::daemon::Daemon;
 use crate::error::{Result, failed};
 use crate::repos::newer;
 use reiwand_core::model::JobKind;
-use reiwand_format::{Installed, asks};
+use reiwand_store::{Installed, asks};
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
@@ -47,7 +47,7 @@ impl Daemon {
         if postponed(auto_update, on_battery) || self.library_ready().is_err() {
             return;
         }
-        let (Ok(list), Ok(latest)) = (reiwand_format::installed(&self.store.data), self.latest()) else {
+        let (Ok(list), Ok(latest)) = (reiwand_store::installed(&self.store.data), self.latest()) else {
             return;
         };
         let announced = self.announced_asks();
@@ -77,7 +77,7 @@ impl Daemon {
     }
 
     fn announced_asks(&self) -> Announced {
-        let items = reiwand_format::browse(&self.store.data, "").unwrap_or_default();
+        let items = reiwand_store::browse(&self.store.data, "").unwrap_or_default();
         items.into_iter().map(|i| ((i.repo_id, i.id), i.release.asks)).collect()
     }
 
@@ -95,7 +95,7 @@ impl Daemon {
     }
 
     pub fn replace_older(&self, record: &Installed) -> Result<()> {
-        let all = reiwand_format::installed(&self.store.data)?;
+        let all = reiwand_store::installed(&self.store.data)?;
         let shared = |v: &str| all.iter().filter(|i| i.id == record.id && i.version == v).count() > 1;
         let older: Vec<&Installed> = all
             .iter()
@@ -106,7 +106,7 @@ impl Daemon {
             .collect();
         for old in older {
             self.repoint(&old.path, &record.path)?;
-            reiwand_format::remove(&self.store.data, &old.id, Some(&old.version))?;
+            reiwand_store::remove(&self.store.data, &old.id, Some(&old.version))?;
         }
         Ok(())
     }
@@ -130,7 +130,7 @@ impl Daemon {
     }
 
     pub fn keep_back(&self, record: &Installed) -> Result<()> {
-        let all = reiwand_format::installed(&self.store.data)?;
+        let all = reiwand_store::installed(&self.store.data)?;
         let others = all.iter().filter(|i| i.id == record.id && i.version != record.version);
         let old = others.max_by_key(|i| semver::Version::parse(&i.version).ok());
         let before =
@@ -142,7 +142,7 @@ impl Daemon {
             lock(&self.remote.held).remove(&key);
             return Ok(());
         }
-        reiwand_format::remove(&self.store.data, &record.id, Some(&record.version))?;
+        reiwand_store::remove(&self.store.data, &record.id, Some(&record.version))?;
         lock(&self.remote.held).insert(key, (record.version.clone(), new.clone()));
         self.changes.changed("repos", Vec::new());
         Err(failed(format!(

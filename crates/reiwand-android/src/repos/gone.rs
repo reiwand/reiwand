@@ -4,7 +4,7 @@ use serde_json::{Value, json};
 use std::path::Path;
 
 fn unregister(data: &Path, repo_id: &str, id: &str) -> Result<(), Error> {
-    match reiwand_format::remove_from(data, repo_id, id) {
+    match reiwand_store::remove_from(data, repo_id, id) {
         Ok(_) | Err(reiwand_format::Error::NotFound(_)) => Ok(()),
         Err(e) => Err(e.into()),
     }
@@ -25,7 +25,7 @@ pub(crate) fn forget(uids: &[String]) -> Result<(), Error> {
 pub(crate) fn uninstall(repo_id: &str, id: &str) -> Result<Value, Error> {
     let data = dir()?;
     let uid = installed().into_iter().find(|(_, (repo, name))| repo == repo_id && name == id).map(|(u, _)| u);
-    let recorded = reiwand_format::installed(&data)?.iter().any(|i| i.repo_id == repo_id && i.id == id);
+    let recorded = reiwand_store::installed(&data)?.iter().any(|i| i.repo_id == repo_id && i.id == id);
     if uid.is_none() && !recorded {
         return Err(reiwand_library::Error::NotFound("package", id.into()).into());
     }

@@ -5,7 +5,7 @@ use crate::items::reply;
 use crate::jobs::{Ctl, now};
 use reiwand_core::dbus::error::{CERTIFICATE_CHANGED, SIGNATURE_CHANGED};
 use reiwand_core::model::{JobKind, MODEL, RefreshOutput, Repo, RepoWarning, ReposReply, Update};
-use reiwand_format::{Anchor, RepoInfo};
+use reiwand_store::{Anchor, RepoInfo};
 use serde_json::Value;
 use settle::{Settled, settle, vanished};
 use std::sync::Arc;
@@ -74,12 +74,12 @@ impl Daemon {
     pub fn list_repos(&self) -> Result<String> {
         let serial = self.changes.serial();
         let repos =
-            reiwand_format::repos(&self.store.data, now())?.into_iter().map(|i| self.repo_model(i)).collect();
+            reiwand_store::repos(&self.store.data, now())?.into_iter().map(|i| self.repo_model(i)).collect();
         reply(ReposReply { model: MODEL, serial, repos })
     }
 
     pub fn bases(&self, repo_id: &str) -> Vec<String> {
-        let repos = reiwand_format::repos(&self.store.data, now()).unwrap_or_default();
+        let repos = reiwand_store::repos(&self.store.data, now()).unwrap_or_default();
         repos.into_iter().find(|r| r.repo_id == repo_id).map(|r| r.hosts).unwrap_or_default()
     }
 
@@ -88,7 +88,7 @@ impl Daemon {
         if !(8..=64).contains(&repo.len()) || !repo.chars().all(|c| c.is_ascii_hexdigit()) {
             return Err(invalid("give a repository id or at least its first 8 hex digits"));
         }
-        let ids = reiwand_format::repos(&self.store.data, now())?.into_iter().map(|r| r.repo_id);
+        let ids = reiwand_store::repos(&self.store.data, now())?.into_iter().map(|r| r.repo_id);
         match ids.filter(|id| id.starts_with(&repo)).collect::<Vec<_>>().as_slice() {
             [one] => Ok(one.clone()),
             [] => Err(not_found(format!("repository {repo} not found"))),
@@ -109,7 +109,7 @@ impl Daemon {
             let site = pins::origin(&url);
             let extra = site.as_deref().filter(|_| !trust.is_empty()).map(|s| (s, trust.as_str()));
             let fetch = fetcher_trusting(d, ctl, &[], extra)?;
-            let info = reiwand_format::add_repo(&d.store.data, &fetch, &url, now())
+            let info = reiwand_store::add_repo(&d.store.data, &fetch, &url, now())
                 .map_err(|e| d.explain_add(&url, &trust, e, ctl))?;
             if let (Some(site), false) = (&site, trust.is_empty()) {
                 d.pin_origin(site, &trust)?;
@@ -133,7 +133,7 @@ impl Daemon {
     }
 
     pub(crate) fn refresh(self: &Arc<Self>, target: &str, ctl: &Ctl) -> Result<Value> {
-        let known = reiwand_format::repos(&self.store.data, now())?;
+        let known = reiwand_store::repos(&self.store.data, now())?;
         let ids: Vec<String> = match target {
             "" => known.iter().map(|r| r.repo_id.clone()).collect(),
             id => vec![id.to_owned()],
@@ -144,14 +144,14 @@ impl Daemon {
             let bases = known.iter().find(|r| r.repo_id == id).map_or(&[][..], |r| &r.hosts);
             let updated = ctl.check().and_then(|()| {
                 let fetch = fetcher(self, ctl, bases)?;
-                reiwand_format::update_repo(&self.store.data, &fetch, &id, now())
+                reiwand_store::update_repo(&self.store.data, &fetch, &id, now())
                     .map_err(|e| self.explain_refresh(bases, e))
             });
             match settle(updated, || self.gone(&id)) {
                 Settled::Done(outcome) => {
                     lock(&self.remote.repo_errors).remove(&id);
                     let latest = self.latest().unwrap_or_default();
-                    let update = |u: reiwand_format::Update| Update {
+                    let update = |u: reiwand_store::Update| Update {
                         changes: latest
                             .get(&(id.clone(), u.id.clone()))
                             .map(|l| l.0.clone())

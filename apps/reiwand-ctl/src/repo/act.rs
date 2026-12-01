@@ -5,11 +5,11 @@ use crate::show::{either, lines, list};
 use crate::told::{fill, told, tr};
 use crate::usage;
 use anyhow::Result;
-use reiwand_format::{
+use reiwand_providers::HttpFetch;
+use reiwand_store::{
     Reason, RootStatus, Settings, add, init, publish, revoke, revoke_key, rotate_root, settings, sign_root,
     status, unrevoke, verify,
 };
-use reiwand_providers::HttpFetch;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -32,10 +32,10 @@ pub async fn run(command: Repo) -> Result<()> {
         }
         Repo::SignRoot { dir, key, json } => root(&sign_root(&dir, &signer(&key)?)?, json)?,
         Repo::Status { dir, json } => root(&status(&dir)?, json)?,
-        Repo::Feature { dir, id, note } => reiwand_format::feature(&dir, &id, note.as_deref(), true)?,
-        Repo::Unfeature { dir, id } => reiwand_format::feature(&dir, &id, None, false)?,
-        Repo::Unlist { dir, id, version } => reiwand_format::list(&dir, &id, version.as_deref(), false)?,
-        Repo::ListAgain { dir, id, version } => reiwand_format::list(&dir, &id, version.as_deref(), true)?,
+        Repo::Feature { dir, id, note } => reiwand_store::feature(&dir, &id, note.as_deref(), true)?,
+        Repo::Unfeature { dir, id } => reiwand_store::feature(&dir, &id, None, false)?,
+        Repo::Unlist { dir, id, version } => reiwand_store::list(&dir, &id, version.as_deref(), false)?,
+        Repo::ListAgain { dir, id, version } => reiwand_store::list(&dir, &id, version.as_deref(), true)?,
         Repo::Add { dir, files, author, unlisted, json } => {
             let remote = [&dir].into_iter().chain(&files).any(|p| p.to_string_lossy().contains("://"));
             if remote {
@@ -46,7 +46,7 @@ pub async fn run(command: Repo) -> Result<()> {
             for file in files {
                 let added = add(&dir, &file, author.as_deref(), now()?)?;
                 if unlisted {
-                    reiwand_format::list(&dir, &added.id, Some(&added.release.version), false)?;
+                    reiwand_store::list(&dir, &added.id, Some(&added.release.version), false)?;
                 }
                 let (release, author) = (&added.release, added.author.as_deref().unwrap_or("-"));
                 let text = fill(

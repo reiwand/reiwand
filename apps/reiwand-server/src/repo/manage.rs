@@ -3,7 +3,8 @@ use crate::config::Config;
 use crate::db::now;
 use crate::repos;
 use anyhow::{Context, ensure};
-use reiwand_format::{Keypair, RootStatus, Settings, Signer, fingerprint, keygen, settings};
+use reiwand_format::{Keypair, Signer, fingerprint, keygen};
+use reiwand_store::{RootStatus, Settings, settings};
 use serde_json::Value;
 use std::fs::{self, DirBuilder};
 use std::io::ErrorKind;
@@ -38,8 +39,8 @@ pub fn init_repo(
         online_authors: open,
         ..Settings::default()
     };
-    reiwand_format::init(&repo.dir, &settings, now() / 1000)?;
-    reiwand_format::sign_root(&repo.dir, &Signer::new(&root.secret, None)?)?;
+    reiwand_store::init(&repo.dir, &settings, now() / 1000)?;
+    reiwand_store::sign_root(&repo.dir, &Signer::new(&root.secret, None)?)?;
     store_key(&repo.key, &online.secret)?;
     crate::seal::keep_root(&cfg.data, name, &root.secret)?;
     repos::record(cfg, &repo)?;
@@ -71,7 +72,7 @@ pub fn import_repo(
         fs::copy(src.join("catalog.json"), repo.dir.join("catalog.json"))
             .context("the source has no catalog.json")?;
     }
-    let status = reiwand_format::status(&repo.dir)?;
+    let status = reiwand_store::status(&repo.dir)?;
     ensure!(status.complete, "root {} is not signed by enough root keys", status.version);
     if let Some(path) = online {
         let secret = fs::read_to_string(path)?;

@@ -11,6 +11,7 @@ reiwand-messages.workspace = true
 reiwand-core.workspace = true
 reiwand-client.workspace = true
 reiwand-format = { workspace = true, features = ["sign"] }
+reiwand-store = { workspace = true, features = ["sign"] }
 reiwand-providers.workspace = true
 reiwand-qr.workspace = true
 reiwand-account.workspace = true

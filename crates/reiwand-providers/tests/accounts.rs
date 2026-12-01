@@ -1,5 +1,5 @@
-use reiwand_format::Fetch;
 use reiwand_providers::HttpFetch;
+use reiwand_store::Fetch;
 use std::io::ErrorKind;
 use std::sync::Arc;
 use wiremock::matchers::path;

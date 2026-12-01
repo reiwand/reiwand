@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 use std::path::PathBuf;
 
 pub(crate) fn install(repo_id: &str, id: &str) -> Result<Value, Error> {
-    reiwand_format::update_repo(&dir()?, &fetch()?, repo_id, now())?;
+    reiwand_store::update_repo(&dir()?, &fetch()?, repo_id, now())?;
     let (uid, path) = fetched(&format!("{repo_id}/{id}"))?;
     let needs = crate::variant::needed(repo_id, &path, 0);
     store::changed();
@@ -14,7 +14,7 @@ pub(crate) fn install(repo_id: &str, id: &str) -> Result<Value, Error> {
 
 pub(crate) fn fetched(spec: &str) -> Result<(String, PathBuf), Error> {
     let (data, fetch) = (dir()?, fetch()?);
-    let done = reiwand_format::install(&data, &fetch, spec, now(), false, false)?;
+    let done = reiwand_store::install(&data, &fetch, spec, now(), false, false)?;
     let (uid, _) = store::store(&mut std::fs::File::open(&done.path)?, &format!("{}.wpak", done.id))?;
     drop(std::fs::remove_file(&done.path));
     let mut items = installed();

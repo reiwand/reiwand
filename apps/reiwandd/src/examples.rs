@@ -55,13 +55,13 @@ impl Daemon {
         }
     }
 
-    fn examples_bundle(&self) -> Result<reiwand_format::Bundled> {
+    fn examples_bundle(&self) -> Result<reiwand_store::Bundled> {
         let files = shipped();
         if files.is_empty() {
             return Err(not_found("this installation carries no example wallpapers"));
         }
         let (repo, keys) = (self.store.data.join("examples-repo"), self.store.data.join("examples-keys"));
-        Ok(reiwand_format::bundled(&repo, &keys, NAME, &files, now())?)
+        Ok(reiwand_store::bundled(&repo, &keys, NAME, &files, now())?)
     }
 
     pub fn offer_examples(self: &Arc<Self>) {
@@ -81,7 +81,7 @@ impl Daemon {
                 return;
             }
         };
-        let known = reiwand_format::repos(&self.store.data, at).unwrap_or_default();
+        let known = reiwand_store::repos(&self.store.data, at).unwrap_or_default();
         let sound = known.iter().any(|r| r.repo_id == bundle.repo_id && r.broken.is_none());
         self.examples_keep(&Record { repo_id: bundle.repo_id.clone(), declined: false });
         if !sound {

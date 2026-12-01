@@ -1,7 +1,7 @@
 use crate::stream::{CHUNK, Got, stream};
 use crate::tokens::Tokens;
 use crate::{AGENT, Result, local, redirect, refused};
-use reiwand_format::Fetch;
+use reiwand_store::Fetch;
 use reqwest::blocking::Client;
 use reqwest::redirect::Policy;
 use reqwest::{StatusCode, Url};

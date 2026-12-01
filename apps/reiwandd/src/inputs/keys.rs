@@ -1,5 +1,5 @@
 use crate::daemon::Daemon;
-use reiwand_format::Installed;
+use reiwand_store::Installed;
 use std::collections::HashMap;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};

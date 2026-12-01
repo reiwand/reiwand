@@ -6,7 +6,7 @@ use crate::jobs::now;
 use crate::repos::newer;
 use reiwand_core::locale::languages;
 use reiwand_core::model::{BrowsePage, MODEL, RepoPackage};
-use reiwand_format::Rated;
+use reiwand_store::Rated;
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 use std::sync::{Arc, Weak};
@@ -23,7 +23,7 @@ pub async fn auto_refresh(daemon: Weak<Daemon>) {
         due = now() + 86_400;
         let Some(daemon) = daemon.upgrade() else { return };
         tokio::task::spawn_blocking(move || {
-            let some = reiwand_format::repos(&daemon.store.data, now()).is_ok_and(|repos| !repos.is_empty());
+            let some = reiwand_store::repos(&daemon.store.data, now()).is_ok_and(|repos| !repos.is_empty());
             if some && daemon.state().config.repos.auto_refresh {
                 daemon.refresh_job("");
             }
@@ -35,7 +35,7 @@ impl Daemon {
     pub fn remove_repo(self: &Arc<Self>, repo: &str, uninstall: bool) -> Result<()> {
         let id = self.repo_id(repo)?;
         let packages: Vec<_> =
-            reiwand_format::installed(&self.store.data)?.into_iter().filter(|i| i.repo_id == id).collect();
+            reiwand_store::installed(&self.store.data)?.into_iter().filter(|i| i.repo_id == id).collect();
         if uninstall {
             self.library_ready()?;
             packages.iter().try_for_each(|p| self.shown_on(&p.path))?;
@@ -57,7 +57,7 @@ impl Daemon {
             let ids: std::collections::BTreeSet<String> = packages.into_iter().map(|p| p.id).collect();
             ids.iter().try_for_each(|package| self.uninstall(package, ""))?;
         }
-        reiwand_format::remove_repo(&self.store.data, &id)?;
+        reiwand_store::remove_repo(&self.store.data, &id)?;
         self.examples_removed(&id);
         let ours = format!("{id}/");
         self.reveals(|set| set.extract_if(.., |key| key.starts_with(&ours)).count() > 0)?;
@@ -74,14 +74,14 @@ impl Daemon {
         }
         let serial = self.changes.serial();
         let hide = self.state().config.library.hide_mature;
-        let mature = |i: &reiwand_format::Item| i.release.content.as_ref().is_some_and(Rated::mature);
-        let found = reiwand_format::browse(&self.store.data, query)?;
+        let mature = |i: &reiwand_store::Item| i.release.content.as_ref().is_some_and(Rated::mature);
+        let found = reiwand_store::browse(&self.store.data, query)?;
         let all = found.len();
         let items: Vec<_> = found.into_iter().filter(|i| !hide || !mature(i)).collect();
         let (total, hidden) = (items.len() as u32, (all - items.len()) as u32);
         let (langs, revealed) = (languages(), self.revealed());
         let allowed = self.state().config.playback.allow_flashing;
-        let package = |item: reiwand_format::Item| {
+        let package = |item: reiwand_store::Item| {
             let revealed = revealed.contains(&format!("{}/{}", item.repo_id, item.id));
             let release = item.release;
             let (title, description) = (release.title_in(&langs), release.description_in(&langs));
@@ -123,8 +123,8 @@ impl Daemon {
 
     fn previews_of(&self, id: &str) -> Vec<PathBuf> {
         let data = &self.store.data;
-        let repos = reiwand_format::repos(data, now()).unwrap_or_default().into_iter().map(|r| r.repo_id);
-        let shas = |repo: &str| reiwand_format::previews(data, repo).unwrap_or_default();
+        let repos = reiwand_store::repos(data, now()).unwrap_or_default().into_iter().map(|r| r.repo_id);
+        let shas = |repo: &str| reiwand_store::previews(data, repo).unwrap_or_default();
         let others: BTreeSet<String> = repos.filter(|r| r != id).flat_map(|r| shas(&r)).collect();
         let ours = shas(id).into_iter().filter(|sha| !others.contains(sha));
         let files = |sha: String| {
@@ -135,7 +135,7 @@ impl Daemon {
     }
 
     pub fn reload_installed(&self) {
-        let installed = reiwand_format::installed(&self.store.data).unwrap_or_default();
+        let installed = reiwand_store::installed(&self.store.data).unwrap_or_default();
         let revoked: Vec<PathBuf> =
             installed.iter().filter(|i| i.revoked.is_some()).map(|i| i.path.clone()).collect();
         let shown: Vec<String> = {

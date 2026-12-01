@@ -22,7 +22,7 @@ pub(crate) fn of(path: &Path) -> Option<String> {
 
 pub(super) fn key(path: &Path, stamp: &Stamp) -> Result<String, Error> {
     let sha256 = sha256(path, stamp)?;
-    let installed = crate::repos::dir().ok().and_then(|dir| reiwand_format::installed(&dir).ok());
+    let installed = crate::repos::dir().ok().and_then(|dir| reiwand_store::installed(&dir).ok());
     let record = installed.unwrap_or_default().into_iter().find(|i| i.sha256 == sha256);
     let signer = record.and_then(|i| i.signer);
     Ok(signer.map_or_else(|| format!("sha256:{sha256}"), |fingerprint| format!("key:{fingerprint}")))

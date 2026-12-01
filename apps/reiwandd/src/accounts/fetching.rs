@@ -12,7 +12,7 @@ impl Daemon {
         if recs.is_empty() {
             return Ok(fetch);
         }
-        let known = reiwand_format::repos(&self.store.data, now()).unwrap_or_default();
+        let known = reiwand_store::repos(&self.store.data, now()).unwrap_or_default();
         for rec in recs {
             let Some(token) = self.account_token(&rec.id) else { continue };
             for link in &rec.links {

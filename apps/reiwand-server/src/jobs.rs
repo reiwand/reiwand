@@ -1,7 +1,7 @@
 use crate::db::{DAY, HOUR, now};
 use crate::error::{Problem, Res};
 use crate::{App, repo::Repo};
-use reiwand_format::Published;
+use reiwand_store::Published;
 use rusqlite::params;
 use std::fs;
 use std::sync::Arc;

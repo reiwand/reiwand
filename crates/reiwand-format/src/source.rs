@@ -163,6 +163,6 @@ pub fn fill(source: impl AsRef<Path>) -> Result<Vec<String>> {
     features.extend(added.iter().cloned());
     features.sort();
     let json = manifest.to_json()? + "\n";
-    crate::store::place(&source.join(MANIFEST), false, |file| Ok(file.write_all(json.as_bytes())?))?;
+    crate::place::place(&source.join(MANIFEST), false, |file| Ok(file.write_all(json.as_bytes())?))?;
     Ok(added)
 }

@@ -1,0 +1,66 @@
+[package]
+name = "reiwand-store"
+description = "Signed repositories of .wpak packages: the local store client, installs and the repository side"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+sign = ["reiwand-format/sign"]
+
+[dependencies]
+reiwand-core.workspace = true
+reiwand-format.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+semver.workspace = true
+sha2.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+zip.workspace = true
+tempfile.workspace = true
+image.workspace = true
+reiwand-fill.workspace = true
+
+[[test]]
+name = "anchor_mismatch"
+required-features = ["sign"]
+
+[[test]]
+name = "sign"
+required-features = ["sign"]
+
+[[test]]
+name = "repo"
+required-features = ["sign"]
+
+[[test]]
+name = "client"
+required-features = ["sign"]
+
+[[test]]
+name = "update"
+required-features = ["sign"]
+
+[[test]]
+name = "data"
+required-features = ["sign"]
+
+[[test]]
+name = "compat"
+required-features = ["sign"]
+
+[[test]]
+name = "charter"
+required-features = ["sign"]
+
+[[test]]
+name = "signed"
+required-features = ["sign"]
+
+[[test]]
+name = "bundled"
+required-features = ["sign"]

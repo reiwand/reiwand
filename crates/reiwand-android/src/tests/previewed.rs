@@ -1,7 +1,6 @@
 use crate::repos;
-use reiwand_format::{
-    Kind, Limits, Manifest, Settings, Signer, Text, add, build, init, keygen, publish, sign_root,
-};
+use reiwand_format::{Kind, Limits, Manifest, Signer, Text, build, keygen};
+use reiwand_store::{Settings, add, init, publish, sign_root};
 use serde_json::Value;
 use std::fs;
 use std::io::{Read, Write};

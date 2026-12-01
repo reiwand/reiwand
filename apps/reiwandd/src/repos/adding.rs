@@ -4,7 +4,7 @@ use crate::jobs::Ctl;
 use crate::kinds::{local, parse_url};
 use crate::repos::pins::origin;
 use reiwand_core::dbus::error::{CERTIFICATE_CHANGED, CERTIFICATE_UNKNOWN, OFFLINE};
-use reiwand_format::Fetch;
+use reiwand_store::Fetch;
 use serde_json::{Value, json};
 
 pub(super) fn checked(url: &str, trust: &str) -> Result<()> {

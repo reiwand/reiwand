@@ -1,7 +1,7 @@
 mod common;
 
 use common::{HttpFetch, Who, package, start, upload_to};
-use reiwand_format::{add_repo, install};
+use reiwand_store::{add_repo, install};
 use reqwest::{Method, StatusCode};
 use serde_json::json;
 
@@ -12,7 +12,7 @@ fn now() -> i64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs() as i64
 }
 
-async fn follow(server: &common::Server, name: &str, url: &str) -> reiwand_format::RepoInfo {
+async fn follow(server: &common::Server, name: &str, url: &str) -> reiwand_store::RepoInfo {
     let client = server.dir.path().join(format!("client-{name}"));
     let url = url.to_string();
     tokio::task::spawn_blocking(move || add_repo(&client, &HttpFetch, &url, now())).await.unwrap().unwrap()
