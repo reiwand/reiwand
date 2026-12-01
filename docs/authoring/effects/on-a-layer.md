@@ -90,7 +90,8 @@ A layer with effects always writes `effect_density`, the place where they run:
 - `picture`: on the texels of the picture itself. An image, video or mesh shown smaller than its
   size runs every pass of its effects on its own texels, except the last pass of the last effect,
   which runs once per pixel of the screen, lined up with its pixels at any ratio, also one that
-  differs between width and height. Use it when waves, shake or a mask move a fine picture
+  differs between width and height, and also when that pass has a vertex stage of its own that
+  places its points with `grid_position`. Use it when waves, shake or a mask move a fine picture
   that the screen shrinks: with `screen` the moved areas keep a fixed outline of the smaller
   picture. It costs more, as many texels as the picture shows; the quality levels still lower it
   (0.75 at Q2, 0.6 at Q1, 0.5 at Q0), keeping at least 4 texels on each side. A picture the

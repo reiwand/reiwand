@@ -125,10 +125,21 @@ fn a_shrunk_picture_on_an_srgb_canvas_mixes_its_last_sample_on_stored_values() {
     assert!(after > 3 && line > 3, "screen: columns 19 to 21 are {:?}, spread as before", row(&screen));
 }
 
+const GRID: &str = "@vertex fn vs_once(@builtin(vertex_index) i: u32) -> VertexOut {
+    let uv = grid_uv(i);
+    return VertexOut(grid_position(uv), uv);
+}
+@fragment fn fs_once(in: VertexOut) -> @location(0) vec4<f32> { return tap(in.uv); }";
+
 fn sampled_once(tw: u32, th: u32, lines: [u32; 6]) {
+    sampled_by(tw, th, lines, false);
+}
+
+fn sampled_by(tw: u32, th: u32, lines: [u32; 6], grid: bool) {
     let input = RgbaImage::from_fn(tw, th, |x, _| Rgba(if lines.contains(&x) { [255; 4] } else { [0, 0, 0, 255] }));
-    let copy = "@fragment fn fs_once(in: VertexOut) -> @location(0) vec4<f32> { return tap(in.uv); }";
-    let json = json!({ "id": "once", "cost": {}, "params": [], "passes": [{ "entry": "fs_once" }] });
+    let copy = if grid { GRID } else { "@fragment fn fs_once(in: VertexOut) -> @location(0) vec4<f32> { return tap(in.uv); }" };
+    let pass = if grid { json!({ "entry": "fs_once", "vertex": "vs_once", "grid": [1, 1] }) } else { json!({ "entry": "fs_once" }) };
+    let json = json!({ "id": "once", "cost": {}, "params": [], "passes": [pass] });
     let src = json!({ "effect_density": "picture" });
     let Some(shot) = Fx::new("once", json!({})).own(json, copy).input(input).space("srgb").src(src).shot() else {
         return;
@@ -149,4 +160,9 @@ fn a_picture_shrunk_by_an_uneven_ratio_is_sampled_once_per_screen_pixel() {
 #[test]
 fn a_picture_shrunk_by_another_ratio_on_each_axis_is_sampled_once_per_screen_pixel() {
     sampled_once(2 * W + 1, 2 * H + 1, [9, 40, 64, 65, 100, 121]);
+}
+
+#[test]
+fn a_picture_shrunk_by_an_uneven_ratio_through_its_own_vertex_stage_is_sampled_once_per_screen_pixel() {
+    sampled_by(2 * W + 2, 2 * H + 1, [9, 40, 64, 65, 100, 122], true);
 }

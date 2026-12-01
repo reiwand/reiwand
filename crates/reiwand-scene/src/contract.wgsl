@@ -40,7 +40,8 @@ fn grid_uv(i: u32) -> vec2<f32> {
 }
 
 fn grid_position(uv: vec2<f32>) -> vec4<f32> {
-    return vec4<f32>(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, 0.0, 1.0);
+    let p = (uv - fx.span.xy) / (vec2<f32>(1.0) + fx.span.zw);
+    return vec4<f32>(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0);
 }
 
 fn layer_color() -> vec4<f32> {

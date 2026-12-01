@@ -94,11 +94,7 @@ impl Painter<'_, '_, '_> {
         done
     }
 
-    pub(crate) fn snapped(&self, i: usize, rect: Rect, dense: f32) -> Option<(Rect, Rect)> {
-        let list = &self.frame.effects[self.frame.draws[i].effects.clone()];
-        if list.iter().any(|e| e.descriptor.passes.iter().any(|p| p.vertex.is_some())) {
-            return None;
-        }
+    pub(crate) fn snapped(&self, rect: Rect, dense: f32) -> Option<(Rect, Rect)> {
         let edge = |v: f32| (v - 0.5).ceil();
         let (x, y) = (edge(rect.x), edge(rect.y));
         let w = (edge(rect.x + rect.w) - x).max(1.0);

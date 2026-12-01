@@ -113,7 +113,7 @@ impl<'a> Painter<'a, '_, '_> {
         let frame = self.frame;
         let d = &frame.draws[i];
         let ((rect, [dense, high], size), far) = self.fit_layer(i, self.extent(i)?)?;
-        let snap = self.snapped(i, rect, dense.max(high));
+        let snap = self.snapped(rect, dense.max(high));
         let shown =
             |p: &Self, out: Src| snap.filter(|(_, r)| p.size_of(out) == r.size()).map_or(rect, |s| s.1);
         let id = d.layer as *const Layer as usize;

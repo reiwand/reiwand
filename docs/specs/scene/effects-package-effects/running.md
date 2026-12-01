@@ -119,7 +119,12 @@ two triangles split along the diagonal from top-right to bottom-left. The grid c
 box the effect draws into (the layer grown by the `reach` of its effects and its `margin`), so
 `grid_position` of the corners of the unit square covers that whole box, not only the layer, and a
 shader that bends the layer itself goes through `from_layer`, as in
-`grid_position(from_layer(bent))` with `bent` in layer fractions. Every triangle is drawn as given
+`grid_position(from_layer(bent))` with `bent` in layer fractions; the `uv` it hands on is a point of
+that box too, `from_layer(bent)`, since `uv` read as layer fractions lands elsewhere wherever the box
+is larger than the layer. When the last pass of a layer with `effect_density` `picture` is lined up
+with whole pixels of the screen, `grid_position` places each box point on that pass's own target,
+so a pass with a vertex stage samples its input once per pixel, as the built-in one does; a
+position written without `grid_position` is not moved. Every triangle is drawn as given
 unless it spans more than 6 / cells of clip space on an axis (three views wide for a grid of one
 cell), which the engine shrinks towards its centre so a runaway corner cannot cover the screen.
 `CONTRACT` in
