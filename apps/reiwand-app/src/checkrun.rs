@@ -69,10 +69,11 @@ fn read(
 ) -> VecDeque<String> {
     let mut last = VecDeque::with_capacity(TAIL);
     for line in BufReader::new(stderr).lines().map_while(Result::ok) {
-        if !checkpick::listing(&line) {
-            eprintln!("{line}");
-        }
         census.lock().unwrap().note(&line);
+        if checkpick::listing(&line) {
+            continue;
+        }
+        eprintln!("{line}");
         let bad = [".qml", "QQmlApplicationEngine", "call failed"].iter().any(|p| line.contains(p));
         *problems.lock().unwrap() += usize::from(bad);
         if last.len() == TAIL {
