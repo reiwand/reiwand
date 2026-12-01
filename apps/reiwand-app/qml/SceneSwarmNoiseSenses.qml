@@ -1,18 +1,18 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
-GridLayout {
+ColumnLayout {
     id: senses
+    spacing: Kirigami.Units.smallSpacing
 
     required property var panel
     required property var field
     readonly property var ys: ["down", "up"]
     readonly property var depths: ["away", "toward"]
     readonly property var clocks: ["with_prewarm", "after_prewarm"]
-
-    columns: 2
 
     QQC2.Label {
         text: App.tr("Reads the noise")
