@@ -166,7 +166,7 @@ QQC2.ScrollView {
             visible: panel.first
             kind: "page"
             text: App.tr("More")
-            note: App.tr("Tags, playlists, rating, credits, details, remove")
+            note: App.tr("Tags, lists, rating, credits, details, remove")
             onOpened: panel.page.level = "more"
         }
 

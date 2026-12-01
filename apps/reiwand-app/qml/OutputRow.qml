@@ -107,7 +107,7 @@ RowLayout {
             Layout.fillWidth: true
             visible: row.name !== ""
             elide: Text.ElideMiddle
-            text: row.info.error || (row.playing ? row.daemon.tr("Playlist %1 (%2 of %3)", row.playing.name, row.playing.position + 1, row.playing.count) : (row.info.image ?? "").split("/").pop()) || row.daemon.tr("Background color")
+            text: row.info.error || (row.playing ? row.daemon.tr("List %1 (%2 of %3)", row.playing.name, row.playing.position + 1, row.playing.count) : (row.info.image ?? "").split("/").pop()) || row.daemon.tr("Background color")
             textFormat: Text.PlainText
         }
 

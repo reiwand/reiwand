@@ -198,6 +198,12 @@ token and will be used twice, add the token. The only singletons beside `Look` a
 `PublishLook` (the numbered steps and the width of the publish screen) and `DeskLook` (the frame
 of the editor's workbench); keep one-screen measures there.
 
+**One word for a list.** The interface says "list", never "playlist": the menu ("Lists"), the page, its
+button ("New list…"), the shelf, the dialogs, the tray and the texts about flashes. "Playlist"
+stays only in what is not read as a sentence: the names of the D-Bus interfaces and fields, the
+command `reiwand-ctl playlist` and its help, and the Android app, which has its own words
+(owner, 01-12; `tests::vocabulary` keeps it).
+
 **Notices have one place per surface.** They show one at a time: above the band on title screens,
 at the foot of the panel above the keys on options screens, top left of the work area on the work
 surface. Pages never position them (`OptionsFrame.noticeAt`, `WorkFrame.noticeAt`).

@@ -737,7 +737,7 @@ msgstr "«%1», %2 de %3"
 
 #: integrations/plasma-tray/contents/ui/ScreenRow.qml
 #, kde-format
-msgid "no playlist running"
+msgid "no list running"
 msgstr "sin lista en marcha"
 
 #: integrations/plasma-tray/contents/ui/ScreenRow.qml

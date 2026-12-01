@@ -110,7 +110,7 @@ back.
 | Choose all | Ctrl+A |
 | Leave | "Stop choosing" or Esc |
 
-The selection line offers "Rotate these every…", "Playlist", "Tags" and "More" (favorite, rating,
+The selection line offers "Rotate these every…", "List", "Tags" and "More" (favorite, rating,
 flashes, remove).
 
 ### Keys in the library

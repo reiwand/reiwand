@@ -44,7 +44,7 @@ ColumnLayout {
     Kirigami.Heading {
         level: 4
         visible: playlists.count > 0
-        text: App.tr("In playlists")
+        text: App.tr("In lists")
     }
 
     Repeater {
@@ -62,7 +62,7 @@ ColumnLayout {
 
             QQC2.ToolButton {
                 icon.name: "list-remove"
-                text: App.tr("Remove from this playlist")
+                text: App.tr("Remove from this list")
                 display: QQC2.AbstractButton.IconOnly
                 QQC2.ToolTip.text: text
                 QQC2.ToolTip.visible: hovered

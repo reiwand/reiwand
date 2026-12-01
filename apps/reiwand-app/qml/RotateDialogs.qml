@@ -26,7 +26,7 @@ Item {
     }
 
     function add(uid) {
-        App.act("AddItems", [uid, owner.uids], "Playlists1", () => dialogs && dialogs.tell(App.tr("Added to the playlist.")));
+        App.act("AddItems", [uid, owner.uids], "Playlists1", () => dialogs && dialogs.tell(App.tr("Added to the list.")));
     }
 
     OptionMenu {
@@ -130,7 +130,7 @@ Item {
     OptionMenu {
         id: playlist
 
-        title: App.tr("Add to playlist")
+        title: App.tr("Add to list")
         onAboutToShow: dialogs.loadLists()
         options: dialogs.owner.playlists.map(list => ({
                     "text": list.name,
@@ -138,7 +138,7 @@ Item {
                 })).concat(dialogs.owner.playlists.length > 0 ? [{
                     "separator": true
                 }] : []).concat([{
-                    "text": App.tr("A new playlist…"),
+                    "text": App.tr("A new list…"),
                     "icon": "plus"
                 }])
         onChosen: index => {
@@ -152,7 +152,7 @@ Item {
     SmallPanel {
         id: fresh
 
-        title: App.tr("New playlist")
+        title: App.tr("New list")
         quiet: App.tr("Cancel")
         primary: App.tr("Create")
         primaryIcon: "plus"
@@ -164,7 +164,7 @@ Item {
             id: name
 
             width: dialogs.inner
-            placeholderText: App.tr("Name of the new playlist")
+            placeholderText: App.tr("Name of the new list")
             onAccepted: {
                 fresh.accepted();
                 fresh.close();
