@@ -109,7 +109,9 @@ scene goes still, and also after the layer or the effects before it last changed
 float parameter by which the state is kept each step: the scene then also renders until a picture
 kept that way has faded below 1/512 (at most 60 s). In a built-in effect, passes with `"output":
 "step"` before the pass that writes the state run with it on each step, into 16-bit textures of
-their own, so that a simulation can solve in several passes; package effects use targets instead.
+their own, so that a simulation can solve in several passes; in a built-in effect without state they are
+scratch passes that keep their result in such a texture, for results that need more than 8 bits;
+package effects use targets instead.
 
 `cargo test -p reiwand-scene` checks every descriptor and compiles its shader. A GPU test for an
 effect goes in `crates/reiwand-render/tests/effects/<id>.rs`, also found automatically:

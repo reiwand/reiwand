@@ -100,3 +100,18 @@ fn the_glow_of_a_thin_line_falls_without_bands_at_any_radius() {
         assert!(row[0] > 20 && row.windows(2).all(|w| w[1] <= w[0]), "radius {radius}: {row:?}");
     }
 }
+
+#[test]
+fn a_strong_glow_in_an_srgb_canvas_fades_without_steps() {
+    let Some(r) = renderer() else { return };
+    let bloom = json!({ "threshold": 0.6, "knee": 0.5, "strength": 8, "radius": 48 });
+    let bar = json!([{ "blend_space": "canvas", "id": "b", "type": "solid", "color": "#ffffff", "size": [8, 100],
+        "transform": { "position": [100, 50] } }]);
+    let canvas =
+        json!({ "size": [300, 100], "background": "#000000", "blend_space": "srgb", "bloom": bloom });
+    let p = Shot::new(r, canvas, bar, &[]).pixels_at(r, (300, 100));
+    let row: Vec<u8> = (104..160).map(|x| p[(50 * 300 + x) * 4 + 2]).collect();
+    let faintest = row.iter().copied().filter(|v| *v > 0).min().unwrap_or(0);
+    let steepest = row.windows(2).map(|w| w[0].abs_diff(w[1])).max().unwrap_or(0);
+    assert!(row[0] > 60 && faintest <= 3 && steepest < 8, "{row:?}");
+}

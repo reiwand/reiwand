@@ -105,7 +105,7 @@ impl Descriptor {
         );
         for (n, pass) in self.passes.iter().enumerate() {
             fail(unit(pass.scale), format!("pass {n} has a scale outside (0, 1]"));
-            fail(pass.output == Output::Next || stateful, format!("pass {n} writes a missing state"));
+            fail(pass.output != Output::State || stateful, format!("pass {n} writes a missing state"));
             let gate = pass
                 .when
                 .as_ref()
@@ -154,7 +154,7 @@ impl Descriptor {
         let last = self.passes.iter().rposition(|p| p.output == Output::State);
         let mut steps = self.passes.iter().enumerate().filter(|(_, p)| p.output == Output::Step);
         fail(
-            steps.all(|(n, _)| last.is_some_and(|l| n < l)),
+            self.state.is_none() || steps.all(|(n, _)| last.is_some_and(|l| n < l)),
             "a step pass comes after the last state pass".into(),
         );
         let corners = self.params.len() + 3 <= SLOTS
