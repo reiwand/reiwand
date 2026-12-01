@@ -65,7 +65,9 @@ impl Stage {
         let heard = hears && self.runtime.set_audio(hearing::frame());
         let played = self.hear_media();
         let buttons = if allowed.0 && allowed.1 { self.touch.1 } else { 0 };
-        let pointer = self.runtime.pointer().follow(self.touch.0, buttons, dt as f32);
+        let (placed, touch) = (self.placed(size), self.touch.0);
+        let pointer =
+            self.runtime.pointer().follow(touch.map(|q| placed.map_or(q, |u| u.at(q))), buttons, dt as f32);
         let felt = feels && self.runtime.set_pointer(pointer);
         let sent = Sent {
             properties: &self.pack.properties,
@@ -110,7 +112,7 @@ impl Stage {
         {
             let left = self.due.map(|due| ((due - nanos) / 1_000_000).max(1));
             let delay = soonest(left.unwrap_or(idle), hearing);
-            return Ok(Shot { image: None, fps: self.fps, delay });
+            return Ok(Shot { image: None, fps: self.fps, delay, uv: None });
         }
         if std::mem::replace(&mut self.quality, quality) != quality && self.runtime.set_quality(quality) {
             self.restock = true;
@@ -124,12 +126,14 @@ impl Stage {
         }
         let view = self.view.as_mut().expect("created above");
         view.spread(None, crate::settings::fit().unwrap_or(self.pack.scene.canvas.fit));
+        let (whole, placed) = (view.view(size), view.placed(size));
+        let (size, placed) = placed.map_or((size, None), |(uv, shown)| (shown, Some(uv)));
         self.runtime.set_magnify(view.magnify(size));
         view.time_passes(self.measured);
         let inner = view.inner(r, size, quality);
         self.rect = view.view(inner);
         let presses = std::mem::take(&mut self.presses);
-        if self.runtime.point(view.hitboxes(), self.rect, &presses, allowed) {
+        if self.runtime.point(view.hitboxes(), whole, &presses, allowed) {
             self.acting.touched(&mut self.runtime);
         }
         let frame = self.runtime.frame_in(std::mem::take(&mut self.spare), self.rect, quality);
@@ -187,6 +191,10 @@ impl Stage {
         rendered?;
         let view: &'a SceneView = view;
         let image = view.image().expect("rendered above");
-        Ok(Shot { image: Some(image), fps: self.fps, delay: soonest(delay, hearing) })
+        Ok(Shot { image: Some(image), fps: self.fps, delay: soonest(delay, hearing), uv: placed })
+    }
+
+    pub(crate) fn placed(&self, size: (u32, u32)) -> Option<reiwand_core::UvRect> {
+        self.view.as_ref()?.placed(size).map(|(uv, _)| uv)
     }
 }

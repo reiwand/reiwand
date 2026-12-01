@@ -60,6 +60,7 @@ impl Shown {
             (Content::Video(m), Some(i)) if m.zoom != 1.0 || m.pan != [0.0; 2] => {
                 Some(UvRect::compute(fit, i.size(), size).framed(m.zoom, m.pan))
             }
+            (Content::Scene(_), _) => self.scene.as_ref().and_then(|s| s.placed(size)),
             _ => self.uv,
         };
         let aspect = image.map_or(1.0, |i| i.size().0 as f32 / i.size().1.max(1) as f32);

@@ -33,12 +33,13 @@ impl Engine {
             (self.look.fit, self.look.background, self.look.flip, self.look.grade);
         let look = Seen { fit, background, pan: self.shown, crop: self.crop, flip, grade };
         let stretched = Seen { fit: Fit::Stretch, crop: None, ..look };
+        let mut placed = None;
         if let Some(stage) = self.stage.as_mut() {
             let r = &gpu.renderer;
             let tier = crate::power::tier(r.software(), r.compute()).min(r.tier());
             (stage.reports, stage.measured) =
                 ((!self.preview).then_some(usize::from(self.lock)), self.measured);
-            stage.render(r, (size, nanos, fps), (power, tier), &frames, true)?;
+            placed = stage.render(r, (size, nanos, fps), (power, tier), &frames, true)?.uv;
         }
         let image = self.image.as_ref().map(|(key, _)| key.item.as_str());
         let shows = Now { film: self.film.as_ref(), stage: self.stage.as_ref(), image };
@@ -85,7 +86,11 @@ impl Engine {
             true => [layer(was, 1.0, &was_look, size, None), layer(now, progress, &now_look, size, None)],
             false => [layer(now, 1.0, &now_look, size, None), layer(None, 0.0, &now_look, size, None)],
         };
+        if let (true, Some(Gone::Scene(stage))) = (fading, gone) {
+            layers[0].uv = stage.placed(size).or(layers[0].uv);
+        }
         let shown = &mut layers[usize::from(fading)];
+        shown.uv = placed.filter(|_| self.film.is_none()).or(shown.uv);
         if self.film.is_some() && self.reel.framed() {
             shown.uv = shown.uv.map(|uv| uv.framed(self.reel.zoom, self.reel.pan));
         }

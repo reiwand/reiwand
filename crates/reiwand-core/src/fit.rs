@@ -75,6 +75,10 @@ impl UvRect {
         UvRect { offset, scale, repeat }
     }
 
+    pub fn at(&self, point: [f32; 2]) -> [f32; 2] {
+        [0, 1].map(|i| self.offset[i] + point[i] * self.scale[i])
+    }
+
     pub fn framed(self, zoom: f32, pan: [f32; 2]) -> UvRect {
         let scale = self.scale.map(|s| s / zoom.clamp(1.0, 8.0));
         let offset = [0, 1].map(|i| {

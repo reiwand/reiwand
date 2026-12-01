@@ -140,7 +140,7 @@ impl Renderer {
             let frame = runtime.frame(view.view(size), Quality::Q3);
             films.update(self, scene, assets, &runtime);
             let image = self.render_scene(&mut view, &runtime, &frame, size, Quality::Q3, &films.videos())?;
-            each(self.read_into(&mut target, &mut pixels, image, size)?);
+            each(self.read_into(&mut target, &mut pixels, (image, None), size)?);
         }
         Ok(())
     }
@@ -149,16 +149,17 @@ impl Renderer {
         &self,
         image: &crate::GpuImage,
         size: (u32, u32),
+        uv: Option<reiwand_core::UvRect>,
     ) -> Result<RgbaImage, RenderError> {
         let (mut target, mut pixels) = (self.create_target(size.0, size.1)?, Vec::new());
-        self.read_into(&mut target, &mut pixels, image, size)
+        self.read_into(&mut target, &mut pixels, (image, uv), size)
     }
 
     fn read_into(
         &self,
         target: &mut crate::Target,
         pixels: &mut Vec<u8>,
-        image: &crate::GpuImage,
+        (image, uv): (&crate::GpuImage, Option<reiwand_core::UvRect>),
         size: (u32, u32),
     ) -> Result<RgbaImage, RenderError> {
         let layer = Layer {
@@ -166,7 +167,7 @@ impl Renderer {
             fit: Fit::Stretch,
             background: [0; 3],
             opacity: 1.0,
-            uv: None,
+            uv,
             relief: None,
             flip: [false; 2],
             grade: None,

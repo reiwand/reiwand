@@ -135,14 +135,14 @@ impl Engine {
         let videos = self.clips.frames(&gpu.renderer, (gpu.epoch, headroom), &wanted);
         let shot =
             stage.render(&gpu.renderer, (self.size, nanos, fps), (power, tier), &videos, self.dirty)?;
-        let (hint, delay) = (shot.fps, shot.delay);
+        let (hint, delay, uv) = (shot.fps, shot.delay, shot.uv);
         if let Some(image) = shot.image {
             let shown = Layer {
                 image: Some(image),
                 fit: Fit::Stretch,
-                background: [0; 3],
+                background: self.look.background,
                 opacity: 1.0,
-                uv: None,
+                uv,
                 relief: None,
                 flip: [false; 2],
                 grade: self.look.grade,

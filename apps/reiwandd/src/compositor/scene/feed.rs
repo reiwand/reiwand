@@ -76,6 +76,10 @@ impl SceneState {
         self.view.as_ref().and_then(SceneView::image)
     }
 
+    pub(in crate::compositor) fn placed(&self, size: (u32, u32)) -> Option<reiwand_core::UvRect> {
+        self.view.as_ref()?.placed(size).map(|(uv, _)| uv)
+    }
+
     pub(in crate::compositor) fn fps(&self, power: Power, refresh: u32) -> u32 {
         let fps = power.fps(&self.runtime, self.quality, refresh);
         if self.pilot.pace() > 1 { reiwand_scene::halved(fps) } else { fps }

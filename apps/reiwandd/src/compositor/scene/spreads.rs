@@ -1,7 +1,10 @@
+use super::super::Content;
 use super::super::SceneSpec;
+use super::super::output::Shown;
 use super::super::power::Power;
 use super::SceneState;
 use crate::scenes::ScenePack;
+use reiwand_core::Fit;
 use reiwand_render::Renderer;
 use reiwand_scene::{SCHEMA, Scene, Tier};
 use serde_json::json;
@@ -32,7 +35,7 @@ fn part(pack: &Arc<ScenePack>, span: [f32; 4]) -> SceneState {
         moving: false,
         quality: None,
         span: Some(span),
-        fit: reiwand_core::Fit::Fill,
+        fit: Fit::Fill,
         drafted: false,
     };
     SceneState::new(spec, Power::new(Tier::T3, false, 60))
@@ -71,21 +74,45 @@ fn each_screen_draws_its_own_part_of_one_canvas_on_one_clock() {
 }
 
 #[test]
-fn a_scene_is_placed_with_the_fit_of_its_screen() {
+fn a_scene_is_placed_with_the_fit_of_its_screen_and_draws_only_on_its_canvas() {
     let Ok(renderer) = Renderer::shared() else {
         return assert!(std::env::var_os("REIWAND_REQUIRE_GPU").is_none(), "GPU required");
     };
-    let pack = halves();
-    assert_eq!(pack.scene.canvas.fit, reiwand_core::Fit::Fill);
-    let shown = |fit| {
+    let wide = json!({ "blend_space": "canvas", "id": "wide", "type": "solid", "color": "#ff0000", "size": [256, 64], "transform": { "position": [32, 8] } });
+    let text = json!({ "schema": SCHEMA, "canvas": { "size": [64, 16], "background": "#000000", "blend_space": "srgb" }, "layers": [wide] });
+    let scene = Scene::from_json(&crate::whole::scene(&text.to_string())).unwrap();
+    let pack = Arc::new(ScenePack::bare(scene, Default::default(), Vec::new()));
+    assert_eq!(pack.scene.canvas.fit, Fit::Fill);
+    let shown = |fit, (w, h): (u32, u32)| {
         let mut state = part(&pack, [0.0; 4]);
         (state.spec.span, state.spec.fit) = (None, fit);
         let power = Power::new(Tier::T3, false, 60);
-        state.render(renderer, ((16, 16), 60), power, &HashMap::new(), true, Instant::now()).unwrap();
-        let corner = renderer.read_image(state.image().unwrap()).unwrap().get_pixel(0, 0).0;
-        (state.view.as_ref().unwrap().view((16, 16)), corner[0] > 200)
+        state.render(renderer, ((w, h), 60), power, &HashMap::new(), true, Instant::now()).unwrap();
+        let (content, background) = (Content::Scene(state.spec.clone()), [0, 0, 255]);
+        let (image, transition, uv, relief, scene) = (None, None, None, None, Some(state));
+        let shown = Shown {
+            content,
+            fit,
+            background,
+            image,
+            transition,
+            uv,
+            relief,
+            scene,
+            tone: Default::default(),
+        };
+        let players = HashMap::new();
+        let layer = shown.layer(&players, 1.0, None, (w, h));
+        let (mut target, mut pixels) = (renderer.create_target(w, h).unwrap(), Vec::new());
+        renderer.render_layers(&mut target, &[layer], &mut pixels).unwrap();
+        let red = |x: u32, y: u32| pixels[((y * w + x) * 4) as usize + 2] > 200;
+        [red(0, 0), red(w / 2, h / 2)]
     };
-    assert_eq!(shown(reiwand_core::Fit::Fill), ([24.0, 0.0, 16.0, 16.0], true));
-    let (whole, red) = shown(reiwand_core::Fit::Fit);
-    assert!(whole[2] == 64.0 && !red, "the fit of the screen did not place the scene: {whole:?}");
+    assert_eq!(shown(Fit::Fill, (16, 16)), [true, true]);
+    assert_eq!(shown(Fit::Fit, (16, 16)), [false, true], "the bars of fit show the scene past its canvas");
+    assert_eq!(
+        shown(Fit::Center, (16, 32)),
+        [false, true],
+        "the bars of center show the scene past its canvas"
+    );
 }

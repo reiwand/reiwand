@@ -21,6 +21,8 @@ impl SceneState {
         self.runtime.set_battery(power.on_battery || self.spec.pack.battery);
         let dt = self.step(active, now);
         let p = self.pointer;
+        let placed = self.view.as_ref().and_then(|v| v.placed(size)).map(|(uv, _)| uv);
+        let pos = p.pos.map(|q| placed.map_or(q, |u| u.at(q)));
         let pointer = match self.spec.pack.probe {
             Some((pos, tilt)) => {
                 self.runtime.set_tilt(tilt);
@@ -32,7 +34,7 @@ impl SceneState {
                     ..Default::default()
                 }
             }
-            None => self.runtime.pointer().follow(p.pos, p.buttons, dt as f32),
+            None => self.runtime.pointer().follow(pos, p.buttons, dt as f32),
         };
         self.runtime.set_pointer(pointer);
         self.runtime.set_wall(crate::zone::wall() + self.spec.pack.wall_shift.unwrap_or(0.0));
@@ -64,6 +66,8 @@ impl SceneState {
         let (listing, fps) = (self.listing_wake(now), self.fps(power, refresh));
         let view = self.view.as_mut().expect("created above");
         view.spread(self.spec.span, self.spec.fit);
+        let (whole, placed) = (view.view(size), view.placed(size));
+        let size = placed.map_or(size, |(_, shown)| shown);
         view.light(self.lit);
         view.show_shift(self.spec.pack.shift);
         self.runtime.set_magnify(view.magnify(size));
@@ -71,7 +75,7 @@ impl SceneState {
         let inner = view.inner(renderer, size, quality);
         let rect = view.view(inner);
         let presses = std::mem::take(&mut self.presses);
-        if self.uses.cursor && self.runtime.point(view.hitboxes(), rect, &presses, self.allowed.into()) {
+        if self.uses.cursor && self.runtime.point(view.hitboxes(), whole, &presses, self.allowed.into()) {
             self.calm = 0;
             let room = reiwand_scene::MAX_TOUCHES.saturating_sub(self.touches.len());
             self.touches.extend(self.runtime.take_touches().into_iter().take(room));
@@ -91,7 +95,8 @@ impl SceneState {
             (self.left, self.left_key) = (view.left_out(), view.left_key());
         }
         rendered?;
-        self.damage = reiwand_core::damage::join(self.damage, view.damage().map(|r| r.scaled(inner, size)));
+        let damage = view.damage().filter(|_| placed.is_none()).map(|r| r.scaled(inner, size));
+        self.damage = reiwand_core::damage::join(self.damage, damage);
         let timed = view.gpu_time();
         let interval = Duration::from_secs(1) / fps;
         self.sent = (std::mem::take(&mut self.sent.0), frame.view, [size.0, size.1], fps);

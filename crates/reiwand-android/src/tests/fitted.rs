@@ -37,13 +37,17 @@ pub(super) fn a_scene_takes_the_fit_chosen_for_the_screen() {
         let mut stage = Stage::new(uid.clone(), pack::load(&path).unwrap());
         let mut shown = |fit: Option<Fit>| {
             chosen(fit);
-            stage.render(r, ((32, 32), 0, 60), (power, reiwand_scene::Tier::T3), &[], true).unwrap();
-            stage.rect
+            let shot =
+                stage.render(r, ((32, 32), 0, 60), (power, reiwand_scene::Tier::T3), &[], true).unwrap();
+            let (size, uv) = (shot.image.map(|i| i.size()), shot.uv.map(|u| (u.offset, u.scale)));
+            (stage.rect, size, uv)
         };
-        assert_eq!(shown(None), [16.0, 0.0, 32.0, 32.0], "a scene without a chosen fit left its canvas fit");
-        let whole = shown(Some(Fit::Fit));
+        let filled = ([16.0, 0.0, 32.0, 32.0], Some((32, 32)), None);
+        assert_eq!(shown(None), filled, "a scene without a chosen fit left its canvas fit");
+        let (whole, size, uv) = shown(Some(Fit::Fit));
         assert_eq!(whole[2], 64.0, "the fit chosen for the screen did not reach the scene: {whole:?}");
-        assert_eq!(shown(Some(Fit::Fill)), [16.0, 0.0, 32.0, 32.0]);
+        assert_eq!((size, uv), (Some((32, 16)), Some(([0.0, -0.5], [1.0, 2.0]))), "drawn past its canvas");
+        assert_eq!(shown(Some(Fit::Fill)), filled);
     }
     chosen(None);
     assert_eq!(ask(json!({ "op": "remove", "uids": [uid] })), Value::Null);

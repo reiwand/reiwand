@@ -162,11 +162,12 @@ impl Renderer {
                 runtime.set_audio(heard.clone());
             }
             let (pos, buttons) = wanted.pointer_at(i);
-            pointer = pointer.follow(pos, buttons, step as f32);
+            let placed = view.placed(size);
+            pointer = pointer.follow(pos.map(|q| placed.map_or(q, |p| p.0.at(q))), buttons, step as f32);
             runtime.set_pointer(pointer);
-            inner = view.inner(self, size, quality);
+            inner = view.inner(self, placed.map_or(size, |p| p.1), quality);
             if wanted.pointer.is_some() {
-                runtime.point(view.hitboxes(), view.view(inner), &[], (true, true));
+                runtime.point(view.hitboxes(), view.view(size), &[], (true, true));
             }
             if let Some(scripts) = scripts.as_mut() {
                 let at = shown(view.view(inner));
@@ -179,7 +180,7 @@ impl Renderer {
             films.update(self, scene, assets, &runtime);
             let image = self.render_scene(&mut view, &runtime, &frame, inner, quality, &films.videos())?;
             match n >= ahead {
-                true => frames.push(self.read_scene(image, size)?),
+                true => frames.push(self.read_scene(image, size, placed.map(|p| p.0))?),
                 false => self.ahead_done()?,
             }
         }
