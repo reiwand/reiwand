@@ -41,7 +41,7 @@ QtObject {
             "fits": i18n("Holds"),
             "lower": i18n("Goes down a level the next time it is out of sight"),
             "room": i18n("Tries the level above the next time it is out of sight"),
-            "still": i18n("Stays still at its poster the next time it is out of sight")
+            "lowest": i18n("Keeps playing at the lowest level, with fewer frames a second")
         };
         const level = info.quality.slice(1);
         const tier = String(state?.tier ?? "").slice(1);
@@ -58,15 +58,12 @@ QtObject {
         const period = Number(info.quality_period_ms);
         const slow = i18n("Its frames take %1 ms on the graphics card, more than the %2 ms a frame has at %3 frames a second: frames drop and battery use rises.", Number(info.quality_frame_ms).toFixed(1), period.toFixed(1), period > 0 ? Math.round(1000 / period) : 0);
         const timed = info.quality_frame_ms !== null && info.quality_frame_ms !== undefined;
-        const would = auto === "stop" ? i18n("Automatic quality would keep it still at its poster.") : i18n("Automatic quality would lower it.");
         if (auto === "lower")
-            return [timed ? slow : cost, would, kept].filter(t => t).join(" ");
-        if (auto === "stop" && over)
-            return [cost, would, kept].filter(t => t).join(" ");
-        if (auto === "stop")
-            return [i18n("This scene draws more model triangles than this device holds: frames may drop and battery use rise. Automatic quality would keep it still at its poster."), kept].filter(t => t).join(" ");
-        if (auto === "still")
-            return [i18n("This scene is too heavy for this device, so automatic quality keeps it still at its poster. A fixed level plays it anyway, with fewer frames per second and more battery use."), kept].filter(t => t).join(" ");
+            return [timed ? slow : cost, i18n("Automatic quality would lower it."), kept].filter(t => t).join(" ");
+        if (auto === "heavy" && over)
+            return [cost, i18n("It stays heavy at the lowest level, so frames may drop at every level."), kept].filter(t => t).join(" ");
+        if (auto === "heavy")
+            return [i18n("This scene draws more model triangles than this device holds: frames may drop and battery use rise at every level."), kept].filter(t => t).join(" ");
         return "";
     }
 }

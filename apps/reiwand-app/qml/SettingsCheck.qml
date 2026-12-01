@@ -33,7 +33,7 @@ QtObject {
         const cost = App.tr("This scene costs %1 units a frame at this level, more than the %2 this device is estimated to hold: frames may drop and battery use rise.", "6.0", "4");
         const slow = App.tr("Its frames take %1 ms on the graphics card, more than the %2 ms a frame has at %3 frames a second: frames drop and battery use rises.", "25.0", "16.7", 60);
         const lower = App.tr("Automatic quality would lower it.");
-        const still = App.tr("Automatic quality would keep it still at its poster.");
+        const heavy = App.tr("It stays heavy at the lowest level, so frames may drop at every level.");
         const over = {
             "quality_cost": 6,
             "quality_budget": 4
@@ -53,15 +53,15 @@ QtObject {
             "quality_auto": ""
         }, over, timed))), "", "an estimate that measured frames disprove");
         same(reasons.note(shown(Object.assign({
-            "quality_auto": "stop",
+            "quality_auto": "heavy",
             "left_out": ["a", "b"]
-        }, over))), [cost, still, App.tr("Effects left out to protect the graphics card stay out at every level: %1", 2)].join(" "), "a fixed level over a scene automatic quality keeps still");
+        }, over))), [cost, heavy, App.tr("Effects left out to protect the graphics card stay out at every level: %1", 2)].join(" "), "a fixed level over a scene too heavy even at the lowest level");
         same(reasons.note(shown({
-            "quality_auto": "stop"
-        })), App.tr("This scene draws more model triangles than this device holds: frames may drop and battery use rise. Automatic quality would keep it still at its poster."), "model triangles alone");
+            "quality_auto": "heavy"
+        })), App.tr("This scene draws more model triangles than this device holds: frames may drop and battery use rise at every level."), "model triangles alone");
         same(reasons.note(shown({
             "quality_auto": "still"
-        })), App.tr("This scene is too heavy for this device, so automatic quality keeps it still at its poster. A fixed level plays it anyway, with fewer frames per second and more battery use."), "a still scene");
+        })), "", "the word automatic quality no longer sends");
         same(reasons.note(shown({})), "", "a scene that fits");
         const steady = App.tr("Frames fit: the level holds.");
         same(reasons.timing(shown(timed)), App.tr("Measured GPU time: %1 ms a frame, for a target of %2 ms. %3", "25.0", "16.7", steady), "the measured time");
@@ -73,6 +73,10 @@ QtObject {
             "quality_verdict": "lower"
         })));
         same(lowered, App.tr("Measured GPU time: %1 ms a frame, for a target of %2 ms. %3", "25.0", "16.7", App.tr("Frames take longer than the target: the next time the scene is out of sight it goes down a level.")), "a lower level waits until unseen");
+        const lowest = reasons.timing(shown(Object.assign({}, timed, {
+            "quality_verdict": "lowest"
+        })));
+        same(lowest, App.tr("Measured GPU time: %1 ms a frame, for a target of %2 ms. %3", "25.0", "16.7", App.tr("Frames take longer than the target at the lowest level: the scene keeps playing, with fewer frames a second.")), "the lowest level keeps playing");
         reasons.destroy();
     }
 

@@ -105,9 +105,6 @@ Kirigami.ApplicationWindow {
         host: root
     }
 
-    StillAsk {
-    }
-
     LayoutOffer {
         host: root
     }

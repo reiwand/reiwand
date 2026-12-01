@@ -55,8 +55,8 @@ pub fn cost(dir: &Path, doc: &Value, quality: Quality) -> Value {
             let memory: u64 = models.iter().map(|m| m.texture_bytes(cap.texture)).sum();
             let busy = scene.cost(t.quality(false)) > t.budget();
             let over = scene.model_triangles(Quality::Q0) > cap.triangles;
-            let poster = over || scene.cost(Quality::Q0) > t.budget();
-            json!({ "tier": t, "fits": v.fits && !busy && !over, "poster": poster, "reasons": v.reasons, "busy": busy, "memory": memory,
+            let lowest = over || scene.cost(Quality::Q0) > t.budget();
+            json!({ "tier": t, "fits": v.fits && !busy && !over, "lowest": lowest, "reasons": v.reasons, "busy": busy, "memory": memory,
                 "triangles": cap.triangles, "texture": cap.texture, "quality": t.quality(false), "shadows": cap.shadows })
         })
         .collect();

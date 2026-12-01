@@ -40,15 +40,15 @@ TestCase {
             "quality_auto": ""
         }, over, timed))), "");
         compare(reasons.note(shown(Object.assign({
-            "quality_auto": "stop",
+            "quality_auto": "heavy",
             "left_out": ["a"]
-        }, over))), cost + " Automatic quality would keep it still at its poster. Effects left out to protect the graphics card stay out at every level: 1");
+        }, over))), cost + " It stays heavy at the lowest level, so frames may drop at every level. Effects left out to protect the graphics card stay out at every level: 1");
         verify(reasons.note(shown({
-            "quality_auto": "stop"
+            "quality_auto": "heavy"
         })).startsWith("This scene draws more model triangles"));
-        verify(reasons.note(shown({
+        compare(reasons.note(shown({
             "quality_auto": "still"
-        })).startsWith("This scene is too heavy for this device"));
+        })), "");
         compare(reasons.note(shown({})), "");
     }
 
@@ -71,8 +71,11 @@ TestCase {
 
     function test_the_note_of_a_slow_scene_is_not_a_statistic() {
         compare(reasons.note(shown({
-            "quality_auto": "still"
-        })).startsWith("This scene is too heavy for this device"), true);
+            "quality_auto": "heavy"
+        })).startsWith("This scene draws more model triangles"), true);
+        compare(reasons.stats(shown({
+            "quality_verdict": "lowest"
+        }), {}).pop(), ["Level", "Keeps playing at the lowest level, with fewer frames a second"]);
         verify(typeof reasons.level === "undefined", "the sentence of the level is gone from the view");
     }
 

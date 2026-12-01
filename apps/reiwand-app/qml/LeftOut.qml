@@ -36,7 +36,7 @@ QtObject {
             "fits": daemon.tr("Frames fit: the level holds."),
             "lower": daemon.tr("Frames take longer than the target: the next time the scene is out of sight it goes down a level."),
             "room": daemon.tr("Frames have time to spare: the next time the scene is out of sight it tries the level above."),
-            "still": daemon.tr("Even the lowest level is far too slow: the next time the scene is out of sight it stays still at its poster.")
+            "lowest": daemon.tr("Frames take longer than the target at the lowest level: the scene keeps playing, with fewer frames a second.")
         };
         const step = steps[info.quality_verdict ?? ""];
         if (!step)
@@ -55,15 +55,12 @@ QtObject {
         const period = Number(info.quality_period_ms);
         const slow = daemon.tr("Its frames take %1 ms on the graphics card, more than the %2 ms a frame has at %3 frames a second: frames drop and battery use rises.", Number(info.quality_frame_ms).toFixed(1), period.toFixed(1), period > 0 ? Math.round(1000 / period) : 0);
         const timed = info.quality_frame_ms !== null && info.quality_frame_ms !== undefined;
-        const would = auto === "stop" ? daemon.tr("Automatic quality would keep it still at its poster.") : daemon.tr("Automatic quality would lower it.");
         if (auto === "lower")
-            return [timed ? slow : cost, would, kept].filter(t => t).join(" ");
-        if (auto === "stop" && over)
-            return [cost, would, kept].filter(t => t).join(" ");
-        if (auto === "stop")
-            return [daemon.tr("This scene draws more model triangles than this device holds: frames may drop and battery use rise. Automatic quality would keep it still at its poster."), kept].filter(t => t).join(" ");
-        if (auto === "still")
-            return [daemon.tr("This scene is too heavy for this device, so automatic quality keeps it still at its poster. A fixed level plays it anyway, with fewer frames per second and more battery use."), kept].filter(t => t).join(" ");
+            return [timed ? slow : cost, daemon.tr("Automatic quality would lower it."), kept].filter(t => t).join(" ");
+        if (auto === "heavy" && over)
+            return [cost, daemon.tr("It stays heavy at the lowest level, so frames may drop at every level."), kept].filter(t => t).join(" ");
+        if (auto === "heavy")
+            return [daemon.tr("This scene draws more model triangles than this device holds: frames may drop and battery use rise at every level."), kept].filter(t => t).join(" ");
         return "";
     }
 }

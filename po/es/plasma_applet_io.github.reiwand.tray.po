@@ -359,35 +359,8 @@ msgstr ""
 
 #: integrations/plasma-tray/contents/ui/LeftOut.qml
 #, kde-format
-msgid "Automatic quality would keep it still at its poster."
-msgstr "La calidad automática la dejaría quieta en su póster."
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
 msgid "Automatic quality would lower it."
 msgstr "La calidad automática la bajaría."
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid ""
-"This scene draws more model triangles than this device holds: frames may "
-"drop and battery use rise. Automatic quality would keep it still at its "
-"poster."
-msgstr ""
-"Esta escena dibuja más triángulos de modelos de los que aguanta este equipo: "
-"puede perder fotogramas y gastar más batería. La calidad automática la "
-"dejaría quieta en su póster."
-
-#: integrations/plasma-tray/contents/ui/LeftOut.qml
-#, kde-format
-msgid ""
-"This scene is too heavy for this device, so automatic quality keeps it still "
-"at its poster. A fixed level plays it anyway, with fewer frames per second "
-"and more battery use."
-msgstr ""
-"Esta escena es demasiado pesada para este equipo, así que la calidad "
-"automática la deja quieta en su póster. Un nivel fijo la reproduce igual, "
-"con menos fotogramas por segundo y más gasto de batería."
 
 #: integrations/plasma-tray/contents/ui/More.qml
 #, kde-format
@@ -950,5 +923,21 @@ msgstr "Prueba el nivel de arriba la próxima vez que no se vea"
 
 #: integrations/plasma-tray/contents/ui/LeftOut.qml
 #, kde-format
-msgid "Stays still at its poster the next time it is out of sight"
-msgstr "Queda quieta en su póster la próxima vez que no se vea"
+msgid "Keeps playing at the lowest level, with fewer frames a second"
+msgstr "Sigue moviéndose en el nivel más bajo, con menos fotogramas por segundo"
+
+#: integrations/plasma-tray/contents/ui/LeftOut.qml
+#, kde-format
+msgid "It stays heavy at the lowest level, so frames may drop at every level."
+msgstr ""
+"Sigue siendo pesada en el nivel más bajo, así que puede perder fotogramas en"
+" cualquier nivel."
+
+#: integrations/plasma-tray/contents/ui/LeftOut.qml
+#, kde-format
+msgid ""
+"This scene draws more model triangles than this device holds: frames may "
+"drop and battery use rise at every level."
+msgstr ""
+"Esta escena dibuja más triángulos de modelos de los que aguanta este equipo:"
+" puede perder fotogramas y gastar más batería en cualquier nivel."

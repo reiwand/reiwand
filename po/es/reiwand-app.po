@@ -3433,32 +3433,8 @@ msgstr ""
 "gasta más batería."
 
 #: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
-msgid "Automatic quality would keep it still at its poster."
-msgstr "La calidad automática la dejaría quieta en su póster."
-
-#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
 msgid "Automatic quality would lower it."
 msgstr "La calidad automática la bajaría."
-
-#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
-msgid ""
-"This scene draws more model triangles than this device holds: frames may "
-"drop and battery use rise. Automatic quality would keep it still at its "
-"poster."
-msgstr ""
-"Esta escena dibuja más triángulos de modelos de los que aguanta este equipo: "
-"puede perder fotogramas y gastar más batería. La calidad automática la "
-"dejaría quieta en su póster."
-
-#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
-msgid ""
-"This scene is too heavy for this device, so automatic quality keeps it still "
-"at its poster. A fixed level plays it anyway, with fewer frames per second "
-"and more battery use."
-msgstr ""
-"Esta escena es demasiado pesada para este equipo, así que la calidad "
-"automática la deja quieta en su póster. Un nivel fijo la reproduce igual, "
-"con menos fotogramas por segundo y más gasto de batería."
 
 #: apps/reiwand-app/qml/LibraryAdd.qml
 msgid "A newer version of this wallpaper is already in your library."
@@ -4019,10 +3995,6 @@ msgstr "Ajuste"
 #: apps/reiwand-app/qml/NowControls.qml apps/reiwand-app/qml/OutputControls.qml
 msgid "Filter"
 msgstr "Filtro"
-
-#: apps/reiwand-app/qml/NowLayers.qml
-msgid "Still at its poster"
-msgstr "Quieta en su póster"
 
 #: apps/reiwand-app/qml/NowPlaylist.qml
 msgid "Rotating on your desktop: the list “%1”"
@@ -11443,10 +11415,6 @@ msgid "fits"
 msgstr "cabe"
 
 #: apps/reiwand-app/qml/SceneModelCost.qml
-msgid "shows its poster"
-msgstr "muestra su póster"
-
-#: apps/reiwand-app/qml/SceneModelCost.qml
 #: apps/reiwand-app/qml/SceneModelInfo.qml
 msgid "too heavy"
 msgstr "demasiado pesado"
@@ -13710,20 +13678,6 @@ msgid ""
 msgstr ""
 "Quieta en su póster: tiene destellos y los fondos con destellos están "
 "apagados en Ajustes › Reproducción."
-
-#: apps/reiwand-app/qml/SceneStill.qml
-msgid ""
-"Still on its poster: it is too heavy for this computer with the automatic "
-"quality. If you play it anyway it uses the lowest quality: it may drop "
-"frames and use more battery."
-msgstr ""
-"Quieta en su póster: es demasiado pesada para este equipo con la calidad "
-"automática. Si la reproduces igual usará la calidad más baja: puede perder "
-"fotogramas y gastar más batería."
-
-#: apps/reiwand-app/qml/SceneStill.qml apps/reiwand-app/qml/StillAsk.qml
-msgid "Play anyway"
-msgstr "Reproducir igual"
 
 #: apps/reiwand-app/qml/SceneSwarm.qml
 msgid "Drag to move this control point for this layer only"
@@ -17987,16 +17941,6 @@ msgstr ""
 #: apps/reiwand-app/qml/Stars.qml
 msgid "Stars: %1"
 msgstr "Estrellas: %1"
-
-#: apps/reiwand-app/qml/StillAsk.qml
-msgid ""
-"“%1” stays still on its poster. It is too heavy for this computer with the "
-"automatic quality. If you play it anyway it uses the lowest quality: it may "
-"drop frames and use more battery."
-msgstr ""
-"«%1» se queda quieta en su póster. Es demasiado pesada para este equipo con "
-"la calidad automática. Si la reproduces igual usará la calidad más baja: "
-"puede perder fotogramas y gastar más batería."
 
 #: apps/reiwand-app/qml/StringsEngine.qml
 msgid "Texts of the engine"
@@ -23764,14 +23708,34 @@ msgid ""
 "the level above."
 msgstr "A los fotogramas les sobra tiempo: la próxima vez que la escena no se vea prueba el nivel de arriba."
 
-#: apps/reiwand-app/qml/LeftOut.qml
-msgid ""
-"Even the lowest level is far too slow: the next time the scene is out of "
-"sight it stays still at its poster."
-msgstr "Ni el nivel más bajo alcanza: la próxima vez que la escena no se vea queda quieta en su póster."
-
 #: apps/reiwand-app/qml/QualityPicker.qml
 msgid ""
 "Automatic: starts at the highest and changes only while the scene is out of "
 "sight"
 msgstr "Automática: empieza en la más alta y solo cambia mientras la escena no se ve"
+
+#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
+msgid ""
+"Frames take longer than the target at the lowest level: the scene keeps "
+"playing, with fewer frames a second."
+msgstr ""
+"Los fotogramas tardan más que el objetivo en el nivel más bajo: la escena "
+"sigue moviéndose, con menos fotogramas por segundo."
+
+#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
+msgid "It stays heavy at the lowest level, so frames may drop at every level."
+msgstr ""
+"Sigue siendo pesada en el nivel más bajo, así que puede perder fotogramas en"
+" cualquier nivel."
+
+#: apps/reiwand-app/qml/LeftOut.qml apps/reiwand-app/qml/SettingsCheck.qml
+msgid ""
+"This scene draws more model triangles than this device holds: frames may "
+"drop and battery use rise at every level."
+msgstr ""
+"Esta escena dibuja más triángulos de modelos de los que aguanta este equipo:"
+" puede perder fotogramas y gastar más batería en cualquier nivel."
+
+#: apps/reiwand-app/qml/SceneModelCost.qml
+msgid "heavy even at the lowest level"
+msgstr "pesada incluso en el nivel más bajo"
