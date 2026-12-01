@@ -44,6 +44,7 @@
       "visible": true,
       "blend": "normal",
       "blend_space": "canvas",
+      "effect_area": "canvas",
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",

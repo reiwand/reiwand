@@ -14,6 +14,7 @@ impl Check<'_> {
             ("effect_edge", layer.effect_edge.is_some()),
             ("effect_output", layer.effect_output.is_some()),
             ("effect_plane", layer.effect_plane.is_some()),
+            ("effect_area", layer.effect_area.is_some()),
             ("effect_input", input),
         ];
         for (name, _) in written.iter().filter(|(_, w)| !layer.effects.is_empty() && !w) {

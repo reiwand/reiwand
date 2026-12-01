@@ -21,6 +21,9 @@ fn before(mut doc: Value) -> Value {
             }
         }
     }
+    for layer in doc["layers"].as_array_mut().into_iter().flatten() {
+        assert!(layer.as_object_mut().unwrap().remove("effect_area").is_none_or(|w| w == "canvas"));
+    }
     doc
 }
 

@@ -755,6 +755,7 @@
       "cache": false,
       "color": "#ffffff",
       "depth_test": false,
+      "effect_area": "canvas",
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",

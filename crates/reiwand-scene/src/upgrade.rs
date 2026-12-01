@@ -24,5 +24,20 @@ pub fn convert(text: &str) -> Result<Option<String>, String> {
     for asset in assets.filter_map(Value::as_object_mut) {
         asset.entry("levels").or_insert_with(|| Value::from("built"));
     }
+    area(&mut doc);
     serde_json::to_string_pretty(&doc).map(|t| Some(t + "\n")).map_err(|e| e.to_string())
+}
+
+fn area(value: &mut Value) {
+    match value {
+        Value::Array(list) => list.iter_mut().for_each(area),
+        Value::Object(map) => {
+            map.values_mut().for_each(area);
+            let effects = map.get("effects").and_then(Value::as_array).is_some_and(|e| !e.is_empty());
+            if effects && map.get("type").is_some_and(Value::is_string) {
+                map.entry("effect_area").or_insert_with(|| Value::from("canvas"));
+            }
+        }
+        _ => {}
+    }
 }

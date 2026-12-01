@@ -502,6 +502,7 @@
   "Layer.cone": [30.0, 60.0],
   "Layer.depth": null,
   "Layer.depth_test": false,
+  "Layer.effect_area": null,
   "Layer.effect_density": null,
   "Layer.effect_edge": null,
   "Layer.effect_output": null,

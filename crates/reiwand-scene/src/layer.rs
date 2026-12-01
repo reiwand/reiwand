@@ -41,6 +41,13 @@ pub enum EffectPlane {
     Layer,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum EffectArea {
+    Canvas,
+    Layer,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct Layer {
     pub id: String,
@@ -96,6 +103,9 @@ pub struct Layer {
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub effect_plane: Option<EffectPlane>,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
+    #[schemars(extend("x-null" = true, "x-block" = true))]
+    pub effect_area: Option<EffectArea>,
     #[serde(flatten)]
     pub kind: Kind,
 }
@@ -129,6 +139,7 @@ impl Layer {
             effect_edge: None,
             effect_output: None,
             effect_plane: None,
+            effect_area: None,
             kind,
         }
     }

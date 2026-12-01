@@ -127,6 +127,7 @@ Kind.stroke	block
 Layer.anchor	block
 Layer.attach	block
 Layer.brightness	block
+Layer.effect_area	block
 Layer.effect_density	block
 Layer.effect_edge	block
 Layer.effect_output	block
