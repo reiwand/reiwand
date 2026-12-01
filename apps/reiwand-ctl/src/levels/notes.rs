@@ -14,24 +14,10 @@ pub fn page_notes(o: &OutputState) -> Vec<String> {
 
 pub fn note(o: &OutputState) -> Option<String> {
     let over = o.quality_budget > 0.0 && o.quality_cost > o.quality_budget;
-    let would = |auto: &str| {
-        if auto == "stop" { tr(told("keep it still at its poster")) } else { tr(told("lower it")) }
-    };
-    let cost = |auto: &str| {
-        fill(
-            told(
-                "this scene costs %1 units a frame at %2, more than the %3 this device is estimated to hold: frames may drop and battery use rise; automatic quality would %4",
-            ),
-            &[
-                &format!("{:.1}", o.quality_cost),
-                &o.quality,
-                &format!("{:.0}", o.quality_budget),
-                &would(auto),
-            ],
-        )
+    let cost = |text: &str| {
+        fill(text, &[&format!("{:.1}", o.quality_cost), &o.quality, &format!("{:.0}", o.quality_budget)])
     };
     let note = match (o.quality_auto.as_str(), o.quality_timing.quality_frame_ms) {
-        ("still", _) => tr(STOPPED),
         ("lower", Some(ms)) => fill(
             told(
                 "its frames take %1 ms on the graphics card at %2, more than the %3 ms a frame has at %4 frames a second: frames drop and battery use rises; automatic quality would lower it",
@@ -46,8 +32,13 @@ pub fn note(o: &OutputState) -> Option<String> {
                     .map_or(0, |p| (1000.0 / p).round() as u32),
             ],
         ),
-        ("stop", _) if !over => TRIANGLES.to_owned(),
-        (auto @ ("stop" | "lower"), _) => cost(auto),
+        ("heavy", _) if !over => tr(TRIANGLES),
+        ("heavy", _) => cost(told(
+            "this scene costs %1 units a frame at %2, more than the %3 this device is estimated to hold, and it stays heavy at the lowest level: frames may drop and battery use rise at every level",
+        )),
+        ("lower", _) => cost(told(
+            "this scene costs %1 units a frame at %2, more than the %3 this device is estimated to hold: frames may drop and battery use rise; automatic quality would lower it",
+        )),
         _ => return None,
     };
     let left = o.left_out.len();
@@ -73,15 +64,14 @@ pub fn sandbox_note(o: &OutputState) -> Option<String> {
     (o.sandbox == "reduced")
         .then(|| tr(told("its web engine runs without part of its sandbox on this computer")))
 }
-const STOPPED: &str = told(
-    "this scene is too heavy for this device and automatic quality keeps it still at its poster; a fixed level such as reiwand-ctl quality q0 plays it anyway, with fewer frames per second and more battery use",
-);
 pub fn sandbox_lines(outputs: &BTreeMap<String, OutputState>, ours: impl Fn(&String) -> bool) -> Vec<String> {
     let reduced = outputs.iter().filter(|(name, _)| ours(name));
     reduced.filter_map(|(name, o)| Some(format!("{name}: {}", sandbox_note(o)?))).collect()
 }
 
-const TRIANGLES: &str = "this scene draws more model triangles than this device holds: frames may drop and battery use rise; automatic quality would keep it still at its poster";
+const TRIANGLES: &str = told(
+    "this scene draws more model triangles than this device holds: frames may drop and battery use rise at every level",
+);
 const WORDS: [&str; 2] = ["effect stays", "effects stay"];
 
 pub(super) fn off(used: &reiwand_core::model::SceneInputs) -> Vec<&'static str> {

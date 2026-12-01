@@ -2942,24 +2942,6 @@ msgid "the page reported an error and may not be drawing: %1"
 msgstr "la página informó de un error y puede que no se esté dibujando: %1"
 
 #: apps/reiwand-ctl/src/levels/notes.rs
-msgid "keep it still at its poster"
-msgstr "la dejará quieta en su imagen de portada"
-
-#: apps/reiwand-ctl/src/levels/notes.rs
-msgid "lower it"
-msgstr "la bajará"
-
-#: apps/reiwand-ctl/src/levels/notes.rs
-msgid ""
-"this scene costs %1 units a frame at %2, more than the %3 this device is "
-"estimated to hold: frames may drop and battery use rise; automatic quality "
-"would %4"
-msgstr ""
-"esta escena cuesta %1 unidades por fotograma en %2, más que las %3 que se "
-"estima que aguanta este dispositivo: pueden perderse fotogramas y subir el "
-"uso de batería; la calidad automática %4"
-
-#: apps/reiwand-ctl/src/levels/notes.rs
 msgid ""
 "its frames take %1 ms on the graphics card at %2, more than the %3 ms a "
 "frame has at %4 frames a second: frames drop and battery use rises; "
@@ -2976,17 +2958,6 @@ msgstr "%1; %2 %3 fuera en todos los niveles para proteger la tarjeta gráfica"
 #: apps/reiwand-ctl/src/levels/notes.rs
 msgid "its web engine runs without part of its sandbox on this computer"
 msgstr "su motor web funciona sin una parte de su aislamiento en este equipo"
-
-#: apps/reiwand-ctl/src/levels/notes.rs
-msgid ""
-"this scene is too heavy for this device and automatic quality keeps it still "
-"at its poster; a fixed level such as reiwand-ctl quality q0 plays it anyway, "
-"with fewer frames per second and more battery use"
-msgstr ""
-"esta escena es demasiado pesada para este dispositivo y la calidad "
-"automática la deja quieta en su imagen de portada; un nivel fijo como "
-"reiwand-ctl quality q0 la reproduce igual, con menos fotogramas por segundo "
-"y más uso de batería"
 
 #: apps/reiwand-ctl/src/levels/notes.rs
 msgid ""
@@ -6836,3 +6807,33 @@ msgstr "auto (empieza en q3 y solo baja mientras la escena no se ve) o un nivel 
 #: apps/reiwand-ctl/src/levels/notes.rs
 msgid "not yet, %1"
 msgstr "todavía no, %1"
+
+#: apps/reiwand-ctl/src/levels/notes.rs
+msgid ""
+"this scene costs %1 units a frame at %2, more than the %3 this device is "
+"estimated to hold, and it stays heavy at the lowest level: frames may drop "
+"and battery use rise at every level"
+msgstr ""
+"esta escena cuesta %1 unidades por fotograma en %2, más que las %3 que se "
+"estima que aguanta este dispositivo, y sigue siendo pesada en el nivel más "
+"bajo: pueden perderse fotogramas y subir el uso de batería en cualquier "
+"nivel"
+
+#: apps/reiwand-ctl/src/levels/notes.rs
+msgid ""
+"this scene costs %1 units a frame at %2, more than the %3 this device is "
+"estimated to hold: frames may drop and battery use rise; automatic quality "
+"would lower it"
+msgstr ""
+"esta escena cuesta %1 unidades por fotograma en %2, más que las %3 que se "
+"estima que aguanta este dispositivo: pueden perderse fotogramas y subir el "
+"uso de batería; la calidad automática la bajaría"
+
+#: apps/reiwand-ctl/src/levels/notes.rs
+msgid ""
+"this scene draws more model triangles than this device holds: frames may "
+"drop and battery use rise at every level"
+msgstr ""
+"esta escena dibuja más triángulos de modelos de los que aguanta este "
+"dispositivo: pueden perderse fotogramas y subir el uso de batería en "
+"cualquier nivel"
