@@ -32,7 +32,7 @@ fn trails_keep_the_path_each_particle_took() {
         run.view.set_particle_trails(r, tier);
         run.frame(r, 0.0);
         let pixels = (0..10).map(|_| run.frame(r, 1.0 / 30.0)).last().unwrap();
-        let [head, middle, tail, before] = [58, 50, 42, 30].map(|x| at(&pixels, x, 40)[0]);
+        let [head, middle, tail, before] = [60, 52, 44, 32].map(|x| at(&pixels, x, 40)[0]);
         assert!(head > 200 && before < 10, "gpu {gpu}: {head} {before}");
         if tier == Tier::T0 {
             assert!(middle < 10, "no trails on the lowest level, gpu {gpu}");

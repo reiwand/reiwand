@@ -120,5 +120,8 @@ pub(super) fn spawn(
         spare: [0.0, ev.map_or(0.0, |e| e.depth)],
     };
     remap(&mut out, s);
+    let dt = s.clock[0];
+    out.pos = [out.pos[0] + out.vel[0] * dt, out.pos[1] + out.vel[1] * dt];
+    out.depth[0] += out.depth[1] * dt;
     out
 }

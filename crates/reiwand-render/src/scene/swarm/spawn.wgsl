@@ -90,5 +90,7 @@ fn spawn(e: u32, id: u32, ev: Event, hatched: bool, order: u32) -> Particle {
         p.spare.y = ev.depth;
     }
     remap(&p);
+    p.pos += p.vel * sim.clock.x;
+    p.depth.x += p.depth.y * sim.clock.x;
     return p;
 }

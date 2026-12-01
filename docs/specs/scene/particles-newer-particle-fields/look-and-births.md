@@ -46,6 +46,11 @@ positions as its own `trail` asks for, or none.
 
 ## Where particles are born
 
+- **The step of birth.** A particle born in a step already moves in that step: once its starting
+  values are set (remaps included), its place moves by its starting speed times the step, and its depth
+  by its starting depth speed. Forces start in the next step, and its age starts at 0. So a particle
+  emitted at `p` with speed `v` is at `p + v · dt` in the first frame that draws it, on the CPU and the
+  GPU alike; trails, and children born with it, start there.
 - **Emission from a layer.** The `layer` shape draws the layer `id` (an image, a text, a mesh, a
   group, with its effects) once, at most 256 pixels on its longer side (512 when it covers more than
   1 024 pixels), keeps the opaque pixels whose alpha is above `threshold` (at most 4 096 of them,
