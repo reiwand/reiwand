@@ -56,6 +56,7 @@ mod tether;
 mod tilt;
 mod tone;
 mod tune;
+mod unclamped;
 mod wall;
 mod walls;
 mod wave;

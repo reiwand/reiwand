@@ -35,6 +35,8 @@ pub fn check(path: &Path, json: bool) -> Result<()> {
     let listed = manifest.features();
     let (needed, missing) = review::needs(&manifest, &facts);
     let platforms = review::platforms(&manifest, &facts);
+    let warned = features::warnings(&manifest, &facts);
+    let cautions = cautions.into_iter().filter(|c| !warned.iter().any(|w| c.ends_with(&format!(": {w}"))));
     let report = json!({
         "path": path, "schema": manifest.schema, "id": manifest.id, "version": manifest.version,
         "kind": manifest.kind, "title": manifest.title_in(&reiwand_core::locale::languages()),
@@ -44,7 +46,7 @@ pub fn check(path: &Path, json: bool) -> Result<()> {
         "inputs": manifest.inputs.iter().map(|i| i.name()).collect::<Vec<_>>(),
         "features": needed, "declared": listed, "missing": missing,
         "facets": facts.facets, "languages": manifest.locales(), "platforms": platforms,
-        "warnings": features::warnings(&manifest, &facts).into_iter().chain(cautions).collect::<Vec<_>>(),
+        "warnings": warned.iter().cloned().chain(cautions).collect::<Vec<_>>(),
         "problems": problems,
     });
     match json {
