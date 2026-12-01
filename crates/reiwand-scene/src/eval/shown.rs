@@ -98,6 +98,8 @@ pub(crate) fn content<'a>(
                 texture,
                 relief: None,
                 posing: m.posing,
+                mix: m.alpha_mix,
+                sheet: cx.scene.sheets.contains_key(&layer.id),
             }
         }
         Kind::Model(m) => {

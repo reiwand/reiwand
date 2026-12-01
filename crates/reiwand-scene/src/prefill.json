@@ -480,6 +480,7 @@
   "Init.velocity": null,
   "Layer.aim3d": null,
   "Layer.align": "center",
+  "Layer.alpha_mix": "light",
   "Layer.anchor": null,
   "Layer.animations": [],
   "Layer.attach": null,

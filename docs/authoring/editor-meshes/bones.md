@@ -105,6 +105,23 @@ reiwand-ctl scene act my-scene parts '{"layer":"doll","depth":{"scale":2}}'
 reiwand-ctl scene act my-scene mesh_depth '{"layer":"doll","by":20,"radius":0.15,"points":[[0.5,0.5]]}'
 ```
 
+## How to choose how soft edges mix
+
+**Where it is:** the mesh's inspector, in the "Mesh" section.
+
+**Steps:**
+
+1. **Soft edges** chooses how semi-transparent edges, and a mask picture, reach a canvas whose
+   blend space is sRGB: **Mixed in light, as before** (`light`) or **Mixed like an image layer**
+   (`canvas`), which draws the same pixels as an image layer with that texture. On a linear canvas
+   both look the same.
+
+**In the terminal:**
+
+```sh
+reiwand-ctl scene act my-scene set '{"pointer":"/scene/layers/0/alpha_mix","value":"canvas"}'
+```
+
 ## How to make a chain of bones reach a target
 
 A chain (inverse kinematics, "ik") bends several bones so that the last one reaches a target.

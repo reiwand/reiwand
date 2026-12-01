@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 fn picture_masks_of_a_mesh_are_posed_with_it_by_one_hidden_copy_per_picture() {
     let effect =
         |mask: serde_json::Value| json!({ "effect": "waves", "params": { "amplitude": 4 }, "mask": mask });
-    let fox = json!({ "blend_space": "canvas", "id": "fox", "type": "mesh", "mesh": "arm", "texture": "skin", "size": [64, 64], "color": "#ff0000",
+    let fox = json!({ "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "mesh": "arm", "texture": "skin", "size": [64, 64], "color": "#ff0000",
         "clips": [{ "id": "wave", "animation": "wave" }], "animations": [{ "clip": "wave" }],
         "mask": { "texture": "ink" },
         "effects": [effect(json!({ "texture": "ink", "channel": "r" })), effect(json!({ "texture": "veil" })),
@@ -55,7 +55,7 @@ fn inked(scene: serde_json::Value) -> Runtime {
 }
 
 fn inked_fox(id: &str) -> serde_json::Value {
-    json!({ "blend_space": "canvas", "id": id, "type": "mesh", "mesh": "arm", "size": [64, 64], "mask": { "texture": "ink" } })
+    json!({ "blend_space": "canvas", "id": id, "type": "mesh", "alpha_mix": "light", "mesh": "arm", "size": [64, 64], "mask": { "texture": "ink" } })
 }
 
 fn turned(ids: &[&str]) -> ScriptOutputs {

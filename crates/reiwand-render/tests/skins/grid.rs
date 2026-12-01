@@ -19,7 +19,7 @@ fn column() -> RgbaImage {
 fn row(r: &Renderer, posing: &str) -> Vec<u8> {
     let glb = Sketch::cut(&vec![255; (PICTURE * PICTURE) as usize], [PICTURE, PICTURE], Cut::Grid, 8).glb();
     let place = json!({ "position": [300.0, 300.0], "scale": [1.353, 1.353], "rotation": 0.0, "skew": [0.0, 0.0], "origin": [0.5, 0.5] });
-    let layer = json!({ "blend_space": "canvas", "id": "fox", "type": "mesh", "mesh": "mesh", "texture": "pic",
+    let layer = json!({ "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "mesh": "mesh", "texture": "pic",
         "size": [PICTURE, PICTURE], "transform": place, "posing": posing });
     let doc = json!({ "schema": SCHEMA, "canvas": { "size": [CANVAS, CANVAS], "background": "#000000" },
         "assets": { "pic": { "path": "pic.png", "mipmaps": false }, "mesh": { "path": "mesh.glb" } }, "layers": [layer] });

@@ -1,7 +1,6 @@
 use super::item::{Item, gradient, premultiplied, scale_of, shape, toned};
 use super::map::Map;
 use super::paint::{Painter, Target};
-use super::skins::size::margins;
 use super::{Op, Src};
 use reiwand_scene::{Affine, Blend, BlendSpace, Content, Layout, Mask, SpectrumStyle, Wrapping};
 
@@ -9,6 +8,7 @@ mod compose;
 mod gobo;
 mod lit;
 mod masks;
+mod meshed;
 
 impl Painter<'_, '_, '_> {
     pub(crate) fn content(
@@ -73,24 +73,7 @@ impl Painter<'_, '_, '_> {
                 (item.color, item.shape) = (toned(d.tint, d.brightness, srgb, opacity), [1.0, 0.0, 1.0, 1.0]);
                 Some(("fs_picture", item, self.ext(image)))
             }
-            Content::Mesh { layer, texture, .. } => {
-                let skin = self.skins.get(*layer)?;
-                if skin.sheeted {
-                    self.sheet(i, layer, texture.as_deref());
-                }
-                let room = margins(size, skin.extent);
-                let toned = toned(d.tint, d.brightness, srgb, opacity);
-                (item.size[2], item.color, item.shape) = (0.0, toned, [1.0, 0.0, 1.0, 1.0]);
-                if let Some(uv) = skin.placed.and_then(|_| self.pinned_uv(i)) {
-                    return Some(("fs_texture", Item { uv, ..item }, self.ext(&skin.image)));
-                }
-                if room == [0.0; 2] {
-                    return Some(("fs_picture", item, self.ext(&skin.image)));
-                }
-                let [sx, sy] = room.map(|r| 1.0 / (1.0 + 2.0 * r));
-                item.uv = [room[0] * sx, room[1] * sy, sx, sy];
-                Some(("fs_texture", item, self.ext(&skin.image)))
-            }
+            Content::Mesh { .. } => self.meshed(i, item, size, opacity),
             Content::Shape { shape: s, fill, gradient: g, stroke } => {
                 let (size, params, place) = shape(s);
                 (item.size, item.shape, item.place) =

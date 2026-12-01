@@ -122,7 +122,9 @@ pub fn template(
         "image" => json!({ "id": id, "type": "image", "image": asset("image")?}),
         "video" => json!({ "id": id, "type": "video", "video": asset("video")?}),
         "sound" => json!({ "id": id, "type": "sound", "sound": asset("sound")?}),
-        "mesh" => json!({ "id": id, "type": "mesh", "mesh": asset("model")?}),
+        "mesh" => {
+            json!({ "id": id, "type": "mesh", "alpha_mix": "light", "mesh": asset("model")?})
+        }
         "model" => json!({ "id": id, "type": "model", "model": asset("model")?}),
         "shapes" => {
             let pools = doc.pointer("/scene/pools").and_then(Value::as_object);

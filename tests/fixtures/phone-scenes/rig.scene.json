@@ -164,6 +164,7 @@
         "z": null
       },
       "type": "mesh",
+      "alpha_mix": "light",
       "visible": true
     }
   ],

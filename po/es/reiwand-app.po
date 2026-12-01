@@ -23729,3 +23729,15 @@ msgstr "Ventanas solapadas"
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Separate blocks"
 msgstr "Bloques separados"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Soft edges"
+msgstr "Bordes suaves"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Mixed in light, as before"
+msgstr "Mezclados en luz, como antes"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Mixed like an image layer"
+msgstr "Mezclados como en una capa de imagen"

@@ -26,7 +26,7 @@ and is the way to see which names you have to work with.
 
 ```json
     {
-      "blend_space": "canvas", "id": "figure", "type": "mesh", "mesh": "doll", "texture": "sky",
+      "blend_space": "canvas", "id": "figure", "type": "mesh", "alpha_mix": "light", "mesh": "doll", "texture": "sky",
       "size": [100, 100], "posing": "pixels",
       "transform": { "scale": [8, 8], "origin": "anchor", "rotation": 0.0, "skew": [0.0, 0.0] },
       "clips": [
@@ -85,6 +85,7 @@ and is the way to see which names you have to work with.
 | `texture` | those of the file | An image or video asset (or a value) that replaces the textures of the file. Without it, each part shows the image of its material (up to 64 per file; an image that repeats over its part, with coordinates outside 0 to 1, repeats up to 4 times per side, according to the wrap mode of the sampler of its texture in the file: repeat, mirrored repeat or clamp to edge; beyond 4 times the edge shows), or white. |
 | `size` | the canvas | The box in pixels that the mesh fills. |
 | `color` | white | Color that multiplies the mesh. |
+| `alpha_mix` | `light` | How soft edges reach a canvas with `blend_space: "srgb"`. `light` mixes the transparency of the texture in linear light, so semi-transparent edges come out lighter than in an image layer, and reads a mask picture as a color. `canvas` draws the same pixels as an image layer showing that texture, mask included. On a `linear` canvas both are the same. |
 | `parts` | | Per part (the name of a mesh of the file): `order`, `clip_to` and `visible`. |
 | `depth` | | `{ "scale", "cull", "sort" }`: depth of the vertices. |
 | `clips` | | Up to 64 animation stretches. |

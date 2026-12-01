@@ -73,6 +73,7 @@ mod measure;
 mod measured;
 mod media;
 mod memory;
+mod mixing;
 mod model;
 mod mpeg;
 mod oklab;

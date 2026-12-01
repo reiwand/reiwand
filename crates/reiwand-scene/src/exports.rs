@@ -80,6 +80,7 @@ pub use crate::measure::MAX_BUILD;
 pub use crate::measured::{Calibration, calibrate};
 pub use crate::media::{COVER_SIDE, Cover, MEDIA_TRIGGERS, Media, Reading};
 pub use crate::memory::{MAX_MEMORY, MAX_ZEROED};
+pub use crate::mixing::AlphaMix;
 pub use crate::model::{
     Alpha, Carved, Finish, Forge, ForgeMaterial, ForgeRig, ForgeShape, MAX_MODEL_TEXELS, MAX_MODEL_VERTICES,
     MAX_POSED_MORPHS, MAX_SCULPTS, MAX_TEXTURE, MODEL_FLOATS, MapUv, MapWrap, Model, ModelCaps, ModelTexture,

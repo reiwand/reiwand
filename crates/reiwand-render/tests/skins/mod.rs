@@ -1,3 +1,4 @@
+mod encoded;
 mod grid;
 mod halos;
 mod kit;

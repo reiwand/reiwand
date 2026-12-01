@@ -114,7 +114,7 @@ ctl scene act "$tuning" set '{"pointer": "/scene/canvas/background", "value": "#
 ctl scene import "$tuning" "$WORK/tune/red.png" --id red >/dev/null
 ctl scene act "$tuning" asset '{"asset": "cover", "cover": "current", "placeholder": "red"}' || fail "no cover asset was made"
 if ctl scene act "$tuning" asset '{"asset": "other", "cover": "current"}' 2>/dev/null; then fail "a cover without a placeholder was made"; fi
-ctl scene act "$tuning" add '{"pointer": "/scene/layers/-", "value": { "blend_space": "canvas", "id": "art", "image": "cover", "size": [1920, 1080], "transform": {"position": [960, 540]}, "type": "image"}}'
+ctl scene act "$tuning" add '{"pointer": "/scene/layers/-", "value": { "blend_space": "canvas", "id": "art", "image": "cover", "size": [1920, 1080], "transform": {"position": [960, 540]}, "type": "image" }}'
 ctl scene act "$tuning" add '{"pointer": "/scene/layers/-", "value": { "blend_space": "canvas", "id": "title", "size": 40, "text": {"media": "title"}, "transform": {"position": [40, 40]}, "type": "text"}}'
 ctl scene act "$tuning" add '{"pointer": "/scene/layers/-", "value": { "blend_space": "canvas", "id": "before", "image": "red", "size": [8, 8], "type": "image", "visible": false}}'
 ctl scene act "$tuning" set '{"pointer": "/scene/layers/1/text/placeholder", "value": "Nothing plays"}'

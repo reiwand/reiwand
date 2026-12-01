@@ -7,6 +7,7 @@ mod cast;
 mod grid;
 mod make;
 mod mipped;
+mod pass;
 #[cfg(test)]
 mod sharp;
 pub(crate) mod size;

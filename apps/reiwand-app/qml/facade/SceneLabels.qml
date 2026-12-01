@@ -4,6 +4,9 @@ import QtQuick
 QtObject {
     readonly property var words: ({
             "t": App.tr("Time"),
+            "alpha_mix": App.tr("Soft edges"),
+            "alpha_mix.light": App.tr("Mixed in light, as before"),
+            "alpha_mix.canvas": App.tr("Mixed like an image layer"),
             "taper": App.tr("Taper"),
             "transition": App.tr("Transition"),
             "curve": App.tr("Curve"),

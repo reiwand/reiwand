@@ -1,10 +1,12 @@
 use super::super::SceneView;
-use super::calls::{calls, cleared};
+use super::calls::calls;
 use super::size::{expanded, extent, margins, sized};
 use super::{PIECES, Place, Skin};
 use crate::texture::GpuImage;
 use crate::{RenderError, Renderer};
-use reiwand_scene::{Affine, Content, Frame, Posed, Posing, Relief, Rigged, Runtime, Within, Wrapping};
+use reiwand_scene::{
+    Affine, AlphaMix, Content, Frame, Posed, Posing, Relief, Rigged, Runtime, Within, Wrapping,
+};
 
 const DEEP: f32 = 1.0 / 131_072.0;
 
@@ -19,7 +21,10 @@ impl Renderer {
         let scale = screen.0[0].abs().max(screen.0[3].abs());
         let mut wave = super::wave::Wave::default();
         for d in &frame.draws {
-            let Content::Mesh { layer, size, pose, texture, relief, posing } = &d.content else { continue };
+            let Content::Mesh { layer, size, pose, texture, relief, posing, mix, sheet, .. } = &d.content
+            else {
+                continue;
+            };
             let Some(p) = runtime.puppet(layer) else { continue };
             let edge = self.max_edge();
             let atlased = texture.is_none() && (p.rig.pictures.len() > 1 || super::atlas::repeated(&p.rig));
@@ -57,8 +62,9 @@ impl Renderer {
             let stored = grid.is_some() && !atlased && video.is_none() && wrap == Wrapping::Clamp;
             let stored =
                 stored && found.is_some_and(|p| p.crop == [1.0; 2] && p.texture.mip_level_count() == 1);
-            if (skin.placed, skin.stored) != (grid, stored) {
-                (skin.placed, skin.stored, skin.generation) = (grid, stored, u64::MAX);
+            let looks = u8::from(*mix == AlphaMix::Canvas && view.srgb && !sheet) << 1;
+            if (skin.placed, skin.stored, skin.looks) != (grid, stored, looks) {
+                (skin.placed, skin.stored, skin.looks, skin.generation) = (grid, stored, looks, u64::MAX);
             }
             if skin.image.size() != fits {
                 (skin.image, skin.depth) = self.skin_targets(fits);
@@ -88,7 +94,8 @@ impl Renderer {
             let clips = p.posed().draws.iter().any(|d| d.clip.is_some());
             let plain = relief.is_none()
                 && (video.is_none() && padded.is_none() && !clips && wrap == Wrapping::Clamp)
-                && grid.is_none();
+                && grid.is_none()
+                && looks == 0;
             if plain && wave.joins(p, *size, fits) {
                 wave.add(layer, picture);
                 continue;
@@ -129,7 +136,7 @@ impl Renderer {
         skin.scratch.push([w, h, if relief.is_some() { DEEP } else { 0.0 }, sy]);
         let [x, y, z] = relief.map_or([0.0; 3], |r| r.lift);
         skin.scratch.push([x, y, z, sx]);
-        skin.scratch.push([f32::from(u8::from(skin.stored)), 0.0, 0.0, 0.0]);
+        skin.scratch.push([f32::from(u8::from(skin.stored)), f32::from(skin.looks), 0.0, 0.0]);
         for (piece, slots) in rig.pieces.iter().zip(&posed.morphs) {
             skin.scratch.push([piece.base as f32, 0.0, 0.0, 0.0]);
             let pairs = slots.chunks(2).map(|p| [p[0].0 as f32, p[0].1, p[1].0 as f32, p[1].1]);
@@ -154,36 +161,5 @@ impl Renderer {
             self.skin_pass(&mut encoder, skin, group);
         }
         encoder.finish()
-    }
-
-    pub(crate) fn skin_pass(&self, encoder: &mut wgpu::CommandEncoder, skin: &Skin, group: &wgpu::BindGroup) {
-        let color = wgpu::RenderPassColorAttachment {
-            view: &skin.image.view,
-            depth_slice: None,
-            resolve_target: None,
-            ops: wgpu::Operations {
-                load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
-                store: wgpu::StoreOp::Store,
-            },
-        };
-        let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-            label: Some("reiwand-render skin"),
-            color_attachments: &[Some(color)],
-            depth_stencil_attachment: Some(cleared(&skin.depth)),
-            ..Default::default()
-        });
-        let skinner = self.skinner();
-        pass.set_bind_group(0, group, &[]);
-        pass.set_vertex_buffer(0, skin.vertices.slice(..));
-        pass.set_index_buffer(skin.indices.slice(..), wgpu::IndexFormat::Uint32);
-        let mut set = None;
-        for c in &skin.calls {
-            if set != Some(c.pipe) {
-                set = Some(c.pipe);
-                pass.set_pipeline(&skinner.pipes[c.pipe]);
-            }
-            pass.set_stencil_reference(c.stencil);
-            pass.draw_indexed(c.first..c.first + c.count, 0, c.order..c.order + 1);
-        }
     }
 }

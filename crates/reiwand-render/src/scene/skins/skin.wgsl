@@ -53,6 +53,11 @@ fn tap(t: texture_2d<f32>, uv: vec2<f32>) -> vec4<f32> {
     return vec4<f32>(to_linear(c.rgb), c.a);
 }
 
+fn shade(c: vec4<f32>) -> vec4<f32> {
+    let encodes = u32(pieces.mode.y + 0.5) == 2u;
+    return select(vec4<f32>(c.rgb * c.a, c.a), vec4<f32>(to_linear(to_stored(c.rgb) * c.a), c.a), encodes);
+}
+
 @vertex
 fn vs_skin(v: In) -> Out {
     let k = u32(v.piece) * 6u;
@@ -85,7 +90,7 @@ fn fs_skin(in: Out) -> @location(0) vec4<f32> {
     if c.a < 0.001 {
         discard;
     }
-    return vec4<f32>(c.rgb * c.a, c.a);
+    return shade(c);
 }
 
 @fragment
@@ -97,7 +102,7 @@ fn fs_solid(in: Out) -> Solid {
     if c.a < 0.999 {
         return Solid(vec4<f32>(0.0), 1.0);
     }
-    return Solid(vec4<f32>(c.rgb, 1.0), in.position.z);
+    return Solid(shade(vec4<f32>(c.rgb, 1.0)), in.position.z);
 }
 
 @fragment
@@ -106,7 +111,7 @@ fn fs_edge(in: Out) -> @location(0) vec4<f32> {
     if c.a < 0.001 || c.a >= 0.999 {
         discard;
     }
-    return vec4<f32>(c.rgb * c.a, c.a);
+    return shade(c);
 }
 
 struct Two { @location(0) a: vec4<f32>, @location(1) b: vec4<f32> };
@@ -115,7 +120,7 @@ struct Four { @location(0) a: vec4<f32>, @location(1) b: vec4<f32>, @location(2)
 
 fn painted(t: texture_2d<f32>, in: Out) -> vec4<f32> {
     let c = tap(t, in.uv) * in.color;
-    return select(vec4<f32>(c.rgb * c.a, c.a), vec4<f32>(0.0), c.a < 0.001);
+    return select(shade(c), vec4<f32>(0.0), c.a < 0.001);
 }
 
 @fragment

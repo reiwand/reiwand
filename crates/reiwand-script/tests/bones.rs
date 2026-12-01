@@ -23,7 +23,7 @@ fn rigged(uses: &[&str], source: &str) -> (Script, Vec<String>) {
     let doc = json!({ "schema": reiwand_scene::SCHEMA, "canvas": { "size": [200, 100] }, "assets": { "rig": { "path": "fox.glb" } },
         "scripts": [{ "path": "main.js", "uses": uses, "events": ["down"] }],
         "layers": [{ "blend_space": "canvas", "id": "a", "type": "text", "text": "", "size": 10, "font": "serif" },
-            { "blend_space": "canvas", "id": "fox", "type": "mesh", "mesh": "rig", "size": [64, 64], "hit": ["arm"] }] });
+            { "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "mesh": "rig", "size": [64, 64], "hit": ["arm"] }] });
     let mut scene = Scene::from_json(&reiwand_fill::whole(&doc.to_string())).unwrap();
     let bytes = glb();
     scene.adopt(&BTreeMap::new(), move |_: &str, _: usize| Ok::<_, String>(bytes.clone())).unwrap();

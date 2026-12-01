@@ -5,6 +5,7 @@ mod events;
 mod kit;
 mod limbs;
 mod many;
+mod mixing;
 mod outside;
 mod parts;
 mod pins;

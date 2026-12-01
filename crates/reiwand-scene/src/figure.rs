@@ -28,6 +28,7 @@ pub struct MeshLayer {
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub depth: Option<MeshDepth>,
     pub posing: Posing,
+    pub alpha_mix: crate::mixing::AlphaMix,
     #[serde(flatten)]
     pub rig: Rig,
 }

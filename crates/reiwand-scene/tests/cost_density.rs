@@ -56,7 +56,7 @@ fn a_layer_with_effects_must_say_where_they_run() {
 
 fn enlarged(kind: &str, density: &str) -> Scene {
     let picture = match kind {
-        "mesh" => serde_json::json!({ "type": "mesh", "mesh": "m", "texture": "a" }),
+        "mesh" => serde_json::json!({ "type": "mesh", "alpha_mix": "light", "mesh": "m", "texture": "a" }),
         _ => serde_json::json!({ "type": "image", "image": "a" }),
     };
     let mut layer = serde_json::json!({ "blend_space": "canvas", "id": "a", "size": [1000, 500],

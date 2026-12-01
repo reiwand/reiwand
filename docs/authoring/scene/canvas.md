@@ -31,6 +31,8 @@ canvas measured `size` pixels; the program fits it to each screen.
 | `blend_space` | text | `linear` | `linear`, `srgb` | `linear` blends colors like light; `srgb` blends them already encoded, as most image editors do. |
 
 Each layer also carries its own `blend_space`, required (the editor fills it with `canvas`): `canvas` follows the value of the canvas, `linear` or `srgb` set how that layer is blended with what is below it, with any blend mode and also in particles. It is useful, for example, so that a semi-transparent smoke looks as it does in an image editor in a linear scene. A layer with its own space different from the canvas is blended whole: a group is composed first and then blended in its space, and its children use their own value (`canvas` is the canvas, it is not inherited). An adjustment layer uses it only in the final fade when its opacity is below 1. Effects still read the canvas space. A layer without `blend_space` is rejected naming the field. In the terminal: `reiwand-ctl scene act FOLDER layer '{"blend_space":{"layer":"smoke","space":"srgb"}}'`.
+
+A `mesh` layer on an `srgb` canvas mixes its soft edges like an image layer only with `"alpha_mix": "canvas"`; with `light` its edges are mixed in linear light (see [the mesh layer](../meshes/layer-and-parts.md)).
 | `parallax` | object | no parallax | see below | How much the layers with `parallax` follow the pointer. |
 | `camera` | object | no camera | see below | Moves, zooms and rotates the whole scene. |
 | `bloom` | object | no glow | see below | A glow of the bright parts over the whole scene. |

@@ -6,7 +6,7 @@ const VIEW: [f32; 4] = [0.0, 0.0, 64.0, 64.0];
 
 fn zoomed(attach: serde_json::Value, camera: serde_json::Value) -> [f32; 6] {
     let rt = layers(json!([
-        { "blend_space": "canvas", "id": "fox", "type": "mesh", "mesh": "arm", "size": [64, 64],
+        { "blend_space": "canvas", "id": "fox", "type": "mesh", "alpha_mix": "light", "mesh": "arm", "size": [64, 64],
           "clips": [{ "id": "wave", "animation": "wave", "loop": "once" }], "animations": [{ "clip": "wave" }] },
         { "blend_space": "canvas", "id": "badge", "type": "solid", "color": "#ffffff", "size": [4, 4], "attach": attach }
     ]));

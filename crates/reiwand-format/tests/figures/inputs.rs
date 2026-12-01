@@ -2,7 +2,7 @@ use super::*;
 
 #[test]
 fn meshes_are_read_from_the_package_and_their_chains_play_everywhere() {
-    let layers = json!([{ "blend_space": "canvas", "id": "p", "type": "mesh", "mesh": "fox", "ik": [{ "chain": ["arm", "hand"], "target": [10, 10] }] }]);
+    let layers = json!([{ "blend_space": "canvas", "id": "p", "type": "mesh", "alpha_mix": "light", "mesh": "fox", "ik": [{ "chain": ["arm", "hand"], "target": [10, 10] }] }]);
     let assets = json!({ "assets": { "sky": { "path": "sky.png" }, "fox": { "path": "fox.glb" } } });
     let text = scene(layers, assets.clone());
     let package =
@@ -11,14 +11,14 @@ fn meshes_are_read_from_the_package_and_their_chains_play_everywhere() {
     for platform in [Platform::Desktop, Platform::Android] {
         assert!(features::playable(&package.manifest, &package.facts, platform).is_ok());
     }
-    let loose = json!([{ "blend_space": "canvas", "id": "p", "type": "mesh", "mesh": "fox", "ik": [{ "chain": ["hand", "arm"], "target": [1, 1] }] }]);
+    let loose = json!([{ "blend_space": "canvas", "id": "p", "type": "mesh", "alpha_mix": "light", "mesh": "fox", "ik": [{ "chain": ["hand", "arm"], "target": [1, 1] }] }]);
     let fault = load(
         &manifest(&["camera3d", "ik", "mesh"], json!({})),
         &scene(loose, assets.clone()),
         &[("fox.glb", &fox())],
     );
     assert!(fault.map(drop).unwrap_err().to_string().contains("each hang from the one before"));
-    let wrong = json!([{ "blend_space": "canvas", "id": "p", "type": "mesh", "mesh": "fox", "ik": [{ "chain": ["arm", "tail"], "target": [1, 1] }] }]);
+    let wrong = json!([{ "blend_space": "canvas", "id": "p", "type": "mesh", "alpha_mix": "light", "mesh": "fox", "ik": [{ "chain": ["arm", "tail"], "target": [1, 1] }] }]);
     let fault = load(
         &manifest(&["camera3d", "ik", "mesh"], json!({})),
         &scene(wrong, assets),
