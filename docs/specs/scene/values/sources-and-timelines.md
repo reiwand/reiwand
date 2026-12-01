@@ -19,7 +19,7 @@ one source:
 
 ## Modifiers and audio bindings
 
-Non-literal values accept `scale`, `offset`, `clamp: [min, max]`, `invert` and `smooth` (seconds); on a yes/no value only `invert` acts, and it flips the answer (after `map`); on text it does nothing: the scene still loads, and `reiwand-ctl pack check` and the editor warn about it, naming the field.
+Non-literal values accept `scale`, `offset`, `clamp: [min, max]`, `invert` and `smooth` (seconds); on a yes/no value only `invert` acts, and it flips the answer (after `map`); on text it does nothing: the scene still loads, and `reiwand-ctl pack check` (``/layers/N/text/invert: `invert` does nothing on a text value…``) and the editor ("Turn around does nothing on a text…") warn about it, naming the field.
 Every audio binding states, with no default, a `kind` and a `unit` (and the fields of `surge`):
 `kind: "relative"` is the level of each of the 64 bands per channel (40 Hz to 16 kHz, spaced evenly in
 pitch) against the loudest band of the last seconds, so that quiet and loud music both fill the range;

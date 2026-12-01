@@ -101,7 +101,8 @@ impl<'a> Check<'a> {
             self.issues.push(Issue::Type(path.into()));
         }
         if b.invert && T::TEXT {
-            self.notes.push(format!("{path}/invert does nothing on a text value, so it is left out"));
+            self.notes
+                .push(format!("{path}/invert: `invert` does nothing on a text value, so it is left out"));
         }
         self.uses(b.clock.is_some() && !T::TEXT, "clock_values");
         self.uses(b.date.is_some(), "clock_dates");

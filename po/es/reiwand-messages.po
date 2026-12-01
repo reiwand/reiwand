@@ -1213,6 +1213,10 @@ msgid "the part of the video must lie inside it and last 0.05 s or more"
 msgstr "la parte del vídeo debe caer dentro de él y durar 0,05 s o más"
 
 #: crates/reiwand-editor/src/findings.rs
+msgid "%1: Turn around does nothing on a text, so it is left out"
+msgstr "%1: Dar la vuelta no hace nada en un texto, así que se deja de lado"
+
+#: crates/reiwand-editor/src/findings.rs
 msgid "%1: refused: %2"
 msgstr "%1: rechazado: %2"
 

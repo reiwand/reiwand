@@ -132,6 +132,6 @@ fn invert_on_a_text_binding_is_a_warning_of_pack_check_and_not_a_problem() {
         &["scene", "act", "clock", "set", r#"{"pointer": "/scene/layers/1/text/invert", "value": true}"#],
     );
     let checked = ok(dir, &["pack", "check", "clock"]);
-    let warned = "warning: /layers/1/text/invert does nothing on a text value, so it is left out";
+    let warned = "warning: /layers/1/text/invert: `invert` does nothing on a text value, so it is left out";
     assert!(checked.starts_with("ok ") && checked.contains(warned), "{checked}");
 }

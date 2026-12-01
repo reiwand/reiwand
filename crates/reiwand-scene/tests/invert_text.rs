@@ -15,7 +15,7 @@ fn scene(invert: bool) -> Scene {
 fn invert_on_a_text_binding_loads_and_leaves_a_note_naming_it() {
     assert_eq!(
         scene(true).notes(),
-        ["/layers/0/text/invert does nothing on a text value, so it is left out"]
+        ["/layers/0/text/invert: `invert` does nothing on a text value, so it is left out"]
     );
     assert!(scene(false).notes().is_empty());
 }

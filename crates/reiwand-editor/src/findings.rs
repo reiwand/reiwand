@@ -35,7 +35,9 @@ pub(crate) fn manifest_problem(e: Error) -> Problem {
 }
 
 fn at(field: &str) -> String {
-    if let Some(path) = field.split(' ').next().filter(|p| p.starts_with("/layers/")) {
+    if let Some(path) =
+        field.split(' ').next().map(|p| p.trim_end_matches(':')).filter(|p| p.starts_with("/layers/"))
+    {
         return format!("/scene{path}");
     }
     match field {
@@ -66,9 +68,19 @@ pub fn problems(doc: &Value, dir: Option<&Path>) -> Vec<Problem> {
     let unread = dir.map(|d| manifest.unread_texts(reiwand_format::locale_names(d))).unwrap_or_default();
     let unread = unread.into_iter().map(|n| said("format.note", "%1", &[&n]));
     let notes = notes(&manifest, &found).into_iter().chain(unread);
-    out.extend(notes.map(|note| warning(at(&note.to_string()), note)));
+    out.extend(notes.map(|note| warning(at(&note.to_string()), turned(note))));
     out.extend(verdicts(&manifest, &found).into_iter().map(|v| warning("/manifest/requires/features", v)));
     out
+}
+
+fn turned(note: Message) -> Message {
+    let text = note.to_string();
+    match text.split_once(": `invert` ") {
+        Some((path, _)) => {
+            said("editor.invert_text", "%1: Turn around does nothing on a text, so it is left out", &[&path])
+        }
+        None => note,
+    }
 }
 
 pub fn verdicts(manifest: &Manifest, found: &Facts) -> Vec<Message> {
