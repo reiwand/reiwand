@@ -48,4 +48,33 @@ QtObject {
         const removal = Array.from(view.rows.children).find(row => row.text === App.tr("Remove the list"));
         must(removal.kind !== "page" && (removal.words[0] ?? {}).tone === "coral", "Remove the list looks like a way to another page instead of coral words");
     }
+
+    function bare() {
+        const editor = page.editor;
+        const kept = editor.playlist;
+        editor.playlist = Object.assign({}, kept, {
+            "count": 0,
+            "sources": [{
+                    "count": 0,
+                    "kind": "hand",
+                    "value": "",
+                    "weight": 1
+                }]
+        });
+        const empty = editor.empty;
+        const shown = empty !== undefined && empty.visible;
+        const cards = CheckKit.find(editor.rows, item => item.adder !== undefined && item.visible) !== null;
+        const main = shown && empty.words.button.visible && empty.words.button.highlighted && empty.words.action === App.tr("Add wallpapers…");
+        let opened = false;
+        if (shown) {
+            empty.source.clicked();
+            const menu = CheckKit.find(editor.rows, item => item.adder !== undefined).menu;
+            opened = menu.visible && menu.opener === empty.source;
+            menu.close();
+        }
+        editor.playlist = kept;
+        must(shown && !cards, "a new list with no wallpapers shows its sources instead of an empty state");
+        must(main, "the empty list has no main action to add wallpapers");
+        must(opened, "Add a source of the empty list does not open the menu of sources beside it");
+    }
 }

@@ -31,6 +31,7 @@ Sublist {
     onChosenRemoved: hand.removeChosen()
     onRemoved: index => editor.edit("RemoveEntries", [[index], [editor.items[index].uid]])
     onReordered: (from, to) => editor.edit("MoveItem", [from, to, editor.items[from].uid])
+    onOtherAdded: folder.open()
     onAdded: applicationWindow().showPage(0, {
         "all": true,
         "choosing": true,
@@ -39,4 +40,11 @@ Sublist {
             "name": editor.playlist.name ?? ""
         }
     })
+
+    Chooser {
+        id: folder
+
+        mode: Chooser.Folder
+        onAccepted: App.act("AddFolder", [list.editor.uid, App.path(selectedFolder), false], "Playlists1", reply => applicationWindow().showPassiveNotification(App.tr("The folder has %1 pictures and videos", reply[0])))
+    }
 }

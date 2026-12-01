@@ -35,7 +35,7 @@ SmallPanel {
         App.query("Search", [asked, 0, 0], "Library1", reply => panel && panel.query === asked && (panel.matches = reply.total));
     }
 
-    opener: sources.adder
+    opener: sources.opener
     title: App.tr("From my library")
     text: App.tr("Choose which wallpapers come in, without writing anything.")
     primary: index < 0 ? App.tr("Add") : App.tr("Save")

@@ -98,7 +98,10 @@ menu of the page. Removing a list offers
 Undo in the notice, which creates it again with its wallpapers and its rules.
 
 "New playlist…" asks only for the name (a list made from a library search takes that search); the
-sources are chosen on the list's page. "What it shows", after Screen, lists the sources of the list
+sources are chosen on the list's page. While the list has no wallpapers and no source but "Chosen by
+hand", the page shows the Empty pattern in place of "What it shows" and the wallpapers: "This list is
+empty", "Add wallpapers…" as the main button and "Add a source" as words, which opens the menu of
+"Add" attached to it. "What it shows", after Screen, lists the sources of the list
 (`Playlist.sources`), up to 8, each as a row of the list's column (no border, `Look.radius`, High
 night on hover): an icon by kind, its name (the provider id, "From your library", the folder name or
 "Chosen by hand") and a line with its chips and its number of wallpapers. A folder shows only its

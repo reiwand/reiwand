@@ -56,5 +56,7 @@ Column {
         text: empty.action
         icon.name: empty.actionIcon
         onClicked: empty.acted()
+        Keys.onUpPressed: Keyboard.arrow(button, false)
+        Keys.onDownPressed: Keyboard.arrow(button, true)
     }
 }
