@@ -8,6 +8,7 @@ QtObject {
             "bands": App.tr("Overlapping windows"),
             "blocks": App.tr("Separate blocks"),
             "applies": App.tr("Result shown"),
+            "exponential": App.tr("Exponential"),
             "next_frame": App.tr("On the next frame"),
             "same_frame": App.tr("On the same frame"),
             "capped": App.tr("Capped"),

@@ -14825,6 +14825,22 @@ msgstr "Las partículas se mueven con"
 msgid "First step"
 msgstr "Primer paso"
 
+#: apps/reiwand-app/qml/SceneSwarmSettings.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Drag law"
+msgstr "Ley del rozamiento"
+
+#: apps/reiwand-app/qml/SceneSwarmSettings.qml
+msgid "Continuous"
+msgstr "Continua"
+
+#: apps/reiwand-app/qml/facade/SceneNames.qml
+msgid "Exponential"
+msgstr "Exponencial"
+
+#: apps/reiwand-app/qml/SceneSwarmSettings.qml
+msgid "Per step, after moving"
+msgstr "Por paso, después de moverse"
+
 #: apps/reiwand-app/qml/SceneSwarmSettings.qml
 msgid "On the first frame"
 msgstr "En el primer cuadro"

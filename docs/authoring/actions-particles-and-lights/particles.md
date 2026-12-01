@@ -99,6 +99,7 @@ General settings of the system. Only what you name changes.
 | `prewarm` | number | Seconds simulated before the system is shown, so it does not start empty (from 0 to 30). |
 | `space` | text | `local` (the particles follow the layer) or `world` (the layer only places them when they are born). |
 | `first_step` | text | `at_start` (the first frame takes the first step) or `one_step_in` (the first step lands one step after the first frame). |
+| `drag_law` | text | `exponential` (each step multiplies the speed by e^(−drag·step) before moving) or `linear` (the particle moves with its speed first, then the speed is multiplied by 1 − drag·step, never below 0). |
 | `rate` | number | Particles per second of the emitters. |
 | `emitter` | integer | With `rate`, a single emitter; with no value, all of them. |
 | `replace` | yes/no | With `rate`, overwrites a rate that followed keys or another source. Default `false`. |
@@ -109,6 +110,7 @@ reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
 reiwand-ctl scene act my-scene particles '{"settings":{"system":"sparks","capacity":3000,"seed":7,"prewarm":2,"space":"world","rate":80,"lock":["alpha","size"]}}'
 reiwand-ctl scene act my-scene particles '{"settings":{"system":"sparks","lock":["none"]}}'
 reiwand-ctl scene act my-scene particles '{"settings":{"system":"sparks","first_step":"one_step_in"}}'
+reiwand-ctl scene act my-scene particles '{"settings":{"system":"sparks","drag_law":"linear"}}'
 ```
 
 #### variant `shape`

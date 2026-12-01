@@ -74,7 +74,7 @@ pub use census::{Census, mark, seen};
 pub use children::{Child, Inheritable, MAX_CHILDREN, MAX_EACH_BIRTHS, MAX_PREWARM_EACH, Moment};
 pub use cloud::{Cloud, Particle};
 pub use collide::{Collider, Surface};
-pub use control::{ControlPoint, DepthDrag, Handle, MAX_CONTROL, Periodic, Perspective, Placement};
+pub use control::{ControlPoint, DepthDrag, DragLaw, Handle, MAX_CONTROL, Periodic, Perspective, Placement};
 pub use emit::{Burst, Cue, Emitter, Follow, Init, MAX_BURSTS, MAX_STOPS};
 pub use fbm::{fbm, gradient, hash, noise1};
 pub use feed::MAX_EMIT;
@@ -135,6 +135,7 @@ pub struct System {
     pub seed: u64,
     pub prewarm: f32,
     pub first_step: FirstStep,
+    pub drag_law: DragLaw,
     pub emitters: Vec<Emitter>,
     pub init: Init,
     pub forces: Vec<Operator>,

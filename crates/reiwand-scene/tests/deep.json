@@ -873,6 +873,7 @@
           }
         }
       ],
+      "drag_law": "exponential",
       "first_step": "at_start",
       "forces": [],
       "init": {
@@ -1185,6 +1186,7 @@
           }
         }
       ],
+      "drag_law": "exponential",
       "first_step": "at_start",
       "forces": [
         {
@@ -1686,6 +1688,7 @@
           "shape": "edge"
         }
       ],
+      "drag_law": "exponential",
       "first_step": "at_start",
       "forces": [],
       "init": {

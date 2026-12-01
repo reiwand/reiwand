@@ -110,6 +110,12 @@ QtObject {
                 "first_step": "one_step_in"
             });
         given.seeded("77");
+        const law = CheckKit.find(given, item => item.objectName === "drag_law");
+        if (!law || given.dragLaw !== "exponential" || law.currentIndex !== 0)
+            throw new Error("settings: the drag law is not shown as continuous: " + given.dragLaw);
+        law.activated(1);
+        if (given.dragLaw !== "linear" || law.currentIndex !== 1)
+            throw new Error("settings: the drag law did not become linear: " + page.editor.error);
         if (given.capacity !== 300 || given.seed !== 77 || given.prewarm !== 2.5 || given.space !== "world" || given.firstStep !== "one_step_in")
             throw new Error("settings: the system did not take its settings: " + page.editor.error);
         given.destroy();

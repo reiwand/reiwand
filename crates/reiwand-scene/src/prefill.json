@@ -698,6 +698,7 @@
   "System.children": [],
   "System.collide": [],
   "System.first_step": "at_start",
+  "System.drag_law": "exponential",
   "System.forces": [],
   "System.lock": [],
   "System.perspective": null,

@@ -103,7 +103,8 @@ pub(super) fn simulate(p: &mut Particle, s: &Sim, mirror: &[Event], points: &[[f
         };
         acc = [acc[0] + add[0] * w, acc[1] + add[1] * w];
     }
-    let keep = (-drag * dt).exp() * slow;
+    let linear = s.exact[3] == 1;
+    let keep = if linear { 1.0 } else { (-drag * dt).exp() * slow };
     p.vel = [0, 1].map(|i| (p.vel[i] + acc[i] * dt) * keep);
     if s.depth[2][3] > 0.5 && s.exact[2] == 1 {
         p.depth[1] = (p.depth[1] + lift * dt) * keep;
@@ -126,6 +127,13 @@ pub(super) fn simulate(p: &mut Particle, s: &Sim, mirror: &[Event], points: &[[f
     p.rot += p.spin * dt;
     p.age += dt;
     p.depth[0] += p.depth[1] * dt;
+    if linear {
+        let after = (1.0 - drag * dt).max(0.0) * slow;
+        p.vel = p.vel.map(|v| v * after);
+        if s.depth[2][3] > 0.5 && s.exact[2] == 1 {
+            p.depth[1] *= after;
+        }
+    }
     p.look = look;
     super::contact::collide(p, s, points, prev);
 }

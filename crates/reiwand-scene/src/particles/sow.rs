@@ -93,6 +93,7 @@ impl Sim {
             self.depth[2] = [p.focal.max(1.0), self.clock[2] / 2.0, self.clock[3] / 2.0, p.near.max(1.0)];
             self.exact[2] = u32::from(p.drag == super::DepthDrag::All);
         }
+        self.exact[3] = u32::from(s.drag_law == super::DragLaw::Linear);
         let n = i.remap.len().min(super::MAX_REMAPS);
         self.remap[0] = n as u32;
         for (k, r) in i.remap.iter().take(n).enumerate() {

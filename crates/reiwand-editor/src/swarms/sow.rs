@@ -137,7 +137,7 @@ pub(super) fn edit(doc: &Value, e: &S) -> Result<Vec<Op>> {
             let sys = system(doc, s)?;
             let given = serde_json::to_value(e)?;
             let mut ops = Vec::new();
-            for key in ["capacity", "seed", "prewarm", "space", "first_step"] {
+            for key in ["capacity", "seed", "prewarm", "space", "first_step", "drag_law"] {
                 let v = &given["settings"][key];
                 (!v.is_null()).then(|| ops.extend(set(doc, &format!("{sys}/{key}"), v.clone())));
             }

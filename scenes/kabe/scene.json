@@ -973,6 +973,7 @@
           }
         }
       ],
+      "drag_law": "exponential",
       "first_step": "at_start",
       "forces": [
         {

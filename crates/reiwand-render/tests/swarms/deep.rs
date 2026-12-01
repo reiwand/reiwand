@@ -93,3 +93,14 @@ fn drag_of_the_depth_speed_agrees_on_both_paths() {
     let [cpu, _] = &found;
     assert!(cpu.iter().all(|p| p.depth[1] < 300.0 * (-1.5 * p.age).exp()), "the speed in depth slowed down");
 }
+
+#[test]
+fn a_linear_drag_agrees_on_both_paths() {
+    let Some(r) = renderer() else { return };
+    let init = json!({ "life": [3, 3], "speed": [40, 90], "angle": [0, 360], "depth": [0, 100], "depth_speed": [200, 300] });
+    let more = json!({ "capacity": 64, "drag_law": "linear", "perspective": { "focal": 200, "near": 1, "drag": "all" },
+        "forces": [{ "drag": 2 }, { "gravity": [0, 50] }] });
+    let systems = json!({ "s": system(json!({ "box": { "from": [40, 20], "to": [120, 60] } }), init, more) });
+    let Some(found) = both(r, &systems, &layers(), 24) else { return };
+    agree("linear drag", &found, 0.05);
+}

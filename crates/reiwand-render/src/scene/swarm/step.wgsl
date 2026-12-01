@@ -33,7 +33,8 @@ fn simulate(@builtin(global_invocation_id) gid: vec3<u32>) {
     for (var k = 0u; k < forces && p.age < p.life; k++) {
         pull(&p, k, t, dt, &g);
     }
-    let keep = exp(-g.drag * dt) * g.slow;
+    let linear = sim.exact.w == 1u;
+    let keep = select(exp(-g.drag * dt) * g.slow, 1.0, linear);
     p.vel = (p.vel + g.acc * dt) * keep;
     if sim.depth[2].w > 0.5 && sim.exact.z == 1u {
         p.depth.y = (p.depth.y + g.lift * dt) * keep;
@@ -55,6 +56,13 @@ fn simulate(@builtin(global_invocation_id) gid: vec3<u32>) {
     p.rot += p.spin * dt;
     p.age += dt;
     p.depth.x += p.depth.y * dt;
+    if linear {
+        let after = max(1.0 - g.drag * dt, 0.0) * g.slow;
+        p.vel *= after;
+        if sim.depth[2].w > 0.5 && sim.exact.z == 1u {
+            p.depth.y *= after;
+        }
+    }
     p.look = g.look;
     collide(&p, prev);
     finish(i, p, prev, before);
