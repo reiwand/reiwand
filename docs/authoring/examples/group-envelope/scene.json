@@ -212,24 +212,6 @@
       ],
       "events": [],
       "params": {
-        "reference": {
-          "type": "number",
-          "default": 0.41182,
-          "min": null,
-          "max": null
-        },
-        "weighted": {
-          "type": "number",
-          "default": 13,
-          "min": null,
-          "max": null
-        },
-        "weight": {
-          "type": "number",
-          "default": 1.043721,
-          "min": null,
-          "max": null
-        },
         "floor": {
           "type": "number",
           "default": 0.333,
@@ -245,6 +227,18 @@
         "fall": {
           "type": "number",
           "default": 0.5,
+          "min": null,
+          "max": null
+        },
+        "settle": {
+          "type": "number",
+          "default": 0.0001,
+          "min": null,
+          "max": null
+        },
+        "rearm": {
+          "type": "number",
+          "default": 0.0001,
           "min": null,
           "max": null
         },
