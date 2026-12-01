@@ -56,6 +56,7 @@ pub(crate) struct Fx {
     pub(crate) velocity: [f32; 4],
     pub(crate) crop: [[f32; 4]; 2],
     pub(crate) view: [[f32; 4]; 3],
+    pub(crate) span: [f32; 4],
 }
 
 #[repr(C)]

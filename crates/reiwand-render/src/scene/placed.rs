@@ -51,11 +51,15 @@ impl Painter<'_, '_, '_> {
         first: Src,
         fx: Fx,
     ) -> Option<(Src, u32)> {
+        let snap = self.snap.0.filter(|(fit, _)| self.snap.1 && *fit == rect && scale == 1.0);
         let scale = scale * self.density;
         let side = |v: f32| ((v * scale - 1e-3).ceil().max(1.0)) as u32;
-        let size = (side(rect.w), side(rect.h));
+        let size = snap.map_or((side(rect.w), side(rect.h)), |(_, r)| r.size());
         let out = out.or_else(|| self.acquire(size))?;
         let mut fx = self.placed(rect, self.size_of(first), fx);
+        if let Some((f, r)) = snap {
+            fx.span = [(r.x - f.x) / f.w, (r.y - f.y) / f.h, r.w / f.w - 1.0, r.h / f.h - 1.0];
+        }
         if let Some((_, _, view)) = self.virt.filter(|v| v.0 == first) {
             fx.view = view;
         }
@@ -112,5 +116,6 @@ pub(crate) fn uniforms(e: &EffectDraw<'_>, layer_uv: Affine) -> Fx {
         velocity: [e.velocity[0], e.velocity[1], 0.0, 0.0],
         crop: [[0.0; 4]; 2],
         view: [[0.0; 4]; 3],
+        span: [0.0; 4],
     }
 }

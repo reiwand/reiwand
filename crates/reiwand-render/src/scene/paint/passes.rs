@@ -113,6 +113,9 @@ impl<'a> Painter<'a, '_, '_> {
         let frame = self.frame;
         let d = &frame.draws[i];
         let ((rect, dense, size), far) = self.fit_layer(i, self.extent(i)?)?;
+        let snap = self.snapped(i, rect, dense);
+        let shown =
+            |p: &Self, out: Src| snap.filter(|(_, r)| p.size_of(out) == r.size()).map_or(rect, |s| s.1);
         let id = d.layer as *const Layer as usize;
         let (fed, moving) = self.feeding(i..d.end);
         let still = !d.dynamic && self.backdrop.is_none() && !moving && !self.shifting(i..d.end);
@@ -121,21 +124,23 @@ impl<'a> Painter<'a, '_, '_> {
         if key.is_some() && self.caches.get(&id).map(|c| c.key) == key {
             self.reused += 1;
             self.kept.push(id);
-            return Some((Src::Cache(id), rect));
+            return Some((Src::Cache(id), shown(self, Src::Cache(id))));
         }
         let screen = (dense > 1.0).then_some(1.0);
         let outer =
             (std::mem::replace(&mut self.density, dense), std::mem::replace(&mut self.close.0, screen));
+        let unsnapped = std::mem::replace(&mut self.snap.0, snap);
         self.wide.set(far);
         let layer = self.geometry(i).map_or(rect.affine(), |(size, _)| self.local(i, size));
         let uv = invert(layer).then(rect.affine());
         let Some(out) = self.read_straight(i, size, rect, uv).or_else(|| self.drawn_apart(i, size, rect, uv))
         else {
-            (self.density, self.close.0, self.wide) = (outer.0, outer.1, None.into());
+            (self.density, self.close.0, self.wide, self.snap.0) = (outer.0, outer.1, None.into(), unsnapped);
             return None;
         };
-        (self.density, self.close.0, self.wide) = (outer.0, outer.1, None.into());
+        (self.density, self.close.0, self.wide, self.snap.0) = (outer.0, outer.1, None.into(), unsnapped);
         let room = self.caches.values().map(|c| c.tex.bytes()).sum::<u64>() < BUDGET;
+        let rect = shown(self, out);
         let Some(key) = key.filter(|_| room) else { return Some((out, rect)) };
         let size = self.size_of(out);
         self.cache(id, key, size);

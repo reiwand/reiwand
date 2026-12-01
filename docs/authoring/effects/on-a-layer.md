@@ -88,7 +88,7 @@ A layer with effects always writes `effect_density`, the place where they run:
   first brought down to the screen, and its effects read that smaller picture.
 - `picture`: on the texels of the picture itself. An image, video or mesh shown smaller than its
   size runs every pass of its effects on its own texels, except the last pass of the last effect,
-  which runs once per pixel of the screen. Use it when waves, shake or a mask move a fine picture
+  which runs once per pixel of the screen, lined up with its pixels at any ratio. Use it when waves, shake or a mask move a fine picture
   that the screen shrinks: with `screen` the moved areas keep a fixed outline of the smaller
   picture. It costs more, as many texels as the picture shows; the quality levels still lower it
   (0.75 at Q2, 0.6 at Q1, 0.5 at Q0), keeping at least 4 texels on each side. A picture the

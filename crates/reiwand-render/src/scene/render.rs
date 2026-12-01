@@ -90,6 +90,7 @@ impl Renderer {
             aired: 0,
             density: 1.0,
             close: (None, false),
+            snap: (None, false),
             virt: None,
             sheets: &mut scratch.sheets,
         };

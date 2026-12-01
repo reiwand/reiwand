@@ -77,7 +77,8 @@ layer `opacity`.
 A layer with effects writes `effect_density`, `screen` or `picture`, with no feature: `screen`
 runs them at the density of the screen, as scenes did before `reiwand.scene/5`; `picture` runs
 them on the texels of its picture, whether the screen shrinks or enlarges it, its last pass once
-per pixel of the screen, and lowers the sheet of a mesh with the quality level (see "Frame cost
+per pixel of the screen (on whole pixels, also when the picture does not shrink by an exact ratio,
+so each pixel is one bilinear sample of the result), and lowers the sheet of a mesh with the quality level (see "Frame cost
 and tier"). It is refused as missing on a layer with effects and may be absent
 on a layer without them.
 

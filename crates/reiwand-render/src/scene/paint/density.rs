@@ -77,9 +77,22 @@ impl Painter<'_, '_, '_> {
     pub(crate) fn closing<T>(&mut self, last: bool, draw: impl FnOnce(&mut Self) -> T) -> T {
         let Some(screen) = self.close.0.filter(|_| last && self.close.1) else { return draw(self) };
         let texels = std::mem::replace(&mut self.density, screen);
+        self.snap.1 = true;
         let done = draw(self);
-        self.density = texels;
+        (self.density, self.snap.1) = (texels, false);
         done
+    }
+
+    pub(crate) fn snapped(&self, i: usize, rect: Rect, dense: f32) -> Option<(Rect, Rect)> {
+        let list = &self.frame.effects[self.frame.draws[i].effects.clone()];
+        if list.iter().any(|e| e.descriptor.passes.iter().any(|p| p.vertex.is_some())) {
+            return None;
+        }
+        let edge = |v: f32| (v - 0.5).ceil();
+        let (x, y) = (edge(rect.x), edge(rect.y));
+        let w = (edge(rect.x + rect.w) - x).max(1.0);
+        let whole = Rect { x, y, w, h: (edge(rect.y + rect.h) - y).max(1.0) };
+        (dense > 1.0 && whole != rect).then_some((rect, whole))
     }
 
     pub(crate) fn dense(&self, size: (u32, u32)) -> (u32, u32) {

@@ -124,3 +124,21 @@ fn a_shrunk_picture_on_an_srgb_canvas_mixes_its_last_sample_on_stored_values() {
     let [_, line, after] = row(&screen);
     assert!(after > 3 && line > 3, "screen: columns 19 to 21 are {:?}, spread as before", row(&screen));
 }
+
+#[test]
+fn a_picture_shrunk_by_an_uneven_ratio_is_sampled_once_per_screen_pixel() {
+    let (tw, lines) = (2 * W + 2, [9u32, 40, 64, 65, 100, 122]);
+    let input = RgbaImage::from_fn(tw, 2 * H + 1, |x, _| Rgba(if lines.contains(&x) { [255; 4] } else { [0, 0, 0, 255] }));
+    let copy = "@fragment fn fs_once(in: VertexOut) -> @location(0) vec4<f32> { return tap(in.uv); }";
+    let json = json!({ "id": "once", "cost": {}, "params": [], "passes": [{ "entry": "fs_once" }] });
+    let src = json!({ "effect_density": "picture" });
+    let Some(shot) = Fx::new("once", json!({})).own(json, copy).input(input).space("srgb").src(src).shot() else {
+        return;
+    };
+    for x in 0..W {
+        let t = (x as f32 + 0.5) * tw as f32 / W as f32 - 0.5;
+        let want: f32 = lines.iter().map(|&c| 255.0 * (1.0 - (t - c as f32).abs()).max(0.0)).sum();
+        let got = f32::from(shot.0.get_pixel(x, H / 2).0[0]);
+        assert!((got - want).abs() <= 2.0, "column {x}: {got} against one sample, {want}");
+    }
+}
