@@ -4448,6 +4448,7 @@ dependencies = [
  "reiwand-fill",
  "reiwand-format",
  "reiwand-library",
+ "reiwand-messages",
  "reiwand-mix",
  "reiwand-palette",
  "reiwand-plugin",
@@ -4490,9 +4491,11 @@ dependencies = [
  "percent-encoding",
  "reiwand-client",
  "reiwand-core",
+ "reiwand-dbus-spec",
  "reiwand-depth",
  "reiwand-editor",
  "reiwand-format",
+ "reiwand-messages",
  "reiwand-palette",
  "reiwand-qr",
  "reiwand-render",
@@ -4557,6 +4560,7 @@ name = "reiwand-core"
 version = "1.0.0"
 dependencies = [
  "dirs",
+ "reiwand-messages",
  "reqwest",
  "schemars",
  "serde",
@@ -4586,11 +4590,13 @@ dependencies = [
  "reiwand-account",
  "reiwand-client",
  "reiwand-core",
+ "reiwand-dbus-spec",
  "reiwand-depth",
  "reiwand-editor",
  "reiwand-fill",
  "reiwand-format",
  "reiwand-ktx2",
+ "reiwand-messages",
  "reiwand-providers",
  "reiwand-qr",
  "reiwand-render",
@@ -4606,6 +4612,10 @@ dependencies = [
  "zbus",
  "zeroize",
 ]
+
+[[package]]
+name = "reiwand-dbus-spec"
+version = "1.0.0"
 
 [[package]]
 name = "reiwand-depth"
@@ -4642,6 +4652,7 @@ dependencies = [
  "reiwand-fill",
  "reiwand-format",
  "reiwand-ktx2",
+ "reiwand-messages",
  "reiwand-render",
  "reiwand-scene",
  "reiwand-script",
@@ -4673,6 +4684,7 @@ dependencies = [
  "minisign-verify",
  "reiwand-core",
  "reiwand-fill",
+ "reiwand-messages",
  "reiwand-scene",
  "schemars",
  "semver",
@@ -4714,6 +4726,10 @@ dependencies = [
  "ulid",
  "zip",
 ]
+
+[[package]]
+name = "reiwand-messages"
+version = "1.0.0"
 
 [[package]]
 name = "reiwand-mix"
@@ -4845,6 +4861,7 @@ dependencies = [
  "naga",
  "reiwand-core",
  "reiwand-fill",
+ "reiwand-messages",
  "reiwand-palette",
  "schemars",
  "serde",
@@ -5030,11 +5047,13 @@ dependencies = [
  "reiwand-carry",
  "reiwand-client",
  "reiwand-core",
+ "reiwand-dbus-spec",
  "reiwand-depth",
  "reiwand-fill",
  "reiwand-format",
  "reiwand-ktx2",
  "reiwand-library",
+ "reiwand-messages",
  "reiwand-palette",
  "reiwand-pipewire",
  "reiwand-plugin",

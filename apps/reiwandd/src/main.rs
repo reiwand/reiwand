@@ -144,6 +144,7 @@ pub(crate) struct Args {
 }
 
 fn main() -> anyhow::Result<()> {
+    reiwand_core::message::install(reiwand_messages::CATALOGS);
     reiwand_plugin::serve_if_asked();
     reiwand_scene::serve_check();
     reiwand_scene::check_out_of_process(true);

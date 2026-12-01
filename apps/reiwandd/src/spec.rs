@@ -44,7 +44,7 @@ fn introspect(interface: &dyn Interface) -> String {
 
 #[test]
 fn every_documented_member_exists_and_the_reverse() {
-    let spec = reiwand_core::dbus::SPEC;
+    let spec = reiwand_dbus_spec::SPEC;
     let interfaces: [(&str, Box<dyn Interface>); 10] = [
         (dbus::INTERFACE, Box::new(Service(Weak::new()))),
         (dbus::LIBRARY, Box::new(Library(Weak::new()))),

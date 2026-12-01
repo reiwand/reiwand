@@ -163,6 +163,7 @@ fn a_slow_edit_does_not_split_a_drag_but_a_pause_does() {
 
 #[test]
 fn steps_layers_refusals_and_problems_keep_ids_and_speak_spanish() {
+    reiwand_core::message::install(reiwand_messages::CATALOGS);
     let es = reiwand_core::message::tr_in(&["es_ES.UTF-8".into()]);
     let step = reiwand_editor::history::step("add_layer");
     assert_eq!((step.id, step.told(&es)), ("editor.step.add_layer", "Añadir una capa".into()));

@@ -287,6 +287,8 @@ root window background and the same pause.
 | Path | Contents |
 |------|----------|
 | `crates/reiwand-core` | Configuration, fit modes, D-Bus names |
+| `crates/reiwand-messages` | Spanish and other translations of the library messages (po/*/reiwand-messages.po), handed to reiwand-core by each program at start |
+| `crates/reiwand-dbus-spec` | The D-Bus interfaces as one text gathered from docs/specs/dbus (empty without docs/), read by reiwandd, the app and the reiwand-ctl tests |
 | `crates/reiwand-render` | wgpu renderer, windowless or over Wayland, X11 and Android surfaces, with scenes and YUV video conversion |
 | `crates/reiwand-depth` | Depth maps: model on demand, computation with ONNX Runtime and cache |
 | `crates/reiwand-scene` | Scene model: layers, bound values, timelines and effects, without a GPU, and its JSON schema |

@@ -64,7 +64,7 @@ fn every_call_is_supplied_by_its_command() {
 
 #[test]
 fn every_documented_method_has_a_command() {
-    let members = documented(reiwand_core::dbus::SPEC);
+    let members = documented(reiwand_dbus_spec::SPEC);
     assert!(!members.is_empty(), "docs/specs/dbus has no interface member headings");
     for (member, args) in members.iter().filter(|(member, _)| !NOT_IN_CLI.contains(&member.as_str())) {
         let call = CALLS

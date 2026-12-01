@@ -70,15 +70,9 @@
 
 ## crates / reiwand-core
 
-### `crates/reiwand-core/build.rs`
+### `crates/reiwand-core/src/message.rs`
 
-- `fn dbus_spec() -> String {`: The D-Bus interfaces as one text, the way docs/specs/dbus.md held them before it was split into pages: "## `io.github.reiwand.X`" for each interface, "### `Member(…)`" for each member, whatever level a page heads them at; a page holds one interface under its title, or several under headings.
-- `let mut dirs = vec![PathBuf::from("../../docs/specs/dbus")];`: Builds from a copy without docs/ (the server image, the phone library) get an empty text; only the checks of the source tree read it.
-- `fn member(text: &str) -> bool {`: A heading of a member: a method "`Name(…)`", a signal "Signal `Name(…)`" or a property "Property `name`".
-
-### `crates/reiwand-core/src/dbus.rs`
-
-- `pub const SPEC: &str = include_str!(concat!(env!("OUT_DIR"), "/dbus.md`: The interfaces and their members as one text, gathered from the pages of docs/specs/dbus.
+- `pub fn install(catalogs: &'static [(&'static str, &'static str)]) {`: The translations of the messages come from the program, not from this crate: reiwandd, the app and reiwand-ctl hand over `reiwand_messages::CATALOGS` first thing in `main`, the phone library before it tells a message in a language, and a test that reads a message in Spanish before it does. Until then every message reads in English. Kept out of this crate so touching po/ does not rebuild every crate above it.
 
 ### `crates/reiwand-core/src/loader.rs`
 
@@ -105,6 +99,18 @@
 
 - `pub struct Updates {`: The daily check for a new version that the AppImage installs (`[updates]`; without the block the check is on). Private mode stops it as well.
 - `pub fn auto_updates(&self) -> bool {`: Whether the daily check for a new version is on (private mode stops it apart from this).
+
+## crates / reiwand-dbus-spec
+
+### `crates/reiwand-dbus-spec/build.rs`
+
+- `fn dbus_spec() -> String {`: The D-Bus interfaces as one text, the way docs/specs/dbus.md held them before it was split into pages: "## `io.github.reiwand.X`" for each interface, "### `Member(…)`" for each member, whatever level a page heads them at; a page holds one interface under its title, or several under headings.
+- `let mut dirs = vec![PathBuf::from("../../docs/specs/dbus")];`: Builds from a copy without docs/ (the server image, the phone library) get an empty text; only the checks of the source tree read it. Touching a page rebuilds this crate and the three that read the text (reiwandd, the app and the reiwand-ctl tests), not everything above reiwand-core.
+- `fn member(text: &str) -> bool {`: A heading of a member: a method "`Name(…)`", a signal "Signal `Name(…)`" or a property "Property `name`".
+
+### `crates/reiwand-dbus-spec/src/lib.rs`
+
+- `pub const SPEC: &str = include_str!(concat!(env!("OUT_DIR"), "/dbus.md`: The interfaces and their members as one text, gathered from the pages of docs/specs/dbus.
 
 ## crates / reiwand-depth
 
@@ -213,6 +219,12 @@
 ### `crates/reiwand-ktx2/src/shapes.rs`
 
 - `if !video {`: frames that do not lean on the one before start from a clean state each, even when the file's timing key makes the transcoder take the array for a video
+
+## crates / reiwand-messages
+
+### `crates/reiwand-messages/build.rs`
+
+- `(langs.iter().map(|dir| (dir, dir.join("reiwand-messages.po"))).filter(|(_, po)| po.is_file()))`: The catalogs of po/*/reiwand-messages.po, as they were in reiwand-core before; only the programs depend on this crate, so touching po/ rebuilds it and them.
 
 ## crates / reiwand-mix
 

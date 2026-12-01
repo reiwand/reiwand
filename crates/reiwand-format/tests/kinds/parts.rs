@@ -72,6 +72,7 @@ fn compressed_textures_play_and_avif_pictures_are_refused_until_they_are_drawn()
     let package = load(&avif, &[("image.avif", b"x")]).unwrap();
     let refused = features::playable(&package.manifest, &package.facts, Platform::Desktop).unwrap_err();
     assert!(refused.to_string().ends_with("the feature avif (uses pictures in the AVIF format)"));
+    reiwand_core::message::install(reiwand_messages::CATALOGS);
     let es = reiwand_core::message::tr_in(&["es".into()]);
     assert!(refused.message().told(&es).starts_with("este paquete necesita una versión más reciente"));
     assert!(refused.message().told(&es).ends_with("la función avif (usa imágenes en formato AVIF)"));

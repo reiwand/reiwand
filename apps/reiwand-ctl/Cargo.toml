@@ -7,6 +7,7 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+reiwand-messages.workspace = true
 reiwand-core.workspace = true
 reiwand-client.workspace = true
 reiwand-format = { workspace = true, features = ["sign"] }
@@ -34,6 +35,7 @@ zbus.workspace = true
 zeroize.workspace = true
 
 [dev-dependencies]
+reiwand-dbus-spec.workspace = true
 tempfile.workspace = true
 reiwand-video.workspace = true
 reiwand-fill.workspace = true

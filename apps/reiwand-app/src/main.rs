@@ -104,12 +104,11 @@ use std::process::ExitCode;
 const MAIN: &str = "qrc:/qt/qml/io/github/reiwand/app/qml/Main.qml";
 
 fn main() -> ExitCode {
+    reiwand_core::message::install(reiwand_messages::CATALOGS);
     reiwand_render::serve_script_host();
     reiwand_scene::serve_check();
     reiwand_scene::check_out_of_process(true);
-    if bus::checking() {
-        crashtrace::install();
-    }
+    bus::checking().then(crashtrace::install);
     reiwand_core::stopped_effects().inspect(|p| reiwand_scene::keep_strikes(p));
     let code = start();
     bus::part(std::time::Duration::from_secs(2));

@@ -42,6 +42,7 @@ fn the_findings_of_the_review_read_in_the_language_asked() {
     fs::write(p.dir.join(SIGNATURE), "stale").unwrap();
     fs::create_dir_all(p.dir.join("assets")).unwrap();
     fs::write(p.dir.join("assets").join("spare.png"), b"x").unwrap();
+    reiwand_core::message::install(reiwand_messages::CATALOGS);
     let es = reiwand_core::message::tr_in(&["es".into()]);
     let said = report_in(&p.dir, &p.doc, &es);
     let messages: Vec<&str> =

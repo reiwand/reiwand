@@ -13,8 +13,7 @@ pub struct Method {
     pub reply: Vec<(String, String)>,
 }
 
-pub static METHODS: LazyLock<HashMap<String, Method>> =
-    LazyLock::new(|| documented(reiwand_core::dbus::SPEC));
+pub static METHODS: LazyLock<HashMap<String, Method>> = LazyLock::new(|| documented(reiwand_dbus_spec::SPEC));
 
 fn documented(doc: &str) -> HashMap<String, Method> {
     let mut methods = HashMap::new();

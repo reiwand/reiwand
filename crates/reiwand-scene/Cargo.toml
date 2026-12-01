@@ -21,6 +21,7 @@ libc.workspace = true
 image.workspace = true
 
 [dev-dependencies]
+reiwand-messages.workspace = true
 tempfile.workspace = true
 reiwand-fill.workspace = true
 

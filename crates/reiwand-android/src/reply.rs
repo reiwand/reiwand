@@ -8,10 +8,10 @@ impl Error {
     pub(crate) fn reply(&self) -> serde_json::Value {
         let text = |id, arg: String| (id, vec![arg]);
         let (id, args) = match self {
-            Error::Said(m) => (m.id, m.told_args(&reiwand_core::message::tr_in(&library::languages()))),
+            Error::Said(m) => (m.id, m.told_args(&tr_in(&library::languages()))),
             Error::Format(e) => {
                 let message = e.message();
-                (message.id, message.told_args(&reiwand_core::message::tr_in(&library::languages())))
+                (message.id, message.told_args(&tr_in(&library::languages())))
             }
             Error::Unreadable(name) => ("android.unreadable", vec![name.clone()]),
             Error::Library(reiwand_library::Error::NotFound(what, key)) => {
@@ -38,8 +38,8 @@ impl Error {
 
     pub(crate) fn told_in(&self, languages: &[String]) -> String {
         match self {
-            Error::Format(e) => e.message().told(&reiwand_core::message::tr_in(languages)),
-            Error::Said(m) => m.told(&reiwand_core::message::tr_in(languages)),
+            Error::Format(e) => e.message().told(&tr_in(languages)),
+            Error::Said(m) => m.told(&tr_in(languages)),
             e => e.to_string(),
         }
     }
@@ -61,4 +61,9 @@ pub(crate) fn tried<R: serde::de::DeserializeOwned>(
     run: fn(R) -> Result<serde_json::Value, Error>,
 ) -> Option<Result<serde_json::Value, Error>> {
     serde_json::from_str(text).ok().map(run)
+}
+
+fn tr_in(languages: &[String]) -> impl Fn(&str) -> String + use<> {
+    reiwand_core::message::install(reiwand_messages::CATALOGS);
+    reiwand_core::message::tr_in(languages)
 }

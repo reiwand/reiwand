@@ -2,10 +2,18 @@ use crate::locale::{catalog, languages};
 use serde::Serialize;
 use std::collections::HashMap;
 use std::fmt;
-use std::sync::LazyLock;
+use std::sync::{LazyLock, OnceLock};
 
-const CATALOGS: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/catalogs.rs"));
-static CATALOG: LazyLock<HashMap<String, String>> = LazyLock::new(|| catalog(CATALOGS, &languages()));
+static CATALOGS: OnceLock<&'static [(&'static str, &'static str)]> = OnceLock::new();
+static CATALOG: LazyLock<HashMap<String, String>> = LazyLock::new(|| catalog(catalogs(), &languages()));
+
+fn catalogs() -> &'static [(&'static str, &'static str)] {
+    CATALOGS.get().copied().unwrap_or_default()
+}
+
+pub fn install(catalogs: &'static [(&'static str, &'static str)]) {
+    let _ = CATALOGS.set(catalogs);
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Message {
@@ -49,7 +57,7 @@ pub fn tr(text: &str) -> String {
 }
 
 pub fn tr_in(languages: &[String]) -> impl Fn(&str) -> String + use<> {
-    let found = catalog(CATALOGS, languages);
+    let found = catalog(catalogs(), languages);
     move |text| found.get(text).cloned().unwrap_or_else(|| text.to_owned())
 }
 

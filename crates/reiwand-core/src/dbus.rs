@@ -1,4 +1,3 @@
-pub const SPEC: &str = include_str!(concat!(env!("OUT_DIR"), "/dbus.md"));
 pub const BUS_NAME: &str = "io.github.reiwand.Daemon";
 pub const OBJECT_PATH: &str = "/io/github/reiwand/Daemon";
 pub const INTERFACE: &str = "io.github.reiwand.Daemon1";

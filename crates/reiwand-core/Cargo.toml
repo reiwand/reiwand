@@ -28,4 +28,5 @@ schema = ["dep:schemars"]
 http = ["dep:reqwest", "dep:webpki-root-certs", "dep:tower-layer", "dep:tower-service"]
 
 [dev-dependencies]
+reiwand-messages.workspace = true
 toml.workspace = true

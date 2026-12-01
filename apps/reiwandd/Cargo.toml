@@ -7,6 +7,8 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+reiwand-messages.workspace = true
+reiwand-dbus-spec.workspace = true
 reiwand-core.workspace = true
 reiwand-client.workspace = true
 reiwand-render.workspace = true

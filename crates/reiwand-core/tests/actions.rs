@@ -66,6 +66,7 @@ fn mistakes_are_refused_without_changing_anything() {
     let usage = fails(&mut e, json!({"set": {"changes": ["ev"]}}));
     assert!(matches!(&usage, Error::Usage(m) if m.id == "edit.key_value" && m.args == ["ev"]), "{usage:?}");
     assert_eq!(usage.to_string(), "ev is not KEY=VALUE");
+    reiwand_core::message::install(reiwand_messages::CATALOGS);
     let es = reiwand_core::message::tr_in(&["es".into()]);
     assert_eq!(usage.message().told(&es), "ev no es CLAVE=VALOR");
     let range = Edit::parse_whole(r#"{"version": 1, "span": {"zoom": 9}}"#).unwrap_err();

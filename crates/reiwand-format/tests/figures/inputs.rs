@@ -51,6 +51,7 @@ fn declared_script_parts_and_media_become_inputs() {
         fault.to_string().contains("the scene uses media at /timelines/0 of scene.json; add \"media\""),
         "{fault}"
     );
+    reiwand_core::message::install(reiwand_messages::CATALOGS);
     let es = reiwand_core::message::tr_in(&["es".into()]);
     assert_eq!(
         fault.message().told(&es),

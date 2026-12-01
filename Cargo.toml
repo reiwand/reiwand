@@ -2,6 +2,8 @@
 resolver = "3"
 members = [
     "crates/reiwand-core",
+    "crates/reiwand-messages",
+    "crates/reiwand-dbus-spec",
     "crates/reiwand-render",
     "crates/reiwand-pipewire",
     "crates/reiwand-video",
@@ -45,6 +47,8 @@ repository = "https://github.com/reiwand/reiwand"
 
 [workspace.dependencies]
 reiwand-core = { path = "crates/reiwand-core" }
+reiwand-messages = { path = "crates/reiwand-messages" }
+reiwand-dbus-spec = { path = "crates/reiwand-dbus-spec" }
 reiwand-render = { path = "crates/reiwand-render" }
 reiwand-pipewire = { path = "crates/reiwand-pipewire" }
 reiwand-video = { path = "crates/reiwand-video" }

@@ -132,7 +132,7 @@ fn text_areas_keep_a_frame_in_every_style() {
 
 #[test]
 fn every_documented_method_can_be_sent() {
-    let doc = reiwand_core::dbus::SPEC;
+    let doc = reiwand_dbus_spec::SPEC;
     let sections = doc.split("\n## `io.github.reiwand.").skip(1).map(|s| s.split("\n## ").next().unwrap());
     let headings = sections.map(|s| s.matches("\n### `").count()).sum::<usize>();
     assert_eq!(METHODS.len(), headings);
