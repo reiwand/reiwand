@@ -22,7 +22,16 @@ impl Swarm {
                     let sim_t = self.sim;
                     let f = &mut self.feeds[k][e];
                     let mut n = 0u32;
-                    if f.on {
+                    if let Some(t) = em.table() {
+                        let end = sim_t + f64::from(dt) - self.start - f64::from(em.delay);
+                        let due =
+                            |n: u32| t.at(u64::from(f.sequence) + u64::from(n)).is_some_and(|at| at <= end);
+                        while f.on && n < cap && due(n) {
+                            n += 1;
+                        }
+                        let pass = f64::from(f.sequence / t.len().max(1) as u32);
+                        sim.emitters[4 * e + 1][3] = (end - pass * f64::from(t.period)) as f32;
+                    } else if f.on {
                         f.owed = (f.owed + f.rate * dt).min(cap as f32);
                         n = f.owed as u32;
                         f.owed -= n as f32;
@@ -44,7 +53,7 @@ impl Swarm {
                     } else {
                         f.owed = 0.0;
                     }
-                    if e == 0 {
+                    if e == 0 && em.table().is_none() {
                         n = n.saturating_add(std::mem::take(&mut self.emits));
                     }
                     if let Some(most) = em.max_per_step {

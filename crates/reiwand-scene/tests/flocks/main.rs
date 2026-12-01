@@ -13,6 +13,7 @@ mod kin;
 mod looks;
 mod ramps;
 mod spaces;
+mod tables;
 mod timing;
 mod warmed;
 

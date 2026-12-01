@@ -45,6 +45,9 @@ impl Swarm {
                     _ if self.sim < start => start,
                     _ if f.off => f.flip,
                     _ if !f.on && self.sim < end => self.sim,
+                    _ if let Some(t) = em.table() => {
+                        t.at(u64::from(f.sequence)).map_or(f64::INFINITY, |at| start + at)
+                    }
                     _ if f.on => f.next.iter().copied().fold(f64::INFINITY, f64::min),
                     _ => f64::INFINITY,
                 });

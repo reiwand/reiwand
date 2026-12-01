@@ -21,6 +21,11 @@ impl Bake {
         out.links = self.links[part];
         out.mode[3] = self.hosts[part].map_or(0, |h| self.allocs[h]);
         out.trail = [self.marks[part], self.trails[part], self.strides[part], u32::from(self.longs[part])];
+        for (e, base) in self.tables.get(part).into_iter().flatten().enumerate() {
+            if out.shapes[e] == 0 && out.emitters[4 * e + 1][1] >= 1.0 {
+                out.emitters[4 * e + 1][0] = *base as f32;
+            }
+        }
         for k in 0..MAX_COLLIDERS2 {
             match out.colliders[4 * k][0] as u32 {
                 4 => out.colliders[4 * k] = self.fields[part][k],

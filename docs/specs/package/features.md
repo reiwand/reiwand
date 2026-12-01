@@ -145,6 +145,7 @@ the scene sound, runs `sound2`, `script_sounds`, `scripts2`, `script_layers` and
 | `particle_ropes` | sets `render.rope` or trails longer than 16 steps or with `segments`, `subdivide`, `uv_scale`, `uv_scroll` or `textured` | runs | runs |
 | `particle_looks` | sets `render.cutout`, `render.orient` or `render.angle` | runs | runs |
 | `particle_shaders` | sets `render.shader` | runs | runs |
+| `particle_births` | sets `births` on an emitter | runs | runs |
 | `scripts2` | has more than 16 script modules, modules that declare newer events, parts or `params`, values with `fn` or `params`, or named effect uses | runs | runs |
 | `script_layers` | has `templates` or scripts that use `layers` | runs | runs |
 | `script_geometry` | has `pools` or scripts that use `geometry` | runs | runs |

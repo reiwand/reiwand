@@ -89,6 +89,7 @@ pub const SCENE: &[(&str, &str, [Support; 2])] = &[
     ("particle_ropes", "draws particles as ropes or long trails", [Yes, Yes]),
     ("particle_looks", "cuts out or turns its particles", [Yes, Yes]),
     ("particle_shaders", "draws particles with shaders of its own", [Yes, Yes]),
+    ("particle_births", "gives its particles births written in the scene", [Yes, Yes]),
     ("scripts2", "runs scripts that use the newer script interface", [Yes, Yes]),
     ("script_layers", "lets its scripts add layers", [Yes, Yes]),
     ("script_geometry", "lets its scripts build shapes", [Yes, Yes]),

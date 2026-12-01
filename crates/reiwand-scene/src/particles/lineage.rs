@@ -37,6 +37,9 @@ impl Check<'_> {
             if c.on != Moment::Static && child.iter().any(|e| matches!(e.shape, EmitShape::Layer(_))) {
                 self.issues.push(Issue::Hatched(format!("{q}/system")));
             }
+            if child.iter().any(|e| e.table().is_some()) {
+                self.issues.push(Issue::BornChild(format!("{q}/system")));
+            }
             let repeated = c.inherit.iter().enumerate().any(|(i, f)| c.inherit[..i].contains(f));
             if repeated || (c.follow_inherit && c.on != Moment::Follow) {
                 self.issues.push(Issue::Type(format!("{q}/inherit")));
@@ -46,6 +49,8 @@ impl Check<'_> {
 
     pub(crate) fn lineage(&mut self) {
         let scene: &Scene = self.scene;
+        let births = scene.particles.values().flat_map(|s| &s.emitters).filter_map(|e| e.table());
+        self.count("/particles", births.map(|b| b.len()).sum(), super::MAX_SCENE_BIRTHS);
         for id in scene.particles.keys() {
             let mut level = vec![id.as_str()];
             for depth in 0.. {

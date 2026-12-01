@@ -31,6 +31,9 @@ pub(super) fn spawn(
     ev: Option<&Event>,
     order: u32,
 ) -> Particle {
+    if let Some(p) = super::written::written(s, e, id, points, order) {
+        return p;
+    }
     let r = |k: u32| rand(s.ids[0], id, k);
     let i = s.init;
     let pick = |lo: f32, hi: f32, k: u32, x: f32| lerp(lo, hi, bend(r(k), x));

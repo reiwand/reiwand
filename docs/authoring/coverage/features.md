@@ -44,6 +44,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `feature:parallax2` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `feature:parallax_values` | [canvas-extras](../examples/canvas-extras) |
 | `feature:parent` | [animation-and-interaction](../examples/animation-and-interaction) |
+| `feature:particle_births` | [written-births](../examples/written-births) |
 | `feature:particle_children` | [advanced-particles](../examples/advanced-particles) |
 | `feature:particle_fields` | [advanced-particles](../examples/advanced-particles) |
 | `feature:particle_looks` | [advanced-particles](../examples/advanced-particles) |

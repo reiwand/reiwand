@@ -76,6 +76,7 @@ impl Check<'_> {
             };
             points.iter().for_each(|v| self.place(&format!("{q}/shape"), *v));
             self.emission(&q, e, s);
+            self.births(&q, e);
         }
         let i = &s.init;
         let spans = [
@@ -108,5 +109,6 @@ impl Check<'_> {
         }
         self.render(p, &s.render);
         self.group(p, s);
+        self.born(p, s);
     }
 }

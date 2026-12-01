@@ -32,6 +32,7 @@ pub struct Bake {
     ons: Vec<Option<Moment>>,
     pub(super) ranges: Vec<[[f32; 4]; MAX_EMITTERS2]>,
     pub(super) links: Vec<[u32; 4]>,
+    pub(super) tables: Vec<[u32; MAX_EMITTERS2]>,
 }
 
 struct Room {
@@ -103,6 +104,7 @@ impl Bake {
             bake.ranges.push(super::field::shapes(s, &image, [w, h], &mut bake.points));
             bake.layers.push(super::field::reserve(s, &mut bake.points));
             bake.walls.push(super::wall::walls(s, &mut bake.points));
+            bake.tables.push(super::written::reserve(s, &mut bake.points));
             bake.grids.push([0, if boids(s) { cells(alloc) } else { 0 }, 0]);
         }
         bake.retrail(tier);

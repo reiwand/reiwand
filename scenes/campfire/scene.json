@@ -660,6 +660,7 @@
       "emitters": [
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [],
           "delay": 0,
           "duration": null,
@@ -887,6 +888,7 @@
       "emitters": [
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [
             {
               "count": 45,
@@ -1074,6 +1076,7 @@
       "emitters": [
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [
             {
               "at": 0,

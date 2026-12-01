@@ -32,6 +32,13 @@ pub struct Emitter {
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub max_per_step: Option<u32>,
     pub audio_gate: bool,
+    pub births: super::BirthSource,
+}
+
+impl Emitter {
+    pub fn table(&self) -> Option<&super::Births> {
+        self.births.table()
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

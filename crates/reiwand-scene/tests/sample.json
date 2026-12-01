@@ -605,6 +605,7 @@
       "emitters": [
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [
             {
               "at": 0,

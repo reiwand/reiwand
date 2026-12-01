@@ -57,6 +57,7 @@ impl Sim {
 
     pub(crate) fn of(s: &System, part: &Part, host: Option<&System>, seed: u64, canvas: [u32; 2]) -> Sim {
         let mut b = Sim { clock: [STEP, 0.0, canvas[0] as f32, canvas[1] as f32], ..Sim::default() };
+        let seed = if s.emitters.iter().any(|e| e.table().is_some()) { 0 } else { seed };
         b.ids[0] = super::birth::particle_salt(s.seed, seed, part.depth, part.link);
         let counts = [s.emitters.len().min(MAX_EMITTERS2), s.forces.len().min(16), s.collide.len().min(8)];
         let [e, f, c] = counts.map(|n| n as u32);
@@ -113,6 +114,9 @@ impl Sim {
             };
             (b.shapes[e], b.emitters[4 * e], b.emitters[4 * e + 1]) = (kind, a, x);
             b.emitters[4 * e + 2] = [1.0, 0.0, 0.0, 1.0];
+            if let Some(t) = em.table() {
+                b.emitters[4 * e + 1] = [0.0, t.len() as f32, t.period, 0.0];
+            }
         }
         b.fill(s);
         b.sow(s);

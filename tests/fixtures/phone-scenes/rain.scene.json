@@ -142,6 +142,7 @@
       "emitters": [
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [],
           "delay": 0,
           "duration": null,

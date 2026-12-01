@@ -31,7 +31,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
       "emitters": [
         {
           "shape": { "box": { "from": [0, 1080], "to": [1920, 1100], "inner": [0, 0] } },
-          "rate": { "prop": "density", "invert": false }, "audio_gate": false, "bursts": [],
+          "rate": { "prop": "density", "invert": false }, "audio_gate": false, "births": "engine", "bursts": [],
           "delay": 0, "duration": null, "inherit": 0
         }
       ],
@@ -66,7 +66,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
       "capacity": 3000,
       "emitters": [
         {
-          "shape": { "line": [[0, -20], [1920, -20]] }, "rate": 120, "audio_gate": false,
+          "shape": { "line": [[0, -20], [1920, -20]] }, "rate": 120, "audio_gate": false, "births": "engine",
           "bursts": [], "delay": 0, "duration": null, "inherit": 0
         }
       ],
@@ -91,7 +91,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
       "emitters": [
         {
           "shape": { "box": { "from": [160, 980], "to": [1760, 1080], "inner": [0, 0] } },
-          "rate": 90, "audio_gate": false, "bursts": [], "delay": 0, "duration": null, "inherit": 0
+          "rate": 90, "audio_gate": false, "births": "engine", "bursts": [], "delay": 0, "duration": null, "inherit": 0
         }
       ],
       "init": {

@@ -68,6 +68,7 @@ with "Add an emitter" and removed with the button of each emitter (a system keep
 | `periodic` | `{ "on": [min, max], "off": [min, max] }`: seconds of emission and of pause, chosen with the seed. |
 | `max_per_step` | At most this many births per step of 1/60 s (1 to 1000). |
 | `audio_gate` | `true`: nothing is born while the sound is silent. |
+| `births` | `"engine"`: the engine draws each birth from `init`, the shape and the seed. Or a table of births written in the scene: see below. |
 
 The shapes are:
 
@@ -83,3 +84,42 @@ The shapes are:
 | `layer` | `{ "layer": { "id", "threshold", "color", "inherit", "jitter", "refresh" } }` | Where a layer is opaque (up to 4096 points), with the color and the movement of the layer. `refresh` is `static` or `on_change`. |
 | `around` | `{ "around": { "axis", "at", "count", "arc", "radius", "speed", "mode", "restart" } }` | One after another around a point (on the circle perpendicular to `axis`, which is required: three numbers of length 1, `[0, 0, 1]` is the flat spin on screen): `count` places (1 to 4096) over `arc` degrees, turning `speed` degrees per second. `mode`: `repeat` or `mirror`. |
 | `between` | `{ "between": { "from", "to", "count", "span", "mode", "arc", "taper" } }` | Along a line or arc between two points. |
+
+## Births written in the scene
+
+Every emitter writes where its births come from in `births`: `"engine"`, or a table with one value
+per birth in each column. The engine then takes these values as they are, on any seed, and draws none of
+its own for them. It suits a few sparks placed by hand as well as thousands of births worked out by
+another program. The example [`examples/written-births`](../examples/written-births/scene.json)
+sends twelve sparks out of a ring, again every 3 seconds.
+
+```json
+"births": {
+  "end": "repeat", "period": 3,
+  "time":     [0, 0.1, 0.2],
+  "offset":   [[40, 0], [20, 34.6], [-20, 34.6]],
+  "velocity": [[160, 0], [80, 138.6], [-80, 138.6]],
+  "size": [10, 6, 10], "life": [2, 2, 2], "rotation": [0, 0, 0], "spin": [0, 0, 0],
+  "frame": [0, 0, 0], "color": [[1, 0.82, 0.48], [1, 0.48, 0.24], [1, 0.82, 0.48]],
+  "alpha": [1, 1, 1], "random": [0.04, 0.13, 0.21]
+}
+```
+
+| Column | What it holds |
+|--------|---------------|
+| `time` | Seconds after the emitter starts (after its `delay`), never going back. |
+| `offset`, `velocity` | Pixels from the emitter's point, and pixels per second, before the layer's transform. |
+| `size`, `life`, `rotation`, `spin`, `frame` | The same units as `init`. |
+| `color`, `alpha` | 0 to 1 each. |
+| `random` | The number of the particle that forces and remaps read as its own (0 to just under 1). |
+
+- `end`: `stop` (no more births after the last one; `period` 0) or `repeat` (it starts over every
+  `period` seconds, which must not be shorter than the table).
+- Every column has as many values as `time`: at most 16 384 births per emitter and 65 536 per scene.
+- The emitter must be a `point`, with `rate` 0 and no `bursts`, `duration`, `periodic`,
+  `max_per_step` or `audio_gate`: the table already says how many and when.
+- A system with a table does not use `turbulent`, `offset_noise`, `radial`, `inherit`, `tilt` or
+  depth in `init`, and does not mix the seed of the clock into its other draws. A child born from
+  its parent cannot carry one.
+- The table restarts with the system, and emits from inputs or scripts do not add to it.
+- To give the drawing back to the engine, write `"births": "engine"`.

@@ -32,7 +32,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       "emitters": [
         {
           "shape": { "point": [960, 1040] }, "rate": 0,
-          "bursts": [{ "count": 1, "every": 1.6, "at": 0 }], "audio_gate": false, "delay": 0,
+          "bursts": [{ "count": 1, "every": 1.6, "at": 0 }], "audio_gate": false, "births": "engine", "delay": 0,
           "duration": null, "inherit": 0
         }
       ],
@@ -75,7 +75,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
             }
           },
           "rate": 40, "periodic": { "on": [4, 6], "off": [1, 2] }, "max_per_step": 4,
-          "audio_gate": false, "bursts": [], "delay": 0, "duration": null, "inherit": 0
+          "audio_gate": false, "births": "engine", "bursts": [], "delay": 0, "duration": null, "inherit": 0
         }
       ],
       "init": {
@@ -124,7 +124,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       "emitters": [
         {
           "shape": { "point": [0, 0] }, "rate": 0,
-          "bursts": [{ "count": 60, "at": 0, "every": null }], "audio_gate": false, "delay": 0,
+          "bursts": [{ "count": 60, "at": 0, "every": null }], "audio_gate": false, "births": "engine", "delay": 0,
           "duration": null, "inherit": 0
         }
       ],

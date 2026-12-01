@@ -847,6 +847,7 @@
       "emitters": [
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [],
           "delay": 0,
           "duration": null,
@@ -1035,6 +1036,7 @@
       "emitters": [
         {
           "audio_gate": true,
+          "births": "engine",
           "bursts": [],
           "delay": 1,
           "duration": 5,
@@ -1071,6 +1073,7 @@
         },
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [],
           "delay": 0,
           "duration": null,
@@ -1098,6 +1101,7 @@
         },
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [],
           "delay": 0,
           "duration": null,
@@ -1116,6 +1120,7 @@
         },
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [],
           "delay": 0,
           "duration": null,
@@ -1140,6 +1145,7 @@
         },
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [],
           "delay": 0,
           "duration": null,
@@ -1655,6 +1661,7 @@
       "emitters": [
         {
           "audio_gate": false,
+          "births": "engine",
           "bursts": [],
           "delay": 0,
           "duration": null,

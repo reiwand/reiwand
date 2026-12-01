@@ -44,6 +44,10 @@ fn burst(b: &Burst, window: f32, gap: Option<[f32; 2]>) -> f32 {
 }
 
 fn emitted(e: &Emitter, window: f32, count: f32) -> f32 {
+    if let Some(t) = e.table() {
+        let n = t.len() as f32;
+        return if t.end == super::BirthsEnd::Repeat { n * times(window, t.period) } else { n };
+    }
     let gap = e.periodic.map(|p| {
         let [on, off] = [p.on[0], p.off[0]].map(|v| v.max(STEP));
         [on + off, off]
@@ -67,7 +71,8 @@ fn each(s: &System) -> f32 {
 }
 
 fn life(s: &System, t: Tunes) -> f32 {
-    top(&s.init.life).max(0.0) * t.life
+    let tables = s.emitters.iter().filter_map(Emitter::table).flat_map(|b| b.life.iter().copied());
+    tables.fold(top(&s.init.life), f32::max).max(0.0) * t.life
 }
 
 fn born(systems: &[&System], parts: &[Part], k: usize, window: f32, t: Tunes) -> f32 {

@@ -41,6 +41,10 @@ pub enum Issue {
     Unlinked(String),
     Hatched(String),
     Clock(String),
+    Births(String),
+    BirthColumn(String),
+    BirthOrder(String),
+    BornChild(String),
 }
 
 impl Issue {
@@ -150,6 +154,18 @@ impl Issue {
             Issue::Clock(p) => said(
                 "scene.clock",
                 "%1 applies to video layers that name a video file, pick videos through a map or take a file property that may hold a video",
+                &[p],
+            ),
+            Issue::Births(p) => {
+                said("scene.births", "%1 cannot be used together with a table of births", &[p])
+            }
+            Issue::BirthColumn(p) => {
+                said("scene.birth_column", "%1 needs one value per birth, as many as the times", &[p])
+            }
+            Issue::BirthOrder(p) => said("scene.birth_order", "%1 is earlier than the birth before it", &[p]),
+            Issue::BornChild(p) => said(
+                "scene.born_child",
+                "%1 names a system with a table of births, which a child born from its parent cannot have",
                 &[p],
             ),
         }

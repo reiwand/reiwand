@@ -5805,6 +5805,10 @@ msgid "draws particles with shaders of its own"
 msgstr "dibuja partículas con shaders propios"
 
 #: crates/reiwand-format/src/scenery.rs
+msgid "gives its particles births written in the scene"
+msgstr "da a sus partículas nacimientos escritos en la escena"
+
+#: crates/reiwand-format/src/scenery.rs
 msgid "runs scripts that use the newer script interface"
 msgstr "ejecuta scripts que usan la interfaz de scripts más nueva"
 
@@ -6325,6 +6329,26 @@ msgid ""
 msgstr ""
 "%1 nombra un sistema que hace nacer partículas desde una capa, algo que no "
 "puede hacer un hijo que nace de su padre"
+
+#: crates/reiwand-scene/src/issue.rs
+msgid "%1 cannot be used together with a table of births"
+msgstr "%1 no se puede usar junto con una tabla de nacimientos"
+
+#: crates/reiwand-scene/src/issue.rs
+msgid "%1 needs one value per birth, as many as the times"
+msgstr "%1 necesita un valor por nacimiento, tantos como tiempos"
+
+#: crates/reiwand-scene/src/issue.rs
+msgid "%1 is earlier than the birth before it"
+msgstr "%1 es anterior al nacimiento que va antes"
+
+#: crates/reiwand-scene/src/issue.rs
+msgid ""
+"%1 names a system with a table of births, which a child born from its parent "
+"cannot have"
+msgstr ""
+"%1 nombra un sistema con una tabla de nacimientos, que un hijo que nace de su "
+"padre no puede tener"
 
 #: crates/reiwand-scene/src/issue.rs
 msgid ""
