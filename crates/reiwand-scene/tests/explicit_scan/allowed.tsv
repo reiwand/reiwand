@@ -11,6 +11,7 @@ budget.rs	1	runtime type, not serialized as a format
 calendar.rs	2	lookup or text computation over runtime values
 camera.rs	12	lookup or text computation over runtime values (and 2 more kinds)
 canvas.rs	3	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields
+carried.rs	5	internal computation over the compiled shader: the last location and the interpolation WGSL takes when none is written
 catalog.rs	4	internal computation over runtime values (and 1 more kinds)
 content.rs	2	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields
 cost.rs	3	lookup or text computation over runtime values (and 1 more kinds)
