@@ -46,6 +46,26 @@ On this page: walls, ropes and trails, the look, drawing order, child systems an
 
 **In the terminal.** The `particles` action, keys `cutout`, `orient`, `perspective`, `light` and `shader`. Also `reiwand-ctl scene act DIR particles`. See [actions](../actions.md).
 
+## How to make particles fade, pulse or swing
+
+**Where it is.** The system's inspector, **Fades and pulses** block.
+
+**Steps**
+
+1. Press **Add a pulse**.
+2. Choose what moves: **Opacity**, **Size** or **Position** (a swing).
+3. For opacity or size, choose where it starts: **Dive from the top** or **Rise from the floor**.
+4. Drag the two ends of each range apart so that each particle draws its own:
+   - **How far it swings**: 0 to 1 for opacity and size, 0 to 200 px for position;
+   - **Swings a second**: 0 to 5;
+   - **Where in the swing it starts, in turns**: −16 to 16.
+5. Check **One random number for speed, size and phase** if one draw should set all three, so that a particle that swings faster also swings further.
+6. For a position swing, **How much across** and **How much up and down** say how much of it goes each way (0 to 100 %).
+
+Under each pulse, a plot shows **The first N seconds** of three particles: the lowest, middle and highest values of its ranges. For a position swing it plots the shape only.
+
+**In the terminal.** The `particles` action, key `force`, with `{"oscillate": {...}}` (`what`, `from`, `scale`, `freq`, `phase`, `mask`, `random`). Also `reiwand-ctl scene act DIR particles`, which returns the pulses as `waves`. See [actions](../actions.md).
+
 ## How to choose the drawing order and what layers may change
 
 **Where it is.** The system's inspector, **Drawing order and what layers may change** block.
