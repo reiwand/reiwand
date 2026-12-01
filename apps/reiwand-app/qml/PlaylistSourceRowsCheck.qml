@@ -75,7 +75,49 @@ QtObject {
         must(bare.every(n => n === 0), "a source has a button with an icon and no word: " + bare.join());
     }
 
+    function walking() {
+        const editor = page.editor;
+        const kept = editor.playlist;
+        const rows = mixed(editor);
+        const sources = CheckKit.find(editor, item => item.most === 8 && item.actions !== undefined);
+        const above = sources.adder.nextItemInFocusChain(false);
+        above.forceActiveFocus(Qt.TabFocusReason);
+        const path = [];
+        for (let step = 0; step < 4; ++step) {
+            App.backend.press(Qt.Key_Down, 0);
+            path.push(sources.adder.activeFocus ? "add" : rows.findIndex(row => row.activeFocus && row.lit));
+        }
+        App.backend.press(Qt.Key_Up, 0);
+        App.backend.press(Qt.Key_Right, 0);
+        const weighed = sources.list.map((source, at) => at === 2 ? Object.assign({}, source, {
+                "weight": 2
+            }) : source);
+        editor.playlist = Object.assign({}, editor.playlist, {
+            "sources": weighed
+        });
+        rows.splice(0, rows.length, ...all(editor, item => item.weighed !== undefined && item.source !== undefined));
+        const back = rows.findIndex(row => row.activeFocus);
+        App.backend.press(Qt.Key_Return, 0);
+        const asked = [sources.actions.opened, sources.actions.opener === rows[2].more, sources.actions.title];
+        sources.actions.close();
+        sources.adder.forceActiveFocus(Qt.TabFocusReason);
+        App.backend.press(Qt.Key_Down, 0);
+        const fromAdd = rows[0].activeFocus;
+        rows[2].forceActiveFocus(Qt.TabFocusReason);
+        App.backend.press(Qt.Key_Up, 0);
+        App.backend.press(Qt.Key_Up, 0);
+        App.backend.press(Qt.Key_Up, 0);
+        const top = above.activeFocus && above.text !== undefined;
+        editor.playlist = kept;
+        must(path.join() === "0,1,2,3", "the arrows do not go from the row above through the sources, lighting each: " + path.join());
+        must(back === 2, "the Up arrow does not go back to the source above, or the source loses the focus when its weight changes: " + back);
+        must(asked.join() === "true,true," + sources.name(rows[2].source), "Enter on a source does not open its More menu beside it: " + asked.join());
+        must(fromAdd, "the Down arrow on Add does not reach the first source");
+        must(top, "the Up arrow does not climb from the sources to the row above");
+    }
+
     function exercise() {
         shaping();
+        walking();
     }
 }
