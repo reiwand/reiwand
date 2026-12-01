@@ -7,11 +7,13 @@ use std::path::Path;
 
 const POSTER: u32 = 1024;
 
+#[derive(Default)]
 pub struct Picture {
     pub meta: Meta,
     pub image: Option<DynamicImage>,
     pub failure: Option<String>,
     pub undrawn: Option<String>,
+    pub short: Option<u32>,
 }
 
 pub enum Problem {
@@ -36,7 +38,7 @@ impl<E: std::error::Error + 'static> From<E> for Problem {
 impl Picture {
     pub fn of(image: DynamicImage) -> Picture {
         let meta = Meta { width: Some(image.width()), height: Some(image.height()), ..Meta::default() };
-        Picture { meta, image: Some(image), failure: None, undrawn: None }
+        Picture { meta, image: Some(image), ..Picture::default() }
     }
 }
 
@@ -65,7 +67,7 @@ pub fn open(path: &Path) -> reiwand_format::Result<Package<BufReader<File>>> {
     Ok(package)
 }
 
-pub fn package(path: &Path, draw: u32, turn: Option<&Path>) -> Result<Picture, Problem> {
+pub fn package(path: &Path, (draw, edge): (u32, u32), turn: Option<&Path>) -> Result<Picture, Problem> {
     let mut package: Package<_> = match open(path) {
         Err(e @ (reiwand_format::Error::Newer(_) | reiwand_format::Error::Elsewhere(_))) => {
             return Ok(newer(path, e.to_string()));
@@ -93,11 +95,13 @@ pub fn package(path: &Path, draw: u32, turn: Option<&Path>) -> Result<Picture, P
                 Ok(image) => (Some(image), None),
                 Err(e) => (None, Some(format!("no preview: {e}"))),
             };
+            let long = image.as_ref().map(|i| i.width().max(i.height()));
+            let short = long.filter(|l| *l < edge.min(scene.canvas.size[0].max(scene.canvas.size[1])));
             let meta = Meta { width, height, ..Meta::default() };
-            return Ok(Picture { meta, image, failure, undrawn });
+            return Ok(Picture { meta, image, failure, undrawn, short });
         }
         PackageKind::Web | PackageKind::Preset | PackageKind::Assets => {
-            return Ok(Picture { meta: Meta::default(), image: preview, failure: None, undrawn: None });
+            return Ok(Picture { image: preview, ..Picture::default() });
         }
         PackageKind::Image => Picture::of(bytes(package.read_file(&manifest.entry)?)?),
         PackageKind::Video => {
@@ -113,7 +117,7 @@ pub fn package(path: &Path, draw: u32, turn: Option<&Path>) -> Result<Picture, P
 
 fn newer(path: &Path, error: String) -> Picture {
     let image = reiwand_format::thumbnail(path).ok().flatten().and_then(|b| bytes(b).ok());
-    Picture { meta: Meta { error: Some(error), ..Meta::default() }, image, failure: None, undrawn: None }
+    Picture { meta: Meta { error: Some(error), ..Meta::default() }, image, ..Picture::default() }
 }
 
 fn poster(

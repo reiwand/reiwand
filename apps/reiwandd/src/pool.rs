@@ -87,10 +87,11 @@ fn slot(thumbs: &Thumbs, daemon: &Weak<Daemon>) {
         sizes.sort_unstable();
         sizes.dedup();
         let analyze = task.reqs.iter().any(|req| matches!(req, Req::Analyze(_)));
-        let done = !analyze && sizes.iter().all(|size| thumbs.cached(&task.item, *size).is_some());
+        let may = daemon.upgrade().is_some_and(|d| d.may_draw());
+        let done = !analyze && sizes.iter().all(|size| thumbs.ready(&task.item, *size, may));
         let paths = sizes.iter().map(|size| (*size, thumbs.path(&task.item, *size))).collect();
         let large = sizes.last().copied().filter(|_| task.item.kind == Kind::Package);
-        let draw = large.filter(|_| daemon.upgrade().is_some_and(|d| d.may_draw())).unwrap_or(0);
+        let draw = large.filter(|_| may).unwrap_or(0);
         let request = Request { path: task.item.path.clone(), kind: task.item.kind, thumbs: paths, draw };
         let response = match (done, task.item.path.is_file()) {
             (true, _) => Response { written: sizes, ..Response::default() },
@@ -159,7 +160,7 @@ impl Daemon {
             self.changes.changed("library", vec![item.uid.clone()]);
         }
         self.retone_waiting();
-        let paths = response.written.iter().map(|size| (*size, self.thumbs.path(&item, *size)));
+        let paths = response.written.iter().map(|size| (*size, self.thumbs.kept(&item, *size)));
         let bytes = paths.clone().filter_map(|(_, p)| std::fs::metadata(p).ok()).map(|m| m.len()).sum();
         self.thumbs.added(bytes, self.state().config.library.thumb_cache_mb);
         let reason = response.failure.clone().or_else(|| meta.error.clone());

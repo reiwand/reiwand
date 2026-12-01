@@ -12,7 +12,9 @@
   larger than the scene, without pointer, sound or sensors and without network. It does it in the
   background, one scene at a time, while the cover is seen; it does not draw with playback paused,
   the session locked, the battery pause or with quality fixed at Q0 or Q1, and then it uses the
-  cover. If the scene cannot be drawn, the service log says so with the id of the item and the
+  cover for now: a thumbnail taken that way from a cover smaller than the size asked is kept apart
+  (`<key>.short.jpg`) and drawn again from the scene the next time the card asks for it while
+  drawing is allowed. If the scene cannot be drawn, the service log says so with the id of the item and the
   reason. A cover much smaller than the card is shown at its size, centered over the still
   background of the card, without stretching. Web pages and packaged presets always use their
   cover.

@@ -56,3 +56,34 @@ fn pruning_deletes_the_oldest_files_first() {
     thumbs.prune(1000);
     assert!(thumbs.used.load(Ordering::Relaxed) <= 900);
 }
+
+#[test]
+fn a_cover_smaller_than_asked_is_kept_apart_and_drawn_again_once_drawing_is_allowed() {
+    let dir = tempfile::tempdir().unwrap();
+    let scene = dir.path().join("a.wpak");
+    fs::write(&scene, b"wpak").unwrap();
+    let mut lib = reiwand_library::Library::open_in_memory().unwrap();
+    let uid = lib.import_file(&scene, 1).unwrap();
+    let item = lib.item(&uid).unwrap();
+    let thumbs = Thumbs::new(dir.path());
+    let written = |size: u32| {
+        let path = thumbs.path(&item, size);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, b"jpg").unwrap();
+        path
+    };
+    let (large, small) = (written(2048), written(256));
+    let short = Response { written: vec![2048, 256], short: Some(512), ..Response::default() };
+    assert!(!thumbs.settle(&item, Some(&item), &short));
+    assert_eq!(thumbs.cached(&item, 256), Some(small.clone()), "a cover as large as asked is kept");
+    let kept = thumbs.cached(&item, 2048).unwrap();
+    assert!(kept != large && !large.exists(), "a cover smaller than asked kept its name");
+    assert!(thumbs.ready(&item, 2048, false) && !thumbs.ready(&item, 2048, true));
+    let large = written(2048);
+    let drawn = Response { written: vec![2048], ..Response::default() };
+    assert!(!thumbs.settle(&item, Some(&item), &drawn));
+    assert_eq!(thumbs.cached(&item, 2048), Some(large), "the drawn cover is not the short one");
+    assert!(!kept.exists() && thumbs.ready(&item, 2048, true));
+    thumbs.remove(&item);
+    assert!(thumbs.cached(&item, 2048).is_none() && thumbs.cached(&item, 256).is_none());
+}

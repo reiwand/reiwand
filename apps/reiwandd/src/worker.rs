@@ -23,6 +23,8 @@ pub struct Response {
     #[serde(default)]
     pub undrawn: Option<String>,
     pub missing: bool,
+    #[serde(default)]
+    pub short: Option<u32>,
     #[serde(skip)]
     pub retry: bool,
 }
@@ -56,14 +58,14 @@ fn handle(request: &Request) -> Response {
         Kind::Image => match reiwand_render::decode_reduced(&request.path, edge) {
             Some((image, (width, height))) => {
                 let meta = Meta { width: Some(width), height: Some(height), ..Meta::default() };
-                Ok(Picture { meta, image: Some(image), failure: None, undrawn: None })
+                Ok(Picture { meta, image: Some(image), ..Picture::default() })
             }
             None => ImageReader::open(&request.path).map_err(Problem::from).and_then(decode).map(Picture::of),
         },
         Kind::Video => video(&request.path),
         Kind::Package => {
             let root = request.thumbs.first().and_then(|(_, p)| p.parent()?.parent());
-            package(&request.path, request.draw, root.map(|r| r.join(".drawing")).as_deref())
+            package(&request.path, (request.draw, edge), root.map(|r| r.join(".drawing")).as_deref())
         }
     };
     match picture {
@@ -71,7 +73,7 @@ fn handle(request: &Request) -> Response {
         Err(Problem::Decode(e)) => {
             Response { meta: Meta { error: Some(e), ..Meta::default() }, ..Response::default() }
         }
-        Ok(Picture { mut meta, image, failure, undrawn }) => {
+        Ok(Picture { mut meta, image, failure, undrawn, short }) => {
             let mut written = Vec::new();
             if let Some(image) = image {
                 meta.color =
@@ -86,7 +88,7 @@ fn handle(request: &Request) -> Response {
                     };
                 }
             }
-            Response { meta, written, failure, undrawn, ..Response::default() }
+            Response { meta, written, failure, undrawn, short, ..Response::default() }
         }
     }
 }

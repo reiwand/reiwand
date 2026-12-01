@@ -63,23 +63,50 @@ impl Thumbs {
         self.root.join(size.to_string()).join(format!("{key}.jpg"))
     }
 
+    fn short(&self, item: &Item, size: u32) -> PathBuf {
+        self.path(item, size).with_extension("short.jpg")
+    }
+
     pub fn cached(&self, item: &Item, size: u32) -> Option<PathBuf> {
-        let path = self.path(item, size);
-        File::open(&path).and_then(|f| f.set_modified(SystemTime::now())).ok().map(|()| path)
+        let touch = |path: &PathBuf| File::open(path).and_then(|f| f.set_modified(SystemTime::now())).is_ok();
+        [self.path(item, size), self.short(item, size)].into_iter().find(touch)
+    }
+
+    pub fn ready(&self, item: &Item, size: u32, drawable: bool) -> bool {
+        self.cached(item, size).is_some_and(|path| !(drawable && path == self.short(item, size)))
+    }
+
+    pub fn kept(&self, item: &Item, size: u32) -> PathBuf {
+        self.cached(item, size).unwrap_or_else(|| self.path(item, size))
     }
 
     pub fn remove(&self, item: &Item) {
-        SIZES.iter().for_each(|size| drop(fs::remove_file(self.path(item, *size))));
+        for size in SIZES {
+            [self.path(item, size), self.short(item, size)].iter().for_each(|p| drop(fs::remove_file(p)));
+        }
+    }
+
+    fn sort(&self, item: &Item, response: &Response) {
+        for &size in &response.written {
+            let (path, short) = (self.path(item, size), self.short(item, size));
+            match response.short.filter(|long| *long < size) {
+                Some(_) => drop(fs::rename(path, short)),
+                None => drop(fs::remove_file(short)),
+            }
+        }
     }
 
     pub fn settle(&self, item: &Item, now: Option<&Item>, response: &Response) -> bool {
         let same = now.is_some_and(|n| n.path == item.path && n.mtime == item.mtime && n.size == item.size);
         if !same {
             self.remove(item);
-        } else if response.retry {
+            return true;
+        }
+        self.sort(item, response);
+        if response.retry {
             lock(&self.later).insert(key(&item.path, item.mtime, item.size));
         }
-        !same
+        false
     }
 
     pub fn later(&self, item: &Item) -> bool {

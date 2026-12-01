@@ -169,7 +169,12 @@ impl Library {
             let mut cached = HashMap::new();
             for item in items {
                 match d.thumbs.cached(&item, size) {
-                    Some(path) => drop(cached.insert(item.uid, text(path))),
+                    Some(path) => {
+                        cached.insert(item.uid.clone(), text(path));
+                        if !d.thumbs.ready(&item, size, d.may_draw()) {
+                            d.thumbs.queue(item, Req::Signal(sender.clone(), size));
+                        }
+                    }
                     None if item.missing => d.changes.send(Signal::Thumbnail(item.uid, size, String::new())),
                     None => d.thumbs.queue(item, Req::Signal(sender.clone(), size)),
                 }

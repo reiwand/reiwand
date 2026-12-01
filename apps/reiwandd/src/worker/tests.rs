@@ -102,13 +102,16 @@ fn packages_show_their_preview_and_entry() {
     assert!(crate::apply::materialize(&scene, &blob.with_file_name("scene")).is_err());
     std::fs::create_dir(dir.path().join("second")).unwrap();
     let shown = package(&dir.path().join("second"), "scene", "scene.json", Some("preview.png"));
-    let response = handle(&Request { path: shown.clone(), kind: Kind::Package, thumbs: vec![], draw: 0 });
+    let thumbs = vec![(2048, dir.path().join("kept.jpg"))];
+    let response = handle(&Request { path: shown.clone(), kind: Kind::Package, thumbs, draw: 0 });
     assert_eq!((response.meta.error, response.failure, response.meta.width), (None, None, Some(64)));
+    assert_eq!(response.short, Some(20), "a preview smaller than the scene kept without drawing");
     let large = vec![(2048, dir.path().join("large.jpg"))];
     let drawn = handle(&Request { path: shown, kind: Kind::Package, thumbs: large, draw: 512 });
     let width = image::open(dir.path().join("large.jpg")).unwrap().width();
     let gpu = reiwand_render::Renderer::shared().is_ok();
     assert_eq!(drawn.undrawn.is_some(), !gpu, "a cover that cannot be drawn says why");
+    assert_eq!(drawn.short, (!gpu).then_some(20), "a cover smaller than the scene says so");
     assert_eq!(
         width,
         if gpu { 64 } else { 20 },
