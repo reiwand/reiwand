@@ -2,6 +2,7 @@ use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 
 const WEIGHTS: [&str; 3] = ["regular", "fill", "bold"];
 const THEME: &str = "[Icon Theme]\nName=reiwand\nComment=reiwand\nDirectories=scalable\n\n[scalable]\nSize=24\nMinSize=8\nMaxSize=512\nType=Scalable\n";
@@ -27,9 +28,16 @@ fn glyphs(here: &Path) -> BTreeMap<String, PathBuf> {
     found
 }
 
+pub fn age(path: &Path) {
+    if let Ok(file) = fs::File::open(path) {
+        file.set_modified(SystemTime::UNIX_EPOCH).unwrap();
+    }
+}
+
 fn put(path: &Path, contents: &str) {
     if fs::read_to_string(path).ok().as_deref() != Some(contents) {
         fs::write(path, contents).unwrap();
+        age(path);
     }
 }
 

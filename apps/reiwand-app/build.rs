@@ -86,6 +86,7 @@ fn main() {
     );
     let pages = files("qml").into_iter().map(QmlFile::from);
     let singletons = files("qml/facade").into_iter().map(|p| QmlFile::from(p).singleton(true));
+    let fresh = !Path::new(".qmlls.ini").exists();
     CxxQtBuilder::new_qml_module(QmlModule::new("io.github.reiwand.app").qml_files(pages.chain(singletons)))
         .qrc(look)
         .qrc("starters/starters.qrc")
@@ -112,4 +113,8 @@ fn main() {
             "src/stall.rs",
         ])
         .build();
+    if fresh {
+        look::age(Path::new(".qmlls.ini"));
+        look::age(Path::new("."));
+    }
 }

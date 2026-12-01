@@ -5,6 +5,7 @@
 ### `apps/reiwand-app/look/resources.rs`
 
 - `fn tone(look: &str, name: &str) -> String {`: The tone of the dark theme: the last `"#rrggbb"` on the line of `property color {name}:`.
+- `pub fn age(path: &Path) {`: Sets a file written by the build script to the epoch, so cargo does not see it as newer than the script run and rerun it once after every fill. `put` ages the look icons, theme and qrc it writes in OUT_DIR, which cxx-qt watches; `build.rs` ages `.qmlls.ini` and the crate dir when cxx-qt has just created that file, because cxx-qt also watches the whole crate dir for headers.
 
 ### `apps/reiwand-app/look/style/CheckBox.qml`
 
