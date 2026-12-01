@@ -33,11 +33,10 @@ fn gauss(t: texture_2d<f32>, uv: vec2<f32>, dir: vec2<f32>, radius: f32) -> vec4
     let lo = fx.clip.xy + 0.5 / dims;
     let hi = max(fx.clip.zw - 0.5 / dims, lo);
     let side = uv - dir * dot(uv, dir);
-    let s = 2.0 * ceil((last - first + 1.0) / 130.0);
     var sum = vec4<f32>(0.0);
     var total = 0.0;
-    for (var i = 0u; i < 65u; i++) {
-        let j = first + s * f32(i);
+    for (var i = 0u; i < 129u; i++) {
+        let j = first + 2.0 * f32(i);
         if j > last {
             break;
         }

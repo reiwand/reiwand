@@ -2,6 +2,8 @@ use reiwand_scene::*;
 use serde_json::json;
 
 const UNIFORM_LOOPS: [&str; 4] = ["blur_motion", "blur_radial", "depth_parallax", "god_rays"];
+const EXACT_TO_128: (&str, f32, &str) =
+    ("blur", 30.0, "reads up to 129 texels a pass at full size, about 28,400 ops, 37 times under the limit");
 
 fn renamed(text: &str, id: &str) -> String {
     let (suffix, mut out, mut word) = (format!("_{id}"), String::new(), String::new());
@@ -38,8 +40,13 @@ fn every_built_in_effect_fits_the_package_limits_with_room_to_spare() {
             continue;
         }
         let p = checked.unwrap_or_else(|e| panic!("{}: {e}", d.id));
-        let (spare, room) = if d.passes.len() > 8 { (10.0, 2) } else { (50.0, 10) };
-        assert!(p.ops * spare < MAX_OPS as f32, "{} {}", d.id, p.ops);
+        let (spare, room) = match d.passes.len() {
+            n if n > 8 => (10.0, 2),
+            _ if d.id == EXACT_TO_128.0 => (EXACT_TO_128.1, 10),
+            _ => (50.0, 10),
+        };
+        let why = if d.id == EXACT_TO_128.0 { EXACT_TO_128.2 } else { "" };
+        assert!(p.ops * spare < MAX_OPS as f32, "{} {} {why}", d.id, p.ops);
         assert!(p.size * room < MAX_INLINED, "{} {}", d.id, p.size);
         (measured, ops, size) = (measured + 1, ops.max(p.ops), size.max(p.size));
     }

@@ -6,7 +6,7 @@ On this page: blur, distortion, style, blending and transformation.
 
 **`blur`** (Blur, medium). Blurs the image with a fixed radius. `blend` and `amount` mix the blurred image with the sharp one.
 
-Parameters: `radius` (number, default 8; 0 to 128: how far it blurs, a Gaussian two fifths of the radius wide that counts every pixel up to 64, so a thin line blurs evenly; wider, it reads every second pair of pixels and a thin line blurs into fine stripes); `blend` (blend mode, default `normal`); `amount` (number, default 1; 0 to 1).
+Parameters: `radius` (number, default 8; 0 to 128: how far it blurs, a Gaussian two fifths of the radius wide that counts every pixel, so a thin line blurs evenly at any radius); `blend` (blend mode, default `normal`); `amount` (number, default 1; 0 to 1).
 
 **`blur_motion`** (Motion blur, medium). Blurs in one direction, as if moving fast. With `follow` it does so according to the real movement of the layer, in pixels per second times `shutter`, up to `length`.
 

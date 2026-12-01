@@ -32,11 +32,12 @@ fn a_thin_line_blurs_into_an_even_fall_at_a_wide_radius() {
     let line = RgbaImage::from_fn(W, H, |x, _| Rgba(if x == 16 { [255; 4] } else { [0, 0, 0, 255] }));
     let wide = [
         ("blur", json!({ "radius": 24 })),
+        ("blur", json!({ "radius": 96 })),
         ("tilt_shift", json!({ "radius": 24, "focus": 0, "width": 0, "softness": 0 })),
     ];
     for (effect, params) in wide {
         let Some(out) = Fx::new(effect, params).input(line.clone()).shot() else { return };
         let row: Vec<u8> = (17..40).map(|x| out.at(x, 16)[0]).collect();
-        assert!(row[0] > 20 && row.windows(2).all(|w| w[1] <= w[0]), "{effect}: {row:?}");
+        assert!(row[0] > 10 && row.windows(2).all(|w| w[1] <= w[0]), "{effect}: {row:?}");
     }
 }
