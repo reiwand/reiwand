@@ -89,7 +89,7 @@ and is the way to see which names you have to work with.
 | `size` | the canvas | The box in pixels that the mesh fills. |
 | `color` | white | Color that multiplies the mesh. |
 | `alpha_mix` | `light` | How soft edges reach a canvas with `blend_space: "srgb"`. `light` mixes the transparency of the texture in linear light, so semi-transparent edges come out lighter than in an image layer, and reads a mask picture as a color. `canvas` draws the same pixels as an image layer showing that texture, mask included. On a `linear` canvas both are the same. |
-| `filter_values` | `light` | How the texture is smoothed between its pixels. `light` mixes them in linear light; `stored` mixes the values written in the file, as image editors that filter encoded pixels do. It applies to the picture named by `texture`; the pictures inside the `.glb` and a video are always smoothed in light, and so is a texture run through effects over the sheet. It applies with both `posing` words. |
+| `filter_values` | `light` | How the texture is smoothed between its pixels. `light` mixes them in linear light; `stored` mixes the values written in the file, as image editors that filter encoded pixels do. It applies to the picture named by `texture`; the pictures inside the `.glb` and a video are always smoothed in light, and so is a texture run through effects over the sheet. A picture declared `"linear": true`, such as a mask, holds data: its values are smoothed as they are with either word. It applies with both `posing` words. |
 | `parts` | | Per part (the name of a mesh of the file): `order`, `clip_to` and `visible`. |
 | `depth` | | `{ "scale", "cull", "sort" }`: depth of the vertices. |
 | `clips` | | Up to 64 animation stretches. |

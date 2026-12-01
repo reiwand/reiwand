@@ -60,7 +60,7 @@ impl Renderer {
             let stored = wanted
                 && stored
                 && image.is_some_and(|p| p.0.crop == [1.0; 2] && p.0.texture.mip_level_count() == 1);
-            let kept = wanted && image.is_some() && !stored;
+            let kept = wanted && image.is_some_and(|p| p.0.texture.format().is_srgb()) && !stored;
             let raw = named.and_then(|t| view.sources.get(t)).filter(|_| kept);
             let mipped = image.is_some_and(|i| i.0.texture.mip_level_count() > 1);
             let raw = raw.and_then(|p| self.upload_pixels(p, true, Some(mipped)));

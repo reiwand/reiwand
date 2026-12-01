@@ -121,3 +121,13 @@ fn filtering_stored_values_keeps_them_when_a_mesh_or_a_picture_is_drawn_between_
     assert_eq!((stored, light), ([162; 3], [209; 3]));
     assert_eq!(drawn(r, shifted(pictured("stored")), &case), [162; 3], "image layer, stored");
 }
+
+#[test]
+fn a_mesh_filtering_stored_values_reads_a_linear_mask_picture_as_data() {
+    let Some(r) = renderer() else { return };
+    for (linear, expected) in [(true, [128; 3]), (false, [55; 3])] {
+        let case = flat([255; 4], "#000000", Some(linear));
+        let stored = drawn(r, mesh("canvas", "stored"), &case);
+        assert!(near(stored, expected), "stored {stored:?}, linear {linear}");
+    }
+}
