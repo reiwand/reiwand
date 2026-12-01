@@ -16,7 +16,7 @@ pub const CONTRACT: &str = concat!(
     include_str!("cell.wgsl"),
     include_str!("stages.wgsl")
 );
-pub const MAX_EFFECT_FILES: usize = 32;
+pub const MAX_EFFECT_FILES: usize = 64;
 pub const MAX_PARAMS: usize = 24;
 pub const MAX_INPUTS: usize = 9;
 pub const MAX_TARGETS: usize = 8;
