@@ -37,11 +37,12 @@ fn every_query_is_listed_once() {
 #[test]
 fn nested_variants_unit_variants_and_needed_fields_are_listed() {
     let text = describe("particles").unwrap();
-    for name in ["shape:", "lit:", "collider:", "create:", "scripts:", "start:", "window:", "kit:"] {
+    for name in ["shape:", "lit:", "collider:", "create:", "scripts:", "start:", "window:", "kit:", "births:"]
+    {
         assert!(text.contains(&format!("\n  {name}")), "{name} is not listed: {text}");
     }
     let top = text.lines().filter(|l| l.starts_with("  ") && !l.starts_with("   ") && l.contains(": object"));
-    assert_eq!(top.count(), 36);
+    assert_eq!(top.count(), 37);
     assert!(describe("layer").unwrap().contains("clear: no arguments"));
     let text = describe("scene3d").unwrap();
     assert!(text.contains("eye: no arguments") && text.contains("center: no arguments"), "{text}");
