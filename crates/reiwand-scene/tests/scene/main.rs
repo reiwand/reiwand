@@ -3,6 +3,7 @@ use std::collections::BTreeMap;
 
 mod older;
 mod shaders;
+mod upgraded;
 mod valid;
 
 const SAMPLE: &str = include_str!("../sample.json");

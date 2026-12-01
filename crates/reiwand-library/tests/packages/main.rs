@@ -7,6 +7,7 @@ use std::fs;
 use std::path::Path;
 use tempfile::TempDir;
 
+mod scene_format;
 mod shared;
 mod upgrades;
 

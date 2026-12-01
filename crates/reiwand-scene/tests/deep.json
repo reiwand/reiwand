@@ -1784,7 +1784,7 @@
       "type": "mesh"
     }
   },
-  "schema": "reiwand.scene/5",
+  "schema": "reiwand.scene/6",
   "scripts": [
     {
       "applies": "next_frame",

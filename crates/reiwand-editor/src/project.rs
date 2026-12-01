@@ -46,6 +46,7 @@ pub fn read(dir: &Path) -> Result<Value> {
     if !crate::pages::scened(&json!({"manifest": manifest})) {
         return crate::presets::attach(dir, json!({"manifest": manifest}));
     }
+    crate::upgrade::scene(dir, &entry(&json!({"manifest": manifest}))?);
     let scene = load(&entry(&json!({"manifest": manifest}))?)?;
     Ok(json!({"manifest": manifest, "scene": scene}))
 }

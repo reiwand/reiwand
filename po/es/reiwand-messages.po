@@ -6033,6 +6033,10 @@ msgstr "Restríngelos con: %1"
 msgid "a tag name"
 msgstr "el nombre de una etiqueta"
 
+#: crates/reiwand-library/src/upgrade.rs
+msgid "this package could not be converted to the current scene format: %1"
+msgstr "este paquete no se pudo convertir al formato de escena actual: %1"
+
 #: crates/reiwand-library/src/filter.rs
 msgid "image, video, package, scene or assets"
 msgstr "image, video, package, scene o assets"

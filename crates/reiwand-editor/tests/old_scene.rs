@@ -41,7 +41,7 @@ fn a_scene_of_an_older_schema_says_so_in_plain_words_and_is_never_saved() {
     let found: Vec<(String, bool, String)> =
         check(&project.doc).into_iter().map(|p| (p.pointer, p.warning, p.message)).collect();
     let plain = "This version of Reiwand cannot read this scene: it was made for an older version (reiwand.scene/4). \
-        To use it again, write in its file the fields that reiwand.scene/5 adds and build the package again";
+        To use it again, write in its file the fields that reiwand.scene/6 adds and build the package again";
     assert_eq!(found, [("/scene".to_string(), false, plain.to_string())]);
     let set = json!({"set": {"pointer": "/scene/canvas/background", "value": "#102030"}});
     project.act(&serde_json::from_value::<Action>(whole::action(&project, set)).unwrap()).unwrap();
@@ -49,4 +49,30 @@ fn a_scene_of_an_older_schema_says_so_in_plain_words_and_is_never_saved() {
     assert!(refused.contains("is not saved") && refused.contains("reiwand.scene/4"), "{refused}");
     assert_eq!(fs::read_to_string(dir.join("scene.json")).unwrap(), text, "the file is left as it was");
     assert!(!text.contains("prewarm_each"));
+}
+
+#[test]
+fn a_scene_of_the_previous_schema_is_converted_when_it_opens_and_its_file_kept_beside_the_folder() {
+    let state = tempfile::tempdir().unwrap();
+    unsafe { std::env::set_var("XDG_STATE_HOME", state.path()) };
+    let root = tempfile::tempdir().unwrap();
+    let dir = root.path().join("previous");
+    older(&dir);
+    let example =
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/authoring/examples/advanced-particles/scene.json");
+    let current: Value = serde_json::from_str(&fs::read_to_string(example).unwrap()).unwrap();
+    let mut scene = current.clone();
+    scene["schema"] = "reiwand.scene/5".into();
+    scene["particles"]
+        .as_object_mut()
+        .unwrap()
+        .values_mut()
+        .for_each(|s| drop(s.as_object_mut().unwrap().remove("drag_law")));
+    let text = serde_json::to_string_pretty(&scene).unwrap();
+    fs::write(dir.join("scene.json"), &text).unwrap();
+    let project = Project::open(&dir).unwrap();
+    assert!(check(&project.doc).is_empty(), "{:?}", check(&project.doc));
+    let written: Value = serde_json::from_str(&fs::read_to_string(dir.join("scene.json")).unwrap()).unwrap();
+    assert_eq!(written, current);
+    assert_eq!(fs::read_to_string(reiwand_editor::upgrade::backup_of(&dir)).unwrap(), text);
 }

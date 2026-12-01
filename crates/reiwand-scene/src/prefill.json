@@ -681,7 +681,7 @@
   "Scene.clock": {"max_fps": 60, "poster_time": 0.0, "seed": 0},
   "Scene.layers": [],
   "Scene.listens": [],
-  "Scene.schema": "reiwand.scene/5",
+  "Scene.schema": "reiwand.scene/6",
   "Scene.scripts": [],
   "Scene.timelines": [],
   "Scene.transition": null,

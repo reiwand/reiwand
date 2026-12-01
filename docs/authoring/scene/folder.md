@@ -17,7 +17,7 @@ editor and `reiwand-ctl scene new` write them for you.
 
 | Field | What it is |
 |-------|------------|
-| `schema` | Always `"reiwand.scene/5"`. |
+| `schema` | Always `"reiwand.scene/6"`. |
 | `canvas` | The canvas: size, fit, background and effects of the whole scene. |
 | `clock` | The clock: how many frames per second and which moment serves as the poster. |
 | `assets` | The assets, each with an id. |

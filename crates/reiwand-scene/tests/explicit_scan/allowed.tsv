@@ -222,9 +222,9 @@ render/scene/poster.rs	2	renderer: runtime state, GPU resources, caches and comp
 render/scene/profile.rs	8	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/profile/tests.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/rehearse.rs	9	renderer: runtime state, GPU resources, caches and computation over data already validated
-render/scene/rehearse/versus.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/rehearse/filmed.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/rehearse/reel.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/rehearse/versus.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/rehearse/wall.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/sampling.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/scripted/real.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
@@ -323,6 +323,7 @@ timeline/keys.rs	2	field of runtime type Key, not part of a saved format (and 1 
 trials.rs	1	internal computation over runtime values
 typeset.rs	6	field of runtime type Layout, not part of a saved format (and 2 more kinds)
 unposed.rs	1	lookup or text computation over runtime values
+upgrade.rs	1	upgrade step from the previous format writes the word of how it ran; the reader still refuses omitted fields
 uses.rs	3	lookup or text computation over runtime values (and 1 more kinds)
 validate.rs	1	field of runtime type Check, not part of a saved format
 value.rs	2	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields (and 1 more kinds)

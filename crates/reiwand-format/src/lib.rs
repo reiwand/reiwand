@@ -31,6 +31,7 @@ mod shape;
 mod sign;
 mod source;
 pub mod strict;
+pub mod upgrade;
 mod validate;
 pub mod values;
 mod version;

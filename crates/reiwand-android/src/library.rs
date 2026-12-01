@@ -74,7 +74,11 @@ pub(crate) fn with<T>(work: impl FnOnce(&mut Library) -> Result<T, Error>) -> Re
     let mut library = LIBRARY.lock().unwrap_or_else(PoisonError::into_inner);
     match library.as_mut() {
         Some(library) => work(library),
-        None => work(library.insert(Library::open(store::dir()?.join(DATABASE))?)),
+        None => {
+            let opened = library.insert(Library::open(store::dir()?.join(DATABASE))?);
+            drop(opened.reread());
+            work(opened)
+        }
     }
 }
 

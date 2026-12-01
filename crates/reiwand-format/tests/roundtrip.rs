@@ -12,7 +12,7 @@ use std::sync::Arc;
 const FILES: [&str; 5] =
     ["manifest.json", "assets/effect.wgsl", "assets/textures/sky.png", "preview.webp", "scene.json"];
 
-const SCENE: &str = r#"{"schema": "reiwand.scene/5", "canvas": {"size": [64, 32]},
+const SCENE: &str = r#"{"schema": "reiwand.scene/6", "canvas": {"size": [64, 32]},
     "assets": {"sky": {"path": "assets/textures/sky.png"}},
     "layers": [{ "blend_space": "canvas", "id": "sky", "type": "image", "filter_values": "light", "image": "sky"}, { "blend_space": "canvas", "id": "tint", "type": "solid", "color": {"prop": "tint"}}]}"#;
 

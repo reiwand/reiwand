@@ -141,6 +141,7 @@ mod timelines;
 pub mod touch;
 pub mod tried;
 mod unborn;
+pub mod upgrade;
 pub mod usage;
 pub mod wander;
 pub mod webp;

@@ -19,7 +19,7 @@ struct Titles {
 pub(crate) struct Reading {
     pub(crate) manifest: Option<Manifest>,
     facets: Option<String>,
-    error: Option<String>,
+    pub(crate) error: Option<String>,
     base: Option<String>,
     header: Option<reiwand_format::Header>,
 }
@@ -77,8 +77,7 @@ impl Library {
         let found: Vec<(i64, String, bool)> =
             rows(&self.db, sql, [reiwand_core::VERSION], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?;
         let mut read = |_: &Connection, (id, path, unread): &(i64, String, bool)| {
-            Ok(read_package(Kind::Package, Path::new(path))
-                .map(|reading| (*id, path.clone(), *unread, reading)))
+            Ok(crate::upgrade::read(Path::new(path)).map(|reading| (*id, path.clone(), *unread, reading)))
         };
         let mut store = |tx: &Connection, (id, path, unread, reading): (i64, String, bool, Reading)| {
             store_package(tx, id, &reading)?;

@@ -22,6 +22,7 @@ mod settings;
 mod sources;
 mod tags;
 mod timing;
+mod upgrade;
 mod variants;
 
 pub use db::SCHEMA_VERSION;
