@@ -66,7 +66,7 @@ pub(crate) struct Shot<'a> {
     pub(crate) image: Option<&'a GpuImage>,
     pub(crate) fps: u32,
     pub(crate) delay: i64,
-    pub(crate) uv: Option<reiwand_core::UvRect>,
+    pub(crate) uv: Option<(reiwand_core::UvRect, [f32; 4])>,
 }
 
 fn moves(id: &str) -> bool {

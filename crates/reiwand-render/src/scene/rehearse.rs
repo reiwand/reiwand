@@ -180,7 +180,9 @@ impl Renderer {
             films.update(self, scene, assets, &runtime);
             let image = self.render_scene(&mut view, &runtime, &frame, inner, quality, &films.videos())?;
             match n >= ahead {
-                true => frames.push(self.read_scene(image, size, placed.map(|p| p.0))?),
+                true => {
+                    frames.push(self.read_scene(image, size, placed.map(|p| (p.0, frame.background.0)))?)
+                }
                 false => self.ahead_done()?,
             }
         }

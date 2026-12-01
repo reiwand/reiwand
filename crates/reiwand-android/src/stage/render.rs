@@ -67,7 +67,7 @@ impl Stage {
         let buttons = if allowed.0 && allowed.1 { self.touch.1 } else { 0 };
         let (placed, touch) = (self.placed(size), self.touch.0);
         let pointer =
-            self.runtime.pointer().follow(touch.map(|q| placed.map_or(q, |u| u.at(q))), buttons, dt as f32);
+            self.runtime.pointer().follow(touch.map(|q| placed.map_or(q, |u| u.0.at(q))), buttons, dt as f32);
         let felt = feels && self.runtime.set_pointer(pointer);
         let sent = Sent {
             properties: &self.pack.properties,
@@ -190,11 +190,11 @@ impl Stage {
         }
         rendered?;
         let view: &'a SceneView = view;
-        let image = view.image().expect("rendered above");
-        Ok(Shot { image: Some(image), fps: self.fps, delay: soonest(delay, hearing), uv: placed })
+        let (image, uv) = (view.image(), placed.map(|uv| (uv, view.backdrop())));
+        Ok(Shot { image, fps: self.fps, delay: soonest(delay, hearing), uv })
     }
 
-    pub(crate) fn placed(&self, size: (u32, u32)) -> Option<reiwand_core::UvRect> {
-        self.view.as_ref()?.placed(size).map(|(uv, _)| uv)
+    pub(crate) fn placed(&self, size: (u32, u32)) -> Option<(reiwand_core::UvRect, [f32; 4])> {
+        self.view.as_ref().and_then(|v| v.placed(size).map(|(uv, _)| (uv, v.backdrop())))
     }
 }

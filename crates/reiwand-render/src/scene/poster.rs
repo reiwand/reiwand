@@ -140,7 +140,7 @@ impl Renderer {
             let frame = runtime.frame(view.view(size), Quality::Q3);
             films.update(self, scene, assets, &runtime);
             let image = self.render_scene(&mut view, &runtime, &frame, size, Quality::Q3, &films.videos())?;
-            each(self.read_into(&mut target, &mut pixels, (image, None), size)?);
+            each(self.read_into(&mut target, &mut pixels, (image, None, [0; 3]), size)?);
         }
         Ok(())
     }
@@ -149,23 +149,24 @@ impl Renderer {
         &self,
         image: &crate::GpuImage,
         size: (u32, u32),
-        uv: Option<reiwand_core::UvRect>,
+        placed: Option<(reiwand_core::UvRect, [f32; 4])>,
     ) -> Result<RgbaImage, RenderError> {
         let (mut target, mut pixels) = (self.create_target(size.0, size.1)?, Vec::new());
-        self.read_into(&mut target, &mut pixels, (image, uv), size)
+        let bars = placed.map_or([0; 3], |p| super::SceneView::bars(p.1, [0; 3]));
+        self.read_into(&mut target, &mut pixels, (image, placed.map(|p| p.0), bars), size)
     }
 
     fn read_into(
         &self,
         target: &mut crate::Target,
         pixels: &mut Vec<u8>,
-        (image, uv): (&crate::GpuImage, Option<reiwand_core::UvRect>),
+        (image, uv, background): (&crate::GpuImage, Option<reiwand_core::UvRect>, [u8; 3]),
         size: (u32, u32),
     ) -> Result<RgbaImage, RenderError> {
         let layer = Layer {
             image: Some(image),
             fit: Fit::Stretch,
-            background: [0; 3],
+            background,
             opacity: 1.0,
             uv,
             relief: None,

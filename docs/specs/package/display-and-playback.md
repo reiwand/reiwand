@@ -23,8 +23,8 @@ which has one screen, shows it there. A scene is applied with its `canvas.fit` w
 nor `display` gives a placement; from then on the placement chosen for the screen places the canvas,
 as it places a picture, on the computer, on the phone and in the app's preview of a screen (`tile`
 shows the canvas once, as `center`), and the placement of a screen that has none is `canvas.fit`.
-Where the canvas does not cover the screen (`fit`, `center`), nothing of the scene is drawn past
-its canvas: the background color of the screen shows there, as around a picture.
+Where the canvas does not cover the screen (`fit`, `center`), the bars show the background color of
+the canvas, also when a script changes it, and no layer is drawn past the canvas into them.
 The editor's own preview, `reiwand-ctl scene render` and the thumbnails keep `canvas.fit`; a draft
 the editor shows on a screen takes the placement of that screen. `accent` suggests an accent
 color for the desktop, `#rrggbb` or `{"prop": "<id>"}` of a color property (its current value), in

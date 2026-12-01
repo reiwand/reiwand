@@ -79,7 +79,7 @@ fn a_scene_is_placed_with_the_fit_of_its_screen_and_draws_only_on_its_canvas() {
         return assert!(std::env::var_os("REIWAND_REQUIRE_GPU").is_none(), "GPU required");
     };
     let wide = json!({ "blend_space": "canvas", "id": "wide", "type": "solid", "color": "#ff0000", "size": [256, 64], "transform": { "position": [32, 8] } });
-    let text = json!({ "schema": SCHEMA, "canvas": { "size": [64, 16], "background": "#000000", "blend_space": "srgb" }, "layers": [wide] });
+    let text = json!({ "schema": SCHEMA, "canvas": { "size": [64, 16], "background": "#00ff00", "blend_space": "srgb" }, "layers": [wide] });
     let scene = Scene::from_json(&crate::whole::scene(&text.to_string())).unwrap();
     let pack = Arc::new(ScenePack::bare(scene, Default::default(), Vec::new()));
     assert_eq!(pack.scene.canvas.fit, Fit::Fill);
@@ -105,14 +105,14 @@ fn a_scene_is_placed_with_the_fit_of_its_screen_and_draws_only_on_its_canvas() {
         let layer = shown.layer(&players, 1.0, None, (w, h));
         let (mut target, mut pixels) = (renderer.create_target(w, h).unwrap(), Vec::new());
         renderer.render_layers(&mut target, &[layer], &mut pixels).unwrap();
-        let red = |x: u32, y: u32| pixels[((y * w + x) * 4) as usize + 2] > 200;
-        [red(0, 0), red(w / 2, h / 2)]
+        let at = |x: u32, y: u32| {
+            let i = ((y * w + x) * 4) as usize;
+            ["blue", "green", "red"][[0, 1, 2].into_iter().max_by_key(|c| pixels[i + c]).unwrap()]
+        };
+        [at(0, 0), at(w / 2, h / 2)]
     };
-    assert_eq!(shown(Fit::Fill, (16, 16)), [true, true]);
-    assert_eq!(shown(Fit::Fit, (16, 16)), [false, true], "the bars of fit show the scene past its canvas");
-    assert_eq!(
-        shown(Fit::Center, (16, 32)),
-        [false, true],
-        "the bars of center show the scene past its canvas"
-    );
+    assert_eq!(shown(Fit::Fill, (16, 16)), ["red", "red"]);
+    let bars = "the bars show the canvas background and nothing of the scene past its canvas";
+    assert_eq!(shown(Fit::Fit, (16, 16)), ["green", "red"], "{bars}");
+    assert_eq!(shown(Fit::Center, (16, 32)), ["green", "red"], "{bars}");
 }

@@ -39,7 +39,7 @@ pub(super) fn a_scene_takes_the_fit_chosen_for_the_screen() {
             chosen(fit);
             let shot =
                 stage.render(r, ((32, 32), 0, 60), (power, reiwand_scene::Tier::T3), &[], true).unwrap();
-            let (size, uv) = (shot.image.map(|i| i.size()), shot.uv.map(|u| (u.offset, u.scale)));
+            let (size, uv) = (shot.image.map(|i| i.size()), shot.uv.map(|(u, _)| (u.offset, u.scale)));
             (stage.rect, size, uv)
         };
         let filled = ([16.0, 0.0, 32.0, 32.0], Some((32, 32)), None);

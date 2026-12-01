@@ -97,6 +97,7 @@ impl Renderer {
             v.hitboxes = Default::default();
         }
         let c = frame.background.0;
+        v.backdrop = c;
         let background = if srgb { c } else { [linear(c[0]), linear(c[1]), linear(c[2]), c[3]] };
         let stamp = {
             let mut h = std::hash::DefaultHasher::new();

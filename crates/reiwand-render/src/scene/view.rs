@@ -3,7 +3,7 @@ use super::pool::{Pool, Tex};
 use super::state::Sim;
 use super::{Cached, Image, SceneStats, swarm};
 use crate::texture::GpuImage;
-use reiwand_core::{Fit, UvRect};
+use reiwand_core::Fit;
 use reiwand_scene::Affine;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -36,6 +36,7 @@ pub struct SceneView {
     pub(super) scratch: super::Scratch,
     pub(crate) marks: Vec<super::damage::Mark>,
     pub(super) stamp: u64,
+    pub(super) backdrop: [f32; 4],
     pub(super) trimmed: bool,
     pub(super) region: Option<reiwand_core::Region>,
     pub(super) shrink: (f32, u32),
@@ -74,20 +75,6 @@ impl SceneView {
     pub fn magnify(&self, size: (u32, u32)) -> f32 {
         let [_, _, w, h] = self.view(size);
         (size.0 as f32 / w.max(1e-3) * size.1 as f32 / h.max(1e-3)).sqrt()
-    }
-
-    pub fn view(&self, size: (u32, u32)) -> [f32; 4] {
-        if let Some(part) = self.span {
-            return part;
-        }
-        let fit = match self.fit {
-            Fit::Tile => Fit::Center,
-            Fit::Span => Fit::Fill,
-            fit => fit,
-        };
-        let uv = UvRect::compute(fit, (self.canvas[0], self.canvas[1]), size);
-        let [cw, ch] = self.canvas.map(|v| v as f32);
-        [uv.offset[0] * cw, uv.offset[1] * ch, uv.scale[0] * cw, uv.scale[1] * ch]
     }
 
     pub fn left(&self) -> Vec<(String, String)> {

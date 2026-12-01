@@ -72,7 +72,9 @@ impl Shown {
                 Relief { depth, shift, focus: p.focus, steps: p.steps.min(steps), overscan: way.zoom }
             });
         let (flip, grade) = (self.tone.flip, self.tone.grade);
-        Layer { image, fit, background: self.background, opacity, uv: framed, relief, flip, grade }
+        let bars = self.scene.as_ref().filter(|_| matches!(self.content, Content::Scene(_)));
+        let background = bars.and_then(|s| s.bars(size, self.background)).unwrap_or(self.background);
+        Layer { image, fit, background, opacity, uv: framed, relief, flip, grade }
     }
 }
 

@@ -7,7 +7,7 @@ use crate::settings;
 use crate::stage::Stage;
 use ndk::native_window::NativeWindow;
 use reiwand_core::Fit;
-use reiwand_render::{Layer, RenderError};
+use reiwand_render::{Layer, RenderError, SceneView};
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::Ordering::Relaxed;
@@ -135,14 +135,15 @@ impl Engine {
         let videos = self.clips.frames(&gpu.renderer, (gpu.epoch, headroom), &wanted);
         let shot =
             stage.render(&gpu.renderer, (self.size, nanos, fps), (power, tier), &videos, self.dirty)?;
-        let (hint, delay, uv) = (shot.fps, shot.delay, shot.uv);
+        let (hint, delay, placed) = (shot.fps, shot.delay, shot.uv);
         if let Some(image) = shot.image {
             let shown = Layer {
                 image: Some(image),
                 fit: Fit::Stretch,
-                background: self.look.background,
+                background: placed
+                    .map_or(self.look.background, |(_, b)| SceneView::bars(b, self.look.background)),
                 opacity: 1.0,
-                uv,
+                uv: placed.map(|(uv, _)| uv),
                 relief: None,
                 flip: [false; 2],
                 grade: self.look.grade,

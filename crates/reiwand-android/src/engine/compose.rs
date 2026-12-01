@@ -5,7 +5,7 @@ use crate::power::{Power, delay_ms};
 use crate::relief::{Look as Seen, layer};
 use crate::{blend, gpu, settings};
 use reiwand_core::Fit;
-use reiwand_render::RenderError;
+use reiwand_render::{Layer, RenderError, SceneView};
 use std::sync::atomic::Ordering::Relaxed;
 
 impl Engine {
@@ -87,10 +87,10 @@ impl Engine {
             false => [layer(now, 1.0, &now_look, size, None), layer(None, 0.0, &now_look, size, None)],
         };
         if let (true, Some(Gone::Scene(stage))) = (fading, gone) {
-            layers[0].uv = stage.placed(size).or(layers[0].uv);
+            place(&mut layers[0], stage.placed(size));
         }
         let shown = &mut layers[usize::from(fading)];
-        shown.uv = placed.filter(|_| self.film.is_none()).or(shown.uv);
+        place(shown, placed.filter(|_| self.film.is_none()));
         if self.film.is_some() && self.reel.framed() {
             shown.uv = shown.uv.map(|uv| uv.framed(self.reel.zoom, self.reel.pan));
         }
@@ -131,5 +131,11 @@ impl Engine {
             self.still = None;
         }
         Ok(if busy && fps > 0 { (fps, delay_ms(fps)) } else { (0, 0) })
+    }
+}
+
+fn place(layer: &mut Layer<'_>, placed: Option<(reiwand_core::UvRect, [f32; 4])>) {
+    if let Some((uv, backdrop)) = placed {
+        (layer.uv, layer.background) = (Some(uv), SceneView::bars(backdrop, layer.background));
     }
 }
