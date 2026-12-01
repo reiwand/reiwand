@@ -13,7 +13,7 @@ FocusScope {
     required property var modelData
     readonly property var source: modelData
     readonly property bool idle: source.count === 0
-    readonly property bool lit: false
+    readonly property bool lit: activeFocus
     readonly property color ink: lit ? Look.night : Look.frost
     readonly property color soft: lit ? Look.night : Look.mist
     readonly property string weighed: App.tr("Weight %1 · %2 %", source.weight, sources.share(source))
@@ -25,7 +25,24 @@ FocusScope {
             "hand": "images"
         })
 
+    function shift(by, modifiers) {
+        const to = index + by;
+        if (!(modifiers & Qt.ControlModifier))
+            Keyboard.arrow(row, by > 0);
+        else if (to >= 0 && to < sources.list.length)
+            sources.move(index, to);
+    }
+
     implicitHeight: Math.max(Look.rowHeight, label.implicitHeight + Look.e4)
+    activeFocusOnTab: true
+    Keys.onUpPressed: event => shift(-1, event.modifiers)
+    Keys.onDownPressed: event => shift(1, event.modifiers)
+    Keys.onLeftPressed: sources.weigh(index, -1)
+    Keys.onRightPressed: sources.weigh(index, 1)
+    Keys.onReturnPressed: sources.actions.ask(index, more)
+    Keys.onEnterPressed: sources.actions.ask(index, more)
+    Keys.onMenuPressed: sources.actions.ask(index, more)
+    Keys.onDeletePressed: sources.list.length > 1 && sources.drop(index, more)
     Accessible.role: Accessible.ListItem
     Accessible.name: [sources.name(source), sources.detail(source), weighed].join(", ")
     Accessible.description: source.kind === "folder" ? source.value : ""
@@ -37,7 +54,10 @@ FocusScope {
         color: row.lit ? Look.night : Look.mistLow
 
         TapHandler {
-            onTapped: row.sources.weigh(row.index, parent.by)
+            onTapped: {
+                row.forceActiveFocus(Qt.MouseFocusReason);
+                row.sources.weigh(row.index, parent.by);
+            }
         }
     }
 
@@ -46,6 +66,17 @@ FocusScope {
         radius: Look.radius
         border.width: 0
         color: row.lit ? Look.frost : hover.hovered ? Look.nightHigh : "transparent"
+
+        Shadow {
+            id: lift
+
+            active: row.lit && lift.deep
+            kind: "row"
+        }
+    }
+
+    TapHandler {
+        onTapped: row.forceActiveFocus(Qt.MouseFocusReason)
     }
 
     HoverHandler {
@@ -66,6 +97,7 @@ FocusScope {
             Layout.preferredWidth: Look.icon
             Layout.preferredHeight: Look.icon
             source: row.icons[row.source.kind] ?? "question"
+            isMask: true
             color: row.soft
         }
 
@@ -148,9 +180,20 @@ FocusScope {
             focusPolicy: Qt.NoFocus
             text: App.tr("More")
             icon.name: "caret-down"
-            LayoutMirroring.enabled: true
             Accessible.name: App.tr("More about %1", row.sources.name(row.source))
-            onClicked: row.sources.actions.ask(row.index, more)
+            icon.color: row.ink
+            onClicked: {
+                row.forceActiveFocus(Qt.MouseFocusReason);
+                row.sources.actions.ask(row.index, more);
+            }
+            contentItem: IconLabel {
+                spacing: Look.buttonGap
+                mirrored: true
+                icon: more.icon
+                text: more.text
+                font: more.font
+                color: row.ink
+            }
         }
     }
 }

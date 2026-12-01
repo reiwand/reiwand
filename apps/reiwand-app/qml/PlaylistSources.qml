@@ -15,6 +15,7 @@ ColumnLayout {
     readonly property alias dropper: dropper
     readonly property alias actions: actions
     readonly property int most: 8
+    property int keep: -1
 
     function share(source) {
         return source.count > 0 && lit > 0 ? Math.round(100 * source.weight / lit) : 0;
@@ -48,8 +49,10 @@ ColumnLayout {
     function weigh(index, by) {
         const source = list[index];
         const weight = Math.max(1, Math.min(10, source.weight + by));
-        if (weight !== source.weight)
-            editor.edit("SetSource", [index, source.value, weight]);
+        if (weight === source.weight)
+            return;
+        keep = index;
+        editor.edit("SetSource", [index, source.value, weight]);
     }
 
     spacing: Look.e2
@@ -71,12 +74,29 @@ ColumnLayout {
             icon.name: "plus"
             text: App.tr("Add")
             enabled: section.list.length < section.most
+            readonly property bool skipsArrows: true
+
+            Keys.onUpPressed: Keyboard.arrow(adder, false)
+            Keys.onDownPressed: Keyboard.arrow(adder, true)
             onClicked: menu.open()
         }
     }
 
+    function move(index, to) {
+        keep = to;
+        editor.edit("MoveSource", [index, to]);
+    }
+
     Repeater {
+        id: rows
+
         model: section.list
+        onItemAdded: (index, item) => {
+            if (index !== section.keep)
+                return;
+            section.keep = -1;
+            item.forceActiveFocus(Qt.TabFocusReason);
+        }
 
         delegate: PlaylistSourceRow {
             Layout.fillWidth: true

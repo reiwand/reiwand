@@ -34,6 +34,9 @@ At the top are "Changes in", "Pause the list" and "Stop".
 
 Ctrl+↑ and Ctrl+↓ move the chosen wallpaper.
 
+On a source, ↑ and ↓ go to the next or previous source, ← and → change its weight, Enter opens
+"More", Delete removes it and Ctrl+↑ and Ctrl+↓ move it. "Add" is reached with Tab.
+
 To remove several wallpapers chosen by hand at once:
 
 | To | Do |
