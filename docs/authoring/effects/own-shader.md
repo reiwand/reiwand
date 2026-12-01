@@ -66,7 +66,7 @@ Coordinates go from (0, 0) at the top left to (1, 1) at the bottom right. What t
 | Name | What it is |
 |------|------------|
 | `param(n)` | Parameter number *n* (from `0u`), in `.x`, `.xy` or `.rgb`. |
-| `tap(uv)`, `sample(t, uv)` | Read the input image, or another texture. |
+| `tap(uv)`, `sample(t, uv)` | `tap` reads the first input of the pass; `sample(aux0, uv)` to `sample(aux3, uv)` read the second to the fifth, in the order of `inputs`; `sample` reads any texture. |
 | `mask_at(uv)` | The mask of the use, from 0 to 1. |
 | `px(pixels)` | Pixels converted to coordinate space. |
 | `straight(c)` | Removes the alpha premultiplication. |
@@ -76,6 +76,19 @@ Coordinates go from (0, 0) at the top left to (1, 1) at the bottom right. What t
 | `frame.bass`, `mid`, `treble`, `level`, `beat`, `band(i)` | The sound. |
 | `layer_uv(uv)`, `layer_extent()` | Where the point falls inside the layer, and its size. |
 | `oklab`, `from_oklab`, `gauss`, `hash`, `hash2`, `noise1`, `value_noise`, `gradient_noise`, `fbm(p, octaves)`, `bayer(pixel)` | Color and noise helpers. |
+
+A pass that needs two pictures lists both in its `inputs`. Soft focus is a pass that blurs
+(`"inputs": ["previous"]`, `scale` 0.5) and a pass that mixes the blur with the layer as it was
+before the effect (`"inputs": ["pass:0", "input"]`):
+
+```wgsl
+@fragment
+fn fs_soft_mix(in: VertexOut) -> @location(0) vec4<f32> {
+    let blurred = tap(in.uv);
+    let sharp = sample(aux0, in.uv);
+    return mix(blurred, sharp, param(1u).x);
+}
+```
 
 An effect cannot declare binding variables of its own: the input image, the mask and up to eight
 more images arrive through `inputs` and `params`.

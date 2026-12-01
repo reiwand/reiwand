@@ -101,3 +101,20 @@ Each pass can have `entry`, `scale` (fraction of the size of the layer), `inputs
 `["previous"]`: `previous`, `input`, `source`, `mask`, `pass:N`, `state`, `backdrop`,
 `asset:<parameter>` or `target:<name>`), `output`, `target`, `blend` (`replace`, `normal`, `add`,
 `multiply`), `copy` and `swap`. An effect has up to 24 passes.
+
+What the names of `inputs` are:
+
+| Input | The picture it gives |
+|-------|----------------------|
+| `previous` | What the pass before drew (the layer itself in the first pass). |
+| `input` | The layer as it enters this effect, which does not change along its passes: with several effects on a layer, what the effects before this one left. |
+| `source` | The layer before all the effects of its list. |
+| `pass:N` | What pass N of this effect drew (N is lower than the pass that reads it). |
+| `mask` | The mask of the use. |
+| `state`, `backdrop` | The kept state of the effect, and what is behind the layer. |
+| `asset:<parameter>`, `target:<name>` | The picture of a `texture` parameter, and a named texture of `targets`. |
+
+A pass takes up to five inputs, in the order written, and the shader reads the first with
+`tap(uv)` and the next ones with `sample(aux0, uv)` to `sample(aux3, uv)` (see
+[own-shader.md](own-shader.md)). To blur a layer and then mix it with the layer as it was before
+the effect, the second pass reads both: `"inputs": ["pass:0", "input"]`.
