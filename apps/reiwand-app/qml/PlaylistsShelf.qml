@@ -9,6 +9,7 @@ FocusScope {
     readonly property bool empty: page.loaded && page.playlists.length === 0
     readonly property real low: empty ? nothing.y + nothing.implicitHeight : bar.height + Look.e5 + covers.implicitHeight
     readonly property alias covers: covers
+    readonly property alias nothing: nothing
     readonly property alias filter: filter
     readonly property var entries: page.shown.map(p => ({
                 "uid": p.uid,
@@ -149,12 +150,12 @@ FocusScope {
 
         Empty {
             title: App.tr("You have no playlists yet")
-            text: App.tr("A playlist rotates its wallpapers on your desktop. The quickest way: choose several wallpapers in your library and press “Rotate these every…”. Here you name them and change them.")
+            text: App.tr("A playlist rotates its wallpapers on your desktop. Choose some in your library, or start an empty one with “New playlist…”.")
         }
 
         Note {
             icon: "heart"
-            text: App.tr("“Favorites” already exists and fills itself: mark a wallpaper with the heart.")
+            text: App.tr("“Favorites” is not a playlist: it keeps the wallpapers you mark with the heart.")
         }
 
         Row {
@@ -178,15 +179,6 @@ FocusScope {
             PiecesKey {
                 anchors.verticalCenter: parent.verticalCenter
                 text: App.trc("key", "Enter")
-            }
-
-            QQC2.Button {
-                id: firstList
-
-                flat: true
-                anchors.verticalCenter: parent.verticalCenter
-                text: App.tr("New playlist…")
-                onClicked: shelf.page.creator.start(firstList)
             }
         }
     }

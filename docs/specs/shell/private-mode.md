@@ -85,7 +85,8 @@ The lists page uses the low band: filter All and Running (each word with its num
 playlist…" and a shelf of covers made with four thumbnails of the list. The card says how many
 wallpapers it has, how often it changes and whether it is stopped, with "Start" (or "… on" the
 chosen screen), Enter and "Edit ›". Without lists it shows "You have no playlists yet" with the path
-from the library.
+from the library (the only "New playlist…" is the button of the bar) and says that Favorites is not a
+playlist.
 
 Edit opens the options skeleton with the path "Lists › Evening": Name, "Changes every" (10 min, 30
 min, 1 h, Every day or "Other…", which admits seconds, minutes or hours), Screen (with several), the
