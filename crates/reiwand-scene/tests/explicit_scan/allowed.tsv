@@ -54,14 +54,14 @@ helper.rs	2	runtime handle in Verdict (skipped by serde or not a file field) (an
 hitbox.rs	4	field of runtime type Hitbox, not part of a saved format (and 1 more kinds)
 hooks.rs	2	parameter min/max null means unbounded (script clamp)
 ink.rs	2	field of runtime type Ink, not part of a saved format
-input.rs	5	internal protocol state between the daemon, input sources and scripts; never a saved file
+input.rs	6	internal protocol state between the daemon, input sources and scripts; never a saved file
 input/kinds.rs	2	internal protocol state between the daemon, input sources and scripts; never a saved file
 input/media.rs	3	internal protocol state between the daemon, input sources and scripts; never a saved file
 input/mesh.rs	1	internal protocol state between the daemon, input sources and scripts; never a saved file
 input/outputs.rs	40	internal protocol state between the daemon, input sources and scripts; never a saved file
 input/read.rs	6	internal protocol state between the daemon, input sources and scripts; never a saved file
 input/rigs.rs	7	internal protocol state between the daemon, input sources and scripts; never a saved file
-input/stage.rs	39	internal protocol state between the daemon, input sources and scripts; never a saved file
+input/stage.rs	41	internal protocol state between the daemon, input sources and scripts; never a saved file
 input/track.rs	6	internal protocol state between the daemon, input sources and scripts; never a saved file
 kept.rs	3	poisoned lock recovery (and 1 more kinds)
 kin.rs	16	lookup or text computation over runtime values (and 2 more kinds)

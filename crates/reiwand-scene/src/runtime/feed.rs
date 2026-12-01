@@ -91,10 +91,10 @@ impl Runtime {
         let (glide, set) = (self.scene.canvas.parallax.as_ref(), self.script.stage.and_then(|s| s.parallax));
         let delay = set.and_then(|s| s.delay).unwrap_or(glide.map_or(crate::input::SETTLE, |g| g.delay));
         let follow = set.and_then(|s| s.follow).or(glide.map(|g| g.follow));
-        let rate = set.and_then(|s| s.rate).or(glide.map(|g| g.rate)).unwrap_or(0.1);
+        let rate = set.and_then(|s| s.rate).or(glide.map(|g| g.rate));
         let passed = (self.t - self.glided).max(0.0) as f32;
-        self.glide = match follow {
-            Some(crate::GlideFollow::Steady) => {
+        self.glide = match (follow, rate) {
+            (Some(crate::GlideFollow::Steady), Some(rate)) => {
                 self.glide.steady_in(pointer.pos, pointer.buttons, passed, rate)
             }
             _ if delay == crate::input::SETTLE => pointer,
