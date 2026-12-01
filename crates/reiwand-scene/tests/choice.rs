@@ -68,26 +68,24 @@ fn chosen_levels_above_what_the_card_holds_report_their_cost() {
 }
 
 #[test]
-fn only_the_automatic_choice_stops_a_scene_too_heavy_for_the_tier() {
+fn no_choice_stops_a_scene_too_heavy_for_the_tier() {
     let (heavy, light) = (runtime(120), runtime(0));
     let budget = |choice: &str| Budget {
         choice: QualityChoice::parse(choice).unwrap(),
         ..Budget::new(Tier::T0, true, 60)
     };
-    assert!(budget("auto").heavy(&heavy) && budget("auto").still(&heavy));
-    assert_eq!(budget("auto").automatic(&heavy, Quality::Q0), "still");
+    assert!(budget("auto").heavy(&heavy));
+    assert_eq!(budget("auto").automatic(&heavy, Quality::Q0), "", "automatic told it would stop the scene");
     for choice in ["q0", "q3"] {
         let power = Budget { saver: true, heat: Heat::Hot, ..budget(choice) };
-        assert!(!power.still(&heavy), "{choice} stopped the scene");
         let (quality, why) = power.level(Quality::Q0);
         let fixed = Quality::from_level(power.choice.fixed().unwrap());
         assert_eq!((quality, why), (fixed, Why::User), "{choice}");
         let (cost, most) = power.over(&heavy, quality).expect(choice);
         assert!(cost > most && most == Tier::T0.budget(), "{choice} {cost} {most}");
-        assert_eq!(power.automatic(&heavy, quality), "stop", "{choice}");
+        assert_eq!(power.automatic(&heavy, quality), "heavy", "{choice}");
     }
-    let fixed = budget("q3");
-    assert_eq!((fixed.still(&light), fixed.automatic(&light, Quality::Q3)), (false, ""));
+    assert_eq!(budget("q3").automatic(&light, Quality::Q3), "");
     assert_eq!(budget("auto").automatic(&light, Quality::Q0), "");
 }
 

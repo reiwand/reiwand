@@ -107,10 +107,11 @@ mod tests {
     }
 
     #[test]
-    fn scenes_over_budget_at_the_lowest_level_stay_still_in_automatic() {
+    fn scenes_over_budget_at_the_lowest_level_play_in_automatic() {
         let power = |tier| Budget::new(tier, false, 60);
-        assert!(!power(Tier::T0).still(&runtime(1)) && !power(Tier::T3).still(&runtime(16)));
-        assert!(power(Tier::T0).still(&runtime(256)));
+        assert!(!power(Tier::T0).heavy(&runtime(1)) && !power(Tier::T3).heavy(&runtime(16)));
+        assert!(power(Tier::T0).heavy(&runtime(256)));
+        assert_eq!(power(Tier::T0).automatic(&runtime(256), Quality::Q0), "");
     }
 
     fn rate(tier: Tier, on_battery: bool, max_fps: u32, refresh: u32, cost: Option<f32>) -> u32 {

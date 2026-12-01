@@ -55,23 +55,22 @@ fn a_tier_shows_the_poster_of_models_past_its_triangles_counting_fur_shells() {
     let one = plain.scene.model_triangles(Quality::Q0);
     assert!(one > 50_000 && one < 75_000, "{one}");
     assert!(plain.cost(Quality::Q0) < Tier::T0.budget(), "the cost alone would let it play");
-    assert!(Budget::new(Tier::T0, false, 60).still(&plain), "past the 50 000 triangles of T0");
-    assert!(!Budget::new(Tier::T1, false, 60).still(&plain));
+    assert!(Budget::new(Tier::T0, false, 60).heavy(&plain), "past the 50 000 triangles of T0");
+    assert!(!Budget::new(Tier::T1, false, 60).heavy(&plain));
     let furry = made(json!({ "m": { "shader": "fur", "params": { "layers": 8 } } }));
     assert_eq!(furry.scene.model_triangles(Quality::Q0), one * 3);
     assert_eq!(furry.scene.model_triangles(Quality::Q3), one * 9);
     assert!(furry.cost(Quality::Q3) > furry.cost(Quality::Q0));
-    assert!(Budget::new(Tier::T1, false, 60).still(&furry), "the shells count at the lowest quality");
-    assert!(!Budget::new(Tier::T2, false, 60).still(&furry));
+    assert!(Budget::new(Tier::T1, false, 60).heavy(&furry), "the shells count at the lowest quality");
+    assert!(!Budget::new(Tier::T2, false, 60).heavy(&furry));
     let fixed = Budget { choice: reiwand_core::QualityChoice::Fixed(0), ..Budget::new(Tier::T0, false, 60) };
-    assert!(fixed.heavy(&plain) && !fixed.still(&plain), "a fixed level plays it anyway");
     for choice in ["q0", "q3"] {
         let chosen = Budget { choice: reiwand_core::QualityChoice::parse(choice).unwrap(), ..fixed };
         let level = chosen.level(Quality::Q3).0;
         assert_eq!(chosen.over(&plain, Quality::Q0), None, "{choice}");
-        assert_eq!(chosen.automatic(&plain, level), "stop", "{choice} hid that automatic stops it");
+        assert_eq!(chosen.automatic(&plain, level), "heavy", "{choice} hid that it is too heavy");
     }
-    assert_eq!(Budget::new(Tier::T1, false, 60).automatic(&furry, Quality::Q0), "still");
+    assert_eq!(Budget::new(Tier::T1, false, 60).automatic(&furry, Quality::Q0), "");
 }
 
 #[test]

@@ -31,12 +31,7 @@ impl Stage {
             self.view.as_ref().map_or_else(|| self.runtime.scene.magnify(size), |v| v.magnify(size));
         self.runtime.set_magnify(magnify);
         self.runtime.set_device(tier, true);
-        self.heavy = budget.choice.is_auto() && (budget.crowded(&self.runtime) || self.guided.stalled);
-        let turned = std::mem::replace(&mut self.posed, self.heavy) != self.heavy;
-        if turned && self.heavy {
-            self.runtime.seek(f64::from(self.runtime.scene.clock.poster_time));
-        }
-        let calm = power.still && !self.heavy && !self.moving;
+        let calm = power.still && !self.moving;
         if std::mem::replace(&mut self.calmed, calm) != calm && calm {
             self.runtime.seek(f64::from(self.runtime.scene.clock.poster_time));
         }
@@ -48,7 +43,7 @@ impl Stage {
             }
         }
         let speed = self.guard.as_ref().map_or(1.0, |g| g.0.speed());
-        let still = cap == 0 || self.heavy || calm || speed == 0.0;
+        let still = cap == 0 || calm || speed == 0.0;
         let dt = self.tick.filter(|_| !still).map_or(0.0, |t| ((nanos - t) as f64 / 1e9).clamp(0.0, MAX_GAP));
         self.tick = (!still).then_some(nanos);
         self.runtime.advance(dt * speed);
@@ -99,7 +94,6 @@ impl Stage {
         }
         let due = self.due.is_some_and(|due| nanos >= due - SLACK_NS) || std::mem::take(&mut self.touch.2);
         if !(force
-            || turned
             || due
             || heard
             || played

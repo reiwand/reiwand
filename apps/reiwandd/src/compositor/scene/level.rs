@@ -2,25 +2,23 @@ use super::{SceneSpec, SceneState};
 use crate::compositor::Level;
 use crate::compositor::power::Power;
 use reiwand_core::QualityChoice;
-use reiwand_scene::{Guide, Measure, Quality, Remembered, Why};
+use reiwand_scene::{Guide, Quality, Remembered, Why};
 use std::time::Instant;
 
 #[cfg(test)]
 mod tests;
 
-const THRESHOLDS: &str = "lower above 85 % of the interval for 2 s, still above twice it at q0 for 2 s, \
-     higher below half of it for 6 s";
+const THRESHOLDS: &str = "lower above 85 % of the interval for 2 s, higher below half of it for 6 s";
 
 pub(super) struct Steer {
     guide: Guide,
     kept: Remembered,
     shown: (Quality, Why),
-    stalled: bool,
 }
 
 impl Steer {
     pub(super) fn new(shown: (Quality, Why)) -> Steer {
-        Steer { guide: Guide::default(), kept: Remembered::FIRST, shown, stalled: false }
+        Steer { guide: Guide::default(), kept: Remembered::FIRST, shown }
     }
 }
 
@@ -40,13 +38,8 @@ impl SceneState {
         owned(&self.spec, power)
     }
 
-    fn stalled(&self, power: Power) -> bool {
-        power.choice.is_auto() && self.steer.stalled
-    }
-
     pub(super) fn level(&mut self, power: Power) -> Quality {
         let power = self.own(power);
-        self.restop(power);
         let (quality, why) = power.choose(self.steer.shown);
         if quality != self.quality {
             self.steer.guide = Guide::default();
@@ -55,24 +48,11 @@ impl SceneState {
         self.over = power.over(&self.runtime, quality);
         let lowered = reiwand_scene::lowers(self.over.is_some(), self.steer.guide.timing());
         self.automatic = match power.automatic(&self.runtime, quality) {
-            _ if self.stalled(power) => "still",
             "" | "lower" if !power.choice.is_auto() && lowered => "lower",
             "lower" => "",
             automatic => automatic,
         };
         quality
-    }
-
-    fn restop(&mut self, power: Power) {
-        let still = self.spec.hold.is_some() || power.still(&self.runtime) || self.stalled(power);
-        if std::mem::replace(&mut self.still, still) == still {
-            return;
-        }
-        if still && self.spec.hold.is_none() {
-            tracing::debug!("the scene is too heavy for this device and stays at its poster time");
-            self.runtime.seek(f64::from(self.runtime.scene.clock.poster_time));
-        }
-        self.uses = self.needs(self.quality);
     }
 
     pub(super) fn judge(&mut self, (samples, gpu_ms): (u64, f64), power: Power, refresh: u32, now: Instant) {
@@ -110,9 +90,8 @@ impl SceneState {
         let automatic = self.own(power).choice.is_auto();
         let kept =
             if automatic { self.steer.kept.settle(self.steer.shown.0, measured) } else { self.steer.kept };
-        self.steer.stalled |= automatic && measured == Measure::Still;
         let shown = auto(&self.spec, power, kept.level);
-        if shown.0 != self.steer.shown.0 || self.steer.stalled && measured == Measure::Still {
+        if shown.0 != self.steer.shown.0 {
             let (from, to, ceiling) = (self.steer.shown.0, shown.0, kept.ceiling);
             let verdict = measured.name();
             tracing::info!(

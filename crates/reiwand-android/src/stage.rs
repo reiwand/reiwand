@@ -33,8 +33,6 @@ pub(crate) struct Stage {
     acting: Acting,
     presses: Vec<Press>,
     pub(crate) rect: [f32; 4],
-    posed: bool,
-    heavy: bool,
     quality: Quality,
     fps: u32,
     tick: Option<i64>,
@@ -120,8 +118,6 @@ impl Stage {
             acting,
             presses: Vec::new(),
             rect: [0.0; 4],
-            posed: false,
-            heavy: false,
             quality,
             fps: 0,
             tick,
@@ -183,7 +179,7 @@ impl Stage {
     }
 
     pub(crate) fn plays(&self) -> bool {
-        !self.heavy && !self.extras.videos.is_empty()
+        !self.extras.videos.is_empty()
     }
 
     pub(crate) fn image(&self) -> Option<&GpuImage> {

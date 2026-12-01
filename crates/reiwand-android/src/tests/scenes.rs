@@ -178,7 +178,7 @@ pub(super) fn scenes() {
     acting::scripted();
     acting::shortcuts_open_only_after_a_press();
     calm::calmed();
-    stopped::only_automatic_stops_heavy_scenes();
+    stopped::no_quality_mode_stops_heavy_scenes();
     flight::flown();
     looks::drawn();
     super::fitted::a_scene_takes_the_fit_chosen_for_the_screen();

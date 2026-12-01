@@ -31,24 +31,24 @@ fn heavy() -> SceneSpec {
 }
 
 #[test]
-fn a_fixed_level_never_freezes_a_scene_too_heavy_for_the_device_and_automatic_still_does() {
+fn no_quality_mode_freezes_a_scene_too_heavy_for_the_device() {
     let auto = Power::new(Tier::T0, true, 60);
-    let state = SceneState::new(heavy(), auto);
-    assert!(state.still && state.runtime.time() == 2.0, "automatic left the heavy scene moving");
+    let mut state = SceneState::new(heavy(), auto);
+    assert!(!state.still && state.runtime.time() == 0.0, "automatic froze the heavy scene at its poster");
+    assert_eq!(state.needs(state.quality), state.uses, "automatic did not play the heavy scene");
+    state.level(auto);
     let level = state.quality();
-    assert_eq!((level.reason, level.automatic, level.cost), ("battery", "still", 0.0));
+    assert_eq!((level.reason, level.automatic, level.cost), ("battery", "", 0.0));
     for choice in ["q0", "q2"] {
         let chosen = Power { choice: QualityChoice::parse(choice).unwrap(), saver: true, ..auto };
         let mut state = SceneState::new(heavy(), chosen);
         assert!(!state.still && state.needs(state.quality) == state.uses, "{choice} froze the scene");
         state.level(chosen);
         let level = state.quality();
-        assert_eq!((level.reason, level.automatic), ("user", "stop"), "{choice}");
+        assert_eq!((level.reason, level.automatic), ("user", "heavy"), "{choice}");
         assert!(level.cost > level.budget && level.budget == Tier::T0.budget(), "{choice}");
         state.level(auto);
-        assert!(state.still && state.runtime.time() == 2.0, "switching to automatic did not stop it");
-        state.level(chosen);
-        assert!(!state.still, "{choice} did not play it again");
+        assert!(!state.still && state.quality().automatic.is_empty(), "switching to automatic stopped it");
     }
     let own = SceneSpec { quality: Some(QualityChoice::Fixed(1)), ..heavy() };
     let mut state = SceneState::new(own, auto);

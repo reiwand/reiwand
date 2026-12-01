@@ -3,8 +3,8 @@ use super::*;
 use reiwand_render::Renderer;
 use std::time::Instant;
 
-fn lit() -> SceneSpec {
-    let spec = heavy();
+fn lit(hold: Option<f64>) -> SceneSpec {
+    let spec = SceneSpec { hold, ..heavy() };
     let mut doc = serde_json::to_value(&spec.pack.scene).unwrap();
     let lamp = json!({ "blend_space": "canvas", "id": "lamp", "type": "solid",
         "color": { "script": "scripts/lamp.js", "invert": false } });
@@ -19,10 +19,10 @@ fn lit() -> SceneSpec {
 #[test]
 fn a_scene_that_leaves_still_runs_its_scripts() {
     let auto = Power::new(Tier::T0, true, 60);
-    let (mut state, mut scripts) = (SceneState::new(lit(), auto), Scripts::default());
+    let (mut state, mut scripts) = (SceneState::new(lit(Some(2.0)), auto), Scripts::default());
     state.link(&mut scripts, "DP-1");
-    assert!(state.still, "the heavy scene did not start still");
-    state.level(Power { choice: QualityChoice::Fixed(1), ..auto });
+    assert!(state.still, "the held scene did not start still");
+    state.update(lit(None));
     assert!(!state.still && state.host.is_some(), "the scripts were not linked once the scene left still");
 }
 
@@ -33,7 +33,7 @@ fn a_still_scene_waits_for_its_scripts_before_it_rests() {
         Err(e) => return assert!(std::env::var_os("REIWAND_REQUIRE_GPU").is_none(), "GPU required: {e}"),
     };
     let auto = Power::new(Tier::T0, true, 60);
-    let (mut state, mut scripts) = (SceneState::new(lit(), auto), Scripts::default());
+    let (mut state, mut scripts) = (SceneState::new(lit(Some(2.0)), auto), Scripts::default());
     state.link(&mut scripts, "DP-1");
     assert!(state.host.is_some(), "the still scene did not link its scripts");
     let players = std::collections::HashMap::new();

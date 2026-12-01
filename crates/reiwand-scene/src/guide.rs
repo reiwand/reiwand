@@ -12,7 +12,6 @@ pub use window::Window;
 
 pub const DROP: f32 = 0.85;
 pub const ROOM: f32 = 0.5;
-pub const STALL: f32 = 2.0;
 pub const LOWER: Duration = Duration::from_secs(2);
 pub const RAISE: Duration = Duration::from_secs(6);
 const BREAK: Duration = Duration::from_secs(1);
@@ -25,12 +24,12 @@ pub enum Measure {
     Fits,
     Lower,
     Room,
-    Still,
+    Lowest,
 }
 
 impl Measure {
     pub fn name(self) -> &'static str {
-        ["measuring", "fits", "lower", "room", "still"][self as usize]
+        ["measuring", "fits", "lower", "room", "lowest"][self as usize]
     }
 }
 
@@ -56,15 +55,15 @@ impl Guide {
         }
         let Some(mean) = self.window.mean() else { return false };
         (self.frame, self.period) = (Some(mean), Some(period));
-        if matches!(self.verdict, Measure::Lower | Measure::Still) {
+        if matches!(self.verdict, Measure::Lower | Measure::Lowest) {
             return false;
         }
-        let slow = mean > period * if level > Quality::Q0 { DROP } else { STALL };
+        let slow = mean > period * DROP;
         let light = rises && level < Quality::Q3 && mean < period * ROOM;
         let over = lasted(&mut self.over, slow, at, LOWER);
         let under = lasted(&mut self.under, light, at, RAISE);
         let verdict = match () {
-            _ if over && level == Quality::Q0 => Measure::Still,
+            _ if over && level == Quality::Q0 => Measure::Lowest,
             _ if over => Measure::Lower,
             _ if under || (self.verdict == Measure::Room && !slow) => Measure::Room,
             _ => Measure::Fits,

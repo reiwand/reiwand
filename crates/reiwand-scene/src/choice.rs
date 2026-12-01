@@ -27,8 +27,8 @@ impl Budget {
 
     pub fn automatic(&self, runtime: &Runtime, quality: Quality) -> &'static str {
         match () {
-            _ if self.still(runtime) => "still",
-            _ if self.heavy(runtime) => "stop",
+            _ if self.choice.is_auto() => "",
+            _ if self.heavy(runtime) => "heavy",
             _ if self.over(runtime, quality).is_some() => "lower",
             _ => "",
         }
@@ -40,9 +40,5 @@ impl Budget {
 
     pub fn crowded(&self, runtime: &Runtime) -> bool {
         runtime.scene.model_triangles(Quality::Q0) > crate::model_caps(self.tier, false).triangles
-    }
-
-    pub fn still(&self, runtime: &Runtime) -> bool {
-        self.choice.is_auto() && self.heavy(runtime)
     }
 }

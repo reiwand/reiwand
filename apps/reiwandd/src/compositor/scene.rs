@@ -102,14 +102,9 @@ impl SceneState {
         spec.pack.assets.sheets.iter().for_each(|(id, d)| runtime.set_sheet(id, d.clone()));
         runtime.set_lengths(spec.pack.lengths.clone());
         runtime.set_playing(spec.clips.iter().map(|(asset, _)| asset.clone()).collect());
-        let still = spec.hold.is_some() || power.still(&runtime);
-        match spec.hold {
-            Some(time) => runtime.seek(time),
-            None if still => {
-                tracing::debug!("the scene is too heavy for this device and stays at its poster time");
-                runtime.seek(f64::from(runtime.scene.clock.poster_time));
-            }
-            None => {}
+        let still = spec.hold.is_some();
+        if let Some(time) = spec.hold {
+            runtime.seek(time);
         }
         let shown = level::auto(&spec, power, Remembered::FIRST.level);
         let (quality, why) = power.choose(shown);

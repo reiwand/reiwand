@@ -12,7 +12,6 @@ pub(super) struct Run<'a> {
     pub(super) quality: Quality,
     pub(super) inner: (u32, u32),
     pub(super) levels: Vec<(f64, Quality, Measure)>,
-    pub(super) still: bool,
     pub(super) load_ms: f64,
     pub(super) start: Instant,
     assets: Option<SceneAssets>,
@@ -58,7 +57,6 @@ impl<'a> Run<'a> {
             quality,
             inner,
             levels,
-            still: false,
             load_ms,
             start,
             assets,
@@ -73,12 +71,11 @@ impl<'a> Run<'a> {
     fn unseen(&mut self, at: Instant) -> Result<(), RenderError> {
         let Some((guide, kept)) = self.guide.as_mut() else { return Ok(()) };
         let measured = guide.verdict();
-        if !matches!(measured, Measure::Lower | Measure::Room | Measure::Still) {
+        if !matches!(measured, Measure::Lower | Measure::Room | Measure::Lowest) {
             return Ok(());
         }
         (*guide, *kept) = (Guide::default(), kept.settle(self.quality, measured));
         let level = kept.level;
-        self.still |= measured == Measure::Still;
         self.levels.push((at.saturating_duration_since(self.start).as_secs_f64(), level, measured));
         if level == self.quality {
             return Ok(());
@@ -114,7 +111,7 @@ impl<'a> Run<'a> {
         self.spare = frame.spare();
         let (samples, gpu_ms) = self.view.gpu_time();
         let fresh = std::mem::replace(&mut self.samples, samples) != samples;
-        if let Some((guide, _)) = self.guide.as_mut().filter(|_| fresh && !self.still) {
+        if let Some((guide, _)) = self.guide.as_mut().filter(|_| fresh) {
             let period = 1000.0 / self.bench.fps.max(1) as f32;
             guide.feed(at, gpu_ms as f32, period, (quality, true));
         }

@@ -41,12 +41,14 @@ fn room_needs_six_seconds_under_half_and_power_that_rises() {
 }
 
 #[test]
-fn at_the_lowest_level_only_double_the_interval_stops_the_scene() {
+fn slow_frames_at_the_lowest_level_are_told_and_change_nothing() {
     let (mut guide, mut at) = (Guide::default(), Instant::now());
-    feed(&mut guide, &mut at, 25.0, 10, (Quality::Q0, true));
+    feed(&mut guide, &mut at, 10.0, 10, (Quality::Q0, true));
     assert_eq!(guide.verdict(), Measure::Fits);
     feed(&mut guide, &mut at, 40.0, 3, (Quality::Q0, true));
-    assert_eq!(guide.verdict(), Measure::Still);
+    assert_eq!((guide.verdict(), guide.verdict().name()), (Measure::Lowest, "lowest"));
+    let kept = Remembered { level: Quality::Q0, ..Remembered::FIRST };
+    assert_eq!(kept.settle(Quality::Q0, Measure::Lowest), kept);
 }
 
 #[test]

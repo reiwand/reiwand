@@ -1,6 +1,6 @@
 use crate::power::Power;
 use reiwand_core::QualityChoice;
-use reiwand_scene::{Budget, Guide, Measure, Memory, Quality, Remembered, Why};
+use reiwand_scene::{Budget, Guide, Memory, Quality, Remembered, Why};
 use std::path::PathBuf;
 use std::sync::{Mutex, PoisonError};
 
@@ -39,7 +39,6 @@ fn auto(budget: Budget, power: Power, kept: Quality) -> (Quality, Why) {
 
 pub(crate) struct Guided {
     pub(crate) guide: Guide,
-    pub(crate) stalled: bool,
     kept: Option<Remembered>,
     shown: Option<(Quality, Why)>,
     preview: bool,
@@ -47,7 +46,7 @@ pub(crate) struct Guided {
 
 impl Guided {
     pub(crate) fn new(preview: bool) -> Guided {
-        Guided { guide: Guide::default(), stalled: false, kept: None, shown: None, preview }
+        Guided { guide: Guide::default(), kept: None, shown: None, preview }
     }
 
     pub(crate) fn level(&mut self, scene: &str, budget: Budget, power: Power) -> (Quality, Why) {
@@ -69,7 +68,6 @@ impl Guided {
             return;
         }
         let settled = kept.settle(shown.0, measured);
-        self.stalled |= measured == Measure::Still;
         if settled != kept {
             log::info!("scene quality {:?} → {:?} unseen ({})", kept.level, settled.level, measured.name());
             (self.kept, ()) = (Some(settled), keep(scene, settled));

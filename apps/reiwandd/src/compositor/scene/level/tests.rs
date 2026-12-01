@@ -119,18 +119,17 @@ fn a_fixed_level_over_the_estimate_warns_only_until_its_frames_are_measured_to_f
 }
 
 #[test]
-fn a_scene_far_too_slow_at_the_lowest_level_stops_once_unseen_and_only_in_automatic() {
+fn a_scene_far_too_slow_at_the_lowest_level_keeps_playing_in_automatic() {
     let mains = Power::new(Tier::T3, false, 0);
     let mut fed = Fed::new(snowfall(None), mains);
     fed.state.remember(Remembered { level: Quality::Q0, ..Remembered::FIRST }, mains);
     assert_eq!(fed.feed(5, 200.0, mains).0, "q0");
+    assert_eq!(fed.state.quality().verdict, "lowest");
     assert!(!fed.state.still, "a visible scene stopped");
-    fed.state.unseen(mains);
+    assert_eq!(fed.state.unseen(mains), None, "the lowest level changed what is remembered");
     fed.state.level(mains);
-    assert!(fed.state.still && fed.state.quality().automatic == "still", "a stalled scene kept moving");
-    let fixed = Power { choice: QualityChoice::Fixed(0), ..mains };
-    fed.state.level(fixed);
-    assert!(!fed.state.still && fed.state.quality().automatic.is_empty(), "a fixed level stayed still");
+    assert!(!fed.state.still && fed.state.quality().automatic.is_empty(), "automatic stopped a slow scene");
+    assert_eq!(fed.feed(5, 200.0, mains).0, "q0", "the scene did not keep playing at the lowest level");
 }
 
 #[test]

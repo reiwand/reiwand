@@ -23,23 +23,22 @@ ctl lib apply "$heavy" -o TEST-Q
 costs="s['outputs']['TEST-Q']['quality_auto'], s['outputs']['TEST-Q']['quality_cost'] > s['outputs']['TEST-Q']['quality_budget']"
 frames() { field "s['outputs']['TEST-Q']['frames']"; }
 moves() { local before; before=$(frames); sleep 1; [ "$(frames)" -gt "$before" ]; }
-expect "s['outputs']['TEST-Q']['kind'], $costs" "('scene', 'still', False)"
-moves && fail "automatic quality played a scene too heavy for this device"
-ctl quality | grep "^TEST-Q: this scene is too heavy for this device" >/dev/null || fail "reiwand-ctl quality: $(ctl quality)"
-ctl quality q0 | grep "^TEST-Q: this scene costs .* frames may drop and battery use rise; automatic quality would keep it still" >/dev/null ||
+expect "s['outputs']['TEST-Q']['kind'], $costs" "('scene', '', False)"
+wait_for 10 moves || fail "automatic quality left a scene too heavy for this device still"
+ctl quality | grep "still at its poster" >/dev/null && fail "reiwand-ctl quality told of a still scene: $(ctl quality)"
+ctl quality q0 | grep "^TEST-Q: this scene costs .* and it stays heavy at the lowest level" >/dev/null ||
   fail "reiwand-ctl quality q0 did not warn: $(ctl quality)"
-expect "$level, $costs" "('q0', 'user', 'stop', True)"
-script -qefc "$BIN/reiwand-ctl state" /dev/null | grep "^TEST-Q: this scene costs .* would keep it still" >/dev/null ||
+expect "$level, $costs" "('q0', 'user', 'heavy', True)"
+script -qefc "$BIN/reiwand-ctl state" /dev/null | grep "^TEST-Q: this scene costs .* at every level" >/dev/null ||
   fail "reiwand-ctl state on a terminal did not warn of the cost"
 ctl state 2>&1 | grep "this scene costs" >/dev/null && fail "reiwand-ctl state warned into a pipe"
 wait_for 10 moves || fail "a fixed level left the heavy scene still"
 ctl quality q1 -o TEST-Q | grep "^TEST-Q: this scene costs" >/dev/null || fail "reiwand-ctl quality q1: $(ctl quality)"
-expect "$level, $costs" "('q1', 'user', 'stop', True)"
+expect "$level, $costs" "('q1', 'user', 'heavy', True)"
 wait_for 10 moves || fail "a fixed level of the screen left the heavy scene still"
 ctl quality none -o TEST-Q >/dev/null && ctl quality auto >/dev/null
-expect "$costs" "('still', False)"
-sleep 1
-moves && fail "going back to automatic quality kept the heavy scene moving"
+expect "$costs" "('', False)"
+wait_for 10 moves || fail "going back to automatic quality left the heavy scene still"
 ctl lib apply "$glow" -o TEST-Q
 expect "$costs" "('', False)"
-echo "heavy scenes stop only under automatic quality"
+echo "heavy scenes play under every quality choice"

@@ -24,7 +24,7 @@ impl Remembered {
                 Remembered { level: Quality::from_level(self.level as u8 + 1), risen: true, ..self }
             }
             Measure::Fits | Measure::Room => Remembered { risen: false, ..self },
-            Measure::Measuring | Measure::Still => self,
+            Measure::Measuring | Measure::Lowest => self,
         }
     }
 }

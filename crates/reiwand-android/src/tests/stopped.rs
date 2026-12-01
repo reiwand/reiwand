@@ -48,7 +48,7 @@ fn stall(stage: &mut Stage) {
     }
 }
 
-pub(super) fn only_automatic_stops_heavy_scenes() {
+pub(super) fn no_quality_mode_stops_heavy_scenes() {
     let (uid, path) = heavy();
     let power = power::Power {
         charging: false,
@@ -80,10 +80,10 @@ pub(super) fn only_automatic_stops_heavy_scenes() {
     assert!(!matches!(shown["verdict"].as_str(), None | Some("")), "{shown}");
     stall(&mut stage);
     assert!(shoot(&mut stage, n) > 0, "automatic stopped a scene while it was in sight");
-    assert_eq!(report::wallpaper()["verdict"], "still");
+    assert_eq!(report::wallpaper()["verdict"], "lowest");
     stage.hide();
-    assert_eq!(shoot(&mut stage, n), 0, "automatic played a scene measured far too slow at the lowest level");
-    assert_eq!(warned(), ("still".into(), None));
+    assert!(shoot(&mut stage, n) > 0, "automatic stopped a scene measured far too slow at the lowest level");
+    assert_eq!(warned(), ("".into(), None));
     assert_eq!(report::wallpaper()["reason"], "saver", "power saving was told as slow frames");
     for choice in ["q0", "q1"] {
         assert_eq!(settings::setting("playback.quality", Some(choice)).unwrap(), choice);
@@ -106,7 +106,7 @@ pub(super) fn only_automatic_stops_heavy_scenes() {
         assert_eq!((warned(), slow().is_some()), ((told.into(), None), ms > 50.0), "measured {ms} ms");
     }
     assert_eq!(settings::setting("playback.quality", Some("auto")).unwrap(), "auto");
-    assert_eq!(warned(), ("still".into(), None), "auto woke a scene it stopped while loaded");
+    assert_eq!(warned(), ("".into(), None), "automatic warned of a scene it plays");
     let mut preview = Stage::new(uid.clone(), pack::load(&path).unwrap());
     preview.reports = None;
     assert_eq!(settings::setting("playback.quality", Some("q0")).unwrap(), "q0");
@@ -118,28 +118,29 @@ pub(super) fn only_automatic_stops_heavy_scenes() {
     let home = warned().1.map_or(slow().is_some(), |[_, b]| b == reiwand_scene::Tier::T0.budget());
     assert!(home, "a preview wrote the report: {:?}", warned());
     assert_eq!(settings::setting("playback.quality", Some("auto")).unwrap(), "auto");
-    assert_eq!((shoot(&mut stage, n + 2), warned().0), (0, "still".into()), "automatic woke it while loaded");
+    assert!(shoot(&mut stage, n + 2) > 0 && warned().0.is_empty(), "automatic stopped it while loaded");
     let mut next = Stage::new(uid.clone(), pack::load(&path).unwrap());
     assert!(shoot(&mut next, n + 3) > 0, "the next load did not measure the scene again");
     stall(&mut next);
     next.hide();
-    assert_eq!((shoot(&mut next, n + 3), warned().0), (0, "still".into()), "automatic did not stop it again");
+    assert!(shoot(&mut next, n + 3) > 0 && warned().0.is_empty(), "automatic stopped it on the next load");
     let flips = std::thread::spawn(|| {
         (0..2000).for_each(|i| power::choose([QualityChoice::Fixed(0), QualityChoice::Auto][i % 2]));
     });
     while !flips.is_finished() {
         let told = warned();
-        assert!(matches!((told.0.as_str(), told.1), ("still", None) | ("lower", Some(_))), "{told:?}");
+        assert!(matches!((told.0.as_str(), told.1), ("", None) | ("lower", Some(_))), "{told:?}");
     }
     flips.join().unwrap();
-    power::choose(QualityChoice::Auto);
+    power::choose(QualityChoice::Fixed(0));
     let mut lock = Stage::new(uid.clone(), pack::load(&path).unwrap());
     lock.reports = Some(1);
     lock.render(r, at, (power, reiwand_scene::Tier::T3), &[], false).unwrap();
     assert_eq!(tier(), "T3", "the lock screen was not reported");
     report::forget(1);
     assert_eq!(tier(), "T0", "the home scene was forgotten");
-    assert_eq!(warned().0, "still", "the home scene's warning went with the lock screen's");
+    assert_eq!(warned().0, "lower", "the home scene's warning went with the lock screen's");
+    power::choose(QualityChoice::Auto);
     report::forget(report::HOME);
     let nothing = json!({ "tier": "", "quality": "", "reason": "", "left_out": [], "over": null, "slow": null, "auto": "",
         "frame_ms": null, "period_ms": null, "verdict": "", "fps": null });

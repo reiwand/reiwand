@@ -100,7 +100,7 @@ pub fn scene_bench(
         let levels: Vec<Value> = run.levels.iter().map(|(t, q, m)| json!([t, q, m])).collect();
         let (frame_ms, period_ms) = (guide.frame_ms(), 1000.0 / bench.fps.max(1) as f32);
         report["auto"] = json!({ "start": quality, "levels": levels, "frame_ms": frame_ms,
-            "period_ms": period_ms, "verdict": guide.verdict(), "still": run.still, "ceiling": kept.ceiling });
+            "period_ms": period_ms, "verdict": guide.verdict(), "ceiling": kept.ceiling });
     }
     if bench.passes {
         let (frames, mut passes) = crate::profiled_passes(None);

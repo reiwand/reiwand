@@ -136,7 +136,7 @@ fn steady_scene_frames_allocate_nothing_beyond_their_gpu_calls() {
     let power = Budget { heat: reiwand_scene::Heat::Warm, ..Budget::new(Tier::T1, false, 0) };
     let schedule = || {
         let quality = power.level(Quality::Q3).0;
-        std::hint::black_box((power.fps(&runtime, quality, 60), power.still(&runtime)));
+        std::hint::black_box((power.fps(&runtime, quality, 60), power.automatic(&runtime, quality)));
     };
     schedule();
     assert_eq!(allocations(schedule), 0, "choosing the quality and rate of a steady frame allocated");

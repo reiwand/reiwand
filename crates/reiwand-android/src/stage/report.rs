@@ -64,7 +64,6 @@ pub(crate) struct Cost {
     pub(crate) quality: Quality,
     pub(crate) costs: [f32; 4],
     pub(crate) crowded: bool,
-    pub(crate) stalled: bool,
     pub(crate) frame: Option<f32>,
     pub(crate) period: f32,
     pub(crate) verdict: Measure,
@@ -125,8 +124,8 @@ fn judged(kept: Cost, choice: QualityChoice) -> Judged {
     let timing = kept.frame.filter(|_| same).map(|frame| (frame, kept.period));
     let lowered = !budget.choice.is_auto() && reiwand_scene::lowers(over.is_some(), timing);
     match () {
-        _ if (kept.crowded || kept.stalled) && budget.choice.is_auto() => ("still", None, None),
-        _ if kept.crowded => ("stop", over, None),
+        _ if budget.choice.is_auto() => ("", None, None),
+        _ if kept.crowded => ("heavy", over, None),
         _ if lowered => ("lower", over.filter(|_| timing.is_none()), timing.map(|(f, p)| [f, p])),
         _ => ("", None, None),
     }
@@ -138,12 +137,12 @@ impl Stage {
         let ceiling = self.guided.top(budget, power);
         if let Some(slot) = self.reports {
             let costs = [Quality::Q0, Quality::Q1, Quality::Q2, Quality::Q3].map(|q| self.runtime.cost(q));
-            let (crowded, stalled) = (budget.crowded(&self.runtime), self.guided.stalled);
+            let crowded = budget.crowded(&self.runtime);
             let fps = budget.timed_fps(&self.runtime, 0).max(1);
             let (frame, verdict) = (self.guided.guide.frame_ms(), self.guided.guide.verdict());
             let period = 1000.0 / fps as f32;
             let auto = if budget.choice.is_auto() { quality } else { ceiling };
-            let cost = Cost { budget, auto, quality, costs, crowded, stalled, frame, period, verdict, fps };
+            let cost = Cost { budget, auto, quality, costs, crowded, frame, period, verdict, fps };
             keep(slot, cost, 1 + (tier as u32 * 4 + quality as u32) * 8 + why as u32);
         }
         ((quality, why), ceiling)
