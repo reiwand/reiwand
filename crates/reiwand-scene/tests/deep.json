@@ -864,6 +864,7 @@
           }
         }
       ],
+      "first_step": "at_start",
       "forces": [],
       "init": {
         "angle": [
@@ -1175,6 +1176,7 @@
           }
         }
       ],
+      "first_step": "at_start",
       "forces": [
         {
           "gravity": [
@@ -1674,6 +1676,7 @@
           "shape": "edge"
         }
       ],
+      "first_step": "at_start",
       "forces": [],
       "init": {
         "angle": [

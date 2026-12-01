@@ -111,6 +111,7 @@ pub use sweeps::{Around, Between, Bow, Sweep, Taper};
 pub use tilt::Tilt;
 pub(crate) use tune::tuned;
 pub use wall::Wall;
+pub use warmth::FirstStep;
 
 use reiwand_core::explicit::block;
 use schemars::JsonSchema;
@@ -133,6 +134,7 @@ pub struct System {
     pub capacity: u32,
     pub seed: u64,
     pub prewarm: f32,
+    pub first_step: FirstStep,
     pub emitters: Vec<Emitter>,
     pub init: Init,
     pub forces: Vec<Operator>,

@@ -179,6 +179,7 @@
           }
         }
       ],
+      "first_step": "at_start",
       "forces": [
         {
           "gravity": [
@@ -312,6 +313,7 @@
           }
         }
       ],
+      "first_step": "at_start",
       "forces": [
         {
           "gravity": [
@@ -478,6 +480,7 @@
           }
         }
       ],
+      "first_step": "at_start",
       "forces": [
         {
           "turbulence": {
@@ -724,6 +727,7 @@
           }
         }
       ],
+      "first_step": "at_start",
       "forces": [
         {
           "gravity": [

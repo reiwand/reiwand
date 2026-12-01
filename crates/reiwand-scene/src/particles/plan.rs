@@ -2,7 +2,7 @@ use super::aim::Aim;
 use super::fit::{Fit, fit as fit_into};
 use super::points::{Room, bare};
 use super::tune::tuned;
-use super::{Flock, MAX_EMITTERS2, MAX_PREWARM2, Moment, Placement, STEP, Swarm, System, WARM};
+use super::{FirstStep, Flock, MAX_EMITTERS2, MAX_PREWARM2, Moment, Placement, STEP, Swarm, System, WARM};
 use crate::resolve::Context;
 use crate::{Affine, Content, Draw, Frame, Quality};
 use std::cell::RefCell;
@@ -108,7 +108,7 @@ impl Swarm {
                         self.late = own.iter().map(late).collect();
                         (n, WARM)
                     }
-                    false => (1, STEP),
+                    false => (usize::from(root.first_step == FirstStep::AtStart), STEP),
                 }
             }
             Some(last) => self.span((due, self.written(systems, flock)), now - last),

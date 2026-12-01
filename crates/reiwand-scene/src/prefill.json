@@ -690,6 +690,7 @@
   "Stretch.anchor": null,
   "System.children": [],
   "System.collide": [],
+  "System.first_step": "at_start",
   "System.forces": [],
   "System.lock": [],
   "System.perspective": null,

@@ -35,6 +35,7 @@ life of the particles (`init.life`): the snow starting point, with lives of 12 t
 | `capacity` | | 1 to 200000 | How many particles fit alive at once. |
 | `seed` | 0 | | The seed of the system, which is mixed with that of `clock.seed`. |
 | `prewarm` | 0 | 0 to 30 s | Seconds simulated before the first time it is seen. A child system warms at least as long as its parent. A `static` child can warm longer on its own and starts full. A child that is born from the particles of its parent (`spawn`, `death`, `follow`) is never older than them: with a parent without `prewarm` it starts empty however long its own `prewarm` is, so give the parent the `prewarm`. |
+| `first_step` | `at_start` | `at_start`, `one_step_in` | When the first step of 1/60 s is taken. `at_start` takes it on the first frame, even when that frame is at clock 0, so the particles run one step ahead of the clock; every scene drew like this before. `one_step_in` shows the system as it starts on the first frame and takes the first step one step later, so at clock T the particles have moved T seconds, as in programs that step after the first frame. Only the system a layer draws counts; a child follows it. A seek or a `prewarm` warms the same way with either word. |
 | `space` | `local` | `local`, `world` | In `world` the `transform` of the layer only places the particles when they are born; afterwards it no longer moves them. |
 | `emitters` | | up to 8 | Where and how many are born. |
 | `init` | | | How they come out. |

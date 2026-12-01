@@ -84,7 +84,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         "cycles": null, "fps": 12.0, "lit": false, "mix": false
       },
       "children": [], "collide": [], "lock": [], "points": [], "prewarm": 0.0, "seed": 0,
-      "space": "local"
+      "space": "local", "first_step": "at_start"
     },
     "embers": {
       "capacity": 1200, "seed": 11, "prewarm": 8,

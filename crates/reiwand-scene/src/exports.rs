@@ -94,8 +94,8 @@ pub use crate::package::shader_line;
 pub use crate::particles::{
     Area, Around, BIRTH_WIDTH, Bake, Base, Between, BirthSource, Births, BirthsEnd, Boids, Bow, Burst,
     CPU_BOIDS, CPU_PARTICLES, Carry, Census, Child, Cloud, Collider, ControlPoint, Cue, Drawer, EVENT,
-    EmitShape, Emitter, Falloff, Flock, Follow, Force, Frames, Handle, Hsv, Inheritable, Init, Instance,
-    Interval, KeepBetween, KeepDistance, Kept, MAX_BIRTHS, MAX_BOIDS, MAX_BURSTS, MAX_CHILDREN,
+    EmitShape, Emitter, Falloff, FirstStep, Flock, Follow, Force, Frames, Handle, Hsv, Inheritable, Init,
+    Instance, Interval, KeepBetween, KeepDistance, Kept, MAX_BIRTHS, MAX_BOIDS, MAX_BURSTS, MAX_CHILDREN,
     MAX_COLLIDERS, MAX_COLLIDERS2, MAX_CONTROL, MAX_CURVE, MAX_DEPTH as MAX_GENERATIONS, MAX_EMIT,
     MAX_EMITTERS, MAX_EMITTERS2, MAX_FIELD, MAX_FORCES, MAX_FORCES2, MAX_HATCH, MAX_LONG, MAX_PALETTE,
     MAX_PARTS, MAX_POINTS, MAX_PREWARM, MAX_PREWARM2, MAX_REMAPS, MAX_ROPE, MAX_SHIFT, MAX_STOPS, MAX_TRAIL,

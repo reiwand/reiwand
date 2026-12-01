@@ -848,6 +848,7 @@
           }
         }
       ],
+      "first_step": "at_start",
       "forces": [
         {
           "gravity": {

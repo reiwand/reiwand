@@ -24,7 +24,7 @@ completed silently and the engine keeps no hidden value for a field of the forma
   checks; the editor does not save it, so that no file mixes fields of two formats; any other
   schema is refused (`unsupported schema`). No program reads or converts an older one: the author writes the new
 <<<<<<< HEAD
-  fields (`3` adds `render.blend`, see `particles.md`, and `births` on every emitter, `"engine"` for the births the engine draws; `4` adds `prewarm_each` on every child of a particle system, `0.0` for none; `5` adds `canvas.parallax.follow` and `canvas.parallax.rate`, `"spring"` and `6.67` for how the layers followed the pointer before, `over` on every effect use, `"box"` for the layer box as before, `effect_density` on every layer with effects, `"screen"` for how it drew before, and `sample_y` on every `noise_field` force, `"down"` for how it read before) and builds and signs the package again.
+  fields (`3` adds `render.blend`, see `particles.md`, and `births` on every emitter, `"engine"` for the births the engine draws; `4` adds `prewarm_each` on every child of a particle system, `0.0` for none; `5` adds `canvas.parallax.follow` and `canvas.parallax.rate`, `"spring"` and `6.67` for how the layers followed the pointer before, `over` on every effect use, `"box"` for the layer box as before, `effect_density` on every layer with effects, `"screen"` for how it drew before, `sample_y` on every `noise_field` force, `"down"` for how it read before, and `first_step` on every particle system, `"at_start"` for how it stepped before) and builds and signs the package again.
 =======
 >>>>>>> a4e11d64 (feat(scene): let a noise field read its noise upwards)
 
