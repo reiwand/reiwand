@@ -14,6 +14,9 @@ QtObject {
     property PlaylistActionsCheck actions: PlaylistActionsCheck {
         page: check.page
     }
+    property PlaylistRulesCheck ruling: PlaylistRulesCheck {
+        page: check.page
+    }
 
     function must(ok, text) {
         if (!ok)
@@ -177,6 +180,7 @@ QtObject {
         must(rules > 0 && page.editor.more.rules.count === rules, "the More level does not show every rule of the playlist as a row");
         actions.more();
         actions.folders();
+        ruling.exercise();
         page.routeBack();
         must(page.level === "" && page.opened === first.uid, "going back from More closes the playlist");
         page.routeBack();

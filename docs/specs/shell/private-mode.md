@@ -159,7 +159,12 @@ and a click, never Space, which on a row only chooses it.
 
 More is built with rows: Search (empty is a manual list; with text it says how many wallpapers
 match), "Make manual" in a list with a search (these two only for a list of one source), one row per rule of the list
-(switch, choice or field depending on the rule), History (a fold with what it showed recently, the
+(switch, choice or field depending on the rule; "Days" shows the seven days as chips under its row
+and says "Every day" when none is on; "Change at" shows each time as a chip that removes it and a
+field masked as HH:MM that adds one with Enter; "Transition length" is a choice of "Default" and
+0 to 10 s in steps of 0.5 s, plus the value set elsewhere if it is off the steps; they keep the
+values `SetRule` takes: day codes, `HH:MM` times and milliseconds, empty for none or the default;
+the arrows skip the chips, which Tab reaches), History (a fold with what it showed recently, the
 most recent first, and the screen when there are several) and "Remove the list". At the bottom the
 keys Move around, Change and Back are seen.
 
