@@ -63,6 +63,7 @@ and is the way to see which names you have to work with.
       "rules": [{ "bone": "neck", "parent": "hip", "weight": 1 }],
       "parts": { "chest": { "order": 1 }, "legs": { "order": 0 } }, "shapes": { "smile": 0.2 },
       "blend": "normal", "cache": false, "colliders": [], "color": "#ffffff", "depth_test": false,
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "waves", "enabled": true, "optional": false, "over": "sheet",

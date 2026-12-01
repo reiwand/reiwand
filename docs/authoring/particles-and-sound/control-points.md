@@ -55,6 +55,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
         "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
       },
+      "first_step": "at_start",
       "forces": [{ "gravity": [0, 500], "window": [0, 0, 1, 1] }],
       "render": {
         "trail": {
@@ -110,6 +111,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
         "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
       },
+      "first_step": "at_start",
       "forces": [
         {
           "turbulence": {
@@ -152,6 +154,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
         "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
       },
+      "first_step": "at_start",
       "forces": [
         { "gravity": [0, 160], "window": [0, 0, 1, 1] }, { "drag": 0.8, "window": [0, 0, 1, 1] }
       ],
@@ -183,6 +186,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
           }
         }
       ],
+      "first_step": "at_start",
       "forces": [
         {
           "gravity": [

@@ -29,6 +29,7 @@ Gathers layers. It is for moving, rotating, blending or applying effects to all 
             },
             "origin": "anchor", "rotation": 0.0, "scale": [1.0, 1.0], "skew": [0.0, 0.0]
           },
+          "effect_density": "screen",
           "effects": [
             {
               "effect": "color_adjust",
@@ -69,6 +70,7 @@ its group).
         "position": [960, 540], "origin": "anchor", "rotation": 0.0, "scale": [1.0, 1.0],
         "skew": [0.0, 0.0]
       },
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "vignette",

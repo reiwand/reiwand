@@ -23,6 +23,7 @@ program's effects), and layers use them like any other:
     {
       "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
       "size": [1920, 1080],
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "duotone",

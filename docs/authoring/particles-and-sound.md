@@ -41,6 +41,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
         "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
       },
+      "first_step": "at_start",
       "forces": [
         { "gravity": [0, -20], "window": [0, 0, 1, 1] },
         {
@@ -100,6 +101,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         "rotation": [0.0, 0.0, 1], "spin": [0.0, 0.0, 1],
         "tilt": { "angle": [[0, 0], [0, 0]], "spin": [[0, 0], [0, 0]] }
       },
+      "first_step": "at_start",
       "forces": [
         { "gravity": [0, -30], "window": [0, 0, 1, 1] },
         {

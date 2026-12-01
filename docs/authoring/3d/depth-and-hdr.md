@@ -54,6 +54,7 @@ looks like that.
     {
       "blend_space": "canvas", "id": "background", "type": "image", "image": "sky",
       "size": [1920, 1080],
+      "effect_density": "screen",
       "effects": [
         {
           "effect": "depth_parallax",
