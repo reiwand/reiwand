@@ -116,8 +116,31 @@ QtObject {
         must(top, "the Up arrow does not climb from the sources to the row above");
     }
 
+    function alone() {
+        const editor = page.editor;
+        const kept = editor.playlist;
+        editor.playlist = Object.assign({}, kept, {
+            "sources": [
+                {
+                    "kind": "hand",
+                    "value": "",
+                    "weight": 1,
+                    "count": 5
+                }
+            ]
+        });
+        editor.rows.forceLayout();
+        const rows = all(editor, item => item.weighed !== undefined && item.source !== undefined);
+        const shown = rows.length === 1 ? all(rows[0], item => item.visible && (item.name === "caret-left" || item.name === "caret-right" || item.text === App.tr("Weight %1 · %2 %", 1, 100))).length : -1;
+        const said = rows.length === 1 ? rows[0].Accessible.name : "";
+        editor.playlist = kept;
+        must(shown === 0, "a list of one source still shows the weight of that source: " + shown);
+        must(!said.includes(App.tr("Weight %1 · %2 %", 1, 100)), "a list of one source still says the weight of that source: " + said);
+    }
+
     function exercise() {
         shaping();
         walking();
+        alone();
     }
 }

@@ -101,7 +101,8 @@ night on hover): an icon by kind, its name (the provider id, "From your library"
 "Chosen by hand") and a line with its chips and its number of wallpapers. A folder shows only its
 name; the path is in the tooltip and in the accessible description. At the right, in one column for
 every source, "‹ Weight N · P % ›" (P is its weight over the weights of the sources that have
-wallpapers), never cut, whose carets change the weight from 1 to 10, then "More ▾". "More" opens a
+wallpapers), never cut, whose carets change the weight from 1 to 10, then "More ▾". A list of one
+source shows no weight and its row ignores Left and Right (`weighable`). "More" opens a
 menu attached to it with only what applies: "Edit…" (a library source), "Move up", "Move down" and
 "Remove" (with more than one source). A source with nothing to show says, under its line, with the
 amber warning icon and Mist text, "Nothing to show: its turns go to the other sources until it has
