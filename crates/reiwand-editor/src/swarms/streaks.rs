@@ -62,7 +62,7 @@ pub(super) fn waves(system: &Value) -> Vec<Value> {
     let list = system["forces"].as_array().into_iter().flatten().enumerate();
     list.filter_map(|(index, f)| {
         let o = f.get("oscillate")?;
-        let (what, from) = (o["what"].as_str()?, o["from"].as_str()?);
+        let (what, from) = (o["what"].as_str()?, o["from"].as_str().unwrap_or(""));
         let scale = [o["scale"][0].as_f64()?, o["scale"][1].as_f64()?];
         let curve = |u: f64| -> Vec<f64> {
             (0..=SAMPLES).map(|i| wave(what, from, scale, u, TAU * i as f64 / SAMPLES as f64)).collect()

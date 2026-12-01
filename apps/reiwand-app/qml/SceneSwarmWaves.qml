@@ -74,11 +74,16 @@ ColumnLayout {
                     objectName: "waveWhat"
                     model: [App.tr("Opacity"), App.tr("Size"), App.tr("Position")]
                     currentIndex: Math.max(0, waves.whats.indexOf(row.modelData.what))
-                    onActivated: i => waves.patch(row.modelData, o => o.what = waves.whats[i])
+                    onActivated: i => waves.patch(row.modelData, o => {
+                        o.what = waves.whats[i];
+                        if (o.what === "position")
+                            o.from = "top";
+                    })
                 }
 
                 QQC2.ComboBox {
                     objectName: "waveFrom"
+                    visible: !row.moves
                     model: [App.tr("Dive from the top"), App.tr("Rise from the floor")]
                     currentIndex: Math.max(0, waves.bases.indexOf(row.modelData.from))
                     onActivated: i => waves.patch(row.modelData, o => o.from = waves.bases[i])
@@ -95,6 +100,10 @@ ColumnLayout {
                             delete o.random;
                     })
                 }
+            }
+
+            QQC2.Label {
+                text: App.tr("How far it swings")
             }
 
             SceneRangeSlider {
