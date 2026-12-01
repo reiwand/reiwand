@@ -62,7 +62,8 @@ editor with each starter (the timing, timeline, mesh, script and media checks ar
 a web page, video, picture and preset package, `page.*` the app's pages and `keys.*` the keyboard
 walks. What sits outside every unit still runs: the app starts, the scene editor opens an empty
 scene and checks its frame, workbench, bounds and bars. `--check --list` names the units the walk
-reaches without running them. A pattern that matches no unit fails. Without patterns every unit
+reaches without running them. A pattern that matches no unit fails, even beside others that do,
+and the message names every unit the walk reached. Without patterns every unit
 runs, as before; work is checked on its own area while it is made, and the whole walk runs before
 it is merged.
 Units that share a process share its notices; one left with its "Undo" would hold the next unit's

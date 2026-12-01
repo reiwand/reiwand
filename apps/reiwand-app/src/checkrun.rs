@@ -69,7 +69,9 @@ fn read(
 ) -> VecDeque<String> {
     let mut last = VecDeque::with_capacity(TAIL);
     for line in BufReader::new(stderr).lines().map_while(Result::ok) {
-        eprintln!("{line}");
+        if !checkpick::listing(&line) {
+            eprintln!("{line}");
+        }
         census.lock().unwrap().note(&line);
         let bad = [".qml", "QQmlApplicationEngine", "call failed"].iter().any(|p| line.contains(p));
         *problems.lock().unwrap() += usize::from(bad);
@@ -144,8 +146,10 @@ pub fn run(args: &[String]) -> ExitCode {
         return if failed { ExitCode::FAILURE } else { ExitCode::SUCCESS };
     }
     let mut missing = if shards > 1 { census.problems() } else { Vec::new() };
-    if !patterns.is_empty() && census.units() == 0 {
-        missing.push(format!("no check unit matches {}; --check --list names them", patterns.join(" ")));
+    let units: Vec<String> = census.listed().iter().cloned().collect();
+    let lost = checkpick::unmatched(&patterns, &units);
+    if !lost.is_empty() {
+        missing.push(format!("no check unit matches {}; the units are: {}", lost.join(" "), units.join(" ")));
     }
     missing.iter().for_each(|m| eprintln!("reiwand-app: {m}"));
     let found = *problems.lock().unwrap() + missing.len() + usize::from(late);

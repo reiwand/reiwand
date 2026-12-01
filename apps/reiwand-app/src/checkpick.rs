@@ -17,11 +17,19 @@ pub fn only(patterns: &[String], list: bool) -> Option<String> {
 
 pub fn allowed(unit: &str) -> bool {
     let Ok(only) = std::env::var(ONLY) else { return true };
+    eprintln!("{MARK}{unit}");
     if only == LIST {
-        eprintln!("{MARK}{unit}");
         return false;
     }
     only.split(' ').any(|pattern| matches(pattern, unit))
+}
+
+pub fn listing(line: &str) -> bool {
+    line.starts_with(MARK)
+}
+
+pub fn unmatched(patterns: &[String], units: &[String]) -> Vec<String> {
+    patterns.iter().filter(|p| !units.iter().any(|unit| matches(p, unit))).cloned().collect()
 }
 
 pub fn matches(pattern: &str, name: &str) -> bool {
@@ -56,6 +64,14 @@ mod tests {
         assert!(matches("*", "image"));
         assert!(!matches("keys.*", "scene.keys"));
         assert!(matches("a*b*c", "a-x-b-y-c"));
+    }
+
+    #[test]
+    fn a_pattern_that_names_no_unit_is_told_before_the_walk() {
+        let names = |list: &[&str]| list.iter().map(|a| (*a).to_owned()).collect::<Vec<_>>();
+        let units = names(&["page.settings", "scene.clock"]);
+        assert_eq!(unmatched(&names(&["settings", "scene.*"]), &units), names(&["settings"]));
+        assert!(unmatched(&names(&["page.settings"]), &units).is_empty());
     }
 
     #[test]
