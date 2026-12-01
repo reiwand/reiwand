@@ -7,7 +7,7 @@ Plasma tray panel.
 
 What it is for: groups of wallpapers that take turns.
 
-The screen has the "All" and "Running" filter, "New playlist…" and a shelf of covers with four
+The screen has the "All" and "Running" filter, "New list…" and a shelf of covers with four
 thumbnails.
 
 The card says how many wallpapers it has, how often it changes and whether it is stopped, with
@@ -28,7 +28,7 @@ A source shows all its wallpapers before repeating one, and the weight decides h
 changes are its own: weights 3 and 1 give three of every four changes to the first. A new list
 with no wallpapers says "This list is empty", with "Add wallpapers…" as its main button and "Add a
 source"; "What it shows" appears once it has wallpapers or another source. A source with
-nothing to show says so and gives its turns to the others until it has wallpapers. "New playlist…"
+nothing to show says so and gives its turns to the others until it has wallpapers. "New list…"
 asks only for the name; the sources are chosen on the list's page. The same is done from the
 terminal with `reiwand-ctl playlist source`.
 

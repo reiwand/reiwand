@@ -82,11 +82,11 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
 ## Lists
 
 The lists page uses the low band: filter All and Running (each word with its number), "New
-playlist…" and a shelf of covers made with four thumbnails of the list. The card says how many
+list…" and a shelf of covers made with four thumbnails of the list. The card says how many
 wallpapers it has, how often it changes and whether it is stopped, with "Start" (or "… on" the
-chosen screen), Enter and "Edit ›". Without lists it shows "You have no playlists yet" with the path
-from the library (the only "New playlist…" is the button of the bar) and says that Favorites is not a
-playlist.
+chosen screen), Enter and "Edit ›". Without lists it shows "You have no lists yet" with the path
+from the library (the only "New list…" is the button of the bar) and says that Favorites is not a
+list.
 
 Edit opens the options skeleton with the path "Lists › Evening": Name, "Changes every" (10 min, 30
 min, 1 h, Every day or "Other…", which admits seconds, minutes or hours), Screen (with several), the
@@ -97,7 +97,7 @@ coral words, not a caret). While it runs, the first row is "Rotating" with "Chan
 menu of the page. Removing a list offers
 Undo in the notice, which creates it again with its wallpapers and its rules.
 
-"New playlist…" asks only for the name (a list made from a library search takes that search); the
+"New list…" asks only for the name (a list made from a library search takes that search); the
 sources are chosen on the list's page. While the list has no wallpapers and no source but "Chosen by
 hand", the page shows the Empty pattern in place of "What it shows" and the wallpapers: "This list is
 empty", "Add wallpapers…" as the main button and "Add a source" as words, which opens the menu of

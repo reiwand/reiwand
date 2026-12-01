@@ -56,7 +56,7 @@ ColumnLayout {
         }
 
         QQC2.ComboBox {
-            model: [host.daemon.tr("No playlist")].concat(host.playlists.map(p => p.name))
+            model: [host.daemon.tr("No list")].concat(host.playlists.map(p => p.name))
             currentIndex: host.playing ? host.playlists.findIndex(p => p.uid === host.playing.uid) + 1 : 0
             onActivated: index => index > 0 ? host.daemon.act("Start", [host.playlists[index - 1].uid, host.name], "Playlists1") : host.daemon.act("Stop", [host.name], "Playlists1")
         }

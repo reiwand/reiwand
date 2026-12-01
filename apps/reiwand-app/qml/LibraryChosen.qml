@@ -51,7 +51,7 @@ Selection {
 
         visible: line.acts
         flat: true
-        text: App.tr("Playlist")
+        text: App.trc("playlists", "List")
         onClicked: line.tools.chosen("playlist", list)
     }
 

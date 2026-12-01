@@ -34,6 +34,7 @@ mod replies;
 mod stall;
 mod styled;
 mod tables;
+mod vocabulary;
 mod volumes;
 mod words;
 

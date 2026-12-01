@@ -99,7 +99,7 @@ FocusScope {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             icon.name: "plus"
-            text: App.tr("New playlist…")
+            text: App.tr("New list…")
             onClicked: shelf.page.creator.start(newList)
         }
     }
@@ -111,7 +111,7 @@ FocusScope {
         width: parent.width
         visible: !shelf.empty
         focus: !shelf.empty
-        label: App.tr("Your playlists")
+        label: App.tr("Your lists")
         model: shelf.entries
         onActivated: shelf.entry && shelf.page.start(shelf.entry)
         actions: Row {
@@ -149,13 +149,13 @@ FocusScope {
         spacing: Look.e4
 
         Empty {
-            title: App.tr("You have no playlists yet")
-            text: App.tr("A playlist rotates its wallpapers on your desktop. Choose some in your library, or start an empty one with “New playlist…”.")
+            title: App.tr("You have no lists yet")
+            text: App.tr("A list rotates its wallpapers on your desktop. Choose some in your library, or start an empty one with “New list…”.")
         }
 
         Note {
             icon: "heart"
-            text: App.tr("“Favorites” is not a playlist: it keeps the wallpapers you mark with the heart.")
+            text: App.tr("“Favorites” is not a list: it keeps the wallpapers you mark with the heart.")
         }
 
         Row {

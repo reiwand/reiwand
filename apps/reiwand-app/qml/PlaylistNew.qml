@@ -12,7 +12,7 @@ SmallPanel {
         open();
     }
 
-    title: App.tr("New playlist")
+    title: App.tr("New list")
     text: App.tr("Then, on its page, choose what it shows: a provider, your library, a folder or wallpapers chosen by hand.")
     quiet: App.tr("Cancel")
     primary: App.tr("Create")

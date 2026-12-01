@@ -32,7 +32,7 @@ Item {
         id: allower
 
         title: App.tr("Allow wallpapers that flash?")
-        text: App.tr("Wallpapers that flash or show fast patterns can trigger seizures in people with photosensitive epilepsy. Allow them only if that is safe for whoever sees your screens; every screen and playlist may then show them.")
+        text: App.tr("Wallpapers that flash or show fast patterns can trigger seizures in people with photosensitive epilepsy. Allow them only if that is safe for whoever sees your screens; every screen and list may then show them.")
         quiet: App.tr("Cancel")
         primary: App.tr("Allow")
         onAccepted: App.act("SetOption", ["playback.allow_flashing", "true"])

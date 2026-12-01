@@ -3123,11 +3123,11 @@ msgid "Add a tag"
 msgstr "Añadir una etiqueta"
 
 #: apps/reiwand-app/qml/ItemExtras.qml
-msgid "In playlists"
+msgid "In lists"
 msgstr "En listas"
 
 #: apps/reiwand-app/qml/ItemExtras.qml
-msgid "Remove from this playlist"
+msgid "Remove from this list"
 msgstr "Quitar de esta lista"
 
 #: apps/reiwand-app/qml/ItemFacts.qml apps/reiwand-app/qml/PackageSections.qml
@@ -3804,10 +3804,6 @@ msgstr "Añadir a «%1»"
 msgid "Rotate these every…"
 msgstr "Rotar estos cada…"
 
-#: apps/reiwand-app/qml/LibraryChosen.qml
-msgid "Playlist"
-msgstr "Lista"
-
 #: apps/reiwand-app/qml/LibraryChosen.qml apps/reiwand-app/qml/LibraryKeys.qml
 msgid "Stop choosing"
 msgstr "Dejar de elegir"
@@ -3923,7 +3919,7 @@ msgid "They work for every scene"
 msgstr "Valen para todas las escenas"
 
 #: apps/reiwand-app/qml/LibraryPanel.qml
-msgid "Tags, playlists, rating, credits, details, remove"
+msgid "Tags, lists, rating, credits, details, remove"
 msgstr "Etiquetas, listas, valoración, créditos, detalles, quitar"
 
 #: apps/reiwand-app/qml/LibraryState.qml
@@ -4161,10 +4157,6 @@ msgid "Background color"
 msgstr "Color de fondo"
 
 #: apps/reiwand-app/qml/OutputControls.qml
-msgid "No playlist"
-msgstr "Sin lista"
-
-#: apps/reiwand-app/qml/OutputControls.qml
 msgid "Scene settings"
 msgstr "Ajustes de la escena"
 
@@ -4320,7 +4312,7 @@ msgid "Every screen"
 msgstr "Todas las pantallas"
 
 #: apps/reiwand-app/qml/OutputRow.qml
-msgid "Playlist %1 (%2 of %3)"
+msgid "List %1 (%2 of %3)"
 msgstr "Lista %1 (%2 de %3)"
 
 #: apps/reiwand-app/qml/OutputRow.qml
@@ -4352,9 +4344,9 @@ msgstr "%1, de %2"
 
 #: apps/reiwand-app/qml/PackageAbout.qml
 msgid ""
-"This wallpaper flashes or shows fast patterns that can trigger seizures in "
-"people with photosensitive epilepsy. It is disabled, and playlists skip it, "
-"until wallpapers that flash are allowed."
+"This wallpaper flashes or shows fast patterns that can trigger seizures "
+"in people with photosensitive epilepsy. It is disabled, and lists skip "
+"it, until wallpapers that flash are allowed."
 msgstr ""
 "Este fondo destella o muestra patrones rápidos que pueden provocar crisis a "
 "personas con epilepsia fotosensible. Está deshabilitado y las listas lo "
@@ -4420,9 +4412,9 @@ msgstr "¿Permitir los fondos que destellan?"
 #: apps/reiwand-app/qml/PackageAbout.qml
 #: apps/reiwand-app/qml/SelectionDialogs.qml
 msgid ""
-"Wallpapers that flash or show fast patterns can trigger seizures in people "
-"with photosensitive epilepsy. Allow them only if that is safe for whoever "
-"sees your screens; every screen and playlist may then show them."
+"Wallpapers that flash or show fast patterns can trigger seizures in "
+"people with photosensitive epilepsy. Allow them only if that is safe for "
+"whoever sees your screens; every screen and list may then show them."
 msgstr ""
 "Los fondos que destellan o muestran patrones rápidos pueden provocar crisis "
 "a personas con epilepsia fotosensible. Permítelos solo si es seguro para "
@@ -5693,7 +5685,7 @@ msgid "You can undo it right after"
 msgstr "Se puede deshacer enseguida"
 
 #: apps/reiwand-app/qml/PlaylistNew.qml apps/reiwand-app/qml/RotateDialogs.qml
-msgid "New playlist"
+msgid "New list"
 msgstr "Nueva lista"
 
 #: apps/reiwand-app/qml/PlaylistNew.qml
@@ -5760,10 +5752,6 @@ msgid "on screen now"
 msgstr "en pantalla ahora"
 
 #: apps/reiwand-app/qml/PlaylistsPage.qml
-msgid "Playlists"
-msgstr "Listas"
-
-#: apps/reiwand-app/qml/PlaylistsPage.qml
 msgid "The list “%1” was removed."
 msgstr "Se quitó la lista «%1»."
 
@@ -5823,12 +5811,17 @@ msgctxt "playlists"
 msgid "Running"
 msgstr "En marcha"
 
+#: apps/reiwand-app/qml/LibraryChosen.qml
+msgctxt "playlists"
+msgid "List"
+msgstr "Lista"
+
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
-msgid "New playlist…"
+msgid "New list…"
 msgstr "Nueva lista…"
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
-msgid "Your playlists"
+msgid "Your lists"
 msgstr "Tus listas"
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
@@ -5845,20 +5838,20 @@ msgid "Edit"
 msgstr "Editar"
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
-msgid "You have no playlists yet"
+msgid "You have no lists yet"
 msgstr "Aún no tienes listas"
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgid ""
-"A playlist rotates its wallpapers on your desktop. Choose some in your "
-"library, or start an empty one with “New playlist…”."
+"A list rotates its wallpapers on your desktop. Choose some in your "
+"library, or start an empty one with “New list…”."
 msgstr ""
 "Una lista hace rotar sus fondos en tu escritorio. Elige algunos en tu "
 "biblioteca o empieza una vacía con «Nueva lista…»."
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgid ""
-"“Favorites” is not a playlist: it keeps the wallpapers you mark with the "
+"“Favorites” is not a list: it keeps the wallpapers you mark with the "
 "heart."
 msgstr ""
 "«Favoritos» no es una lista: guarda los fondos que marcas con el corazón."
@@ -7481,7 +7474,7 @@ msgid "The wallpaper changes every %1 from now on."
 msgstr "El fondo cambiará cada %1 a partir de ahora."
 
 #: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "Added to the playlist."
+msgid "Added to the list."
 msgstr "Se añadieron a la lista."
 
 #: apps/reiwand-app/qml/RotateDialogs.qml
@@ -7533,15 +7526,15 @@ msgid "Keep following the folder: new files join the rotation"
 msgstr "Seguir la carpeta: los archivos nuevos entran en la rotación"
 
 #: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "Add to playlist"
+msgid "Add to list"
 msgstr "Añadir a una lista"
 
 #: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "A new playlist…"
+msgid "A new list…"
 msgstr "Una lista nueva…"
 
 #: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "Name of the new playlist"
+msgid "Name of the new list"
 msgstr "Nombre de la lista nueva"
 
 #: apps/reiwand-app/qml/SavedPresets.qml apps/reiwand-app/qml/SceneBoneRow.qml
@@ -16751,6 +16744,7 @@ msgid "List that plays"
 msgstr "Lista que se reproduce"
 
 #: apps/reiwand-app/qml/SettingsLists.qml
+#: apps/reiwand-app/qml/OutputControls.qml
 msgid "No list"
 msgstr "Ninguna lista"
 
@@ -18149,6 +18143,7 @@ msgid "Clear data"
 msgstr "Borrar datos"
 
 #: apps/reiwand-app/qml/WordMenu.qml apps/reiwand-app/qml/facade/CarryWords.qml
+#: apps/reiwand-app/qml/PlaylistsPage.qml
 msgid "Lists"
 msgstr "Listas"
 

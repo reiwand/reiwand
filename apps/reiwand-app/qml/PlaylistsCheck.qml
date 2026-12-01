@@ -191,8 +191,9 @@ QtObject {
         const all = page.playlists;
         page.playlists = [];
         must(page.shelf.empty && page.bandLow > 0, "the playlists page shows no empty state in the band without playlists");
+        must(!!CheckKit.find(page.shelf, item => item.text === "New list…") && page.title === "Lists", "the page does not call a list a list: " + page.title);
         const empty = page.shelf.nothing;
-        must(!CheckKit.find(empty, item => item.text === App.tr("New playlist…")), "the empty state offers “New playlist…” a second time, beside the button of the bar");
+        must(!CheckKit.find(empty, item => item.text === App.tr("New list…")), "the empty state offers “New list…” a second time, beside the button of the bar");
         must(!CheckKit.find(empty, item => String(item.text ?? "").includes("already exists")), "the empty state says that Favorites exists as a playlist");
         must(!CheckKit.find(empty, item => String(item.text ?? "").includes("Rotate these every…")), "the empty state sends the person to remember a button of another page");
         page.playlists = all;
