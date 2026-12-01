@@ -5,7 +5,7 @@ const FAR: [&str; 3] = ["scroll", "spin", "transform"];
 const FAR_PIXELS: u64 = 16 << 20;
 const FAR_EDGE: u32 = 8192;
 
-type Fit = (Rect, f32, (u32, u32));
+type Fit = (Rect, [f32; 2], (u32, u32));
 
 impl Painter<'_, '_, '_> {
     fn far(&self, i: usize) -> bool {

@@ -89,6 +89,7 @@ impl Renderer {
             wide: Default::default(),
             aired: 0,
             density: 1.0,
+            tall: 1.0,
             close: (None, false),
             snap: (None, false),
             virt: None,

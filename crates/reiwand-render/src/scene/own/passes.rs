@@ -92,8 +92,8 @@ impl Painter<'_, '_, '_> {
         let (max, made) = (self.r.device.limits().max_texture_dimension_2d as f32, self.made.len());
         for t in d.targets.values() {
             let format = if t.format == Texel::Rgba16f { self.state_format } else { Format::Rgba8Unorm };
-            let side = |v: f32| (v * t.scale * scale * self.density - 1e-3).ceil().clamp(1.0, max) as u32;
-            let Some(src) = self.borrow((side(rect.w), side(rect.h)), format).map(Src::Pool) else {
+            let (w, h) = self.across((rect.w, rect.h), t.scale * scale);
+            let Some(src) = self.borrow((w.min(max as u32), h.min(max as u32)), format).map(Src::Pool) else {
                 (made..self.made.len()).for_each(|k| self.release(self.made[k]));
                 self.made.truncate(made);
                 return false;

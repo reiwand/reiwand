@@ -52,9 +52,7 @@ impl Painter<'_, '_, '_> {
         fx: Fx,
     ) -> Option<(Src, u32)> {
         let snap = self.snap.0.filter(|(fit, _)| self.snap.1 && *fit == rect && scale == 1.0);
-        let scale = scale * self.density;
-        let side = |v: f32| ((v * scale - 1e-3).ceil().max(1.0)) as u32;
-        let size = snap.map_or((side(rect.w), side(rect.h)), |(_, r)| r.size());
+        let size = snap.map_or(self.across((rect.w, rect.h), scale), |(_, r)| r.size());
         let out = out.or_else(|| self.acquire(size))?;
         let mut fx = self.placed(rect, self.size_of(first), fx);
         if let Some((f, r)) = snap {

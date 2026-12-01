@@ -44,7 +44,8 @@ every layer with effects. With `picture`, a picture the screen shrinks (more tha
 pixel, after the factor of the level) runs every pass of its effects on its own texels except the
 last pass of its last effect, which runs once per pixel of the screen (its mask mix too) and reads
 its input with one bilinear sample; that pass covers the whole pixels whose centres fall on the
-picture, also at a ratio that is not exact (3841 texels on 1920 pixels), and is drawn 1:1; a picture the screen enlarges runs its passes at the density of
+picture, also at a ratio that is not exact (3841 texels on 1920 pixels) or that differs between its width
+and its height, and is drawn 1:1; a picture the screen enlarges runs its passes at the density of
 its own texels too, a turned or stretched image and a mesh included (not one and a half times), and
 every target of `picture` keeps at least 4 texels on each side. A mesh whose effects run `over` its
 `sheet` runs them on a sheet the size of its picture; with `picture` the level lowers that sheet as

@@ -63,6 +63,7 @@ pub(crate) struct Painter<'a, 'p, 'f> {
     pub(crate) wide: std::cell::Cell<Option<Rect>>,
     pub(crate) aired: usize,
     pub(crate) density: f32,
+    pub(crate) tall: f32,
     pub(crate) close: (Option<f32>, bool),
     pub(crate) snap: (Option<(Rect, Rect)>, bool),
     pub(crate) virt: Option<super::straight::Virtual>,
