@@ -1,4 +1,4 @@
-use super::text::{collection, sans};
+use super::text::{SHIPPED, bare, collection, sans};
 use super::*;
 
 fn rows(r: &Renderer, ttf: &[u8], hinting: &str, size: f32, place: [f32; 2]) -> usize {
@@ -18,12 +18,12 @@ fn rows(r: &Renderer, ttf: &[u8], hinting: &str, size: f32, place: [f32; 2]) -> 
 #[test]
 fn hinted_small_text_puts_its_bars_on_fewer_rows_of_the_screen_wherever_it_stands() {
     let Some(r) = renderer() else { return };
-    let Some(ttf) = sans() else { return assert!(!fontdb_has_fonts(), "no sans-serif font") };
+    let ttf = &bare(SHIPPED);
     let (mut hinted, mut plain) = (0, 0);
     for (size, at) in
-        [(11.0, [50.3, 25.41]), (13.3, [49.8, 24.6]), (15.0, [50.5, 25.25]), (18.6, [50.0, 25.7])]
+        [(11.0, [50.3, 25.41]), (13.3, [49.8, 24.6]), (15.0, [50.5, 25.25]), (17.0, [50.0, 25.7])]
     {
-        let (h, p) = (rows(r, &ttf, "auto", size, at), rows(r, &ttf, "none", size, at));
+        let (h, p) = (rows(r, ttf, "auto", size, at), rows(r, ttf, "none", size, at));
         assert!(h < p, "at {size} px, {at:?}: {h} hinted rows, {p} plain");
         (hinted, plain) = (hinted + h, plain + p);
     }

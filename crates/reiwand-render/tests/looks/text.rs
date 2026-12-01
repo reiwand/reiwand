@@ -127,3 +127,20 @@ fn texts_lay_out_like_their_reference_image() {
     shot.view = r.scene_view(&shot.runtime.scene, &assets, shot.runtime.props()).unwrap();
     looks_like("text", &shot.pixels(r));
 }
+
+pub(super) const SHIPPED: &[u8] = include_bytes!("../../../../apps/reiwand-app/look/fonts/Onest.ttf");
+
+pub(super) fn bare(ttf: &[u8]) -> Vec<u8> {
+    let count = usize::from(u16::from_be_bytes([ttf[4], ttf[5]]));
+    let record = |t: usize| &ttf[12 + t * 16..28 + t * 16];
+    let kept: Vec<_> =
+        (0..count).filter(|&t| ![&b"fpgm"[..], b"prep", b"cvt "].contains(&&record(t)[..4])).collect();
+    let gone = 16 * (count - kept.len()) as u32;
+    let mut out = [&ttf[..4], &(kept.len() as u16).to_be_bytes(), &ttf[6..12]].concat();
+    for t in kept {
+        let at = u32::from_be_bytes(record(t)[8..12].try_into().unwrap()) - gone;
+        out.extend([&record(t)[..8], &at.to_be_bytes(), &record(t)[12..]].concat());
+    }
+    out.extend(&ttf[12 + count * 16..]);
+    out
+}

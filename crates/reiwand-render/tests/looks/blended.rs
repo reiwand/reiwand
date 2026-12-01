@@ -1,4 +1,4 @@
-use super::text::{collection, sans};
+use super::text::{SHIPPED, collection};
 use super::*;
 
 fn shown(r: &Renderer, ttf: &[u8], background: &str, input: Option<&str>) -> Vec<u8> {
@@ -23,10 +23,10 @@ fn shown(r: &Renderer, ttf: &[u8], background: &str, input: Option<&str>) -> Vec
 #[test]
 fn blended_text_hands_its_effects_the_colour_mixed_over_what_is_behind_and_its_coverage_squared() {
     let Some(r) = renderer() else { return };
-    let Some(ttf) = sans() else { return assert!(!fontdb_has_fonts(), "no sans-serif font") };
-    let plain = shown(r, &ttf, "#000000", None);
-    let blended = shown(r, &ttf, "#ff0000", Some("blended"));
-    let kept = shown(r, &ttf, "#ff0000", Some("premultiplied"));
+    let ttf = SHIPPED;
+    let plain = shown(r, ttf, "#000000", None);
+    let blended = shown(r, ttf, "#ff0000", Some("blended"));
+    let kept = shown(r, ttf, "#ff0000", Some("premultiplied"));
     let (mut partial, mut apart) = (0, 0);
     for y in 0..50 {
         for x in 0..100 {
