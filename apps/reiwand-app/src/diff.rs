@@ -155,7 +155,8 @@ mod tests {
         let mut grid = Grid { size: 256, ..Grid::default() };
         let all = ["Pond", "Kabe", "Cover", "Lights", "Orbits", "Dusk"];
         grid.apply(&Edit::Insert(0, all.iter().map(|uid| summary(uid)).collect()));
-        let gone: Vec<String> = ["Pond", "Kabe", "Cover", "Orbits"].iter().map(|uid| uid.to_string()).collect();
+        let gone: Vec<String> =
+            ["Pond", "Kabe", "Cover", "Orbits"].iter().map(|uid| uid.to_string()).collect();
         let edits = grid.patch(&gone, Vec::new()).unwrap();
         assert_eq!(edits, [Edit::Remove(0, 3), Edit::Remove(1, 2)]);
         edits.iter().for_each(|edit| grid.apply(edit));
