@@ -14,9 +14,18 @@ FocusScope {
     readonly property bool held: hover.hovered || activeFocus
     readonly property real room: Look.toastWidth - Look.e4 - 10 - Look.toastIcon - Look.closeHeight - 3 * Look.e3 - Look.e2
     readonly property bool stacked: action !== "" && metrics.advanceWidth > room - inline.implicitWidth - Look.e3
+    readonly property Item actionButton: stacked ? lower : inline
+    property bool hands: false
 
     signal acted
     signal closed
+    signal passed(bool forward)
+
+    function pass(event, forward) {
+        event.accepted = hands;
+        if (hands)
+            passed(forward);
+    }
 
     implicitWidth: Math.min(Look.toastWidth, line.implicitWidth + Look.e4 + 10)
     implicitHeight: line.implicitHeight + 2 * Look.e3
@@ -83,6 +92,8 @@ FocusScope {
                 visible: toast.action !== "" && !toast.stacked
                 flat: true
                 text: toast.action
+                Keys.onTabPressed: event => toast.pass(event, true)
+                Keys.onBacktabPressed: event => toast.pass(event, false)
                 onClicked: toast.acted()
             }
 
@@ -117,10 +128,14 @@ FocusScope {
         }
 
         QQC2.Button {
+            id: lower
+
             Layout.alignment: Qt.AlignRight
             visible: toast.action !== "" && toast.stacked
             flat: true
             text: toast.action
+            Keys.onTabPressed: event => toast.pass(event, true)
+            Keys.onBacktabPressed: event => toast.pass(event, false)
             onClicked: toast.acted()
         }
     }
