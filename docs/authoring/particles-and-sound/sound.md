@@ -88,6 +88,10 @@ There are three ways:
    and the `burst`s of particles with `on: "beat"`, `audio_gate`, and own shaders with
    `frame.bass`, `frame.beat` and the others.
 
+   A `rate` that follows the sound needs a `clamp` whose top is the most it should emit: without
+   one, the engine counts it at 100 000 particles a second when it decides how much of the screen
+   the particles can cover, and draws them smaller to keep that cost (`docs/specs/scene/particles.md`).
+
 ```json
     {
       "blend_space": "canvas", "id": "beat", "type": "shape",
