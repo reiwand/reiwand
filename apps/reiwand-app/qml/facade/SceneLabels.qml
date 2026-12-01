@@ -78,6 +78,15 @@ QtObject {
             "x": App.tr("Horizontal position"),
             "y": App.tr("Vertical position"),
             "z": App.tr("Depth"),
-            "zoom": App.tr("Zoom")
+            "zoom": App.tr("Zoom"),
+            "oscillate.number": App.tr("Random number of the sway"),
+            "force": App.tr("A number of this force"),
+            "particle": App.tr("The particle's own number"),
+            "oscillate.y": App.tr("Up and down"),
+            "quarter_turn": App.tr("A quarter turn ahead"),
+            "lead": App.tr("Seconds ahead for each unit of the number"),
+            "counted_from": App.tr("Sways from"),
+            "birth": App.tr("Its birth"),
+            "one_step_before_birth": App.tr("One step before its birth")
         })
 }

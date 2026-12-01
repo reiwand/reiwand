@@ -101,8 +101,10 @@ ColumnLayout {
                     onToggled: waves.patch(row.modelData, o => {
                         if (checked)
                             o.random = "shared";
-                        else
+                        else {
                             delete o.random;
+                            o.number = "force";
+                        }
                     })
                 }
             }
@@ -149,8 +151,8 @@ ColumnLayout {
                 objectName: "wavePhase"
                 Layout.fillWidth: true
                 editor: waves.tools.page.editor
-                from: -16
-                to: 16
+                from: -40
+                to: 40
                 Accessible.name: App.tr("Where in the swing it starts, in turns")
                 first.value: (row.live.phase ?? [0, 0])[0]
                 second.value: (row.live.phase ?? [0, 0])[1]
@@ -158,37 +160,10 @@ ColumnLayout {
                 second.onMoved: waves.patch(row.modelData, o => o.phase = row.pair(Math.min(first.value, second.value), second.value), true)
             }
 
-            SceneRepeater {
-                id: axes
-
-                rows: [App.tr("How much across"), App.tr("How much up and down")]
-
-                delegate: ColumnLayout {
-                    id: axis
-
-                    required property int index
-                    readonly property string modelData: axes.rows[index]
-
-                    Layout.fillWidth: true
-                    visible: row.moves
-
-                    QQC2.Label {
-                        text: axis.modelData + " · " + Math.round((row.live.mask ?? [1, 1])[axis.index] * 100) + " %"
-                    }
-
-                    SceneSlider {
-                        Layout.fillWidth: true
-                        from: 0
-                        to: 1
-                        value: (row.live.mask ?? [1, 1])[axis.index]
-                        Accessible.name: axis.modelData
-                        onMoved: waves.patch(row.modelData, o => {
-                            const mask = (o.mask ?? [1, 1]).slice();
-                            mask[axis.index] = Math.round(value * 100) / 100;
-                            o.mask = mask;
-                        }, true)
-                    }
-                }
+            SceneSwarmWaveSway {
+                Layout.fillWidth: true
+                waves: waves
+                row: row
             }
 
             SceneSwarmWavePlot {

@@ -23807,3 +23807,63 @@ msgstr ""
 #: apps/reiwand-app/qml/SceneModelCost.qml
 msgid "heavy even at the lowest level"
 msgstr "pesada incluso en el nivel más bajo"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml
+msgid "A number of this force"
+msgstr "Un número de esta fuerza"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml
+msgid "The particle's own number"
+msgstr "El número propio de la partícula"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml
+msgid "The particle's own number is the random number it was born with, as a table of births writes it, so two forces on one particle read the same number"
+msgstr "El número propio de la partícula es el número aleatorio con el que nació, tal como lo escribe una tabla de nacimientos, así que dos fuerzas sobre una misma partícula leen el mismo número"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml
+msgid "Up and down a quarter turn ahead"
+msgstr "Arriba y abajo, un cuarto de vuelta por delante"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml
+msgid "Up and down ahead by seconds of the number"
+msgstr "Arriba y abajo, adelantado en segundos del número"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Seconds ahead for each unit of the number"
+msgstr "Segundos de adelanto por cada unidad del número"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml
+msgid "Sways from its birth"
+msgstr "Oscila desde su nacimiento"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml
+msgid "Sways from one step before its birth"
+msgstr "Oscila desde un paso antes de su nacimiento"
+
+#: apps/reiwand-app/qml/SceneSwarmWaveSway.qml
+msgid "From one step before its birth, a particle is first drawn with one step of the sway already taken, as in programs that count the sway one step earlier"
+msgstr "Desde un paso antes de su nacimiento, la partícula se dibuja por primera vez con un paso de la oscilación ya dado, como en los programas que cuentan la oscilación un paso antes"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Random number of the sway"
+msgstr "Número aleatorio de la oscilación"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Up and down"
+msgstr "Arriba y abajo"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "A quarter turn ahead"
+msgstr "Un cuarto de vuelta por delante"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Sways from"
+msgstr "Oscila desde"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Its birth"
+msgstr "Su nacimiento"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "One step before its birth"
+msgstr "Un paso antes de su nacimiento"

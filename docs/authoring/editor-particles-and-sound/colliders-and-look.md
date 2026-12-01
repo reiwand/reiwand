@@ -58,13 +58,15 @@ On this page: walls, ropes and trails, the look, drawing order, child systems an
 4. Drag the two ends of each range apart so that each particle draws its own:
    - **How far it swings**: 0 to 1 for opacity and size, 0 to 200 px for position;
    - **Swings a second**: 0 to 5;
-   - **Where in the swing it starts, in turns**: −16 to 16.
-5. Check **One random number for speed, size and phase** if one draw should set all three, so that a particle that swings faster also swings further.
+   - **Where in the swing it starts, in turns**: −40 to 40.
+5. Check **One random number for speed, size and phase** if one draw should set all three, so that a particle that swings faster also swings further. Then choose which number: **A number of this force** or **The particle's own number** (the random number it was born with, as a table of births writes it).
 6. For a position swing, **How much across** and **How much up and down** say how much of it goes each way (0 to 100 %).
+7. For a position swing, choose how up and down follows across: **Up and down a quarter turn ahead**, or **Up and down ahead by seconds of the number**, and set **Seconds ahead for each unit of the number** (−10 to 10).
+8. For a position swing, choose **Sways from its birth** or **Sways from one step before its birth**.
 
 Under each pulse, a plot shows **The first N seconds** of three particles: the lowest, middle and highest values of its ranges. For a position swing it plots the shape only.
 
-**In the terminal.** The `particles` action, key `force`, with `{"oscillate": {...}}` (`what`, `from`, `scale`, `freq`, `phase`, `mask`, `random`). Also `reiwand-ctl scene act DIR particles`, which returns the pulses as `waves`. See [actions](../actions.md).
+**In the terminal.** The `particles` action, key `force`, with `{"oscillate": {...}}` (`what`, `from`, `scale`, `freq`, `phase`, `mask`, `random`, `number`, `y`, `counted_from`). Also `reiwand-ctl scene act DIR particles`, which returns the pulses as `waves`. See [actions](../actions.md).
 
 ## How to choose the drawing order and what layers may change
 
