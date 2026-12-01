@@ -42,9 +42,14 @@ QtObject {
         page.editor.playlist = mixed;
         view.forceActiveFocus(Qt.TabFocusReason);
         view.enter();
-        const lit = Array.from(view.rows.children).find(row => row.activeFocus && row.visible);
+        const shown = [];
+        const walk = item => item.visible && (item.kind !== undefined ? shown.push(item) : Array.from(item.children).forEach(walk));
+        walk(view.rows);
+        const top = shown.map(row => row.mapToItem(view.rows, 0, 0).y).reduce((a, b) => Math.min(a, b), Infinity);
+        const lit = shown.find(row => row.activeFocus);
+        const high = lit !== undefined && lit.mapToItem(view.rows, 0, 0).y === top;
         page.editor.playlist = kept;
-        must(lit !== undefined, "opening More lights no row that is shown");
+        must(high, "opening More does not light its first shown row: " + (lit ? lit.text : "none"));
         const removal = Array.from(view.rows.children).find(row => row.text === App.tr("Remove the list"));
         must(removal.kind !== "page" && (removal.words[0] ?? {}).tone === "coral", "Remove the list looks like a way to another page instead of coral words");
     }
