@@ -21,7 +21,14 @@ fn followers(ev: Event, e: u32, immediate: u32) -> u32 {
     let rate = sim.rates[e / 4u][e % 4u];
     let dt = sim.clock.x;
     var steady: u32;
-    if ((sim.exact.x >> e) & 1u) != 0u {
+    let each = bitcast<f32>(sim.exact.y);
+    if ((sim.exact.x >> e) & 1u) != 0u && each > 0.0 {
+        let first = ev.age - dt < dt * 0.5;
+        let before = max(ev.age - dt, 0.0);
+        let lo = select(before + each, 0.0, first);
+        let owed = floor(rate * (ev.age + each) + 0.001) - floor(rate * lo + 0.001);
+        steady = min(u32(max(owed, 0.0)), select(u32(ceil(rate * dt + 0.001)), MAX_HATCH, first));
+    } else if ((sim.exact.x >> e) & 1u) != 0u {
         let before = max(ev.age - dt, 0.0);
         let owed = floor(rate * ev.age + 0.001) - floor(rate * before + 0.001);
         steady = min(u32(max(owed, 0.0)), u32(ceil(rate * dt + 0.001)));
@@ -29,6 +36,16 @@ fn followers(ev: Event, e: u32, immediate: u32) -> u32 {
         steady = u32(rate * dt + rand(ev.id ^ pcg(sim.ids.z), KEY + 32u + e));
     }
     return steady + select(0u, immediate, ev.age - dt < dt * 0.5);
+}
+
+fn first_steady(ev: Event, e: u32) -> u32 {
+    let each = bitcast<f32>(sim.exact.y);
+    let rate = sim.rates[e / 4u][e % 4u];
+    let dt = sim.clock.x;
+    if each <= 0.0 || ((sim.exact.x >> e) & 1u) == 0u || ev.age - dt >= dt * 0.5 {
+        return 0u;
+    }
+    return min(u32(max(floor(rate * (ev.age + each) + 0.001), 0.0)), MAX_HATCH);
 }
 
 fn hatch(ev: Event) {
@@ -42,6 +59,10 @@ fn hatch(ev: Event) {
         if sim.mode.x == 3u {
             count = followers(ev, e, count);
         }
+        var steady = 0u;
+        if sim.mode.x == 3u {
+            steady = first_steady(ev, e);
+        }
         for (var b = 0u; b < min(count, MAX_HATCH); b++) {
             if atomicLoad(&state.head[0]) <= i32(sim.counts.x - sim.ids.w) {
                 return;
@@ -50,8 +71,20 @@ fn hatch(ev: Event) {
                 return;
             }
             let id = pcg(ev.id ^ pcg(j ^ pcg(sim.ids.z)));
-            take(spawn(e, id, ev, true, j));
+            var p = spawn(e, id, ev, true, j);
+            if b < steady {
+                let rate = sim.rates[e / 4u][e % 4u];
+                let advance = max(ev.age + bitcast<f32>(sim.exact.y) - f32(b + 1u) / max(rate, 1e-6), 0.0);
+                if advance > 0.0 {
+                    p.age = advance;
+                    p.pos += p.vel * advance;
+                    p.depth.x += p.depth.y * advance;
+                }
+            }
             j++;
+            if p.age < p.life {
+                take(p);
+            }
         }
     }
 }

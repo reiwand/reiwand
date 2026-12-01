@@ -71,7 +71,7 @@ pub use birth::{fractal, particle_salt, remapped, swirl, turbulent_ray};
 pub use births::{BIRTH_WIDTH, BirthSource, Births, BirthsEnd, Drawer, MAX_BIRTHS, MAX_SCENE_BIRTHS};
 pub use budget::{CPU_BOIDS, MAX_BOIDS, MAX_LONG, MAX_ROPE, cells};
 pub use census::{Census, mark, seen};
-pub use children::{Child, Inheritable, MAX_CHILDREN, Moment};
+pub use children::{Child, Inheritable, MAX_CHILDREN, MAX_EACH_BIRTHS, MAX_PREWARM_EACH, Moment};
 pub use cloud::{Cloud, Particle};
 pub use collide::{Collider, Surface};
 pub use control::{ControlPoint, Handle, MAX_CONTROL, Periodic, Perspective, Placement};

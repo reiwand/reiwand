@@ -838,6 +838,7 @@
           ],
           "on": "follow",
           "points_from": false,
+          "prewarm_each": 0.0,
           "probability": 1.0,
           "scale": 1.0,
           "system": "smoke"
@@ -962,6 +963,7 @@
           ],
           "on": "death",
           "points_from": true,
+          "prewarm_each": 0.0,
           "probability": 0.5,
           "scale": 0.5,
           "system": "embers"
@@ -1764,7 +1766,7 @@
       "type": "mesh"
     }
   },
-  "schema": "reiwand.scene/3",
+  "schema": "reiwand.scene/4",
   "scripts": [
     {
       "events": [

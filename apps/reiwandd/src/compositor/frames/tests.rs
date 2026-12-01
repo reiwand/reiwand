@@ -129,7 +129,7 @@ fn a_scene_frame_that_changed_nothing_is_not_composed_again() {
         Err(e) => return assert!(std::env::var_os("REIWAND_REQUIRE_GPU").is_none(), "GPU required: {e}"),
     };
     let (power, now) = (Power::new(Tier::T3, false, 60), Instant::now());
-    let text = r##"{ "schema": "reiwand.scene/3", "canvas": { "size": [32, 18] },
+    let text = r##"{ "schema": "reiwand.scene/4", "canvas": { "size": [32, 18] },
       "timelines": [{ "id": "t", "duration": 4, "loop": "repeat" }],
       "layers": [{ "blend_space": "canvas", "id": "card", "type": "solid", "color": "#4060ff", "size": [16, 9],
         "transform": { "rotation": { "timeline": "t", "keys": [[0, 0], [4, 360]] } } }] }"##;

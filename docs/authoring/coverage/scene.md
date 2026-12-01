@@ -92,6 +92,7 @@
 | `Child.angle` | [advanced-particles](../examples/advanced-particles) |
 | `Child.inherit` | [advanced-particles](../examples/advanced-particles) |
 | `Child.offset` | [advanced-particles](../examples/advanced-particles) |
+| `Child.prewarm_each` | [advanced-particles](../examples/advanced-particles) |
 | `Clock.max_fps` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Clock.max_fps:integer` | [advanced-particles](../examples/advanced-particles) |
 | `Clock.max_fps:string` | [clock](../examples/clock) |
@@ -205,6 +206,7 @@
 | `Media=title` | [values-extras](../examples/values-extras) |
 | `MeshPart.order` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Moment=death` | [advanced-particles](../examples/advanced-particles) |
+| `Moment=follow` | [advanced-particles](../examples/advanced-particles) |
 | `Operator.ramp` | [particles](../examples/particles) |
 | `Operator.window` | [advanced-particles](../examples/advanced-particles) |
 | `Operator:attractor` | [advanced-particles](../examples/advanced-particles) |

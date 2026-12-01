@@ -116,7 +116,16 @@ The newer fields behave as follows.
   drawn from the seeds, the same average with the frames of each birth drawn. The immediate bursts
   of the emitter of a `follow` child (the ones without `at`, `every` or `on`) fire once, in the first
   step of the particle it follows, as those of a `spawn` child do (a `follow` child with no bursts
-  starts none there); the other bursts do not act on children. Shapes of children are placed around the particle, moved by `offset` and turned
+  starts none there); the other bursts do not act on children. `prewarm_each` (seconds; it is a field of the
+  entry of `children` that makes the system a child, so a system that is not a child has none and a scene that
+  gives it one is refused; it is always written, `0` is a value written and not a default, and means the case above; 0 to 10; only on `follow` children whose emitters all have a plain-number `rate` and no
+  `audio_gate`, and at most 100 particles for each particle of the parent, `rate·prewarm_each` summed over the
+  emitters: otherwise the scene is invalid, and `pack check` says so) counts the births of a `follow` child on
+  `age + prewarm_each` instead of `age`, as if its emitter had run `prewarm_each` seconds before the particle
+  it follows was born. In the first step of that particle the births owed (`floor(rate·(age + prewarm_each))`,
+  at most 1000 an emitter) are all made at once: the `b`-th (from 1) is already `age + prewarm_each − b/rate`
+  seconds old (the ones whose `life` is already over are not born), moved along its velocity for that age; from
+  the next step on the births are the ones of the formula above on the shifted age. Shapes of children are placed around the particle, moved by `offset` and turned
   by `angle`; `scale` also scales their sizes. `probability` is drawn once per particle and `max`
   limits the children born in a step; at most 1024 births and 1024 deaths of a system start children
   in a step. `points_from` takes the control points of the parent. A child that is born from its

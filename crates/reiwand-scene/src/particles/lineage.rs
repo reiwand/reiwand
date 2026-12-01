@@ -1,4 +1,7 @@
-use super::{EmitShape, MAX_CHILDREN, MAX_CONTROL, Moment, Placement, System};
+use super::{
+    EmitShape, MAX_CHILDREN, MAX_CONTROL, MAX_EACH_BIRTHS, MAX_EMITTERS2, MAX_PREWARM_EACH, Moment,
+    Placement, System,
+};
 use crate::validate::{Check, Issue};
 use crate::{MAX_PARTICLES, Scene};
 
@@ -39,6 +42,28 @@ impl Check<'_> {
             }
             if child.iter().any(|e| e.table().is_some()) {
                 self.issues.push(Issue::BornChild(format!("{q}/system")));
+            }
+            self.range(&format!("{q}/prewarm_each"), c.prewarm_each, 0.0, MAX_PREWARM_EACH);
+            if c.prewarm_each > 0.0 {
+                let steady =
+                    |e: &super::Emitter| matches!(e.rate, crate::value::Value::Fixed(_)) && !e.audio_gate;
+                let made: f32 = child
+                    .iter()
+                    .take(MAX_EMITTERS2)
+                    .filter(|e| steady(e))
+                    .map(|e| {
+                        if let crate::value::Value::Fixed(r) = e.rate {
+                            r.max(0.0) * c.prewarm_each
+                        } else {
+                            0.0
+                        }
+                    })
+                    .sum();
+                if c.on != Moment::Follow || !child.iter().all(steady) {
+                    self.issues.push(Issue::Type(format!("{q}/prewarm_each")));
+                } else {
+                    self.count(&format!("{q}/prewarm_each"), made.ceil() as usize, MAX_EACH_BIRTHS);
+                }
             }
             let repeated = c.inherit.iter().enumerate().any(|(i, f)| c.inherit[..i].contains(f));
             if repeated || (c.follow_inherit && c.on != Moment::Follow) {

@@ -134,9 +134,25 @@
           ],
           "on": "death",
           "points_from": false,
+          "prewarm_each": 0.0,
           "probability": 1.0,
           "scale": 1.0,
           "system": "stars"
+        },
+        {
+          "angle": 0,
+          "follow_inherit": false,
+          "inherit": [],
+          "offset": [
+            0,
+            0
+          ],
+          "on": "follow",
+          "points_from": false,
+          "prewarm_each": 0.5,
+          "probability": 1.0,
+          "scale": 1.0,
+          "system": "trail"
         }
       ],
       "collide": [],
@@ -686,10 +702,155 @@
       },
       "seed": 0,
       "space": "world"
+    },
+    "trail": {
+      "capacity": 400,
+      "children": [],
+      "collide": [],
+      "emitters": [
+        {
+          "audio_gate": false,
+          "births": "engine",
+          "bursts": [],
+          "delay": 0,
+          "duration": null,
+          "inherit": 0,
+          "rate": 20,
+          "shape": {
+            "point": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "forces": [
+        {
+          "gravity": [
+            0,
+            160
+          ],
+          "window": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "drag": 0.8,
+          "window": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "init": {
+        "angle": [
+          0,
+          360,
+          1
+        ],
+        "color": [
+          "#ffffff",
+          "#9ad1ff",
+          1
+        ],
+        "frame": [
+          0.0,
+          0.0,
+          1
+        ],
+        "gradient": [],
+        "life": [
+          0.5,
+          0.8,
+          1
+        ],
+        "remap": [],
+        "rotation": [
+          0.0,
+          0.0,
+          1
+        ],
+        "size": [
+          5,
+          9,
+          1
+        ],
+        "speed": [
+          80,
+          320,
+          1
+        ],
+        "spin": [
+          0.0,
+          0.0,
+          1
+        ],
+        "tilt": {
+          "angle": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "spin": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "lock": [],
+      "points": [],
+      "prewarm": 0.0,
+      "render": {
+        "angle": null,
+        "aspect": 1,
+        "blend": "layer",
+        "color_over_life": [
+          [
+            0,
+            "#ffffff"
+          ],
+          [
+            1,
+            "#ffffff00"
+          ]
+        ],
+        "cycles": null,
+        "fps": 12.0,
+        "lit": false,
+        "mix": false,
+        "size_over_life": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "seed": 0,
+      "space": "local"
     }
   },
   "pools": {},
-  "schema": "reiwand.scene/3",
+  "schema": "reiwand.scene/4",
   "scripts": [],
   "templates": {},
   "timelines": []

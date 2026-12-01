@@ -6,7 +6,7 @@ the origin of the system unless `points` changes it. A point that follows the po
 the center when the pointer leaves.
 
 `children` makes other systems be born from these particles: each child is `{ "system", "on",
-"probability", "max", "offset", "angle", "scale", "points_from", "inherit", "follow_inherit" }`.
+"probability", "max", "offset", "angle", "scale", "points_from", "inherit", "follow_inherit", "prewarm_each" }`.
 `on` is `static` (born around the origin of the parent), `spawn` or `death` (a burst where each
 particle of the parent is born or dies) or `follow` (born at their own rate on each live particle
 and go with it: with a `rate` that is a plain number the first one is born 1/`rate` seconds after the
@@ -14,6 +14,16 @@ particle and the rest at that pace, on the same frames with any seed; a `rate` t
 or the sound is drawn step by step as before; a burst of the child's emitter fires when the particle
 is born). `inherit` copies `color`, `size`, `alpha` or `velocity`. They can nest two levels
 and never loop back to themselves.
+
+`prewarm_each` is a number of seconds, always written (`0.0` leaves the child as it was): on a `follow`
+child it makes each particle of the parent be born with the trail its child would have grown in that many
+seconds. The child emitter must have a plain-number `rate` and no `audio_gate`; at most 10 seconds,
+and at most 100 particles (`rate` times `prewarm_each`, summed over the child's emitters) for each particle of
+the parent. The particles of the trail are born together in the step the parent particle is born, each one
+already as old as its birth moment makes it and moved along its own velocity for that age (forces and
+colliders of the child act from then on; a particle whose `life` has already passed is not born), and the next
+one is born when the count of `rate·(age + prewarm_each)` completes the next whole particle. Other kinds
+(`static`, `spawn`, `death`) must write `0.0`. `pack check` and every scene reader refuse a value that breaks this.
 
 With `perspective`, each particle keeps a depth `z` and is drawn smaller the farther away it is.
 `init.depth` and `init.depth_speed` set it.
@@ -57,7 +67,12 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       "children": [
         {
           "system": "stars", "on": "death", "inherit": ["color"], "angle": 0,
-          "follow_inherit": false, "offset": [0, 0], "points_from": false, "probability": 1.0,
+          "follow_inherit": false, "offset": [0, 0], "points_from": false, "prewarm_each": 0.0, "probability": 1.0,
+          "scale": 1.0
+        },
+        {
+          "system": "trail", "on": "follow", "inherit": [], "angle": 0,
+          "follow_inherit": false, "offset": [0, 0], "points_from": false, "prewarm_each": 0.5, "probability": 1.0,
           "scale": 1.0
         }
       ],
@@ -145,6 +160,151 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
         "angle": null, "aspect": 1, "blend": "layer", "cycles": null, "fps": 12.0, "lit": false, "mix": false
       },
       "children": [], "collide": [], "lock": [], "points": [], "prewarm": 0.0, "seed": 0,
+      "space": "local"
+    },
+    "trail": {
+      "capacity": 400,
+      "children": [],
+      "collide": [],
+      "emitters": [
+        {
+          "audio_gate": false,
+          "births": "engine",
+          "bursts": [],
+          "delay": 0,
+          "duration": null,
+          "inherit": 0,
+          "rate": 20,
+          "shape": {
+            "point": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "forces": [
+        {
+          "gravity": [
+            0,
+            160
+          ],
+          "window": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "drag": 0.8,
+          "window": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "init": {
+        "angle": [
+          0,
+          360,
+          1
+        ],
+        "color": [
+          "#ffffff",
+          "#9ad1ff",
+          1
+        ],
+        "frame": [
+          0.0,
+          0.0,
+          1
+        ],
+        "gradient": [],
+        "life": [
+          0.5,
+          0.8,
+          1
+        ],
+        "remap": [],
+        "rotation": [
+          0.0,
+          0.0,
+          1
+        ],
+        "size": [
+          5,
+          9,
+          1
+        ],
+        "speed": [
+          80,
+          320,
+          1
+        ],
+        "spin": [
+          0.0,
+          0.0,
+          1
+        ],
+        "tilt": {
+          "angle": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "spin": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "lock": [],
+      "points": [],
+      "prewarm": 0.0,
+      "render": {
+        "angle": null,
+        "aspect": 1,
+        "blend": "layer",
+        "color_over_life": [
+          [
+            0,
+            "#ffffff"
+          ],
+          [
+            1,
+            "#ffffff00"
+          ]
+        ],
+        "cycles": null,
+        "fps": 12.0,
+        "lit": false,
+        "mix": false,
+        "size_over_life": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "seed": 0,
       "space": "local"
     }
   }

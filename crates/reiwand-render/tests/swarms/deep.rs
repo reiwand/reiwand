@@ -60,3 +60,24 @@ fn boids_born_at_one_point_agree_on_both_paths_and_spread() {
         );
     }
 }
+
+#[test]
+fn a_follow_child_advanced_at_birth_agrees_on_both_paths() {
+    let Some(r) = renderer() else { return };
+    let point = json!({ "point": [20, 40] });
+    let mut parent =
+        system(point.clone(), json!({ "life": [20, 20], "angle": [0, 0] }), json!({ "capacity": 8 }));
+    parent["emitters"][0] = json!({ "shape": point, "bursts": [{ "count": 2 }] });
+    parent["children"] = json!([{ "system": "kid", "on": "follow", "prewarm_each": 2.6 }]);
+    let mut kid = system(
+        json!({ "point": [0, 0] }),
+        json!({ "life": [20, 20], "speed": [10, 10], "angle": [0, 0] }),
+        json!({ "capacity": 64 }),
+    );
+    kid["emitters"][0]["rate"] = json!(1.5);
+    let systems = json!({ "s": parent, "kid": kid });
+    let Some(found) = both(r, &systems, &layers(), 3) else { return };
+    agree("children advanced at birth", &found, 0.05);
+    let [cpu, _] = &found;
+    assert!(cpu.iter().any(|p| p.age > 1.0), "the advanced children are born already old");
+}

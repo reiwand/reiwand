@@ -61,14 +61,24 @@ fn hatch(c: &mut Cloud, s: &Sim, ev: &Event, points: &[[f32; 2]]) {
             3 => followers(s, e, ev, seed),
             _ => s.births[e] - if e == 0 { 0 } else { s.births[e - 1] },
         };
-        for _ in 0..n.min(MAX_HATCH) {
+        let steady = if s.mode[0] == 3 { first_steady(s, e, ev) } else { 0 };
+        for b in 0..n.min(MAX_HATCH) {
             if c.hatched >= s.mode[2] || c.full(s) {
                 return;
             }
             c.hatched += 1;
             let id = pcg(ev.id ^ pcg(j ^ pcg(s.ids[2])));
-            c.place(s, spawn(s, e, id, points, Some(ev), j));
+            let mut p = spawn(s, e, id, points, Some(ev), j);
+            let advance = if s.mode[0] == 3 { aged(s, e, ev, b, steady) } else { 0.0 };
+            if advance > 0.0 {
+                p.age = advance;
+                p.pos = [p.pos[0] + p.vel[0] * advance, p.pos[1] + p.vel[1] * advance];
+                p.depth[0] += p.depth[1] * advance;
+            }
             j += 1;
+            if p.age < p.life {
+                c.place(s, p);
+            }
         }
     }
 }
@@ -78,7 +88,14 @@ const SLACK: f32 = 1e-3;
 fn followers(s: &Sim, e: usize, ev: &Event, seed: u32) -> u32 {
     let (rate, dt) = (s.rates[e], s.clock[0]);
     let before = (ev.age - dt).max(0.0);
-    let steady = if s.exact[0] >> e & 1 == 1 {
+    let each = f32::from_bits(s.exact[1]);
+    let steady = if s.exact[0] >> e & 1 == 1 && each > 0.0 {
+        let first = ev.age - dt < dt * 0.5;
+        let from = if first { 0.0 } else { before + each };
+        let owed = (rate * (ev.age + each) + SLACK).floor() - (rate * from + SLACK).floor();
+        let most = if first { MAX_HATCH } else { (rate * dt + SLACK).ceil() as u32 };
+        (owed.max(0.0) as u32).min(most)
+    } else if s.exact[0] >> e & 1 == 1 {
         let owed = (rate * ev.age + SLACK).floor() - (rate * before + SLACK).floor();
         (owed.max(0.0) as u32).min((rate * dt + SLACK).ceil() as u32)
     } else {
@@ -86,4 +103,22 @@ fn followers(s: &Sim, e: usize, ev: &Event, seed: u32) -> u32 {
     };
     let first = if e == 0 { 0 } else { s.births[e - 1] };
     steady + if ev.age - dt < dt * 0.5 { s.births[e] - first } else { 0 }
+}
+
+/// How many births of emitter `e` are the steady ones the advance of a `follow` child gives in the first step.
+fn first_steady(s: &Sim, e: usize, ev: &Event) -> u32 {
+    let (rate, dt, each) = (s.rates[e], s.clock[0], f32::from_bits(s.exact[1]));
+    if each <= 0.0 || s.exact[0] >> e & 1 == 0 || ev.age - dt >= dt * 0.5 {
+        return 0;
+    }
+    (((rate * (ev.age + each) + SLACK).floor()).max(0.0) as u32).min(MAX_HATCH)
+}
+
+/// Age of the `b`-th steady child of the first step: the seconds since its birth inside the advance.
+fn aged(s: &Sim, e: usize, ev: &Event, b: u32, steady: u32) -> f32 {
+    if b >= steady {
+        return 0.0;
+    }
+    let (rate, each) = (s.rates[e], f32::from_bits(s.exact[1]));
+    (ev.age + each - (b + 1) as f32 / rate.max(1e-6)).max(0.0)
 }

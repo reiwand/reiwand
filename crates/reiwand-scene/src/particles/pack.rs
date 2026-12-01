@@ -83,6 +83,7 @@ impl Sim {
                 + bit(Inheritable::Alpha, 4)
                 + bit(Inheritable::Velocity, 8);
             let follow = f32::from(u8::from(c.follow_inherit));
+            b.exact[1] = c.prewarm_each.to_bits();
             b.hatch[0] = [c.probability, part.link as f32, inherit as f32, follow];
             let stay = f32::from(u8::from(s.space == super::Placement::World));
             let flat = host.and_then(|h| h.perspective).filter(|_| s.perspective.is_none());

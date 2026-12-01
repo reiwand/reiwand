@@ -237,7 +237,6 @@ MeshDepth.scale
 MeshDepth.sort
 MeshPart.clip_to
 MeshPart.visible
-Moment=follow
 Moment=spawn
 Moment=static
 OffsetNoise.distance

@@ -393,7 +393,7 @@ Adds, replaces or removes a child: another system that is born with each particl
 | Argument | Type | What it means |
 |---|---|---|
 | `system` | text | (required) Id of the parent system. |
-| `child` | any JSON value | The child: `{"system": "id", "on": "static" or "spawn" or "death" or "follow", "probability": 0 to 1, "max": n, "offset": [x,y], "angle": degrees, "scale": 0 to 100, "points_from": true}`. Only `system` and `on` are required. |
+| `child` | any JSON value | The child: `{"system": "id", "on": "static" or "spawn" or "death" or "follow", "probability": 0 to 1, "max": n, "offset": [x,y], "angle": degrees, "scale": 0 to 100, "points_from": true, "prewarm_each": seconds}`. Only `system` and `on` are required (`prewarm_each` is for `follow` children, see `particles-and-sound/control-points.md`). |
 | `index` | integer | Child that is replaced or removed. |
 | `remove` | yes/no | With `index`, removes it. Default `false`. |
 

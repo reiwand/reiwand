@@ -24,7 +24,7 @@ for uid in sys.argv[2:]:
     (copy,) = con.execute("SELECT path FROM items WHERE uid = ?", (uid,)).fetchone()
     with zipfile.ZipFile(copy) as z:
         files = {n: z.read(n) for n in z.namelist()}
-    files["scene.json"] = files["scene.json"].replace(b"reiwand.scene/3", b"reiwand.scene/2", 1)
+    files["scene.json"] = files["scene.json"].replace(b"reiwand.scene/4", b"reiwand.scene/3", 1)
     os.chmod(copy, 0o644)
     with zipfile.ZipFile(copy, "w") as z:
         for name, data in files.items():
@@ -32,7 +32,7 @@ for uid in sys.argv[2:]:
     con.execute("UPDATE items SET pkg_id = NULL, pkg_version = NULL, pkg_type = NULL, pkg_read = NULL WHERE uid = ?", (uid,))
 con.commit()' "$XDG_DATA_HOME/reiwand/library.db" "$dusk" "$dawn"
 start_daemon "$WORK/reiwandd.log"
-unread() { [ "$(reply "(r['item']['package'] or {}).get('version'), 'reiwand.scene/2' in (r['item']['error'] or '')" Library1 GetItem s "$dusk")" = "('1.22.0', True)" ]; }
+unread() { [ "$(reply "(r['item']['package'] or {}).get('version'), 'reiwand.scene/3' in (r['item']['error'] or '')" Library1 GetItem s "$dusk")" = "('1.22.0', True)" ]; }
 wait_for 30 unread || fail "a scene no longer read lost its package: $(ctl lib show "$dusk" --json | head -c 600)"
 [ "$(reply "r['total']" Library1 Search suu "unread:yes local:yes" 0 0)" = 2 ] || fail "unread:yes does not find the scenes no longer read"
 ctl pkg import "$WORK/out/olddusk-1.23.0.wpak" --wait >/dev/null || fail "importing the new version of the scene"

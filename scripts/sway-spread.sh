@@ -3,7 +3,7 @@ set -euo pipefail
 declare WORK BIN
 mkdir -p "$WORK/spread"
 cat >"$WORK/spread/scene.json" <<'SCENE'
-{"schema": "reiwand.scene/3", "canvas": {"size": [128, 36], "background": "#000000"},
+{"schema": "reiwand.scene/4", "canvas": {"size": [128, 36], "background": "#000000"},
  "layers": [{ "blend_space": "canvas", "id": "west", "type": "solid", "color": "#ff0000", "size": [64, 36], "transform": {"position": [32, 18]}},
   { "blend_space": "canvas", "id": "east", "type": "solid", "color": "#0000ff", "size": [64, 36], "transform": {"position": [96, 18]}}]}
 SCENE

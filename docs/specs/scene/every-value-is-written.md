@@ -18,16 +18,16 @@ completed silently and the engine keeps no hidden value for a field of the forma
 - The file classes of every field (block or value) are `crates/reiwand-scene/src/classes.tsv`, and the prefilled
   value of each, `crates/reiwand-scene/src/prefill.json`. The whole examples are the ones in
   `docs/authoring/examples`; the snippets of this page show the fields that matter for each point and are fragments.
-- `schema` is `reiwand.scene/3`. A scene of an older schema (`reiwand.scene/2`) is refused with «is no longer
-  read: this version reads only reiwand.scene/3, so the scene has to be made again in that format»; any other
+- `schema` is `reiwand.scene/4`. A scene of an older schema (`reiwand.scene/3`) is refused with «is no longer
+  read: this version reads only reiwand.scene/4, so the scene has to be made again in that format»; any other
   schema is refused (`unsupported schema`). No program reads or converts an older one: the author writes the new
-  fields (`3` adds `render.blend`, see `particles.md`, and `births` on every emitter, `"engine"` for the births the engine draws) and builds and signs the package again.
+  fields (`3` adds `render.blend`, see `particles.md`, and `births` on every emitter, `"engine"` for the births the engine draws; `4` adds `prewarm_each` on every child of a particle system, `0.0` for none) and builds and signs the package again.
 
 Fragment of a scene (a whole one has every field of its blocks; see `docs/authoring/examples`):
 
 ```json
 {
-  "schema": "reiwand.scene/3",
+  "schema": "reiwand.scene/4",
   "canvas": { "size": [1920, 1080], "fit": "fill", "background": "#0b1020", "blend_space": "linear" },
   "clock": { "max_fps": 60, "poster_time": 3.0, "seed": 42 },
   "assets": { "sky": { "path": "assets/sky.png" }, "mono": { "path": "assets/mono.ttf" } },
