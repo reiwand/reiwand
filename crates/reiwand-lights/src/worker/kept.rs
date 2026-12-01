@@ -1,5 +1,5 @@
 use super::Session;
-use crate::compositor::lock;
+use crate::lock;
 use reiwand_core::rgb::Rgb;
 use reiwand_rgb::{Device, Error};
 use std::time::Instant;

@@ -1,4 +1,6 @@
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
+use std::io::Write;
+use std::os::unix::fs::DirBuilderExt;
 use std::path::Path;
 
 pub const FORMAT: u32 = 3;
@@ -32,6 +34,14 @@ impl std::error::Error for StoredError {}
 
 pub fn text<T: Serialize>(content: &T) -> serde_json::Result<Vec<u8>> {
     serde_json::to_vec_pretty(&Stored { format: FORMAT, content })
+}
+
+pub fn save(path: &Path, value: &impl Serialize) -> std::io::Result<()> {
+    let dir = path.parent().unwrap_or(Path::new("."));
+    std::fs::DirBuilder::new().recursive(true).mode(0o700).create(dir)?;
+    let mut file = tempfile::Builder::new().prefix(".tmp-").tempfile_in(dir)?;
+    file.write_all(&text(value)?)?;
+    file.persist(path).map(drop).map_err(|e| e.error)
 }
 
 pub fn parse<T: DeserializeOwned>(path: &str, bytes: &[u8]) -> Result<T, StoredError> {

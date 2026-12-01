@@ -1,5 +1,5 @@
 use super::{Ask, LIGHTS};
-use crate::compositor::lock;
+use crate::lock;
 use reiwand_core::rgb::Covered;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Mutex;
@@ -18,19 +18,19 @@ fn mark(set: &Mutex<BTreeSet<String>>, source: &str, on: bool) {
     }
 }
 
-pub(crate) fn cover(source: &str, covered: bool) {
+pub fn cover(source: &str, covered: bool) {
     mark(&COVERED, source, covered);
 }
 
-pub(crate) fn want(source: &str, wanted: bool) {
+pub fn want(source: &str, wanted: bool) {
     mark(&WANTED, source, wanted);
 }
 
-pub(crate) fn rest(source: &str, resting: bool) {
+pub fn rest(source: &str, resting: bool) {
     mark(&RESTING, source, resting);
 }
 
-pub(crate) fn note(source: &str, why: Option<&'static str>) {
+pub fn note(source: &str, why: Option<&'static str>) {
     let mut waiting = lock(&WAITING);
     match why {
         Some(why) if waiting.get(source) != Some(&why) => drop(waiting.insert(source.into(), why)),
@@ -60,12 +60,12 @@ pub(crate) fn wanted() -> bool {
     !lock(&WANTED).is_empty()
 }
 
-pub(crate) fn follows() -> bool {
+pub fn follows() -> bool {
     let receiving = LIGHTS.get().is_some_and(|l| lock(&l.status).receiving());
     super::enabled() && mode() == Some(Covered::Follow) && receiving
 }
 
-pub(crate) fn paused(source: &str) -> bool {
+pub fn paused(source: &str) -> bool {
     mode().is_none_or(|m| m == Covered::Pause) && covered(source)
 }
 

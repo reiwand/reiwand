@@ -1,5 +1,5 @@
 use super::{Ask, Status};
-use crate::compositor::lock;
+use crate::lock;
 use placed::{area, zone};
 use reiwand_core::rgb::{Place, Rgb};
 use reiwand_rgb::{Client, Device, Strip, colors};

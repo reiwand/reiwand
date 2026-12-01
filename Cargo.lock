@@ -4731,6 +4731,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "reiwand-lights"
+version = "1.0.0"
+dependencies = [
+ "reiwand-core",
+ "reiwand-rgb",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tracing",
+]
+
+[[package]]
 name = "reiwand-messages"
 version = "1.0.0"
 
@@ -5076,6 +5088,7 @@ dependencies = [
  "reiwand-format",
  "reiwand-ktx2",
  "reiwand-library",
+ "reiwand-lights",
  "reiwand-messages",
  "reiwand-palette",
  "reiwand-pipewire",

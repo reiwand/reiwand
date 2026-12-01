@@ -299,6 +299,7 @@ root window background and the same pause.
 | `crates/reiwand-video` | Looping video playback and scene sound with GStreamer |
 | `crates/reiwand-mix` | Mixer of the sound layers of a scene (lists, pauses, fades, panning and alignment with the scene), shared by the desktop and Android |
 | `crates/reiwand-wayland` | Layer-shell surfaces and X11 desktop windows, scale, pace and occlusion |
+| `crates/reiwand-lights` | RGB lighting of the daemon: follows the configuration, lights the devices from the scene frames, keeps the devices' own modes on disk and gives them back on stop, over `reiwand-rgb` |
 | `crates/reiwand-audio` | Sound capture with PipeWire and its analysis into bands for scenes, also from the spectrum Android gives |
 | `crates/reiwand-script` | Scene scripts in JavaScript, isolated in one process per scene with CPU and memory limits, its `reiwand` module and `reiwand/math` |
 | `crates/reiwand-account` | Client of the server of your own for accounts: code sign-in, certificates pinned per origin and the accounts file, shared by the desktop and Android |

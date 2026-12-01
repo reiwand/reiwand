@@ -63,7 +63,7 @@ pub(super) fn save(path: &Path, saved: &[Device]) {
             std::io::ErrorKind::NotFound => Ok(()),
             _ => Err(e),
         }),
-        false => crate::inputs::store::save(path, &kept),
+        false => reiwand_core::stored::save(path, &kept),
     };
     if let Err(e) = done {
         tracing::warn!("cannot keep the own modes of the RGB devices: {e}");

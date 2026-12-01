@@ -1,6 +1,5 @@
 use super::{Bound, Grants};
 use crate::daemon::Daemon;
-use std::io::Write;
 use std::path::{Path, PathBuf};
 
 pub(crate) fn grants_path(daemon: &Daemon) -> PathBuf {
@@ -26,9 +25,5 @@ pub(crate) fn load_bound(path: &Path) -> Result<Bound, reiwand_core::stored::Sto
 }
 
 pub(crate) fn save(path: &Path, value: &impl serde::Serialize) -> std::io::Result<()> {
-    let dir = path.parent().unwrap_or(Path::new("."));
-    crate::store::private_dir(dir)?;
-    let mut file = tempfile::Builder::new().prefix(".tmp-").tempfile_in(dir)?;
-    file.write_all(&reiwand_core::stored::text(value)?)?;
-    file.persist(path).map(drop).map_err(|e| e.error)
+    reiwand_core::stored::save(path, value)
 }

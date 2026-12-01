@@ -55,6 +55,7 @@ reiwand-carry.workspace = true
 reiwand-web.workspace = true
 base64.workspace = true
 reiwand-rgb.workspace = true
+reiwand-lights.workspace = true
 
 [dev-dependencies]
 roxmltree.workspace = true

@@ -26,6 +26,7 @@ members = [
     "crates/reiwand-editor",
     "crates/reiwand-ktx2",
     "crates/reiwand-rgb",
+    "crates/reiwand-lights",
     "crates/reiwand-palette",
     "crates/reiwand-android",
     "crates/reiwand-qr",
@@ -73,6 +74,7 @@ reiwand-carry = { path = "crates/reiwand-carry" }
 reiwand-editor = { path = "crates/reiwand-editor" }
 reiwand-ktx2 = { path = "crates/reiwand-ktx2" }
 reiwand-rgb = { path = "crates/reiwand-rgb" }
+reiwand-lights = { path = "crates/reiwand-lights" }
 reiwand-palette = { path = "crates/reiwand-palette" }
 reiwand-qr = { path = "crates/reiwand-qr" }
 reiwand-plugin = { path = "crates/reiwand-plugin" }
