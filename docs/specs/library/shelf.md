@@ -50,6 +50,15 @@
   cover with focus stays chosen, so the keys of the bar respond without a prior click.
 - A note on the cover warns of a missing or damaged file, of a wallpaper withdrawn by its
   repository or of one with flashes (off until the user allows it).
+- The card of an imported wallpaper this version cannot read (`ItemSummary.unread`) says "This
+  version of Reiwand cannot read this scene" ("… this wallpaper" for another kind); with two or
+  more like it, it also offers "Remove all N this version of Reiwand cannot read…", which asks
+  "Remove the N imported wallpapers this version of Reiwand cannot read?" before removing them with
+  their copies (`reiwand-ctl lib rm --unread`). The card of a damaged file has "Details" with the
+  reason, and its main action is "Show in folder".
+- When the window is too short for the lit card, the part of the library under the band scrolls: it
+  shows a scroll bar, clips, and brings the focused control into sight, with the rest of its card
+  when there is room. When everything fits, nothing scrolls.
 - While the desktop creates the depth layers of an image on screen, its cover says so in all
   listings: "Waiting to generate layers" in the queue and "Generating layers · N %" with a thin bar
   on the bottom edge while it advances (with LaMa it advances with each crop it fills). If they
@@ -82,7 +91,8 @@
   everything marked, also photos from sources; empty it says how to mark one.
 - The mouse wheel over the library strip (notice line, bar, cards and buttons of the lit card) moves
   the lit card one wallpaper per notch, like the arrows, and stops at the ends; a touchpad adds its
-  travel up to a notch. It applies on all shelves; the grid of "See all" keeps scrolling. While it
+  travel up to a notch. While the library scrolls (see above) and can still move that way, the
+  wheel over the shelf or the bar scrolls it first, and turns the shelf once it is at the end. It applies on all shelves; the grid of "See all" keeps scrolling. While it
   turns, the live cover does not start.
 - Each wallpaper carries its translated title; lacking a title, a photo from a source carries
   "Photo from <source>", the rest carry the file name without extension and, lacking everything,

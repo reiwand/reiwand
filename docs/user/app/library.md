@@ -42,10 +42,16 @@ type, the size and the actions.
 | **Edit a copy…** | On a scene saved as a package. The copy is a new project and the original does not change. |
 | **Right click**, or the menu key, on a cover | Opens a menu with the same actions. |
 
+When the window is too short for the lit card, the part of the library under the bar scrolls: a
+scroll bar appears and the focused button is brought into sight. The mouse wheel over the shelf or
+the bar then scrolls the library first, and turns the shelf once it reaches the end. The line of
+keys at the bottom hides while the card's buttons, or its open **Details**, would reach it.
+
 **Marks on the cover**:
 
 - "In use", or "On …" with the name of the screen.
-- A note if the file is missing or damaged.
+- A note if the file is missing or damaged. Its card then offers **Show in folder** and, for a
+  damaged file, **Details** with the reason.
 - A note if it has flashes and they are turned off.
 
 ### Importing packages
@@ -72,7 +78,8 @@ The package is checked for damage or tampering:
 - Importing a newer version updates the wallpaper you already have, with its rating, favorite,
   tags and playlists, also when this version of Reiwand no longer reads the one you have.
 - The card of an imported wallpaper this version of Reiwand no longer reads, for example a scene
-  made in a format it no longer reads, says "This version of Reiwand cannot read this scene". When
+  made in a format it no longer reads, says "This version of Reiwand cannot read this scene" ("…
+  this wallpaper" for another kind). When
   two or more imported wallpapers are like that, it also offers "Remove all N this version of
   Reiwand cannot read…". It asks first, then removes them with their copies; the filter
   `unread:yes` shows them. A wallpaper whose file is missing or damaged does not offer it.
