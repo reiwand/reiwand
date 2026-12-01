@@ -80,6 +80,8 @@ inline bool pressed(QQuickWindow* window, QKeyEvent* event)
     auto item = window->activeFocusItem();
     if (!item || !is(item, "QQuickAbstractButton") || item->property("focusPolicy").toInt() == Qt::NoFocus)
         return false;
+    if (item->property("ownsEnter").toBool())
+        return false;
     for (auto type : { QEvent::KeyPress, QEvent::KeyRelease }) {
         QKeyEvent space(type, Qt::Key_Space, Qt::NoModifier, QStringLiteral(" "));
         QCoreApplication::sendEvent(window, &space);

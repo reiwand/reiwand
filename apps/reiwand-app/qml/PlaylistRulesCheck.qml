@@ -140,6 +140,9 @@ QtObject {
     }
 
     function exercise() {
+        Qt.createComponent("PlaylistRestCheck.qml").createObject(check, {
+            "page": page
+        }).exercise();
         Qt.createComponent("PlaylistUndoCheck.qml").createObject(check, {
             "page": page
         }).exercise();
