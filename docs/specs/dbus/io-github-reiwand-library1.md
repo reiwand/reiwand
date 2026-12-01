@@ -58,7 +58,8 @@ There is no signature requirement: a package whose author is not known imports a
 «Unverified signature». A package whose id is installed from a repository is refused. Importing the
 same version again changes nothing and lists the file in `ImportReport.kept` with `newer = false`,
 or, when the file changed, updates the item in place (listed in `imported`); a newer version
-updates the item in place (same uid, its decisions and favorite stay); an older version is not a
+updates the item in place (same uid, its decisions and favorite stay), also when this version of
+Reiwand no longer reads the item it holds (see the package versions spec); an older version is not a
 failure: unless `allow_older` is true the library keeps its newer version and the file is listed
 in `kept` with `newer = true` and `version` set to the version the library holds. The search key
 `local:yes` matches the items imported this way (files cataloged by path and packages installed

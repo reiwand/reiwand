@@ -175,4 +175,5 @@ bus Library1 RemoveSource s "$source" >/dev/null
 [ "$(reply "r['total']" Library1 Search suu "" 0 0)" = 0 ] || fail "items were kept with their source: $(ctl lib search "" --json | head -c 600)"
 [ ! -e "$thumb" ] || fail "thumbnails were kept with their source"
 source "$(dirname "$0")"/integration-local.sh
+source "$(dirname "$0")"/integration-unread.sh
 echo "library checks passed"

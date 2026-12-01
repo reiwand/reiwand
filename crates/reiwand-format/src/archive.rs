@@ -1,6 +1,7 @@
 use crate::locale::{MAX_LOCALE_FILE, locale_file};
 use crate::validate::within;
-use crate::{Error, MANIFEST, Manifest, Package, Result, check_path, ensure};
+use crate::{Error, Kind, MANIFEST, Manifest, Package, Result, check_path, ensure, valid_id};
+use serde::Deserialize;
 use std::fs::{self, File, FileType, OpenOptions};
 use std::io::{self, BufReader, Read, Seek};
 use std::path::Path;
@@ -11,6 +12,21 @@ pub(crate) const MAX_THUMBNAIL: u64 = 16 << 20;
 
 pub fn peek(path: impl AsRef<Path>) -> Result<Manifest> {
     manifest(&mut ZipArchive::new(BufReader::new(File::open(path)?))?)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct Header {
+    pub id: String,
+    pub version: String,
+    pub kind: Kind,
+    pub license: String,
+}
+
+pub fn header(path: impl AsRef<Path>) -> Option<Header> {
+    let mut archive = ZipArchive::new(BufReader::new(File::open(path).ok()?)).ok()?;
+    let header: Header = serde_json::from_slice(&raw(&mut archive, MANIFEST, MAX_MANIFEST).ok()?).ok()?;
+    let sound = valid_id(&header.id) && semver::Version::parse(&header.version).is_ok();
+    sound.then_some(header)
 }
 
 pub fn thumbnail(path: impl AsRef<Path>) -> Result<Option<Vec<u8>>> {

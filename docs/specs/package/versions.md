@@ -31,7 +31,10 @@ In the desktop library a package that needs a newer version still shows its thum
 (`previews.thumbnail`, read without the strict manifest) next to the reason. The
 library remembers which version of Reiwand read each package and reads every package again once
 after an upgrade, so packages that needed a newer version start working and older ones get the
-facets of the newer rules.
+facets of the newer rules. A package it no longer reads keeps the `id`, `version`, `kind` and
+`license` of its manifest, read tolerantly, next to the reason, so importing a newer version of
+that id replaces it in place; this reading after an upgrade also gives them back to the entries an
+earlier version left without them.
 
 ## Manifest
 

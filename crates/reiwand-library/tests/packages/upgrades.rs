@@ -122,3 +122,46 @@ fn a_package_is_found_by_its_title_in_every_language_under_every_filter() {
     library.set_title(&uid, "Mine").unwrap();
     assert_eq!((found(&library, "Kiste"), found(&library, "Mine")), (0, 1));
 }
+
+#[test]
+fn a_package_no_longer_read_keeps_its_id_version_and_kind_also_when_read_again() {
+    let dir = TempDir::new().unwrap();
+    let (db, root) = (dir.path().join("library.db"), dir.path().join("pictures"));
+    fs::create_dir_all(&root).unwrap();
+    let manifest = Manifest {
+        schema: SCHEMA.into(),
+        id: "org.example.dusk".into(),
+        version: "1.22.0".into(),
+        title: "Dusk".into(),
+        license: "CC0-1.0".into(),
+        kind: Kind::Scene,
+        entry: "scene.json".into(),
+        content: Some(Content { rating: Rating::General, descriptors: Vec::new() }),
+        photosensitive: Some(false),
+        origin: Some(Origin::default()),
+        ..Default::default()
+    };
+    let mut zip = zip::ZipWriter::new(fs::File::create(root.join("dusk.wpak")).unwrap());
+    for (name, text) in [
+        ("manifest.json", manifest.to_json().unwrap()),
+        ("scene.json", r#"{"schema": "reiwand.scene/2"}"#.into()),
+    ] {
+        zip.start_file(name, zip::write::SimpleFileOptions::default()).unwrap();
+        std::io::Write::write_all(&mut zip, text.as_bytes()).unwrap();
+    }
+    zip.finish().unwrap();
+    let mut library = Library::open(&db).unwrap();
+    let source = library.add_folder(&root, true).unwrap();
+    library.scan(&source, NOW).unwrap();
+    let kept = |library: &Library| {
+        let item = library.search("", NOW, 0, 1).unwrap().remove(0);
+        let package = item.package.map(|p| (p.id, p.version, p.kind));
+        (item.meta.error.is_some_and(|e| e.contains("reiwand.scene/2")), package)
+    };
+    let dusk = (true, Some(("org.example.dusk".into(), "1.22.0".into(), "scene".into())));
+    assert_eq!(kept(&library), dusk);
+    let lost = "UPDATE items SET pkg_read = NULL, pkg_id = NULL, pkg_version = NULL, pkg_type = NULL, license = NULL";
+    Connection::open(&db).unwrap().execute(lost, []).unwrap();
+    assert_eq!(library.reread().unwrap(), 1);
+    assert_eq!(kept(&library), dusk);
+}

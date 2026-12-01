@@ -21,3 +21,4 @@ chrono.workspace = true
 [dev-dependencies]
 tempfile.workspace = true
 reiwand-fill.workspace = true
+zip.workspace = true

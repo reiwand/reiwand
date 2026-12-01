@@ -21,6 +21,7 @@ pub(crate) struct Reading {
     facets: Option<String>,
     error: Option<String>,
     base: Option<String>,
+    header: Option<reiwand_format::Header>,
 }
 
 pub(crate) fn read_package(kind: Kind, path: &Path) -> Option<Reading> {
@@ -32,16 +33,22 @@ pub(crate) fn read_package(kind: Kind, path: &Path) -> Option<Reading> {
             let (facets, error) = (Some(package.facts.facets.join(" ")), refused.map(|e| e.to_string()));
             let preset = package.manifest.kind == reiwand_format::Kind::Preset;
             let base = preset.then(|| package.preset().ok()).flatten().map(|p| p.base.id);
-            Reading { manifest: Some(package.manifest), facets, error, base }
+            Reading { manifest: Some(package.manifest), facets, error, base, header: None }
         }
-        Err(e) => Reading { manifest: None, facets: None, error: Some(e.to_string()), base: None },
+        Err(e) => {
+            let (error, header) = (Some(e.to_string()), reiwand_format::header(path));
+            Reading { manifest: None, facets: None, error, base: None, header }
+        }
     })
 }
 
 pub(crate) fn store_package(db: &Connection, id: i64, reading: &Reading) -> Result<()> {
     let m = reading.manifest.as_ref();
-    let (pkg_id, version) = (m.map(|m| &m.id), m.map(|m| &m.version));
-    let (pkg_type, license) = (m.map(|m| m.kind.to_string()), m.map(|m| &m.license));
+    let h = reading.header.as_ref();
+    let pkg_id = m.map(|m| &m.id).or(h.map(|h| &h.id));
+    let version = m.map(|m| &m.version).or(h.map(|h| &h.version));
+    let pkg_type = m.map(|m| m.kind).or(h.map(|h| h.kind)).map(|k| k.to_string());
+    let license = m.map(|m| &m.license).or(h.map(|h| &h.license));
     let content = m.and_then(|m| m.content.as_ref()).map(|c| c.rating.name());
     let (flashing, read, facets) = (m.and_then(|m| m.photosensitive), reiwand_core::VERSION, &reading.facets);
     let titles = m.and_then(|m| match m.resolve(&m.title) {
@@ -65,7 +72,7 @@ pub(crate) fn store_package(db: &Connection, id: i64, reading: &Reading) -> Resu
 
 impl Library {
     pub fn reread(&mut self) -> Result<u32> {
-        let sql = "SELECT id, path, pkg_id IS NULL AND error IS NOT NULL FROM items \
+        let sql = "SELECT id, path, error IS NOT NULL FROM items \
             WHERE kind = 'package' AND missing = 0 AND pkg_read IS NOT ?1";
         let found: Vec<(i64, String, bool)> =
             rows(&self.db, sql, [reiwand_core::VERSION], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?;

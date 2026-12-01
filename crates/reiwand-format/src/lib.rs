@@ -67,7 +67,7 @@ mod weigh;
 #[cfg(feature = "sign")]
 pub use admin::sign_root;
 pub use admin::{RootStatus, init, rotate_root, status};
-pub use archive::{extract, peek, thumbnail};
+pub use archive::{Header, extract, header, peek, thumbnail};
 pub use asks::asks;
 pub use authors::{AUTHORS_FORMAT, Authors, ONLINE, OnlineAuthor, Rotation, Trusted, rotation_text};
 pub use browse::{Item, browse, browse_with};
