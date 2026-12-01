@@ -30,6 +30,7 @@ out the same in every file of the same run) and with the lights muted or soloed.
 | `--pointer X,Y[:X,Y]`, `--click` | A made-up pointer at those fractions of the canvas, which moves to the second pair and clicks about halfway through the clip. |
 | `--against q0`, `--without-bloom`, `--split F` | The right part is shown at another level or without glow, to compare. |
 | `--particle-trace FILE` | Also writes every step the particles take, prewarm and shown, to FILE as JSON lines (see below). |
+| `--stages LAYER`, `--stages-frame N` | Also writes the pictures of the layer with that id at each stage of frame `N` of the clip (1 by default), in a folder named after `-o` with `-stages` (for `-o shot.png`, `shot-stages/`). See below. |
 
 **The particle trace.** With `--particle-trace FILE` each step a particle system takes while the
 frames are drawn, the prewarm steps of the first frame and the steps of every frame after,
@@ -53,13 +54,41 @@ Each line holds:
 reiwand-ctl scene render my-scene -o f.png --frames 60 --particle-trace steps.jsonl
 ```
 
+**The stages of one layer.** `--stages photo` writes, next to the picture, the folder `shot-stages/` with one PNG per stage of
+the layer `photo` in the chosen frame, numbered in the order they are drawn, and an index
+`stages.tsv` (file, stage, colour, texture format, width, height). Nothing the scene draws changes:
+the picture is the same with and without `--stages`. The stages are:
+
+- `loaded`: the picture the layer reads as it is stored on the graphics card (an image, the frame of
+  a video, the letters of a text, the slice of a model).
+- `drawn`: the layer drawn alone in its box, before its effects; it is missing when the layer is
+  drawn straight onto its target or its effects read the stored picture straight away.
+- `effect ID pass N`: the output of each pass of each effect, and `effect ID` the result one effect
+  hands to the next; effects that run as one pass are named together, `effect A + B`.
+- For a posed mesh, `sheet before effects`, `sheet effect …`, `sheet` (the sheet the mesh samples)
+  and `posed mesh` (the mesh drawn with it).
+- `composited`: what the layer was drawn on, right after it: the canvas, or the group or the cached
+  layers below it when it is drawn on those first.
+
+Each file name ends in `.straight.png` or `.premultiplied.png`, and so does the `colour` column:
+straight colour is kept apart from alpha; premultiplied colour is already multiplied by it. Effect
+passes are premultiplied unless the layer says `"effect_output": "straight"`. The values are the
+stored ones, not converted: a texture whose format ends in `Srgb` holds colour with the sRGB curve,
+any other holds it as the scene computed it. A `Rgba16Float` texture is written as a 16-bit PNG
+clipped to 0–1. A stage stored in a packed format cannot be read back: its row in the index has no
+file and the error output says so. A layer that draws nothing in that frame is an error.
+
+```
+reiwand-ctl scene render my-scene -o shot.png --frames 30 --stages photo --stages-frame 12
+```
+
 A web package (its folder or the built `.wpak`) is drawn the same way, by the web engine, without a
 window. Its clocks stand still between frames: each frame runs the timers due by its time, then the
 animation frames, and stops the page's CSS and Web animations there, so the same page, options and
 `--time-of-day` give the same images. Video, sound, workers and network are not tied to that clock.
 The page plays from second 0 (`--time` skips writing the frames before it), with the default values
 of its settings and without network. It draws in software, WebGL included. `--screen` gives the size (else 16:9 at `--size`).
-`--media`, `--audio`, `--battery`, `--calm`, `--against`, `--without-bloom` and `--particle-trace` do not apply.
+`--media`, `--audio`, `--battery`, `--calm`, `--against`, `--without-bloom`, `--particle-trace` and `--stages` do not apply.
 
 ```
 reiwand-ctl scene render my-page -o frames/f.png --screen 1920x1080 --fps 10 --frames 240 --pointer 0.5,0.5 --time-of-day "2026-01-01 12:00"
