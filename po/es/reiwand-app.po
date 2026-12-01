@@ -5858,18 +5858,18 @@ msgstr "Aún no tienes listas"
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgid ""
-"A playlist rotates its wallpapers on your desktop. The quickest way: choose "
-"several wallpapers in your library and press “Rotate these every…”. Here you "
-"name them and change them."
+"A playlist rotates its wallpapers on your desktop. Choose some in your "
+"library, or start an empty one with “New playlist…”."
 msgstr ""
-"Una lista hace rotar sus fondos en tu escritorio. Lo más rápido: elige "
-"varios fondos en tu biblioteca y pulsa «Rotar estos cada…». Aquí les pones "
-"nombre y las cambias."
+"Una lista hace rotar sus fondos en tu escritorio. Elige algunos en tu "
+"biblioteca o empieza una vacía con «Nueva lista…»."
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgid ""
-"“Favorites” already exists and fills itself: mark a wallpaper with the heart."
-msgstr "«Favoritos» ya existe y se llena sola: marca un fondo con el corazón."
+"“Favorites” is not a playlist: it keeps the wallpapers you mark with the "
+"heart."
+msgstr ""
+"«Favoritos» no es una lista: guarda los fondos que marcas con el corazón."
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgid "Choose wallpapers in the library"
