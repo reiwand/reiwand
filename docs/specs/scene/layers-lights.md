@@ -76,5 +76,5 @@ projector does, upright and seen from behind the light. A video plays on and ask
 plays; a `{ "layer": id }` projects that layer as it is drawn, with its effects, even when it is
 hidden (`layer_textures`). The projected layer must not take light itself, hold or read a layer that
 does, or the scene is refused as a loop. Lit layers and the glowing air take the projected picture,
-while lit particles take only the color of the spot; layers lit by a still picture stay kept, a video or a moving layer redraws them in
+while lit particles and models take only the color of the spot; layers lit by a still picture stay kept, a video or a moving layer redraws them in
 the box of the light.

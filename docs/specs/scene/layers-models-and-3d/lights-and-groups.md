@@ -10,7 +10,8 @@ point light (read as one cube map, so its edges filter across faces without seam
 `shadow_resolution` picks another size within those caps. Each pixel of a material that takes shadows
 reads its map four times around its place and blends them (percentage closer filtering), lifted along its
 normal by `shadow_bias`. Desktop computers (T3) draw shadows of the first 2 lights that cast them, T2 of
-the first one, and T0 and T1 of none. A map is drawn again only when its light, a caster, a pose or a
+the first one, and T0 and T1 of none (software rendering is T0, so a render made there shows no
+shadows; the projected picture of a spot light does not reach models either, only its color). A map is drawn again only when its light, a caster, a pose or a
 swaying material changes, so a moving camera over still models reuses it. Primitives drawn with `blend`
 or `add` and materials with `cast_shadows: false` cast none; cut-out (`mask`) primitives cast a
 shadow only where they are drawn, since the map pass reads the alpha of their color map, a cost
