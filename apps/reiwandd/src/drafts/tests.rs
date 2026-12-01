@@ -67,3 +67,14 @@ fn a_draft_reads_the_effects_of_its_folder() {
         "the own effects are not read"
     );
 }
+
+#[test]
+fn previews_draw_scenes_at_the_highest_level_whatever_the_screens_choose() {
+    use reiwand_core::{Config, QualityChoice};
+    let mut config = Config::default();
+    config.set_option("playback.quality", "q0").unwrap();
+    config.set_option("playback.quality.DP-1", "q1").unwrap();
+    assert_eq!(super::scene_quality(&config, "preview:42-g0"), Some(QualityChoice::Fixed(3)));
+    assert_eq!(super::scene_quality(&config, "DP-1"), Some(QualityChoice::Fixed(1)));
+    assert_eq!(super::scene_quality(&config, "HDMI-A-1"), None, "a screen without its own level follows q0");
+}

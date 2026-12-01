@@ -69,7 +69,7 @@ impl Daemon {
                 turn = crate::picks::next_turn(&pack.props.properties, &values);
                 shown_scene = Some(pack.clone());
                 let moving = self.store.read(|lib| lib.moves(&pack.props.id)).unwrap_or(false);
-                let quality = self.state().config.own_quality(output);
+                let quality = crate::drafts::scene_quality(&self.state().config, output);
                 fit = chosen.0.or(crate::look::author(&display).0).unwrap_or(pack.scene.canvas.fit);
                 (
                     Content::Scene(SceneSpec {

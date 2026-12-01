@@ -1,6 +1,7 @@
 use crate::daemon::{Daemon, output_name};
 use crate::error::invalid;
 use anyhow::{Context, Result, ensure};
+use reiwand_core::QualityChoice;
 use std::path::Path;
 use std::sync::{Arc, Weak};
 use std::time::{Duration, Instant};
@@ -16,6 +17,13 @@ pub(crate) use page::Drawn;
 const LIFE: Duration = Duration::from_secs(60);
 const MAX_DOCUMENT: usize = 9 << 20;
 const DECODED: u64 = 512 << 20;
+
+pub(crate) fn scene_quality(config: &reiwand_core::Config, output: &str) -> Option<QualityChoice> {
+    match output.starts_with(reiwand_core::config::PRIVATE_PREFIX) {
+        true => Some(QualityChoice::Fixed(QualityChoice::TOP)),
+        false => config.own_quality(output),
+    }
+}
 
 pub fn virtual_output(name: &str) -> bool {
     name.starts_with(reiwand_core::config::PRIVATE_PREFIX) || reiwand_core::lock::screen_of(name).is_some()

@@ -3,7 +3,6 @@ use crate::daemon::Daemon;
 use crate::store::private_dir;
 use crate::thumbs::{Req, Task, Thumbs};
 use crate::worker::{Request, Response};
-use reiwand_core::quality::QualityChoice;
 use reiwand_library::Kind;
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, ChildStdin, Command, Stdio};
@@ -133,9 +132,8 @@ fn run(worker: &mut Option<Worker>, request: &Request, patience: Duration) -> Re
 impl Daemon {
     pub(crate) fn may_draw(&self) -> bool {
         let st = self.state();
-        let low = matches!(st.config.playback.quality, QualityChoice::Fixed(q) if q < 2);
         let battery = st.config.pause.on_battery.pauses(st.on_battery, st.battery_percent);
-        !(st.user_paused || st.locked || low || battery)
+        !(st.user_paused || st.locked || battery)
     }
 
     pub fn thumbnailed(&self, task: Task, mut response: Response) {
