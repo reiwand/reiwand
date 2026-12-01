@@ -174,7 +174,7 @@ ColumnLayout {
             QQC2.ComboBox {
                 objectName: "noiseSampleY"
                 Layout.fillWidth: true
-                model: [App.tr("Counting y downwards, as the canvas does"), App.tr("Counting y upwards, mirrored")]
+                model: [App.tr("Down, as the canvas"), App.tr("Up, mirrored")]
                 currentIndex: Math.max(0, noise.senses.indexOf(row.modelData.sample_y))
                 onActivated: index => noise.patch(row.modelData.index, n => n.sample_y = noise.senses[index])
                 QQC2.ToolTip.visible: hovered

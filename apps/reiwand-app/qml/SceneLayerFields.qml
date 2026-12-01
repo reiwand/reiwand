@@ -86,7 +86,7 @@ ColumnLayout {
         visible: groups.held.type !== "sound" && !groups.page.layout?.groupOf("effects")
         page: groups.page
         node: groups.held
-        rows: groups.rows(["effects"])
+        rows: groups.rows(["effects", "effect_density", "effect_edge", "effect_output", "effect_plane"])
     }
 
     SceneFold {

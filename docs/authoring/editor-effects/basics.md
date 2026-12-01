@@ -49,24 +49,24 @@ The effects you write in the package appear in the same list, with their categor
 
 ## How to choose where the effects run
 
-**Where it is:** in the layer's inspector, the menu under the **Effects** list. It shows on an image, video or mesh layer that has effects.
+**Where it is:** in the **Effects** panel, the menu under the list of effects (in the layer's inspector when Effects is not its own panel). It shows on an image, video or mesh layer that has effects.
 
 **Steps:**
 
 1. Choose the layer.
 2. Open the menu under the effects and choose:
-   - **Effects run on the pixels of the screen**: the effects read the picture as the screen shows it. This is how every scene made before drew.
-   - **Effects run on the texels of the picture**: a picture shown smaller than its size runs its effects on its own texels, and only the last step is drawn per pixel of the screen. Waves, shake and masks on such a picture then keep its own detail instead of a fixed outline around the areas they move. It costs more.
+   - **On screen pixels**: the effects read the picture as the screen shows it. This is how every scene made before drew.
+   - **On picture texels**: a picture shown smaller than its size runs its effects on its own texels, and only the last step is drawn per pixel of the screen. Waves, shake and masks on such a picture then keep its own detail instead of a fixed outline around the areas they move. It costs more.
 
-On a picture shown at its size or larger, both choices draw the same. The first effect you add to a layer chooses **the pixels of the screen**.
+On a picture shown at its size or larger, both choices draw the same. The first effect you add to a layer chooses **On screen pixels**.
 
 **In the terminal:** the `layer` action with `effect_density`; also `reiwand-ctl scene act DIR layer '{"effect_density":{"layer":"background","density":"picture"}}'`. See [actions](../actions.md).
 
 Two more menus under the effects choose how the result of the effects is drawn on the screen at the end:
 
-- **Drawn from edge to edge** or **Drawn from 0.15 texel inside each edge**: the second reads the result a little inside every side, stretched over the same box, as some other programs do. This is `effect_edge`, `exact` or `inset`.
-- **Colour already multiplied by alpha** or **Colour multiplied by alpha at the end**: the second takes the colour the effects wrote as it is and multiplies it by their alpha while drawing, each read on its own. This is `effect_output`, `premultiplied` or `straight`.
+- **Edge to edge** or **0.15 texel inside**: the second reads the result a little inside every side, stretched over the same box, as some other programs do. This is `effect_edge`, `exact` or `inset`.
+- **Multiplied by alpha** or **Multiplied last**: the second takes the colour the effects wrote as it is and multiplies it by their alpha while drawing, each read on its own. This is `effect_output`, `premultiplied` or `straight`.
 
 The first effect you add writes **from edge to edge** and **already multiplied**, as every scene drew before. In the terminal: `reiwand-ctl scene act DIR layer '{"effect_edge":{"layer":"title","edge":"inset"}}'` and `'{"effect_output":{"layer":"title","output":"straight"}}'`.
 
-One more menu chooses where the effects of a turned layer run: **Turned with the screen**, as every scene drew before, or **In the plane of the layer**, where they run before the turn and the result is turned once, with one bilinear sample per pixel of the screen. With the texels of the picture, a turned image then keeps its own detail as one that is not turned. This is `effect_plane`, `screen` or `layer`; the first effect writes `screen`. In the terminal: `reiwand-ctl scene act DIR layer '{"effect_plane":{"layer":"title","plane":"layer"}}'`.
+One more menu chooses where the effects of a turned layer run: **With the screen**, as every scene drew before, or **In the layer's plane**, where they run before the turn and the result is turned once, with one bilinear sample per pixel of the screen. With the texels of the picture, a turned image then keeps its own detail as one that is not turned. This is `effect_plane`, `screen` or `layer`; the first effect writes `screen`. In the terminal: `reiwand-ctl scene act DIR layer '{"effect_plane":{"layer":"title","plane":"layer"}}'`.

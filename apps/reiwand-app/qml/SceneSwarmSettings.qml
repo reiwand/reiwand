@@ -147,7 +147,7 @@ ColumnLayout {
 
         QQC2.ComboBox {
             Layout.fillWidth: true
-            model: [App.tr("On the first frame"), App.tr("One step after the first frame")]
+            model: [App.tr("On the first frame"), App.tr("One step later")]
             currentIndex: Math.max(0, settings.starts.indexOf(settings.firstStep))
             onActivated: index => settings.put({
                     "first_step": settings.starts[index]

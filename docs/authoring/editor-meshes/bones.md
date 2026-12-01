@@ -112,7 +112,7 @@ reiwand-ctl scene act my-scene mesh_depth '{"layer":"doll","by":20,"radius":0.15
 **Steps:**
 
 1. **Soft edges** chooses how semi-transparent edges, and a mask picture, reach a canvas whose
-   blend space is sRGB: **Mixed in light, as before** (`light`) or **Mixed like an image layer**
+   blend space is sRGB: **In light** (`light`, as before) or **Like images**
    (`canvas`), which draws the same pixels as an image layer with that texture. On a linear canvas
    both look the same.
 2. **Texture smoothing** chooses how the texture is mixed between its pixels: **In light**

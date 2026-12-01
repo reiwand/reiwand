@@ -186,7 +186,7 @@ reiwand-ctl scene act my-scene layer '{"effect_output":{"layer":"title","output"
 
 ### `layer` with `effect_plane`
 
-Choose the plane the effects of a turned layer run in. In the app it is the menu under **Effects** below those two: **Turned with the screen** or **In the plane of the layer**.
+Choose the plane the effects of a turned layer run in. In the app it is the menu under **Effects** below those two: **With the screen** or **In the layer's plane**.
 
 | Argument | Type | What it means |
 |---|---|---|

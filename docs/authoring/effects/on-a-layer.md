@@ -102,8 +102,8 @@ A layer with effects always writes `effect_density`, the place where they run:
   (solid, text, group, adjustment), both words draw the same.
 
 Scenes made before `reiwand.scene/5` write `screen`, which draws as they did. In the editor it is
-the menu under the layer's effects list: *Effects run on the pixels of the screen* or *Effects run
-on the texels of the picture*; with `reiwand-ctl scene act` it is
+the menu under the layer's effects list: *On screen pixels* or *On picture
+texels*; with `reiwand-ctl scene act` it is
 `layer '{"effect_density":{"layer":"background","density":"picture"}}'`. Adding the first effect
 to a layer writes `screen`.
 

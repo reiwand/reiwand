@@ -70,6 +70,14 @@ ColumnLayout {
         }
     }
 
+    SceneEffectModes {
+        Layout.fillWidth: true
+        page: stack.page
+        node: stack.node
+        rows: stack.rows
+        listed: stack.list.length
+    }
+
     QQC2.ToolButton {
         Layout.fillWidth: true
         icon.name: "plus"

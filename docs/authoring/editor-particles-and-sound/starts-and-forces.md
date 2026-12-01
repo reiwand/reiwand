@@ -120,8 +120,8 @@ A **remap** turns an input (for example, randomness or sound) into a particle va
 3. **Size of the swirls** sets `scale`, **Drift** how fast the noise slides, and the three
    **Axes** sliders how much it pushes across, down and in depth (depth only moves with a
    perspective).
-4. **Reads the noise** sets `sample_y`: *Counting y downwards, as the canvas does* (`down`) or
-   *Counting y upwards, mirrored* (`up`). `up` reads the noise at `-y` and turns its push down
+4. **Reads the noise** sets `sample_y`: *Down, as the canvas* (`down`) or
+   *Up, mirrored* (`up`). `up` reads the noise at `-y` and turns its push down
    and up the same way, so the swirls come out mirrored top to bottom while the particles, the
    emitters and the other forces keep their way: use it for a system made in a program that
    counts y upwards.

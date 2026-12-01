@@ -5,8 +5,8 @@ QtObject {
     readonly property var words: ({
             "t": App.tr("Time"),
             "alpha_mix": App.tr("Soft edges"),
-            "alpha_mix.light": App.tr("Mixed in light, as before"),
-            "alpha_mix.canvas": App.tr("Mixed like an image layer"),
+            "alpha_mix.light": App.tr("In light"),
+            "alpha_mix.canvas": App.tr("Like images"),
             "filter_values": App.tr("Texture smoothing"),
             "filter_values.light": App.tr("In light"),
             "filter_values.stored": App.tr("On the stored values"),

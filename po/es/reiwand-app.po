@@ -14950,8 +14950,8 @@ msgid "On the first frame"
 msgstr "En el primer cuadro"
 
 #: apps/reiwand-app/qml/SceneSwarmSettings.qml
-msgid "One step after the first frame"
-msgstr "Un paso después del primer cuadro"
+msgid "One step later"
+msgstr "Un paso después"
 
 #: apps/reiwand-app/qml/SceneSwarmSettings.qml
 msgid "The layer"
@@ -23638,55 +23638,55 @@ msgstr "A ritmo constante"
 msgid "Steady"
 msgstr "Constante"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml
+#: apps/reiwand-app/qml/SceneEffectModes.qml
 msgid "Where the effects run"
 msgstr "Dónde corren los efectos"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml
-msgid "Effects run on the pixels of the screen"
-msgstr "Los efectos corren sobre los píxeles de la pantalla"
+#: apps/reiwand-app/qml/SceneEffectModes.qml
+msgid "On screen pixels"
+msgstr "En píxeles de pantalla"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml
-msgid "Effects run on the texels of the picture"
-msgstr "Los efectos corren sobre los texeles de la imagen"
+#: apps/reiwand-app/qml/SceneEffectModes.qml
+msgid "On picture texels"
+msgstr "En texeles de la imagen"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "How the effects are drawn at the end"
 msgstr "Cómo se dibujan los efectos al final"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
-msgid "Drawn from edge to edge"
-msgstr "Dibujados de borde a borde"
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Edge to edge"
+msgstr "Borde a borde"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
-msgid "Drawn from 0.15 texel inside each edge"
-msgstr "Dibujados desde 0,15 texel dentro de cada borde"
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "0.15 texel inside"
+msgstr "0,15 texel dentro"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "How the colour of the effects is read"
 msgstr "Cómo se lee el color de los efectos"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
-msgid "Colour already multiplied by alpha"
-msgstr "Color ya multiplicado por el alfa"
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "Multiplied by alpha"
+msgstr "Multiplicado por el alfa"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
-msgid "Colour multiplied by alpha at the end"
-msgstr "Color multiplicado por el alfa al final"
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "Multiplied last"
+msgstr "Multiplicado al final"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "Where the effects of a turned layer run"
 msgstr "Dónde corren los efectos de una capa girada"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
-msgid "Turned with the screen"
-msgstr "Girados con la pantalla"
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "With the screen"
+msgstr "Con la pantalla"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
-msgid "In the plane of the layer"
+#: apps/reiwand-app/qml/SceneEffectModes.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "In the layer's plane"
 msgstr "En el plano de la capa"
 
-#: apps/reiwand-app/qml/SceneEffectsCard.qml
+#: apps/reiwand-app/qml/SceneEffectModes.qml
 msgid "On the texels of the picture, a picture shown smaller than its size keeps its own detail under waves, shake and masks, and costs more."
 msgstr "Sobre los texeles de la imagen, una imagen mostrada más chica que su tamaño conserva su propio detalle bajo ondas, sacudidas y máscaras, y cuesta más."
 
@@ -23695,20 +23695,16 @@ msgid "Reads the noise"
 msgstr "Lee el ruido"
 
 #: apps/reiwand-app/qml/SceneSwarmNoise.qml
-msgid "Counting y downwards, as the canvas does"
-msgstr "Contando y hacia abajo, como el lienzo"
+msgid "Down, as the canvas"
+msgstr "Hacia abajo, como el lienzo"
 
 #: apps/reiwand-app/qml/SceneSwarmNoise.qml
-msgid "Counting y upwards, mirrored"
-msgstr "Contando y hacia arriba, en espejo"
+msgid "Up, mirrored"
+msgstr "Hacia arriba, en espejo"
 
 #: apps/reiwand-app/qml/SceneSwarmNoise.qml
 msgid "Upwards reads the noise as a program that counts y upwards does: the swirls come out mirrored top to bottom, while the particles keep their way"
 msgstr "Hacia arriba lee el ruido como un programa que cuenta y hacia arriba: los remolinos salen en espejo de arriba abajo, y las partículas mantienen su sentido"
-
-#: apps/reiwand-app/qml/facade/SceneValues.qml
-msgid "Intermediate picture"
-msgstr "Imagen intermedia"
 
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "Mesh sheet"
@@ -23771,14 +23767,6 @@ msgid "Soft edges"
 msgstr "Bordes suaves"
 
 #: apps/reiwand-app/qml/facade/SceneLabels.qml
-msgid "Mixed in light, as before"
-msgstr "Mezclados en luz, como antes"
-
-#: apps/reiwand-app/qml/facade/SceneLabels.qml
-msgid "Mixed like an image layer"
-msgstr "Mezclados como en una capa de imagen"
-
-#: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "Texture smoothing"
 msgstr "Suavizado de la textura"
 
@@ -23822,3 +23810,7 @@ msgid ""
 msgstr ""
 "El fotograma espera al script, hasta 10 ms mientras se muestra, para mostrar "
 "lo que el script devolvió para ese fotograma"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "Like images"
+msgstr "Como imágenes"
