@@ -603,6 +603,7 @@
       "depth_test": false,
       "effect_density": "screen",
       "effect_edge": "exact",
+      "effect_input": "premultiplied",
       "effect_output": "premultiplied",
       "effect_plane": "screen",
       "effects": [

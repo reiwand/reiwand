@@ -1,6 +1,6 @@
 use crate::Color;
 use crate::content::{Align, white};
-pub use crate::lettering::{Advances, Hinting, Letters};
+pub use crate::lettering::{Advances, EffectInput, Hinting, Letters};
 use crate::value::{Value, Vec2};
 use reiwand_core::explicit::{block, null};
 use schemars::JsonSchema;
@@ -71,6 +71,9 @@ pub struct TextLayer {
     pub advances: Option<Advances>,
     pub hinting: Hinting,
     pub letters: Letters,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
+    #[schemars(extend("x-null" = true, "x-block" = true))]
+    pub effect_input: Option<EffectInput>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema)]
@@ -162,6 +165,7 @@ impl TextLayer {
             advances,
             hinting: Hinting::None,
             letters: Letters::OnePicture,
+            effect_input: None,
         }
     }
 

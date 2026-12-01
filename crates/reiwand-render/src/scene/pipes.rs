@@ -28,6 +28,7 @@ pub(crate) enum Mode {
     Replace,
     Atop,
     Exclusion,
+    Coverage,
 }
 
 pub(crate) fn fixed(blend: reiwand_scene::Blend, atop: bool) -> Option<Mode> {
@@ -99,6 +100,7 @@ pub(crate) fn blend(mode: Mode) -> Option<wgpu::BlendState> {
         Mode::Screen => (c(F::One, F::OneMinusSrc), over),
         Mode::Exclusion => (c(F::OneMinusDst, F::OneMinusSrc), over),
         Mode::Atop => (c(F::DstAlpha, F::OneMinusSrcAlpha), c(F::Zero, F::One)),
+        Mode::Coverage => (over, c(F::SrcAlpha, F::OneMinusSrcAlpha)),
     };
     Some(wgpu::BlendState { color, alpha })
 }

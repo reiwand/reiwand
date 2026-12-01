@@ -56,6 +56,7 @@ pub(crate) struct Painter<'a, 'p, 'f> {
     pub(crate) chains: &'p mut Vec<Option<(u64, bool)>>,
     pub(crate) paints: &'a [(String, String, Image)],
     pub(crate) backdrop: Option<Src>,
+    pub(crate) behind: Option<(Src, Rect)>,
     pub(crate) shut: bool,
     pub(crate) swarms: Option<&'p mut super::swarm::Swarms>,
     pub(crate) flocks: &'a [u64],

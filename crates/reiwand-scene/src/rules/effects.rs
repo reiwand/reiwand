@@ -1,15 +1,20 @@
 use crate::validate::{Check, Issue};
 use crate::value::{Binding, Param, Value};
-use crate::{Layer, MAX_EFFECTS, ParamDef, ParamKind};
+use crate::{Kind, Layer, MAX_EFFECTS, ParamDef, ParamKind};
 
 impl Check<'_> {
     pub(super) fn effects(&mut self, p: &str, layer: &Layer) {
         self.count(&format!("{p}/effects"), layer.effects.len(), MAX_EFFECTS);
+        let input = match &layer.kind {
+            Kind::Text(t) => t.effect_input.is_some(),
+            _ => true,
+        };
         let written = [
             ("effect_density", layer.effect_density.is_some()),
             ("effect_edge", layer.effect_edge.is_some()),
             ("effect_output", layer.effect_output.is_some()),
             ("effect_plane", layer.effect_plane.is_some()),
+            ("effect_input", input),
         ];
         for (name, _) in written.iter().filter(|(_, w)| !layer.effects.is_empty() && !w) {
             self.issues.push(Issue::Required(format!("{p}/{name}")));

@@ -171,7 +171,8 @@ pub use crate::timeline::{
     Event, Handles, Key, Loop, MOST_PARTS, Side, Timeline, local, sample, sample_json, sample_json_as,
 };
 pub use crate::typeset::{
-    Advances, Backing, Glyphs, Layout, Letters, MAX_FALLBACK, Outline, Shadow, TextLayer, Valign, Wrap,
+    Advances, Backing, EffectInput, Glyphs, Layout, Letters, MAX_FALLBACK, Outline, Shadow, TextLayer,
+    Valign, Wrap,
 };
 pub use crate::uses::{Uses, needs, source, tells_time, variants};
 pub use crate::validate::Issue;

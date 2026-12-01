@@ -118,6 +118,12 @@ written on a layer with effects:
 
 `exact` and `premultiplied` are how scenes drew before; the first effect writes them.
 
+A text with effects also writes `effect_input`, what its first effect is given. `premultiplied`, as
+scenes drew before, gives the colour multiplied by the coverage of each pixel. `blended` gives the
+colour of the text mixed over what is behind the layer by that coverage, with the coverage squared
+as alpha; with `effect_output` `straight` and `effect_edge` `inset`, a copy effect then draws a text
+as some other programs do. The first effect on a text writes `premultiplied`.
+
 A third value, `effect_plane`, says in which plane the effects of a turned layer run:
 
 - `screen`: in the plane of the screen, after the turn, as scenes drew before.

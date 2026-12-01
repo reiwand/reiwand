@@ -241,6 +241,7 @@ System.perspective	block
 TextLayer.advances	block
 TextLayer.background	block
 TextLayer.blur	block
+TextLayer.effect_input	block
 TextLayer.font	block
 TextLayer.letter_spacing	block
 TextLayer.line_height	value

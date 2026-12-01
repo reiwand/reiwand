@@ -48,7 +48,7 @@ pub(super) fn follows(def: &str, name: &str, map: &Map<String, Value>, root: &Va
         {
             json!("end")
         }
-        ("Layer", "effect_density" | "effect_edge" | "effect_output" | "effect_plane")
+        ("Layer", "effect_density" | "effect_edge" | "effect_output" | "effect_plane" | "effect_input")
             if map.get("effects").and_then(Value::as_array).is_some_and(|e| !e.is_empty()) =>
         {
             json!(match name {

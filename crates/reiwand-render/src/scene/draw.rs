@@ -4,6 +4,7 @@ use super::paint::{Painter, Target};
 use super::{Op, Src};
 use reiwand_scene::{Affine, Blend, BlendSpace, Content, Layout, Mask, SpectrumStyle, Wrapping};
 
+mod behind;
 mod compose;
 mod gobo;
 mod lit;
@@ -142,6 +143,7 @@ impl Painter<'_, '_, '_> {
         let masked =
             self.mask(&mut item, (mask, d.mask_texture.as_deref(), d.mask_strength), m, size, target);
         let (mode, back) = self.blend(&mut item, (blend, space), bounds, target, atop);
+        let mode = self.covered(i, mode);
         if let Some(mut backing) = self.backing(i, m, size, opacity, target) {
             (backing.mask_info, backing.channel, backing.mask_m0, backing.mask_m1, backing.mask_shape) =
                 (item.mask_info, item.channel, item.mask_m0, item.mask_m1, item.mask_shape);

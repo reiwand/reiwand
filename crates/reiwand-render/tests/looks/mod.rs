@@ -1,3 +1,4 @@
+mod blended;
 mod camera;
 mod edges;
 mod eight;

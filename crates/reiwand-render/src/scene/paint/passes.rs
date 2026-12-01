@@ -95,7 +95,7 @@ impl<'a> Painter<'a, '_, '_> {
         if self.reads_below(i) {
             return self.beneath(i, target, atop);
         }
-        if let Some((src, rect)) = self.isolate(i) {
+        if let Some((src, rect)) = self.isolate_over(i, target) {
             self.composite(i, src, rect, target, atop);
             self.release(src);
         }
@@ -119,7 +119,7 @@ impl<'a> Painter<'a, '_, '_> {
         let id = d.layer as *const Layer as usize;
         let (fed, moving) = self.feeding(i..d.end);
         let still = !d.dynamic && self.backdrop.is_none() && !moving && !self.shifting(i..d.end);
-        let still = still && !self.holds_air(i..d.end);
+        let still = still && !self.holds_air(i..d.end) && self.behind.is_none();
         let key = still
             .then(|| self.digest(i..d.end, (rect, self.srgb, fed, [dense, high].map(f32::to_bits), size)));
         if key.is_some() && self.caches.get(&id).map(|c| c.key) == key {
@@ -183,6 +183,7 @@ impl<'a> Painter<'a, '_, '_> {
     ) -> Option<Src> {
         let src = self.hold(i, size)?;
         self.ops.push(Op::Clear(src, [0.0; 4]));
+        self.lay_behind(src, rect);
         let target = Target { src, rect };
         match self.frame.draws[i].content {
             Content::Group { clip } => self.list(i + 1..self.frame.draws[i].end, target, clip),

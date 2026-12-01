@@ -267,6 +267,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `Layer:text.align` | [text](../examples/text) |
 | `Layer:text.background` | [text](../examples/text) |
 | `Layer:text.color` | [canvas-and-clock](../examples/canvas-and-clock) |
+| `Layer:text.effect_input` | [effects-reveal](../examples/effects-reveal) |
 | `Layer:text.fallback` | [scenes/cover](../../../scenes/cover) |
 | `Layer:text.font` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Layer:text.letter_spacing` | [text](../examples/text) |

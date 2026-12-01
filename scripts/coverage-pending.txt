@@ -108,6 +108,7 @@ EffectDensity=picture
 EffectEdge=inset
 EffectEmitter.angle
 EffectEmitter.to
+EffectInput=blended
 EffectOutput=straight
 EffectPlane=layer
 EmitShape:between

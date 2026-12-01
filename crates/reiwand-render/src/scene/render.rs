@@ -84,6 +84,7 @@ impl Renderer {
             paints: &v.paints,
             more: super::stops::frame(runtime),
             backdrop: None,
+            behind: None,
             flocks: &scratch.flocks,
             flat: Default::default(),
             wide: Default::default(),
