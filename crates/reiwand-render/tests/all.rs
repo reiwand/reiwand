@@ -8,6 +8,7 @@ mod decode;
 mod depth;
 mod develop;
 mod dmabuf;
+mod effect_area;
 mod held;
 mod lights;
 mod loader;

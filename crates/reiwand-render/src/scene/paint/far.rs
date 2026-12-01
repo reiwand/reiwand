@@ -1,5 +1,6 @@
 use super::super::item::Rect;
 use super::Painter;
+use reiwand_scene::EffectArea;
 
 const FAR: [&str; 3] = ["scroll", "spin", "transform"];
 const FAR_PIXELS: u64 = 16 << 20;
@@ -9,8 +10,10 @@ type Fit = (Rect, [f32; 2], (u32, u32));
 
 impl Painter<'_, '_, '_> {
     fn far(&self, i: usize) -> bool {
-        let list = &self.frame.effects[self.frame.draws[i].effects.clone()];
-        list.iter().any(|e| FAR.contains(&e.descriptor.id.as_str()))
+        let d = &self.frame.draws[i];
+        let list = &self.frame.effects[d.effects.clone()];
+        d.layer.effect_area == Some(EffectArea::Layer)
+            || list.iter().any(|e| FAR.contains(&e.descriptor.id.as_str()))
     }
 
     pub(crate) fn fit_layer(&self, i: usize, shown: Rect) -> Option<(Fit, Option<Rect>)> {
