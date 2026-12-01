@@ -108,6 +108,7 @@ impl SceneState {
         }
         .min(listing);
         let wake = match &self.host {
+            Some(_) if self.still && !stopped && !self.answered => Wake::At(POLL),
             _ if self.still || stopped => Wake::Idle,
             Some(h) if !self.answered || h.progress().1 < self.awaiting => Wake::Frame,
             Some(_) if self.calm < if busy { CALM } else { SETTLE } => Wake::Frame,

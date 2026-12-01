@@ -22,7 +22,8 @@ the next one, up to four times; one that holds for 30 seconds halves it again, s
 too dear is not tried again while the scene costs the same. Under `auto` a scene whose frames take
 more than twice the interval at the lowest level for 2 seconds stays at `poster_time` until the
 choice changes or the scene is loaded again, with the notice of a still scene (`quality_auto` is
-`still`): on the phone the cost model never stops a scene, only the model triangle limit and that
+`still`). A still scene links its scripts too: it is drawn again every 0.5 s until they first answer
+and then rests with what they returned, and it keeps them when it plays again, whatever changed its level; on the phone the cost model never stops a scene, only the model triangle limit and that
 measurement do; the desktop also keeps still a scene whose estimate at `q0` is over the budget of
 the tier. The phone settings, the app, the tray and `reiwand-ctl quality` (from `GetState`, see `dbus.md`) show the measured average
 against the interval and the last decision (`model`, `steady`, `climbed`, `dropped`, `top`, `held`,

@@ -9,7 +9,7 @@ use std::time::Instant;
 
 impl SceneState {
     pub(in super::super) fn link(&mut self, scripts: &mut Scripts, output: &str) {
-        if self.still || !self.runtime.uses().scripts {
+        if !self.runtime.uses().scripts {
             return;
         }
         let old = self.host.take();

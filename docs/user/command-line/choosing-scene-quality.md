@@ -25,7 +25,8 @@ Only the automatic choice stops a scene. A scene stays still on its poster with 
 - it draws more model triangles than its class admits.
 
 Such a scene plays at the chosen fixed level and, with `min-q1` or `min-q2`, at that minimum (or
-higher if it fits).
+higher if it fits). Its scripts run in both cases: the still poster shows what they return for it,
+as `reiwand-ctl render` does, and the scene that plays again keeps them running.
 
 ## Cost warnings
 

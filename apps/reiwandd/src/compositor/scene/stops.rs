@@ -1,3 +1,6 @@
+#[path = "stops/scripted.rs"]
+mod scripted;
+
 use super::*;
 use crate::scenes::ScenePack;
 use reiwand_core::QualityChoice;
