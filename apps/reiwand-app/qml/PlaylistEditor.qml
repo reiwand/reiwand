@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls as QQC2
-import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
 FocusScope {
@@ -19,6 +18,7 @@ FocusScope {
     readonly property var shownNow: (playlist.outputs ?? []).map(output => (editor.page.screens[output] ?? {}).item ?? "")
     property var items: []
     readonly property alias rows: rows
+    readonly property alias rotating: rotating
     readonly property alias interval: interval
     readonly property alias wallpapers: wallpapers
     readonly property alias list: list
@@ -33,26 +33,6 @@ FocusScope {
             "keys": ["Esc"],
             "text": App.tr("Back")
         }]
-    readonly property list<QtObject> actions: [
-        Kirigami.Action {
-            visible: editor.running
-            icon.name: "clock"
-            text: editor.page.shelf.note(editor.playlist)
-            enabled: false
-        },
-        Kirigami.Action {
-            visible: editor.running
-            icon.name: "pause-fill"
-            text: App.tr("Pause the list")
-            onTriggered: editor.stop(true)
-        },
-        Kirigami.Action {
-            visible: editor.running
-            text: App.tr("Stop")
-            onTriggered: editor.stop(false)
-        }
-    ]
-
     function load() {
         if (uid !== "")
             App.query("Get", [uid, first, 500], "Playlists1", reply => editor && reply.playlist.uid === editor.uid && editor.fill(reply.items.slice(0, editor.handAt < 0 ? reply.items.length : editor.sources[editor.handAt].count)));
@@ -89,7 +69,7 @@ FocusScope {
     }
 
     function enter() {
-        rows.children[0].forceActiveFocus(Qt.TabFocusReason);
+        name.forceActiveFocus(Qt.TabFocusReason);
     }
 
     onUidChanged: load()
@@ -113,6 +93,23 @@ FocusScope {
             id: rows
 
             ListRow {
+                id: rotating
+
+                visible: editor.running
+                text: App.tr("Rotating")
+                note: editor.page.shelf.note(editor.playlist)
+                words: [{
+                        "text": App.tr("Pause the list"),
+                        "icon": "stop"
+                    }, {
+                        "text": App.tr("Stop")
+                    }]
+                onWorded: index => editor.stop(index === 0)
+            }
+
+            ListRow {
+                id: name
+
                 text: App.tr("Name")
                 kind: "field"
                 fieldText: editor.playlist.name ?? ""

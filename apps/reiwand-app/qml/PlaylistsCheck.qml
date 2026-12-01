@@ -11,6 +11,9 @@ QtObject {
     property PlaylistHandCheck hand: PlaylistHandCheck {
         page: check.page
     }
+    property PlaylistActionsCheck actions: PlaylistActionsCheck {
+        page: check.page
+    }
 
     function must(ok, text) {
         if (!ok)
@@ -161,6 +164,7 @@ QtObject {
         page.opened = first.uid;
         must(page.skeleton === "options" && page.route.length === 2, "editing a playlist does not open its options");
         must(page.shelf.covers.visible === false && page.bandLow === 0, "the shelf stays under the playlist editor");
+        actions.rotation();
         sources.exercise();
         ordering();
         dragging();
