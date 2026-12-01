@@ -5754,11 +5754,14 @@ msgstr "sáb"
 msgid "Sun"
 msgstr "dom"
 
-#: apps/reiwand-app/qml/PlaylistWallpapers.qml
 #: apps/reiwand-app/qml/SettingsFolders.qml
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
 msgid "Add a folder…"
 msgstr "Añadir una carpeta…"
+
+#: apps/reiwand-app/qml/PlaylistWallpapers.qml
+msgid "Add the pictures of a folder, once…"
+msgstr "Añadir las imágenes de una carpeta, una vez…"
 
 #: apps/reiwand-app/qml/PlaylistWallpapers.qml
 msgid "on screen now"

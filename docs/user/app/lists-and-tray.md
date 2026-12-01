@@ -22,7 +22,7 @@ The card says how many wallpapers it has, how often it changes and whether it is
 | Screen | The screen it runs on. |
 | "What it shows" | Its sources, up to 8, one per row, with how many wallpapers each has and, at the right, "‹ Weight N · P % ›": the arrows change the weight and P is its share of the changes. A folder shows its name; hold the pointer over it to see where it is. "More" has "Edit…", "Move up", "Move down" and "Remove". Removing "Chosen by hand" with wallpapers asks, attached to "More", "Keep its wallpapers" (they come back if you add it again) or "Forget its N wallpapers". |
 | "Add" | Opens, attached to the button: "Provider…" (the photos of a provider, at random), "From my library…" (filters as chips, without writing anything), "Folder…" (and what arrives in it later) and "Chosen by hand". |
-| The wallpapers chosen by hand | Each with Remove (it removes only that wallpaper) and the handle for ordering, with "Add wallpapers…" and "Add a folder…". Above them, at the right end, "Remove all" in coral words. |
+| The wallpapers chosen by hand | Each with Remove (it removes only that wallpaper) and the handle for ordering, with "Add wallpapers…" and "Add the pictures of a folder, once…" (it copies what is in the folder now; "Folder…" in "Add" is the one that follows it). Above them, at the right end, "Remove all" in coral words. |
 
 A source shows all its wallpapers before repeating one, and the weight decides how many of the
 changes are its own: weights 3 and 1 give three of every four changes to the first. A source with
