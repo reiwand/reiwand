@@ -63,11 +63,12 @@ fn a_scene_of_the_previous_schema_is_converted_when_it_opens_and_its_file_kept_b
     let current: Value = serde_json::from_str(&fs::read_to_string(example).unwrap()).unwrap();
     let mut scene = current.clone();
     scene["schema"] = "reiwand.scene/6".into();
-    scene["particles"]
-        .as_object_mut()
-        .unwrap()
-        .values_mut()
-        .for_each(|s| drop(s["init"]["tilt"].as_object_mut().unwrap().remove("angle_exponent")));
+    for s in scene["particles"].as_object_mut().unwrap().values_mut() {
+        s["init"]["tilt"].as_object_mut().unwrap().remove("angle_exponent");
+        for g in s["forces"].as_array_mut().unwrap().iter_mut().filter_map(|f| f.get_mut("gravity")) {
+            *g = g["plane"].take();
+        }
+    }
     let text = serde_json::to_string_pretty(&scene).unwrap();
     fs::write(dir.join("scene.json"), &text).unwrap();
     let project = Project::open(&dir).unwrap();

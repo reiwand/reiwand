@@ -6,7 +6,7 @@ fn falling(ramp: &str) -> Value {
     json!({ "fall": { "capacity": 200, "seed": 3,
         "emitters": [{ "shape": { "point": [80, 10] }, "bursts": [{ "count": 200 }] }],
         "init": { "life": [2, 2], "speed": [0, 0], "size": [2, 2] },
-        "forces": [{ "gravity": [0, 1000], "window": [0, 1, 1, 1], "ramp": ramp }] } })
+        "forces": [{ "gravity": { "plane": [0, 1000], "depth": 0 }, "window": [0, 1, 1, 1], "ramp": ramp }] } })
 }
 
 #[test]

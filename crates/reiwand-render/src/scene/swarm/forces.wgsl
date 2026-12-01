@@ -24,6 +24,7 @@ fn pull(p: ptr<function, Particle>, k: u32, t: f32, dt: f32, g: ptr<function, Pu
     switch u32(f.x) {
         case 1u: {
             add = f.yz;
+            (*g).lift += f.w * w;
         }
         case 2u: {
             (*g).drag += f.y * w;

@@ -30,7 +30,7 @@ fn masks_stop_falling_particles_on_their_opaque_part() {
         (0..50 * 25).flat_map(|i| [255, 255, 255, if i / 50 >= 15 { 255 } else { 0 }]).collect();
     let system = json!({ "capacity": 100, "seed": 1,
         "emitters": [{ "shape": { "box": { "from": [20, 0], "to": [180, 10] } }, "bursts": [{ "count": 80 }] }],
-        "init": { "life": [30, 30], "speed": [0, 0], "size": [2, 2] }, "forces": [{ "gravity": [0, 400] }],
+        "init": { "life": [30, 30], "speed": [0, 0], "size": [2, 2] }, "forces": [{ "gravity": { "plane": [0, 400], "depth": 0 } }],
         "collide": [{ "bounds": { "mask": { "texture": "floor", "threshold": 0.5 } }, "bounce": 0.3 }] });
     let s = scene(system, json!({ "floor": { "path": "floor.png" } }));
     let rt = Runtime::new(Arc::new(s), Values::new());

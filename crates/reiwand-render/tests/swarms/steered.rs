@@ -54,8 +54,7 @@ fn every_collider_and_response_agrees_on_both_paths() {
         json!({ "bounds": { "plane": { "point": [0, 60], "normal": [0, -1] } }, "kill": true }),
     ];
     for wall in walls {
-        let systems =
-            json!({ "s": moving(json!({ "forces": [{ "gravity": [0, 30] }], "collide": [wall] })) });
+        let systems = json!({ "s": moving(json!({ "forces": [{ "gravity": { "plane": [0, 30], "depth": 0 } }], "collide": [wall] })) });
         let Some(found) = both(r, &systems, &layers(), 20) else { return };
         agree(&wall.to_string(), &found, 0.05);
         let stuck = |list: &[reiwand_scene::Particle]| list.iter().filter(|p| p.spare[0] > 0.5).count();
@@ -71,7 +70,7 @@ fn ropes_and_long_trails_share_their_geometry_on_both_paths() {
     let mut s = system(
         json!({ "point": [10, 20] }),
         init,
-        json!({ "render": render, "forces": [{ "gravity": [0, 15] }] }),
+        json!({ "render": render, "forces": [{ "gravity": { "plane": [0, 15], "depth": 0 } }] }),
     );
     s["emitters"][0]["rate"] = json!(20);
     s["emitters"][0]["max_per_step"] = json!(1);

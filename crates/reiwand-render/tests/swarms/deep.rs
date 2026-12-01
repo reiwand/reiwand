@@ -99,8 +99,22 @@ fn a_linear_drag_agrees_on_both_paths() {
     let Some(r) = renderer() else { return };
     let init = json!({ "life": [3, 3], "speed": [40, 90], "angle": [0, 360], "depth": [0, 100], "depth_speed": [200, 300] });
     let more = json!({ "capacity": 64, "drag_law": "linear", "perspective": { "focal": 200, "near": 1, "drag": "all" },
-        "forces": [{ "drag": 2 }, { "gravity": [0, 50] }] });
+        "forces": [{ "drag": 2 }, { "gravity": { "plane": [0, 50], "depth": 0 } }] });
     let systems = json!({ "s": system(json!({ "box": { "from": [40, 20], "to": [120, 60] } }), init, more) });
     let Some(found) = both(r, &systems, &layers(), 24) else { return };
     agree("linear drag", &found, 0.05);
+}
+
+#[test]
+fn gravity_in_depth_agrees_on_both_paths() {
+    let Some(r) = renderer() else { return };
+    let init = json!({ "life": [3, 3], "speed": [40, 90], "angle": [0, 360], "depth": [0, 100], "depth_speed": [0, 0] });
+    for law in ["exponential", "linear"] {
+        let more = json!({ "capacity": 64, "drag_law": law, "perspective": { "focal": 200, "near": 1, "drag": "all" },
+            "forces": [{ "drag": 0.5 }, { "gravity": { "plane": [0, 50], "depth": 200 } }] });
+        let systems = json!({ "s": system(json!({ "box": { "from": [40, 20], "to": [120, 60] } }), init.clone(), more) });
+        let Some(found) = both(r, &systems, &layers(), 24) else { return };
+        agree(&format!("gravity in depth, {law} drag"), &found, 0.05);
+        assert!(found[1].iter().all(|p| p.depth[1] > 10.0), "the gravity in depth pushes away on the GPU");
+    }
 }

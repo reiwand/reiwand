@@ -39,7 +39,7 @@ A list of up to 16, applied at each step:
 
 | Force | What it does |
 |-------|--------------|
-| `{ "gravity": [x, y] }` | A constant acceleration, in pixels per second squared. |
+| `{ "gravity": { "plane": [x, y], "depth": z } }` | A constant acceleration, in pixels per second squared, always written with both parts. At each step it adds `gravity × step` to the speed and the particle then moves by the new speed. `plane` pulls on the screen; `depth` pulls in depth (more is farther, less comes toward the viewer) and acts only with `perspective`; `0` is the gravity of scenes before `reiwand.scene/7`. Either part can follow a value. |
 | `{ "drag": k }` | Slows them down. |
 | `{ "turbulence": { "strength", "scale" } }` | A noise that drags them. Also `speed`, `time_scale` and `mask`. |
 | `{ "attractor": { "target", "strength" } }` | Attracts them (with negative strength, repels them). `target` is a point, `"cursor"` or a control point. With `radius` it does not act beyond it, and `falloff` is `constant`, `linear` or `inverse_square`. |

@@ -27,15 +27,19 @@ fn an_emitter_bursts_pauses_waits_follows_and_listens() {
 fn a_force_acts_inside_a_window_of_the_life_and_a_system_locks_values() {
     let root = tempfile::tempdir().unwrap();
     let mut p = project(&root);
-    edit(&mut p, "force", json!({"force": {"gravity": [0, 40]}})).unwrap();
+    edit(&mut p, "force", json!({"force": {"gravity": { "plane": [0, 40], "depth": 0 }}})).unwrap();
     let last = system(&p)["forces"].as_array().unwrap().len() - 1;
     edit(&mut p, "window", json!({"index": last, "window": [0, 0.1, 0.8, 1]})).unwrap();
     assert_eq!(system(&p)["forces"][last]["window"], json!([0.0, 0.1, 0.8, 1.0]));
     assert!(edit(&mut p, "window", json!({"index": last, "window": [0.5, 0.1, 0.8, 1]})).is_err());
     assert!(edit(&mut p, "window", json!({"index": 40, "window": [0, 0, 1, 1]})).is_err());
-    edit(&mut p, "force", json!({"index": last, "force": {"gravity": [0, 200]}})).unwrap();
+    edit(&mut p, "force", json!({"index": last, "force": {"gravity": { "plane": [0, 200], "depth": 0 }}}))
+        .unwrap();
     let kept = &system(&p)["forces"][last];
-    assert_eq!((&kept["gravity"], &kept["window"]), (&json!([0, 200]), &json!([0.0, 0.1, 0.8, 1.0])));
+    assert_eq!(
+        (&kept["gravity"], &kept["window"]),
+        (&json!({ "plane": [0, 200], "depth": 0 }), &json!([0.0, 0.1, 0.8, 1.0]))
+    );
     edit(&mut p, "window", json!({"index": last})).unwrap();
     assert_eq!(system(&p)["forces"][last]["window"], json!([0.0, 0.0, 1.0, 1.0]));
     edit(&mut p, "ramp", json!({"index": last, "ramp": "linear"})).unwrap();

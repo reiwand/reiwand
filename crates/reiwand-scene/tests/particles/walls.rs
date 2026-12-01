@@ -41,7 +41,7 @@ fn circles_with_inside_hold_particles_and_segments_block_them() {
 fn sticking_particles_stay_where_they_hit() {
     let floor = json!([{ "bounds": { "plane": { "point": [0, 70], "normal": [0, -1] } }, "stick": true }]);
     let mut s = walled(floor, json!({ "point": [100, 20] }));
-    s["forces"] = json!([{ "gravity": [0, 400] }]);
+    s["forces"] = json!([{ "gravity": { "plane": [0, 400], "depth": 0 } }]);
     let early = alive(s.clone(), 30);
     let later = alive(s, 60);
     let stuck: Vec<&Particle> = later.iter().filter(|p| p.spare[0] > 0.5).collect();

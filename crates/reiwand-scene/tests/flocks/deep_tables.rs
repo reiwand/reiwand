@@ -9,7 +9,7 @@ fn rows(depth: Json, depth_speed: Json) -> Json {
 
 fn system(births: Json, more: Json) -> Json {
     let mut s = still(json!({ "emitters": [{ "shape": { "point": [960, 333.3] }, "births": births }],
-        "forces": [{ "gravity": [0, 100] }] }));
+        "forces": [{ "gravity": { "plane": [0, 100], "depth": 0 } }] }));
     more.as_object().unwrap().iter().for_each(|(k, v)| s[k] = v.clone());
     s
 }

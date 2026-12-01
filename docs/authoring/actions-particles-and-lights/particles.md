@@ -294,15 +294,15 @@ Adds, replaces or removes a force that acts on the particles. Without `index` it
 | Argument | Type | What it means |
 |---|---|---|
 | `system` | text | (required) Id of the system. |
-| `force` | any JSON value | The force: `{"gravity":[x,y]}`, `{"wind":[x,y]}`, `{"drag":k}`, `{"turbulence":{"strength":s,"scale":c}}`, `{"attractor":{"target":"cursor","strength":s}}` (negative, it repels), `{"vortex":{"axis":[0,0,1],"center":[x,y],"strength":s}}`, `{"orbit":{"center":[x,y],"strength":s}}`, `{"noise":s}`, `{"cap":speed}`, `{"torque":k}`, `{"spin_drag":k}`, `{"oscillate":{"what":"position","from":"top","freq":[a,b],"scale":[a,b]}}`, `{"slow_near":{"target":[x,y],"inner":r1,"outer":r2,"factor":f}}`, `{"keep_distance":{"target":"p0","distance":d,"strength":s}}` or `{"keep_between":{"from":"p0","to":"p1","strength":s}}`. A target is a point, `"cursor"` or a control point. |
+| `force` | any JSON value | The force: `{"gravity":{"plane":[x,y],"depth":z}}` (`depth` pulls in depth with `perspective`, more is farther), `{"wind":[x,y]}`, `{"drag":k}`, `{"turbulence":{"strength":s,"scale":c}}`, `{"attractor":{"target":"cursor","strength":s}}` (negative, it repels), `{"vortex":{"axis":[0,0,1],"center":[x,y],"strength":s}}`, `{"orbit":{"center":[x,y],"strength":s}}`, `{"noise":s}`, `{"cap":speed}`, `{"torque":k}`, `{"spin_drag":k}`, `{"oscillate":{"what":"position","from":"top","freq":[a,b],"scale":[a,b]}}`, `{"slow_near":{"target":[x,y],"inner":r1,"outer":r2,"factor":f}}`, `{"keep_distance":{"target":"p0","distance":d,"strength":s}}` or `{"keep_between":{"from":"p0","to":"p1","strength":s}}`. A target is a point, `"cursor"` or a control point. |
 | `index` | integer | Force that is replaced or removed. |
 | `remove` | yes/no | With `index`, removes it. Default `false`. |
 
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
-reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","force":{"gravity":[0,-30]}}}'
+reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","force":{"gravity":{"plane":[0,-30],"depth":0}}}}'
 reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","force":{"attractor":{"target":"cursor","strength":5000}}}}'
-reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","index":0,"force":{"gravity":[0,-60]}}}'
+reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","index":0,"force":{"gravity":{"plane":[0,-60],"depth":0}}}}'
 reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","index":1,"remove":true}}'
 ```
 
@@ -318,7 +318,7 @@ Sets or removes a force's life window: in what part of the particle's life it ap
 
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
-reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","force":{"gravity":[0,-30]}}}'
+reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","force":{"gravity":{"plane":[0,-30],"depth":0}}}}'
 reiwand-ctl scene act my-scene particles '{"window":{"system":"sparks","index":0,"window":[0,0.1,0.8,1]}}'
 ```
 
@@ -334,7 +334,7 @@ Sets how a force's life window fades in and out: in a straight line or easing (t
 
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
-reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","force":{"gravity":[0,-30]}}}'
+reiwand-ctl scene act my-scene particles '{"force":{"system":"sparks","force":{"gravity":{"plane":[0,-30],"depth":0}}}}'
 reiwand-ctl scene act my-scene particles '{"ramp":{"system":"sparks","index":0,"ramp":"linear"}}'
 ```
 

@@ -863,22 +863,25 @@
       "forces": [
         {
           "gravity": {
-            "invert": false,
-            "map": {
-              "breeze": [
-                22,
-                16
-              ],
-              "calm": [
-                0,
-                14
-              ],
-              "gale": [
-                60,
-                20
-              ]
+            "plane": {
+              "invert": false,
+              "map": {
+                "breeze": [
+                  22,
+                  16
+                ],
+                "calm": [
+                  0,
+                  14
+                ],
+                "gale": [
+                  60,
+                  20
+                ]
+              },
+              "prop": "wind"
             },
-            "prop": "wind"
+            "depth": 0
           },
           "window": [
             0,

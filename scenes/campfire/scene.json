@@ -703,10 +703,13 @@
       "first_step": "at_start",
       "forces": [
         {
-          "gravity": [
-            0,
-            -420
-          ],
+          "gravity": {
+            "plane": [
+              0,
+              -420
+            ],
+            "depth": 0
+          },
           "window": [
             0,
             0,
@@ -941,10 +944,13 @@
       "first_step": "at_start",
       "forces": [
         {
-          "gravity": [
-            0,
-            260
-          ],
+          "gravity": {
+            "plane": [
+              0,
+              260
+            ],
+            "depth": 0
+          },
           "window": [
             0,
             0,

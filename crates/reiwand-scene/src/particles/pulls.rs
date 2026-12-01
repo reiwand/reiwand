@@ -55,7 +55,10 @@ impl Check<'_> {
             c.range(&format!("{q}/radius"), radius, 0.0, 1e5);
         };
         match force {
-            Force::Gravity(v) => self.value(q, v),
+            Force::Gravity { plane, depth } => {
+                self.value(&format!("{q}/plane"), plane);
+                self.value(&format!("{q}/depth"), depth);
+            }
             Force::Drag(v) | Force::Noise(v) => self.value(q, v),
             Force::Turbulence { strength, scale, speed, time_scale, mask } => {
                 self.value(&format!("{q}/strength"), strength);

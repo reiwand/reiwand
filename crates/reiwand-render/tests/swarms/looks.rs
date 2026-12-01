@@ -75,7 +75,7 @@ fn particles_bounce_on_the_opaque_part_of_a_mask() {
     let rain = json!({ "capacity": 80, "seed": 2,
         "emitters": [{ "shape": { "box": { "from": [10, 0], "to": [150, 6] } }, "bursts": [{ "count": 60 }] }],
         "init": { "life": [30, 30], "speed": [0, 0], "size": [2, 2] },
-        "forces": [{ "gravity": [0, 300] }],
+        "forces": [{ "gravity": { "plane": [0, 300], "depth": 0 } }],
         "collide": [{ "bounds": { "mask": { "texture": "floor" } }, "bounce": 0.2, "friction": 0.5 }] });
     let scene =
         (json!({ "rain": rain }), json!([layer("rain", "add")]), json!({ "floor": { "path": "floor.png" } }));

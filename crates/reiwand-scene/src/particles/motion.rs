@@ -30,7 +30,10 @@ pub(super) fn simulate(p: &mut Particle, s: &Sim, mirror: &[Event], points: &[[f
         let r = r2.sqrt().max(1e-3);
         let n = [d[0] / r, d[1] / r];
         let add = match f[0] as u32 {
-            1 => [f[1], f[2]],
+            1 => {
+                lift += f[3] * w;
+                [f[1], f[2]]
+            }
             2 => {
                 drag += f[1] * w;
                 [0.0; 2]

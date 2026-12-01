@@ -15,7 +15,7 @@ ctl scene act "$craft" particles '{"start": {"ranges": {"gradient": [[0, "#00000
 [ -z "$(scene_doc "$craft" /scene/particles/dust/init/palette)" ] || fail "the palette stayed beside the gradient"
 ctl scene act "$craft" particles '{"start": {"clear": ["gradient"], "system": "dust"}}' || fail "the gradient was not removed"
 ctl scene act "$craft" particles '{"window": {"index": 0, "system": "dust", "window": [0.0, 0.2, 0.8, 1.0]}}' || fail "the force took no window of the life"
-ctl scene act "$craft" particles '{"force": {"force": {"gravity": [0, 200]}, "index": 0, "system": "dust"}}' || fail "the force was not replaced"
+ctl scene act "$craft" particles '{"force": {"force": {"gravity": {"plane": [0, 200], "depth": 0}}, "index": 0, "system": "dust"}}' || fail "the force was not replaced"
 [ "$(scene_doc "$craft" /scene/particles/dust/forces/0/window | tr -d " \n")" = '[0.0,0.2,0.8,1.0]' ] || fail "replacing the force dropped its window"
 ctl scene act "$craft" particles '{"window": {"index": 0, "system": "dust"}}' || fail "the window was not removed"
 ctl scene act "$craft" particles '{"settings": {"lock": ["size", "speed"], "system": "dust"}}' || fail "nothing was locked"

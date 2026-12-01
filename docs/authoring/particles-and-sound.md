@@ -44,7 +44,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
       "drag_law": "exponential",
       "first_step": "at_start",
       "forces": [
-        { "gravity": [0, -20], "window": [0, 0, 1, 1] },
+        { "gravity": { "plane": [0, -20], "depth": 0 }, "window": [0, 0, 1, 1] },
         {
           "turbulence": {
             "strength": 30, "scale": 0.004, "mask": [1, 1], "speed": 0, "time_scale": 1
@@ -79,7 +79,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         "tilt": { "angle": [[0, 0], [0, 0]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] }
       },
       "forces": [
-        { "gravity": [12, 0], "window": [0, 0, 1, 1] }, { "noise": 6, "window": [0, 0, 1, 1] }
+        { "gravity": { "plane": [12, 0], "depth": 0 }, "window": [0, 0, 1, 1] }, { "noise": 6, "window": [0, 0, 1, 1] }
       ],
       "render": {
         "size_over_life": [[0, 1], [1, 1]], "angle": null, "aspect": 1, "blend": "layer", "color_over_life": [],
@@ -105,7 +105,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
       "drag_law": "exponential",
       "first_step": "at_start",
       "forces": [
-        { "gravity": [0, -30], "window": [0, 0, 1, 1] },
+        { "gravity": { "plane": [0, -30], "depth": 0 }, "window": [0, 0, 1, 1] },
         {
           "noise_field": {
             "strength": { "min": 40, "max": 160 }, "phase": { "min": 0, "max": 600 },

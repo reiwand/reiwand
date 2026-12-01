@@ -12,6 +12,7 @@ mod blends;
 mod capped;
 mod drifts;
 mod extremes;
+mod fallen;
 mod fields;
 mod filled;
 mod listened;
@@ -38,7 +39,7 @@ fn sparks() -> Json {
         "capacity": 500, "seed": 3,
         "emitters": [{ "shape": { "box": { "from": [0, 80], "to": [200, 100] } }, "rate": 200 }],
         "init": { "life": [0.5, 1.5], "speed": [20, 60], "angle": [250, 290], "size": [2, 4] },
-        "forces": [{ "gravity": [0, 30] }, { "turbulence": { "strength": 20, "scale": 0.05 } }, { "drag": 0.2 }],
+        "forces": [{ "gravity": { "plane": [0, 30], "depth": 0 } }, { "turbulence": { "strength": 20, "scale": 0.05 } }, { "drag": 0.2 }],
         "collide": [{ "bounds": "canvas", "bounce": 0.5 }]
     })
 }

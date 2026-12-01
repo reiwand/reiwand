@@ -978,16 +978,19 @@
       "forces": [
         {
           "gravity": {
-            "invert": false,
-            "kind": "relative",
-            "unit": "db",
-            "audio": "bass",
-            "scale": 220,
-            "offset": 4,
-            "smooth": {
-              "up": 0.3,
-              "down": 1.5
-            }
+            "plane": {
+              "invert": false,
+              "kind": "relative",
+              "unit": "db",
+              "audio": "bass",
+              "scale": 220,
+              "offset": 4,
+              "smooth": {
+                "up": 0.3,
+                "down": 1.5
+              }
+            },
+            "depth": 0
           },
           "window": [
             0,

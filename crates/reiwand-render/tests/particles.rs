@@ -73,7 +73,7 @@ fn fountain() -> Value {
         "capacity": 1500, "seed": 11, "prewarm": 1.0,
         "emitters": [{ "shape": { "circle": { "center": [80, 70], "radius": 6 } }, "rate": 400 }, { "shape": "edge", "bursts": [{ "count": 60, "every": 0.5 }] }],
         "init": { "life": [0.4, 1.6], "speed": [30, 90], "angle": [240, 300], "size": [2, 5], "color": ["#ffd27a", "#ff7a3d"] },
-        "forces": [{ "gravity": [0, 40] }, { "turbulence": { "strength": 25, "scale": 0.05 } }, { "attractor": { "target": [80, 20], "strength": 1500 } }, { "drag": 0.3 }],
+        "forces": [{ "gravity": { "plane": [0, 40], "depth": 0 } }, { "turbulence": { "strength": 25, "scale": 0.05 } }, { "attractor": { "target": [80, 20], "strength": 1500 } }, { "drag": 0.3 }],
         "collide": [{ "bounds": "canvas", "bounce": 0.4, "friction": 0.1 }, { "bounds": { "circle": { "center": [40, 40], "radius": 10 } }, "kill": true }]
     } })
 }

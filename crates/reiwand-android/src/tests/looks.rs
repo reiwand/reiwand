@@ -8,7 +8,7 @@ pub(super) fn drawn() {
     let rain = json!({ "capacity": 60, "seed": 3,
         "emitters": [{ "shape": { "box": { "from": [4, 0], "to": [60, 4] } }, "rate": 60 }],
         "init": { "life": [2, 2], "speed": [0, 0], "size": [3, 3], "gradient": [[0, "#ff0000"], [1, "#0000ff"]] },
-        "forces": [{ "gravity": [0, 200] }],
+        "forces": [{ "gravity": { "plane": [0, 200], "depth": 0 } }],
         "collide": [{ "bounds": { "mask": { "texture": "floor" } }, "bounce": 0.2 }],
         "render": { "order": "newest", "trail": { "length": 6, "width": 0.5 } } });
     let glow = json!({ "audio": [0, 3], "kind": "relative", "unit": "db", "of": 16, "reduce": "max", "bounds": [0.1, 0.9], "exponent": 2,

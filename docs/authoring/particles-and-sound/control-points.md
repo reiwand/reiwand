@@ -57,7 +57,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       },
       "drag_law": "exponential",
       "first_step": "at_start",
-      "forces": [{ "gravity": [0, 500], "window": [0, 0, 1, 1] }],
+      "forces": [{ "gravity": { "plane": [0, 500], "depth": 0 }, "window": [0, 0, 1, 1] }],
       "render": {
         "trail": {
           "length": 12, "width": 0.6, "segments": null, "subdivide": 0, "textured": false,
@@ -159,7 +159,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       "drag_law": "exponential",
       "first_step": "at_start",
       "forces": [
-        { "gravity": [0, 160], "window": [0, 0, 1, 1] }, { "drag": 0.8, "window": [0, 0, 1, 1] }
+        { "gravity": { "plane": [0, 160], "depth": 0 }, "window": [0, 0, 1, 1] }, { "drag": 0.8, "window": [0, 0, 1, 1] }
       ],
       "render": {
         "size_over_life": [[0, 1], [1, 0]], "color_over_life": [[0, "#ffffff"], [1, "#ffffff00"]],
@@ -193,10 +193,13 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       "first_step": "at_start",
       "forces": [
         {
-          "gravity": [
-            0,
-            160
-          ],
+          "gravity": {
+            "plane": [
+              0,
+              160
+            ],
+            "depth": 0
+          },
           "window": [
             0,
             0,

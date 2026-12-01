@@ -19,7 +19,7 @@ ctl scene act "$craft" particles '{"settings": {"capacity": 300, "prewarm": 1, "
 ctl scene act "$craft" particles '{"start": {"ranges": {"color": ["#ffffff", "#88ccff"], "life": [1, 3, null], "size": [2, 5, null], "velocity": [[-10, 0], [10, -40]]}, "system": "dust"}}' ||
   fail "the starting ranges were not set"
 ctl scene act "$craft" particles '{"start": {"clear": ["velocity"], "system": "dust"}}' || fail "the velocity range was not cleared"
-ctl scene act "$craft" particles '{"force": {"force": {"gravity": [0, 40]}, "system": "dust"}}' || fail "no gravity was added"
+ctl scene act "$craft" particles '{"force": {"force": {"gravity": {"plane": [0, 40], "depth": 0}}, "system": "dust"}}' || fail "no gravity was added"
 ctl scene act "$craft" particles '{"force": {"force": {"drag": 0.2}, "index": 0, "system": "dust"}}' || fail "the force was not replaced"
 ctl scene act "$craft" particles '{"force": {"force": {"oscillate": {"from": "top", "freq": [1, 2], "scale": [0.5, 1], "what": "size"}}, "system": "dust"}}' || fail "no swing was added"
 ctl scene act "$craft" particles '{"force": {"force": {"attractor": {"falloff": "linear", "strength": 30, "target": [40, 30]}}, "system": "dust"}}' || fail "no attractor was added"

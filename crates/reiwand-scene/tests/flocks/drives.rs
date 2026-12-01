@@ -12,14 +12,15 @@ fn speed(p: &Particle) -> f32 {
 
 #[test]
 fn caps_spins_windows_and_brakes() {
-    let mut capped = driven(json!([{ "gravity": [0, 4000] }, { "cap": 25 }]), json!({}));
+    let mut capped =
+        driven(json!([{ "gravity": { "plane": [0, 4000], "depth": 0 } }, { "cap": 25 }]), json!({}));
     capped.run(0.5);
     assert!(capped.alive(0).iter().all(|p| speed(p) <= 25.01), "{:?}", capped.alive(0)[0].vel);
     let mut spun = driven(json!([{ "torque": 90 }, { "spin_drag": 1 }]), json!({}));
     spun.run(1.0);
     let spin = spun.alive(0)[0].spin;
     assert!(spin > 40.0 && spin < 90.0, "{spin}");
-    let late = json!([{ "gravity": [0, 100], "window": [0.5, 0.5, 1, 1] }]);
+    let late = json!([{ "gravity": { "plane": [0, 100], "depth": 0 }, "window": [0.5, 0.5, 1, 1] }]);
     let mut waited = driven(late.clone(), json!({ "life": [2, 2] }));
     waited.run(0.9);
     assert!(waited.alive(0).iter().all(|p| p.vel == [0.0, 0.0]), "no gravity before half the life");

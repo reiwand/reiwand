@@ -13,6 +13,11 @@ fn before(mut doc: Value) -> Value {
     doc["schema"] = json!(upgrade::FROM);
     for system in doc["particles"].as_object_mut().unwrap().values_mut() {
         system["init"]["tilt"].as_object_mut().map(|t| t.remove("angle_exponent"));
+        for force in system["forces"].as_array_mut().into_iter().flatten() {
+            if let Some(g) = force.get_mut("gravity") {
+                *g = g["plane"].take();
+            }
+        }
     }
     doc
 }

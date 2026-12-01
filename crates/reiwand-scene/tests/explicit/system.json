@@ -18,7 +18,7 @@
     "velocity": [[0, 0], [10, 10], 1]
   },
   "forces": [
-    { "gravity": [0, 30] },
+    { "gravity": { "plane": [0, 30], "depth": 0 } },
     { "turbulence": { "strength": 20, "scale": 0.05 } },
     { "attractor": { "target": [130, 50], "strength": 100 } },
     { "vortex": { "center": [100, 50], "strength": 200, "ring": { "radius": 10, "width": 5, "pull": 1 } } },

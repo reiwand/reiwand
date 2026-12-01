@@ -52,7 +52,7 @@ fn extreme_systems_neither_overflow_nor_panic() {
             { "shape": "edge", "rate": { "keys": [[0, 1e6], [1, 1e6]], "scale": 1e6 }, "bursts": [{ "count": 200000, "every": 0.02 }] },
             { "shape": "edge", "rate": 1e5, "bursts": [{ "count": 200000, "on": "beat" }] }],
         "init": { "life": [200, 200], "speed": [0, 0] },
-        "forces": [{ "gravity": [1e6, 0] }, { "turbulence": { "strength": 10, "scale": 1 } }] });
+        "forces": [{ "gravity": { "plane": [1e6, 0], "depth": 0 } }, { "turbulence": { "strength": 10, "scale": 1 } }] });
     let text = scene(flood, true);
     assert_eq!(issues(serde_json::from_str::<Json>(&text).unwrap()["particles"]["dots"].clone()), []);
     let cloud = run(&text, 2400, Quality::Q3);

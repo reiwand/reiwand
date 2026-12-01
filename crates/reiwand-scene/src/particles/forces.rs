@@ -24,7 +24,10 @@ pub enum Falloff {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Force {
-    Gravity(Value<Vec2>),
+    Gravity {
+        plane: Value<Vec2>,
+        depth: Value<f32>,
+    },
     Drag(Value<f32>),
     Turbulence {
         strength: Value<f32>,

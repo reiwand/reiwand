@@ -24,9 +24,9 @@ pub(super) fn forces(sim: &mut Sim, s: &System, room: &Room, cx: &Context) {
         };
         let reach = |r: f32, f: Falloff| [r, fall(f), 0.0, -1.0];
         let (head, a, b) = match &o.force {
-            Force::Gravity(g) => {
-                let [x, y] = g.get(cx).0;
-                ([1.0, x, y, 0.0], NONE, NONE)
+            Force::Gravity { plane, depth } => {
+                let [x, y] = plane.get(cx).0;
+                ([1.0, x, y, depth.get(cx)], NONE, NONE)
             }
             Force::Drag(k) => ([2.0, k.get(cx), 0.0, 0.0], NONE, NONE),
             Force::Turbulence { strength, scale, speed, time_scale, mask } => {

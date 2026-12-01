@@ -5,7 +5,7 @@ fn roped(render: Json, rate: f32) -> Json {
         sparks(),
         json!({ "emitters": [{ "shape": { "point": [20, 50] }, "rate": rate, "max_per_step": 1 }],
             "init": { "life": [2, 2], "speed": [60, 60], "angle": [0, 0], "size": [4, 4] },
-            "forces": [{ "gravity": [0, 20] }], "collide": [], "render": render }),
+            "forces": [{ "gravity": { "plane": [0, 20], "depth": 0 } }], "collide": [], "render": render }),
     )
 }
 
