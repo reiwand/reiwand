@@ -110,7 +110,7 @@ folder: `flatpak override --user --filesystem=/path:ro io.github.reiwand.Reiwand
 covers from `/tmp`: `flatpak override --user --nofilesystem=/tmp io.github.reiwand.Reiwand` (the
 title, the album and the progress still arrive).
 
-A player that is itself a Flatpak (Kodi, for one) keeps its covers in its own folder, `~/.var/app/<its id>/…`, which the sandbox of Reiwand cannot see: the wallpaper then shows the placeholder, and the log of the service says `cannot read the cover file <path>: <reason>` once per track. To show them, give that folder read-only: `flatpak override --user --filesystem=<folder>:ro io.github.reiwand.Reiwand`, or the same in Flatseal.
+A player that is itself a Flatpak (Kodi, for one) keeps its covers in its own folder, `~/.var/app/<its id>/…`, which the sandbox of Reiwand cannot see: the wallpaper then shows the placeholder, and [the log of the service](installation/logs.md#flatpak) says `cannot read the cover file <path>: <reason>` once per track. To show them, give that folder read-only: `flatpak override --user --filesystem=<folder>:ro io.github.reiwand.Reiwand`, or the same in Flatseal.
 
 Paths, with `~/.var/app/io.github.reiwand.Reiwand` abbreviated as `APP`: the configuration lives
 in `APP/config/reiwand/`, the library, your own scenes and the depth maps in
