@@ -18,6 +18,7 @@ ColumnLayout {
     QQC2.ComboBox {
         objectName: "waveNumber"
         Layout.fillWidth: true
+        Layout.minimumWidth: Look.e8
         visible: sway.row.modelData.shared
         model: [App.tr("A number of this force"), App.tr("The particle's own number")]
         currentIndex: Math.max(0, sway.numbers.indexOf(sway.live.number))
@@ -41,6 +42,8 @@ ColumnLayout {
             visible: sway.row.moves
 
             QQC2.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
                 text: axis.modelData + " · " + Math.round((sway.live.mask ?? [1, 1])[axis.index] * 100) + " %"
             }
 
@@ -62,6 +65,7 @@ ColumnLayout {
     QQC2.ComboBox {
         objectName: "waveY"
         Layout.fillWidth: true
+        Layout.minimumWidth: Look.e8
         visible: sway.row.moves
         model: [App.tr("Up and down a quarter turn ahead"), App.tr("Up and down ahead by seconds of the number")]
         currentIndex: sway.led ? 1 : 0
@@ -71,6 +75,8 @@ ColumnLayout {
     }
 
     QQC2.Label {
+        Layout.fillWidth: true
+        wrapMode: Text.Wrap
         visible: sway.row.moves && sway.led
         text: App.tr("Seconds ahead for each unit of the number") + " · " + Number(sway.led ? sway.live.y.lead : 0).toLocaleString(Qt.locale(), "f", 2)
     }
@@ -91,6 +97,7 @@ ColumnLayout {
     QQC2.ComboBox {
         objectName: "waveCounted"
         Layout.fillWidth: true
+        Layout.minimumWidth: Look.e8
         visible: sway.row.moves
         model: [App.tr("Sways from its birth"), App.tr("Sways from one step before its birth")]
         currentIndex: Math.max(0, sway.starts.indexOf(sway.live.counted_from))
