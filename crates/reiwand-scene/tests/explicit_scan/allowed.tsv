@@ -51,6 +51,9 @@ gltf/mod.rs	3	reader of the external glTF standard; absent fields take the stand
 gltf/notes.rs	20	reader of the external glTF standard; absent fields take the standard
 guard/cell/build.rs	1	internal computation over runtime values
 guard/cell/mod.rs	1	field of runtime type Wrap, not part of a saved format
+guide.rs	8	runtime type, not serialized as a format; its verdict is only written to the live state and bench report (and 2 more kinds)
+guide/memory.rs	4	Default builds the empty memory in code; a damaged or other-format quality.json is read as empty and a scene never measured starts at q3 (documented); the loader refuses omitted fields
+guide/window.rs	1	runtime type, not serialized as a format
 helper.rs	2	runtime handle in Verdict (skipped by serde or not a file field) (and 1 more kinds)
 hitbox.rs	4	field of runtime type Hitbox, not part of a saved format (and 1 more kinds)
 hooks.rs	2	parameter min/max null means unbounded (script clamp)
@@ -120,9 +123,6 @@ particles/tune.rs	3	lookup or text computation over runtime values (and 1 more k
 particles/wall.rs	1	runtime type, not serialized as a format
 passage.rs	7	field of runtime type Passages, not part of a saved format (and 4 more kinds)
 patch.rs	5	partial-change message; absence means unchanged
-pilot.rs	11	field of runtime type Pilot, not part of a saved format (and 2 more kinds)
-pilot/step.rs	1	runtime type, not serialized as a format
-pilot/window.rs	1	runtime type, not serialized as a format
 pin.rs	1	Attach.offset null is no offset
 played.rs	3	field of runtime type Taken, not part of a saved format (and 2 more kinds)
 pointing.rs	7	field of runtime type Pointing, not part of a saved format (and 4 more kinds)
