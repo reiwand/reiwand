@@ -146,3 +146,36 @@ export function update() { scene.layer('lamp').visible = true; }";
     let (w, h) = picture.dimensions();
     assert!(picture.get_pixel(w / 2, h / 2).0[0] > 200, "the thumbnail was drawn without the script");
 }
+
+const ONCE: &str = "import { scene } from 'reiwand';
+let set = false;
+export function update() { if (!set) { scene.layer('lamp').visible = true; set = true; } }";
+
+#[test]
+fn a_render_goes_on_when_the_scripts_change_nothing_in_a_frame() {
+    if !has_gpu() {
+        return;
+    }
+    let home = tempfile::tempdir().unwrap();
+    let folder = lamp_scene(home.path(), ONCE);
+    let (start, out) = (Instant::now(), home.path().join("still.png"));
+    let mut render = ctl(home.path());
+    render.args(["scene", "render"]).arg(&folder).arg("-o").arg(&out);
+    let done = render.args(["--frames", "4", "--fps", "30", "--size", "32"]).output().unwrap();
+    let said = String::from_utf8_lossy(&done.stderr);
+    assert!(done.status.success() && !said.contains("script host"), "{said}");
+    assert!(start.elapsed() < Duration::from_secs(3), "the render waited {:?}", start.elapsed());
+}
+
+#[test]
+fn the_poster_of_a_scene_goes_on_when_the_scripts_change_nothing_in_a_frame() {
+    if !has_gpu() {
+        return;
+    }
+    let home = tempfile::tempdir().unwrap();
+    let folder = lamp_scene(home.path(), ONCE);
+    let start = Instant::now();
+    let done = ctl(home.path()).args(["scene", "thumbnail"]).arg(&folder).arg("--capture").output().unwrap();
+    assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+    assert!(start.elapsed() < Duration::from_secs(3), "the poster waited {:?}", start.elapsed());
+}
