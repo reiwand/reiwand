@@ -26,7 +26,37 @@ QtObject {
         must(seen.join() === "1,0", "a button that owns Enter does not get it, or Space still clicks it: " + seen.join());
     }
 
+    function everything() {
+        const editor = page.editor;
+        const stale = editor.playlist;
+        editor.playlist = Object.assign({}, stale, {
+            "sources": [{
+                    "kind": "hand",
+                    "value": "",
+                    "weight": 1,
+                    "count": 3
+                }]
+        });
+        const taken = editor.list.take({
+            "playlist": {
+                "uid": editor.uid,
+                "sources": [{
+                        "kind": "hand",
+                        "value": "",
+                        "weight": 1,
+                        "count": 4
+                    }]
+            },
+            "items": ["a", "b", "c", "d"].map(uid => ({
+                        "uid": uid
+                    }))
+        });
+        editor.playlist = stale;
+        must(taken.length === 4, "the wallpapers chosen by hand are cut by the count the page had before, so Ctrl+A misses the last: " + taken.length);
+    }
+
     function exercise() {
         entering();
+        everything();
     }
 }

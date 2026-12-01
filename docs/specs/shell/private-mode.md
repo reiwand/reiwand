@@ -150,7 +150,7 @@ it says "Ctrl+click, Shift or Space chooses several" and, apart at the right end
 (`Selection.end`, shown while `ending`), offers "Remove all" (`ClearEntries`, every entry, also past the 500 shown) as
 quiet coral words with no icon. Ctrl+click or Space chooses a row (a round check over the corner
 of its thumbnail, so nothing in the row moves, and a High night ground), Shift+click or Shift+Up/Down chooses the range from the last
-row chosen, Ctrl+A chooses every row shown; while something is chosen a plain click toggles a row.
+row chosen, Ctrl+A chooses every row shown (the rows are cut by the hand count of the same reply that brings them, so a count from before an Undo never hides the last ones); while something is chosen a plain click toggles a row.
 The line then says "N chosen" in body size (`Selection.size`, smaller than the row above it) with "Remove" (`RemoveEntries` with the positions and uids), "Choose
 all" and "Stop choosing"; while something is chosen, Esc means only "Stop choosing": the keys at the
 foot say so and the "Esc back" beside the path hides (`backHinted`); Delete on a chosen row removes the chosen ones. The Remove of a row

@@ -39,7 +39,7 @@ FocusScope {
         }]
     function load() {
         if (uid !== "")
-            App.query("Get", [uid, first, 500], "Playlists1", reply => editor && reply.playlist.uid === editor.uid && editor.fill(reply.items.slice(0, editor.handAt < 0 ? reply.items.length : editor.sources[editor.handAt].count)));
+            App.query("Get", [uid, first, 500], "Playlists1", reply => editor && reply.playlist.uid === editor.uid && editor.fill(editor.list.take(reply)));
     }
 
     function fill(list) {

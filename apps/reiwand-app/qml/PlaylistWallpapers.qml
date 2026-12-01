@@ -7,6 +7,11 @@ Sublist {
     required property var editor
     readonly property alias hand: hand
 
+    function take(reply) {
+        const own = (reply.playlist.sources ?? []).find(source => source.kind === "hand");
+        return reply.items.slice(0, own ? own.count : reply.items.length);
+    }
+
     movable: editor.manual
     choosable: editor.manual && editor.items.length > 1
     removeText: editor.manual ? App.tr("Remove") : ""
