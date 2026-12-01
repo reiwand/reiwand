@@ -50,6 +50,7 @@
 | `Beam=spot` | [lights](../examples/lights) |
 | `Bend=clockwise` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `BlendSpace=linear` | [advanced-particles](../examples/advanced-particles) |
+| `BlendSpace=srgb` | [group-envelope](../examples/group-envelope) |
 | `Bloom.hdr` | [effects-light](../examples/effects-light) |
 | `Bloom.radius` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Bloom.radius_unit` | [effects-light](../examples/effects-light) |
@@ -78,6 +79,7 @@
 | `CameraPath.loop` | [model-3d](../examples/model-3d) |
 | `Canvas.ambient` | [lights](../examples/lights) |
 | `Canvas.background` | [advanced-particles](../examples/advanced-particles) |
+| `Canvas.blend_space` | [group-envelope](../examples/group-envelope) |
 | `Canvas.bloom` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Canvas.camera` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Canvas.clear` | [advanced-particles](../examples/advanced-particles) |
@@ -152,6 +154,7 @@
 | `HandleSide:array2` | [values-extras](../examples/values-extras) |
 | `Handles.in` | [values-extras](../examples/values-extras) |
 | `Handles.out` | [values-extras](../examples/values-extras) |
+| `Hearing.attack` | [group-envelope](../examples/group-envelope) |
 | `Hearing.release` | [sound](../examples/sound) |
 | `Hsv.sat` | [advanced-particles](../examples/advanced-particles) |
 | `Hsv.steps` | [advanced-particles](../examples/advanced-particles) |
@@ -235,6 +238,7 @@
 | `OscillateRandom=shared` | [advanced-particles](../examples/advanced-particles) |
 | `Outline.color` | [text](../examples/text) |
 | `Param:Color` | [groups-and-masks](../examples/groups-and-masks) |
+| `Param:array#2` | [group-envelope](../examples/group-envelope) |
 | `Param:array2` | [depth](../examples/depth) |
 | `Param:boolean` | [depth](../examples/depth) |
 | `Param:number` | [depth](../examples/depth) |
@@ -275,15 +279,18 @@
 | `Scene.clock` | [advanced-particles](../examples/advanced-particles) |
 | `Scene.effects` | [own-effect](../examples/own-effect) |
 | `Scene.layers` | [advanced-particles](../examples/advanced-particles) |
+| `Scene.listens` | [group-envelope](../examples/group-envelope) |
 | `Scene.particles` | [advanced-particles](../examples/advanced-particles) |
 | `Scene.scripts` | [clock](../examples/clock) |
 | `Scene.timelines` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Scene.transition` | [own-transition](../examples/own-transition) |
+| `SceneListen.channel` | [group-envelope](../examples/group-envelope) |
 | `Script.events` | [follow-pointer](../examples/follow-pointer) |
 | `Script.params` | [spin-by-value](../examples/spin-by-value) |
 | `Script.uses` | [follow-pointer](../examples/follow-pointer) |
 | `ScriptApi=audio` | [sound-reaction](../examples/sound-reaction) |
 | `ScriptApi=camera` | [parallax-follow](../examples/parallax-follow) |
+| `ScriptApi=effects` | [group-envelope](../examples/group-envelope) |
 | `ScriptApi=pointer` | [follow-pointer](../examples/follow-pointer) |
 | `ScriptApi=timers` | [group-by-setting](../examples/group-by-setting) |
 | `ScriptEvent=init` | [random-at-start](../examples/random-at-start) |

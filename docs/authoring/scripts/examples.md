@@ -261,3 +261,81 @@ export function update() {
     scene.parallax = { pointer: 0, offset: p.map((v) => 2 * (v - 0.5)) };
 }
 ```
+
+### 10. Sound levels by group, handed to a shader as a table
+
+*Folder `group-envelope`.* The scene declares two `listens`, `absolute` and `amplitude`, one with
+`"channel": "left"` and one with `"channel": "right"`, and sets `audio` to `attack` 0.001 s and
+`release` 0.01 s, the least smoothing there is, so the script reads each band almost as it is
+measured. On every frame the script reads the 64 bands of each with `audio.heard(n)`, divides
+them by `reference` (what its loudest steady tone reads) and multiplies band `weighted` by
+`weight`; all of those are `params` of the script, written in `scene.json`. It splits each channel
+into 8 groups of bands (the first 16 bands, then groups of 7 and a last one of 6) and keeps, for
+each group, an envelope that is 1 on the first frame with sound and moves towards the larger of
+`floor` times the loudest band and the loudest band of the group, by at most `rise × dt` up and
+`fall × dt` down. Each band is then divided by the envelope of its group (never by less than
+`minimum`), averaged at `average` per second and moved at most `limit × dt` per frame; under
+`cut` everything goes back to 0. The 128 results, left then right, go to the `table` parameter
+`levels` of the scene's own effect `meter`, whose shader reads two of them with
+`table_at(0u, 1u)` and `table_at(0u, 13u)` and draws their mean through a smoothstep as grey.
+A script result comes one frame late, so the script hands over the values one step ahead, as if
+the sound stayed the same for one more frame. Try it with `reiwand-ctl scene render
+docs/authoring/examples/group-envelope --simulate --fps 60 --time 1.5 --audio TRACK -o meter.png`.
+
+**`scripts/groups.js`**
+
+```js
+import { audio, engine, scene } from "reiwand";
+
+const meter = scene.layer("meter").effect("meter");
+const starts = [0, 16, 23, 30, 37, 44, 51, 58];
+const group = Int32Array.from({ length: 128 }, (_, k) => (k < 64 ? 0 : 8) + starts.filter((s) => s <= k % 64).length - 1);
+const amp = new Float32Array(128);
+let law = null;
+let weight = null;
+let now = null;
+
+export function init({ params }) {
+    law = params;
+    weight = Float32Array.from({ length: 64 }, (_, i) => (i === params.weighted ? params.weight : 1));
+}
+
+function next(last, dt) {
+    const top = Math.max(...amp);
+    if (top < law.cut) return null;
+    const env = new Float32Array(16);
+    for (let g = 0; g < 16; g++) {
+        let peak = 0;
+        group.forEach((h, k) => h === g && (peak = Math.max(peak, amp[k])));
+        const goal = Math.max(law.floor * top, peak);
+        env[g] = last ? last.env[g] + Math.min(law.rise * dt, Math.max(-law.fall * dt, goal - last.env[g])) : 1;
+    }
+    const avg = Float32Array.from(last?.avg ?? amp.map(() => 0));
+    const out = Float32Array.from(last?.out ?? amp.map(() => 0));
+    const step = Math.min(1, law.limit * dt);
+    for (let k = 0; k < 128; k++) {
+        const x = amp[k] / Math.max(env[group[k]], law.minimum);
+        avg[k] += (x - avg[k]) * Math.min(1, law.average * dt);
+        out[k] += Math.min(step, Math.max(-step, avg[k] - out[k]));
+    }
+    return { env, avg, out };
+}
+
+export function update() {
+    for (const side of [0, 1]) audio.heard(side).forEach((v, i) => (amp[side * 64 + i] = (v * weight[i]) / law.reference));
+    now = next(now, engine.dt);
+    const shown = now && next(now, engine.dt);
+    meter.set("levels", shown?.out ?? amp.map(() => 0));
+}
+```
+
+**`effects/meter.wgsl`**
+
+```wgsl
+@fragment
+fn fs_meter(in: VertexOut) -> @location(0) vec4<f32> {
+    let v = clamp(0.5 * (table_at(0u, 1u) + table_at(0u, 13u)), 0.0, 1.0);
+    let p = v * v * (3.0 - 2.0 * v);
+    return vec4<f32>(p, p, p, 1.0);
+}
+```

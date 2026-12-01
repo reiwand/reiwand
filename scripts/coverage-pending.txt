@@ -34,7 +34,6 @@ Between.arc
 Between.mode
 Between.span
 Between.taper
-BlendSpace=srgb
 Bloom.knee
 Bloom.limit
 Bloom.tint
@@ -61,7 +60,6 @@ Camera3d.order
 Camera3d.up
 CameraKey.fov
 CameraKey.up
-Canvas.blend_space
 Canvas.fit
 Canvas.fit=center
 Canvas.fit=fit
@@ -146,7 +144,6 @@ Glide.rate
 Glyphs=raster
 Glyphs=sdf
 HandleSide:array
-Hearing.attack
 Hull=capsule
 Hull=sphere
 IkChain.bend
@@ -192,7 +189,6 @@ Layer:model.root_motion
 Layer:model.rules
 Layer:model.shapes
 Layer:particles.render
-Layer:solid.size:array2
 Layer:sound.pause
 Layer:sound.sounds
 Layer:sound.stream
@@ -266,7 +262,6 @@ Oscillate.phase
 OscillateRandom=separate
 Palette.noise
 Param:array
-Param:array#2
 ParamType=bool
 ParamType=color
 ParamType=text
@@ -345,10 +340,8 @@ Rope.uv_scroll
 Rope.width
 SampleY=up
 Scene.ext
-Scene.listens
 Scene.pools
 Scene.templates
-SceneListen.channel
 SceneListen.hold_silence
 SceneListen.reference
 SceneListen.window
@@ -356,7 +349,6 @@ ScriptApi=animations
 ScriptApi=bloom
 ScriptApi=clicks
 ScriptApi=console
-ScriptApi=effects
 ScriptApi=folders
 ScriptApi=geometry
 ScriptApi=hierarchy

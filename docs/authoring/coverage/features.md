@@ -242,6 +242,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `Layer:shape.stroke` | [shapes](../examples/shapes) |
 | `Layer:solid` | [groups-and-masks](../examples/groups-and-masks) |
 | `Layer:solid.size` | [groups-and-masks](../examples/groups-and-masks) |
+| `Layer:solid.size:array2` | [group-envelope](../examples/group-envelope) |
 | `Layer:solid.size:canvas` | [canvas-extras](../examples/canvas-extras) |
 | `Layer:sound` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Layer:sound.fade_in` | [sound](../examples/sound) |

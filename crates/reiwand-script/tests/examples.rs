@@ -43,7 +43,8 @@ struct Play {
 impl Play {
     fn new(name: &str) -> Play {
         let folder = root().join(name);
-        let scene = Scene::from_json(&read(&folder.join("scene.json"))).unwrap();
+        let mut scene = Scene::from_json(&read(&folder.join("scene.json"))).unwrap();
+        scene.read_files(|path: &str, _: usize| std::fs::read(folder.join(path))).unwrap();
         let read_one = |s: &reiwand_scene::Script| (s.path.clone(), read(&folder.join(&s.path)));
         let sources: Vec<_> = scene.scripts.iter().map(read_one).collect();
         let setup = Setup::new(&scene, &sources, 7, ("en", &json!({})));
