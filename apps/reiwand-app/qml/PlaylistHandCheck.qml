@@ -76,6 +76,41 @@ QtObject {
         must(left, "Down from Remove all does not go on to the first wallpaper");
     }
 
+    function removing() {
+        const editor = page.editor;
+        const list = editor.list;
+        const hand = list.hand;
+        editor.wallpapers.open = true;
+        editor.items = ["a", "b", "c"].map(uid => ({
+                    "uid": uid,
+                    "title": uid.toUpperCase()
+                }));
+        list.forceLayout();
+        const all = CheckKit.find(hand, item => item.text === App.tr("Remove all"));
+        const hint = CheckKit.find(hand, item => item.text === App.tr("Ctrl+click, Shift or Space chooses several"));
+        const apart = [all.parent !== hint.parent, all.parent.parent === hand, hand.ending];
+        const look = [Qt.colorEqual(all.contentItem.color, Look.coral), all.icon.name === ""];
+        list.tap(0, Qt.ControlModifier);
+        list.unchosen();
+        const back = hand.ending && all.visible;
+        editor.wallpapers.open = false;
+        const rows = Qt.createComponent("Sublist.qml").createObject(page, {
+            "width": 600,
+            "choosable": true,
+            "chosen": [1, 2],
+            "model": [{"name": "A"}, {"name": "B"}, {"name": "C"}]
+        });
+        const heard = [];
+        rows.removed.connect(index => heard.push("row " + index));
+        rows.chosenRemoved.connect(() => heard.push("chosen"));
+        CheckKit.find(rows.rows.itemAt(1), item => item.text === App.tr("Remove")).clicked();
+        rows.destroy();
+        must(apart.join() === "true,true,true", "Remove all does not sit apart at the end of the line, away from the hint: " + apart.join());
+        must(look.join() === "true,true", "Remove all is not quiet coral words: " + look.join());
+        must(back, "Remove all does not come back after choosing and letting go");
+        must(heard.join() === "row 1", "the Remove of a chosen row removes " + heard.join() + " instead of its row");
+    }
+
     function lasting() {
         const notices = applicationWindow().shell.notices;
         notices.clear();
@@ -136,6 +171,7 @@ QtObject {
     function exercise() {
         choosing();
         arrows();
+        removing();
         lasting();
         undoing();
         dropping();
