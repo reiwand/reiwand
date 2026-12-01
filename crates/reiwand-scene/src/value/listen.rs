@@ -110,9 +110,7 @@ impl SceneListen {
         match (self.analysis, self.channel) {
             (ListenAnalysis::Blocks, AudioChannel::Left) => left,
             (ListenAnalysis::Blocks, AudioChannel::Right) => right,
-            (ListenAnalysis::Blocks, AudioChannel::Average) => {
-                std::array::from_fn(|i| (left[i] + right[i]) * 0.5)
-            }
+            (ListenAnalysis::Blocks, AudioChannel::Average) => [0.0; BANDS],
             (ListenAnalysis::Bands, _) => {
                 let b = self.binding();
                 std::array::from_fn(|i| read(audio, usual, &b, Band::Index(i as u32)))
@@ -123,8 +121,11 @@ impl SceneListen {
     pub fn problems(&self, path: &str) -> Vec<Issue> {
         let mut found = self.listen().problems(path);
         if self.analysis == ListenAnalysis::Blocks {
-            let wrong =
-                [("kind", self.kind != AudioKind::Absolute), ("unit", self.unit != AudioUnit::Amplitude)];
+            let wrong = [
+                ("kind", self.kind != AudioKind::Absolute),
+                ("unit", self.unit != AudioUnit::Amplitude),
+                ("channel", self.channel == AudioChannel::Average),
+            ];
             found.extend(
                 wrong.into_iter().filter(|(_, w)| *w).map(|(f, _)| Issue::Type(format!("{path}/{f}"))),
             );

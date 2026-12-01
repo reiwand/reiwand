@@ -22,7 +22,8 @@ say when a module stopped or the scripts are off.
 A scene lists at most 4 `listens` at its root, each `{ "kind", "unit", "channel", "analysis", "window", "reference", "hold_silence" }` with
 the fields of an audio binding (`channel` always written: `average`, the mean of both, `left` or `right`) (`window`, `reference` and `hold_silence` required with `surge`, refused otherwise).
 `analysis` is always written. `bands` reads the overlapping windows that every binding reads, eased as the scene's `audio` says.
-`blocks` reads separate blocks instead, the analysis some other music visualizers use, and takes only `absolute` and `amplitude`.
+`blocks` reads separate blocks instead, the analysis some other music visualizers use, and takes only `absolute`, `amplitude` and `left` or `right`:
+the mean of two block channels is the mean of their results after the script processes them, so a script that wants it averages its own two results.
 A block takes 2/3 of a transform of `max(1, rate/44100)·1920` samples (2089 at 48 kHz) every 30 ms, starting 10 ms before
 the start of playback, and is shown, without easing, from the first 8 ms tick after it is taken. Each sample enters as
 `127s+127` and its inverse as the imaginary part, the power of the 639 bins after the first is weighted from 0.002 to 1 by a half cosine,

@@ -58,7 +58,7 @@ user turns on for each screen. The keyboard never reaches a scene.
 everything is 0. Those values are relative and in decibels. For another reading (absolute, or a
 `surge` that jumps when the music comes back after a silence) declare up to 4 `listens` at the root
 of the scene, each with `kind`, `unit`, `channel` (`average`, `left` or `right`), `analysis` (`bands`, or
-`blocks`: separate blocks every 30 ms, only with `absolute` and `amplitude`) and, with `surge`, `window`,
+`blocks`: separate blocks every 30 ms, only with `absolute`, `amplitude` and `left` or `right`; for the mean, average your two processed results) and, with `surge`, `window`,
 `reference` and `hold_silence`, and read them with `audio.heard(n)` (64 bands) or `audio.heard(n, 16)`;
 an `n` you did not declare throws `RangeError`. In the editor, *Audio inputs* under the canvas lists
 them, adds one and opens each to choose its fields.
