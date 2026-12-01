@@ -11,7 +11,8 @@ The screen has the "All" and "Running" filter, "New list…" and a shelf of cove
 thumbnails.
 
 The card says how many wallpapers it has, how often it changes and whether it is stopped or
-rotating, with "Start" (or "Pause the list" for a list that is already rotating) and "Edit ›".
+rotating, with "Start" (or "Pause the list" for a list that is already rotating) and "Edit ›". The cover of a list with no wallpapers shows the pictures icon and
+"Empty".
 
 ### Edit
 

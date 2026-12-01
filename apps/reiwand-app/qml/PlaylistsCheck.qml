@@ -94,6 +94,7 @@ QtObject {
         page.kind = 0;
         rotating();
         creating();
+        actions.emptyCover();
         const first = page.playlists[0];
         page.opened = first.uid;
         must(page.skeleton === "options" && page.route.length === 2, "editing a playlist does not open its options");
