@@ -7,7 +7,7 @@ QtObject {
 
     required property var host
     readonly property var shell: host.shell
-    readonly property var allowed: ["left", "right", "up", "down", "Intro", "Esc", "Tab"]
+    readonly property var allowed: ["left", "right", "up", "down", "Intro", "Esc", "Tab", "Ctrl+Z"]
     readonly property Component blank: Component {
         Kirigami.Page {}
     }
@@ -119,6 +119,7 @@ QtObject {
         seated("options", shell.optionsFrame);
         if (shell.optionsFrame.sections.length !== 0 || shell.optionsFrame.page.words.length !== 3)
             fail("the settings do not show their three tabs");
+        shell.notices.clear();
         host.showPassiveNotification("probe");
         const notice = shell.notices;
         notice.forceLayout();
@@ -132,6 +133,7 @@ QtObject {
             fail("the work skeleton shows the menu or the hints");
         if (shell.workFrame.backButton.text !== App.tr("Library"))
             fail("the way back reads " + shell.workFrame.backButton.text);
+        shell.notices.clear();
         host.showPassiveNotification("probe");
         if (shell.notices.text !== "probe")
             fail("a notice does not reach the notice place");

@@ -53,7 +53,8 @@ To remove several wallpapers chosen by hand at once:
 
 Removing one wallpaper, several, all of them, or "Chosen by hand" with its wallpapers is not asked first: the
 notice offers "Undo" for 30 seconds, which puts them back in their places, and another notice does
-not push it away. The arrows go through the rows and the wallpapers and never stop on "Remove
+not push it away. With the keyboard, press Ctrl+Z while the notice shows (the keys at the bottom say
+"Ctrl+Z Undo"); the focus stays where you were. The arrows go through the rows and the wallpapers and never stop on "Remove
 all"; reach it with Tab or the pointer. It works with Enter or a click, not with Space, so Space
 only chooses.
 

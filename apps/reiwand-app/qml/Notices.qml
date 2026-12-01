@@ -21,6 +21,8 @@ Column {
     readonly property alias passive: passive
     readonly property alias clock: later
     readonly property alias refused: refused
+    readonly property bool undoable: passive.visible && action === App.tr("Undo") && callback !== null
+    readonly property alias undoKey: undoKey
 
     function show(message, timeout, actionText, onAction) {
         const notice = message !== null && typeof message === "object" ? message : {
@@ -48,6 +50,13 @@ Column {
             show(next[0], next[1], next[2], next[3]);
     }
 
+    function act() {
+        const run = callback;
+        hide();
+        if (run)
+            run();
+    }
+
     function clear() {
         waiting = [];
         hide();
@@ -58,6 +67,15 @@ Column {
     Accessible.role: Accessible.StaticText
     onBannerChanged: dismissed = banner === "" ? "" : dismissed
     onRefusalChanged: waved = refusal === "" ? "" : waved
+
+    Shortcut {
+        id: undoKey
+
+        sequence: "Ctrl+Z"
+        context: Qt.WindowShortcut
+        enabled: notices.undoable && notices.host.kind !== "work"
+        onActivated: notices.act()
+    }
 
     Timer {
         id: later
@@ -95,12 +113,7 @@ Column {
         tone: notices.tone
         action: notices.action
         onHeldChanged: held ? later.stop() : notices.text !== "" && later.restart()
-        onActed: {
-            const run = notices.callback;
-            notices.hide();
-            if (run)
-                run();
-        }
+        onActed: notices.act()
         onClosed: notices.hide()
     }
 }

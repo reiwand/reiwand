@@ -17,7 +17,11 @@ FocusScope {
     readonly property alias optionsFrame: options
     readonly property alias workFrame: work
     readonly property bool routed: (page?.route ?? []).length > 0
-    readonly property var keyHints: kind === "work" ? [] : menu.activeFocus ? [{
+    readonly property var keyHints: notices.undoKey.enabled ? ownHints.concat([{
+                "keys": ["Ctrl+Z"],
+                "text": App.tr("Undo")
+            }]) : ownHints
+    readonly property var ownHints: kind === "work" ? [] : menu.activeFocus ? [{
             "keys": ["up", "down"],
             "text": App.tr("Move around")
         }, {
