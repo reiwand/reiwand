@@ -64,7 +64,7 @@ impl Painter<'_, '_, '_> {
 
     pub(crate) fn placed(&self, rect: Rect, (w, h): (u32, u32), fx: Fx) -> Fx {
         let px = scale_of(self.screen) * w as f32 / rect.w.max(1.0);
-        let f = self.wide.get().unwrap_or_else(|| self.room());
+        let f = if let Some(own) = self.wide.get() { own } else { self.room() };
         let (x0, y0) = (((f.x - rect.x) / rect.w).max(0.0), ((f.y - rect.y) / rect.h).max(0.0));
         let (x1, y1) = (((f.x + f.w - rect.x) / rect.w).min(1.0), ((f.y + f.h - rect.y) / rect.h).min(1.0));
         Fx {
