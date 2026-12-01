@@ -49,6 +49,7 @@ fn delayed() -> SceneState {
         moving: false,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
     };
     SceneState::new(spec, super::super::power::Power::new(Tier::T3, false, 30))
 }

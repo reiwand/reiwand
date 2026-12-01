@@ -53,7 +53,7 @@ wait_for 20 finished "$job" || fail "scene import: $(bus Daemon1 GetJob t "$job"
 glow=$(reply "r['job']['output']['imported'][0]['uid']" Daemon1 GetJob t "$job")
 [ -s "$(bus Library1 Thumbnail su "$glow" 256 | out "d[0]")" ] || fail "no thumbnail from the scene preview"
 ctl lib apply "$glow" -o TEST-11
-expect "s['outputs']['TEST-11']['kind'], s['outputs']['TEST-11']['item']" "('scene', '$glow')"
+expect "[s['outputs']['TEST-11'][k] for k in ('kind', 'item', 'fit', 'shown_fit')]" "['scene', '$glow', 'stretch', 'stretch']"
 shown "$s11" 0 0 255
 ctl prop set tint '#ff0000' -o TEST-11
 shown "$s11" 255 0 0

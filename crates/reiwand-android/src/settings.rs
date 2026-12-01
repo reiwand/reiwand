@@ -62,6 +62,10 @@ pub(crate) fn playback() -> reiwand_core::settings::Playback {
     cached().ok().and_then(|config| config.as_ref().map(|config| config.playback.clone())).unwrap_or_default()
 }
 
+pub(crate) fn fit() -> Option<Fit> {
+    cached().ok().and_then(|config| config.as_ref().and_then(|config| config.chosen("").0))
+}
+
 pub(crate) fn downloads() -> bool {
     loaded().is_ok_and(|config| config.models.allow_download)
 }

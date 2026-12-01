@@ -32,6 +32,7 @@ fn part(pack: &Arc<ScenePack>, span: [f32; 4]) -> SceneState {
         moving: false,
         quality: None,
         span: Some(span),
+        fit: reiwand_core::Fit::Fill,
         drafted: false,
     };
     SceneState::new(spec, Power::new(Tier::T3, false, 60))
@@ -67,4 +68,24 @@ fn each_screen_draws_its_own_part_of_one_canvas_on_one_clock() {
     late.spec.span = None;
     late.share(None);
     assert!(late.shared.is_none());
+}
+
+#[test]
+fn a_scene_is_placed_with_the_fit_of_its_screen() {
+    let Ok(renderer) = Renderer::shared() else {
+        return assert!(std::env::var_os("REIWAND_REQUIRE_GPU").is_none(), "GPU required");
+    };
+    let pack = halves();
+    assert_eq!(pack.scene.canvas.fit, reiwand_core::Fit::Fill);
+    let shown = |fit| {
+        let mut state = part(&pack, [0.0; 4]);
+        (state.spec.span, state.spec.fit) = (None, fit);
+        let power = Power::new(Tier::T3, false, 60);
+        state.render(renderer, ((16, 16), 60), power, &HashMap::new(), true, Instant::now()).unwrap();
+        let corner = renderer.read_image(state.image().unwrap()).unwrap().get_pixel(0, 0).0;
+        (state.view.as_ref().unwrap().view((16, 16)), corner[0] > 200)
+    };
+    assert_eq!(shown(reiwand_core::Fit::Fill), ([24.0, 0.0, 16.0, 16.0], true));
+    let (whole, red) = shown(reiwand_core::Fit::Fit);
+    assert!(whole[2] == 64.0 && !red, "the fit of the screen did not place the scene: {whole:?}");
 }

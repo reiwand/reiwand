@@ -27,7 +27,9 @@ impl Stage {
         let (choice, saver) = (crate::power::choice(), power.saver);
         let budget = Budget { choice, saver, ..Budget::new(tier, !power.charging, cap.max(1)) };
         self.runtime.set_battery(!power.charging);
-        self.runtime.set_magnify(self.runtime.scene.magnify(size));
+        let magnify =
+            self.view.as_ref().map_or_else(|| self.runtime.scene.magnify(size), |v| v.magnify(size));
+        self.runtime.set_magnify(magnify);
         self.runtime.set_device(tier, true);
         self.heavy = budget.choice.is_auto() && (budget.crowded(&self.runtime) || self.pilot.stalled());
         let turned = std::mem::replace(&mut self.posed, self.heavy) != self.heavy;
@@ -121,6 +123,8 @@ impl Stage {
             self.view = Some(r.scene_view(&self.pack.scene, &self.assets, self.runtime.props())?);
         }
         let view = self.view.as_mut().expect("created above");
+        view.spread(None, crate::settings::fit().unwrap_or(self.pack.scene.canvas.fit));
+        self.runtime.set_magnify(view.magnify(size));
         view.time_passes(self.measured);
         let inner = view.inner(r, size, quality);
         self.rect = view.view(inner);

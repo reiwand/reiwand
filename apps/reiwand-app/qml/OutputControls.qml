@@ -39,6 +39,7 @@ ColumnLayout {
         }
 
         QQC2.ComboBox {
+            visible: host.info.kind !== "web"
             model: host.fits.map(fit => ({
                         "value": fit,
                         "text": host.daemon.value(fit)

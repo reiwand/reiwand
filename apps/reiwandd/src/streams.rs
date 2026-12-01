@@ -31,6 +31,7 @@ pub(crate) struct OutputInfo {
     pub(crate) tones: Option<reiwand_core::model::Tones>,
     pub(crate) shown: Option<std::path::PathBuf>,
     pub(crate) spread: bool,
+    pub(crate) placed: Option<reiwand_core::Fit>,
     pub(crate) idle: bool,
     pub(crate) unshown: Option<String>,
 }

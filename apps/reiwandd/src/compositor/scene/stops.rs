@@ -21,6 +21,7 @@ fn heavy() -> SceneSpec {
         moving: true,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
         drafted: false,
         heard: 1.0,
     }
@@ -69,6 +70,7 @@ fn light() -> SceneSpec {
         moving: true,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
         drafted: false,
         heard: 1.0,
     }

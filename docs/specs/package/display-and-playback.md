@@ -17,9 +17,14 @@ transform of its monitor. The canvas covers the physical layout of the screens t
 (`layout` in the daemon settings, frames between screens included, so a line crossing two screens
 stays straight behind the frames); each screen renders only its own part at its own quality level,
 and all of them follow one shared clock, so animations and timelines stay in step across screens.
-It is applied with `span` unless the user chooses another placement, which shows the whole scene on
-each screen as before. Older engines refuse such a scene with `spanned_scenes`, and the phone,
-which has one screen, shows it there. `accent` suggests an accent
+It is applied with `span` unless the user chooses another placement, which places the whole canvas on
+each screen. Older engines refuse such a scene with `spanned_scenes`, and the phone,
+which has one screen, shows it there. A scene is applied with its `canvas.fit` when neither the user
+nor `display` gives a placement; from then on the placement chosen for the screen places the canvas,
+as it places a picture, on the computer, on the phone and in the app's preview of a screen (`tile`
+shows the canvas once, as `center`), and the placement of a screen that has none is `canvas.fit`.
+The editor's own preview, `reiwand-ctl scene render` and the thumbnails keep `canvas.fit`; a draft
+the editor shows on a screen takes the placement of that screen. `accent` suggests an accent
 color for the desktop, `#rrggbb` or `{"prop": "<id>"}` of a color property (its current value), in
 any kind but `assets`. Without it the accent is the dominant color of the preview. The daemon
 reports it per output (`accent` in `GetState`) and changes it only when the value changes; the Plasma

@@ -18,6 +18,7 @@ mod cued;
 mod cut;
 mod emptied;
 mod failed;
+mod fitted;
 mod flight;
 mod frames;
 mod gpu;

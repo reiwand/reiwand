@@ -108,8 +108,51 @@ QtObject {
         stage.destroy();
     }
 
+    function placed(info) {
+        const row = Qt.createComponent("OutputRow.qml").createObject(stage, {
+            "daemon": App,
+            "name": "HDMI-A-1",
+            "info": info,
+            "playlists": [],
+            "width": 640
+        });
+        const all = [];
+        const walk = item => {
+            all.push(item);
+            for (const child of item.children)
+                walk(child);
+        };
+        walk(row);
+        const combo = all.find(item => item.valueRole === "value" && item.model?.[0]?.value === "fill");
+        const note = all.find(item => item.text === App.tr("This picture has its own placement: %1", App.value(info.shown_fit)));
+        const found = [combo.visible, combo.currentValue, note?.visible === true];
+        row.destroy();
+        return JSON.stringify(found);
+    }
+
+    function fits() {
+        stage = Qt.createQmlObject("import QtQuick; Window { width: 640; height: 480; visible: true }", check);
+        same(placed({
+            "kind": "scene",
+            "fit": "fit",
+            "shown_fit": "fit"
+        }), JSON.stringify([true, "fit", false]), "a scene shown with the fit of its screen");
+        same(placed({
+            "kind": "scene",
+            "fit": "fill",
+            "shown_fit": "center"
+        }), JSON.stringify([true, "fill", true]), "a scene shown with its own placement");
+        same(placed({
+            "kind": "web",
+            "fit": "fill",
+            "shown_fit": "fill"
+        }), JSON.stringify([false, "fill", false]), "a web page, which fills its screen whatever the fit");
+        stage.destroy();
+    }
+
     function exercise() {
         notes();
         covered();
+        fits();
     }
 }

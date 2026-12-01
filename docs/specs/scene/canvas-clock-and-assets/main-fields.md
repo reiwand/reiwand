@@ -1,8 +1,10 @@
 # The main fields
 
 - `canvas.size` is the reference size in pixels (`1..=16384`); coordinates have their origin at
-  the top left and angles are clockwise degrees. `fit` places the canvas on each screen (`fill`,
-  `fit`, `stretch`, `center`). `background` is `#rrggbb[aa]`.
+  the top left and angles are clockwise degrees. `fit` (`fill`, `fit`, `stretch`,
+  `center`) is the placement the scene is applied with; the placement chosen for each screen then
+  places the canvas there (`package/display-and-playback.md`). The editor, `scene render` and the
+  thumbnails use `fit`. `background` is `#rrggbb[aa]`.
   `blend_space` is `linear` (prefilled) or `srgb`, which mixes encoded values as most editors do.
   Every layer carries a required `blend_space` of its own (`canvas`, `linear` or `srgb`; there is no default and an
   omitted value is an error; an unused optional block such as `mask` or `trail` may be absent). `canvas` follows `canvas.blend_space`; the other two decide how that layer composites

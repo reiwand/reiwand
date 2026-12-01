@@ -36,6 +36,7 @@ fn staged(layers: serde_json::Value, particles: serde_json::Value, poster: f32) 
         moving: false,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
     };
     SceneState::new(spec, Power::new(Tier::T3, false, 60))
 }

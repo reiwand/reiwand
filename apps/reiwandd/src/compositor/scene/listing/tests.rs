@@ -28,6 +28,7 @@ pub(super) fn state(folder: Option<&std::path::Path>) -> SceneState {
         moving: false,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
     };
     SceneState::new(spec, Power::new(Tier::T3, false, 0))
 }

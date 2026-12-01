@@ -1,8 +1,9 @@
 # Web wallpapers
 
 A `web` package is a page (HTML, CSS, JavaScript, WebAssembly, WebGL, images, fonts, sound and
-video inside the package itself) that is shown as wallpaper with the same transitions, fit, FPS
-limit and pauses as the others. It is drawn by `reiwand-web`, a separate process that the service
+video inside the package itself) that is shown as wallpaper with the same transitions, FPS
+limit and pauses as the others. The page is laid out at the size of the screen, so it has no fit
+mode. It is drawn by `reiwand-web`, a separate process that the service
 starts for each page that is seen and stops as soon as no screen shows it. It needs Qt WebEngine
 (Qt 6.8 or later) and a graphical session, which the service already has. The AppImage and the
 RPM carry their own Qt WebEngine (Qt 6.12) with the helper, so nothing has to be installed and web

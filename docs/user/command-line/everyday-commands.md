@@ -64,6 +64,11 @@ reiwand-ctl update allowed --auto                  # exits with 0 when that chec
 
 The fit modes are `fill`, `fit`, `stretch`, `center`, `tile` and `span`.
 
+A scene is applied with the fit its author chose and then follows the fit of its screen like an
+image (`tile` shows it once, centered). A web page fills its screen and has no fit mode.
+Since this version, a screen whose fit was chosen by hand shows a scene with that fit, even if the
+scene was applied before with another one.
+
 `span` shows an image, a video or a scene over all screens, with their physical size and the bezels
 between them.
 

@@ -22,6 +22,7 @@ fn shown(scene: Option<Scene>) -> Shown {
             moving: false,
             quality: None,
             span: None,
+            fit: reiwand_core::Fit::Fill,
         };
         SceneState::new(spec, power)
     });

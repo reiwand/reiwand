@@ -24,6 +24,7 @@ fn slowed(lights: bool) -> (Quality, &'static str) {
         moving: true,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
         drafted: false,
         heard: 1.0,
     };

@@ -3,7 +3,8 @@
 A `web` package (`package.md`, "Web pages") is shown by `reiwand-web`, a helper process that the
 daemon starts for each web package shown and stops as soon as no screen shows it. The helper runs
 the page in Qt WebEngine (Chromium), hands every frame to the daemon, and the daemon draws it like any other
-wallpaper: with the same transitions, fit, frame rate cap, pause rules and streams.
+wallpaper: with the same transitions, frame rate cap, pause rules and streams. The page is laid
+out at the size of the screen and fills it, so the fit modes do not apply to it.
 
 The specification, part by part:
 

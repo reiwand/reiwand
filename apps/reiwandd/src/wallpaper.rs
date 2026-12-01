@@ -70,9 +70,10 @@ impl Daemon {
                 shown_scene = Some(pack.clone());
                 let moving = self.store.read(|lib| lib.moves(&pack.props.id)).unwrap_or(false);
                 let quality = self.state().config.own_quality(output);
-                let span = self.scene_span(output, resolved.fit, pack.scene.canvas.size);
+                fit = chosen.0.or(crate::look::author(&display).0).unwrap_or(pack.scene.canvas.fit);
                 (
                     Content::Scene(SceneSpec {
+                        span: self.scene_span(output, fit, pack.scene.canvas.size),
                         pack,
                         values,
                         extra,
@@ -80,7 +81,7 @@ impl Daemon {
                         hold,
                         moving,
                         quality,
-                        span,
+                        fit,
                         drafted: draft.is_some(),
                         heard,
                     }),
@@ -111,7 +112,7 @@ impl Daemon {
         let mut st = self.state();
         if let Some(info) = st.outputs.get_mut(output) {
             (info.uploaded, info.scene, info.video, info.accent) = (upload, shown_scene, shown_video, accent);
-            info.unshown = failed;
+            (info.unshown, info.placed) = (failed, info.scene.as_ref().map(|_| fit));
             info.spread = fit == Fit::Span && !crate::drafts::virtual_output(output);
         }
         st.turns.remove(output);

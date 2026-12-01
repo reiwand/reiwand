@@ -45,6 +45,7 @@ pub struct SceneSpec {
     pub moving: bool,
     pub quality: Option<reiwand_core::QualityChoice>,
     pub span: Option<[f32; 4]>,
+    pub fit: Fit,
     pub drafted: bool,
     pub heard: f64,
 }
@@ -109,7 +110,7 @@ impl Content {
         };
         let values = |c: &Content| match c {
             Content::Scene(s) => {
-                Some((s.values.clone(), s.media(), s.hold, s.moving, (s.quality, s.span, s.heard)))
+                Some((s.values.clone(), s.media(), s.hold, s.moving, (s.quality, s.span, s.heard, s.fit)))
             }
             _ => None,
         };

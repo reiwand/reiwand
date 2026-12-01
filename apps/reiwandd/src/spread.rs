@@ -4,7 +4,8 @@ use reiwand_core::{Fit, Place};
 
 impl OutputInfo {
     pub(crate) fn shown_fit(&self, fit: Fit) -> Fit {
-        if self.spread { Fit::Span } else { self.uploaded.as_ref().map_or(fit, |u| u.1) }
+        let own = self.uploaded.as_ref().map(|u| u.1).or(self.placed);
+        if self.spread { Fit::Span } else { own.unwrap_or(fit) }
     }
 }
 

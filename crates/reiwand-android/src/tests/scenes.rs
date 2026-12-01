@@ -182,6 +182,7 @@ pub(super) fn scenes() {
     stopped::the_engine_follows_the_pace_the_pilot_chose();
     flight::flown();
     looks::drawn();
+    super::fitted::a_scene_takes_the_fit_chosen_for_the_screen();
     super::bundled::the_examples_come_as_a_repository_that_stays_removed(&examples);
     super::previewed::repository_previews_come_from_that_repository_once_and_within_a_bound();
     super::sounded::scene_sounds_play_pause_and_release();

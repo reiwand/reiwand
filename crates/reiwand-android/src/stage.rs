@@ -32,7 +32,7 @@ pub(crate) struct Stage {
     granted: [bool; 3],
     acting: Acting,
     presses: Vec<Press>,
-    rect: [f32; 4],
+    pub(crate) rect: [f32; 4],
     posed: bool,
     heavy: bool,
     quality: Quality,

@@ -30,6 +30,7 @@ fn new_media_of_the_same_scene_keep_its_clock_and_view() {
         moving: false,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
     };
     let extra = vec![("photo".to_string(), reiwand_render::Pixels::new(image::RgbaImage::new(2, 2)))];
     let turned = SceneSpec { extra, ..spec.clone() };
@@ -73,6 +74,7 @@ fn screens_showing_one_scene_share_its_script_process() {
         moving: false,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
     };
     let mut scripts = Scripts::default();
     let mut states: Vec<SceneState> =
@@ -121,6 +123,7 @@ fn declared_inputs_without_scripts_wait_for_what_the_scene_binds() {
             moving: false,
             quality: None,
             span: None,
+            fit: reiwand_core::Fit::Fill,
         };
         let mut state = SceneState::new(spec, power);
         let pointer = PointerState { pos: Some([0.5, 0.5]), inside: true, ..PointerState::default() };
@@ -158,6 +161,7 @@ fn a_small_moving_layer_damages_only_its_box_on_the_screen() {
         moving: false,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
     };
     let power = Power::new(Tier::T3, false, 0);
     let (mut state, players, start) = (SceneState::new(spec, power), HashMap::new(), Instant::now());

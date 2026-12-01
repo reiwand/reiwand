@@ -146,7 +146,10 @@ impl Daemon {
             }
             None => (fit, None, None),
         };
-        let fit = fit.or_else(|| display(&item.path).fit);
+        let (shown, scene) = (display(&item.path), item.package.as_ref().is_some_and(|p| p.kind == "scene"));
+        let spans = crate::look::author(&shown).0 == Some(Fit::Span);
+        let own = || (scene && !spans).then(|| crate::decode::open(&item.path).ok()?.scene().ok()).flatten();
+        let fit = fit.or(shown.fit).or_else(|| own().map(|s| s.canvas.fit));
         let _decoded = self.check_media(&item.path)?;
         self.state().decks.again(&item.path);
         self.change_output(&output, |c| {

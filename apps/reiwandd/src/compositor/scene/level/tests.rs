@@ -24,6 +24,7 @@ fn snowfall(quality: Option<QualityChoice>) -> SceneSpec {
         moving: false,
         quality,
         span: None,
+        fit: reiwand_core::Fit::Fill,
     }
 }
 

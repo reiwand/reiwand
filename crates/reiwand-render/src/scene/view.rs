@@ -63,10 +63,10 @@ impl Drop for SceneView {
 }
 
 impl SceneView {
-    pub fn spread(&mut self, part: Option<[f32; 4]>) {
+    pub fn spread(&mut self, part: Option<[f32; 4]>, fit: Fit) {
         let usable = part.filter(|r| r.iter().all(|v| v.is_finite()) && r[2] > 0.0 && r[3] > 0.0);
-        if usable != self.span {
-            self.span = usable;
+        if (usable, fit) != (self.span, self.fit) {
+            (self.span, self.fit) = (usable, fit);
             self.marks.clear();
         }
     }

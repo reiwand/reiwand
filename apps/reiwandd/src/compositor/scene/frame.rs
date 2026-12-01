@@ -63,7 +63,7 @@ impl SceneState {
         }
         let (listing, fps) = (self.listing_wake(now), self.fps(power, refresh));
         let view = self.view.as_mut().expect("created above");
-        view.spread(self.spec.span);
+        view.spread(self.spec.span, self.spec.fit);
         view.light(self.lit);
         view.show_shift(self.spec.pack.shift);
         self.runtime.set_magnify(view.magnify(size));

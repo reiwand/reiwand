@@ -25,6 +25,7 @@ fn snowfall() -> SceneSpec {
         moving: false,
         quality: None,
         span: None,
+        fit: reiwand_core::Fit::Fill,
     }
 }
 
