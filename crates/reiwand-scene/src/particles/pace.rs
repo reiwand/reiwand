@@ -33,6 +33,18 @@ impl Swarm {
         !self.alive() && !feeding && self.emits == 0
     }
 
+    pub(super) fn written(&self, systems: &[System], flock: &Flock) -> f64 {
+        let mut due = f64::INFINITY;
+        for (p, part) in flock.parts.iter().enumerate().filter(|(p, _)| self.frames[*p].mode[0] == 0) {
+            for (e, em) in systems[part.system].emitters.iter().take(MAX_EMITTERS2).enumerate() {
+                let start = self.start + self.late(p) + f64::from(em.delay);
+                let at = em.table().and_then(|t| t.at(u64::from(self.feeds[p][e].sequence)));
+                due = due.min(at.map_or(f64::INFINITY, |at| start + at));
+            }
+        }
+        due
+    }
+
     pub(super) fn due(&self, systems: &[System], flock: &Flock) -> f64 {
         let mut due = f64::INFINITY;
         for (p, part) in flock.parts.iter().enumerate().filter(|(p, _)| self.frames[*p].mode[0] == 0) {
@@ -56,9 +68,14 @@ impl Swarm {
         due
     }
 
-    pub(super) fn span(&mut self, due: f64, gap: f64) -> (usize, f32) {
+    pub(super) fn span(&mut self, (due, written): (f64, f64), gap: f64) -> (usize, f32) {
         let mut gap = gap.max(0.0) * self.scale;
-        if self.idle() {
+        let end = self.sim + gap;
+        if self.idle() && written <= due && written <= end {
+            let steps = ((end - written) / f64::from(STEP)).ceil().max(1.0);
+            let from = (end - steps * f64::from(STEP)).max(self.sim);
+            (self.sim, gap) = (from, end - from);
+        } else if self.idle() {
             let skip = gap.min((due - self.sim).max(0.0));
             (self.sim, gap) = (self.sim + skip, gap - skip);
         }

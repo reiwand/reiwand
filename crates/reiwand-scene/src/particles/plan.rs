@@ -111,7 +111,7 @@ impl Swarm {
                     false => (1, STEP),
                 }
             }
-            Some(last) => self.span(due, now - last),
+            Some(last) => self.span((due, self.written(systems, flock)), now - last),
         };
         self.clock = Some(now);
         if n > 0 {

@@ -11,6 +11,7 @@ mod depths;
 mod drives;
 mod kin;
 mod looks;
+mod paced;
 mod ramps;
 mod spaces;
 mod tables;

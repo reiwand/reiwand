@@ -61,3 +61,27 @@ fn thousands_of_written_births_give_the_same_pixels_every_time() {
         }
     }
 }
+
+#[test]
+fn rows_three_steps_apart_are_born_on_their_own_frame_on_both_paths() {
+    let Some(r) = renderer() else { return };
+    let tick = 1.0 / 60.0;
+    let time: Vec<f32> = (0..4).map(|k| (3.0 * k as f32 + 2.5) / 60.0).collect();
+    let systems =
+        json!({ "s": table(time.clone(), vec![[-70.0, 0.0]; 4], vec![[600.0, 0.0]; 4], "stop", 0.0) });
+    for gpu in [false, true] {
+        let Some(mut run) = Run::new(r, systems.clone(), layers(), gpu) else { return };
+        drop(run.frame(r, 0.0));
+        for frame in 1..14usize {
+            drop(run.frame(r, tick));
+            let born =
+                time.iter().filter(|t| (**t as f64 / tick - 1e-6).ceil() as usize <= frame + 1).count();
+            let mut xs: Vec<f32> = alive(r, &run).iter().map(|p| p.pos[0] - 10.0).collect();
+            xs.sort_by(f32::total_cmp);
+            assert_eq!(xs.len(), born, "gpu {gpu}, frame {frame}: {xs:?}");
+            let newest = time[born.saturating_sub(1)];
+            let want = 600.0 * (((frame + 1) as f32) / 60.0 - newest);
+            assert!(born == 0 || (xs[0] - want).abs() < 0.05, "gpu {gpu}, frame {frame}: {xs:?} want {want}");
+        }
+    }
+}
