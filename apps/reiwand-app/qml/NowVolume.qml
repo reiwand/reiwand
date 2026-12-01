@@ -4,7 +4,8 @@ import io.github.reiwand.app
 ControlButton {
     id: control
 
-    readonly property bool muted: App.state.muted === true
+    property bool muted: App.state.muted === true
+    readonly property alias level: volume
 
     activeFocusOnTab: false
     text: App.tr("Volume")
@@ -15,7 +16,7 @@ ControlButton {
         railWidth: Look.e8 + Look.e7
         muted: control.muted
         speaker: control.muted ? "speaker-slash" : "speaker-high"
-        speakerText: App.tr("Mute everything")
+        speakerText: control.muted ? App.tr("Unmute everything") : App.tr("Mute everything")
         name: App.tr("Overall volume")
         from: 0
         to: 1

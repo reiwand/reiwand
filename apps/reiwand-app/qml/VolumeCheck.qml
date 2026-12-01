@@ -118,4 +118,16 @@ QtObject {
             option.destroy();
         }
     }
+
+    function told() {
+        const now = Qt.createComponent("NowVolume.qml").createObject(frame, {
+            "muted": true
+        });
+        const muted = now?.level.speakerText;
+        if (now)
+            now.muted = false;
+        const loud = now?.level.speakerText;
+        now?.destroy();
+        must(muted === App.tr("Unmute everything") && loud === App.tr("Mute everything"), "the speaker of the header does not say what a click does: " + muted + " / " + loud);
+    }
 }

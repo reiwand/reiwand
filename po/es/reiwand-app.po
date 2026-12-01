@@ -23362,3 +23362,7 @@ msgstr "Un preajuste o un recurso no puede ir en la pantalla de bloqueo"
 #: apps/reiwand-app/qml/LibraryMenu.qml
 msgid "Only a scene can be copied"
 msgstr "Solo se puede copiar una escena"
+
+#: apps/reiwand-app/qml/NowVolume.qml
+msgid "Unmute everything"
+msgstr "Activar todo el sonido"
