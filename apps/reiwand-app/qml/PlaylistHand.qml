@@ -25,7 +25,10 @@ Selection {
     property var asked: []
 
     function undoable(uid, at, uids) {
-        return () => bar.told(at.length, () => App.act("InsertEntries", [uid, at, uids], "Playlists1"));
+        return () => bar.told(at.length, () => {
+            bar.list.keep = at[0];
+            App.act("InsertEntries", [uid, at, uids], "Playlists1");
+        });
     }
 
     function removeAt(at) {
@@ -45,7 +48,10 @@ Selection {
 
     function removeAll() {
         const uid = editor.uid;
-        editor.edit("ClearEntries", [], reply => bar.told((reply[0] ?? []).length, () => App.act("AddItems", [uid, reply[0] ?? []], "Playlists1")));
+        editor.edit("ClearEntries", [], reply => bar.told((reply[0] ?? []).length, () => {
+            bar.list.keep = 0;
+            App.act("AddItems", [uid, reply[0] ?? []], "Playlists1");
+        }));
     }
 
     x: Look.rowSide + Look.e4

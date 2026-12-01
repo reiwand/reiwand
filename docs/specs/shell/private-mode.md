@@ -155,7 +155,7 @@ The line then says "N chosen" in body size (`Selection.size`, smaller than the r
 all" and "Stop choosing"; while something is chosen, Esc means only "Stop choosing": the keys at the
 foot say so and the "Esc back" beside the path hides (`backHinted`); Delete on a chosen row removes the chosen ones. The Remove of a row
 always removes only that row, chosen or not. After Delete (or Enter on the line's "Remove") the
-focus goes to the row that takes the place of the first one removed, or to the last row. Nothing
+focus goes to the row that takes the place of the first one removed, or to the last row. After "Undo" (Ctrl+Z or a click) the focus goes to the first wallpaper put back (the first row after "Remove all"). Nothing
 is confirmed: the notice ("One wallpaper was removed from “…”." or "N wallpapers were removed from “…”.", the same for one row as for several) offers "Undo", which puts them back
 in their places (`InsertEntries`) or, after "Remove all", in their order (`AddItems`). The choice is
 dropped whenever the list is loaded again. The arrows move between the rows of the page and the

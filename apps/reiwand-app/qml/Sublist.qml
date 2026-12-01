@@ -15,6 +15,7 @@ Column {
     property var chosen: []
     property int anchor: -1
     property int keep: -1
+    property int held: -1
     property alias head: top.data
     readonly property alias rows: repeater
     readonly property alias drag: drag
@@ -59,13 +60,32 @@ Column {
     }
 
     function refocus() {
-        const item = repeater.itemAt(Math.min(keep, repeater.count - 1));
+        const at = Math.min(keep, repeater.count - 1);
+        const item = repeater.itemAt(at);
         keep = -1;
-        if (item)
+        if (item) {
             item.forceActiveFocus(Qt.TabFocusReason);
+            held = at;
+        }
     }
 
-    onModelChanged: keep >= 0 && Qt.callLater(refocus)
+    function owns(item) {
+        for (let at = sublist; at; at = at.parent) {
+            if (at === item)
+                return true;
+        }
+        return false;
+    }
+
+    function settle() {
+        if (keep < 0 && held >= 0 && !activeFocus && (!Window.activeFocusItem || owns(Window.activeFocusItem)))
+            keep = held;
+        if (keep >= 0)
+            refocus();
+    }
+
+    onActiveFocusChanged: !activeFocus && Window.activeFocusItem && !owns(Window.activeFocusItem) && (held = -1)
+    onModelChanged: Qt.callLater(settle)
 
     bottomPadding: Look.e2
     Accessible.role: Accessible.List

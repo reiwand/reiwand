@@ -39,11 +39,14 @@ QtObject {
         editor.items = make(["a", "b", "c", "d"]);
         list.forceLayout();
         list.refocus();
-        const back = [notices.text === "", notices.undoKey.enabled, shell.keyHints.some(hint => hint.keys.join() === "Ctrl+Z")];
+        editor.items = make(["a", "b", "c", "d"]).slice();
+        list.forceLayout();
+        list.settle();
+        const back = [notices.text === "", list.rows.itemAt(1).activeFocus, notices.undoKey.enabled, shell.keyHints.some(hint => hint.keys.join() === "Ctrl+Z")];
         notices.clear();
         page.level = level;
         must(offered.join() === "true,true", "a notice with Undo has no Ctrl+Z, or the keys at the foot do not say it: " + offered.join());
         must(at && at.text === App.tr("Undo"), "Tab never reaches the Undo of the notice");
-        must(back.join() === "true,false,false", "Ctrl+Z does not take the Undo of the notice: " + back.join());
+        must(back.join() === "true,true,false,false", "Ctrl+Z does not undo and give the focus back to the restored wallpaper: " + back.join());
     }
 }
