@@ -97,7 +97,7 @@ channel of `aux<i>` placed on the layer, for `mask` parameters, which the scene 
 minute), `parallax()` (the current parallax shift, before each layer's own depth), `cursor_last()`
 (the pointer one frame earlier, in fractions of the output), `grid_uv(i)` (the corner of the grid
 that vertex `i` of a pass with `grid` draws, six vertices a cell), `grid_position(uv)` (that point
-of the layer as a clip-space position), `layer_color()` (the tint of the layer times its
+of the box the effect draws into as a clip-space position: the layer only when nothing grows it, see below), `layer_color()` (the tint of the layer times its
 brightness, linear) and `layer_alpha()` (its opacity),
 `band_left(i)` and `band_right(i)` (64 bands per channel), `band_of(i, n)`, `band_left_of(i, n)`
 and `band_right_of(i, n)` (band `i` of 16, 32 or 64, mixed or per channel), `rotate2(v, degrees)`, `greyscale(rgb)`, `hsv(rgb)`, `from_hsv(hsv)` and `blend_mode(mode, b,
@@ -105,7 +105,8 @@ s, amount)`, which blends straight colors with any of the blend modes. A vertex 
 `VertexOut(position, uv)`, usually `VertexOut(grid_position(bent), grid_uv(i))`. The six vertices
 of a cell are its corners top-left, top-right, bottom-left, bottom-left, top-right, bottom-right:
 two triangles split along the diagonal from top-right to bottom-left. The grid covers the whole
-box the effect draws into (the layer grown by the `reach` of its effects and its `margin`), so a
+box the effect draws into (the layer grown by the `reach` of its effects and its `margin`), so
+`grid_position` of the corners of the unit square covers that whole box, not only the layer, and a
 shader that bends the layer itself goes through `from_layer`, as in
 `grid_position(from_layer(bent))` with `bent` in layer fractions. Every triangle is drawn as given
 unless it spans more than 6 / cells of clip space on an axis (three views wide for a grid of one
