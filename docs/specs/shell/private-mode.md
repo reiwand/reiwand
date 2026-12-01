@@ -151,7 +151,7 @@ The line then says "N chosen" with "Remove" (`RemoveEntries` with the positions 
 all" and "Stop choosing" (Esc); Delete on a chosen row removes the chosen ones. The Remove of a row
 always removes only that row, chosen or not. After Delete (or Enter on the line's "Remove") the
 focus goes to the row that takes the place of the first one removed, or to the last row. Nothing
-is confirmed: the notice ("N wallpapers were removed from “…”.") offers "Undo", which puts them back
+is confirmed: the notice ("One wallpaper was removed from “…”." or "N wallpapers were removed from “…”.", the same for one row as for several) offers "Undo", which puts them back
 in their places (`InsertEntries`) or, after "Remove all", in their order (`AddItems`). The choice is
 dropped whenever the list is loaded again. The arrows move between the rows of the page and the
 wallpapers and never stop on a button of that line (`Selection.skipsArrows`, `Keyboard.arrow`):

@@ -22,12 +22,20 @@ Selection {
         return [at, at.map(index => editor.items[index].uid)];
     }
 
+    property var asked: []
+
+    function undoable(uid, at, uids) {
+        return () => bar.told(at.length, () => App.act("InsertEntries", [uid, at, uids], "Playlists1"));
+    }
+
+    function removeAt(at) {
+        const uids = at.map(index => editor.items[index].uid);
+        asked = [at, uids];
+        editor.edit("RemoveEntries", [at, uids], undoable(editor.uid, at, uids));
+    }
+
     function removeChosen() {
-        const uid = editor.uid;
-        const picked = entries();
-        const at = picked[0];
-        const uids = picked[1];
-        editor.edit("RemoveEntries", [at, uids], () => bar.told(at.length, () => App.act("InsertEntries", [uid, at, uids], "Playlists1")));
+        removeAt(entries()[0]);
     }
 
     function keyed() {

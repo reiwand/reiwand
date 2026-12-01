@@ -37,7 +37,30 @@ QtObject {
         must(said.indexOf(App.tr("Delete removes it")) >= 0, "a screen reader is not told that Delete removes the row: " + said);
     }
 
+    function undoing() {
+        const editor = page.editor;
+        const list = editor.list;
+        const hand = list.hand;
+        const notices = applicationWindow().shell.notices;
+        page.level = "hand";
+        editor.items = ["a", "b", "c"].map(uid => ({
+                    "uid": uid,
+                    "title": uid.toUpperCase()
+                }));
+        hand.asked = [];
+        list.removed(1);
+        const asked = JSON.stringify(hand.asked);
+        notices.clear();
+        hand.undoable(editor.uid, [1], ["b"])();
+        const told = [notices.text, notices.action, typeof notices.callback];
+        notices.clear();
+        page.level = "";
+        must(asked === JSON.stringify([[1], ["b"]]), "the Remove of one row does not go through the removal that offers Undo: " + asked);
+        must(told.join() === [App.tr("One wallpaper was removed from “%1”.", editor.playlist.name ?? ""), App.tr("Undo"), "function"].join(), "removing one wallpaper does not offer to undo it: " + told.join());
+    }
+
     function exercise() {
         showing();
+        undoing();
     }
 }
