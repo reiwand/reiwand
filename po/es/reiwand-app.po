@@ -23366,3 +23366,11 @@ msgstr "Solo se puede copiar una escena"
 #: apps/reiwand-app/qml/NowVolume.qml
 msgid "Unmute everything"
 msgstr "Activar todo el sonido"
+
+#: apps/reiwand-app/qml/PlaylistHandLevel.qml
+msgid "Nothing chosen by hand yet"
+msgstr "Todavía no hay nada elegido a mano"
+
+#: apps/reiwand-app/qml/PlaylistHandLevel.qml
+msgid "Add wallpapers from your library with “Add wallpapers…” below; they show here in the order you give them."
+msgstr "Añade fondos de tu biblioteca con «Añadir fondos…», abajo; aparecen aquí en el orden que les des."
