@@ -68,9 +68,30 @@ QtObject {
         must(lit === 1, "back on the shelf, the lit cover is not the list just left: " + lit);
     }
 
+    function emptied() {
+        const editor = page.editor;
+        const level = page.level;
+        const kept = editor.playlist;
+        page.level = "hand";
+        editor.playlist = Object.assign({}, kept, {
+            "sources": [{
+                    "kind": "hand",
+                    "value": "",
+                    "weight": 1,
+                    "count": 0
+                }]
+        });
+        const hand = editor.hand;
+        const said = [hand.nothing.visible, hand.nothing.title, hand.heading.note];
+        editor.playlist = kept;
+        page.level = level;
+        must(said.join() === ["true", App.tr("Nothing chosen by hand yet"), App.tr("Empty")].join(), "the empty level of the wallpapers chosen by hand has no sentence of its own: " + said.join());
+    }
+
     function exercise() {
         entering();
         everything();
         returning();
+        emptied();
     }
 }

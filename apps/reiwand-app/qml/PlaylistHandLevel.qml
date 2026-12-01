@@ -10,6 +10,8 @@ FocusScope {
     readonly property alias list: list
     readonly property alias heading: heading
     readonly property alias rows: rows
+    readonly property alias nothing: nothing
+    readonly property int count: editor.handAt >= 0 ? editor.sources[editor.handAt].count : (editor.playlist.count ?? 0)
 
     function enter() {
         heading.forceActiveFocus(Qt.TabFocusReason);
@@ -28,7 +30,22 @@ FocusScope {
                 id: heading
 
                 text: level.editor.sources.length > 1 ? App.tr("Chosen by hand") : App.tr("Wallpapers")
-                note: String(level.editor.handAt >= 0 ? level.editor.sources[level.editor.handAt].count : (level.editor.playlist.count ?? 0)) + " · " + App.tr("Drag to change the order")
+                note: level.count === 0 ? App.tr("Empty") : String(level.count) + " · " + App.tr("Drag to change the order")
+            }
+
+            Item {
+                width: parent.width
+                height: nothing.height + Look.e4
+                visible: level.count === 0
+
+                Empty {
+                    id: nothing
+
+                    x: Look.rowSide
+                    small: true
+                    title: App.tr("Nothing chosen by hand yet")
+                    text: App.tr("Add wallpapers from your library with “Add wallpapers…” below; they show here in the order you give them.")
+                }
             }
 
             PlaylistWallpapers {

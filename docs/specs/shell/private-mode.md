@@ -134,7 +134,9 @@ place). The hand-chosen entries are not a section of the page: "Edit…" in the 
 with the route "Playlists › name › Chosen by hand" ("Wallpapers" when it is the only source). Esc
 goes back to the page with the focus on that row.
 
-The level starts with a row that says how many there are and "Drag to change the order"; each
+The level starts with a row that says how many there are and "Drag to change the order" ("Empty"
+when there are none, followed by the Empty sentence "Nothing chosen by hand yet" with how to add
+them; "Add wallpapers…" stays at the foot, so it is not offered twice); each
 wallpaper brings its thumbnail, "on screen now" if it
 is being shown and Remove, which shows only on the row under the pointer or with the keyboard focus
 (it keeps its place while hidden; Delete removes the lit row, and the row says so to screen readers). In a manual list the order is changed by dragging the handle of the row
