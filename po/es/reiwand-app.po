@@ -23458,3 +23458,39 @@ msgstr "Esta versión de Reiwand no puede leer esta escena"
 #: apps/reiwand-app/qml/LibraryCard.qml apps/reiwand-app/src/covers.rs
 msgid "This version of Reiwand cannot read this wallpaper"
 msgstr "Esta versión de Reiwand no puede leer este fondo"
+
+#: apps/reiwand-app/qml/facade/SceneNames.qml
+msgid "Warm-up of each child"
+msgstr "Precalentamiento de cada hijo"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Written in a table"
+msgstr "Escritos en una tabla"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Drawn by Reiwand"
+msgstr "Los dibuja Reiwand"
+
+#: apps/reiwand-app/qml/SceneSwarmKin.qml
+msgid "Born as if it had followed for %1 s"
+msgstr "Nace como si hubiera seguido %1 s"
+
+#: apps/reiwand-app/qml/SceneSwarmWaves.qml
+msgid "How far it swings"
+msgstr "Cuánto oscila"
+
+#: apps/reiwand-app/qml/SceneSwarmWaves.qml
+msgid "Swings a second"
+msgstr "Oscilaciones por segundo"
+
+#: apps/reiwand-app/qml/SceneSwarmWaves.qml
+msgid "Where in the swing it starts, in turns"
+msgstr "Dónde empieza la oscilación, en vueltas"
+
+#: apps/reiwand-app/qml/SceneSwarmWaves.qml
+msgid "How much across"
+msgstr "Cuánto de lado a lado"
+
+#: apps/reiwand-app/qml/SceneSwarmWaves.qml
+msgid "How much up and down"
+msgstr "Cuánto de arriba abajo"

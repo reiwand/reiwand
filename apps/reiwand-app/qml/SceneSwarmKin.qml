@@ -83,6 +83,26 @@ ColumnLayout {
                 }
             }
 
+            QQC2.Label {
+                visible: child.modelData.on === "follow"
+                text: App.tr("Born as if it had followed for %1 s", Math.round((child.modelData.prewarm_each ?? 0) * 10) / 10)
+            }
+
+            SceneSlider {
+                objectName: "kinWarm"
+                Layout.fillWidth: true
+                visible: child.modelData.on === "follow"
+                from: 0
+                to: 10
+                stepSize: 0.1
+                value: child.modelData.prewarm_each ?? 0
+                Accessible.name: App.tr("Warm-up of each child")
+                onMoved: kin.tools.page.run("set", {
+                    "pointer": "/scene/particles/" + kin.tools.system + "/children/" + child.modelData.index + "/prewarm_each",
+                    "value": Math.round(value * 10) / 10
+                })
+            }
+
             QQC2.CheckBox {
                 visible: child.modelData.on === "follow"
                 text: App.tr("Every step while it follows")
@@ -102,11 +122,13 @@ ColumnLayout {
         QQC2.ComboBox {
             id: moment
 
+            objectName: "kinMoment"
             Layout.fillWidth: true
             model: [App.tr("All the time"), App.tr("When a particle starts"), App.tr("When a particle ends"), App.tr("Following each particle")]
         }
 
         QQC2.Button {
+            objectName: "kinAdd"
             icon.name: "list-add"
             text: App.tr("New child system")
             onClicked: kin.tools.page.run("particles", {

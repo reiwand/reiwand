@@ -5,6 +5,8 @@ QtObject {
     readonly property var words: ({
             "advances": App.tr("Letter advances"),
             "births": App.tr("Births"),
+            "births.alpha": App.tr("Written in a table"),
+            "births.engine": App.tr("Drawn by Reiwand"),
             "births.random": App.tr("Own random number"),
             "births.time": App.tr("Instant"),
             "face": App.tr("Font in the collection"),

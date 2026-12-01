@@ -13,7 +13,7 @@ QtObject {
         if (field.widget === "ref:language")
             return ManifestWords.language(option);
         if (["variant", "ref:effect"].includes(field.widget) || (field.widget === "enum" && !(field.names ?? []).length))
-            return SceneWords.value(option);
+            return SceneWords.words[field.key + "." + option] ?? SceneWords.value(option);
         return (field.names ?? [])[at(field.options, option)] || (field.widget === "ref:trigger" ? SceneMediaWords.trigger(option) : String(option));
     }
 }

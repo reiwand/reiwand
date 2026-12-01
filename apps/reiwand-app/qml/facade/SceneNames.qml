@@ -49,6 +49,7 @@ QtObject {
             "position3d": App.tr("Place among the models"),
             "poster_time": App.tr("Still frame at"),
             "prewarm": App.tr("Warm-up"),
+            "prewarm_each": App.tr("Warm-up of each child"),
             "probability": App.tr("Probability"),
             "progress": App.tr("Progress"),
             "prop": App.tr("User property"),

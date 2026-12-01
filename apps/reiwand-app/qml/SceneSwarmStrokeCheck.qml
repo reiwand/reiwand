@@ -87,6 +87,17 @@ QtObject {
         tools.load();
         if (pulse() === null || "random" in pulse())
             throw new Error("waves: turning the shared draw off left the field: " + JSON.stringify(pulse()));
+        find("kinMoment").currentIndex = 3;
+        find("kinAdd").clicked();
+        tools.load();
+        const warm = find("kinWarm");
+        if (!warm || warm.to !== 10)
+            throw new Error("children: a follow child has no control for its warm-up");
+        warm.value = 2.5;
+        warm.moved();
+        const kid = JSON.parse(page.editor.value("/scene/particles/flakes/children") || "[]").find(entry => entry.on === "follow");
+        if (kid?.prewarm_each !== 2.5)
+            throw new Error("children: the warm-up of a follow child was not written: " + JSON.stringify(kid));
         const first = () => JSON.parse(page.editor.value("/scene/particles/flakes/emitters/0/shape") || "null");
         tools.edit("shape", {
                 "emitter": 0,

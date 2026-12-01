@@ -178,5 +178,6 @@ QtObject {
         effects();
         pairs();
         shapes();
+        Qt.createComponent("SceneWordsCheck.qml").createObject(null).exercise();
     }
 }

@@ -69,7 +69,8 @@ pub fn heard(dir: &Path, doc: &Value, system: &str, layer: Option<&str>, (t, sou
     let spots = tuned(points(s, &f, t), chosen.map_or(&Value::Null, |l| &l["instance"]["points"]), &f, t);
     let children = s["children"].as_array().into_iter().flatten().enumerate().map(|(k, c)| {
         json!({ "index": k, "system": c["system"], "on": c["on"], "inherit": c.get("inherit").unwrap_or(&json!([])),
-            "follow_inherit": c["follow_inherit"].as_bool().unwrap_or(false) })
+            "follow_inherit": c["follow_inherit"].as_bool().unwrap_or(false),
+            "prewarm_each": c["prewarm_each"].as_f64().unwrap_or(0.0) })
     });
     let emitters = shapes(dir, doc, s, (&f, &spots), t);
     let (salt, seed) = super::salt::salt(doc, system);
