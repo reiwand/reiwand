@@ -164,6 +164,37 @@ jobs:
       - name: Clippy
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 
+  docs-examples:
+    name: Creator documentation examples
+    needs: version
+    if: needs.version.outputs.rust == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - name: Install system packages
+        timeout-minutes: 14
+        uses: ./.github/actions/apt
+        with:
+          packages: |
+            pkg-config libclang-dev libpipewire-0.3-dev
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          key: docs-examples
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+
+      - name: Scene examples, links and feature coverage
+        run: |
+          cargo build --locked -p reiwand-ctl
+          scripts/docs-examples.sh target/debug
+
   test:
     name: Unit and render tests (shard ${{ matrix.shard }})
     needs: version

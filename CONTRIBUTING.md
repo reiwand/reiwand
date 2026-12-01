@@ -104,9 +104,9 @@ What each part does today is described in `docs/specs/*.md` (`scene.md`, `editor
   Open an issue first (bug or proposal) and close it from the pull request (`Closes #N`).
 - One pull request per finished item, from a branch named `change/<name>`. Its title follows the
   commit rules below, because a pull request becomes one commit on `master`.
-- The *Checks* workflow must pass: static checks, Clippy, the unit and render tests and, when the
-  phone code changed, an Android build. Each job stops at 20 minutes, so a pull request never
-  waits longer than that.
+- The *Checks* workflow must pass: static checks, Clippy, the unit and render tests, the examples
+  of the creator documentation and, when the phone code changed, an Android build. Each job stops
+  at 20 minutes, so a pull request never waits longer than that.
 - The *Release* workflow runs only on `master`: it builds every package and publishes the version
   that the commit type decides.
 

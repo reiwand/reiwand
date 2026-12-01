@@ -30,8 +30,9 @@ scripts/screenshots.sh [OUT]               # captures the app pages as a new use
 ```
 
 Changes reach `master` through pull requests. Each pull request runs the *Checks* workflow
-(`.github/workflows/checks.yml`): static checks, Clippy, the unit and render tests and, when the
-phone code changed, an Android build; every job stops at 20 minutes. Their system packages come
+(`.github/workflows/checks.yml`): static checks, Clippy, the unit and render tests, the examples
+of the creator documentation (`scripts/docs-examples.sh`) and, when the phone code changed, an
+Android build; every job stops at 20 minutes. Their system packages come
 through `.github/actions/apt`, which reuses the downloads that master saved and leaves a mirror that
 trickles (see `scripts/ci-apt.sh` in `notes/platforms.md`). The *Release* workflow
 (`.github/workflows/ci.yml`) runs only on `master`: it builds and publishes. The full test set,
