@@ -82,6 +82,14 @@ so each pixel is one bilinear sample of the result), and lowers the sheet of a m
 and tier"). It is refused as missing on a layer with effects and may be absent
 on a layer without them.
 
+It also writes `effect_edge` and `effect_output`, how the result of its effects reaches the
+screen in the last draw. `effect_edge` `exact` reads that result from edge to edge; `inset` reads
+it from 0.15 texel inside every side while it still covers the whole box, so a texel `X` of the
+`W` across is read at `0.15 + X × (W − 0.3) / W`, the same down. `effect_output` `premultiplied`
+takes the colour the effects wrote as already multiplied by alpha; `straight` reads colour and
+alpha with one bilinear sample each and draws their product. `exact` and `premultiplied` are how
+every scene drew before; both are refused as missing on a layer with effects.
+
 A layer with `tilt` or `z` is drawn as a projected quadrilateral: one 3 × 3 projective transform
 instead of the flat one, so the GPU spreads its picture with the right perspective and it costs
 nothing more. The projection follows the camera, so zooming the camera zooms a tilted layer as a

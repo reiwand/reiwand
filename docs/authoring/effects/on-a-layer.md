@@ -11,6 +11,7 @@ the layer as it is, the second on the result of the first, and so on.
     {
       "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080], "effect_density": "screen",
+      "effect_edge": "exact", "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "color_adjust", "name": "color",
@@ -105,6 +106,17 @@ on the texels of the picture*; with `reiwand-ctl scene act` it is
 `layer '{"effect_density":{"layer":"background","density":"picture"}}'`. Adding the first effect
 to a layer writes `screen`.
 
+Two more values say how the result of the effects reaches the screen at the end, both always
+written on a layer with effects:
+
+- `effect_edge`: `exact` reads the result from edge to edge; `inset` reads it from 0.15 texel
+  inside every side, stretched over the same box, as some other programs do.
+- `effect_output`: `premultiplied` takes the colour the effects wrote as already multiplied by
+  alpha; `straight` multiplies it by their alpha while drawing, each read on its own, so an effect
+  that writes colour `c` and alpha `a` shows `c × a`.
+
+`exact` and `premultiplied` are how scenes drew before; the first effect writes them.
+
 ### Effects on everything below
 
 An adjustment layer (`adjustment`) applies its effects to everything below it. It is the way to
@@ -113,6 +125,7 @@ give a finish to the whole scene, like the glow and the grain of the example:
 ```json
     {
       "blend_space": "canvas", "id": "screen", "type": "adjustment", "effect_density": "screen",
+      "effect_edge": "exact", "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "bloom",
@@ -190,6 +203,7 @@ A mask limits an effect to a part of the layer, and it can be an image, another 
     {
       "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080], "effect_density": "screen",
+      "effect_edge": "exact", "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "color_adjust", "name": "color",

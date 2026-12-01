@@ -105,8 +105,10 @@ Ease=out_quart
 Ease=out_quint
 Ease=out_sine
 EffectDensity=picture
+EffectEdge=inset
 EffectEmitter.angle
 EffectEmitter.to
+EffectOutput=straight
 EmitShape:between
 EmitShape:circle
 EmitShape:circle.circle.at

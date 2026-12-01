@@ -20,6 +20,20 @@ pub enum EffectDensity {
     Picture,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum EffectEdge {
+    Exact,
+    Inset,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum EffectOutput {
+    Premultiplied,
+    Straight,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct Layer {
     pub id: String,
@@ -66,6 +80,12 @@ pub struct Layer {
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub effect_density: Option<EffectDensity>,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
+    #[schemars(extend("x-null" = true, "x-block" = true))]
+    pub effect_edge: Option<EffectEdge>,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
+    #[schemars(extend("x-null" = true, "x-block" = true))]
+    pub effect_output: Option<EffectOutput>,
     #[serde(flatten)]
     pub kind: Kind,
 }
@@ -96,6 +116,8 @@ impl Layer {
             depth_test: false,
             margin: None,
             effect_density: None,
+            effect_edge: None,
+            effect_output: None,
             kind,
         }
     }

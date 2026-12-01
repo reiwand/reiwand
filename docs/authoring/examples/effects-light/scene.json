@@ -154,6 +154,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "pulse",
@@ -228,6 +230,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "electric",
@@ -288,6 +292,8 @@
       "color": "#ffb0f0",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "electric",
@@ -348,6 +354,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "spin",
@@ -413,6 +421,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "shine",

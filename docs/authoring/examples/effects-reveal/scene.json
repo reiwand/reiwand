@@ -126,6 +126,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "blend_gradient",
@@ -407,6 +409,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "iris",
@@ -520,6 +524,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "iris",
@@ -593,6 +599,8 @@
       "color": "#fff3dc",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "dissolve",

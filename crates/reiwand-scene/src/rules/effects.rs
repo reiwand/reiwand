@@ -5,8 +5,13 @@ use crate::{Layer, MAX_EFFECTS, ParamDef, ParamKind};
 impl Check<'_> {
     pub(super) fn effects(&mut self, p: &str, layer: &Layer) {
         self.count(&format!("{p}/effects"), layer.effects.len(), MAX_EFFECTS);
-        if !layer.effects.is_empty() && layer.effect_density.is_none() {
-            self.issues.push(Issue::Required(format!("{p}/effect_density")));
+        let written = [
+            ("effect_density", layer.effect_density.is_some()),
+            ("effect_edge", layer.effect_edge.is_some()),
+            ("effect_output", layer.effect_output.is_some()),
+        ];
+        for (name, _) in written.iter().filter(|(_, w)| !layer.effects.is_empty() && !w) {
+            self.issues.push(Issue::Required(format!("{p}/{name}")));
         }
         for (i, effect) in layer.effects.iter().enumerate() {
             let e = format!("{p}/effects/{i}");

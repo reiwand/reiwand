@@ -121,6 +121,8 @@
 | `Ease=out_quad` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Ease=step` | [timelines](../examples/timelines) |
 | `EffectDensity=screen` | [depth](../examples/depth) |
+| `EffectEdge=exact` | [depth](../examples/depth) |
+| `EffectOutput=premultiplied` | [depth](../examples/depth) |
 | `EffectUse.enabled` | [stacked-effects](../examples/stacked-effects) |
 | `EffectUse.mask` | [stacked-effects](../examples/stacked-effects) |
 | `EffectUse.name` | [stacked-effects](../examples/stacked-effects) |

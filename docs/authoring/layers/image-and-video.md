@@ -12,6 +12,8 @@ it is stretched to that size.
       "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080],
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "waves",

@@ -3,7 +3,9 @@ use super::super::map::Map;
 use super::super::paint::{Painter, Target};
 use super::super::pipes::{Mode, Shader};
 use super::super::{Op, Src};
-use reiwand_scene::{Blend, Content};
+use reiwand_scene::{Blend, Content, EffectEdge, EffectOutput};
+
+const INSET: f32 = 0.15;
 
 impl Painter<'_, '_, '_> {
     pub(crate) fn composite(&mut self, i: usize, src: Src, rect: Rect, target: Target, atop: bool) {
@@ -28,6 +30,7 @@ impl Painter<'_, '_, '_> {
             _ => "fs_texture",
         };
         quad.place(&mut item, target.rect);
+        self.last_draw(i, src, &mut item);
         let (m, size) = self
             .geometry(i)
             .map_or((rect.affine(), [rect.w, rect.h]), |(size, _)| (self.local(i, size), size));
@@ -124,5 +127,17 @@ impl Painter<'_, '_, '_> {
         });
         self.release(out);
         self.release(back);
+    }
+
+    fn last_draw(&self, i: usize, src: Src, item: &mut Item) {
+        let layer = self.frame.draws[i].layer;
+        if layer.effect_output == Some(EffectOutput::Straight) {
+            item.size[2] = 1.0;
+        }
+        if layer.effect_edge == Some(EffectEdge::Inset) {
+            let (w, h) = self.size_of(src);
+            let [w, h] = [w as f32, h as f32];
+            item.uv = [INSET / w, INSET / h, (w - 2.0 * INSET) / w, (h - 2.0 * INSET) / h];
+        }
     }
 }

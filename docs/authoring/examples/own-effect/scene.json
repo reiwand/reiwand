@@ -51,6 +51,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "duotone",

@@ -46,6 +46,8 @@ A clip is a named stretch of animation. It can come from the file or carry keys 
       "parts": { "chest": { "order": 1 }, "legs": { "order": 0 } }, "shapes": { "smile": 0.2 },
       "blend": "normal", "cache": false, "colliders": [], "color": "#ffffff", "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "waves", "enabled": true, "optional": false, "over": "sheet",

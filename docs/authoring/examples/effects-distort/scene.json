@@ -98,6 +98,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "displace",
@@ -185,6 +187,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "twirl",
@@ -273,6 +277,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "sway",
@@ -336,6 +342,8 @@
       "color": "#ffffff",
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "perspective",
@@ -524,6 +532,8 @@
       "cache": false,
       "depth_test": false,
       "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
       "effects": [
         {
           "effect": "lens_distort",
