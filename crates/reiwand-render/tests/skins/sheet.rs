@@ -25,6 +25,15 @@ pub(super) fn rendered(
     (shifted, masked): (u32, bool),
     (density, q): (&str, Quality),
 ) -> Vec<u8> {
+    cropped(over, (shifted, masked), (density, q), SIDE)
+}
+
+fn cropped(
+    over: Option<&str>,
+    (shifted, masked): (u32, bool),
+    (density, q): (&str, Quality),
+    out: u32,
+) -> Vec<u8> {
     let r = renderer().expect("a renderer");
     let mut layer = mesh(json!({ "effects": [], "effect_density": density }));
     layer["clips"] =
@@ -39,7 +48,7 @@ pub(super) fn rendered(
     let own = json!({ "shift": { "descriptor": "fx/shift.json", "wgsl": "fx/shift.wgsl" } });
     let assets =
         json!({ "pic": { "path": "pic.png" }, "ink": { "path": "ink.png" }, "mesh": { "path": "mesh.glb" } });
-    let canvas = json!({ "size": [SIDE, SIDE], "background": "#000000" });
+    let canvas = json!({ "size": [out, out], "background": "#000000" });
     let doc =
         json!({ "schema": SCHEMA, "canvas": canvas, "assets": assets, "layers": [layer], "effects": own });
     let mut scene = Scene::from_json(&crate::gpu::whole(&doc.to_string())).unwrap_or_else(|e| panic!("{e}"));
@@ -65,8 +74,8 @@ pub(super) fn rendered(
         r.scene_view(&scene, &SceneAssets { images, ..Default::default() }, &Values::new()).unwrap();
     let mut runtime = Runtime::new(Arc::new(scene), Values::new());
     runtime.seek(0.0);
-    let frame = runtime.frame(view.view((SIDE, SIDE)), q);
-    let image = r.render_scene(&mut view, &runtime, &frame, (SIDE, SIDE), q, &[]).unwrap();
+    let frame = runtime.frame(view.view((out, out)), q);
+    let image = r.render_scene(&mut view, &runtime, &frame, (out, out), q, &[]).unwrap();
     pixels(r, image)
 }
 
@@ -96,4 +105,18 @@ fn a_picture_mask_on_an_effect_over_the_sheet_is_read_over_the_sheet() {
     let (moved, kept) = (apart(&part, &plain), apart(&part, &whole));
     assert!(moved > 40, "the right half of the sheet is shifted: {moved}");
     assert!(kept > 40, "the left half of the sheet is not: {kept}");
+}
+
+#[test]
+fn a_sheet_larger_than_the_output_is_read_whole_by_an_effect_over_it() {
+    if renderer().is_none() {
+        return;
+    }
+    let half = SIDE / 2;
+    let (sheet_, truth) = (
+        cropped(Some("sheet"), (0, false), ("screen", Quality::Q3), half),
+        cropped(None, (SHIFT, false), ("screen", Quality::Q3), half),
+    );
+    let off = apart(&sheet_, &truth);
+    assert!(off * 8 < (half * half) as usize, "the sheet shift is the shifted sheet at any output: {off}");
 }

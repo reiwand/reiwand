@@ -16,7 +16,7 @@ parameter is bound to a property that currently turns it off.
 
 `over` says where an effect runs and is written on every use. `"box"` runs it over the layer as drawn, on a
 mesh over the posed picture in the layer box. `"sheet"` runs it, only on a mesh layer, over the texture sheet
-before the mesh is posed: the effect sees the sheet in its own pixels (`uv` is the sheet, and an offset
+before the mesh is posed, over the whole sheet at any output size, also when the sheet is larger than the output: the effect sees the sheet in its own pixels (`uv` is the sheet, and an offset
 along `x` is along the sheet's `x` for a piece turned by a bone as for one that is still) and the mesh is then
 drawn from the result. The effects of one layer run in list order within each place, those over the sheet first. A
 sheet effect takes only a picture mask (`texture`), read over the sheet; a layer or shape mask is refused. A mesh

@@ -24,7 +24,9 @@ impl Painter<'_, '_, '_> {
         self.flat_pass(input, "fs_texture", (uv, [0.0, 0.0, 1.0, f32::from(u8::from(self.srgb))]), picture);
         let full = Rect { x: 0.0, y: 0.0, w: size.0 as f32, h: size.1 as f32 };
         let outer = std::mem::replace(&mut self.density, q);
+        let screen = self.wide.replace(Some(full));
         let out = self.effects_over(i, input, full, Affine::IDENTITY, Within::Sheet);
+        self.wide.set(screen);
         self.density = outer;
         let Some(done) = self.borrow(self.size_of(out), wgpu::TextureFormat::Rgba8UnormSrgb) else {
             self.release(out);
