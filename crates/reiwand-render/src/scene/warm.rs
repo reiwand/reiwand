@@ -30,6 +30,9 @@ fn walk(layers: &[Layer], atop: bool, pairs: &mut BTreeSet<(&'static str, Mode)>
         for e in entry(layer).into_iter().chain(text.into_iter().flatten()) {
             pairs.extend([(e, m), (e, Mode::Normal), ("fs_texture", m)]);
         }
+        if !layer.effects.is_empty() {
+            pairs.insert(("fs_kept", m));
+        }
         if layer.lighting.is_some() {
             let lit = [
                 ("fs_picture", "fs_lit_picture"),

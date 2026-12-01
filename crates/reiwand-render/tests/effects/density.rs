@@ -57,3 +57,17 @@ fn a_neutral_effect_keeps_the_blocks_of_a_magnified_nearest_picture() {
         assert_eq!(off, 0, "x{k}: pixels differ from the picture without the effect");
     }
 }
+
+#[test]
+fn a_neutral_effect_keeps_the_edges_of_a_magnified_linear_picture() {
+    let neutral = json!({ "exposure": 0, "contrast": 1, "saturation": 1, "hue": 0 });
+    for k in [2, 4] {
+        let size = (W * k, H * k);
+        let half = json!({ "size": [W / 2, H / 2], "transform": { "position": [W / 4, H / 4] } });
+        let fx = |chain: Value| Fx::chain(chain).input(speckles()).src(half.clone()).run();
+        let effect = json!([{ "effect": "color_adjust", "params": neutral.clone() }]);
+        let (Some(mut adjusted), Some(mut plain)) = (fx(effect), fx(json!([]))) else { return };
+        let (most, _) = apart(&adjusted.shot_at(size), &plain.shot_at(size));
+        assert!(most <= 3, "x{k}: the edge differs by {most}");
+    }
+}

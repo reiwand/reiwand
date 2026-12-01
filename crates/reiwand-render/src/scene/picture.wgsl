@@ -29,3 +29,10 @@ fn picture(in: Out, at: vec2<f32>) -> vec4<f32> {
     }
     return styled(t) * item.color;
 }
+
+@fragment
+fn fs_kept(in: Out) -> @location(0) vec4<f32> {
+    let room = 0.5 / vec2<f32>(textureDimensions(src_tex));
+    let at = clamp(in.uv, item.quad.xy + room, item.quad.zw - room);
+    return finish(styled(textureSample(src_tex, samp, at)) * item.color, in);
+}

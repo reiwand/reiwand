@@ -19,12 +19,13 @@ impl Painter<'_, '_, '_> {
         let color = if group { toned(d.tint, d.brightness, self.srgb, d.opacity) } else { [d.opacity; 4] };
         let mut item =
             Item { quad: self.trimmed(i, rect), uv: [0.0, 0.0, 1.0, 1.0], color, ..Item::default() };
-        let entry = match self.blocky(i, src, rect) {
-            true => {
+        let entry = match (self.grows(src, rect), self.blocky(i)) {
+            (true, true) => {
                 item.shape = [1.0; 4];
                 "fs_picture"
             }
-            false => "fs_texture",
+            (true, false) => "fs_kept",
+            _ => "fs_texture",
         };
         quad.place(&mut item, target.rect);
         let (m, size) = self
@@ -40,14 +41,17 @@ impl Painter<'_, '_, '_> {
         self.release(back);
     }
 
-    fn blocky(&self, i: usize, src: Src, rect: Rect) -> bool {
+    fn grows(&self, src: Src, rect: Rect) -> bool {
+        let (w, h) = self.size_of(src);
+        (w as f32) < rect.w - 0.5 || (h as f32) < rect.h - 0.5
+    }
+
+    fn blocky(&self, i: usize) -> bool {
         let image = match &self.frame.draws[i].content {
             Content::Image { asset, .. } => self.moving(asset).is_none(),
             _ => false,
         };
-        let (w, h) = self.size_of(src);
-        let grows = (w as f32) < rect.w - 0.5 || (h as f32) < rect.h - 0.5;
-        image && grows && self.cell(i).1.is_some_and(|s| s.nearest)
+        image && self.cell(i).1.is_some_and(|s| s.nearest)
     }
 
     fn trimmed(&self, i: usize, rect: Rect) -> [f32; 4] {
