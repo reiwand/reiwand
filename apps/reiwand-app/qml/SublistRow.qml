@@ -22,7 +22,7 @@ FocusScope {
     Accessible.role: Accessible.ListItem
     z: drag.held === index ? 1 : 0
     Accessible.name: [modelData.name, modelData.where ?? "", modelData.problem ?? "", chosen ? App.trc("covers", "chosen") : ""].filter(part => part !== "").join(", ")
-    Accessible.description: owner.movable ? App.tr("Ctrl+Up and Ctrl+Down change its place") : ""
+    Accessible.description: [owner.removeText !== "" ? App.tr("Delete removes it") : "", owner.movable ? App.tr("Ctrl+Up and Ctrl+Down change its place") : ""].filter(part => part !== "").join(". ")
     Keys.onUpPressed: event => owner.step(index, -1, event.modifiers)
     Keys.onDownPressed: event => owner.step(index, 1, event.modifiers)
     Keys.onDeletePressed: {
@@ -55,6 +55,10 @@ FocusScope {
         topRightRadius: Look.radius
         bottomRightRadius: Look.radius
         color: item.lit ? Look.frost : item.chosen ? Look.nightHigh : "transparent"
+    }
+
+    HoverHandler {
+        id: hover
     }
 
     TapHandler {
@@ -154,6 +158,7 @@ FocusScope {
             id: remove
 
             visible: owner.removeText !== ""
+            opacity: item.lit || hover.hovered ? 1 : 0
             flat: true
             focusPolicy: Qt.NoFocus
             text: owner.removeText

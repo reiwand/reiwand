@@ -132,7 +132,8 @@ goes back to the page with the focus on that row.
 
 The level starts with a row that says how many there are and "Drag to change the order"; each
 wallpaper brings its thumbnail, "on screen now" if it
-is being shown and Remove. In a manual list the order is changed by dragging the handle of the row
+is being shown and Remove, which shows only on the row under the pointer or with the keyboard focus
+(it keeps its place while hidden; Delete removes the lit row, and the row says so to screen readers). In a manual list the order is changed by dragging the handle of the row
 (it is dropped where it is wanted; when brought near the top or bottom edge the view scrolls by
 itself, so it reaches far in a long list) or with Ctrl+Up and Ctrl+Down on the chosen wallpaper; the
 chosen row keeps focus while moving. If the list changed meanwhile, the notice says so and loads it
