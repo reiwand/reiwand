@@ -27,6 +27,9 @@ fn handles_report_the_stretched_sprite_and_the_oscillation_curves() {
     assert!(highs.iter().cloned().fold(0.0, f64::max) > 0.99, "{highs:?}");
     assert_eq!((h["waves"][1]["what"].clone(), h["waves"][1]["from"].clone()), (json!("size"), json!("top")));
     assert_eq!(h["waves"].as_array().unwrap().len(), 2);
+    edit(&mut p, "force", json!({ "force": wave("position", "top") })).unwrap();
+    let swing = &handles(&p)["waves"][2];
+    assert_eq!(swing["what"], "position", "a position swing is not listed among the pulses");
 }
 
 #[test]

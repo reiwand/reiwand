@@ -51,6 +51,7 @@ pub(super) fn stretch(system: &Value, render: &Value) -> Value {
 fn wave(what: &str, from: &str, scale: [f64; 2], u: f64, turn: f64) -> f64 {
     let w = (turn.sin() + 1.0) / 2.0;
     match (what, from) {
+        ("position", _) => w,
         ("size", "top") => 1.0 + (scale[0] + u * (scale[1] - scale[0])) * turn.sin(),
         (_, "top") => 1.0 - (scale[0] + u * (scale[1] - scale[0])) * w,
         _ => scale[0] + u * (scale[1] - scale[0]) * w,
@@ -60,7 +61,7 @@ fn wave(what: &str, from: &str, scale: [f64; 2], u: f64, turn: f64) -> f64 {
 pub(super) fn waves(system: &Value) -> Vec<Value> {
     let list = system["forces"].as_array().into_iter().flatten().enumerate();
     list.filter_map(|(index, f)| {
-        let o = f.get("oscillate").filter(|o| o["what"] != "position")?;
+        let o = f.get("oscillate")?;
         let (what, from) = (o["what"].as_str()?, o["from"].as_str()?);
         let scale = [o["scale"][0].as_f64()?, o["scale"][1].as_f64()?];
         let curve = |u: f64| -> Vec<f64> {

@@ -64,7 +64,7 @@ If any script still names the old name, the editor warns about it with each line
 
 1. **Most particles alive**: the cap of particles at once (from 1 to 200,000).
 2. **Seed**: the number that decides the randomness. Type one, click **Pick a random seed** or click **Use the seed of the preview** (it appears when the preview's is another) to fix the one you see now.
-3. **Seconds simulated before it shows**: how many seconds the system runs before being seen, so it does not start empty.
+3. **Seconds simulated before it shows**: how many seconds the system runs before being seen (0 to 30), so it does not start empty.
 4. **Particles move with**: **The layer** (if you move the layer, they move with it) or **Where they were born** (the layer and the control points only place the particles when they are born).
 
 **In the terminal.** The `particles` action, key `settings`. See [actions](../actions.md).

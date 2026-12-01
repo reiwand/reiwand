@@ -119,7 +119,7 @@ ColumnLayout {
         SceneSlider {
             Layout.fillWidth: true
             from: 0
-            to: Math.max(10, settings.prewarm)
+            to: 30
             value: settings.prewarm
             onMoved: settings.put({
                     "prewarm": Math.round(value * 10) / 10

@@ -87,6 +87,15 @@ QtObject {
         tools.load();
         if (pulse() === null || "random" in pulse())
             throw new Error("waves: turning the shared draw off left the field: " + JSON.stringify(pulse()));
+        const phase = find("wavePhase");
+        if (!phase || phase.from !== -16 || phase.to !== 16 || !find("waveFreq"))
+            throw new Error("waves: the frequency or the phase of a pulse have no control of their own");
+        phase.first.value = -12;
+        phase.first.moved();
+        find("waveWhat").activated(2);
+        tools.load();
+        if (pulse()?.phase?.[0] !== -12 || pulse()?.what !== "position")
+            throw new Error("waves: the phase or the position oscillation were not written: " + JSON.stringify(pulse()));
         find("kinMoment").currentIndex = 3;
         find("kinAdd").clicked();
         tools.load();
