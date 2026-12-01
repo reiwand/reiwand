@@ -68,3 +68,5 @@ Two more menus under the effects choose how the result of the effects is drawn o
 - **Colour already multiplied by alpha** or **Colour multiplied by alpha at the end**: the second takes the colour the effects wrote as it is and multiplies it by their alpha while drawing, each read on its own. This is `effect_output`, `premultiplied` or `straight`.
 
 The first effect you add writes **from edge to edge** and **already multiplied**, as every scene drew before. In the terminal: `reiwand-ctl scene act DIR layer '{"effect_edge":{"layer":"title","edge":"inset"}}'` and `'{"effect_output":{"layer":"title","output":"straight"}}'`.
+
+One more menu chooses where the effects of a turned layer run: **Turned with the screen**, as every scene drew before, or **In the plane of the layer**, where they run before the turn and the result is turned once, with one bilinear sample per pixel of the screen. With the texels of the picture, a turned image then keeps its own detail as one that is not turned. This is `effect_plane`, `screen` or `layer`; the first effect writes `screen`. In the terminal: `reiwand-ctl scene act DIR layer '{"effect_plane":{"layer":"title","plane":"layer"}}'`.

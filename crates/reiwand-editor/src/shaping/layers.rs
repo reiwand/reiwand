@@ -149,6 +149,9 @@ pub(crate) fn edit(dir: &Path, doc: &Value, e: &L) -> Result<Vec<Op>> {
         L::EffectOutput { layer: id, output } => {
             set(doc, &format!("{}/effect_output", layer(doc, id)?.0), json!(output))
         }
+        L::EffectPlane { layer: id, plane } => {
+            set(doc, &format!("{}/effect_plane", layer(doc, id)?.0), json!(plane))
+        }
         L::Depth { layer: id, depth, replace } => super::glide::depth(doc, id, *depth, *replace)?,
         L::Instance { layer: id, values, clear } => {
             let (path, found) = layer(doc, id)?;

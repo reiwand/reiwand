@@ -85,4 +85,24 @@ SceneFold {
                 }
             })
     }
+
+    QQC2.ComboBox {
+        id: plane
+
+        readonly property var words: ["screen", "layer"]
+        readonly property string word: card.page.fields.find(field => field.key === "effect_plane")?.value || "screen"
+
+        Layout.fillWidth: true
+        visible: stack.list.length > 0
+        enabled: !card.node.locked
+        Accessible.name: App.tr("Where the effects of a turned layer run")
+        model: [App.tr("Turned with the screen"), App.tr("In the plane of the layer")]
+        currentIndex: Math.max(0, words.indexOf(word))
+        onActivated: index => card.page.run("layer", {
+                "effect_plane": {
+                    "layer": card.node.id,
+                    "plane": plane.words[index]
+                }
+            })
+    }
 }

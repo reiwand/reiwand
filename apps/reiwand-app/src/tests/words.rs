@@ -179,6 +179,8 @@ fn a_value_with_a_word_of_its_own_field_shows_that_word() {
         ("effect_edge", "inset"),
         ("effect_output", "premultiplied"),
         ("effect_output", "straight"),
+        ("effect_plane", "screen"),
+        ("effect_plane", "layer"),
     ];
     for (field, value) in own {
         let word = words.get("S.words", &format!("{field}.{value}"));

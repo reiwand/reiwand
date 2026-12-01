@@ -23674,6 +23674,18 @@ msgstr "Color ya multiplicado por el alfa"
 msgid "Colour multiplied by alpha at the end"
 msgstr "Color multiplicado por el alfa al final"
 
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Where the effects of a turned layer run"
+msgstr "Dónde corren los efectos de una capa girada"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Turned with the screen"
+msgstr "Girados con la pantalla"
+
+#: apps/reiwand-app/qml/SceneEffectsCard.qml apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "In the plane of the layer"
+msgstr "En el plano de la capa"
+
 #: apps/reiwand-app/qml/SceneEffectsCard.qml
 msgid "On the texels of the picture, a picture shown smaller than its size keeps its own detail under waves, shake and masks, and costs more."
 msgstr "Sobre los texeles de la imagen, una imagen mostrada más chica que su tamaño conserva su propio detalle bajo ondas, sacudidas y máscaras, y cuesta más."

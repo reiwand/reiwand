@@ -16,7 +16,7 @@ This action takes one variant at a time.
 
 #### variant `add`
 
-Adds an effect at the end of the layer's list, or at position `at`. On a layer that does not say where its effects run yet, it also writes `"effect_density": "screen"`, `"effect_edge": "exact"` and `"effect_output": "premultiplied"`.
+Adds an effect at the end of the layer's list, or at position `at`. On a layer that does not say where its effects run yet, it also writes `"effect_density": "screen"`, `"effect_edge": "exact"`, `"effect_output": "premultiplied"` and `"effect_plane": "screen"`.
 
 | Argument | Type | What it means |
 |---|---|---|
@@ -180,6 +180,21 @@ Any other word is rejected.
 ```sh
 reiwand-ctl scene act my-scene layer '{"effect_edge":{"layer":"title","edge":"inset"}}'
 reiwand-ctl scene act my-scene layer '{"effect_output":{"layer":"title","output":"straight"}}'
+```
+
+### `layer` with `effect_plane`
+
+Choose the plane the effects of a turned layer run in. In the app it is the menu under **Effects** below those two: **Turned with the screen** or **In the plane of the layer**.
+
+| Argument | Type | What it means |
+|---|---|---|
+| `layer` | text | (required) Layer id. |
+| `plane` | text | (`effect_plane`, required) `screen` runs the effects after the turn, as scenes drew before; `layer` runs them before it, in the layer's own plane, and turns the result with one bilinear sample per pixel of the screen. |
+
+Any other word is rejected. A layer that is not turned draws the same with both.
+
+```sh
+reiwand-ctl scene act my-scene layer '{"effect_plane":{"layer":"title","plane":"layer"}}'
 ```
 
 ### `effect_rule`
