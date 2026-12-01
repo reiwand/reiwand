@@ -1,16 +1,16 @@
+use crate::running::Running;
 use crate::wire::{receive, send};
 use crate::{Encoder, Error, Frame, Limits, MAX_FAILURES, Script, Setup, patched};
 use reiwand_scene::ScriptOutputs;
 use std::io::BufReader;
 use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
-use std::process::{Child, ChildStdin, Command, Stdio};
-use std::sync::mpsc::{self, Receiver, TryRecvError};
+use std::process::{Command, Stdio};
+use std::sync::mpsc::{self, TryRecvError};
 use std::time::{Duration, Instant};
 
 const PATIENCE: Duration = Duration::from_millis(250);
 const RETRY: Duration = Duration::from_millis(100);
-const GRACE: Duration = Duration::from_millis(50);
 
 pub fn serve() -> std::io::Result<()> {
     crate::sandbox()?;
@@ -42,29 +42,6 @@ pub fn serve() -> std::io::Result<()> {
     Ok(())
 }
 
-struct Running {
-    child: Option<Child>,
-    input: Option<ChildStdin>,
-    handover: Receiver<ChildStdin>,
-    replies: Receiver<(u8, Vec<u8>)>,
-    since: Instant,
-}
-
-impl Drop for Running {
-    fn drop(&mut self) {
-        self.input.take();
-        let Some(mut child) = self.child.take() else { return };
-        std::thread::spawn(move || {
-            let end = Instant::now() + GRACE;
-            while child.try_wait().is_ok_and(|done| done.is_none()) && Instant::now() < end {
-                std::thread::sleep(Duration::from_millis(5));
-            }
-            let _ = child.kill();
-            let _ = child.wait();
-        });
-    }
-}
-
 pub struct Host {
     command: (PathBuf, Vec<String>),
     load: Vec<u8>,
@@ -75,6 +52,7 @@ pub struct Host {
     progress: (u64, u64),
     kept: ScriptOutputs,
     generation: u64,
+    frames: u64,
 }
 
 impl Host {
@@ -93,11 +71,20 @@ impl Host {
             progress: (0, 0),
             kept,
             generation: 0,
+            frames: 0,
         }
     }
 
     pub fn progress(&self) -> (u64, u64) {
         self.progress
+    }
+
+    pub fn frames(&self) -> u64 {
+        self.frames
+    }
+
+    pub fn unchanged(&self) -> ScriptOutputs {
+        ScriptOutputs { console: Vec::new(), stopped: Vec::new(), ..self.kept.clone() }
     }
 
     pub fn update(&mut self, frame: &Frame) -> Result<Option<ScriptOutputs>, Error> {
@@ -137,6 +124,8 @@ impl Host {
             }
             Ok(reply)
         });
+        let ack = matches!(outcome, Ok(Some((0, _)))) && !std::mem::replace(&mut running.loaded, true);
+        self.frames += u64::from(matches!(outcome, Ok(Some(_))) && !ack);
         match outcome {
             Err(why) => self.fail(why),
             Ok(None) | Ok(Some((0, _))) => Ok(None),
@@ -188,7 +177,7 @@ impl Host {
         });
         let (load, (give, handover)) = (self.load.clone(), mpsc::channel());
         std::thread::spawn(move || send(&mut input, b'L', &load).map(|()| give.send(input)));
-        Ok(Running { child: Some(child), input: None, handover, replies, since: Instant::now() })
+        Ok(Running::new(child, handover, replies))
     }
 
     fn fail<T>(&mut self, why: &str) -> Result<T, Error> {
