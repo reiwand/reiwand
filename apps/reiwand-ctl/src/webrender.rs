@@ -32,7 +32,7 @@ pub fn package(path: &Path) -> Result<Option<PathBuf>> {
     if manifest["kind"] != "web" {
         return Ok(None);
     }
-    let out = std::env::temp_dir().join(format!("reiwand-render-{}.wpak", std::process::id()));
+    let out = reiwand_core::scratch::dir()?.join(format!("reiwand-render-{}.wpak", std::process::id()));
     reiwand_format::build(path, &out, &reiwand_format::Limits::default())?;
     Ok(Some(out))
 }

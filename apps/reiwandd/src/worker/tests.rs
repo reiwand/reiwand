@@ -46,11 +46,17 @@ fn images_get_meta_color_and_thumbnails() {
     }
 }
 
+const MAGENTA: &str = "../../tests/fixtures/magenta-64x32.webm";
+const SCRATCH: &str = "REIWAND_TEST_SCRATCH";
+
 fn package(dir: &Path, kind: &str, entry: &str, preview: Option<&str>) -> PathBuf {
     let source = dir.join(kind);
     std::fs::create_dir(&source).unwrap();
     RgbaImage::from_pixel(80, 40, image::Rgba([255, 0, 0, 255])).save(source.join("image.png")).unwrap();
     RgbaImage::from_pixel(20, 20, image::Rgba([0, 0, 255, 255])).save(source.join("preview.png")).unwrap();
+    if kind == "video" {
+        std::fs::copy(Path::new(env!("CARGO_MANIFEST_DIR")).join(MAGENTA), source.join("clip.webm")).unwrap();
+    }
     if kind == "scene" {
         let scene = r##"{"schema": "reiwand.scene/3", "canvas": {"size": [64, 32]}, "layers": [{ "blend_space": "canvas", "id": "fill", "type": "solid", "color": "#ff0000"}]}"##;
         std::fs::write(source.join("scene.json"), crate::whole::scene(scene)).unwrap();
@@ -142,4 +148,29 @@ fn packages_the_desktop_cannot_draw_keep_their_preview_and_say_why() {
         let refused = materialized.unwrap_err().to_string();
         assert!(refused.contains("needs a newer version"), "{refused}");
     }
+}
+
+#[test]
+fn a_video_package_is_read_when_the_temporary_folder_cannot_be_written() {
+    let Some(root) = std::env::var_os(SCRATCH).map(PathBuf::from) else {
+        let dir = tempfile::tempdir().unwrap();
+        let blocked = dir.path().join("read-only");
+        std::fs::write(&blocked, b"").unwrap();
+        let name = "worker::tests::a_video_package_is_read_when_the_temporary_folder_cannot_be_written";
+        let status = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", name, "--nocapture"])
+            .env(SCRATCH, dir.path())
+            .env("XDG_CACHE_HOME", dir.path().join("cache"))
+            .env("TMPDIR", &blocked)
+            .status()
+            .unwrap();
+        assert!(status.success());
+        return;
+    };
+    let wpak = package(&root, "video", "clip.webm", None);
+    let thumbs = vec![(256, root.join("video.jpg"))];
+    let response = handle(&Request { path: wpak, kind: Kind::Package, thumbs, draw: 0 });
+    assert_eq!((response.meta.error, response.meta.width, response.written), (None, Some(64), vec![256]));
+    let scratch = root.join("cache").join("reiwand").join("scratch");
+    assert_eq!(std::fs::read_dir(scratch).unwrap().count(), 0, "the copy of the video is left behind");
 }

@@ -102,7 +102,7 @@ pub fn package(path: &Path, draw: u32, turn: Option<&Path>) -> Result<Picture, P
         PackageKind::Image => Picture::of(bytes(package.read_file(&manifest.entry)?)?),
         PackageKind::Video => {
             let extension = Path::new(&manifest.entry).extension().unwrap_or_default().to_string_lossy();
-            let mut file = tempfile::Builder::new().suffix(&format!(".{extension}")).tempfile()?;
+            let mut file = reiwand_core::scratch::file(&format!(".{extension}"))?;
             package.copy_file(&manifest.entry, &mut file)?;
             file.flush()?;
             video(file.path())?

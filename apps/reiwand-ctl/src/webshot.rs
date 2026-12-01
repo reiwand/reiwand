@@ -54,7 +54,7 @@ pub fn run(dir: &Path, animated: bool, shot: &Capture) -> Result<()> {
     let project = Project::open(dir)?;
     let (shown, document) = match web_base(shot) {
         Some(mut base) if !reiwand_editor::pages::paged(&project.doc) => {
-            let folder = std::env::temp_dir().join(format!("reiwand-base-{}", std::process::id()));
+            let folder = reiwand_core::scratch::dir()?.join(format!("reiwand-base-{}", std::process::id()));
             std::fs::remove_dir_all(&folder).ok();
             reiwand_format::extract(&mut base, &folder)?;
             let manifest = serde_json::from_slice::<serde_json::Value>(&std::fs::read(

@@ -27,6 +27,7 @@ pub mod parallax;
 pub mod quality;
 pub mod rgb;
 pub mod roots;
+pub mod scratch;
 pub mod services;
 pub mod settings;
 pub mod shortcuts;

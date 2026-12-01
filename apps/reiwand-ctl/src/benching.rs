@@ -12,7 +12,7 @@ impl Packaged {
         if !path.is_dir() {
             return Ok(Packaged(path.to_owned(), false));
         }
-        let out = std::env::temp_dir().join(format!("reiwand-bench-{}.wpak", std::process::id()));
+        let out = reiwand_core::scratch::dir()?.join(format!("reiwand-bench-{}.wpak", std::process::id()));
         reiwand_format::build(path, &out, &Limits::default())?;
         Ok(Packaged(out, true))
     }

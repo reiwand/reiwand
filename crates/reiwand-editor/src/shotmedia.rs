@@ -128,8 +128,8 @@ fn media_base<R: std::io::Read + std::io::Seek>(
     (edge, times): (u32, Option<&[f64]>),
     mut each: impl FnMut(RgbaImage),
 ) -> Result<()> {
-    let dir =
-        std::env::temp_dir().join(format!("reiwand-base-{}-{}", std::process::id(), package.manifest.id));
+    let name = format!("reiwand-base-{}-{}", std::process::id(), package.manifest.id);
+    let dir = reiwand_core::scratch::dir()?.join(name);
     std::fs::remove_dir_all(&dir).ok();
     let drawn = (|| {
         reiwand_format::extract(package, &dir)?;
