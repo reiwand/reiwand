@@ -44,18 +44,24 @@ fn adjustments_remap_dilate_and_smooth() {
 }
 
 #[test]
-fn the_manifest_pins_permissive_files_on_github() {
+fn the_manifest_pins_permissive_files_from_their_publishers() {
     use reiwand_depth::models::{assets, find};
     use reiwand_depth::{Asset, LAMA, MODEL, RUNTIME};
     for asset in assets() {
-        let host = if asset.id == LAMA.id { "huggingface.co" } else { "github.com" };
+        let host = match asset.kind {
+            reiwand_depth::Part::Inpaint => "huggingface.co",
+            reiwand_depth::Part::Runtime => "repo1.maven.org",
+            _ => "github.com",
+        };
         assert!(
             !asset.urls.is_empty() && asset.urls.iter().all(|u| u.starts_with(&format!("https://{host}/")))
         );
         assert!(asset.sha256.len() == 64 && asset.file_sha256.len() == 64 && asset.bytes > 1 << 20);
         assert!(
             ["Apache-2.0", "MIT"].contains(&asset.license)
-                && asset.license_url.starts_with("https://github.com/")
+                && ["https://github.com/", "https://opensource.org/"]
+                    .iter()
+                    .any(|u| asset.license_url.starts_with(u))
         );
         assert_eq!((find(asset.id), asset.hosts().as_str()), (Some(asset), host));
     }
@@ -71,8 +77,10 @@ fn the_manifest_pins_permissive_files_on_github() {
             && MODEL.archive() == MODEL.file
             && MODEL.notice().contains(MODEL.sha256)
     );
-    assert!(RUNTIME.is_none_or(|r| r.member.ends_with(r.file) && r.archive().ends_with(".tgz")));
-    assert!(RUNTIME.is_none_or(|r| r.notices.ends_with("/ThirdPartyNotices.txt")));
+    assert!(
+        RUNTIME.is_none_or(|r| r.member.ends_with("/libonnxruntime.so") && r.archive().ends_with(".jar"))
+    );
+    assert!(RUNTIME.is_none_or(|r| r.notices == "ThirdPartyNotices.txt"));
     let urls = &["https://github.com/a", "https://mirror.example/b", "https://github.com/c"];
     assert_eq!(Asset { urls, ..MODEL }.hosts(), "github.com, mirror.example");
     assert_eq!(find("depth-anything-v2-large"), None);

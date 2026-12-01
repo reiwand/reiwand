@@ -84,32 +84,24 @@ impl Places {
         let dir = dest
             .parent()
             .context(said("depth.no_folder_for_the_library", "no folder for the library", &[]).local())?;
-        let mut tar = tar::Archive::new(flate2::read::GzDecoder::new(File::open(archive)?));
+        let missing = || {
+            said(
+                "depth.the_archive_does_not_hold",
+                "the archive does not hold %1 and its notices",
+                &[&asset.member],
+            )
+            .local()
+        };
+        let mut zip = zip::ZipArchive::new(File::open(archive)?).map_err(|_| anyhow!("{}", missing()))?;
         let (mut library, mut notices) = (None, None);
-        for entry in tar.entries()? {
-            let mut entry = entry?;
-            let path = entry.path()?.into_owned();
-            let found = match () {
-                _ if path == Path::new(asset.member) => &mut library,
-                _ if path == Path::new(asset.notices) => &mut notices,
-                _ => continue,
-            };
+        for (name, found) in [(asset.member, &mut library), (asset.notices, &mut notices)] {
+            let Ok(mut entry) = zip.by_name(name) else { continue };
             let mut out = tempfile::Builder::new().prefix(".unpack-").tempfile_in(dir)?;
             std::io::copy(&mut entry.by_ref().take(512 << 20), out.as_file_mut())?;
             out.as_file().sync_all()?;
             *found = Some(out);
         }
-        let (Some(library), Some(notices)) = (library, notices) else {
-            bail!(
-                "{}",
-                said(
-                    "depth.the_archive_does_not_hold",
-                    "the archive does not hold %1 and its notices",
-                    &[&asset.member]
-                )
-                .local()
-            )
-        };
+        let (Some(library), Some(notices)) = (library, notices) else { bail!("{}", missing()) };
         ensure!(
             sha256(library.path())? == asset.file_sha256,
             "{}",

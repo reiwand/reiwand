@@ -275,7 +275,7 @@ jobs:
           path: |
             ~/.local/share/reiwand/models
             ~/.local/share/reiwand/runtime
-          key: depth-anything-v2-small-46c4e8ee-onnxruntime-1.31.0
+          key: depth-anything-v2-small-46c4e8ee-onnxruntime-1.31.0-b92844ae
 
       - name: Depth model test
         run: |
@@ -296,7 +296,7 @@ jobs:
           path: |
             ~/.local/share/reiwand/models
             ~/.local/share/reiwand/runtime
-          key: depth-anything-v2-small-46c4e8ee-onnxruntime-1.31.0
+          key: depth-anything-v2-small-46c4e8ee-onnxruntime-1.31.0-b92844ae
 
   e2e:
     name: End-to-end test (D-Bus + PipeWire + daemon)

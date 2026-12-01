@@ -35,8 +35,9 @@ The most recent map wins, and the cache of computed maps does not exceed 256 MB.
 
 ## Downloading the model
 
-Neither the model (99 MB) nor ONNX Runtime (11 MB) are included. They are only downloaded from
-GitHub when you ask for them:
+Neither the model (99 MB) nor ONNX Runtime (51 MB, the publisher's Java package on Maven Central,
+from which only the library and its notices are kept) are included. They are only downloaded from
+GitHub and Maven Central when you ask for them:
 
 1. Size, license and servers are shown first.
 2. The files are checked with their pinned SHA-256.

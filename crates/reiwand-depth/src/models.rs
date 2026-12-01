@@ -73,7 +73,7 @@ const ORT: Asset = Asset {
     bytes: 0,
     sha256: "",
     license: "MIT",
-    license_url: "https://github.com/microsoft/onnxruntime/blob/v1.31.0/LICENSE",
+    license_url: "https://opensource.org/licenses/MIT",
     license_text: include_str!("../licenses/onnxruntime.txt"),
     file: "libonnxruntime.so.1.31.0",
     member: "",
@@ -84,26 +84,26 @@ const ORT: Asset = Asset {
 #[cfg(all(target_os = "linux", target_env = "gnu", target_arch = "x86_64"))]
 pub const RUNTIME: Option<Asset> = Some(Asset {
     urls: &[
-        "https://github.com/microsoft/onnxruntime/releases/download/v1.31.0/onnxruntime-linux-x64-1.31.0.tgz",
+        "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.31.0/onnxruntime-1.31.0.jar",
     ],
-    bytes: 11_408_003,
-    sha256: "cc5c72baf5ae5c8238a6841f0897227be2d02826b9cf98eaf02fdefaeeb03a57",
-    member: "onnxruntime-linux-x64-1.31.0/lib/libonnxruntime.so.1.31.0",
-    notices: "onnxruntime-linux-x64-1.31.0/ThirdPartyNotices.txt",
-    file_sha256: "469849977cb60744ea160927e1a3a0643fd4c55c0aff743251c6d293402e334e",
+    bytes: 50_942_147,
+    sha256: "d3f903af31fe8f01300adb6b2b67297aa5bee7895909afc32e76ef29a3921149",
+    member: "ai/onnxruntime/native/linux-x64/libonnxruntime.so",
+    notices: "ThirdPartyNotices.txt",
+    file_sha256: "b92844ae8e1df7e8e14f63c1d3731e3cd2175bd445dd0c1a1fe5aeff44e044c0",
     ..ORT
 });
 
 #[cfg(all(target_os = "linux", target_env = "gnu", target_arch = "aarch64"))]
 pub const RUNTIME: Option<Asset> = Some(Asset {
     urls: &[
-        "https://github.com/microsoft/onnxruntime/releases/download/v1.31.0/onnxruntime-linux-aarch64-1.31.0.tgz",
+        "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.31.0/onnxruntime-1.31.0.jar",
     ],
-    bytes: 10_331_104,
-    sha256: "c5b8b3cca31f3d643a3b313b8f42e2d0f16a4fcefd02cda343d97bd5306afaab",
-    member: "onnxruntime-linux-aarch64-1.31.0/lib/libonnxruntime.so.1.31.0",
-    notices: "onnxruntime-linux-aarch64-1.31.0/ThirdPartyNotices.txt",
-    file_sha256: "595c7f7a6775f5c7b3d567c3ed94c04f722092575abcc092560f5208a54daf99",
+    bytes: 50_942_147,
+    sha256: "d3f903af31fe8f01300adb6b2b67297aa5bee7895909afc32e76ef29a3921149",
+    member: "ai/onnxruntime/native/linux-aarch64/libonnxruntime.so",
+    notices: "ThirdPartyNotices.txt",
+    file_sha256: "d343c1a1ab222b755d1b647f0d7cf9b673b839ec3e44cc1337d0725042e13fdd",
     ..ORT
 });
 

@@ -28,24 +28,21 @@ fn assets_install_from_files_only_with_their_hash() {
     assert!(notice.contains("Apache-2.0") && notice.contains(sha) && notice.contains("LICENSE.txt"));
     let license = std::fs::read_to_string(installed.with_file_name("LICENSE.txt")).unwrap();
     assert_eq!(license, MODEL.license_text);
-    let mut archive = tar::Builder::new(flate2::write::GzEncoder::new(Vec::new(), Default::default()));
-    for (path, data) in
-        [("pkg/ThirdPartyNotices.txt", &b"zlib notice"[..]), ("pkg/lib/libdemo.so", &body()[..])]
+    let jar = dir.path().join("runtime.jar");
+    let mut archive = zip::ZipWriter::new(std::fs::File::create(&jar).unwrap());
+    for (path, data) in [("ThirdPartyNotices.txt", &b"zlib notice"[..]), ("pkg/lib/libdemo.so", &body()[..])]
     {
-        let mut header = tar::Header::new_gnu();
-        header.set_size(data.len() as u64);
-        header.set_cksum();
-        archive.append_data(&mut header, path, data).unwrap();
+        archive.start_file(path, zip::write::SimpleFileOptions::default()).unwrap();
+        std::io::Write::write_all(&mut archive, data).unwrap();
     }
-    let tgz = dir.path().join("runtime.tgz");
-    std::fs::write(&tgz, archive.into_inner().unwrap().finish().unwrap()).unwrap();
-    let packed: &'static str = hex(&std::fs::read(&tgz).unwrap()).leak();
+    archive.finish().unwrap();
+    let packed: &'static str = hex(&std::fs::read(&jar).unwrap()).leak();
     let runtime = Asset {
         id: "demo",
         kind: reiwand_depth::Part::Runtime,
         sha256: packed,
         member: "pkg/lib/libdemo.so",
-        notices: "pkg/ThirdPartyNotices.txt",
+        notices: "ThirdPartyNotices.txt",
         file: "libdemo.so",
         ..fake
     };
@@ -54,7 +51,7 @@ fn assets_install_from_files_only_with_their_hash() {
     std::fs::write(&stale, b"left over").unwrap();
     let file = std::fs::File::options().write(true).open(&stale).unwrap();
     file.set_modified(std::time::SystemTime::now() - std::time::Duration::from_secs(7200)).unwrap();
-    let library = places.install(&runtime, &tgz).unwrap();
+    let library = places.install(&runtime, &jar).unwrap();
     assert!(!stale.exists());
     assert_eq!(std::fs::read(&library).unwrap(), body());
     let notices = std::fs::read_to_string(library.with_file_name("THIRD-PARTY-NOTICES.txt")).unwrap();
