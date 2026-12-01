@@ -36,7 +36,8 @@ it is stretched to that size.
 | `playback` | | For sprite sheets, GIFs and videos. Below. |
 
 If the asset has `wrap` `repeat` or `mirror` and `size` is larger than the image, the image repeats
-instead of stretching. An image with a file property shows what the user chooses, and any new file
+instead of stretching. With `repeat`, the edge pixels blend with the opposite side of the image, so a
+seamless picture shows no seam at its border or between copies. An image with a file property shows what the user chooses, and any new file
 keeps the clock, the timelines and the particles of the scene.
 
 `playback` rules moving images and videos:

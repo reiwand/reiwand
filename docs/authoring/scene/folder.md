@@ -97,7 +97,7 @@ Fields of an asset:
 | `path` | The path of the file. Required. |
 | `linear` | `true` for images that are data and not colors: depth maps, normal maps, flow maps, masks. |
 | `filter` | `linear` (smooth) or `nearest` (sharp pixels). |
-| `wrap` | What happens outside the image: `clamp`, `repeat` or `mirror`. With `repeat` or `mirror`, an image layer larger than the image is filled with copies instead of stretching it. |
+| `wrap` | What happens outside the image: `clamp`, `repeat` or `mirror`. With `repeat` or `mirror`, an image layer larger than the image is filled with copies instead of stretching it. With `repeat` the soft edge of the picture blends into its opposite side, so a seamless picture stays seamless at its border and between copies, even when it is only enlarged; a frame of a sprite sheet keeps its own edge. In the editor: select the asset in Assets and set **Texture edges**. |
 | `mipmaps` | `true` or `false` forces the small copies for images that are seen smaller; the picture of a particle sprite always has them (unless `false`), so a small sprite is not noisy. |
 | `atlas`, `rects` | A sprite sheet: `[rows, columns]` of equal cells, or up to 256 rectangles `[x, y, width, height]`. Not both at once. |
 | `frames` | How many cells are played, from 1 to 256. |

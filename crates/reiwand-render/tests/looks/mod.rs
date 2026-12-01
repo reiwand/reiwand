@@ -1,4 +1,5 @@
 mod camera;
+mod edges;
 mod eight;
 mod fonts;
 mod styles;
