@@ -12,7 +12,7 @@ fn the_tray_volume_follows_the_rules_of_the_app_slider() {
     );
     for (name, text) in [("app", &light), ("tray", &tray)] {
         assert!(text.contains("HoverHandler {") && text.contains("WheelHandler {"), "{name} pointer rule");
-        assert!(text.contains("hover.hovered || "), "the {name} pill does not light under the pointer");
+        assert!(text.contains("hover.hovered"), "the {name} pill does not light under the pointer");
         assert!(text.contains("event.accepted = true"), "the {name} wheel also scrolls the page");
         assert!(text.contains("slider.increase()") || text.contains("level.increase()"), "{name} step");
     }
@@ -20,13 +20,10 @@ fn the_tray_volume_follows_the_rules_of_the_app_slider() {
         assert!(text.contains("wheelEnabled: false"), "the {name} slider moves twice per wheel turn");
     }
     assert!(
-        tray.contains("level.visualFocus || speaker.visualFocus"),
-        "the tray pill lights on a click only"
+        !tray.contains("level.visualFocus ||") && !tray.contains("speaker.visualFocus"),
+        "the tray pill lights with the keyboard"
     );
-    assert!(
-        tray.matches("ringed: false").count() == 2,
-        "the tray pill shows the focus rings of its pieces too"
-    );
+    assert!(!tray.contains("ringed: false"), "a piece of the tray volume hides its focus ring");
 }
 
 #[test]
