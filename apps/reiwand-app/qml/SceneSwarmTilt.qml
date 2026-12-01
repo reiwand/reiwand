@@ -112,7 +112,7 @@ SceneGrid {
 
         Layout.columnSpan: 2
         Layout.fillWidth: true
-        implicitHeight: Kirigami.Units.gridUnit * 4
+        Layout.preferredHeight: Kirigami.Units.gridUnit * 4
 
         Repeater {
             model: [0, 0.25, 0.5, 0.75, 1]
