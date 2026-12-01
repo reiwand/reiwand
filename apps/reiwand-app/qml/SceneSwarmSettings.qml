@@ -9,11 +9,13 @@ ColumnLayout {
 
     required property var tools
     readonly property var spaces: ["local", "world"]
+    readonly property var starts: ["at_start", "one_step_in"]
     readonly property var kits: ["snow", "sparks", "rain", "dust"]
     readonly property real capacity: read("/capacity", 1)
     readonly property real seed: read("/seed", 0)
     readonly property real prewarm: read("/prewarm", 0)
     readonly property string space: read("/space", "local")
+    readonly property string firstStep: read("/first_step", "at_start")
 
     function read(rest, fallback) {
         tools.info;
@@ -136,6 +138,19 @@ ColumnLayout {
             currentIndex: Math.max(0, settings.spaces.indexOf(settings.space))
             onActivated: index => settings.put({
                     "space": settings.spaces[index]
+                })
+        }
+
+        QQC2.Label {
+            text: App.tr("First step")
+        }
+
+        QQC2.ComboBox {
+            Layout.fillWidth: true
+            model: [App.tr("On the first frame"), App.tr("One step after the first frame")]
+            currentIndex: Math.max(0, settings.starts.indexOf(settings.firstStep))
+            onActivated: index => settings.put({
+                    "first_step": settings.starts[index]
                 })
         }
     }

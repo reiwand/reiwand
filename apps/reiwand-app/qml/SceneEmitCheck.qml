@@ -106,10 +106,11 @@ QtObject {
                 "capacity": 300,
                 "seed": 42,
                 "prewarm": 2.5,
-                "space": "world"
+                "space": "world",
+                "first_step": "one_step_in"
             });
         given.seeded("77");
-        if (given.capacity !== 300 || given.seed !== 77 || given.prewarm !== 2.5 || given.space !== "world")
+        if (given.capacity !== 300 || given.seed !== 77 || given.prewarm !== 2.5 || given.space !== "world" || given.firstStep !== "one_step_in")
             throw new Error("settings: the system did not take its settings: " + page.editor.error);
         given.destroy();
         tools.destroy();

@@ -133,13 +133,14 @@ pub(super) fn edit(doc: &Value, e: &S) -> Result<Vec<Op>> {
             set(doc, &at, value)
         }
         S::Delete { system: s } => vec![Op::Remove { path: system(doc, s)? }],
-        S::Settings { system: s, capacity, seed, prewarm, space, rate: r, emitter, replace, lock } => {
+        S::Settings { system: s, rate: r, emitter, replace, lock, .. } => {
             let sys = system(doc, s)?;
+            let given = serde_json::to_value(e)?;
             let mut ops = Vec::new();
-            capacity.iter().for_each(|c| ops.extend(set(doc, &format!("{sys}/capacity"), json!(c))));
-            seed.iter().for_each(|c| ops.extend(set(doc, &format!("{sys}/seed"), json!(c))));
-            prewarm.iter().for_each(|c| ops.extend(set(doc, &format!("{sys}/prewarm"), json!(c))));
-            space.iter().for_each(|c| ops.extend(set(doc, &format!("{sys}/space"), json!(c))));
+            for key in ["capacity", "seed", "prewarm", "space", "first_step"] {
+                let v = &given["settings"][key];
+                (!v.is_null()).then(|| ops.extend(set(doc, &format!("{sys}/{key}"), v.clone())));
+            }
             if let Some(lock) = lock {
                 ops.extend(super::emits::lock(doc, &sys, lock)?);
             }

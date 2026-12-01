@@ -1,4 +1,4 @@
-use reiwand_scene::{Moment, Placement};
+use reiwand_scene::{FirstStep, Moment, Placement};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -31,6 +31,8 @@ pub enum SowEdit {
         prewarm: Option<f64>,
         #[serde(default)]
         space: Option<Placement>,
+        #[serde(default)]
+        first_step: Option<FirstStep>,
         #[serde(default)]
         rate: Option<f64>,
         #[serde(default)]

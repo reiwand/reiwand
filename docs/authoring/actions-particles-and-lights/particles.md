@@ -98,6 +98,7 @@ General settings of the system. Only what you name changes.
 | `seed` | integer | Random seed: the same seed gives the same particles. |
 | `prewarm` | number | Seconds simulated before the system is shown, so it does not start empty (from 0 to 30). |
 | `space` | text | `local` (the particles follow the layer) or `world` (the layer only places them when they are born). |
+| `first_step` | text | `at_start` (the first frame takes the first step) or `one_step_in` (the first step lands one step after the first frame). |
 | `rate` | number | Particles per second of the emitters. |
 | `emitter` | integer | With `rate`, a single emitter; with no value, all of them. |
 | `replace` | yes/no | With `rate`, overwrites a rate that followed keys or another source. Default `false`. |
@@ -107,6 +108,7 @@ General settings of the system. Only what you name changes.
 reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
 reiwand-ctl scene act my-scene particles '{"settings":{"system":"sparks","capacity":3000,"seed":7,"prewarm":2,"space":"world","rate":80,"lock":["alpha","size"]}}'
 reiwand-ctl scene act my-scene particles '{"settings":{"system":"sparks","lock":["none"]}}'
+reiwand-ctl scene act my-scene particles '{"settings":{"system":"sparks","first_step":"one_step_in"}}'
 ```
 
 #### variant `shape`

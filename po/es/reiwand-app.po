@@ -14975,6 +14975,18 @@ msgid "Particles move with"
 msgstr "Las partículas se mueven con"
 
 #: apps/reiwand-app/qml/SceneSwarmSettings.qml
+msgid "First step"
+msgstr "Primer paso"
+
+#: apps/reiwand-app/qml/SceneSwarmSettings.qml
+msgid "On the first frame"
+msgstr "En el primer cuadro"
+
+#: apps/reiwand-app/qml/SceneSwarmSettings.qml
+msgid "One step after the first frame"
+msgstr "Un paso después del primer cuadro"
+
+#: apps/reiwand-app/qml/SceneSwarmSettings.qml
 msgid "The layer"
 msgstr "La capa"
 

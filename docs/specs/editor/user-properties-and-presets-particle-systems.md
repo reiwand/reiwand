@@ -114,7 +114,7 @@ rest of its state; `reiwand-ctl scene preview DIR --quality Q --restart` does th
 budget as JSON.
 
 
-The systems panel has a section with the settings of the system, all through `settings`: the most particles alive (`capacity`, up to 200 000), the `seed` typed, picked at random or taken from the preview, the seconds simulated before it shows (`prewarm`, 0 to 30 s) and whether particles move with the layer or stay where they were born (`space`).
+The systems panel has a section with the settings of the system, all through `settings`: the most particles alive (`capacity`, up to 200 000), the `seed` typed, picked at random or taken from the preview, the seconds simulated before it shows (`prewarm`, 0 to 30 s) whether particles move with the layer or stay where they were born (`space`) and whether the first step is taken on the first frame or one step later (`first_step`).
 
 Each emitter of the inspector has its rate (a live slider through `settings` with the `emitter`; a
 rate that follows keyframes or a link shows it and offers *Fixed rate*, which replaces it) and an
