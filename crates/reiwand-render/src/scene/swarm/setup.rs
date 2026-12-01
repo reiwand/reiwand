@@ -2,6 +2,7 @@ use super::binds::layouts;
 use super::kit::kit;
 use super::{B, Herd, SIM, Stamp, Swarms, buffer, compute, mode, module};
 use crate::Renderer;
+use crate::scene::pipes::Mode;
 use crate::scene::{Image, SceneAssets};
 use reiwand_scene::{
     Bake, Blend, EmitShape, Kind, Placement, Quality, Render, Scene, Surface, System, Values, flocks,
@@ -166,6 +167,8 @@ impl Swarms {
         swarms.maps = Swarms::charts(r, scene, &swarms.herds);
         swarms.prepare(r, gpu);
         drawn.into_iter().chain([&Blend::Normal]).for_each(|b| swarms.pipeline(r, mode(*b, false)));
+        let own: Vec<Mode> = swarms.kits.iter().filter_map(|k| k.blend).collect();
+        own.into_iter().for_each(|m| swarms.pipeline(r, m));
         Some(swarms)
     }
 }

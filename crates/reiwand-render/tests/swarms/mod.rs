@@ -9,6 +9,7 @@ use std::sync::Arc;
 mod anchors;
 mod aspects;
 mod axis;
+mod blended;
 mod born;
 mod covered;
 mod deep;

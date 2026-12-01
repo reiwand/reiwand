@@ -81,7 +81,7 @@ pub use forces::{Falloff, Force, Target};
 pub use instance::{Instance, Tunable};
 pub use kept::Kept;
 pub use live::{alive, lives};
-pub use look::{Frames, MAX_SHIFT, Refract, RefractColor, Render};
+pub use look::{Frames, MAX_SHIFT, Refract, RefractColor, Render, SystemBlend};
 pub use ops::{FULL_WINDOW, Operator, Ramp};
 pub use pack::{EVENT, MAX_HATCH, PARTICLE_EVENTS, Sim};
 pub use paths::{taper, turn};

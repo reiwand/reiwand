@@ -24,20 +24,27 @@ impl Swarms {
         pass: &mut wgpu::RenderPass<'_>,
         flock: usize,
         slot: u32,
-        (mode, kind): (Mode, super::Pass),
+        (flock_mode, kind): (Mode, super::Pass),
         lamps: &mut super::Lamps<'_>,
     ) {
         let flight = self.flights.get(flock).and_then(Option::as_ref);
-        let pipes = (self.pipelines.get(&mode), self.ribbons.get(&mode));
-        let (Some(flight), Some(_), (Some(pipeline), Some(ribbon)), Some(herd)) =
-            (flight, &self.looked, pipes, self.herds.get(flock))
-        else {
+        let (Some(flight), Some(_), Some(herd)) = (flight, &self.looked, self.herds.get(flock)) else {
             return;
         };
         let first = (u64::from(slot) / LOOK) as usize;
         for (p, store) in flight.stores.iter().enumerate() {
             let Some(&n) = self.kitted.get(first + p) else { continue };
             let Some(kit) = self.kits.get(n) else { continue };
+            let mode = match kind {
+                super::Pass::Plain => match (kit.blend, flock_mode) {
+                    (Some(Mode::Normal), Mode::Atop) | (None, _) => flock_mode,
+                    (Some(own), _) => own,
+                },
+                _ => flock_mode,
+            };
+            let (Some(pipeline), Some(ribbon)) = (self.pipelines.get(&mode), self.ribbons.get(&mode)) else {
+                continue;
+            };
             let drawn = match kind {
                 super::Pass::Plain => kit.bend.is_none(),
                 super::Pass::Bend(light) => kit.bend.is_some() && kit.light == light,

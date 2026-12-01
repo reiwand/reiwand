@@ -57,6 +57,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
       "render": {
         "size_over_life": [[0, 0], [0.1, 1], [1, 0]],
         "color_over_life": [[0, "#ffffff"], [1, "#ffffff00"]], "angle": null, "aspect": 1,
+        "blend": "layer",
         "cycles": null, "fps": 12.0, "lit": false, "mix": false
       },
       "children": [], "lock": [], "points": [], "space": "local"
@@ -79,7 +80,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         { "gravity": [12, 0], "window": [0, 0, 1, 1] }, { "noise": 6, "window": [0, 0, 1, 1] }
       ],
       "render": {
-        "size_over_life": [[0, 1], [1, 1]], "angle": null, "aspect": 1, "color_over_life": [],
+        "size_over_life": [[0, 1], [1, 1]], "angle": null, "aspect": 1, "blend": "layer", "color_over_life": [],
         "cycles": null, "fps": 12.0, "lit": false, "mix": false
       },
       "children": [], "collide": [], "lock": [], "points": [], "prewarm": 0.0, "seed": 0,
@@ -113,7 +114,7 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
       "render": {
         "size_over_life": [[0, 0], [0.06, 1], [0.7, 0.8], [1, 0.2]],
         "color_over_life": [[0, "#ffffff"], [0.7, "#ffd0a0"], [1, "#ff402000"]], "angle": null,
-        "aspect": 1, "brightness": 1.6, "cycles": null, "fps": 12.0, "lit": false, "mix": false
+        "aspect": 1, "blend": "layer", "brightness": 1.6, "cycles": null, "fps": 12.0, "lit": false, "mix": false
       },
       "children": [], "collide": [], "lock": [], "points": [], "space": "local"
     }

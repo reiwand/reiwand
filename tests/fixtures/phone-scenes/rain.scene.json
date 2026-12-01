@@ -275,6 +275,7 @@
       "render": {
         "angle": null,
         "aspect": 1.0,
+        "blend": "layer",
         "brightness": null,
         "color_over_life": [],
         "cutout": null,

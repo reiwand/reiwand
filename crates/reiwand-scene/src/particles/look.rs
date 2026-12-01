@@ -1,5 +1,5 @@
 use super::{Orient, Rope, Stack, Stretch, Trail};
-use crate::{Color, Value};
+use crate::{Blend, Color, Value};
 use reiwand_core::explicit::{block, null};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -12,6 +12,30 @@ pub enum Frames {
     Random,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SystemBlend {
+    Layer,
+    Normal,
+    Add,
+    Multiply,
+    Screen,
+    Exclusion,
+}
+
+impl SystemBlend {
+    pub fn own(self) -> Option<Blend> {
+        match self {
+            Self::Layer => None,
+            Self::Normal => Some(Blend::Normal),
+            Self::Add => Some(Blend::Add),
+            Self::Multiply => Some(Blend::Multiply),
+            Self::Screen => Some(Blend::Screen),
+            Self::Exclusion => Some(Blend::Exclusion),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Render {
@@ -21,6 +45,7 @@ pub struct Render {
     pub texture: Option<Value<String>>,
     #[schemars(extend("x-range" = [0.05, 20]))]
     pub aspect: f32,
+    pub blend: SystemBlend,
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
     pub frames: Option<Frames>,

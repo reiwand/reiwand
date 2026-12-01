@@ -632,6 +632,7 @@
   "Remap.window": null,
   "Render.angle": null,
   "Render.aspect": 1.0,
+  "Render.blend": "layer",
   "Render.brightness": null,
   "Render.color_over_life": [],
   "Render.cutout": null,

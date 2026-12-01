@@ -51,6 +51,7 @@ pub(super) struct Kit {
     pub(super) bend: Option<f32>,
     pub(super) tint: Option<Mode>,
     pub(super) light: bool,
+    pub(super) blend: Option<Mode>,
 }
 
 type Sprite<'a> = (Option<(&'a str, Option<&'a Image>)>, &'a [[f32; 4]], Option<[[f32; 4]; 2]>);
@@ -145,6 +146,7 @@ pub(super) fn kit(
     let long = render.trail.as_ref().is_some_and(|t| t.long());
     let rope = render.rope;
     let shader = render.shader.clone();
+    let blend = render.blend.own().and_then(|b| crate::scene::pipes::fixed(b, false));
     let (stage, refused, lit, bend, tint, pixeled) = (None, None, None, None, None, false);
     let mut kit = Kit {
         id,
@@ -164,6 +166,7 @@ pub(super) fn kit(
         bend,
         tint,
         light: false,
+        blend,
     };
     super::stage::stage(r, scene, &mut kit, render.shader.as_deref());
     if kit.stage.is_some() {

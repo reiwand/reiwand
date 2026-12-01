@@ -8,6 +8,7 @@ mod prefill;
 
 mod aspects;
 mod axis;
+mod blends;
 mod capped;
 mod drifts;
 mod extremes;

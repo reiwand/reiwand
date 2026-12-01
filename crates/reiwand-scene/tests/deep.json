@@ -710,6 +710,7 @@
       "render": {
         "angle": null,
         "aspect": 1.0,
+        "blend": "layer",
         "color_over_life": [],
         "cycles": null,
         "fps": 12.0,
@@ -932,6 +933,7 @@
       "render": {
         "angle": null,
         "aspect": 1.0,
+        "blend": "layer",
         "color_over_life": [],
         "cycles": null,
         "fps": 12.0,
@@ -1595,6 +1597,7 @@
       "render": {
         "angle": 90,
         "aspect": 1.0,
+        "blend": "layer",
         "brightness": 4,
         "color_over_life": [],
         "cutout": [
@@ -1733,6 +1736,7 @@
       "render": {
         "angle": null,
         "aspect": 1.0,
+        "blend": "add",
         "color_over_life": [],
         "cycles": null,
         "fps": 12.0,

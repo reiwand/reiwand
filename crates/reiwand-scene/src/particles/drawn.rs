@@ -1,4 +1,4 @@
-use super::{MAX_CURVE, MAX_SHIFT, Refract, Render, StretchDepth, StretchMode};
+use super::{MAX_CURVE, MAX_SHIFT, Refract, Render, StretchDepth, StretchMode, SystemBlend};
 use crate::effects::Stage;
 use crate::validate::{Check, Issue};
 
@@ -61,6 +61,9 @@ impl Check<'_> {
                     self.range(&format!("{p}/refract/shift"), *shift, 0.0, MAX_SHIFT)
                 }
             }
+        }
+        if r.blend != SystemBlend::Layer && r.refract.is_some() {
+            self.issues.push(Issue::Type(format!("{p}/blend")));
         }
         if let Some(id) = &r.shader {
             self.uses(true, "particle_shaders");

@@ -272,6 +272,7 @@
       "render": {
         "angle": null,
         "aspect": 1,
+        "blend": "layer",
         "color_over_life": [
           [
             0,
@@ -425,6 +426,7 @@
       "render": {
         "angle": null,
         "aspect": 1,
+        "blend": "layer",
         "color_over_life": [],
         "cycles": null,
         "fps": 12.0,
@@ -595,6 +597,7 @@
       "render": {
         "angle": null,
         "aspect": 1,
+        "blend": "layer",
         "color_over_life": [
           [
             0,

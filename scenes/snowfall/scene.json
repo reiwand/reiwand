@@ -966,6 +966,7 @@
       "render": {
         "angle": null,
         "aspect": 1,
+        "blend": "layer",
         "color_over_life": [
           [
             0,

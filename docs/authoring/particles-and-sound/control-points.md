@@ -48,7 +48,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
           "length": 12, "width": 0.6, "segments": null, "subdivide": 0, "textured": false,
           "uv_scale": 1, "uv_scroll": 0
         },
-        "angle": null, "aspect": 1, "color_over_life": [], "cycles": null, "fps": 12.0, "lit": false,
+        "angle": null, "aspect": 1, "blend": "layer", "color_over_life": [], "cycles": null, "fps": 12.0, "lit": false,
         "mix": false, "size_over_life": []
       },
       "children": [
@@ -114,7 +114,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       ],
       "render": {
         "size_over_life": [[0, 0], [0.2, 1], [1, 0]], "cutout": [0.1, 0.9, 1], "order": "newest",
-        "angle": null, "aspect": 1, "color_over_life": [], "cycles": null, "fps": 12.0, "lit": false,
+        "angle": null, "aspect": 1, "blend": "layer", "color_over_life": [], "cycles": null, "fps": 12.0, "lit": false,
         "mix": false
       },
       "children": [], "collide": [], "lock": [], "seed": 0
@@ -139,7 +139,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       ],
       "render": {
         "size_over_life": [[0, 1], [1, 0]], "color_over_life": [[0, "#ffffff"], [1, "#ffffff00"]],
-        "angle": null, "aspect": 1, "cycles": null, "fps": 12.0, "lit": false, "mix": false
+        "angle": null, "aspect": 1, "blend": "layer", "cycles": null, "fps": 12.0, "lit": false, "mix": false
       },
       "children": [], "collide": [], "lock": [], "points": [], "prewarm": 0.0, "seed": 0,
       "space": "local"
