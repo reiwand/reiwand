@@ -121,6 +121,7 @@
 | `Ease=out_cubic` | [properties](../examples/properties) |
 | `Ease=out_quad` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Ease=step` | [timelines](../examples/timelines) |
+| `EffectArea=canvas` | [depth](../examples/depth) |
 | `EffectDensity=screen` | [depth](../examples/depth) |
 | `EffectEdge=exact` | [depth](../examples/depth) |
 | `EffectInput=premultiplied` | [effects-reveal](../examples/effects-reveal) |

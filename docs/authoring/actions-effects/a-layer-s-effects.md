@@ -16,7 +16,7 @@ This action takes one variant at a time.
 
 #### variant `add`
 
-Adds an effect at the end of the layer's list, or at position `at`. On a layer that does not say where its effects run yet, it also writes `"effect_density": "screen"`, `"effect_edge": "exact"`, `"effect_output": "premultiplied"` and `"effect_plane": "screen"`.
+Adds an effect at the end of the layer's list, or at position `at`. On a layer that does not say where its effects run yet, it also writes `"effect_density": "screen"`, `"effect_edge": "exact"`, `"effect_output": "premultiplied"`, `"effect_plane": "screen"` and `"effect_area": "canvas"`.
 
 | Argument | Type | What it means |
 |---|---|---|
@@ -198,6 +198,21 @@ Any other word is rejected. A layer that is not turned draws the same with both.
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"text","id":"title"}'
 reiwand-ctl scene act my-scene layer '{"effect_plane":{"layer":"title","plane":"layer"}}'
+```
+
+### `layer` with `effect_area`
+
+Choose what of the layer its effects see. In the app it is the menu under **Effects** below the plane: **Only inside the canvas** or **The whole layer**.
+
+| Argument | Type | What it means |
+|---|---|---|
+| `layer` | text | (required) Layer id. |
+| `area` | text | (`effect_area`, required) `canvas` runs the effects only on the part of the layer inside the canvas, as scenes drew before; `layer` runs them on the whole layer, so an effect that shifts the read finds the layer's own pixels past the canvas edge. |
+
+Any other word is rejected. A layer that lies inside the canvas draws the same with both.
+
+```sh
+reiwand-ctl scene act my-scene layer '{"effect_area":{"layer":"background","area":"layer"}}'
 ```
 
 ### `layer` with `effect_input`

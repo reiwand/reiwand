@@ -47,7 +47,9 @@ that the streak goes away.
 
 Blurs and distortions treat the edges of the screen like the edges of the picture: a layer that
 reaches past the screen, or fills it, keeps the color of its outermost visible pixels instead of
-fading into the empty space around it, on all four sides.
+fading into the empty space around it, on all four sides. With `effect_area` `layer` (see
+`layers.md`) the passes run on the whole layer, so they read its own pixels past the screen and
+keep the colour of the outermost pixels of the layer.
 
 `tint` mixes `color` into the layer with a `blend` mode (prefilled multiply) by `amount` (0 to 1,
 times the alpha of the color), or with `mode: 1` colorizes it: the color takes the brightness of each

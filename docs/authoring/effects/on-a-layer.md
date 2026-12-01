@@ -10,7 +10,7 @@ the layer as it is, the second on the result of the first, and so on.
 ```json
     {
       "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
-      "size": [1920, 1080], "effect_density": "screen",
+      "size": [1920, 1080], "effect_area": "canvas", "effect_density": "screen",
       "effect_edge": "exact", "effect_output": "premultiplied", "effect_plane": "screen",
       "effects": [
         {
@@ -137,7 +137,21 @@ A third value, `effect_plane`, says in which plane the effects of a turned layer
 
 A layer that is not turned draws the same with both. The first effect writes `screen`.
 
-In the editor, every action that gives a layer its first effects writes the four words with how
+A fourth value, `effect_area`, says what of the layer the effects see:
+
+- `canvas`: only the part of the layer inside the canvas, as scenes drew before. An effect that
+  shifts the read near the canvas edge finds the colour of the last row or column in the canvas,
+  so the edge shows a flat band as soon as the effect moves.
+- `layer`: the whole layer, also what lies past the canvas. A wave, shake or shift on a background
+  drawn a little larger than the canvas (scale 1.02 to 1.1) then shows the picture's own pixels at
+  the edge. It costs more, because the passes run on the whole layer: at most 16 million pixels
+  and 8192 a side; a larger layer runs as `canvas`. Past the end of the picture the last row
+  still repeats: at scale 1.02 the picture goes about 11 rows below a 1080-row canvas, so a shift
+  of 16 rows still repeats the last 6.
+
+A layer that lies inside the canvas draws the same with both. The first effect writes `canvas`.
+
+In the editor, every action that gives a layer its first effects writes the five words with how
 scenes drew before when the layer does not have them yet: adding an effect, and also a `set` or
 `add` of the whole layer, of its list of effects or of one effect in that list.
 
@@ -149,7 +163,8 @@ give a finish to the whole scene, like the glow and the grain of the example:
 ```json
     {
       "blend_space": "canvas", "id": "screen", "type": "adjustment", "effect_density": "screen",
-      "effect_edge": "exact", "effect_output": "premultiplied", "effect_plane": "screen",
+      "effect_area": "canvas", "effect_edge": "exact", "effect_output": "premultiplied",
+      "effect_plane": "screen",
       "effects": [
         {
           "effect": "bloom",
@@ -219,7 +234,8 @@ current level does not ask for its input, and neither does one whose `enabled` i
 property. What each one costs and what the whole scene costs is explained in [scene.md](../scene.md).
 
 Blurs and distortions treat the edges of the screen as the edges of the image: a layer that goes
-beyond the screen keeps the color of its outermost pixels.
+beyond the screen keeps the color of its outermost pixels. With `"effect_area": "layer"` they read
+the part of the layer past the screen instead, up to the end of the layer.
 
 ## Masks
 
@@ -228,7 +244,7 @@ A mask limits an effect to a part of the layer, and it can be an image, another 
 ```json
     {
       "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
-      "size": [1920, 1080], "effect_density": "screen",
+      "size": [1920, 1080], "effect_area": "canvas", "effect_density": "screen",
       "effect_edge": "exact", "effect_output": "premultiplied", "effect_plane": "screen",
       "effects": [
         {

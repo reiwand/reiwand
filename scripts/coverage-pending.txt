@@ -104,6 +104,7 @@ Ease=out_expo
 Ease=out_quart
 Ease=out_quint
 Ease=out_sine
+EffectArea=layer
 EffectDensity=picture
 EffectEdge=inset
 EffectEmitter.angle

@@ -107,6 +107,14 @@ plane, and a layer with `tilt` or `z` keeps its projection and runs its passes a
 the screen, as before. A layer that is not turned draws the same with both words. `screen` is
 refused as missing on a layer with effects like the other two.
 
+It also writes `effect_area`, what of the layer its effects see. `canvas` runs them on the box
+of the layer cut to the canvas, as every scene drew before: a read past the canvas edge takes the
+last texel inside it. `layer` runs them on the box of the layer joined with the canvas, as the
+built-in `scroll`, `spin` and `transform` always do, so a read past the canvas edge finds the
+layer's own pixels; when that box is over 16 Mi pixels or 8192 on a side the layer runs as
+`canvas`. A layer that lies inside the canvas draws the same with both words. `canvas` is refused
+as missing on a layer with effects like the others.
+
 A layer with `tilt` or `z` is drawn as a projected quadrilateral: one 3 × 3 projective transform
 instead of the flat one, so the GPU spreads its picture with the right perspective and it costs
 nothing more. The projection follows the camera, so zooming the camera zooms a tilted layer as a

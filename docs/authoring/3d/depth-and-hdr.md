@@ -54,6 +54,7 @@ looks like that.
     {
       "blend_space": "canvas", "id": "background", "type": "image", "filter_values": "light", "image": "sky",
       "size": [1920, 1080],
+      "effect_area": "canvas",
       "effect_density": "screen",
       "effect_edge": "exact",
       "effect_output": "premultiplied",
