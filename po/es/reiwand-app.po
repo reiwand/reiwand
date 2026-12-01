@@ -14112,6 +14112,26 @@ msgstr "Nacimientos de una tabla"
 msgid "Tables of births"
 msgstr "Tablas de nacimientos"
 
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Births"
+msgstr "Nacimientos"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Own random number"
+msgstr "Número aleatorio propio"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Instant"
+msgstr "Instante"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Period"
+msgstr "Período"
+
+#: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
+msgid "gives its particles births written in the scene"
+msgstr "da a sus partículas nacimientos escritos en la escena"
+
 #: apps/reiwand-app/qml/SceneSwarmCollider.qml
 #: apps/reiwand-app/qml/facade/SceneWords.qml
 msgid "Bounce"

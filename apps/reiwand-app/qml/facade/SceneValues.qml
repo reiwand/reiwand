@@ -139,6 +139,7 @@ QtObject {
             "srgb_to_linear": App.tr("sRGB to linear"),
             "static": App.tr("Static"),
             "step": App.tr("Jump"),
+            "stop": App.tr("Stop"),
             "storage": App.tr("Storage"),
             "stretch": App.tr("Stretch"),
             "sub": App.tr("Subtract"),

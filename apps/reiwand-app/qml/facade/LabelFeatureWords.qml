@@ -115,6 +115,7 @@ QtObject {
             "particle_ropes": App.tr("draws particles as ropes or long trails"),
             "particle_looks": App.tr("cuts out or turns its particles"),
             "particle_shaders": App.tr("draws particles with shaders of its own"),
+            "particle_births": App.tr("gives its particles births written in the scene"),
             "scripts2": App.tr("runs scripts that use the newer script interface"),
             "script_layers": App.tr("lets its scripts add layers"),
             "script_geometry": App.tr("lets its scripts build shapes"),

@@ -4,6 +4,9 @@ import QtQuick
 QtObject {
     readonly property var words: ({
             "advances": App.tr("Letter advances"),
+            "births": App.tr("Births"),
+            "births.random": App.tr("Own random number"),
+            "births.time": App.tr("Instant"),
             "face": App.tr("Font in the collection"),
             "factor": App.tr("Factor"),
             "fade": App.tr("Fade"),
@@ -149,6 +152,7 @@ QtObject {
             "outer": App.tr("Outer radius"),
             "outline": App.tr("Outline"),
             "output": App.tr("Output"),
-            "overscan": App.tr("Overscan")
+            "overscan": App.tr("Overscan"),
+            "period": App.tr("Period")
         })
 }
