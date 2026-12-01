@@ -121,6 +121,7 @@ mod worker;
 mod zone;
 
 use clap::Parser;
+use std::io::IsTerminal;
 use std::path::PathBuf;
 use tracing_subscriber::EnvFilter;
 
@@ -158,7 +159,7 @@ fn main() -> anyhow::Result<()> {
     let quiet =
         ["zbus", "hyper", "hyper_util", "h2", "reqwest"].map(|target| format!("{target}=warn").parse());
     let filter = quiet.into_iter().flatten().fold(filter, EnvFilter::add_directive);
-    tracing_subscriber::fmt().with_env_filter(filter).init();
+    tracing_subscriber::fmt().with_env_filter(filter).with_ansi(std::io::stdout().is_terminal()).init();
     std::panic::set_hook(Box::new(|info| {
         let thread = std::thread::current();
         fatal(&format!("thread {} {info}", thread.name().unwrap_or("unnamed")))

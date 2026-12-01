@@ -34,11 +34,6 @@ journalctl --user -f -g reiwand          # follow them while you try again
 `journalctl --user -e` jumps to the end of the whole log of your session: the service, the app and
 the tray together, in the order they happened. It is the command the app names in its error notices.
 
-## Lines that read "blob data"
-
-The service colors its lines, and `journalctl` may then show `[… blob data]` instead of the text. Add
-`--all` (or `-a`) to any of the commands above to see them in full.
-
 ## Sharing a log
 
 A log can hold the paths of your files and the names of your wallpapers and lists. Read it before you
