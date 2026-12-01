@@ -64,28 +64,44 @@ ColumnLayout {
     Repeater {
         model: modes.menus
 
-        delegate: QQC2.ComboBox {
-            id: menu
+        delegate: ColumnLayout {
+            id: row
 
             required property var modelData
-            readonly property string word: modes.rows.find(field => field.key === menu.modelData.key)?.value || menu.modelData.words[0]
+            readonly property string word: modes.rows.find(field => field.key === row.modelData.key)?.value || row.modelData.words[0]
 
             Layout.fillWidth: true
-            visible: menu.modelData.kinds.length === 0 || menu.modelData.kinds.includes(modes.node.type)
-            enabled: !modes.node.locked
-            Accessible.name: menu.modelData.name
-            model: menu.modelData.texts
-            currentIndex: Math.max(0, menu.modelData.words.indexOf(word))
-            onActivated: index => {
-                const change = {};
-                change[menu.modelData.key] = {
-                    "layer": modes.node.id
-                };
-                change[menu.modelData.key][menu.modelData.arg] = menu.modelData.words[index];
-                modes.page.run("layer", change);
+            Layout.topMargin: Look.e1
+            spacing: 2
+            visible: row.modelData.kinds.length === 0 || row.modelData.kinds.includes(modes.node.type)
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                text: row.modelData.name
+                color: Look.mist
+                font.pixelSize: Look.tFoot
+                wrapMode: Text.Wrap
             }
-            QQC2.ToolTip.visible: hovered && menu.modelData.tip !== ""
-            QQC2.ToolTip.text: menu.modelData.tip
+
+            QQC2.ComboBox {
+                id: menu
+
+                Layout.fillWidth: true
+                enabled: !modes.node.locked
+                Accessible.name: row.modelData.name
+                model: row.modelData.texts
+                currentIndex: Math.max(0, row.modelData.words.indexOf(row.word))
+                onActivated: index => {
+                    const change = {};
+                    change[row.modelData.key] = {
+                        "layer": modes.node.id
+                    };
+                    change[row.modelData.key][row.modelData.arg] = row.modelData.words[index];
+                    modes.page.run("layer", change);
+                }
+                QQC2.ToolTip.visible: hovered && row.modelData.tip !== ""
+                QQC2.ToolTip.text: row.modelData.tip
+            }
         }
     }
 }
