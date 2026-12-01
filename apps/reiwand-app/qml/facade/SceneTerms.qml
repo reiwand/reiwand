@@ -4,6 +4,7 @@ import QtQuick
 QtObject {
     readonly property var words: ({
             "advances": App.tr("Letter advances"),
+            "away": App.tr("Away from the viewer"),
             "births": App.tr("Births"),
             "births.alpha": App.tr("Written in a table"),
             "births.engine": App.tr("Drawn by Reiwand"),
@@ -178,6 +179,8 @@ QtObject {
             "overscan": App.tr("Overscan"),
             "period": App.tr("Period"),
             "posing": App.tr("Posed on"),
-            "sample_y": App.tr("Sense of y")
+            "sample_depth": App.tr("Sense of depth"),
+            "sample_y": App.tr("Sense of y"),
+            "toward": App.tr("Toward the viewer")
         })
 }

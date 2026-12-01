@@ -25,7 +25,7 @@ QtObject {
             throw new Error("noise: the added noise field is not listed: " + JSON.stringify(tools.info.noises));
         const index = panel.list[0].index, at = "/scene/particles/flakes/forces/" + index;
         const written = read(at + "/noise_field");
-        for (const key of ["strength", "phase", "scale", "drift", "mask", "sample_y"])
+        for (const key of ["strength", "phase", "scale", "drift", "mask", "sample_y", "sample_depth"])
             if (written?.[key] === undefined)
                 throw new Error("noise: the added noise field does not write " + key + ": " + JSON.stringify(written));
         if (JSON.stringify(read(at + "/window")) !== "[0,0,1,1]")
@@ -43,9 +43,17 @@ QtObject {
             throw new Error("noise: the panel does not show the new strength");
         if (written.sample_y !== "down")
             throw new Error("noise: the added noise field does not read y downwards: " + JSON.stringify(written));
-        panel.patch(index, n => n.sample_y = panel.senses[1]);
+        panel.patch(index, n => n.sample_y = "up");
         if (read(at + "/noise_field/sample_y") !== "up" || panel.list[0].sample_y !== "up")
             throw new Error("noise: the panel did not turn the reading of y upwards: " + JSON.stringify(read(at)));
+        if (written.sample_depth !== "away")
+            throw new Error("noise: the added noise field does not read depth away from the viewer: " + JSON.stringify(written));
+        const depth = CheckKit.find(panel, c => c.objectName === "noiseSampleDepth");
+        if (!depth || depth.currentIndex !== 0)
+            throw new Error("noise: the panel does not offer the reading of depth");
+        depth.activated(1);
+        if (read(at + "/noise_field/sample_depth") !== "toward" || panel.list[0].sample_depth !== "toward" || depth.currentIndex !== 1)
+            throw new Error("noise: the panel did not turn the reading of depth toward the viewer: " + JSON.stringify(read(at)));
         const windows = Qt.createComponent("SceneSwarmWindows.qml").createObject(page, {
                 "tools": tools
             });

@@ -114,7 +114,8 @@ A **remap** turns an input (for example, randomness or sound) into a particle va
 
 1. Press **Add a noise field**. It adds a `noise_field` force with every field written: strengths
    from 20 to 60, phases from 0 to 200 px, swirls about 200 px across, a drift of 10 px a second,
-   across and down, the noise read counting y downwards (`"sample_y": "down"`).
+   across and down, the noise read counting y downwards (`"sample_y": "down"`) and depth away from
+   the viewer (`"sample_depth": "away"`).
 2. Drag the two ends of **Strength** apart so that each particle pushes at its own strength, and
    those of **Phase** so that each reads the noise a different way ahead.
 3. **Size of the swirls** sets `scale`, **Drift** how fast the noise slides, and the three
@@ -125,14 +126,20 @@ A **remap** turns an input (for example, randomness or sound) into a particle va
    and up the same way, so the swirls come out mirrored top to bottom while the particles, the
    emitters and the other forces keep their way: use it for a system made in a program that
    counts y upwards.
-5. **Remove the noise field** deletes it.
+5. **Reads depth** sets `sample_depth`: *Away from the viewer* (`away`) or *Toward the viewer*
+   (`toward`). `toward` reads the noise at `-z` and turns its depth push the same way, so the swirls
+   come out mirrored front to back while the particles keep their depth and their size on screen:
+   use it for a perspective system made in a program whose depth grows toward the viewer. Without a
+   perspective both read alike.
+6. **Remove the noise field** deletes it.
 
 **In the terminal.** The `particles` action, key `force`, with `{"noise_field": {...}}`; a
-`sample_y` left out is written as `down`, and any word but `down` or `up` is refused. To turn an
-existing one, send it again with its `index` and `"sample_y": "up"`:
+`sample_y` left out is written as `down` and a `sample_depth` left out as `away`; any word but `down`
+or `up`, or but `away` or `toward`, is refused. To turn an existing one, send it again with its
+`index` and `"sample_y": "up"` or `"sample_depth": "toward"`:
 
 ```bash
-reiwand-ctl scene act my-scene particles '{"force":{"system":"embers","index":0,"force":{"noise_field":{"strength":{"min":40,"max":160},"phase":{"min":0,"max":600},"scale":0.003,"drift":20,"mask":[1,0.6,0],"sample_y":"up"}}}}'
+reiwand-ctl scene act my-scene particles '{"force":{"system":"embers","index":0,"force":{"noise_field":{"strength":{"min":40,"max":160},"phase":{"min":0,"max":600},"scale":0.003,"drift":20,"mask":[1,0.6,0],"sample_y":"up","sample_depth":"toward"}}}}'
 ```
 
 See [actions](../actions.md).

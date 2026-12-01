@@ -8614,7 +8614,7 @@ msgstr "Peinado"
 msgid "Drag to comb the fur across the surface"
 msgstr "Arrastra para peinar el pelo sobre la superficie"
 
-#: apps/reiwand-app/qml/SceneCombPad.qml
+#: apps/reiwand-app/qml/SceneCombPad.qml apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
 msgid "Toward the viewer"
 msgstr "Hacia quien mira"
 
@@ -23583,21 +23583,33 @@ msgstr "Sobre lo que hay detrás, el color del texto se mezcla sobre lo que hay 
 msgid "On the texels of the picture, a picture shown smaller than its size keeps its own detail under waves, shake and masks, and costs more."
 msgstr "Sobre los texeles de la imagen, una imagen mostrada más chica que su tamaño conserva su propio detalle bajo ondas, sacudidas y máscaras, y cuesta más."
 
-#: apps/reiwand-app/qml/SceneSwarmNoise.qml
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
 msgid "Reads the noise"
 msgstr "Lee el ruido"
 
-#: apps/reiwand-app/qml/SceneSwarmNoise.qml
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
 msgid "Down, as the canvas"
 msgstr "Hacia abajo, como el lienzo"
 
-#: apps/reiwand-app/qml/SceneSwarmNoise.qml
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
 msgid "Up, mirrored"
 msgstr "Hacia arriba, en espejo"
 
-#: apps/reiwand-app/qml/SceneSwarmNoise.qml
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
 msgid "Upwards reads the noise as a program that counts y upwards does: the swirls come out mirrored top to bottom, while the particles keep their way"
 msgstr "Hacia arriba lee el ruido como un programa que cuenta y hacia arriba: los remolinos salen en espejo de arriba abajo, y las partículas mantienen su sentido"
+
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
+msgid "Reads depth"
+msgstr "Lee la profundidad"
+
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
+msgid "Away from the viewer"
+msgstr "Alejándose de quien mira"
+
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
+msgid "With perspective, toward the viewer reads the noise as a program whose depth grows toward the viewer does: the swirls come out mirrored front to back, and the depth push turns with them, while the particles keep their place"
+msgstr "Con perspectiva, hacia quien mira lee el ruido como un programa cuya profundidad crece hacia quien mira: los remolinos salen en espejo de delante atrás, y el empuje en profundidad gira con ellos, mientras las partículas mantienen su lugar"
 
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "Mesh sheet"
@@ -23646,6 +23658,10 @@ msgstr "Sobre la imagen"
 #: apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "Sense of y"
 msgstr "Sentido de y"
+
+#: apps/reiwand-app/qml/facade/SceneTerms.qml
+msgid "Sense of depth"
+msgstr "Sentido de la profundidad"
 
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Overlapping windows"
