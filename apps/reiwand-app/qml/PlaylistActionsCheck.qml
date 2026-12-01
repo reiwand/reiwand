@@ -135,4 +135,12 @@ QtObject {
         view.contentY = 0;
         must(top && !end, "the row cut at the foot of the panel does not fade, or the fade stays at the end: " + top + " " + end);
     }
+
+    function leaving() {
+        page.level = "more";
+        page.editor.more.enter();
+        page.routeBack();
+        page.editor.more.departed();
+        must(page.level === "" && page.editor.moreRow.activeFocus, "going back from More leaves the list page without the focus on More");
+    }
 }

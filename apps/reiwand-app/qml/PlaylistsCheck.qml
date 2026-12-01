@@ -117,7 +117,7 @@ QtObject {
         actions.folders();
         actions.fading();
         ruling.exercise();
-        page.routeBack();
+        actions.leaving();
         must(page.level === "" && page.opened === first.uid, "going back from More closes the playlist");
         page.routeBack();
         must(page.opened === "", "going back does not return to the shelf");

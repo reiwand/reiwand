@@ -24,6 +24,7 @@ FocusScope {
     readonly property alias hand: hand
     readonly property alias list: hand.list
     readonly property alias more: more
+    readonly property alias moreRow: moreRow
     readonly property alias empty: empty
     readonly property bool choosing: page.level === "hand" && list.chosen.length > 0
     readonly property var hints: [{
@@ -158,6 +159,8 @@ FocusScope {
             }
 
             ListRow {
+                id: moreRow
+
                 text: App.tr("More")
                 kind: "page"
                 note: App.tr("History, search, rules and removing the list")
@@ -182,6 +185,7 @@ FocusScope {
         visible: editor.page.level === "more"
         page: editor.page
         playlist: editor.playlist
+        onDeparted: editor.page.level === "" && moreRow.forceActiveFocus(Qt.TabFocusReason)
     }
 
     PlaylistOther {

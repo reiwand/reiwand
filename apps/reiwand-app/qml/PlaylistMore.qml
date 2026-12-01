@@ -27,7 +27,9 @@ QQC2.ScrollView {
         first(rows)?.forceActiveFocus(Qt.TabFocusReason);
     }
 
-    onVisibleChanged: visible && Qt.callLater(() => more && more.enter())
+    signal departed
+
+    onVisibleChanged: visible ? Qt.callLater(() => more && more.enter()) : Qt.callLater(() => more && more.departed())
     onQueryChanged: count()
     contentWidth: availableWidth
     Component.onCompleted: count()
