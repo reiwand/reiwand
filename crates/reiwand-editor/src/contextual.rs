@@ -1,11 +1,26 @@
 use crate::ops::Op;
 use serde_json::{Value, json};
 
+pub(crate) const EFFECT_WORDS: [(&str, &str); 4] = [
+    ("effect_density", "screen"),
+    ("effect_edge", "exact"),
+    ("effect_output", "premultiplied"),
+    ("effect_plane", "screen"),
+];
+
 pub(crate) fn fill(value: &mut Value) {
     match value {
         Value::Array(list) => list.iter_mut().for_each(fill),
         Value::Object(map) => {
             map.values_mut().for_each(fill);
+            let effects = map.get("effects").and_then(Value::as_array).is_some_and(|e| !e.is_empty());
+            if effects && map.get("type").is_some_and(Value::is_string) {
+                for (key, word) in EFFECT_WORDS {
+                    if map.get(key).is_none_or(Value::is_null) {
+                        map.insert(key.into(), json!(word));
+                    }
+                }
+            }
             let keyed = map.get("keys").is_some_and(Value::is_array)
                 && map.get("timeline").is_none_or(Value::is_null)
                 && map.get("loop").is_none_or(Value::is_null);
@@ -64,4 +79,26 @@ pub(crate) fn camera(doc: &Value, ops: &[Op]) -> Option<Value> {
             .any(|(path, value)| path.starts_with("/scene") && path != "/scene/camera3d" && solid(value));
     let cleared = ops.iter().any(clears) && solid(scene);
     ((places && !has || cleared) && !sets).then(crate::stage3d::camera_suggested)
+}
+
+pub(crate) fn effect_words(doc: &Value, ops: &[Op]) -> Vec<Op> {
+    let mut more: Vec<Op> = Vec::new();
+    for (path, value) in ops.iter().filter_map(written) {
+        let Some(at) = path.find("/effects").map(|k| &path[..k]) else { continue };
+        let rest = &path[at.len() + "/effects".len()..];
+        let adds = rest.is_empty() && value.as_array().is_some_and(|e| !e.is_empty())
+            || rest.strip_prefix('/').is_some_and(|i| i == "-" || i.parse::<usize>().is_ok());
+        let Some(layer) = doc.pointer(at).filter(|l| adds && l.get("type").is_some_and(Value::is_string))
+        else {
+            continue;
+        };
+        for (key, word) in EFFECT_WORDS {
+            let path = format!("{at}/{key}");
+            let given = ops.iter().chain(&more).filter_map(written).any(|(p, _)| *p == path);
+            if layer.get(key).is_none_or(Value::is_null) && !given {
+                more.push(Op::Add { path, value: json!(word) });
+            }
+        }
+    }
+    more
 }

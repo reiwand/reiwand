@@ -128,6 +128,10 @@ A third value, `effect_plane`, says in which plane the effects of a turned layer
 
 A layer that is not turned draws the same with both. The first effect writes `screen`.
 
+In the editor, every action that gives a layer its first effects writes the four words with how
+scenes drew before when the layer does not have them yet: adding an effect, and also a `set` or
+`add` of the whole layer, of its list of effects or of one effect in that list.
+
 ### Effects on everything below
 
 An adjustment layer (`adjustment`) applies its effects to everything below it. It is the way to
