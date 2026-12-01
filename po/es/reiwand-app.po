@@ -18064,6 +18064,10 @@ msgstr ""
 msgid "Ctrl+Up and Ctrl+Down change its place"
 msgstr "Ctrl+Arriba y Ctrl+Abajo cambian su lugar"
 
+#: apps/reiwand-app/qml/SublistRow.qml
+msgid "Delete removes it"
+msgstr "Supr la quita"
+
 #: apps/reiwand-app/qml/TextsKeys.qml
 msgid "Use a text by key"
 msgstr "Usar un texto por clave"

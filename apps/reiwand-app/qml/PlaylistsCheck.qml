@@ -173,6 +173,9 @@ QtObject {
         ordering();
         dragging();
         hand.exercise();
+        Qt.createComponent("PlaylistRowCheck.qml").createObject(check, {
+            "page": page
+        }).exercise();
         page.level = "more";
         must(page.route.length === 3, "the More level of a playlist has no route");
         const rules = (App.schema.rules ?? []).length - 1;

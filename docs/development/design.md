@@ -294,6 +294,9 @@ wallpapers chosen by hand, or as a source that keeps following it, with "Add ›
 its rows are chosen as covers are: Ctrl+click or Space, Shift for a range, Ctrl+A, Esc to leave. A
 chosen row has the round check badge before its thumbnail and a High night ground, and the
 `Selection` line above it ("N chosen" and what can be done with them) takes its `head`.
+A row's own action (Remove) shows only on the row under the pointer or with the keyboard focus, and
+keeps its place while hidden so the row does not move; Delete does the same from the keyboard and the
+row tells screen readers so. Many rows never show a wall of the same button.
 
 A value that cannot change anything is not shown. The owner decided (1 December 2026) that a list
 of one source shows no weight: no "Weight 1 · 100 %" and no arrows, and Left and Right do nothing
