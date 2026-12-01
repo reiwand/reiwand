@@ -173,6 +173,7 @@ impl Renderer {
                 marks: Vec::new(),
                 stamp: 0,
                 trimmed: false,
+                taps: Default::default(),
                 backdrop: [0.0; 4],
                 region: None,
                 shrink: (1.0, 0),

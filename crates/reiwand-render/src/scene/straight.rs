@@ -54,6 +54,7 @@ impl Painter<'_, '_, '_> {
         }
         let (size, _) = self.geometry(i).filter(|(_, q)| *q == [0.0, 0.0, 1.0, 1.0])?;
         let (entry, item, src) = self.content(i, 1.0, size)?;
+        self.tap_loaded(i, &item, src);
         let Src::Ext(k) = src else { return None };
         let flat =
             item.shape == PLAIN && item.size[3] == 0.0 && item.mode[1] == 0.0 && item.color == [1.0; 4];

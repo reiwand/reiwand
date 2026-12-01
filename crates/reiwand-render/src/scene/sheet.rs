@@ -33,6 +33,8 @@ impl Painter<'_, '_, '_> {
         let uv = crate::texture::within([0.0, 0.0, 1.0, 1.0], found.crop);
         let given = [picture, Src::White, Src::Clear];
         self.flat_pass(input, "fs_texture", (uv, [0.0, 0.0, 1.0, f32::from(u8::from(self.srgb))]), given);
+        self.tap(i, || "loaded".to_owned(), picture, !named.is_some_and(|t| self.molds.contains_key(t)));
+        self.tap(i, || "sheet before effects".to_owned(), input, false);
         let full = Rect { x: 0.0, y: 0.0, w: size.0 as f32, h: size.1 as f32 };
         let outer = std::mem::replace(&mut self.density, q);
         let screen = self.wide.replace(Some(full));
@@ -50,6 +52,7 @@ impl Painter<'_, '_, '_> {
         let same = f32::from(u8::from(self.size_of(out) == size));
         let size = [found.crop[0], found.crop[1], same, f32::from(u8::from(self.srgb))];
         self.flat_pass(done, "fs_sheet", ([0.0, 0.0, 1.0, 1.0], size), [out, input, picture]);
+        self.tap(i, || "sheet".to_owned(), done, true);
         self.release(out);
         if out != input {
             self.release(input);

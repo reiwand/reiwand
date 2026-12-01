@@ -124,7 +124,8 @@ pub(crate) fn texture(
     stride: u32,
     format: wgpu::TextureFormat,
 ) -> wgpu::Texture {
-    let usage = wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST;
+    let usage =
+        wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::COPY_SRC;
     let texture = create_texture(&r.device, "reiwand-render image", size, format, usage);
     write_image(&r.queue, &texture, data, stride);
     texture
@@ -164,7 +165,8 @@ pub(crate) fn create_image(
     height: u32,
     stride: u32,
 ) -> GpuImage {
-    let usage = wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST;
+    let usage =
+        wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::COPY_SRC;
     let format = wgpu::TextureFormat::Rgba8UnormSrgb;
     let texture = create_texture(device, "reiwand-render image", (width, height), format, usage);
     write_image(queue, &texture, rgba, stride);

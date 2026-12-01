@@ -63,6 +63,7 @@ impl Painter<'_, '_, '_> {
             }
             let from = self.ops.len();
             let mut next = self.step(i, &list[k..k + n], (input, current), rect, layer_uv);
+            self.tap_effects(i, &list[k..k + n], next);
             if let Region::Part(r) = region
                 && next != current
             {
@@ -131,6 +132,7 @@ impl Painter<'_, '_, '_> {
         for (n, pass) in d.passes.iter().enumerate().skip(step) {
             previous = self.closing(n == last, |p| p.step_pass(&at, n, pass, 0, previous));
             self.outputs.push(previous);
+            self.tap_pass(i, e, n, previous);
         }
         if d.mask_mode == MaskMode::Mix && e.mask.is_some() {
             let mut tex = EMPTY;

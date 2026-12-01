@@ -124,6 +124,7 @@ impl Painter<'_, '_, '_> {
         }
         let Some((size, quad)) = self.geometry(i) else { return };
         let Some((entry, mut item, src)) = self.content(i, opacity, size) else { return };
+        self.tap_loaded(i, &item, src);
         let b = self.frame.draws[i].brightness;
         if !matches!(
             self.frame.draws[i].content,

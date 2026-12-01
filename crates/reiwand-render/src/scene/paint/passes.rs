@@ -38,7 +38,7 @@ impl<'a> Painter<'a, '_, '_> {
             }
         } else {
             let key = self.digest(0..static_end, (self.full, background.map(f64::to_bits), fed));
-            if self.caches.get(&0).is_none_or(|c| c.key != key) {
+            if self.caches.get(&0).is_none_or(|c| c.key != key) || self.taps_in(0..static_end) {
                 self.cache(0, key, self.full.size());
                 self.ops.push(Op::Clear(Src::Cache(0), background));
                 self.list(0..static_end, Target { src: Src::Cache(0), rect: self.full }, false);
@@ -86,6 +86,7 @@ impl<'a> Painter<'a, '_, '_> {
                 _ if self.boxed(i) || d.layer.cache || self.baking(i) => self.apart(i, target, atop),
                 _ => self.direct(i, target, (d.opacity, d.blend, d.mask, d.space), atop),
             }
+            self.tap(i, || "composited".to_owned(), target.src, false);
             i = d.end;
         }
         self.air_closing(range, target);
@@ -119,7 +120,7 @@ impl<'a> Painter<'a, '_, '_> {
         let id = d.layer as *const Layer as usize;
         let (fed, moving) = self.feeding(i..d.end);
         let still = !d.dynamic && self.backdrop.is_none() && !moving && !self.shifting(i..d.end);
-        let still = still && !self.holds_air(i..d.end) && self.behind.is_none();
+        let still = still && !self.holds_air(i..d.end) && self.behind.is_none() && !self.taps_in(i..d.end);
         let key = still
             .then(|| self.digest(i..d.end, (rect, self.srgb, fed, [dense, high].map(f32::to_bits), size)));
         if key.is_some() && self.caches.get(&id).map(|c| c.key) == key {
@@ -189,6 +190,7 @@ impl<'a> Painter<'a, '_, '_> {
             Content::Group { clip } => self.list(i + 1..self.frame.draws[i].end, target, clip),
             _ => self.direct(i, target, (1.0, Blend::Normal, None, None), false),
         }
+        self.tap(i, || "drawn".to_owned(), src, false);
         let out = self.effects(i, src, rect, uv);
         if out != src {
             self.release(src);

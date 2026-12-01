@@ -22,6 +22,7 @@ mod rehearse_heard;
 mod rehearse_played;
 mod rehearse_repeat;
 mod rehearse_simulated;
+mod rehearse_stages;
 mod render;
 mod scene;
 mod scripted;

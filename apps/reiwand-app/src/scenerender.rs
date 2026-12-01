@@ -42,6 +42,7 @@ pub fn wanted(spec: &Value, doc: &Value) -> (Rehearsal, Option<Versus>) {
         fps: number("fps", 30.0, 1.0, 240.0) as u32,
         pointer,
         simulate: false,
+        stages: None,
     };
     let against = quality(spec, "against");
     let without_bloom = spec["without_bloom"] == true;

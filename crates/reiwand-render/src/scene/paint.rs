@@ -69,6 +69,7 @@ pub(crate) struct Painter<'a, 'p, 'f> {
     pub(crate) snap: (Option<(Rect, Rect)>, bool),
     pub(crate) virt: Option<super::straight::Virtual>,
     pub(crate) sheets: &'p mut Vec<(String, Src)>,
+    pub(crate) taps: &'p mut super::tap::Taps,
 }
 
 #[derive(Clone, Copy)]

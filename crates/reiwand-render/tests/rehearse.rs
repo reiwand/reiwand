@@ -53,6 +53,7 @@ fn frames_are_written_as_a_picture_a_sequence_or_an_animated_picture() {
         left_out: Vec::new(),
         console: Vec::new(),
         stopped: Vec::new(),
+        stages: Vec::new(),
     };
     let one = reel(1).write(&dir.path().join("a.png")).unwrap();
     assert_eq!(one, [dir.path().join("a.png")]);

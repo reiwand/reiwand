@@ -38,6 +38,7 @@ pub struct SceneView {
     pub(super) stamp: u64,
     pub(super) backdrop: [f32; 4],
     pub(super) trimmed: bool,
+    pub(super) taps: super::tap::Taps,
     pub(super) region: Option<reiwand_core::Region>,
     pub(super) shrink: (f32, u32),
     pub(super) id: usize,

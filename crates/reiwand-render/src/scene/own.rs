@@ -124,6 +124,7 @@ impl Painter<'_, '_, '_> {
                 }
             }
             self.outputs.push(previous);
+            self.tap_pass(i, e, n, previous);
         }
         if d.mask_mode == MaskMode::Mix && e.mask.is_some() {
             let mut tex = super::effects::EMPTY;

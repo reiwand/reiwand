@@ -95,6 +95,7 @@ impl Renderer {
             snap: (None, false),
             virt: None,
             sheets: &mut scratch.sheets,
+            taps: &mut v.taps,
         };
         if frame.draws.iter().any(|d| !d.layer.solid.is_off()) {
             painter.hitboxes(&v.sources, &mut v.covers, &mut v.hitboxes);
