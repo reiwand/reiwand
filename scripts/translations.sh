@@ -16,6 +16,10 @@ LANGS=(po/*/)
 LANGS=("${LANGS[@]#po/}")
 LANGS=("${LANGS[@]%/}")
 if [ "$MODE" = update ]; then LANGS+=("${@:2}"); fi
+if [ "$MODE" = update ]; then printf '%s\n' "${LANGS[@]}" | LC_ALL=C sort -u >po/LINGUAS; fi
+if [ "$(printf '%s\n' "${LANGS[@]}" | LC_ALL=C sort -u)" != "$(grep -v '^#' po/LINGUAS | LC_ALL=C sort -u)" ]; then
+  echo "po/LINGUAS must list exactly the languages in po/; run $0 update" >&2 && exit 1
+fi
 
 catalog() {
   local domain=$1 locale=$2 pot=$TMP/$1.pot

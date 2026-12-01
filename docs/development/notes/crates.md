@@ -238,7 +238,7 @@
 
 ### `crates/reiwand-messages/build.rs`
 
-- `(langs.iter().map(|dir| (dir, dir.join("reiwand-messages.po"))).filter(|(_, po)| po.is_file()))`: The catalogs of po/*/reiwand-messages.po, as they were in reiwand-core before; only the programs depend on this crate, so touching po/ rebuilds it and them.
+- `println!("cargo::rerun-if-changed={}", po.display());`: The catalogs of the languages in po/LINGUAS, read from po/<language>/reiwand-messages.po. Only those files and po/LINGUAS are watched, so editing the catalog of another program does not rebuild this crate; reiwandd, reiwand-app and reiwand-ctl do the same with their own catalog. A catalog added for a language already listed is picked up after any change to po/LINGUAS.
 
 ## crates / reiwand-mix
 

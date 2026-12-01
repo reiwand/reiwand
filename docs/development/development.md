@@ -20,7 +20,7 @@ scripts/x11-test.sh target/debug         # desktop windows in an Xvfb
 cargo build -p reiwand-server && cargo build -p reiwand-android --example phone
 cp target/debug/examples/phone target/debug/
 scripts/package.sh                       # generates dist/reiwand-*-x86_64.AppImage
-scripts/translations.sh update [language]  # updates po/ with the texts of the QML, the validator, the editor and the reiwand-ctl help
+scripts/translations.sh update [language]  # updates po/ with the texts of the QML, the validator, the editor and the reiwand-ctl help, and po/LINGUAS with the languages
 target/debug/reiwand-app --check            # loads all the app's QML and fails on any warning
 target/debug/reiwand-app --check scene.* compose.page   # only the check units that match
 target/debug/reiwand-app --check --list     # names the check units, runs none

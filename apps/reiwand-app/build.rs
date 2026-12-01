@@ -60,17 +60,21 @@ fn own_qt() {
 
 fn main() {
     own_qt();
-    let mut langs: Vec<_> = fs::read_dir("../../po").unwrap().map(|e| e.unwrap().path()).collect();
+    let linguas = fs::read_to_string("../../po/LINGUAS").unwrap();
+    let mut langs: Vec<_> =
+        linguas.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
     langs.sort();
     let catalogs: String =
-        (langs.iter().map(|dir| (dir, dir.join("reiwand-app.po"))).filter(|(_, po)| po.is_file()))
-            .map(|(dir, po)| {
-                format!("({:?}, include_str!({:?})),", dir.file_name().unwrap(), po.canonicalize().unwrap())
+        (langs.iter().map(|lang| (lang, PathBuf::from("../../po").join(lang).join("reiwand-app.po"))))
+            .filter(|(_, po)| po.is_file())
+            .map(|(lang, po)| {
+                println!("cargo::rerun-if-changed={}", po.display());
+                format!("({lang:?}, include_str!({:?})),", po.canonicalize().unwrap())
             })
             .collect();
     fs::write(PathBuf::from(env::var("OUT_DIR").unwrap()).join("catalogs.rs"), format!("&[{catalogs}]"))
         .unwrap();
-    println!("cargo::rerun-if-changed=../../po");
+    println!("cargo::rerun-if-changed=../../po/LINGUAS");
     println!("cargo::rerun-if-changed=qml");
     println!("cargo::rerun-if-changed=starters");
     println!("cargo::rerun-if-changed=../../scenes");
