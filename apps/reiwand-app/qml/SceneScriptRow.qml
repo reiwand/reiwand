@@ -182,6 +182,7 @@ ColumnLayout {
         }
 
         SceneScriptApplies {
+            Layout.fillWidth: true
             page: row.page
             script: row.script
         }
