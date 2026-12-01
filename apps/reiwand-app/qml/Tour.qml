@@ -66,6 +66,7 @@ Timer {
         const at = resumed ? parked : step++;
         parked = -1;
         if (!resumed && at > 0 && at <= host.pages.length && owns(at)) {
+            host.shell.notices.clear();
             walking.check(host.names[at - 1]);
             if (["playlists", "repos"].includes(host.names[at - 1]))
                 Qt.createComponent("NowTapCheck.qml").createObject(host, {
@@ -80,6 +81,7 @@ Timer {
             host.showPage(at);
             keeps(host.names[at]);
         } else if (at === host.pages.length) {
+            host.shell.notices.clear();
             if (App.backend.claim("look"))
                 Qt.createComponent("LookCheck.qml").createObject(host, {
                     "host": host
