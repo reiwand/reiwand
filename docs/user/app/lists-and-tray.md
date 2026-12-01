@@ -25,7 +25,9 @@ The card says how many wallpapers it has, how often it changes and whether it is
 | The wallpapers chosen by hand | Each with Remove (it removes only that wallpaper) and the handle for ordering, with "Add wallpapers…" and "Add the pictures of a folder, once…" (it copies what is in the folder now; "Folder…" in "Add" is the one that follows it). Above them, at the right end, "Remove all" in coral words. |
 
 A source shows all its wallpapers before repeating one, and the weight decides how many of the
-changes are its own: weights 3 and 1 give three of every four changes to the first. A source with
+changes are its own: weights 3 and 1 give three of every four changes to the first. A new list
+with no wallpapers says "This list is empty", with "Add wallpapers…" as its main button and "Add a
+source"; "What it shows" appears once it has wallpapers or another source. A source with
 nothing to show says so and gives its turns to the others until it has wallpapers. "New playlist…"
 asks only for the name; the sources are chosen on the list's page. The same is done from the
 terminal with `reiwand-ctl playlist source`.

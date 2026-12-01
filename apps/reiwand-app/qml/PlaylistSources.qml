@@ -16,6 +16,7 @@ ColumnLayout {
     readonly property alias actions: actions
     readonly property int most: 8
     property int keep: -1
+    property Item opener: adder
 
     function share(source) {
         return source.count > 0 && lit > 0 ? Math.round(100 * source.weight / lit) : 0;
@@ -119,7 +120,7 @@ ColumnLayout {
         id: menu
 
         sources: section
-        opener: adder
+        opener: section.opener
     }
 
     PlaylistSourceActions {

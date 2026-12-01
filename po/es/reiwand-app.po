@@ -23303,3 +23303,15 @@ msgstr "Más sobre %1"
 #: apps/reiwand-app/qml/PlaylistEditor.qml
 msgid "Rotating"
 msgstr "En rotación"
+
+#: apps/reiwand-app/qml/PlaylistEmpty.qml
+msgid "This list is empty"
+msgstr "Esta lista está vacía"
+
+#: apps/reiwand-app/qml/PlaylistEmpty.qml
+msgid ""
+"Add wallpapers from your library, or a source that fills it by itself: a "
+"folder, your library with filters or a provider."
+msgstr ""
+"Agregá fondos de tu biblioteca, o una fuente que la llene sola: una carpeta, "
+"tu biblioteca con filtros o un proveedor."

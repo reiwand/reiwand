@@ -15,6 +15,7 @@ FocusScope {
     readonly property int handAt: sources.findIndex(source => source.kind === "hand")
     readonly property int first: sources.slice(0, Math.max(0, handAt)).reduce((sum, source) => sum + source.count, 0)
     readonly property bool manual: sources.length > 0 ? handAt >= 0 : playlist.query === null || playlist.query === undefined
+    readonly property bool bare: sources.length <= 1 && sources.every(source => source.kind === "hand") && (playlist.count ?? 0) === 0
     readonly property var shownNow: (playlist.outputs ?? []).map(output => (editor.page.screens[output] ?? {}).item ?? "")
     property var items: []
     readonly property alias rows: rows
@@ -23,6 +24,7 @@ FocusScope {
     readonly property alias wallpapers: wallpapers
     readonly property alias list: list
     readonly property alias more: more
+    readonly property alias empty: empty
     readonly property var hints: [{
             "keys": ["up", "down"],
             "text": App.tr("Move around")
@@ -137,14 +139,27 @@ FocusScope {
             }
 
             PlaylistSources {
+                id: section
+
+                visible: !editor.bare
                 width: parent.width
                 editor: editor
+                opener: editor.bare ? empty.source : section.adder
+            }
+
+            PlaylistEmpty {
+                id: empty
+
+                visible: editor.bare
+                width: parent.width
+                editor: editor
+                sources: section
             }
 
             ListRow {
                 id: wallpapers
 
-                visible: editor.manual
+                visible: editor.manual && !editor.bare
                 text: editor.sources.length > 1 ? App.tr("Chosen by hand") : App.tr("Wallpapers")
                 kind: "expand"
                 note: String(editor.handAt >= 0 ? editor.sources[editor.handAt].count : (editor.playlist.count ?? 0)) + " · " + (editor.manual ? App.tr("Drag to change the order") : App.tr("Chosen by its search"))
@@ -156,7 +171,6 @@ FocusScope {
                 editor: editor
                 width: parent.width
                 visible: wallpapers.open && editor.manual
-                onOtherAdded: folder.open()
             }
 
             ListRow {
@@ -181,12 +195,5 @@ FocusScope {
         id: other
 
         editor: editor
-    }
-
-    Chooser {
-        id: folder
-
-        mode: Chooser.Folder
-        onAccepted: App.act("AddFolder", [editor.uid, App.path(selectedFolder), false], "Playlists1", reply => applicationWindow().showPassiveNotification(App.tr("The folder has %1 pictures and videos", reply[0])))
     }
 }
