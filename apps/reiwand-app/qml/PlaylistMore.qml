@@ -40,7 +40,7 @@ QQC2.ScrollView {
             text: App.tr("Search")
             kind: "field"
             fieldText: more.playlist.query ?? ""
-            placeholder: App.tr("Manual playlist")
+            placeholder: App.tr("Manual list")
             note: !more.manual && more.matches >= 0 ? App.tr("Matches: %1", more.matches) : ""
             onEdited: text => App.act("SetQuery", [more.uid, text.trim()], "Playlists1")
         }
