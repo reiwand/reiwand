@@ -18,7 +18,7 @@ impl Painter<'_, '_, '_> {
         let group = matches!(d.content, Content::Group { .. });
         let color = if group { toned(d.tint, d.brightness, self.srgb, d.opacity) } else { [d.opacity; 4] };
         let mut item =
-            Item { quad: [0.0, 0.0, 1.0, 1.0], uv: [0.0, 0.0, 1.0, 1.0], color, ..Item::default() };
+            Item { quad: self.trimmed(i, rect), uv: [0.0, 0.0, 1.0, 1.0], color, ..Item::default() };
         quad.place(&mut item, target.rect);
         let (m, size) = self
             .geometry(i)
@@ -37,6 +37,21 @@ impl Painter<'_, '_, '_> {
         });
         self.release(masked);
         self.release(back);
+    }
+
+    fn trimmed(&self, i: usize, rect: Rect) -> [f32; 4] {
+        let whole = [0.0, 0.0, 1.0, 1.0];
+        if self.lean(i).is_some() {
+            return whole;
+        }
+        let Some(own) = self.extent(i).and_then(|e| e.pixels(self.room())) else { return whole };
+        let at = |v: f32, from: f32, span: f32| ((v - from) / span.max(1.0)).clamp(0.0, 1.0);
+        [
+            at(own.x, rect.x, rect.w),
+            at(own.y, rect.y, rect.h),
+            at(own.x + own.w, rect.x, rect.w),
+            at(own.y + own.h, rect.y, rect.h),
+        ]
     }
 
     fn added(&mut self, from: usize, out: Src, onto: Src) -> bool {
