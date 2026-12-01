@@ -42,8 +42,7 @@ impl Painter<'_, '_, '_> {
     pub(crate) fn asset(&mut self, e: &EffectDraw<'_>, param: &str, kind: ParamKind) -> Option<Src> {
         let def = e.descriptor.params.iter().find(|p| p.id == param && p.kind == kind)?;
         if let Some(key) = lists::drawn_key(e, param, kind) {
-            let found =
-                self.paints.iter().find(|(owner, k, _)| owner.starts_with(lists::LISTS) && *k == key);
+            let found = self.paints.iter().find(|(owner, k, _)| owner.starts_with(lists::LISTS) && *k == key);
             return found.map(|(.., image)| &image.0).map(|image| self.ext(image));
         }
         let bound = e.textures.iter().find(|(id, _)| *id == param).map(|(_, name)| name.as_str());

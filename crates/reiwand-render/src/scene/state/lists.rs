@@ -1,5 +1,5 @@
-use crate::scene::{Image, Pixels};
 use crate::Renderer;
+use crate::scene::{Image, Pixels};
 use image::RgbaImage;
 use reiwand_scene::{EffectDraw, Param, ParamKind, Scene, Value};
 
