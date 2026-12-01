@@ -11,12 +11,28 @@ ColumnLayout {
     readonly property var system: (tools.info, JSON.parse(tools.page.editor.value(SceneSwarmKnobs.pointer(tools.system, "")) || "null")) ?? ({})
     readonly property var render: tools.info?.render ?? system.render ?? ({})
     readonly property var orders: ["none", "newest", "oldest", "largest", "smallest", "lowest"]
+    readonly property var blends: ["layer", "normal", "add", "multiply", "screen", "exclusion"]
     readonly property var tunables: ["alpha", "size", "count", "speed", "life", "time_scale", "brightness", "color", "points"]
     readonly property var locked: system.lock ?? []
 
     PanelHeading {
         level: 4
         text: App.tr("Drawing order and what layers may change")
+    }
+
+    SceneRowFit {
+        QQC2.Label {
+            text: App.tr("Blended with the picture")
+        }
+
+        QQC2.ComboBox {
+            Layout.fillWidth: true
+            model: stack.blends.map(mode => SceneWords.value(mode))
+            currentIndex: Math.max(0, stack.blends.indexOf(stack.render.blend ?? "layer"))
+            onActivated: index => stack.tools.edit("render", {
+                        "blend": stack.blends[index]
+                    })
+        }
     }
 
     SceneRowFit {

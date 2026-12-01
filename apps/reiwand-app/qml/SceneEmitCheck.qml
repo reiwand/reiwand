@@ -88,13 +88,16 @@ QtObject {
         tools.edit("render", {
                 "order": "oldest",
                 "cycles": 3,
-                "frames": "life"
+                "frames": "life",
+                "blend": "add"
             });
         tools.edit("settings", {
                 "lock": ["size", "points"]
             });
         if (stack.render.order !== "oldest" || stack.locked.length !== 2)
             throw new Error("emission: the drawing order or the lock did not show: " + page.editor.error);
+        if (stack.render.blend !== "add")
+            throw new Error("emission: the blend of the system did not show: " + JSON.stringify(stack.render) + page.editor.error);
         stack.destroy();
         const given = Qt.createComponent("SceneSwarmSettings.qml").createObject(page, {
                 "tools": tools

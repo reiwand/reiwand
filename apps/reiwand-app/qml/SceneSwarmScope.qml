@@ -18,6 +18,7 @@ ColumnLayout {
             "brightness": App.tr("Brightness"),
             "cycles": App.tr("Cycles"),
             "order": App.tr("Drawing order"),
+            "blend": App.tr("Blend"),
             "rope": App.tr("Rope"),
             "trail": App.tr("Trail"),
             "texture": App.tr("Texture"),

@@ -14988,6 +14988,14 @@ msgstr "Orden de dibujo y lo que pueden cambiar las capas"
 msgid "On top"
 msgstr "Encima"
 
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "Like its layer"
+msgstr "Como su capa"
+
+#: apps/reiwand-app/qml/SceneSwarmStack.qml
+msgid "Blended with the picture"
+msgstr "Mezcla con la imagen"
+
 #: apps/reiwand-app/qml/SceneSwarmStack.qml
 msgid "In no set order"
 msgstr "Sin orden fijo"

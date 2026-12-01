@@ -63,6 +63,7 @@ QtObject {
             "inside": App.tr("Over the screen"),
             "inverse_square": App.tr("Inverse square"),
             "largest": App.tr("Largest on top"),
+            "layer": App.tr("Like its layer"),
             "leave": App.tr("Pointer leaves"),
             "left": App.tr("Left"),
             "level": App.tr("Level"),
