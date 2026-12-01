@@ -23318,3 +23318,43 @@ msgid ""
 msgstr ""
 "Agregá fondos de tu biblioteca, o una fuente que la llene sola: una carpeta, "
 "tu biblioteca con filtros o un proveedor."
+
+#: apps/reiwand-app/qml/BrowseMenu.qml
+msgid "Not available for this wallpaper"
+msgstr "No disponible para este fondo"
+
+#: apps/reiwand-app/qml/BrowseMenu.qml
+msgid "Its details are open already"
+msgstr "Sus detalles ya están abiertos"
+
+#: apps/reiwand-app/qml/BrowseMenu.qml
+msgid "Only a scene package can be copied"
+msgstr "Solo se puede copiar un paquete de escena"
+
+#: apps/reiwand-app/qml/CreateMenu.qml
+msgid "It is not in the recents"
+msgstr "No está en los recientes"
+
+#: apps/reiwand-app/qml/CreateMenu.qml
+msgid "Open all your projects to remove it"
+msgstr "Abre todos tus proyectos para quitarlo"
+
+#: apps/reiwand-app/qml/LibraryChosen.qml
+msgid "None of them flashes"
+msgstr "Ninguno tiene destellos"
+
+#: apps/reiwand-app/qml/LibraryChosen.qml
+msgid "These wallpapers cannot be removed"
+msgstr "Estos fondos no se pueden quitar"
+
+#: apps/reiwand-app/qml/LibraryMenu.qml
+msgid "The wallpaper cannot be read"
+msgstr "El fondo no se puede leer"
+
+#: apps/reiwand-app/qml/LibraryMenu.qml
+msgid "A preset or an asset cannot be on the lock screen"
+msgstr "Un preajuste o un recurso no puede ir en la pantalla de bloqueo"
+
+#: apps/reiwand-app/qml/LibraryMenu.qml
+msgid "Only a scene can be copied"
+msgstr "Solo se puede copiar una escena"

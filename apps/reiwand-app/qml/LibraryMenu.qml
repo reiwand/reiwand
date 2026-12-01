@@ -24,13 +24,15 @@ Item {
                 "kind": "lock",
                 "text": App.tr("Show on the lock screen"),
                 "icon": "lock-simple",
-                "off": hurt || menu.entry.kind === "preset" || menu.entry.kind === "assets"
+                "off": hurt || menu.entry.kind === "preset" || menu.entry.kind === "assets",
+                "reason": hurt ? App.tr("The wallpaper cannot be read") : App.tr("A preset or an asset cannot be on the lock screen")
             },
             {
                 "kind": "lockEvery",
                 "text": App.tr("Show on every lock screen"),
                 "icon": "lock-simple",
-                "off": hurt || menu.entry.kind === "preset" || menu.entry.kind === "assets"
+                "off": hurt || menu.entry.kind === "preset" || menu.entry.kind === "assets",
+                "reason": hurt ? App.tr("The wallpaper cannot be read") : App.tr("A preset or an asset cannot be on the lock screen")
             },
             {
                 "kind": "options",
@@ -41,7 +43,8 @@ Item {
                 "kind": "copy",
                 "text": App.tr("Edit a copy…"),
                 "icon": "edit-copy",
-                "off": menu.entry.kind !== "scene" || hurt
+                "off": menu.entry.kind !== "scene" || hurt,
+                "reason": hurt ? App.tr("The wallpaper cannot be read") : App.tr("Only a scene can be copied")
             }
         ];
         if (App.outputs.length < 2)

@@ -14,7 +14,8 @@ OptionMenu {
         {
             "text": App.tr("Provider…"),
             "icon": "globe",
-            "note": menu.providers.length === 0 ? App.tr("Set up a provider in Sources first") : App.tr("at random"),
+            "note": App.tr("at random"),
+            "reason": App.tr("Set up a provider in Sources first"),
             "off": menu.providers.length === 0
         },
         {
@@ -30,7 +31,8 @@ OptionMenu {
         {
             "text": App.tr("Chosen by hand"),
             "icon": "images",
-            "note": menu.handed ? App.tr("This list already has one") : App.tr("one by one"),
+            "note": App.tr("one by one"),
+            "reason": App.tr("This list already has one"),
             "off": menu.handed
         }
     ]

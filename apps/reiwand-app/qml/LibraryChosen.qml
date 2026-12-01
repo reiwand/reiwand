@@ -99,14 +99,16 @@ Selection {
             }, {
                 "text": App.tr("Allow these wallpapers…"),
                 "icon": "warning",
-                "off": !line.items.flashing
+                "off": !line.items.flashing,
+                "reason": App.tr("None of them flashes")
             }, {
                 "separator": true
             }, {
                 "text": App.tr("Remove…"),
                 "icon": "trash",
                 "tone": "coral",
-                "off": !line.items.removable
+                "off": !line.items.removable,
+                "reason": App.tr("These wallpapers cannot be removed")
             }]
         onChosen: index => {
             if (index === 0)

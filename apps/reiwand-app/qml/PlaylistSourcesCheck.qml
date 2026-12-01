@@ -62,10 +62,12 @@ QtObject {
         const gone = sources.menu.options[0];
         sources.menu.providers = ["wallhaven"];
         const enabled = sources.menu.options[0];
+        const shown = text => CheckKit.find(sources.menu, item => item.text === text && item.note !== undefined)?.note;
         sources.menu.close();
-        must(gone.off === true && gone.note === App.tr("Set up a provider in Sources first"), "a disabled provider option does not say why: " + gone.note);
+        must(gone.off === true && gone.reason === App.tr("Set up a provider in Sources first"), "a disabled provider option does not say why: " + gone.reason);
         must(enabled.off !== true && enabled.note === App.tr("at random"), "an enabled provider option lost its note: " + enabled.note);
-        must(hand.off === true ? hand.note === App.tr("This list already has one") : hand.note === App.tr("one by one"), "the hand option does not say why it is disabled: " + hand.note);
+        must(hand.off !== true || hand.reason === App.tr("This list already has one"), "the hand option does not say why it is disabled: " + hand.reason);
+        must(shown(App.tr("Chosen by hand")) === (hand.off === true ? hand.reason : hand.note), "a disabled option shows its note instead of its reason: " + shown(App.tr("Chosen by hand")));
         sources.library.add();
         sources.library.chips.toggle("tag:sea");
         sources.library.chips.toggle("kind:scene");

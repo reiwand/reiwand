@@ -105,7 +105,7 @@ SmallPanel {
                         OptionItem {
                             text: entry.modelData.text ?? ""
                             icon: entry.modelData.icon ?? ""
-                            note: entry.modelData.note ?? ""
+                            note: (entry.modelData.off ?? false) && (entry.modelData.reason ?? "") !== "" ? entry.modelData.reason : entry.modelData.note ?? ""
                             tone: entry.modelData.tone ?? ""
                             off: entry.modelData.off ?? false
                             plan: entry.modelData.plan ?? ""
