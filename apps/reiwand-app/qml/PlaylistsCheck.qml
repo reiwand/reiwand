@@ -99,6 +99,7 @@ QtObject {
         must(page.skeleton === "options" && page.route.length === 2, "editing a playlist does not open its options");
         must(page.shelf.covers.visible === false && page.bandLow === 0, "the shelf stays under the playlist editor");
         actions.rotation();
+        actions.foot();
         actions.bare();
         sources.exercise();
         order.exercise();
