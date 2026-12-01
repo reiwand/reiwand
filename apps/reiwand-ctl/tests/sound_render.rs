@@ -102,3 +102,23 @@ fn a_sound_file_moves_the_scene_the_same_way_every_time_and_silence_stays_withou
         .unwrap();
     assert!(!missing.status.success() && String::from_utf8_lossy(&missing.stderr).contains("nothing.wav"));
 }
+
+#[test]
+fn a_simulated_render_hears_the_track_from_second_0_up_to_its_time() {
+    if !has_gpu() {
+        return;
+    }
+    let home = tempfile::tempdir().unwrap();
+    let folder = lamp(home.path());
+    let track = home.path().join("kicks.wav");
+    wav(&track, 44_100, &kicks(44_100));
+    let mut command = ctl(home.path());
+    command.args(["scene", "render"]).arg(&folder).arg("-o").arg(home.path().join("lit.png"));
+    command
+        .args(["--time-of-day", "12:00", "--time", "0.4", "--simulate", "--fps", "30", "--audio"])
+        .arg(&track);
+    let done = command.output().unwrap();
+    assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+    let lit = image::open(home.path().join("lit.png")).unwrap().to_rgba8();
+    assert!(lit.pixels().any(|p| p.0[0] > 0), "the kick at 0.3 s lights the lamp");
+}

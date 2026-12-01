@@ -159,7 +159,7 @@ pub fn run(command: Rendering) -> Result<()> {
     }
     if let Some(file) = audio {
         let start = if simulate { 0.0 } else { wanted.start() };
-        let end = start + wanted.frames.saturating_sub(1) as f64 / f64::from(wanted.rate());
+        let end = wanted.start() + wanted.frames.saturating_sub(1) as f64 / f64::from(wanted.rate());
         wanted.audio = Some(reiwand_editor::media::sounded(&file, (start, end))?);
     }
     let open = |bloom: bool| -> Result<reiwand_render::Opened> {
