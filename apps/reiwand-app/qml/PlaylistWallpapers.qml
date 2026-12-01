@@ -11,7 +11,7 @@ Sublist {
     choosable: editor.manual && editor.items.length > 1
     removeText: editor.manual ? App.tr("Remove") : ""
     addText: editor.manual ? App.tr("Add wallpapers…") : ""
-    otherText: editor.manual ? App.tr("Add a folder…") : ""
+    otherText: editor.manual ? App.tr("Add the pictures of a folder, once…") : ""
     otherIcon: "folder-add"
     model: editor.items.map(item => ({
                 "name": item.title ?? item.uid,

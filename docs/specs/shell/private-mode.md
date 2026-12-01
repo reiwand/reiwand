@@ -89,7 +89,7 @@ from the library.
 
 Edit opens the options skeleton with the path "Lists › Evening": Name, "Changes every" (10 min, 30
 min, 1 h, Every day or "Other…", which admits seconds, minutes or hours), Screen (with several), the
-wallpapers with Remove, "Add wallpapers…" and "Add a folder…", and More (history, search, rules and
+wallpapers with Remove, "Add wallpapers…" and "Add the pictures of a folder, once…", and More (history, search, rules and
 remove the list). At the top are "Changes in", "Pause the list" and "Stop". Removing a list offers
 Undo in the notice, which creates it again with its wallpapers and its rules.
 
@@ -125,9 +125,9 @@ is being shown and Remove. In a manual list the order is changed by dragging the
 (it is dropped where it is wanted; when brought near the top or bottom edge the view scrolls by
 itself, so it reaches far in a long list) or with Ctrl+Up and Ctrl+Down on the chosen wallpaper; the
 chosen row keeps focus while moving. If the list changed meanwhile, the notice says so and loads it
-again. A list with a search shows its wallpapers without handles or Remove. "Add a folder…" copies
-the wallpapers of the folder once; following it so that new files come in by themselves is in More,
-"Follow a folder…". Up to 500 wallpapers are shown.
+again. A list with a search shows its wallpapers without handles or Remove. "Add the pictures of a folder, once…"
+copies the wallpapers of the folder as they are now; following it so that new files come in by
+themselves is "Folder…" in Add, or More, "Follow a folder…". Up to 500 wallpapers are shown.
 
 With two or more wallpapers chosen by hand, a `Selection` line sits above them. With nothing chosen
 it says "Ctrl+click, Shift or Space chooses several" and, apart at the right end of the line

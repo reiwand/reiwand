@@ -86,6 +86,7 @@ QtObject {
             }
         ];
         must(list.movable && list.otherText !== "" && list.addText !== "", "a manual playlist cannot be ordered or filled at level one");
+        must(list.otherText === App.tr("Add the pictures of a folder, once…"), "the hand list does not say that its folder is copied once, as Folder… of Add says it follows one: " + list.otherText);
         let moved = [];
         const seen = (from, to) => moved = [from, to];
         list.reordered.connect(seen);
