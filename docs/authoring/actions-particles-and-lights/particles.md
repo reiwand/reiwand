@@ -593,7 +593,7 @@ Makes the particles bend what is behind them, like water drops, according to a n
 | `units` | text | `size` (the shift is `amount` times half the sprite's size) or `pixels` (it is `shift` canvas pixels, the same for any sprite size and along the whole trail). By default, the ones it already has; if it has none, `size`. When the units change, the current value is converted so the bend does not change. |
 | `amount` | number | With `size`: how much they bend, from 0 to 1. Default 0.3. |
 | `shift` | number | With `pixels`: maximum shift in canvas pixels, from 0 to 4096. Default 8. A thin 7 px drop with `shift` 40 bends the background up to 40 px by its opacity along its whole length. |
-| `color` | text | `none` (only the bend), `multiply` (the bent background is multiplied by the particle's color, its texture and its opacity: a white one changes nothing, a red one tints it red) or `add` (adds the particle's color by its opacity: a black one adds nothing). By default, the one it already has; if it has none, `none`. |
+| `color` | text | `none` (only the bend), `multiply` (the bent background is multiplied by the particle's color and its texture: a white one changes nothing, a red one tints it red) or `add` (adds the particle's color: a black one adds nothing); with all three the particle's opacity is how much of the sprite it covers, so a translucent one shows the unbent background through it. By default, the one it already has; if it has none, `none`. |
 | `off` | yes/no | If `true`, removes the refraction. Default `false`. |
 
 ```sh
