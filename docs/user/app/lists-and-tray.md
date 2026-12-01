@@ -109,7 +109,12 @@ After Reiwand is updated, Plasma keeps running the tray it loaded when it starte
 service runs a newer version than the tray, the icon asks for attention and the panel says
 "Reiwand was updated", with "Restart Plasma" (which starts Plasma again with the new tray) and
 "Later" (which hides the notice until Plasma starts again). Logging out and in also loads the new
-tray.
+tray, except with the Flatpak: Plasma runs its own copy of the wallpaper plugin and tray, which
+only `reiwand-plasma | sh` refreshes, so there "Restart Plasma" copies the installed ones into
+Plasma first and then starts Plasma again. A tray copied from Reiwand 1.9.1 or earlier only
+restarts Plasma: refresh it once by hand with
+`flatpak run --command=reiwand-plasma io.github.reiwand.Reiwand | sh` and restart Plasma (or log
+out and in); from then on the button does both.
 
 With the Flatpak, a `flatpak update` leaves the service running the old version too, so the tray
 also looks at the version installed (it runs `flatpak list` on the computer when it starts, when it

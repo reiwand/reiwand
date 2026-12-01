@@ -65,7 +65,7 @@
 
 - `property string loaded: ""`: The version of the tray Plasma loaded, and whether the service runs another one: after an update the tray keeps its old code until Plasma starts again. A build of one's own ("-local") is not compared. "Later" hides the notice until Plasma starts again.
 - `property string installed: ""`: The Flatpak version installed on the host (empty without one): after `flatpak update` the service and this tray both run the old one, so only this tells a newer one is ready.
-- `function restartPlasma() {`: Plasma starts again with its user service, which loads the new tray.
+- `function restartPlasma() {`: Plasma starts again with its user service, which loads the new tray. When the service runs from the Flatpak, Plasma's copies of the wallpaper plugin and tray are what is old, and only the host can refresh them (the Flatpak cannot write `~/.local/share/plasma`): the probe runs `reiwand-plasma | sh` and then restarts Plasma.
 
 ### `integrations/plasma-tray/contents/ui/FlatpakProbe.qml`
 
@@ -78,7 +78,7 @@
 
 ### `integrations/plasma-tray/contents/ui/Updated.qml`
 
-- `ColumnLayout {`: After an update the tray keeps running the code Plasma loaded when it started: this says so, once, and offers to start Plasma again so the new tray loads. With the Flatpak, after `flatpak update` the service runs the old version too: it offers one restart that also refreshes Plasma's copies.
+- `ColumnLayout {`: After an update the tray keeps running the code Plasma loaded when it started: this says so, once, and offers to start Plasma again so the new tray loads. With the Flatpak, after `flatpak update` the service runs the old version too: it offers one restart that also refreshes Plasma's copies. When only the copies are old, the notice says so for the Flatpak, since logging out does not refresh them.
 
 ### `integrations/plasma-tray/contents/ui/main.qml`
 

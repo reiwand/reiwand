@@ -69,5 +69,14 @@ function services() {
 // wallpaper asks for it).
 function restart() {
     const stop = "for p in $(" + services() + "); do kill $p; n=0; while kill -0 $p 2>/dev/null && [ $n -lt 40 ]; do sleep 0.2; n=$((n+1)); done; done";
-    return "systemd-run --user --collect --quiet sh -c 'flatpak run --command=reiwand-plasma " + APP + " | sh; " + stop + "; systemctl --user restart plasma-plasmashell.service'";
+    return detached(stop);
+}
+
+function refresh() {
+    return detached();
+}
+
+function detached(...steps) {
+    const all = ["flatpak run --command=reiwand-plasma " + APP + " | sh", ...steps, "systemctl --user restart plasma-plasmashell.service"];
+    return "systemd-run --user --collect --quiet sh -c '" + all.join("; ") + "'";
 }

@@ -38,6 +38,23 @@ fn after_a_flatpak_update_the_tray_offers_one_restart_that_refreshes_plasma() {
 }
 
 #[test]
+fn restarting_plasma_under_the_flatpak_refreshes_its_copies_first() {
+    let ui = "../../integrations/plasma-tray/contents/ui";
+    let script = read(&format!("{ui}/flatpak.js"));
+    assert!(script.contains("function refresh() {\n    return detached();\n}"));
+    assert!(script.contains("return detached(stop);"));
+    assert!(script.contains("[\"flatpak run --command=reiwand-plasma \" + APP + \" | sh\", ...steps,"));
+    let probe = read(&format!("{ui}/FlatpakProbe.qml"));
+    assert!(probe.contains("connectSource(Flatpak.refresh());"));
+    let daemon = read(&format!("{ui}/Daemon.qml"));
+    assert!(
+        daemon.contains("if (current.flatpak_commit != null && probe)\n            return probe.refresh();")
+    );
+    let updated = read(&format!("{ui}/Updated.qml"));
+    assert!(updated.contains("updated.copies ? i18n(\"This tray is still %1"));
+}
+
+#[test]
 fn the_tray_restarts_the_service_through_the_service_and_never_through_a_unit_alone() {
     let ui = "../../integrations/plasma-tray/contents/ui";
     let daemon = read(&format!("{ui}/Daemon.qml"));

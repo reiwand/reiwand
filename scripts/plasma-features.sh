@@ -92,6 +92,8 @@ cp "$HOME/.local/share/dbus-1/services/io.github.reiwand.service" "$services/"
 wait_for 10 activatable io.github.reiwand || fail "the private bus did not list the app"
 probe installed false 'Qt.quit()'
 qml installed || fail "the tray did not find the installed app"
+printf 'import QtQuick\nimport "file://%s"\nDaemon {\n    current: ({ "flatpak_commit": "c" })\n    probe: QtObject {\n        function refresh() { Qt.quit(); }\n    }\n    onActionErrorChanged: Qt.exit(1)\n    Component.onCompleted: restartPlasma()\n}\n' "$ui" >"$WORK/refreshed.qml"
+qml refreshed || fail "Restart Plasma did not refresh the copies of the Flatpak before restarting"
 DBUS_SESSION_BUS_ADDRESS=$session
 
 echo "===== the tray rows show the wallpaper and its actions, and the app blurs a mature thumbnail until it is clicked or keyed"

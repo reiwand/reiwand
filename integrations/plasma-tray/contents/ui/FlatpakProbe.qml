@@ -16,6 +16,10 @@ P5Support.DataSource {
         connectSource(Flatpak.restart());
     }
 
+    function refresh() {
+        connectSource(Flatpak.refresh());
+    }
+
     engine: "executable"
     onNewData: (source, data) => {
         disconnectSource(source);

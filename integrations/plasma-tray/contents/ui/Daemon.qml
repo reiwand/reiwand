@@ -60,6 +60,8 @@ QtObject {
     }
 
     function restartPlasma() {
+        if (current.flatpak_commit != null && probe)
+            return probe.refresh();
         send({
             "service": "org.freedesktop.systemd1",
             "path": "/org/freedesktop/systemd1",

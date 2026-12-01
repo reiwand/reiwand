@@ -791,6 +791,17 @@ msgstr ""
 #: integrations/plasma-tray/contents/ui/Updated.qml
 #, kde-format
 msgid ""
+"This tray is still %1 and the service runs %2: Plasma keeps its own copy of "
+"the wallpaper plugin and this tray. Restart Plasma to refresh the copies and "
+"load the new ones."
+msgstr ""
+"Esta bandeja todavía es la %1 y el servicio usa la %2: Plasma guarda su "
+"propia copia del complemento del fondo y de esta bandeja. Reinicia Plasma "
+"para renovar las copias y cargar las nuevas."
+
+#: integrations/plasma-tray/contents/ui/Updated.qml
+#, kde-format
+msgid ""
 "This tray still runs the version Plasma loaded when it started (%1; the "
 "service runs %2). Restart Plasma, or log out and in again, to load the new "
 "one."
