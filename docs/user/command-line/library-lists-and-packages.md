@@ -78,6 +78,32 @@ reiwand-ctl pkg import wallpaper.wpak other.wpak --wait  # import local packages
 Importing another version of a package that is already imported updates the same item, with its
 lists and settings, and removes the copy of the old version from the folder of imported copies.
 
+### Copies no item uses
+
+In older versions, an update could leave the copy of the old version behind when the data folder is
+reached through a symbolic link (as on Fedora Atomic desktops, where `/home` links to `/var/home`).
+Such a copy takes space but nothing uses it. Reiwand does not delete it by itself. To find them:
+
+1. The folder of imported copies is `~/.local/share/reiwand/files` with the AppImage and
+   `~/.var/app/io.github.reiwand.Reiwand/data/reiwand/files` with Flatpak.
+2. `reiwand-ctl lib show <full path of a file>` shows the item that uses that file, or says
+   `no item matches` when none does. It finds every item, mature ones too, whatever the settings
+   hide. This lists the files no item uses (with Flatpak, write
+   `flatpak run --command=reiwand-ctl io.github.reiwand.Reiwand` instead of `reiwand-ctl`):
+
+   ```sh
+   cd ~/.local/share/reiwand/files
+   for f in *; do
+     case "$(LC_ALL=C reiwand-ctl lib show "$PWD/$f" 2>&1)" in "Error: no item matches"*) echo "$f" ;; esac
+   done
+   ```
+
+3. Do it while nothing is being imported, and move those files to another folder instead of deleting
+   them. Once the library still shows all your wallpapers, delete that folder.
+
+Any other answer (the service is not running, for one) lists nothing, so a file is never listed by
+mistake.
+
 ## Jobs and live changes
 
 ```sh
