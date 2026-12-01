@@ -1,6 +1,6 @@
 # The descriptor
 
-A package may bring at most 32 effects of its own (`custom_effects`): `effects` in `scene.json`
+A package may bring at most 64 effects of its own (`custom_effects`): `effects` in `scene.json`
 maps an id (`[a-z0-9_]{1,32}`, not the id of a built-in effect) to `{ "descriptor": "<path>.json",
 "wgsl": "<path>.wgsl" }`, two files of the package of at most 64 KiB each (256 KiB of shaders for
 all of them), and layers use the id

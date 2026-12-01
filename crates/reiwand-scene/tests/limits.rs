@@ -117,6 +117,24 @@ fn new_fields_refuse_values_outside_their_limits() {
     );
 }
 
+fn effects(count: usize) -> Json {
+    let entries = (0..count).map(|i| {
+        (format!("e{i}"), json!({ "descriptor": format!("e{i}.json"), "wgsl": format!("e{i}.wgsl") }))
+    });
+    Json::Object(entries.collect())
+}
+
+#[test]
+fn a_package_may_bring_up_to_64_effects_of_its_own() {
+    let said = |count: usize| {
+        broken(&[("/effects", effects(count))]).into_iter().find(|i| i.starts_with("/effects has"))
+    };
+    for count in [33, 40, 64] {
+        assert_eq!(said(count), None, "{count} effects of its own are refused");
+    }
+    assert_eq!(said(65).as_deref(), Some("/effects has 65 entries, at most 64 are allowed"));
+}
+
 #[test]
 fn malformed_new_fields_are_refused_while_parsing() {
     let mut doc: Json = serde_json::from_str(FULL).unwrap();

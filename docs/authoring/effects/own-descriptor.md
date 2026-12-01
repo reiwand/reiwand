@@ -4,7 +4,7 @@ On this page: what an own effect declares.
 
 ## Writing an effect of your own
 
-A package can bring up to 32 effects of its own. Each one is two files of up to 64 KiB: a
+A package can bring up to 64 effects of its own. Each one is two files of up to 64 KiB: a
 **descriptor** (`.json`) that says what parameters it has and what it costs, and a **shader**
 (`.wgsl`) that says what it does with each pixel. All the shaders of a scene add up to at most
 256 KiB.
