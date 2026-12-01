@@ -178,4 +178,12 @@ FocusScope {
         property: "clip"
         value: false
     }
+
+    Binding {
+        target: shell.page
+        property: "height"
+        value: shell.page?.parent?.height ?? 0
+        when: shell.page?.skeleton === "options" && !!shell.page.parent
+        restoreMode: Binding.RestoreNone
+    }
 }
