@@ -13,19 +13,22 @@ Item {
             "kind": "main",
             "text": acts.main.text,
             "icon": acts.main.icon.name,
-            "off": !acts.main.visible
+            "off": !acts.main.visible,
+            "reason": App.tr("Not available for this wallpaper")
         },
         {
             "kind": "details",
             "text": App.tr("Details"),
             "icon": "caret-right",
-            "off": explore.full
+            "off": explore.full,
+            "reason": App.tr("Its details are open already")
         },
         {
             "kind": "copy",
             "text": App.tr("Edit a copy…"),
             "icon": "edit-copy",
-            "off": !copy.pkg || !String(copy.item.path ?? "").endsWith(".wpak")
+            "off": !copy.pkg || !String(copy.item.path ?? "").endsWith(".wpak"),
+            "reason": App.tr("Only a scene package can be copied")
         }
     ]
 

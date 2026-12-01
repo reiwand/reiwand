@@ -27,3 +27,23 @@ fn the_interface_calls_a_list_a_list() {
         }
     }
 }
+
+#[test]
+fn every_disabled_option_of_a_menu_says_why() {
+    let read = |name: &str| {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("qml").join(name);
+        std::fs::read_to_string(path).unwrap()
+    };
+    let menus = ["BrowseMenu", "CreateMenu", "LibraryChosen", "LibraryMenu", "PlaylistAddSource"];
+    for name in menus {
+        let text = read(&format!("{name}.qml"));
+        let mut seen = 0;
+        for (at, _) in text.match_indices("\"off\":") {
+            let start = text[..at].rfind('{').unwrap();
+            let end = at + text[at..].find('}').unwrap();
+            assert!(text[start..end].contains("\"reason\":"), "{name}: a disabled option does not say why");
+            seen += 1;
+        }
+        assert!(seen > 0, "{name} has no disabled option to check");
+    }
+}

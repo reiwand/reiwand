@@ -18,7 +18,8 @@ OptionMenu {
             "kind": "hide",
             "text": App.tr("Remove from recents"),
             "icon": "clock-counter-clockwise",
-            "off": entry.recent === false
+            "off": entry.recent === false,
+            "reason": App.tr("It is not in the recents")
         },
         {
             "separator": true
@@ -28,7 +29,8 @@ OptionMenu {
             "text": App.tr("Remove from the list"),
             "icon": "trash",
             "tone": "coral",
-            "off": !inGrid && entry.missing !== true
+            "off": !inGrid && entry.missing !== true,
+            "reason": App.tr("Open all your projects to remove it")
         }
     ]
 

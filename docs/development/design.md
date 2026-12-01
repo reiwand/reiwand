@@ -254,7 +254,7 @@ Use the piece, not a copy of its look. The properties named here are the real on
 - **Word**: `Button { flat: true }`, words only, underline on hover. Phone `WordAction`; server
   `.button.link`.
 - **Remove**: see the Coral-Confirm Rule.
-- **Disabled**: always with its reason in words. Hardware that was not found stays visible, grey,
+- **Disabled**: always with its reason in words. In `OptionMenu` an option with `off` carries a `reason`, which takes the place of its note while it is off (`tests::vocabulary` checks the menus that have one). Hardware that was not found stays visible, grey,
   with "not detected".
 - **Focus**: keyboard focus is the Frost ring of the style, or `:focus-visible` /
   `.keyboard-focus` on the server. Never draw an outline of your own. Inside a clipped container
