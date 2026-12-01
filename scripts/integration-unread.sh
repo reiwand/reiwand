@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+declare daemon
 cp -r "$ROOT/scenes/dusk" "$WORK/old-dusk"
 version() {
   python3 -c 'import json, sys
