@@ -37,6 +37,9 @@ impl Walk<'_> {
         let mut all: Vec<(String, Value)> = properties(self.root, schema, value).into_iter().collect();
         let rank = |key: &str| self.order.split_whitespace().position(|o| o == key).unwrap_or(usize::MAX);
         all.sort_by_key(|(key, _)| rank(key));
+        if pointer.ends_with("/gravity") {
+            all.sort_by_key(|(key, _)| key == "depth");
+        }
         for (key, meta) in all {
             let first = self.out.len();
             if self.hidden.contains(&key.as_str()) && depth == 0

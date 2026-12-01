@@ -33,4 +33,6 @@ fn a_gravity_force_takes_a_pull_in_depth_from_an_action_and_shows_it_in_the_insp
     };
     assert_eq!(widget("depth"), Some(("number".into(), true)));
     assert_eq!(widget("plane"), Some(("vec2".into(), true)));
+    let place = |key: &str| fields.iter().position(|f| f.pointer == format!("{at}/{key}"));
+    assert!(place("plane") < place("depth"), "the pull in the plane is listed before the pull in depth");
 }
