@@ -14838,8 +14838,8 @@ msgid "Exponential"
 msgstr "Exponencial"
 
 #: apps/reiwand-app/qml/SceneSwarmSettings.qml
-msgid "Per step, after moving"
-msgstr "Por paso, después de moverse"
+msgid "After each step"
+msgstr "Después de cada paso"
 
 #: apps/reiwand-app/qml/SceneSwarmSettings.qml
 msgid "On the first frame"

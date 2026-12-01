@@ -163,7 +163,7 @@ ColumnLayout {
         QQC2.ComboBox {
             objectName: "drag_law"
             Layout.fillWidth: true
-            model: [App.tr("Continuous"), App.tr("Per step, after moving")]
+            model: [App.tr("Continuous"), App.tr("After each step")]
             currentIndex: Math.max(0, settings.laws.indexOf(settings.dragLaw))
             onActivated: index => settings.put({
                     "drag_law": settings.laws[index]
