@@ -285,6 +285,11 @@ still shows why. All rows share `rowHeight` and one midline; `reiwand-app --chec
 with `tone: "coral"` is a destructive action that is only offered, so a row that removes is never a
 caret to a second level. A page of rows lights its first shown row when it opens.
 
+A folder joins a list in two ways only: once, with "Add the pictures of a folder, once…" under the
+wallpapers chosen by hand, or as a source that keeps following it, with "Add › Folder…". More has no
+"Follow a folder…" (decision of the owner, 01-12); `reiwand-ctl playlist add PL --folder DIR
+--follow` and `Playlists1.AddFolder` still do it.
+
 `Sublist` (`Sublist.qml`, rows in `SublistRow.qml`) is the list a row unfolds. With `choosable`
 its rows are chosen as covers are: Ctrl+click or Space, Shift for a range, Ctrl+A, Esc to leave. A
 chosen row has the round check badge before its thumbnail and a High night ground, and the

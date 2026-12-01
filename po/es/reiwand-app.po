@@ -5685,14 +5685,6 @@ msgid "Make manual"
 msgstr "Convertir en manual"
 
 #: apps/reiwand-app/qml/PlaylistMore.qml
-msgid "Follow a folder…"
-msgstr "Seguir una carpeta…"
-
-#: apps/reiwand-app/qml/PlaylistMore.qml
-msgid "Keep following it: new files join the playlist"
-msgstr "Seguir la carpeta: los archivos nuevos entran en la lista"
-
-#: apps/reiwand-app/qml/PlaylistMore.qml
 msgid "Remove the list"
 msgstr "Quitar la lista"
 

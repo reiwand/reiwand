@@ -51,14 +51,6 @@ QQC2.ScrollView {
             onOpened: App.act("SetQuery", [more.uid, ""], "Playlists1")
         }
 
-        ListRow {
-            visible: !more.mixed
-            text: App.tr("Follow a folder…")
-            note: App.tr("Keep following it: new files join the playlist")
-            kind: "page"
-            onOpened: follow.open()
-        }
-
         PlaylistRules {
             id: rules
 
@@ -81,12 +73,5 @@ QQC2.ScrollView {
                 }]
             onWorded: more.page.remove(more.playlist)
         }
-    }
-
-    Chooser {
-        id: follow
-
-        mode: Chooser.Folder
-        onAccepted: App.act("AddFolder", [more.uid, App.path(selectedFolder), true], "Playlists1", reply => applicationWindow().showPassiveNotification(App.tr("The folder has %1 pictures and videos", reply[0])))
     }
 }

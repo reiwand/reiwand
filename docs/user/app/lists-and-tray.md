@@ -58,8 +58,9 @@ only chooses.
 
 ### More
 
-- Search (a list with a search fills itself), "Make manual" and "Follow a folder…", for a list of
-  one source; with several, the sources are changed in "What it shows".
+- Search (a list with a search fills itself) and "Make manual", for a list of one source; with
+  several, the sources are changed in "What it shows". A folder that keeps adding what arrives in it
+  is a source: "Add › Folder…".
 - The rules.
 - The History.
 - "Remove the list", with "Remove" in coral words; it is not asked first, the notice offers "Undo".
