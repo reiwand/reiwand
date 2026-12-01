@@ -73,10 +73,13 @@ fn fs_kept(in: Out) -> @location(0) vec4<f32> {
 
 @fragment
 fn fs_sheet(in: Out) -> @location(0) vec4<f32> {
-    let t = textureSample(src_tex, samp, item.uv.xy + in.uv * item.uv.zw);
+    let at = item.uv.xy + in.uv * item.uv.zw;
+    let t = textureSample(src_tex, samp, at);
+    let given = textureSample(mask_tex, samp, at);
+    let o = textureSampleLevel(back_tex, samp, in.uv * item.size.xy, 0.0);
     var rgb = select(vec3<f32>(0.0), t.rgb / t.a, t.a > 0.0001);
     if item.size.w > 0.5 {
         rgb = decode(rgb);
     }
-    return vec4<f32>(rgb, t.a);
+    return select(vec4<f32>(rgb, t.a), o, item.size.z > 0.5 && all(t == given));
 }

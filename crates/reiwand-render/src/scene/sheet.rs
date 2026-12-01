@@ -31,7 +31,8 @@ impl Painter<'_, '_, '_> {
         let Some(input) = self.acquire(size) else { return };
         let picture = self.ext(found);
         let uv = crate::texture::within([0.0, 0.0, 1.0, 1.0], found.crop);
-        self.flat_pass(input, "fs_texture", (uv, [0.0, 0.0, 1.0, f32::from(u8::from(self.srgb))]), picture);
+        let given = [picture, Src::White, Src::Clear];
+        self.flat_pass(input, "fs_texture", (uv, [0.0, 0.0, 1.0, f32::from(u8::from(self.srgb))]), given);
         let full = Rect { x: 0.0, y: 0.0, w: size.0 as f32, h: size.1 as f32 };
         let outer = std::mem::replace(&mut self.density, q);
         let screen = self.wide.replace(Some(full));
@@ -46,12 +47,9 @@ impl Painter<'_, '_, '_> {
             return;
         };
         let done = Src::Pool(done);
-        self.flat_pass(
-            done,
-            "fs_sheet",
-            ([0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 0.0, f32::from(u8::from(self.srgb))]),
-            out,
-        );
+        let same = f32::from(u8::from(self.size_of(out) == size));
+        let size = [found.crop[0], found.crop[1], same, f32::from(u8::from(self.srgb))];
+        self.flat_pass(done, "fs_sheet", ([0.0, 0.0, 1.0, 1.0], size), [out, input, picture]);
         self.release(out);
         if out != input {
             self.release(input);
@@ -61,19 +59,19 @@ impl Painter<'_, '_, '_> {
         self.release(done);
     }
 
-    fn flat_pass(&mut self, target: Src, entry: &'static str, (uv, size): ([f32; 4], [f32; 4]), from: Src) {
+    fn flat_pass(
+        &mut self,
+        target: Src,
+        entry: &'static str,
+        (uv, size): ([f32; 4], [f32; 4]),
+        from: [Src; 3],
+    ) {
         let (w, h) = self.size_of(target);
         let full = Rect { x: 0.0, y: 0.0, w: w as f32, h: h as f32 };
         let mut item = Item { quad: [0.0, 0.0, 1.0, 1.0], uv, size, color: [1.0; 4], ..Item::default() };
         (item.m0, item.m1) = ndc(full, full.affine());
         let slot = self.pool.push(&item);
         self.ops.push(Op::Clear(target, [0.0; 4]));
-        self.ops.push(Op::Draw {
-            target,
-            entry,
-            mode: Mode::Replace,
-            slot,
-            tex: [from, Src::White, Src::Clear],
-        });
+        self.ops.push(Op::Draw { target, entry, mode: Mode::Replace, slot, tex: from });
     }
 }

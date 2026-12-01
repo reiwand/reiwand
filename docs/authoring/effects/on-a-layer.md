@@ -199,7 +199,8 @@ neighbours must be the neighbours on the sheet. A piece that a bone turns by 90�
 - The mask of a `sheet` effect is a picture (`texture`), read over the sheet. A layer or a shape mask is refused.
 - The effects over the sheet run first, in the order of the list; the ones over the `box` run after, on the posed mesh.
 - A mesh drawn from several pictures does not run its sheet effects, and the effect is reported as left out.
-- A mesh with `"filter_values": "stored"` smooths the result of its sheet effects in light, and that is reported as left out.
+- A mesh with `"filter_values": "stored"` and `"posing": "pixels"` smooths the stored values of the result of its sheet effects; with `intermediate` it smooths them in light, and that is reported as left out.
+- A part of the sheet the effects leave as it was keeps the colour the picture stores, also in its invisible pixels, so an effect that returns its input draws the mesh as without it, outline included.
 - In the editor, the effect has a «Runs over» choice, and `scene act` takes `over` in `effects` (`add` and `set`).
 
 ### Quality and cost

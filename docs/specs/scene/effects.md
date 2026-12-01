@@ -24,7 +24,7 @@ drawn from several pictures (an atlas) does not run its sheet effects: the layer
 and the effect is reported as left out. A mesh with `"filter_values": "stored"` and effects over its sheet,
 posed on the screen pixels (`"posing": "pixels"`), filters the stored values of the result of those effects, and a layer
 whose effects all run over its sheet is drawn straight from that result, not through a picture of its own: an effect that
-returns its input leaves the mesh as without it. With another posing the result is filtered in light, and that is
+returns its input leaves the mesh as without it. A texel of the sheet that the effects give back exactly as they were given it keeps the colour the picture stores, also under alpha 0, so the filter at the edge of a picture that keeps a colour in its invisible texels reads that colour as without effects; a texel the effects change takes the colour they return. With another posing the result is filtered in light, and that is
 reported as left out. An effect over the sheet is never fused with its neighbours.
 
 Positions such as `center` and `source` are fractions of the layer (of the canvas on an adjustment
