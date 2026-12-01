@@ -46,7 +46,7 @@ impl Played {
         let ticks = (start.min(WARM_UP) / step).floor() as usize;
         let first = start - ticks as f64 * step;
         let heard = ((first * f64::from(track.rate)).round() as usize).saturating_sub(crate::WINDOW);
-        let analyzer = Analyzer::new(track.rate);
+        let analyzer = Analyzer::from_sample(track.rate, heard);
         let scratch = Vec::with_capacity(2 * CHUNK);
         let mut played = Played { track, analyzer, heard, last: None, scratch };
         for k in 0..ticks {

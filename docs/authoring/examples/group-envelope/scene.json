@@ -279,12 +279,14 @@
     {
       "kind": "absolute",
       "unit": "amplitude",
-      "channel": "left"
+      "channel": "left",
+      "analysis": "blocks"
     },
     {
       "kind": "absolute",
       "unit": "amplitude",
-      "channel": "right"
+      "channel": "right",
+      "analysis": "blocks"
     }
   ],
   "templates": {},

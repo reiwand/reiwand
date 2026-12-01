@@ -8,6 +8,13 @@ use serde::{Deserialize, Serialize};
 pub const MAX_LISTENS: usize = 2;
 pub const MAX_SCRIPT_LISTENS: usize = 4;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum ListenAnalysis {
+    Bands,
+    Blocks,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Listen {
@@ -70,6 +77,7 @@ pub struct SceneListen {
     pub kind: AudioKind,
     pub unit: AudioUnit,
     pub channel: AudioChannel,
+    pub analysis: ListenAnalysis,
     #[schemars(extend("x-unit" = "s", "x-range" = [0.05, 60]))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]
     #[schemars(extend("x-null" = true, "x-block" = true))]
@@ -98,11 +106,29 @@ impl SceneListen {
     }
 
     pub fn bands(&self, audio: &AudioFrame, usual: Option<&Usual>) -> [f32; BANDS] {
-        let b = self.binding();
-        std::array::from_fn(|i| read(audio, usual, &b, Band::Index(i as u32)))
+        let [left, right] = audio.blocks;
+        match (self.analysis, self.channel) {
+            (ListenAnalysis::Blocks, AudioChannel::Left) => left,
+            (ListenAnalysis::Blocks, AudioChannel::Right) => right,
+            (ListenAnalysis::Blocks, AudioChannel::Average) => {
+                std::array::from_fn(|i| (left[i] + right[i]) * 0.5)
+            }
+            (ListenAnalysis::Bands, _) => {
+                let b = self.binding();
+                std::array::from_fn(|i| read(audio, usual, &b, Band::Index(i as u32)))
+            }
+        }
     }
 
     pub fn problems(&self, path: &str) -> Vec<Issue> {
-        self.listen().problems(path)
+        let mut found = self.listen().problems(path);
+        if self.analysis == ListenAnalysis::Blocks {
+            let wrong =
+                [("kind", self.kind != AudioKind::Absolute), ("unit", self.unit != AudioUnit::Amplitude)];
+            found.extend(
+                wrong.into_iter().filter(|(_, w)| *w).map(|(f, _)| Issue::Type(format!("{path}/{f}"))),
+            );
+        }
+        found
     }
 }

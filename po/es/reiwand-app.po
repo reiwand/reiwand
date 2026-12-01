@@ -19176,6 +19176,7 @@ msgid "Folder scan"
 msgstr "Análisis de carpetas"
 
 #: apps/reiwand-app/qml/facade/LabelWords.qml
+#: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Analysis"
 msgstr "Análisis"
 
@@ -23720,3 +23721,11 @@ msgstr "Sobre la imagen"
 #: apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "Sense of y"
 msgstr "Sentido de y"
+
+#: apps/reiwand-app/qml/facade/SceneNames.qml
+msgid "Overlapping windows"
+msgstr "Ventanas solapadas"
+
+#: apps/reiwand-app/qml/facade/SceneNames.qml
+msgid "Separate blocks"
+msgstr "Bloques separados"

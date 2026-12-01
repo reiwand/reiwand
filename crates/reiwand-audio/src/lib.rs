@@ -1,4 +1,5 @@
 mod analysis;
+mod blocks;
 #[cfg(all(feature = "capture", not(target_os = "android")))]
 mod capture;
 #[cfg(all(feature = "capture", not(target_os = "android")))]
@@ -8,6 +9,7 @@ mod others;
 mod played;
 
 pub use analysis::{Analyzer, WINDOW, db01, smooth};
+pub use blocks::{Blocks, band_of_bins};
 #[cfg(all(feature = "capture", not(target_os = "android")))]
 pub use capture::{Audio, Capture, Feed};
 #[cfg(all(feature = "capture", not(target_os = "android")))]

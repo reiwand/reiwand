@@ -264,26 +264,27 @@ export function update() {
 ### 10. Sound levels by group, handed to a shader as a table
 
 *Folder `group-envelope`.* The scene declares two `listens`, `absolute` and `amplitude`, one with
-`"channel": "left"` and one with `"channel": "right"`, and sets `audio` to `attack` 0.001 s and
-`release` 0.01 s, the least smoothing there is, so the script reads each band almost as it is
-measured: a steady tone whose peak is `a` of full scale reads `a`. On every frame the script reads
+`"channel": "left"` and one with `"channel": "right"`, both with `"analysis": "blocks"`: separate
+blocks every 30 ms, shown as they are without easing, as some other music visualizers measure
+them. A tone of peak `a` centred on a transform bin reads about `54·a` times a tilt that grows
+with the bin, so the levels are only comparable within one group. On every frame the script reads
 the 64 bands of each with `audio.heard(n)` and runs one law over them; every number of the law is a
-`params` of the script, written in `scene.json`. It splits each channel into 8 groups of bands (the
-first 16 bands, then groups of 7 and a last one of 6) and keeps an envelope for each group. The
-frame time is kept between 0.0001 and 0.25 s. While the envelope of the first group is at `rearm`
-or less and the loudest band reaches `rearm`, all envelopes start again at 1. Otherwise each one
-heads for the larger of `floor` times the loudest band and the loudest band of its group: within
-`settle` it lands there; above, it rises by at most `rise × dt`; below, it falls by `fall` times the
-smaller of the distance and `dt`, so near the target it halves the distance each frame. Each band is
-then divided by the envelope of its group (never by less than `minimum`), averaged at `average` per
-second and moved at most `limit × dt` per frame. The envelopes keep moving in silence; while the
-loudest band is under `cut`, the averages and the results go to 0. The 128 results, left then
-right, go to the `table` parameter `levels` of the scene's own effect `meter`, whose shader reads
-two of them with `table_at(0u, 1u)` and `table_at(0u, 13u)` and draws their mean through a
-smoothstep as grey. A script result comes one frame late, so the script hands over the values one
-step ahead, as if the sound stayed the same for one more frame. Try it with `reiwand-ctl scene
-render docs/authoring/examples/group-envelope --simulate --fps 60 --time 1.5 --audio TRACK -o
-meter.png`.
+`params` of the script, written in `scene.json`. It splits each channel into 8 groups of 8 bands
+and keeps an envelope for each group. The frame time is kept between 0.0001 and 0.25 s. While the
+envelope of the first group is at `rearm` or less and the loudest band reaches `rearm`, all
+envelopes start again at 1. Otherwise each one heads for the larger of `floor` times the loudest
+band and the loudest band of its group: within `settle` it lands there; above, it rises by at most
+`rise × dt`; below, it falls by `fall` times the smaller of the distance and `dt`, so near the
+target it halves the distance each frame. Each band is then divided by the envelope of its group
+(never by less than `minimum`), averaged at `average` per second and moved at most `limit × dt`
+per frame. The envelopes keep moving in silence; while the loudest band is under `cut`, the
+results shown are 0 and the averages and last results are kept as they were. The 128 results,
+left then right, go to the `table` parameter `levels` of the scene's own effect `meter`, whose
+shader reads two of them with `table_at(0u, 1u)` and `table_at(0u, 5u)` and draws their mean
+through a smoothstep as grey. A script result comes one frame late, so the script hands over the
+values one step ahead, as if the sound stayed the same for one more frame. Try it with
+`reiwand-ctl scene render docs/authoring/examples/group-envelope --simulate --fps 60 --time 1.5
+--audio TRACK -o meter.png`.
 
 **`scripts/groups.js`**
 
@@ -291,8 +292,7 @@ meter.png`.
 import { audio, engine, scene } from "reiwand";
 
 const meter = scene.layer("meter").effect("meter");
-const starts = [0, 16, 23, 30, 37, 44, 51, 58];
-const group = Int32Array.from({ length: 128 }, (_, k) => (k < 64 ? 0 : 8) + starts.filter((s) => s <= k % 64).length - 1);
+const group = Int32Array.from({ length: 128 }, (_, k) => k >> 3);
 const amp = new Float32Array(128);
 let law = null;
 let now = null;
@@ -318,22 +318,22 @@ function next(last, frame) {
     const dt = Math.min(0.25, Math.max(0.0001, frame));
     const top = Math.max(...amp);
     const env = envelope(last?.env, top, dt);
-    const quiet = top < law.cut;
-    const avg = quiet ? new Float32Array(128) : Float32Array.from(last?.avg ?? new Float32Array(128));
-    const out = quiet ? new Float32Array(128) : Float32Array.from(last?.out ?? new Float32Array(128));
+    const avg = Float32Array.from(last?.avg ?? new Float32Array(128));
+    const out = Float32Array.from(last?.out ?? new Float32Array(128));
+    if (top < law.cut) return { env, avg, out, shown: new Float32Array(128) };
     const step = Math.min(1, law.limit * dt);
-    for (let k = 0; k < 128 && !quiet; k++) {
+    for (let k = 0; k < 128; k++) {
         const x = amp[k] / Math.max(env[group[k]], law.minimum);
         avg[k] += (x - avg[k]) * Math.min(1, law.average * dt);
         out[k] += Math.min(step, Math.max(-step, avg[k] - out[k]));
     }
-    return { env, avg, out };
+    return { env, avg, out, shown: out };
 }
 
 export function update() {
     for (const side of [0, 1]) audio.heard(side).forEach((v, i) => (amp[side * 64 + i] = v));
     now = next(now, engine.dt);
-    meter.set("levels", next(now, engine.dt).out);
+    meter.set("levels", next(now, engine.dt).shown);
 }
 ```
 
@@ -342,7 +342,7 @@ export function update() {
 ```wgsl
 @fragment
 fn fs_meter(in: VertexOut) -> @location(0) vec4<f32> {
-    let v = clamp(0.5 * (table_at(0u, 1u) + table_at(0u, 13u)), 0.0, 1.0);
+    let v = clamp(0.5 * (table_at(0u, 1u) + table_at(0u, 5u)), 0.0, 1.0);
     let p = v * v * (3.0 - 2.0 * v);
     return vec4<f32>(p, p, p, 1.0);
 }

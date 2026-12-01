@@ -55,14 +55,14 @@ fn the_group_envelope_example_gives_its_law_frame_by_frame() {
         match n {
             0 => {}
             1..=60 => band[1] = 1.0,
-            _ => band[13] = 0.25,
+            _ => band[5] = 0.25,
         }
         band
     };
     let shown: Vec<f32> = played(211, tone, usize::MAX)
         .iter()
         .map(|levels| {
-            let v = (0.5 * (levels[1] + levels[13])).clamp(0.0, 1.0);
+            let v = (0.5 * (levels[1] + levels[5])).clamp(0.0, 1.0);
             v * v * (3.0 - 2.0 * v)
         })
         .collect();
@@ -82,9 +82,13 @@ fn the_envelope_rearms_after_a_long_silence_and_a_long_frame_counts_as_a_quarter
         band
     };
     let levels = played(260, tone, 255);
-    for (at, want) in [(59, 0.4846), (150, 0.0), (240, 0.1396), (241, 0.1778), (255, 0.3947), (256, 0.333)] {
+    for (at, want) in [(59, 0.4846), (150, 0.0), (240, 0.3515), (241, 0.3191), (255, 0.3947), (256, 0.333)] {
         for side in [13, 77] {
-            assert!((levels[at][side] - want).abs() < 5e-4, "{at}/{side}: {} against {want}", levels[at][side]);
+            assert!(
+                (levels[at][side] - want).abs() < 5e-4,
+                "{at}/{side}: {} against {want}",
+                levels[at][side]
+            );
         }
     }
 }

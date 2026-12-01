@@ -37,10 +37,15 @@ pub struct Analyzer {
     fresh: bool,
     given: bool,
     frame: AudioFrame,
+    blocks: crate::Blocks,
 }
 
 impl Analyzer {
     pub fn new(rate: u32) -> Analyzer {
+        Analyzer::from_sample(rate, 0)
+    }
+
+    pub fn from_sample(rate: u32, from: usize) -> Analyzer {
         let fft = RealFftPlanner::new().plan_fft_forward(WINDOW);
         let hann = (0..WINDOW).map(|i| 0.5 - 0.5 * (TAU * i as f32 / WINDOW as f32).cos()).collect();
         let (input, spectrum, scratch) =
@@ -70,12 +75,14 @@ impl Analyzer {
             fresh: false,
             given: false,
             frame,
+            blocks: crate::Blocks::new(rate, from),
         }
     }
 
     pub fn set_rate(&mut self, rate: u32) {
         if rate != self.rate && rate > 0 {
             (self.bands, self.rate) = (layout(rate, WINDOW), rate);
+            self.blocks = crate::Blocks::new(rate, 0);
         }
     }
 
@@ -83,6 +90,7 @@ impl Analyzer {
         let clean = |x: f32| if x.is_finite() { x.clamp(-1.0, 1.0) } else { 0.0 };
         for &[left, right] in stereo.as_chunks::<2>().0 {
             (self.history[0][self.head], self.history[1][self.head]) = (clean(left), clean(right));
+            self.blocks.push([clean(left), clean(right)]);
             self.head = (self.head + 1) % WINDOW;
             self.fresh = true;
         }
@@ -140,6 +148,7 @@ impl Analyzer {
         self.since_beat = if f.beat { 0.0 } else { self.since_beat + dt };
         self.quiet = if self.power < QUIET { self.quiet + dt } else { 0.0 };
         f.silent = self.quiet >= SILENT_AFTER;
+        f.blocks = self.blocks.shown();
         &self.frame
     }
 

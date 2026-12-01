@@ -43,6 +43,7 @@ pub struct AudioFrame {
     pub loud: [[f32; BANDS]; 2],
     pub loudness: f32,
     pub extra: [Extra; 3],
+    pub blocks: [[f32; BANDS]; 2],
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -75,6 +76,7 @@ impl Default for AudioFrame {
             loud: [zero; 2],
             loudness: 0.0,
             extra: [Extra::default(); 3],
+            blocks: [zero; 2],
         }
     }
 }

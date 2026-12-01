@@ -185,6 +185,7 @@
 | `Level=level` | [sound](../examples/sound) |
 | `Lighting.normal` | [lights](../examples/lights) |
 | `Lighting.roughness` | [lights](../examples/lights) |
+| `ListenAnalysis=blocks` | [group-envelope](../examples/group-envelope) |
 | `Loop=once` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Loop=pingpong` | [first-scene](../examples/first-scene) |
 | `Loop=repeat` | [groups-and-masks](../examples/groups-and-masks) |
@@ -284,6 +285,7 @@
 | `Scene.scripts` | [clock](../examples/clock) |
 | `Scene.timelines` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Scene.transition` | [own-transition](../examples/own-transition) |
+| `SceneListen.analysis` | [group-envelope](../examples/group-envelope) |
 | `SceneListen.channel` | [group-envelope](../examples/group-envelope) |
 | `Script.events` | [follow-pointer](../examples/follow-pointer) |
 | `Script.params` | [spin-by-value](../examples/spin-by-value) |

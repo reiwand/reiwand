@@ -4,6 +4,9 @@ import QtQuick
 QtObject {
     readonly property var words: ({
             "absolute": App.tr("Absolute"),
+            "analysis": App.tr("Analysis"),
+            "bands": App.tr("Overlapping windows"),
+            "blocks": App.tr("Separate blocks"),
             "capped": App.tr("Capped"),
             "db": App.tr("Decibels"),
             "drift": App.tr("Drift"),

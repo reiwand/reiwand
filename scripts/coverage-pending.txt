@@ -204,6 +204,7 @@ Lighting.env
 Lighting.reflection
 Lighting.roughness_map
 Lighting.strength
+ListenAnalysis=bands
 MaskChannel=b
 MaskChannel=g
 MaskChannel=luminance
