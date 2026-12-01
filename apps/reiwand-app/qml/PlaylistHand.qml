@@ -76,6 +76,8 @@ Selection {
         visible: bar.count > 0
         icon.name: "x"
         text: App.tr("Remove")
+        property bool ownsEnter: true
+
         Keys.onSpacePressed: event => event.accepted = true
         Keys.onReturnPressed: bar.keyed()
         Keys.onEnterPressed: bar.keyed()
@@ -102,6 +104,8 @@ Selection {
         visible: bar.count === 0
         flat: true
         text: App.tr("Remove all")
+        property bool ownsEnter: true
+
         Keys.onSpacePressed: event => event.accepted = true
         Keys.onReturnPressed: clicked()
         Keys.onEnterPressed: clicked()
