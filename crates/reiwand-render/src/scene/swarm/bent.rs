@@ -35,7 +35,7 @@ impl Painter<'_, '_, '_> {
         flock: usize,
         (slot, tinted): (u32, u32),
         (tints, light): ([bool; 2], bool),
-        cast: [Src; 4],
+        (cast, brightness): ([Src; 4], f32),
     ) {
         let Some(scale) = self.frame.quality.bend() else { return };
         if self.state_format != TextureFormat::Rgba16Float {
@@ -63,7 +63,8 @@ impl Painter<'_, '_, '_> {
             self.ops.push(Op::Particles { target: glow, system, slot: tinted, mode, timed: 0, pass, cast });
         }
         let full = [0.0, 0.0, 1.0, 1.0];
-        let mut item = Item { quad: full, uv: full, color: [1.0; 4], ..Item::default() };
+        let shine = if glow.is_some() { brightness } else { 1.0 };
+        let mut item = Item { quad: full, uv: full, color: [shine, shine, shine, 1.0], ..Item::default() };
         (item.m0, item.m1) = ndc(target.rect, target.rect.affine());
         item.lit_env = [0.0, 0.0, 1.0 / w as f32, 1.0 / h as f32];
         let slot = self.pool.push(&item);

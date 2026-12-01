@@ -150,3 +150,32 @@ fn ropes_that_refract_as_light_never_darken_what_is_behind_them() {
     );
     assert!((40..80).all(|x| at(&light, x, 10) == at(&plain, x, 10)), "nothing is painted off the rope");
 }
+
+fn bend_of_light(r: &Renderer, brightness: f32) -> Option<Vec<u8>> {
+    let render = json!({ "rope": { "width": 12, "subdivide": 2 }, "brightness": brightness,
+        "refract": { "normal": "bump", "units": "size", "amount": 0.3, "color": "light" } });
+    let back = json!({ "blend_space": "canvas", "id": "back", "type": "image", "image": "stripes", "size": [160, 80],
+        "transform": { "position": [80, 40] } });
+    let flat = RgbaImage::from_pixel(160, 80, Rgba([60, 60, 60, 255]));
+    let bump = RgbaImage::from_pixel(8, 8, Rgba([128, 128, 255, 255]));
+    let layers = json!([back, { "blend_space": "canvas", "id": "p", "type": "particles", "system": "s" }]);
+    let assets =
+        json!({ "stripes": { "path": "stripes.png" }, "bump": { "path": "bump.png", "linear": true } });
+    let images = vec![("stripes", Pixels::new(flat)), ("bump", Pixels::new(bump))];
+    let mut run = Run::with(r, (json!({ "s": rope(render) }), layers, assets), images, false)?;
+    run.view.set_particle_trails(r, reiwand_scene::Tier::T3);
+    Some((0..60).map(|_| run.frame(r, 1.0 / 30.0)).last().unwrap())
+}
+
+#[test]
+fn light_that_refracts_takes_the_brightness_of_the_system_beyond_one() {
+    let Some(r) = renderer() else { return };
+    let Some(first) = bend_of_light(r, 1.0) else { return };
+    let shown = |brightness: f32| at(&bend_of_light(r, brightness).unwrap(), 60, 40)[0];
+    let (one, two, four) = (at(&first, 60, 40)[0], shown(2.0), shown(4.0));
+    assert!(one > 60, "the light adds to what is behind: {one}");
+    assert!(
+        two > one + 15 && four > two + 15,
+        "a white sprite shines more with more brightness: {one} {two} {four}"
+    );
+}

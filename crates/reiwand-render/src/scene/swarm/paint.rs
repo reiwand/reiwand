@@ -68,7 +68,7 @@ impl Painter<'_, '_, '_> {
             let mut look = kit.look;
             let pixeled = kit.pixeled && kit.stage.is_some();
             if tinted {
-                let tint = if pixeled { even } else { tint };
+                let tint = if pixeled || kit.light { even } else { tint };
                 look.colors.iter_mut().for_each(|c| (0..4).for_each(|j| c[j] *= tint[j]));
             }
             if pixeled {
@@ -112,7 +112,7 @@ impl Painter<'_, '_, '_> {
         let (to, system, pass) = (target.src, flock, Pass::Plain);
         self.ops.push(Op::Particles { target: to, system, slot, mode, timed, pass, cast });
         for light in [false, true].into_iter().filter(|l| bent[usize::from(*l)]) {
-            self.bend(target, flock, (slot, tinted), (tints, light), cast);
+            self.bend(target, flock, (slot, tinted), (tints, light), (cast, d.brightness));
         }
     }
 }
