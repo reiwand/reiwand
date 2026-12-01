@@ -5,6 +5,9 @@ QtObject {
     id: check
 
     required property var page
+    property PlaylistSourceRowsCheck shapes: PlaylistSourceRowsCheck {
+        page: check.page
+    }
 
     function must(ok, text) {
         if (!ok)
@@ -65,5 +68,6 @@ QtObject {
         must(rows.length === 3 && idle.length === 1, "a source with nothing to show does not say so: " + rows.length + " " + idle.length);
         must(menu.join() === "true,false", "the Add menu is not attached to its button or offers a second hand source: " + menu.join());
         must(picked === "kind:scene tag:sea", "the chips of a library source do not make its search: " + picked);
+        shapes.exercise();
     }
 }
