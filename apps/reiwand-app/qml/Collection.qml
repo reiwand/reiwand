@@ -20,6 +20,7 @@ FocusScope {
     property bool choosable
     property var chosen: []
     property var movingOf: null
+    property var pendingOf: null
     readonly property string currentName: view.currentItem?.name ?? ""
     readonly property string currentCaption: view.currentItem?.caption ?? ""
     property Item view

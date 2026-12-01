@@ -83,7 +83,14 @@ Item {
         if (!pkg || battery || !pkg.animated || thumbs.live(pkg) || pkg.photosensitive === true || veiled(pkg) || asked[wanted])
             return;
         asked[wanted] = true;
-        App.query("RequestAnimatedPreviews", [[wanted]], "Repos1", found => catalog && (catalog.moving = Object.assign({}, catalog.moving, found[0])));
+        const done = found => catalog && (catalog.moving = Object.assign({}, catalog.moving, {
+                    [wanted]: ""
+                }, found));
+        App.query("RequestAnimatedPreviews", [[wanted]], "Repos1", found => done(found[0]), () => done({}));
+    }
+
+    function pending(pkg) {
+        return !!pkg && !battery && !!pkg.animated && moving[spec(pkg)] === undefined && !thumbs.live(pkg) && pkg.photosensitive !== true && !veiled(pkg);
     }
 
     function motion(pkg) {
@@ -99,11 +106,9 @@ Item {
     }
 
     function trouble(repo) {
-        if (repo.broken)
-            return "unreadable";
-        if (repo.last_error_name === "io.github.reiwand.Error.Offline")
+        if (!repo.broken && repo.last_error_name === "io.github.reiwand.Error.Offline")
             return "offline";
-        return repo.last_error ? "unreadable" : "";
+        return repo.broken || repo.last_error ? "unreadable" : "";
     }
 
     function veiled(pkg) {

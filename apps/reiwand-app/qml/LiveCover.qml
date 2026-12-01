@@ -11,6 +11,7 @@ Item {
     property string output
     property var stream: null
     property real corner: 0
+    property bool busy: false
     readonly property bool asked: wanted && !(QQC2.Overlay.overlay?.visibleChildren.some(c => String(c).startsWith("QQuickPopupItem")) ?? false)
 
     function start() {
@@ -20,6 +21,7 @@ Item {
         const name = "preview:card-" + Date.now();
         const edge = Math.max(64, Math.ceil(width * Screen.devicePixelRatio));
         output = name;
+        busy = true;
         App.query("RequestStream", [name, edge, Math.round(edge * 9 / 16)], "Daemon1", reply => live && live.output === name && live.apply(reply), () => live && live.output === name && live.stop());
     }
 
@@ -30,6 +32,7 @@ Item {
     }
 
     function show(found) {
+        busy = false;
         try {
             stream = Qt.createQmlObject("import QtQuick; import org.kde.pipewire as PipeWire; PipeWire.PipeWireSourceItem { anchors.fill: parent }", live);
             if (found[1] > 0 && stream.objectSerial !== undefined)
@@ -42,6 +45,7 @@ Item {
     }
 
     function stop() {
+        busy = false;
         rest.stop();
         stream?.destroy();
         stream = null;

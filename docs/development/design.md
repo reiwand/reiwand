@@ -442,6 +442,13 @@ never in view; a button plus `.file-name`), `.fact`, `.pairs` and `.copy` (a dat
 whole with one click, and a "Copy" button). The only script the server serves is
 `assets/copy.js`; the page works without it.
 
+### Loading a preview
+
+While a preview is being made or fetched (a cover under the pointer, a card of the preview window), the
+card shows a spinning `Waiting` (`BusyIndicator`, a quarter of the card, centred) and no text. It goes away as soon as the
+preview is ready or has failed; a card that failed shows its icon or its picture, never a spinner that does not end.
+(Owner, 04-12.)
+
 ## Do
 
 - Take every tone from the wallpaper in use, through `Look`, `Tones` or the CSS variables.

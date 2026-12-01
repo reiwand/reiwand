@@ -36,6 +36,7 @@ Item {
     readonly property real room: label.height + Look.noteTop + caption.height
     property string liveUid
     property bool live
+    property bool pending
 
     implicitWidth: grown ? Look.coverFocus : Look.cover
     implicitHeight: square.height + (grown ? under.height + Look.e4 : label.height + Look.e3 + (note ? caption.height + Look.noteTop : 0))
@@ -91,19 +92,13 @@ Item {
             icon: cover.icon
         }
 
-        Moving {
+        CoverMotion {
             anchors.fill: parent
-            visible: cover.moving.toString() !== "" && status === AnimatedImage.Ready
-            source: cover.moving
-            playing: visible && cover.Window.visibility !== Window.Hidden
-            opacity: cover.off ? Look.coverDimmed : 1
-        }
-
-        LiveCover {
-            anchors.fill: parent
-            uid: cover.liveUid
+            moving: cover.moving
+            liveUid: cover.liveUid
             wanted: cover.live && cover.hovered && cover.visible && cover.Window.active
-            corner: Look.radius
+            waiting: cover.hovered && cover.pending
+            dimmed: cover.off
         }
 
         Rectangle {

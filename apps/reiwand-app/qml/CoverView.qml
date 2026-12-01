@@ -17,6 +17,7 @@ Cover {
     picture: from.role(model, from.pictureRole) ?? ""
     pictures: from.role(model, from.picturesRole) ?? []
     moving: wants && from.movingOf ? from.movingOf(index) : ""
+    pending: wants && from.pendingOf ? from.pendingOf(index) : false
     liveUid: plays && !hidden && !broken ? String(from.role(model, "uid") ?? "") : ""
     live: !from.view.moving && from.turning !== true
     name: String(from.role(model, "provider") ?? "") !== "" ? Names.of(model) : from.role(model, from.nameRole) ?? ""

@@ -124,10 +124,16 @@ Item {
     }
 
     LiveCover {
+        id: stream
+
         anchors.fill: parent
         uid: card.playUid
         wanted: card.middle && !card.calm && card.playUid !== "" && card.shown && card.Window.active
         corner: PreviewLook.cardRadius
+    }
+
+    Waiting {
+        visible: !card.gone && card.reach < 3 && (picture.status !== Image.Ready && !card.item.missing && !card.item.error || stream.busy)
     }
 
     Kirigami.Icon {

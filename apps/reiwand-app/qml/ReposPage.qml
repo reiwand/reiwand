@@ -117,6 +117,7 @@ Kirigami.Page {
             label: App.tr("Explore")
             model: catalog.covers
             movingOf: index => catalog.motion(catalog.chosen[index])
+            pendingOf: index => catalog.pending(catalog.chosen[index])
             onWanted: index => catalog.animate(catalog.chosen[index])
             currentIndex: page.at
             onCurrentIndexChanged: page.at = currentIndex
@@ -159,6 +160,7 @@ Kirigami.Page {
             label: App.tr("All the wallpapers")
             model: catalog.covers
             movingOf: index => catalog.motion(catalog.chosen[index])
+            pendingOf: index => catalog.pending(catalog.chosen[index])
             onWanted: index => catalog.animate(catalog.chosen[index])
             currentIndex: page.at
             onCurrentIndexChanged: page.at = currentIndex
