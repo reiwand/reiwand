@@ -23153,22 +23153,6 @@ msgid "Choose at least one chip."
 msgstr "Elige al menos una ficha."
 
 #: apps/reiwand-app/qml/PlaylistSources.qml
-msgid "%1 % of the changes"
-msgstr "%1 % de los cambios"
-
-#: apps/reiwand-app/qml/PlaylistSources.qml
-msgid "Less weight"
-msgstr "Menos peso"
-
-#: apps/reiwand-app/qml/PlaylistSources.qml
-msgid "Weight %1"
-msgstr "Peso %1"
-
-#: apps/reiwand-app/qml/PlaylistSources.qml
-msgid "More weight"
-msgstr "Más peso"
-
-#: apps/reiwand-app/qml/PlaylistSources.qml
 msgid "From your library"
 msgstr "De tu biblioteca"
 
@@ -23304,3 +23288,11 @@ msgstr "se puede deshacer"
 msgctxt "covers"
 msgid "chosen"
 msgstr "elegido"
+
+#: apps/reiwand-app/qml/PlaylistSourceRow.qml
+msgid "Weight %1 · %2 %"
+msgstr "Peso %1 · %2 %"
+
+#: apps/reiwand-app/qml/PlaylistSourceRow.qml
+msgid "More about %1"
+msgstr "Más sobre %1"

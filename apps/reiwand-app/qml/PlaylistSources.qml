@@ -13,6 +13,7 @@ ColumnLayout {
     readonly property alias menu: menu
     readonly property alias library: library
     readonly property alias dropper: dropper
+    readonly property alias actions: actions
     readonly property int most: 8
 
     function share(source) {
@@ -32,7 +33,7 @@ ColumnLayout {
     }
 
     function detail(source) {
-        const what = source.kind === "library" ? library.chips.split(source.value).map(term => library.chips.label(term)).join(" · ") : source.kind === "folder" ? source.value : source.kind === "provider" ? App.tr("Provider, at random") : "";
+        const what = source.kind === "library" ? library.chips.split(source.value).map(term => library.chips.label(term)).join(" · ") : source.kind === "provider" ? App.tr("Provider, at random") : "";
         const count = App.tr("%1 wallpapers", source.count);
         return [what, count].filter(part => part !== "").join(" · ");
     }
@@ -99,6 +100,12 @@ ColumnLayout {
 
         sources: section
         opener: adder
+    }
+
+    PlaylistSourceActions {
+        id: actions
+
+        sources: section
     }
 
     PlaylistDropHand {

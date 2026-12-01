@@ -20,7 +20,7 @@ The card says how many wallpapers it has, how often it changes and whether it is
 | Name | The name of the list. |
 | "Changes every" | 10 min, 30 min, 1 h, Every day or "Other…". |
 | Screen | The screen it runs on. |
-| "What it shows" | Its sources, up to 8, each with its weight (− and +), its share of the changes and how many wallpapers it has; ✕ removes one and ↑ moves it up. The ✕ of "Chosen by hand" with wallpapers asks, attached to it, "Keep its wallpapers" (they come back if you add it again) or "Forget its N wallpapers". |
+| "What it shows" | Its sources, up to 8, one per row, with how many wallpapers each has and, at the right, "‹ Weight N · P % ›": the arrows change the weight and P is its share of the changes. A folder shows its name; hold the pointer over it to see where it is. "More" has "Edit…", "Move up", "Move down" and "Remove". Removing "Chosen by hand" with wallpapers asks, attached to "More", "Keep its wallpapers" (they come back if you add it again) or "Forget its N wallpapers". |
 | "Add" | Opens, attached to the button: "Provider…" (the photos of a provider, at random), "From my library…" (filters as chips, without writing anything), "Folder…" (and what arrives in it later) and "Chosen by hand". |
 | The wallpapers chosen by hand | Each with Remove (it removes only that wallpaper) and the handle for ordering, with "Add wallpapers…" and "Add a folder…". Above them, at the right end, "Remove all" in coral words. |
 

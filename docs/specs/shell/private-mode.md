@@ -95,17 +95,21 @@ Undo in the notice, which creates it again with its wallpapers and its rules.
 
 "New playlist…" asks only for the name (a list made from a library search takes that search); the
 sources are chosen on the list's page. "What it shows", after Screen, lists the sources of the list
-(`Playlist.sources`), up to 8, each as a card: an icon by kind, its name (the provider id, "From your
-library", the folder name or "Chosen by hand"), a line with its chips or path, its number of
-wallpapers and, with several sources, "N % of the changes" (its weight over the weights of the sources
-that have wallpapers), "Weight N" with − and + (1 to 10), "Edit" for a library source, ↑ and ✕. A
-source with nothing to show has an amber edge and says "Nothing to show: its turns go to the other
-sources until it has wallpapers." "Add" (off at 8) opens a menu attached to the button: "Provider…"
+(`Playlist.sources`), up to 8, each as a row of the list's column (no border, `Look.radius`, High
+night on hover): an icon by kind, its name (the provider id, "From your library", the folder name or
+"Chosen by hand") and a line with its chips and its number of wallpapers. A folder shows only its
+name; the path is in the tooltip and in the accessible description. At the right, in one column for
+every source, "‹ Weight N · P % ›" (P is its weight over the weights of the sources that have
+wallpapers), never cut, whose carets change the weight from 1 to 10, then "More ▾". "More" opens a
+menu attached to it with only what applies: "Edit…" (a library source), "Move up", "Move down" and
+"Remove" (with more than one source). A source with nothing to show says, under its line, with the
+amber warning icon and Mist text, "Nothing to show: its turns go to the other sources until it has
+wallpapers." "Add" (off at 8) opens a menu attached to the button: "Provider…"
 (then the providers set up), "From my library…" (a panel with the shared FilterChips, Type, Tags and
 Only, and how many match; it adds or saves the search), "Folder…" (a folder chooser) and "Chosen by
 hand" (off when the list has one). Each change goes through `AddSource`, `SetSource`,
-`RemoveSource` and `MoveSource`. The ✕ of a "Chosen by hand" source with wallpapers opens a menu
-attached to it, "Remove “Chosen by hand”": "Keep its wallpapers" (`RemoveSource`; they come back
+`RemoveSource` and `MoveSource`. "Remove" on a "Chosen by hand" source with wallpapers opens a menu
+attached to "More", "Remove “Chosen by hand”": "Keep its wallpapers" (`RemoveSource`; they come back
 with the source) or "Forget its N wallpapers" (`ForgetSource`), whose notice offers "Undo"
 (`AddSource` with the same weight, `AddItems` with the uids it returned, `MoveSource` back to its
 place). "Wallpapers" (named "Chosen by hand" with several sources) shows
