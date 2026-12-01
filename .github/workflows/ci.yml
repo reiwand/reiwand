@@ -395,7 +395,7 @@ jobs:
           else
             echo "::warning::ANDROID_KEYSTORE is not set, so this APK is signed with a temporary debug key"
           fi
-          android/gradlew -p android --refresh-dependencies assembleRelease -x :app:cargo -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME"
+          scripts/gradle-retry.sh android/gradlew -p android --refresh-dependencies assembleRelease -x :app:cargo -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME"
 
       - name: Native libraries, 16 KB page alignment, no build paths and the release signer
         env:
@@ -449,15 +449,10 @@ jobs:
           docker commit prepare fedora-rpm >/dev/null
           docker rm prepare >/dev/null
 
-      - name: Wait for the AppImage
+      - name: Wait for the AppImage and download it
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/wait-artifact.sh reiwand-x86_64-appimage Package
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: reiwand-x86_64-appimage
-          path: dist
+        run: scripts/wait-artifact.sh reiwand-x86_64-appimage Package dist
 
       - name: Build and install the RPM without its desktop dependencies
         run: |

@@ -802,7 +802,7 @@ jobs:
           VERSION_NAME: ${{ needs.version.outputs.semver }}
         run: |
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
-          android/gradlew -p android --refresh-dependencies lintRelease testDebugUnitTest compileDebugAndroidTestKotlin -x :app:cargo -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME"
+          scripts/gradle-retry.sh android/gradlew -p android --refresh-dependencies lintRelease testDebugUnitTest compileDebugAndroidTestKotlin -x :app:cargo -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME"
 
   android-emulator:
     name: Android emulator tests
@@ -834,17 +834,12 @@ jobs:
         run: |
           printf 'ANDROID_NDK_HOME=%s\nANDROID_NDK_ROOT=%s\n' "$ANDROID_NDK_LATEST_HOME" "$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
-          android/gradlew -p android --refresh-dependencies compileDebugKotlin compileDebugAndroidTestKotlin -Pabis=x86_64 -x :app:cargo
+          scripts/gradle-retry.sh android/gradlew -p android --refresh-dependencies compileDebugKotlin compileDebugAndroidTestKotlin -Pabis=x86_64 -x :app:cargo
 
-      - name: Wait for the native library
+      - name: Wait for the native library and download it
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/wait-artifact.sh jni-x86_64 'Android native library (x86_64)'
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: jni-x86_64
-          path: android/app/build/rustJniLibs/x86_64
+        run: scripts/wait-artifact.sh jni-x86_64 'Android native library (x86_64)' android/app/build/rustJniLibs/x86_64
 
       - name: App and test APKs for x86_64
         run: android/gradlew -p android assembleDebug assembleDebugAndroidTest -Pabis=x86_64 -x :app:cargo
@@ -996,15 +991,10 @@ jobs:
       - name: Plasma image
         run: scripts/plasma-image.sh plasma-session
 
-      - name: Wait for the AppImage
+      - name: Wait for the AppImage and download it
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/wait-artifact.sh reiwand-x86_64-appimage Package
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: reiwand-x86_64-appimage
-          path: dist
+        run: scripts/wait-artifact.sh reiwand-x86_64-appimage Package dist
 
       - name: Every page of the app loads, with the Qt of the AppImage
         run: |
@@ -1038,15 +1028,10 @@ jobs:
       - name: Plasma image
         run: scripts/plasma-image.sh plasma-session
 
-      - name: Wait for the AppImage
+      - name: Wait for the AppImage and download it
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/wait-artifact.sh reiwand-x86_64-appimage Package
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: reiwand-x86_64-appimage
-          path: dist
+        run: scripts/wait-artifact.sh reiwand-x86_64-appimage Package dist
 
       - name: Run Plasma session test
         run: |
