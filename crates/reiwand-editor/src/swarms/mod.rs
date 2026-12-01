@@ -139,8 +139,8 @@ pub(crate) fn edit(dir: &Path, doc: &Value, e: &ParticleEdit) -> Result<Vec<Op>>
                 ops
             })?
         }
-        ParticleEdit::Perspective { system: s, focal, near, off } => {
-            looks::perspective(doc, &system(doc, s)?, *focal, *near, *off)
+        ParticleEdit::Perspective { system: s, focal, near, drag, off } => {
+            looks::perspective(doc, &system(doc, s)?, [*focal, *near], drag.as_deref(), *off)
         }
         ParticleEdit::Layer { system: s, emitter, id, threshold, color, inherit, jitter, refresh } => {
             let mut source = json!({ "id": id, "color": color, "inherit": inherit });

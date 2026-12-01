@@ -35,7 +35,9 @@ fn simulate(@builtin(global_invocation_id) gid: vec3<u32>) {
     }
     let keep = exp(-g.drag * dt) * g.slow;
     p.vel = (p.vel + g.acc * dt) * keep;
-    if sim.depth[2].w > 0.5 {
+    if sim.depth[2].w > 0.5 && sim.exact.z == 1u {
+        p.depth.y = (p.depth.y + g.lift * dt) * keep;
+    } else if sim.depth[2].w > 0.5 {
         p.depth.y += g.lift * dt * keep;
     }
     for (var k = 0u; k < forces; k++) {

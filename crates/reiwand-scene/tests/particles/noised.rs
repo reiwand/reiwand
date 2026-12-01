@@ -66,7 +66,7 @@ fn the_noise_field_moves_each_particle_at_a_strength_of_its_own_and_gathers_them
 #[test]
 fn the_noise_field_moves_depth_only_with_perspective() {
     let mut deep = noisy(field([60.0, 60.0], 0.0));
-    deep["perspective"] = json!({ "focal": 800, "near": 1 });
+    deep["perspective"] = json!({ "focal": 800, "near": 1, "drag": "plane" });
     deep["init"]["depth"] = json!([0, 0]);
     let lifted = run(&scene(deep.clone(), true), 30, Quality::Q3).particles;
     assert!(lifted.iter().any(|p| p.depth[1].abs() > 1.0), "{lifted:?}");

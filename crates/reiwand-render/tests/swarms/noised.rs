@@ -75,7 +75,7 @@ fn the_noise_field_agrees_on_both_paths_in_the_plane_and_in_depth() {
     agree("noise field", &flat, 0.05);
     let Some(up) = both(r, &json!({ "s": sensed(json!({}), "up") }), &layers(), 20) else { return };
     agree("noise field read upwards", &up, 0.05);
-    let mut deep = noisy(json!({ "perspective": { "focal": 600, "near": 1 } }));
+    let mut deep = noisy(json!({ "perspective": { "focal": 600, "near": 1, "drag": "plane" } }));
     deep["init"]["depth"] = json!([0, 200]);
     deep["forces"][0]["noise_field"]["mask"] = json!([1, 1, 1]);
     let Some(found) = both(r, &json!({ "s": deep }), &layers(), 20) else { return };

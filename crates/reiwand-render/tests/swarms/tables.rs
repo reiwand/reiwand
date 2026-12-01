@@ -93,7 +93,8 @@ fn rows_in_depth_fall_with_the_forces_before_the_perspective_on_both_paths() {
     let mut s = table(vec![0.0, 0.0], vec![[0.0, 0.0]; 2], vec![[0.0, 0.0]; 2], "stop", 0.0);
     let births = &mut s["emitters"][0]["births"];
     (births["depth"], births["depth_speed"]) = (json!([-50, 100]), json!([0, 20]));
-    (s["perspective"], s["forces"]) = (json!({ "focal": 100, "near": 5 }), json!([{ "gravity": [0, 100] }]));
+    (s["perspective"], s["forces"]) =
+        (json!({ "focal": 100, "near": 5, "drag": "plane" }), json!([{ "gravity": [0, 100] }]));
     let Some(found) = both(r, &json!({ "s": s }), &layers(), 30) else { return };
     agree("rows in depth", &found, 0.05);
     for all in &found {

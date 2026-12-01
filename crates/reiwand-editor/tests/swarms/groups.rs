@@ -83,7 +83,7 @@ fn groups_in_depth_need_perspective_and_turning_it_off_lays_them_flat() {
     let kept = p.doc.clone();
     assert!(edit(&mut p, "births", json!({ "emitter": 0, "rows": [deep.clone()] })).is_err());
     assert_eq!(p.doc, kept);
-    edit(&mut p, "perspective", json!({ "focal": 500, "near": 5 })).unwrap();
+    edit(&mut p, "perspective", json!({ "focal": 500, "near": 5, "drag": "plane" })).unwrap();
     edit(&mut p, "births", json!({ "emitter": 0, "rows": [deep, group(1.0, 1, 4.0)] })).unwrap();
     let b = &system(&p)["emitters"][0]["births"];
     assert_eq!(

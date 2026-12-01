@@ -31,7 +31,9 @@ positions as its own `trail` asks for, or none.
   along it, at the place where they went in. It works on world and local systems alike, in pixels
   of the canvas, and reads the image once when the scene loads.
 - **Perspective.** With `perspective`, each particle keeps a depth `z` picked from `init.depth`
-  that changes by `init.depth_speed` pixels a second, while forces stay flat. A particle is drawn at
+  that changes by `init.depth_speed` pixels a second, while forces stay flat. `perspective.drag` is
+  always written: `plane` (the `drag` forces slow only the motion in the plane, as every scene did
+  before) or `all` (they also slow the speed in depth, by the same factor each step). A particle is drawn at
   `c + (p - c) · f / (f + z)` and `f / (f + z)` times its size, where `c` is the center of the canvas
   and `f` the `focal` length, so positive depths go away and negative ones come closer; a particle
   whose distance from the eye `f + z` is not above `near` (`z <= near - f`) is not drawn, nor is a child born where it is drawn, so a larger `near` clears what flies past the eye. Trails follow the drawn positions, and `render.stretch` with `depth: motion` follows the on-screen velocity including the depth speed. Under the

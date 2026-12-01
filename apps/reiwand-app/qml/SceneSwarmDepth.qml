@@ -15,7 +15,6 @@ SceneGrid {
     }
     readonly property var rows: [["depth", App.tr("Depth"), -2000, 4000, 1], ["depth_speed", App.tr("Depth speed"), -500, 500, 1]]
 
-
     QQC2.CheckBox {
         Layout.columnSpan: 2
         text: App.tr("Perspective")
@@ -69,6 +68,17 @@ SceneGrid {
         onMoved: deep.tools.edit("perspective", {
             "near": Math.round(value)
         }, true)
+    }
+
+    QQC2.CheckBox {
+        objectName: "depth_drag"
+        Layout.columnSpan: 2
+        visible: !!deep.focal
+        text: App.tr("Drag also slows depth speed")
+        checked: deep.focal?.drag === "all"
+        onToggled: deep.tools.edit("perspective", {
+            "drag": checked ? "all" : "plane"
+        })
     }
 
     Repeater {

@@ -118,7 +118,7 @@ fn particles_in_a_3d_group_say_whether_they_hide_one_by_one() {
     let at = format!("/scene/particles/{system}");
     act(
         &mut p,
-        json!({ "set": { "pointer": format!("{at}/perspective"), "value": { "focal": 100, "near": 1 } } }),
+        json!({ "set": { "pointer": format!("{at}/perspective"), "value": { "focal": 100, "near": 1, "drag": "plane" } } }),
     )
     .unwrap();
     assert_eq!(way(&p)["way"], "one_by_one", "{}", way(&p));

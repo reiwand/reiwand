@@ -91,6 +91,7 @@ impl Sim {
         self.depth[1] = span(&i.depth_speed);
         if let Some(p) = s.perspective {
             self.depth[2] = [p.focal.max(1.0), self.clock[2] / 2.0, self.clock[3] / 2.0, p.near.max(1.0)];
+            self.exact[2] = u32::from(p.drag == super::DepthDrag::All);
         }
         let n = i.remap.len().min(super::MAX_REMAPS);
         self.remap[0] = n as u32;

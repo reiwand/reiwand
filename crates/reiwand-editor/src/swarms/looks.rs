@@ -41,8 +41,8 @@ pub(super) fn remap(
 pub(super) fn perspective(
     doc: &Value,
     sys: &str,
-    focal: Option<f64>,
-    near: Option<f64>,
+    [focal, near]: [Option<f64>; 2],
+    drag: Option<&str>,
     off: bool,
 ) -> Vec<Op> {
     let at = |k: &str| format!("{sys}/{k}");
@@ -65,6 +65,7 @@ pub(super) fn perspective(
         now.cloned().unwrap_or_else(|| reiwand_scene::prefill::offer("perspective", "", json!({})));
     focal.iter().for_each(|f| next["focal"] = json!(f));
     near.iter().for_each(|n| next["near"] = json!(n));
+    drag.iter().for_each(|d| next["drag"] = json!(d));
     if now == Some(&next) { Vec::new() } else { set(doc, &at("perspective"), next) }
 }
 

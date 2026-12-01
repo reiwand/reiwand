@@ -23,9 +23,9 @@ fn children_of_parents_in_depth_agree_on_both_paths() {
     let parent = system(
         json!({ "box": { "from": [40, 20], "to": [120, 60] } }),
         init,
-        json!({ "capacity": 64, "perspective": { "focal": 200, "near": 1 }, "children": children }),
+        json!({ "capacity": 64, "perspective": { "focal": 200, "near": 1, "drag": "plane" }, "children": children }),
     );
-    let deep = json!({ "perspective": { "focal": 200, "near": 1 } });
+    let deep = json!({ "perspective": { "focal": 200, "near": 1, "drag": "plane" } });
     let mut near = kid(deep.clone());
     near["init"]["depth"] = json!([5, 10]);
     let systems = json!({ "s": parent, "flat": kid(json!({})), "deep": kid(deep), "near": near });
@@ -80,4 +80,16 @@ fn a_follow_child_advanced_at_birth_agrees_on_both_paths() {
     agree("children advanced at birth", &found, 0.05);
     let [cpu, _] = &found;
     assert!(cpu.iter().any(|p| p.age > 1.0), "the advanced children are born already old");
+}
+
+#[test]
+fn drag_of_the_depth_speed_agrees_on_both_paths() {
+    let Some(r) = renderer() else { return };
+    let init = json!({ "life": [3, 3], "speed": [10, 30], "angle": [0, 360], "depth": [0, 100], "depth_speed": [200, 300] });
+    let more = json!({ "capacity": 64, "perspective": { "focal": 200, "near": 1, "drag": "all" }, "forces": [{ "drag": 2 }] });
+    let systems = json!({ "s": system(json!({ "box": { "from": [40, 20], "to": [120, 60] } }), init, more) });
+    let Some(found) = both(r, &systems, &layers(), 24) else { return };
+    agree("drag in depth", &found, 0.05);
+    let [cpu, _] = &found;
+    assert!(cpu.iter().all(|p| p.depth[1] < 300.0 * (-1.5 * p.age).exp()), "the speed in depth slowed down");
 }

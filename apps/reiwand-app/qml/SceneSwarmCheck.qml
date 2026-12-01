@@ -140,6 +140,9 @@ QtObject {
         Qt.createComponent("SceneBirthRowsCheck.qml").createObject(page, {
             "page": page
         }).exercise();
+        Qt.createComponent("SceneSwarmDepthCheck.qml").createObject(page, {
+            "page": page
+        }).exercise();
         Qt.createComponent("SceneKeptCheck.qml").createObject(page, {
             "page": page
         }).exercise();

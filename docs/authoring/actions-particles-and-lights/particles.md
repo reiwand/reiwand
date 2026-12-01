@@ -557,19 +557,21 @@ reiwand-ctl scene act my-scene particles '{"orient":{"system":"sparks","orient":
 
 #### variant `perspective`
 
-Gives the system depth, with a focal length and a near plane in pixels, to use `depth` and `depth_speed` in `start`. What is not given stays as it was, or takes the suggested value if the system had no perspective.
+Gives the system depth, with a focal length and a near plane in pixels and what `drag` slows, to use `depth` and `depth_speed` in `start`. What is not given stays as it was, or takes the suggested value if the system had no perspective.
 
 | Argument | Type | What it means |
 |---|---|---|
 | `system` | text | (required) Id of the system. |
 | `focal` | number | Focal length in pixels, from 1 to 100000. With no value, it uses 800 if there was none. |
 | `near` | number | Near plane: distance to the eye in pixels, from 1 to 100000, below which no particle is drawn. With no value, it uses 1 if there was none. |
+| `drag` | text | `plane`: the `drag` forces slow only the motion in the plane; `all`: they also slow the speed in depth. With no value, it uses `plane` if there was none. |
 | `off` | yes/no | If `true`, removes the perspective and the `depth` and `depth_speed` ranges. Default `false`. |
 
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"particles","id":"sparks"}'
 reiwand-ctl scene act my-scene particles '{"perspective":{"system":"sparks","focal":600}}'
 reiwand-ctl scene act my-scene particles '{"perspective":{"system":"sparks","near":50}}'
+reiwand-ctl scene act my-scene particles '{"perspective":{"system":"sparks","drag":"all"}}'
 reiwand-ctl scene act my-scene particles '{"perspective":{"system":"sparks","off":true}}'
 ```
 

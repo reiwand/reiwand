@@ -69,6 +69,8 @@ pub enum ParticleEdit {
         #[serde(default)]
         near: Option<f64>,
         #[serde(default)]
+        drag: Option<String>,
+        #[serde(default)]
         off: bool,
     },
     Layer {

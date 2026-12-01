@@ -14063,6 +14063,10 @@ msgstr "Distancia focal"
 msgid "Near plane"
 msgstr "Plano cercano"
 
+#: apps/reiwand-app/qml/SceneSwarmDepth.qml
+msgid "Drag also slows depth speed"
+msgstr "El rozamiento también frena la velocidad en profundidad"
+
 #: apps/reiwand-app/qml/SceneSwarmDrops.qml
 msgid "Nearest drop: %1 px"
 msgstr "Gota más cercana: %1 px"

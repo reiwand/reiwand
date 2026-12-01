@@ -72,4 +72,12 @@ pub struct Perspective {
     pub focal: f32,
     #[schemars(extend("x-unit" = "px", "x-range" = [1, 100000]))]
     pub near: f32,
+    pub drag: DepthDrag,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum DepthDrag {
+    Plane,
+    All,
 }

@@ -1573,7 +1573,8 @@
       ],
       "perspective": {
         "focal": 800,
-        "near": 1
+        "near": 1,
+        "drag": "plane"
       },
       "points": [
         {

@@ -25,7 +25,7 @@ fn wrong(systems: Json, path: &str) -> bool {
     issues.iter().any(|i| matches!(i, Issue::Type(p) | Issue::Range { path: p, .. } if p.ends_with(path)))
 }
 
-const DEPTH: &str = r#"{ "perspective": { "focal": 500, "near": 5 } }"#;
+const DEPTH: &str = r#"{ "perspective": { "focal": 500, "near": 5, "drag": "plane" } }"#;
 
 #[test]
 fn a_table_carries_a_depth_in_a_system_with_perspective() {

@@ -2,7 +2,7 @@ use super::seen_strokes::measure;
 use super::*;
 
 fn lit(r: &Renderer, z: f32, near: f32, gpu: bool) -> Option<usize> {
-    let star = json!({ "capacity": 4, "seed": 5, "perspective": { "focal": 100, "near": near },
+    let star = json!({ "capacity": 4, "seed": 5, "perspective": { "focal": 100, "near": near, "drag": "plane" },
         "emitters": [{ "shape": { "point": [90, 40] }, "bursts": [{ "count": 1 }] }],
         "init": { "life": [30, 30], "speed": [0, 0], "size": [6, 6], "depth": [z, z], "color": ["#ffffff", "#ffffff"] } });
     let layers =

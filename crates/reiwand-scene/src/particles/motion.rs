@@ -105,7 +105,9 @@ pub(super) fn simulate(p: &mut Particle, s: &Sim, mirror: &[Event], points: &[[f
     }
     let keep = (-drag * dt).exp() * slow;
     p.vel = [0, 1].map(|i| (p.vel[i] + acc[i] * dt) * keep);
-    if s.depth[2][3] > 0.5 {
+    if s.depth[2][3] > 0.5 && s.exact[2] == 1 {
+        p.depth[1] = (p.depth[1] + lift * dt) * keep;
+    } else if s.depth[2][3] > 0.5 {
         p.depth[1] += lift * dt * keep;
     }
     for k in 0..(s.counts[2] as usize).min(16) {
