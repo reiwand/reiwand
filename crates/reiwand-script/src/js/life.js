@@ -10,7 +10,7 @@ import { rigsOut } from "reiwand:rigs";
 
 const lifecycle = ["init", "update", "destroy", "resize", "properties", "settings", "timelineEvent", "mediaStatus", "mediaPlayback", "mediaProperties", "mediaThumbnail", "mediaTimeline"];
 const [listeners, sites] = [[], []];
-const seen = { screen: "", fps: -1, quality: -1, props: {} };
+const seen = { screen: "", fps: -1, quality: -1, calm: null, props: {} };
 let lastTime = 0;
 const last = { values: undefined, busy: undefined, wake: undefined, loud: {}, once: [] };
 const plain = (v) => (v !== null && typeof v === "object" && typeof v.toJSON === "function" ? v.toJSON() : v);
@@ -70,7 +70,7 @@ function events(f) {
 
 function lifecycleEvents(f) {
     const screen = `${f.screen[0]}x${f.screen[1]}`;
-    const settings = f.fps !== seen.fps || f.quality !== seen.quality;
+    const settings = f.fps !== seen.fps || f.quality !== seen.quality || f.calm !== seen.calm;
     if (!state.started) {
         for (const mod of records.values()) if (typeof mod.ns?.init === "function") guard(mod, mod.ns.init, Object.freeze({ params: mod.params, engine }));
         for (const s of sites) if (typeof s.fns.init === "function") s.value = guard(s.mod, s.fns.init, null, s.ctx) ?? null;
@@ -83,8 +83,8 @@ function lifecycleEvents(f) {
             if (Object.keys(changed).length) each("properties", changed);
         }
     }
-    if (settings) each("settings", { language: setup.locale, fps: f.fps, quality: f.quality });
-    [seen.screen, seen.fps, seen.quality, seen.props, state.fresh] = [screen, f.fps, f.quality, f.props, false];
+    if (settings) each("settings", { language: setup.locale, fps: f.fps, quality: f.quality, reducedMotion: f.calm });
+    [seen.screen, seen.fps, seen.quality, seen.calm, seen.props, state.fresh] = [screen, f.fps, f.quality, f.calm, f.props, false];
 }
 
 const now = { values: null, out: null, run: null, lines: null, saved: null };

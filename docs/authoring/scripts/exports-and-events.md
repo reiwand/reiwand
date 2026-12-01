@@ -13,7 +13,7 @@ A module exports the functions it wants. The scene calls each one within the tim
 | `destroy()` | When the scene stops. |
 | `resize({ screen, canvas })` | When the size or the rotation of the screen changes. |
 | `properties(changed)` | On the first frame, with all the properties the user chose; afterwards, only with those that change. |
-| `settings({ language, fps, quality })` | On the first frame and when the frame rate or the quality change. |
+| `settings({ language, fps, quality, reducedMotion })` | On the first frame and when the frame rate, the quality or reduced motion change. |
 | `timelineEvent(e)` | For each `{ timeline, name, t }` event of a timeline or a clip. |
 | `mediaStatus({ enabled })` | On the first frame and when the user grants or withdraws `media` (modules that declare `media`). |
 | `mediaPlayback({ state })` | When the player starts (`playing`), pauses (`paused`) or stops (`stopped`). |
@@ -65,7 +65,7 @@ throws `RangeError`.
 called when something changed. `props.pressed(id)` reports a button.
 
 Other sources: `timelineEvent` and `timeline(id).on(...)` for timelines, `settings` for the frame
-rate and the quality, `resize` for the rotation of the screen and the `media...` functions for the
+rate, the quality and reduced motion, `resize` for the rotation of the screen and the `media...` functions for the
 player.
 
 A scene is only redrawn because of an input it uses.

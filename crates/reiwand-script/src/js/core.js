@@ -16,6 +16,7 @@ state.frame = {
     view: [0, 0, ...setup.canvas],
     fps: 60,
     quality: 3,
+    calm: false,
     mode: "wallpaper",
     cursor: { x: 0.5, y: 0.5, inside: false, buttons: 0 },
     audio: {

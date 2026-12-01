@@ -74,6 +74,7 @@ impl Scripted {
             mode: Mode::Wallpaper,
             fps,
             quality,
+            calm: rt.reduced_motion(),
             timelines: &self.courses,
             fired: &self.fired,
             reads: &self.reads,

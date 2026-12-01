@@ -57,6 +57,7 @@ pub(crate) fn apply<'js>(ctx: &Ctx<'js>, state: &Object<'js>, bytes: &[u8]) -> R
     frame.set("fps", c.u32()?)?;
     frame.set("quality", c.u8()?)?;
     frame.set("mode", MODES.get(usize::from(c.u8()?)).copied().unwrap_or(MODES[0]))?;
+    frame.set("calm", c.flag()?)?;
     let cursor = child(ctx, &frame, "cursor")?;
     let (x, y, inside, buttons) = (c.f32()?, c.f32()?, c.flag()?, c.u8()?);
     cursor.set("x", x)?;

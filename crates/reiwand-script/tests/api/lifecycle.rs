@@ -34,7 +34,7 @@ fn modules_hear_their_lifecycle_and_only_wake_for_events() {
         const write = () => (out.text = log.join(" "));
         export function init(ctx) { log.push(`init:${ctx.params.speed}`); write(); }
         export function properties(changed) { log.push(`props:${Object.keys(changed).join(",")}`); write(); }
-        export function settings(s) { log.push(`settings:${s.fps}/${s.quality}`); write(); }
+        export function settings(s) { log.push(`settings:${s.fps}/${s.quality}/${s.reducedMotion}`); write(); }
         export function resize({ screen, canvas }) { log.push(`resize:${screen}/${canvas}/${engine.orientation}`); write(); }
     "#;
     let params = json!({ "speed": { "type": "number", "default": 3 } });
@@ -46,13 +46,16 @@ fn modules_hear_their_lifecycle_and_only_wake_for_events() {
     let one: Values = [("a".to_string(), json!(1)), ("b".into(), json!(2))].into();
     let two: Values = [("a".to_string(), json!(1)), ("b".into(), json!(5))].into();
     let first = script.update(&Frame { props: &one, ..Frame::at(0.0) }).unwrap();
-    assert_eq!(text(&first, "out"), "init:3 props:a,b settings:60/3");
+    assert_eq!(text(&first, "out"), "init:3 props:a,b settings:60/3/false");
     assert!(!first.busy);
     let next = script.update(&Frame { props: &two, screen: [100, 300], fps: 30, ..Frame::at(1.0) }).unwrap();
     assert_eq!(
         text(&next, "out"),
-        "init:3 props:a,b settings:60/3 resize:100,300/200,100/portrait props:b settings:30/3"
+        "init:3 props:a,b settings:60/3/false resize:100,300/200,100/portrait props:b settings:30/3/false"
     );
+    let calm =
+        script.update(&Frame { props: &two, screen: [100, 300], fps: 30, calm: true, ..Frame::at(2.0) });
+    assert!(text(&calm.unwrap(), "out").ends_with("props:b settings:30/3/false settings:30/3/true"));
     script.destroy();
 }
 
@@ -61,13 +64,15 @@ fn the_engine_tells_its_context_without_names_of_outputs() {
     let mut script = load(
         r#"import { scene, engine } from "reiwand";
         export function update() {
-            scene.layer("a").text = [engine.canvas, engine.screen, engine.device, engine.mode, engine.orientation, engine.fps, engine.quality, engine.language].join(" ");
+            scene.layer("a").text = [engine.canvas, engine.screen, engine.device, engine.mode, engine.orientation, engine.fps, engine.quality, engine.language, engine.reducedMotion].join(" ");
         }"#,
     );
     let frame =
         Frame { screen: [2560, 1440], mode: Mode::Lockscreen, fps: 144, quality: 2, ..Frame::at(0.0) };
     let out = script.update(&frame).unwrap();
-    assert_eq!(text(&out, "a"), "1920,1080 2560,1440 desktop lockscreen landscape 144 2 ");
+    assert_eq!(text(&out, "a"), "1920,1080 2560,1440 desktop lockscreen landscape 144 2  false");
+    let out = script.update(&Frame { calm: true, ..frame }).unwrap();
+    assert!(text(&out, "a").ends_with(" true"));
 }
 
 #[test]

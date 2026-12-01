@@ -31,7 +31,7 @@ A module may export these functions; the engine calls each one inside the time o
 | `destroy()` | when the scene stops |
 | `resize({ screen, canvas })` | when the size or the turn of the screen changes |
 | `properties(changed)` | at the first frame with every user setting, then with the ones that changed |
-| `settings({ language, fps, quality })` | at the first frame, then when the frame rate or the quality changes |
+| `settings({ language, fps, quality, reducedMotion })` | at the first frame, then when the frame rate, the quality or `reducedMotion` changes |
 | `timelineEvent(e)` | for each `{ timeline, name, t }` of timeline and clip events |
 | `mediaStatus({ enabled })` | at the first frame, then when the user grants or takes back `media` for the package (modules that declare `media`) |
 | `mediaPlayback({ state })` | when the player starts (`playing`), pauses (`paused`) or stops or goes away (`stopped`) |

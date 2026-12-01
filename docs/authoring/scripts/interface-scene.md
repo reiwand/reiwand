@@ -13,6 +13,7 @@ Everything comes from `import { ... } from "reiwand"`.
 | `time`, `dt` | The scene time and what has passed since the previous frame, in seconds. |
 | `daytime` | The local time of day, from 0 (midnight) to almost 1. |
 | `fps`, `quality` | The frame rate and the quality level (0 to 3). |
+| `reducedMotion` | `true` while the scene is drawn with reduced motion. The engine stops nothing that your script moves: keep shakes, flashes and fast movement still yourself (see [example 8](examples.md#8-a-shake-that-keeps-still-with-reduced-motion)). |
 | `locale`, `language` | The language chosen among those of the package (including those of its text layers), as a valid language tag (`de`, `en-US`); `en-US` if the package has none. |
 | `canvas`, `screen` | `[width, height]` of the canvas and of the screen, without output names. |
 | `device` | `desktop` or `mobile`. |

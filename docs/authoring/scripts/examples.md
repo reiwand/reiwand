@@ -208,3 +208,27 @@ The `blade_slow` layer spins at the speed from `params` and `blade_fast` changes
                              "params": { "speed": -150 } },
                "scale": [1.0, 1.0], "skew": [0.0, 0.0], "origin": "anchor" }
 ```
+
+### 8. A shake that keeps still with reduced motion
+
+*Folder `calm-shake`.* Three circles tremble, moved by a script. The engine stops nothing a script
+moves, so the script reads `engine.reducedMotion` and keeps them in place while the scene is drawn
+with reduced motion. Try both with `reiwand-ctl scene render docs/authoring/examples/calm-shake
+--time 1 -o shake.png` and the same with `--calm`.
+
+**`scripts/shake.js`**
+
+```js
+import { scene, engine } from "reiwand";
+
+const layers = ["tail", "middle", "head"].map((id) => scene.layer(id));
+const [cx, cy] = engine.canvas.map((v) => v / 2);
+
+export function update() {
+    const strength = engine.reducedMotion ? 0 : 12;
+    layers.forEach((layer, i) => {
+        const wobble = (k) => strength * Math.sin(engine.time * (17 + 5 * i) + k * 2.1);
+        layer.position = [cx + (i - 1) * 180 + wobble(0), cy + wobble(1)];
+    });
+}
+```

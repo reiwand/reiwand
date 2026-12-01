@@ -109,6 +109,7 @@ impl Acting {
             mode: Mode::Wallpaper,
             fps: sent.fps,
             quality: sent.quality,
+            calm: rt.reduced_motion(),
             timelines: &self.courses,
             fired: &self.fired,
             reads: &self.reads,

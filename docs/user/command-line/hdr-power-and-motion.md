@@ -83,6 +83,9 @@ The exception is scenes that you let keep moving, meant for calm scenes:
 
 It is not offered for photosensitive packages.
 
+Reiwand keeps still the camera shake and the parallax of a scene by itself. What a scene moves with
+its own scripts it cannot know: a script reads `engine.reducedMotion` and decides what to keep still.
+
 ## Drawing only what is needed
 
 - Slow effects, such as clouds or waves, declare at how many frames per second they look good. A

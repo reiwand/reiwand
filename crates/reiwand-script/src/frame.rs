@@ -38,6 +38,7 @@ pub struct Frame<'a> {
     pub mode: Mode,
     pub fps: u32,
     pub quality: u8,
+    pub calm: bool,
     pub timelines: &'a [Course],
     pub fired: &'a [Fired],
     pub reads: &'a [(String, LayerRead)],
@@ -67,6 +68,7 @@ impl Frame<'static> {
             mode: Mode::Wallpaper,
             fps: 60,
             quality: 3,
+            calm: false,
             timelines: &[],
             fired: &[],
             reads: &[],
@@ -105,7 +107,7 @@ impl Encoder {
         let w = &mut Wire(std::mem::take(&mut self.buf));
         w.0.clear();
         w.f64(f.time).f32(f.dt).f64(f.wall).u32(f.screen[0]).u32(f.screen[1]).f32s(&f.view);
-        w.u32(f.fps).u8(f.quality).u8(f.mode as u8);
+        w.u32(f.fps).u8(f.quality).u8(f.mode as u8).u8(u8::from(f.calm));
         let p = f.pointer;
         let [x, y] = p.pos.unwrap_or(p.smooth);
         w.f32(x).f32(y).u8(u8::from(p.inside)).u8(p.buttons);

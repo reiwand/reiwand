@@ -106,6 +106,7 @@ impl SceneState {
             mode,
             fps,
             quality: self.quality as u8,
+            calm: rt.reduced_motion(),
             timelines: &self.courses,
             fired: &self.fired,
             reads: &self.read_back,

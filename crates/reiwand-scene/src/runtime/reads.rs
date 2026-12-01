@@ -47,6 +47,10 @@ impl Runtime {
         self.dt
     }
 
+    pub fn reduced_motion(&self) -> bool {
+        self.still
+    }
+
     pub fn set_magnify(&self, magnify: f32) {
         let magnify = if magnify.is_finite() && magnify > 0.0 { magnify } else { 1.0 };
         if self.magnify.replace(magnify) != magnify {

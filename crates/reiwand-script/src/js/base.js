@@ -23,6 +23,9 @@ export const engine = Object.freeze({
     get quality() {
         return state.frame.quality;
     },
+    get reducedMotion() {
+        return state.frame.calm;
+    },
     get canvas() {
         return [...setup.canvas];
     },

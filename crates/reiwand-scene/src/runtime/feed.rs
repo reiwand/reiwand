@@ -121,7 +121,8 @@ impl Runtime {
     pub fn set_reduced_motion(&mut self, still: bool) -> bool {
         let shakes = self.scene.canvas.camera.as_ref().is_some_and(|c| c.shake.is_some())
             || self.script.stage.is_some_and(|s| s.camera.is_some_and(|c| c.shake.is_some()));
-        let moves = shakes || self.scene.layers().any(|l| !l.parallax.is_zero());
+        let moves =
+            shakes || !self.scene.scripts.is_empty() || self.scene.layers().any(|l| !l.parallax.is_zero());
         moves && std::mem::replace(&mut self.still, still) != still
     }
 
