@@ -72,6 +72,7 @@ Collection {
                 readonly property Item cardItem: deck.item
                 readonly property alias picture: cover.picture
 
+                visible: index >= 0
                 activeFocusOnTab: ListView.isCurrentItem || activeFocus
                 width: cover.width + (cover.lit ? Look.inset + Look.ring : 0)
                 height: cover.y + cover.height

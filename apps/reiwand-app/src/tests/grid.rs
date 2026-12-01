@@ -42,7 +42,7 @@ fn reloads_update_rows_in_place() {
     assert_eq!(reload(&mut grid, &["N", "M", "B", "A"]), [Edit::Set(3, Box::new(summary("A")))]);
     assert!(reload(&mut grid, &["N", "M", "B", "A"]).is_empty());
     let twice =
-        [Edit::Remove(3, 4), Edit::Remove(1, 2), Edit::Move(1, 0), Edit::Insert(1, vec![summary("B")])];
+        [Edit::Remove(1, 2), Edit::Remove(2, 3), Edit::Move(1, 0), Edit::Insert(1, vec![summary("B")])];
     assert_eq!(reload(&mut grid, &["B", "B", "N"]), twice);
     assert_eq!(reload(&mut grid, &["B"]), [Edit::Remove(2, 3), Edit::Remove(1, 2)]);
     assert_eq!((grid.rows.len(), grid.rows[0].selected), (1, true));

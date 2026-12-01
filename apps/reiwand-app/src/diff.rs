@@ -14,7 +14,7 @@ impl Grid {
     pub fn plan(&self, items: Vec<ItemSummary>) -> Vec<Edit> {
         let keep: HashSet<&str> = items.iter().map(|i| i.uid.as_str()).collect();
         let mut rows: Vec<Option<&ItemSummary>> = self.rows.iter().map(|r| Some(&r.item)).collect();
-        let (mut edits, mut i, count) = (Vec::new(), rows.len(), items.len());
+        let (mut gone, mut i, count) = (Vec::new(), rows.len(), items.len());
         while i > 0 {
             let end = i;
             while i > 0 && rows[i - 1].is_some_and(|r| !keep.contains(r.uid.as_str())) {
@@ -22,11 +22,12 @@ impl Grid {
             }
             if i < end {
                 rows.drain(i..end);
-                edits.push(Edit::Remove(i, end));
+                gone.push((i, end));
             } else {
                 i -= 1;
             }
         }
+        let mut edits = forward(gone);
         for (i, item) in items.into_iter().enumerate() {
             match rows[i..].iter().position(|r| r.is_some_and(|r| r.uid == item.uid)) {
                 Some(0) => {}
@@ -99,14 +100,66 @@ impl Grid {
         if found.iter().any(|item| !loaded.contains(item.uid.as_str())) {
             return None;
         }
-        let mut edits = Vec::new();
+        let (mut edits, mut gone) = (Vec::new(), Vec::new());
         for (i, row) in self.rows.iter().enumerate().rev().filter(|(_, r)| uids.contains(&r.item.uid)) {
             match found.iter().find(|item| item.uid == row.item.uid) {
                 Some(item) if *item != row.item => edits.insert(0, Edit::Set(i, Box::new(item.clone()))),
                 Some(_) => {}
-                None => edits.push(Edit::Remove(i, i + 1)),
+                None => gone.push((i, i + 1)),
             }
         }
+        edits.extend(forward(gone));
         Some(edits)
+    }
+}
+
+fn forward(mut gone: Vec<(usize, usize)>) -> Vec<Edit> {
+    gone.sort_unstable();
+    let mut runs: Vec<(usize, usize)> = Vec::new();
+    for (first, end) in gone {
+        match runs.last_mut() {
+            Some(run) if run.1 == first => run.1 = end,
+            _ => runs.push((first, end)),
+        }
+    }
+    let mut removed = 0;
+    runs.into_iter()
+        .map(|(first, end)| {
+            let edit = Edit::Remove(first - removed, end - removed);
+            removed += end - first;
+            edit
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::tests::summary;
+
+    #[test]
+    fn several_removals_go_front_to_back() {
+        let mut grid = Grid { size: 256, ..Grid::default() };
+        let all = ["Pond", "Kabe", "Orbits", "Dusk", "Cover", "Lights"];
+        grid.apply(&Edit::Insert(0, all.iter().map(|uid| summary(uid)).collect()));
+        let left = ["Kabe", "Dusk", "Lights"];
+        let edits = grid.plan(left.iter().map(|uid| summary(uid)).collect());
+        assert_eq!(edits, [Edit::Remove(0, 1), Edit::Remove(1, 2), Edit::Remove(2, 3)]);
+        edits.iter().for_each(|edit| grid.apply(edit));
+        let uids: Vec<_> = grid.rows.iter().map(|row| row.item.uid.as_str()).collect();
+        assert_eq!(uids, left);
+    }
+
+    #[test]
+    fn a_patch_removes_front_to_back_in_runs() {
+        let mut grid = Grid { size: 256, ..Grid::default() };
+        let all = ["Pond", "Kabe", "Cover", "Lights", "Orbits", "Dusk"];
+        grid.apply(&Edit::Insert(0, all.iter().map(|uid| summary(uid)).collect()));
+        let gone: Vec<String> = ["Pond", "Kabe", "Cover", "Orbits"].iter().map(|uid| uid.to_string()).collect();
+        let edits = grid.patch(&gone, Vec::new()).unwrap();
+        assert_eq!(edits, [Edit::Remove(0, 3), Edit::Remove(1, 2)]);
+        edits.iter().for_each(|edit| grid.apply(edit));
+        let uids: Vec<_> = grid.rows.iter().map(|row| row.item.uid.as_str()).collect();
+        assert_eq!(uids, ["Lights", "Dusk"]);
     }
 }

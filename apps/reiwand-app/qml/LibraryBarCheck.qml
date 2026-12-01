@@ -139,6 +139,12 @@ QtObject {
         must(kept, "a reply of the search takes the focus away from the search box");
     }
 
+    function shelf() {
+        Qt.createComponent("CoverShelfCheck.qml").createObject(check, {
+            "page": page
+        }).exercise();
+    }
+
     function scrolling() {
         const bar = page.covers.grid.view.QQC2.ScrollBar.vertical;
         must(bar !== null && bar.policy === QQC2.ScrollBar.AlwaysOn && bar.interactive, "the full grid of the library has no scroll bar to drag");
