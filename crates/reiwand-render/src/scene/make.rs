@@ -31,6 +31,8 @@ impl Recipe {
         mode: Mode,
         format: TextureFormat,
     ) -> wgpu::RenderPipeline {
+        #[cfg(feature = "stall")]
+        super::stall::driver();
         let constants: Vec<(&str, f64)> = self.constants.iter().map(|(k, v)| (k.as_str(), *v)).collect();
         let options = wgpu::PipelineCompilationOptions { constants: &constants, ..Default::default() };
         let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {

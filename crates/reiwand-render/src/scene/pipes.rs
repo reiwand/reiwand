@@ -188,6 +188,8 @@ pub(crate) fn package_layouts(device: &wgpu::Device) -> [BindGroupLayout; 2] {
 }
 
 pub(crate) fn module(device: &wgpu::Device, source: String) -> ShaderModule {
+    #[cfg(feature = "stall")]
+    super::stall::driver();
     let source = wgpu::ShaderSource::Wgsl(source.into());
     device.create_shader_module(wgpu::ShaderModuleDescriptor { label: Some("reiwand-scene shader"), source })
 }

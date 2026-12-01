@@ -60,6 +60,8 @@ impl crate::Renderer {
     }
 
     pub(crate) fn poll(&self, wait: wgpu::PollType) -> Polled {
+        #[cfg(feature = "stall")]
+        crate::scene::stall::driver();
         if self.lost() {
             return Polled::Lost("the graphics device was lost".into());
         }

@@ -94,6 +94,8 @@ fn make(
     job: &Job,
     have: Option<ShaderModule>,
 ) -> Result<Made, String> {
+    #[cfg(feature = "stall")]
+    super::stall::building();
     let parsed = match have {
         Some(_) => None,
         None => Some(reiwand_scene::guarded(&job.d)?),

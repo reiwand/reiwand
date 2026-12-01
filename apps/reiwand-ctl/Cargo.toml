@@ -36,6 +36,7 @@ zbus.workspace = true
 zeroize.workspace = true
 
 [dev-dependencies]
+reiwand-render = { workspace = true, features = ["avif", "stall"] }
 reiwand-dbus-spec.workspace = true
 tempfile.workspace = true
 reiwand-video.workspace = true

@@ -47,6 +47,8 @@ mod sized;
 pub(crate) mod skins;
 pub(crate) mod solids;
 mod sources;
+#[cfg(feature = "stall")]
+pub(crate) mod stall;
 mod state;
 #[cfg(test)]
 mod steady;

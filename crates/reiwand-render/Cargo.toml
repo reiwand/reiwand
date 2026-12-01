@@ -9,6 +9,7 @@ autotests = false
 
 [features]
 avif = ["image/avif"]
+stall = []
 
 [dependencies]
 reiwand-core.workspace = true

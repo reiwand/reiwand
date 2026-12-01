@@ -318,6 +318,10 @@
 - `fn frame(&self, path: &str, at: f64) -> Result<RgbaImage, String>;`: The picture of the video at this path of the package at this second.
 - `pub(crate) struct Filmed {`: The frames of the videos a render shows, decoded where the clock of each video is.
 
+### `crates/reiwand-render/src/scene/stall.rs`
+
+- `static GATE: Mutex<()> = Mutex::new(());`: Built only with the `stall` feature, which the tests of `reiwand-ctl` turn on and a release never has. With `REIWAND_TEST_STALL_BUILDS=MS` set, a package shader build holds this gate for ever, the way a build stuck in the driver holds the driver's own locks, and every later pipeline, shader module and poll of the thread that draws waits for it; the build limit becomes MS milliseconds, so the test ends in seconds.
+
 ### `crates/reiwand-render/src/scene/swarm/simplex.wgsl`
 
 - `var<private> PERM: array<u32, 256> = array<u32, 256>(`: 3D simplex noise of the `noise_field` force: the same numbers as `simplex.rs` of the scene crate (one octave, within -1..1; the last corner takes its gradient from perm[i+1+perm[j+1+perm[k]]]).
