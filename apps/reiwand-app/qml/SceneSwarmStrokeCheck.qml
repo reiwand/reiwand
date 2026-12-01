@@ -93,7 +93,7 @@ QtObject {
         if (pulse() === null || "random" in pulse())
             throw new Error("waves: turning the shared draw off left the field: " + JSON.stringify(pulse()));
         const phase = find("wavePhase");
-        if (!phase || phase.from !== -16 || phase.to !== 16 || !find("waveFreq"))
+        if (!phase || phase.from !== -40 || phase.to !== 40 || !find("waveFreq"))
             throw new Error("waves: the frequency or the phase of a pulse have no control of their own");
         phase.first.value = -12;
         phase.first.moved();
@@ -105,6 +105,25 @@ QtObject {
         const said = CheckKit.find(tools, item => String(item.text ?? "").startsWith(App.tr("Where in the swing it starts, in turns") + " · "));
         if (!said || said.text.indexOf(Number(12).toLocaleString(Qt.locale(), "f", 2)) < 0)
             throw new Error("waves: the phase of a pulse is not shown as a number: " + said?.text);
+        find("waveShared").toggle();
+        find("waveShared").toggled();
+        find("waveNumber").activated(1);
+        if (pulse()?.number !== "particle")
+            throw new Error("waves: the number menu did not write the particle's own number: " + JSON.stringify(pulse()));
+        find("waveY").activated(1);
+        if (pulse()?.y?.lead !== 1)
+            throw new Error("waves: the y menu did not write a lead: " + JSON.stringify(pulse()));
+        const lead = find("waveLead");
+        lead.value = 2.5;
+        lead.moved();
+        if (pulse()?.y?.lead !== 2.5)
+            throw new Error("waves: the lead slider did not write the lead: " + JSON.stringify(pulse()));
+        find("waveCounted").activated(1);
+        if (pulse()?.counted_from !== "one_step_before_birth")
+            throw new Error("waves: the first-step menu did not write where the sway is counted from: " + JSON.stringify(pulse()));
+        find("waveY").activated(0);
+        if (pulse()?.y !== "quarter_turn")
+            throw new Error("waves: the y menu did not write the quarter turn: " + JSON.stringify(pulse()));
         find("kinMoment").currentIndex = 3;
         find("kinAdd").clicked();
         tools.load();
