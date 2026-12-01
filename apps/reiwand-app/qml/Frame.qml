@@ -163,7 +163,7 @@ FocusScope {
         host: shell.host
         told: shell.active?.page?.tellsService === true
         x: (shell.active?.noticeAt.x ?? 0) - width
-        y: shell.active?.noticeAt.y ?? 0
+        y: (shell.active?.noticeAt.y ?? 0) - (shell.active?.noticeFoot === true ? height : 0)
         width: Math.min(Look.toastWidth, (shell.active?.noticeAt.x ?? 0) - Look.e4)
     }
 

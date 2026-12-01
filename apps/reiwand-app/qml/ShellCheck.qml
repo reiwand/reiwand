@@ -119,6 +119,12 @@ QtObject {
         seated("options", shell.optionsFrame);
         if (shell.optionsFrame.sections.length !== 0 || shell.optionsFrame.page.words.length !== 3)
             fail("the settings do not show their three tabs");
+        host.showPassiveNotification("probe");
+        const notice = shell.notices;
+        notice.forceLayout();
+        if (notice.height === 0 || notice.y + notice.height > shell.hints.y + 1 || notice.y + notice.height < shell.hints.y - Look.e6)
+            fail("a notice of an options screen is not at the foot of the panel above the keys: " + notice.y + " " + notice.height + " against " + shell.hints.y);
+        notice.hide();
         host.showPage(0);
         host.work(blank);
         seated("work", shell.workFrame);
