@@ -140,13 +140,16 @@ fn shallow_sources_skip_subfolders_and_loose_files_have_no_source() {
 fn an_empty_folder_that_had_items_is_unreachable_and_keeps_them() {
     let dir = TempDir::new().unwrap();
     let (mut library, source, [a, b, c]) = folder_with_three_items(&dir);
-    let root = dir.path().join("pictures");
-    [&a, &b, &c].iter().for_each(|item| fs::remove_file(&item.path).unwrap());
+    let (root, aside) = (dir.path().join("pictures"), dir.path().join("aside"));
+    fs::create_dir(&aside).unwrap();
+    [&a, &b, &c]
+        .iter()
+        .for_each(|item| fs::rename(&item.path, aside.join(item.path.file_name().unwrap())).unwrap());
     assert!(matches!(library.scan(&source, NOW + 60), Err(Error::Io(_))));
     let error = library.sources().unwrap()[0].error.clone().unwrap_or_default();
     assert!(error.contains("empty"), "{error}");
     assert!([&a, &b, &c].iter().all(|item| !library.item(&item.uid).unwrap().missing));
-    write(&root.join("a.jpg"), b"a.jpg");
+    fs::rename(aside.join("a.jpg"), root.join("a.jpg")).unwrap();
     assert_eq!(counts(&mut library, &source, NOW + 120), [0, 0, 0, 2]);
     assert_eq!(library.sources().unwrap()[0].error, None);
     fs::remove_file(root.join("a.jpg")).unwrap();
