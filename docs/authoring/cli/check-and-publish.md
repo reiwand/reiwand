@@ -41,6 +41,13 @@ above it, covers the whole canvas with no transparency…`) and the shape that e
 outside the canvas. They do not prevent building the package; the editor's problems panel shows
 them just the same.
 
+Another names a particle system whose particles are drawn smaller because a `rate`, an `init.life`
+or the instance `count` or `life` of its layer follows a value without a `clamp`: the cost of the
+scene counts such a value at its largest (a `rate` as 100 000 a second), so the sprites shrink
+(`the particles of flame are drawn smaller because emitters/0/rate follows a value without a
+clamp…`). It appears only when the size really drops at the highest level; a `clamp` whose top is
+the most the value reaches removes it.
+
 ### `pack check`: what the package needs and where it plays
 
 ```

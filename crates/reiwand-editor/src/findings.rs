@@ -38,6 +38,7 @@ fn at(field: &str) -> String {
     match field {
         f if f.starts_with("inputs") => "/manifest/inputs",
         f if f.starts_with("the scene costs") => "/scene/layers",
+        f if f.starts_with("the particles of") => "/particles",
         _ => "/manifest/requires/features",
     }
     .into()

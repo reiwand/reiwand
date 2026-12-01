@@ -20,6 +20,7 @@ pub struct Facts {
     pub found: Vec<(Input, String)>,
     pub notes: Vec<String>,
     pub heavy: Option<(String, String, String)>,
+    pub unclamped: Vec<(String, String)>,
 }
 
 fn builtin_first(id: &str) -> bool {
@@ -126,7 +127,7 @@ pub fn facts(manifest: &Manifest, scene: Option<&Scene>, size: Option<[u32; 2]>)
     let missing = |i: &&Input| !manifest.inputs.contains(i);
     let found =
         scene.map_or(Vec::new(), |s| inputs.iter().filter(missing).map(|i| (*i, place(s, *i))).collect());
-    Facts { features, inputs, facets, found, notes: Vec::new(), heavy: None }
+    Facts { features, inputs, facets, found, notes: Vec::new(), heavy: None, unclamped: Vec::new() }
 }
 
 fn place(scene: &Scene, input: Input) -> String {
@@ -187,6 +188,7 @@ pub fn notes(manifest: &Manifest, facts: &Facts) -> Vec<Message> {
                 &[cost, budget, layers],
             ),
         }))
+        .chain(crate::weigh::told(facts))
         .chain(facts.notes.iter().map(|n| said("format.note", "%1", &[n])))
         .collect()
 }

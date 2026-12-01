@@ -4874,6 +4874,16 @@ msgstr ""
 "no necesites en ellas, o aligera sus efectos en el panel de cada efecto, que "
 "muestra su costo en cada nivel de calidad"
 
+#: crates/reiwand-format/src/weigh.rs
+msgid ""
+"the particles of %1 are drawn smaller because %2 follows a value without a "
+"clamp, which the cost of the scene counts at its largest; give it a clamp "
+"whose top is the most it should reach"
+msgstr ""
+"las partículas de %1 se dibujan más chicas porque %2 sigue un valor sin "
+"clamp, y el costo de la escena lo cuenta en su máximo; dale un clamp cuyo "
+"tope sea lo más que debería llegar"
+
 #: crates/reiwand-format/src/featured.rs
 msgid "expected a wpak-repo-featured/2.0 of this repository"
 msgstr "se esperaba un wpak-repo-featured/2.0 de este repositorio"
