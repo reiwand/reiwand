@@ -115,7 +115,8 @@ A **remap** turns an input (for example, randomness or sound) into a particle va
 1. Press **Add a noise field**. It adds a `noise_field` force with every field written: strengths
    from 20 to 60, phases from 0 to 200 px, swirls about 200 px across, a drift of 10 px a second,
    across and down, the noise read counting y downwards (`"sample_y": "down"`) and depth away from
-   the viewer (`"sample_depth": "away"`).
+   the viewer (`"sample_depth": "away"`), its drift running also during the prewarm
+   (`"clock": "with_prewarm"`).
 2. Drag the two ends of **Strength** apart so that each particle pushes at its own strength, and
    those of **Phase** so that each reads the noise a different way ahead.
 3. **Size of the swirls** sets `scale`, **Drift** how fast the noise slides, and the three
@@ -131,15 +132,20 @@ A **remap** turns an input (for example, randomness or sound) into a particle va
    come out mirrored front to back while the particles keep their depth and their size on screen:
    use it for a perspective system made in a program whose depth grows toward the viewer. Without a
    perspective both read alike.
-6. **Remove the noise field** deletes it.
+6. **Drift clock** sets `clock`: *Runs during the prewarm* (`with_prewarm`) or *Starts with the
+   first frame* (`after_prewarm`). `after_prewarm` holds the drift still while the system prewarms,
+   so the first frame shows particles that have already flowed in the field on screen instead of
+   on the traces of a field that has slid on. Without a prewarm both move alike.
+7. **Remove the noise field** deletes it.
 
 **In the terminal.** The `particles` action, key `force`, with `{"noise_field": {...}}`; a
-`sample_y` left out is written as `down` and a `sample_depth` left out as `away`; any word but `down`
-or `up`, or but `away` or `toward`, is refused. To turn an existing one, send it again with its
-`index` and `"sample_y": "up"` or `"sample_depth": "toward"`:
+`sample_y` left out is written as `down`, a `sample_depth` left out as `away` and a `clock` left out
+as `with_prewarm`; any word but `down` or `up`, but `away` or `toward`, or but `with_prewarm` or
+`after_prewarm`, is refused. To turn an existing one, send it again with its `index` and
+`"sample_y": "up"`, `"sample_depth": "toward"` or `"clock": "after_prewarm"`:
 
 ```bash
-reiwand-ctl scene act my-scene particles '{"force":{"system":"embers","index":0,"force":{"noise_field":{"strength":{"min":40,"max":160},"phase":{"min":0,"max":600},"scale":0.003,"drift":20,"mask":[1,0.6,0],"sample_y":"up","sample_depth":"toward"}}}}'
+reiwand-ctl scene act my-scene particles '{"force":{"system":"embers","index":0,"force":{"noise_field":{"strength":{"min":40,"max":160},"phase":{"min":0,"max":600},"scale":0.003,"drift":20,"mask":[1,0.6,0],"sample_y":"up","sample_depth":"toward","clock":"after_prewarm"}}}}'
 ```
 
 See [actions](../actions.md).

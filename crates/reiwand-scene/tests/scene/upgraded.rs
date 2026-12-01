@@ -4,19 +4,17 @@ use serde_json::{Value, json};
 fn current() -> Value {
     let mut doc: Value = serde_json::from_str(SAMPLE).unwrap();
     let first = doc["particles"].as_object_mut().unwrap().values_mut().next().unwrap();
-    first["init"]["tilt"] =
-        json!({ "angle": [[0, 0], [30, 60]], "angle_exponent": 1.0, "spin": [[0, 0], [0, 0]] });
+    let noise = json!({ "strength": { "min": 10, "max": 40 }, "phase": { "min": 0, "max": 100 }, "scale": 0.01,
+        "drift": 5, "mask": [1, 1, 0], "sample_y": "down", "sample_depth": "away", "clock": "with_prewarm" });
+    first["forces"].as_array_mut().unwrap().push(json!({ "noise_field": noise }));
     doc
 }
 
 fn before(mut doc: Value) -> Value {
     doc["schema"] = json!(upgrade::FROM);
     for system in doc["particles"].as_object_mut().unwrap().values_mut() {
-        system["init"]["tilt"].as_object_mut().map(|t| t.remove("angle_exponent"));
         for force in system["forces"].as_array_mut().into_iter().flatten() {
-            if let Some(g) = force.get_mut("gravity") {
-                *g = g["plane"].take();
-            }
+            force.get_mut("noise_field").and_then(Value::as_object_mut).map(|n| n.remove("clock"));
         }
     }
     doc

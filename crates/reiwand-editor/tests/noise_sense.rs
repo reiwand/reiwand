@@ -69,3 +69,18 @@ fn a_noise_field_reads_depth_away_from_the_viewer_until_an_action_turns_it_towar
     assert!(run(&mut p, force("sideways")).is_err());
     assert_eq!(depth(&p), json!("toward"), "a refused word changes nothing");
 }
+
+#[test]
+fn a_noise_field_drifts_during_the_prewarm_until_an_action_starts_its_clock_with_the_first_frame() {
+    let state = tempfile::tempdir().unwrap();
+    let (_root, mut p, system) = project(&state);
+    let clock = |p: &Project| forces(p, &system).last().unwrap()["noise_field"]["clock"].clone();
+    run(&mut p, json!({"particles": {"force": {"system": system, "force": sensed("clock", None)}}})).unwrap();
+    let index = forces(&p, &system).len() - 1;
+    assert_eq!(clock(&p), json!("with_prewarm"));
+    let force = |s: &str| json!({"particles": {"force": {"system": system, "index": index, "force": sensed("clock", Some(s))}}});
+    run(&mut p, force("after_prewarm")).unwrap();
+    assert_eq!(clock(&p), json!("after_prewarm"));
+    assert!(run(&mut p, force("sometimes")).is_err());
+    assert_eq!(clock(&p), json!("after_prewarm"), "a refused word changes nothing");
+}

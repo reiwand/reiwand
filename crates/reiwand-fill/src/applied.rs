@@ -6,6 +6,7 @@ pub(super) fn value(def: &str, name: &str) -> Option<Value> {
         ("Oscillate", "from") => json!("top"),
         ("NoiseField", "sample_y") => json!("down"),
         ("NoiseField", "sample_depth") => json!("away"),
+        ("NoiseField", "clock") => json!("with_prewarm"),
         ("System", "first_step") => json!("at_start"),
         ("Stretch", "mode") => json!("add"),
         ("Refract", "color") => json!("none"),

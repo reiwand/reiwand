@@ -221,6 +221,7 @@
 | `MeshPart.order` | [mesh-with-bones](../examples/mesh-with-bones) |
 | `Moment=death` | [advanced-particles](../examples/advanced-particles) |
 | `Moment=follow` | [advanced-particles](../examples/advanced-particles) |
+| `NoiseClock=with_prewarm` | [particles](../examples/particles) |
 | `Operator.ramp` | [particles](../examples/particles) |
 | `Operator.window` | [advanced-particles](../examples/advanced-particles) |
 | `Operator:attractor` | [advanced-particles](../examples/advanced-particles) |

@@ -527,7 +527,8 @@
               0
             ],
             "sample_depth": "away",
-            "sample_y": "down"
+            "sample_y": "down",
+            "clock": "with_prewarm"
           },
           "ramp": "linear",
           "window": [
@@ -664,7 +665,7 @@
     }
   },
   "pools": {},
-  "schema": "reiwand.scene/7",
+  "schema": "reiwand.scene/8",
   "scripts": [],
   "templates": {},
   "timelines": []

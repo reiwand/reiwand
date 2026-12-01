@@ -1790,7 +1790,7 @@
       "type": "mesh"
     }
   },
-  "schema": "reiwand.scene/7",
+  "schema": "reiwand.scene/8",
   "scripts": [
     {
       "applies": "next_frame",

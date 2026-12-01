@@ -101,8 +101,8 @@ pub use sow::{input as remap_input, table as remap_table};
 pub use spread::{Num, Spread};
 pub use stack::{Stack, bin, largest, stacked};
 pub use steer::{
-    Base, Boids, Interval, KeepBetween, KeepDistance, NoiseField, Oscillate, OscillateRandom, Ring,
-    SampleDepth, SampleY, SlowNear, Wobble,
+    Base, Boids, Interval, KeepBetween, KeepDistance, NoiseClock, NoiseField, Oscillate, OscillateRandom,
+    Ring, SampleDepth, SampleY, SlowNear, Wobble,
 };
 pub use strand::{ROPE_POINTS, Strand, strung};
 pub use strokes::{Orient, Rope, Stretch, StretchAnchor, StretchDepth, StretchMode, Trail};

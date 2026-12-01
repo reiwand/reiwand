@@ -184,6 +184,8 @@ QtObject {
             "posing": App.tr("Posed on"),
             "sample_depth": App.tr("Sense of depth"),
             "sample_y": App.tr("Sense of y"),
-            "toward": App.tr("Toward the viewer")
+            "toward": App.tr("Toward the viewer"),
+            "with_prewarm": App.tr("Runs during the prewarm"),
+            "after_prewarm": App.tr("Starts with the first frame")
         })
 }

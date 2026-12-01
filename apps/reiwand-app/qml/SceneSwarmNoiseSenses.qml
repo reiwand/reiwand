@@ -10,6 +10,7 @@ GridLayout {
     required property var field
     readonly property var ys: ["down", "up"]
     readonly property var depths: ["away", "toward"]
+    readonly property var clocks: ["with_prewarm", "after_prewarm"]
 
     columns: 2
 
@@ -39,5 +40,19 @@ GridLayout {
         onActivated: index => senses.panel.patch(senses.field.index, n => n.sample_depth = senses.depths[index])
         QQC2.ToolTip.visible: hovered
         QQC2.ToolTip.text: App.tr("With perspective, toward the viewer reads the noise as a program whose depth grows toward the viewer does: the swirls come out mirrored front to back, and the depth push turns with them, while the particles keep their place")
+    }
+
+    QQC2.Label {
+        text: App.tr("Drift clock")
+    }
+
+    QQC2.ComboBox {
+        objectName: "noiseClock"
+        Layout.fillWidth: true
+        model: [App.tr("Runs during the prewarm"), App.tr("Starts with the first frame")]
+        currentIndex: Math.max(0, senses.clocks.indexOf(senses.field.clock))
+        onActivated: index => senses.panel.patch(senses.field.index, n => n.clock = senses.clocks[index])
+        QQC2.ToolTip.visible: hovered
+        QQC2.ToolTip.text: App.tr("Starting with the first frame holds the drift still while the system prewarms, so the first frame shows particles that have already flowed in the field on screen")
     }
 }

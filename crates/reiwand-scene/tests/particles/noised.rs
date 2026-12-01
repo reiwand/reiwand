@@ -101,7 +101,7 @@ fn the_noise_field_phase_of_time_wraps_without_a_jump() {
     for t in [3.0, 5.2e5 + 0.37, 1.0e7] {
         let at = |t: f64| {
             let mut x = s;
-            x.phases(t);
+            x.phases(t, 0.0);
             x.forces[1][3]
         };
         let moved = (at(t + 1.0 / 60.0) - at(t)).rem_euclid(SIMPLEX_PERIOD as f32);

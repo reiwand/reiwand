@@ -18,10 +18,10 @@ fn the_turbulence_phase_stays_small_after_days_of_clock() {
     sim.forces[0] = [3.0, 20.0, 0.05, 0.0];
     sim.forces[1] = [30.0, 0.2, 1.0, 1.0];
     for days in [0.0, 1.0, 3.0, 30.0] {
-        sim.phases(days * 86_400.0 + 0.5);
+        sim.phases(days * 86_400.0 + 0.5, 0.0);
         let phase = sim.forces[2];
         assert!((0.0..256.0).contains(&phase[0]) && (0.0..256.0).contains(&phase[1]), "{days}: {phase:?}");
     }
-    sim.phases(256.0 / 0.2);
+    sim.phases(256.0 / 0.2, 0.0);
     assert!(sim.forces[2][1] < 1e-2 || sim.forces[2][1] > 255.99, "{:?}", sim.forces[2]);
 }

@@ -58,7 +58,7 @@
   "Remove the N imported wallpapers this version of Reiwand cannot read?" before removing them and
   deleting their copies for good (`reiwand-ctl lib rm --unread`). "Cannot read" is `unread:yes
   local:yes`: imported packages that do not open, which includes every scene made for an earlier
-  scene format (`reiwand.scene/4` once the current format is `reiwand.scene/7`, not only
+  scene format (`reiwand.scene/4` once the current format is `reiwand.scene/8`, not only
   `reiwand.scene/2`), packages in an unknown format and damaged files. It never includes images,
   videos, packages that open (web pages among them), folder items or repository installs. Nothing
   is kept: such a scene comes back only by importing a version made for the current format, which

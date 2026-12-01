@@ -52,7 +52,8 @@ pub(super) fn forces(sim: &mut Sim, s: &System, room: &Room, cx: &Context) {
                 let (s, p, m) = (n.strength, n.phase, n.mask);
                 let up = u8::from(n.sample_y == super::SampleY::Up);
                 let toward = u8::from(n.sample_depth == super::SampleDepth::Toward);
-                let senses = f32::from(up | toward << 1);
+                let after = u8::from(n.clock == super::NoiseClock::AfterPrewarm);
+                let senses = f32::from(up | toward << 1 | after << 2);
                 ([17.0, s.min, s.max, n.scale], [p.min, p.max, n.drift, 0.0], [m[0], m[1], m[2], senses])
             }
             Force::Oscillate(w) => {

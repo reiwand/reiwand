@@ -23619,6 +23619,22 @@ msgstr "Alejándose de quien mira"
 msgid "With perspective, toward the viewer reads the noise as a program whose depth grows toward the viewer does: the swirls come out mirrored front to back, and the depth push turns with them, while the particles keep their place"
 msgstr "Con perspectiva, hacia quien mira lee el ruido como un programa cuya profundidad crece hacia quien mira: los remolinos salen en espejo de delante atrás, y el empuje en profundidad gira con ellos, mientras las partículas mantienen su lugar"
 
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
+msgid "Drift clock"
+msgstr "Reloj de la deriva"
+
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
+msgid "Runs during the prewarm"
+msgstr "Corre durante el precalentamiento"
+
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
+msgid "Starts with the first frame"
+msgstr "Empieza con el primer cuadro"
+
+#: apps/reiwand-app/qml/SceneSwarmNoiseSenses.qml
+msgid "Starting with the first frame holds the drift still while the system prewarms, so the first frame shows particles that have already flowed in the field on screen"
+msgstr "Empezar con el primer cuadro deja quieta la deriva mientras el sistema se precalienta, así el primer cuadro muestra partículas que ya han fluido en el campo que está en pantalla"
+
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "Mesh sheet"
 msgstr "Hoja de la malla"

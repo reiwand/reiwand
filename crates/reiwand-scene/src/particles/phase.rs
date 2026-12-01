@@ -22,7 +22,7 @@ pub fn runtime(row: [[f32; 4]; 3], t: f64) -> f32 {
 }
 
 impl Sim {
-    pub fn phases(&mut self, t: f64) {
+    pub fn phases(&mut self, t: f64, shown: f64) {
         for e in 0..(self.counts[1] as usize).min(MAX_EMITTERS2) {
             match self.shapes[e] {
                 6 => self.emitters[4 * e + 1][3] = wrap(f64::from(self.emitters[4 * e + 1][3]) * t, 360.0),
@@ -52,7 +52,9 @@ impl Sim {
                 self.forces[4 * k + 2][1] = wrap(f64::from(a[1]) * t, lattice);
             }
             if f[0] as u32 == 17 {
-                let moved = f64::from(a[2]) * f64::from(f[3]) * t;
+                let held = b[3] as u32 & 4 == 4;
+                let clock = if held { (t - shown).max(0.0) } else { t };
+                let moved = f64::from(a[2]) * f64::from(f[3]) * clock;
                 self.forces[4 * k + 1][3] = wrap(moved, super::SIMPLEX_PERIOD);
             }
             if f[0] as u32 == 15 && f[1] as u32 == 1 {

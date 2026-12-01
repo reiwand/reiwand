@@ -3,7 +3,7 @@ use super::*;
 fn phased(base: &Sim, t: f64) -> Sim {
     let mut s = *base;
     s.clock[1] = t as f32;
-    s.phases(t);
+    s.phases(t, 0.0);
     s
 }
 

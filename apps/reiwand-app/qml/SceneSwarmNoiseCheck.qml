@@ -25,7 +25,7 @@ QtObject {
             throw new Error("noise: the added noise field is not listed: " + JSON.stringify(tools.info.noises));
         const index = panel.list[0].index, at = "/scene/particles/flakes/forces/" + index;
         const written = read(at + "/noise_field");
-        for (const key of ["strength", "phase", "scale", "drift", "mask", "sample_y", "sample_depth"])
+        for (const key of ["strength", "phase", "scale", "drift", "mask", "sample_y", "sample_depth", "clock"])
             if (written?.[key] === undefined)
                 throw new Error("noise: the added noise field does not write " + key + ": " + JSON.stringify(written));
         if (JSON.stringify(read(at + "/window")) !== "[0,0,1,1]")
@@ -54,6 +54,12 @@ QtObject {
         depth.activated(1);
         if (read(at + "/noise_field/sample_depth") !== "toward" || panel.list[0].sample_depth !== "toward" || depth.currentIndex !== 1)
             throw new Error("noise: the panel did not turn the reading of depth toward the viewer: " + JSON.stringify(read(at)));
+        const clock = CheckKit.find(panel, c => c.objectName === "noiseClock");
+        if (written.clock !== "with_prewarm" || !clock || clock.currentIndex !== 0)
+            throw new Error("noise: the added noise field does not offer its drift clock running during the prewarm: " + JSON.stringify(written));
+        clock.activated(1);
+        if (read(at + "/noise_field/clock") !== "after_prewarm" || panel.list[0].clock !== "after_prewarm" || clock.currentIndex !== 1)
+            throw new Error("noise: the panel did not start the drift clock with the first frame: " + JSON.stringify(read(at)));
         const windows = Qt.createComponent("SceneSwarmWindows.qml").createObject(page, {
                 "tools": tools
             });

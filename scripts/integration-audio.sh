@@ -8,7 +8,7 @@ def package(name, scene, files, inputs=(), features=()):
                 "inputs": list(inputs), "requires": {"features": list(features)},
                 "content": {"rating": "general"}, "photosensitive": False, "origin": {"kind": "original"},
                 "license": "CC0-1.0", "kind": "scene", "entry": "scene.json", "previews": {"thumbnail": "preview.png"}}
-    scene = {"schema": "reiwand.scene/7", "canvas": {"size": [64, 32], "fit": "stretch"}, **scene}
+    scene = {"schema": "reiwand.scene/8", "canvas": {"size": [64, 32], "fit": "stretch"}, **scene}
     with zipfile.ZipFile(f"{sys.argv[1]}/{name}.wpak", "w") as out:
         out.writestr("manifest.json", json.dumps(manifest))
         out.writestr("scene.json", json.dumps(scene))

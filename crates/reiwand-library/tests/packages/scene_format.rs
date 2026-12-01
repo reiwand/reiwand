@@ -3,14 +3,17 @@ use std::io::{Read, Write};
 
 fn scene(schema: &str) -> String {
     let system = json!({ "capacity": 4, "emitters": [{ "shape": { "point": [0, 0] }, "rate": 1 }],
-        "init": { "life": [1, 1], "speed": [0, 0], "size": [2, 2] } });
+        "init": { "life": [1, 1], "speed": [0, 0], "size": [2, 2] },
+        "forces": [{ "noise_field": { "strength": { "min": 10, "max": 40 }, "phase": { "min": 0, "max": 100 },
+            "scale": 0.01, "drift": 5, "mask": [1, 1, 0], "sample_y": "down", "sample_depth": "away",
+            "clock": "with_prewarm" } }] });
     let layers = json!([{ "blend_space": "canvas", "id": "p", "type": "particles", "system": "s" }]);
-    let text = json!({ "schema": "reiwand.scene/7", "canvas": { "size": [64, 32] }, "layers": layers,
+    let text = json!({ "schema": "reiwand.scene/8", "canvas": { "size": [64, 32] }, "layers": layers,
         "particles": { "s": system } });
     let mut doc: serde_json::Value = serde_json::from_str(&reiwand_fill::whole(&text.to_string())).unwrap();
-    if schema != "reiwand.scene/7" {
+    if schema != "reiwand.scene/8" {
         doc["schema"] = json!(schema);
-        doc["particles"]["s"]["init"]["tilt"].as_object_mut().unwrap().remove("angle_exponent");
+        doc["particles"]["s"]["forces"][0]["noise_field"].as_object_mut().unwrap().remove("clock");
     }
     doc.to_string()
 }
@@ -27,7 +30,7 @@ fn previous(path: &Path) {
     let mut out = zip::ZipWriter::new(fs::File::create(path).unwrap());
     for (name, data) in files {
         out.start_file(name.clone(), zip::write::SimpleFileOptions::default()).unwrap();
-        let old = scene("reiwand.scene/6");
+        let old = scene("reiwand.scene/7");
         out.write_all(if name == "scene.json" { old.as_bytes() } else { &data }).unwrap();
     }
     out.finish().unwrap();
@@ -54,7 +57,7 @@ fn a_scene_of_the_previous_format_is_converted_when_the_library_reads_it_after_a
     fs::create_dir_all(&source).unwrap();
     fs::create_dir_all(&root).unwrap();
     fs::write(source.join("manifest.json"), manifest.to_json().unwrap()).unwrap();
-    fs::write(source.join("scene.json"), scene("reiwand.scene/7")).unwrap();
+    fs::write(source.join("scene.json"), scene("reiwand.scene/8")).unwrap();
     let wpak = root.join("dots.wpak");
     reiwand_format::build(&source, &wpak, &Limits::default()).unwrap();
     let mut library = Library::open(&db).unwrap();

@@ -73,7 +73,11 @@ The newer fields behave as follows.
   strength `s = strength.min + u·(strength.max − strength.min)` (pixels per second squared, negative
   pushes the other way) and the phase `φ = phase.min + u·(phase.max − phase.min)` (pixels). It reads
   the noise at `p = (x + φ + t·drift, σy + φ + t·drift, τz + φ + t·drift)·scale`, `t` being the
-  seconds of the clock of the system and `drift` in pixels per second, and accelerates the particle by
+  seconds of the clock of the system and `drift` in pixels per second (with `clock` `with_prewarm`,
+  the seconds since the system started, its `prewarm` included; with `after_prewarm`, `0` for every
+  step of the `prewarm` and then the seconds since the first shown frame, `max(0, T − W)` with `T`
+  the seconds since the system started and `W` the seconds its `prewarm` walked; a seek that warms
+  the system up to a later time counts that time after `W`), and accelerates the particle by
   `s·mask·(N(p.x, p.y, p.z), σN(p.z, p.x, p.y), τN(p.y, p.z, p.x))`, times its `window`, where `σ` is
   `1` with `sample_y` `down` (y as the canvas counts it, downwards) and `−1` with `up` (the noise read
   with y counted upwards, and its y push turned the same way, so the field is the mirror image of

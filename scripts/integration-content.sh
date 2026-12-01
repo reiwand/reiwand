@@ -10,7 +10,7 @@ base = dict(common, id="org.example.base", version="1.2.0", title="Base", kind="
             properties={"tint": {"type": "color", "label": "Tint", "default": "#0000ff"}},
             display=dict(fit=None, zoom=None, position=None, background=None, span=None, flip=None, accent={"prop": "tint"}), playback=dict(end=None, loop=None, max_fps=12, muted=None, speed=None, start=None, volume=None),
             requires={"features": ["accent", "playback2"]})
-scene = {"schema": "reiwand.scene/7", "canvas": {"size": [64, 32], "fit": "stretch"},
+scene = {"schema": "reiwand.scene/8", "canvas": {"size": [64, 32], "fit": "stretch"},
          "layers": [{ "blend_space": "canvas", "id": "tint", "type": "solid", "color": {"prop": "tint"}, "size": [64, 32]}]}
 preset = dict(common, id="org.example.base-green", version="1.0.0", title="Base in green", kind="preset",
               entry="preset.json", requires={"features": ["packages", "preset"],

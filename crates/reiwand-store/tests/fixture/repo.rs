@@ -59,7 +59,7 @@ impl Repo {
         fs::create_dir_all(&src).unwrap();
         let manifest = Manifest { kind: Kind::Scene, entry: "scene.json".into(), ..manifest(id, version) };
         fs::write(src.join("manifest.json"), manifest.to_json().unwrap()).unwrap();
-        let scene = r##"{"schema": "reiwand.scene/7", "canvas": {"size": [64, 32]},
+        let scene = r##"{"schema": "reiwand.scene/8", "canvas": {"size": [64, 32]},
             "layers": [{ "blend_space": "canvas", "id": "fill", "type": "solid", "color": "#336699"}]}"##;
         fs::write(src.join("scene.json"), reiwand_fill::whole(scene)).unwrap();
         fs::write(src.join("preview.png"), PNG).unwrap();

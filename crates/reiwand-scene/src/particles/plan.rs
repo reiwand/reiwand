@@ -106,9 +106,13 @@ impl Swarm {
                         let share = n as f32 * WARM / warm;
                         let late = |w: &f32| f64::from((warm - (w + held).min(MAX_PREWARM2)) * share);
                         self.late = own.iter().map(late).collect();
+                        self.shown = n as f64 * f64::from(WARM) * f64::from(most) / f64::from(warm);
                         (n, WARM)
                     }
-                    false => (usize::from(root.first_step == FirstStep::AtStart), STEP),
+                    false => {
+                        self.shown = 0.0;
+                        (usize::from(root.first_step == FirstStep::AtStart), STEP)
+                    }
                 }
             }
             Some(last) => self.span((due, self.written(systems, flock)), now - last),

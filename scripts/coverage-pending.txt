@@ -244,6 +244,7 @@ MeshPart.clip_to
 MeshPart.visible
 Moment=spawn
 Moment=static
+NoiseClock=after_prewarm
 OffsetNoise.distance
 OffsetNoise.noise_scale
 OffsetNoise.noise_speed

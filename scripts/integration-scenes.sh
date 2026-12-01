@@ -32,7 +32,7 @@ manifest = {"schema": "reiwand.wpak/3", "id": "org.example.glow", "version": "1.
             "content": {"rating": "general"}, "photosensitive": False, "origin": {"kind": "original"}, "license": "CC0-1.0", "kind": "scene", "entry": "scene.json", "previews": {"thumbnail": "preview.png"},
             "properties": {"tint": {"type": "color", "label": "Tint", "default": "#0000ff"}},
             "presets": [{"id": "warm", "values": {"tint": "#ff0000"}}]}
-scene = {"schema": "reiwand.scene/7", "canvas": {"size": [64, 32], "fit": "stretch"},
+scene = {"schema": "reiwand.scene/8", "canvas": {"size": [64, 32], "fit": "stretch"},
          "assets": {"backdrop": {"path": "assets/backdrop.png"}},
          "layers": [{ "blend_space": "canvas", "id": "backdrop", "type": "image", "filter_values": "light", "image": "backdrop"},
                     { "blend_space": "canvas", "id": "tint", "type": "solid", "color": {"prop": "tint"}, "size": [32, 16]}]}
@@ -88,7 +88,7 @@ python3 - "$scene/clip.wpak" "$ROOT/tests/fixtures/magenta-64x32.webm" "$ROOT/te
 import json, sys, zipfile
 manifest = {"schema": "reiwand.wpak/3", "id": "org.example.clip", "version": "1.0.0", "title": "Clip",
             "content": {"rating": "general"}, "photosensitive": False, "origin": {"kind": "original"}, "license": "CC0-1.0", "kind": "scene", "entry": "scene.json", "previews": {"thumbnail": "preview.png"}}
-scene = {"schema": "reiwand.scene/7", "canvas": {"size": [64, 32], "fit": "stretch"},
+scene = {"schema": "reiwand.scene/8", "canvas": {"size": [64, 32], "fit": "stretch"},
          "assets": {"clip": {"path": "assets/clip.webm"}},
          "layers": [{ "blend_space": "canvas", "id": "clip", "type": "video", "video": "clip", "size": [64, 32]}]}
 with zipfile.ZipFile(sys.argv[1], "w") as package:
@@ -113,7 +113,7 @@ knobs = dict(common, id="org.example.knobs", title="Knobs", kind="scene", entry=
     "key": {"type": "text", "label": "Key", "secret": True},
     "photo": {"type": "file", "label": "Photo", "accept": ["image", "video"], "default_asset": "backdrop"}},
     presets=[{"id": "warm", "label": "Warm", "values": {"tint": "#ff0000"}}])
-scene = {"schema": "reiwand.scene/7", "canvas": {"size": [64, 32], "fit": "stretch"},
+scene = {"schema": "reiwand.scene/8", "canvas": {"size": [64, 32], "fit": "stretch"},
          "assets": {"backdrop": {"path": "assets/backdrop.png"}},
          "timelines": [{"id": "flash", "duration": 2, "autoplay": False, "trigger": "prop:flash"}],
          "layers": [{ "blend_space": "canvas", "id": "backdrop", "type": "image", "filter_values": "light", "image": {"prop": "photo"}},

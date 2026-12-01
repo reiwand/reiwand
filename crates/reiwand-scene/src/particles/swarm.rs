@@ -41,6 +41,7 @@ pub struct Swarm {
     pub(super) acc: f64,
     pub(super) sim: f64,
     pub(super) start: f64,
+    pub(super) shown: f64,
     pub(super) death: Vec<f64>,
     pub(super) beat: bool,
     pub(super) buttons: u8,

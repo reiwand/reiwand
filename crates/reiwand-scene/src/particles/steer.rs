@@ -104,6 +104,14 @@ pub struct NoiseField {
     pub mask: [f32; 3],
     pub sample_y: SampleY,
     pub sample_depth: SampleDepth,
+    pub clock: NoiseClock,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum NoiseClock {
+    WithPrewarm,
+    AfterPrewarm,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
