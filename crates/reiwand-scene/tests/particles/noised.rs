@@ -131,3 +131,32 @@ fn the_noise_field_read_upwards_moves_a_particle_as_the_mirror_of_one_read_downw
     let same = at(-40.0, "down");
     assert!(same.iter().zip(&up).any(|(a, b)| (a.pos[0] - b.pos[0]).abs() > 0.5), "up reads other noise");
 }
+
+#[test]
+fn the_noise_field_read_toward_the_viewer_moves_a_particle_as_the_mirror_of_one_read_away() {
+    let at = |depth: f32, sense: &str, mask: Json| {
+        let mut f = field([40.0, 120.0], 12.0);
+        (f["sample_depth"], f["mask"]) = (json!(sense), mask);
+        let mut s = noisy(f);
+        s["perspective"] = json!({ "focal": 494.82, "near": 1, "drag": "plane" });
+        s["init"]["depth"] = json!([depth, depth]);
+        let all = run(&scene(s, true), 30, Quality::Q3).particles;
+        all.into_iter().filter(|p| p.age < p.life).collect::<Vec<_>>()
+    };
+    let (away, toward) = (at(300.0, "away", json!([1, 1, 1])), at(-300.0, "toward", json!([1, 1, 1])));
+    assert_eq!(toward.len(), 40);
+    for (a, t) in away.iter().zip(&toward) {
+        assert!(
+            (t.pos[0] - a.pos[0]).abs() < 1e-3 && (t.pos[1] - a.pos[1]).abs() < 1e-3,
+            "{a:?} against {t:?}"
+        );
+        assert!((t.depth[0] + a.depth[0]).abs() < 1e-2, "the depth push turns with the reading");
+    }
+    let flat = |sense: &str| at(-300.0, sense, json!([1, 0, 0]));
+    let (read_away, read_toward) = (flat("away"), flat("toward"));
+    assert!(
+        read_away.iter().all(|p| p.depth[0] == -300.0) && read_toward.iter().all(|p| p.depth[0] == -300.0)
+    );
+    let apart = read_away.iter().zip(&read_toward).map(|(a, t)| (a.pos[0] - t.pos[0]).abs());
+    assert!(apart.fold(0.0f32, f32::max) > 0.5, "toward reads other noise");
+}

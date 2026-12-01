@@ -50,8 +50,10 @@ pub(super) fn forces(sim: &mut Sim, s: &System, room: &Room, cx: &Context) {
             Force::Noise(k) => ([7.0, k.get(cx), 0.0, 0.0], NONE, NONE),
             Force::NoiseField(n) => {
                 let (s, p, m) = (n.strength, n.phase, n.mask);
-                let up = f32::from(u8::from(n.sample_y == super::SampleY::Up));
-                ([17.0, s.min, s.max, n.scale], [p.min, p.max, n.drift, 0.0], [m[0], m[1], m[2], up])
+                let up = u8::from(n.sample_y == super::SampleY::Up);
+                let toward = u8::from(n.sample_depth == super::SampleDepth::Toward);
+                let senses = f32::from(up | toward << 1);
+                ([17.0, s.min, s.max, n.scale], [p.min, p.max, n.drift, 0.0], [m[0], m[1], m[2], senses])
             }
             Force::Oscillate(w) => {
                 let what = match w.what {

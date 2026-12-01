@@ -6,6 +6,9 @@ fn current() -> Value {
     let systems = doc["particles"].as_object_mut().unwrap();
     let first = systems.values_mut().next().unwrap();
     first["perspective"] = json!({ "focal": 500, "near": 1, "drag": "plane" });
+    let noise = json!({ "strength": { "min": 10, "max": 40 }, "phase": { "min": 0, "max": 100 }, "scale": 0.01,
+        "drift": 5, "mask": [1, 1, 0], "sample_y": "down", "sample_depth": "away" });
+    first["forces"].as_array_mut().unwrap().push(json!({ "noise_field": noise }));
     doc
 }
 
@@ -15,6 +18,9 @@ fn before(mut doc: Value) -> Value {
         system.as_object_mut().unwrap().remove("drag_law");
         if let Some(seen) = system["perspective"].as_object_mut() {
             seen.remove("drag");
+        }
+        for force in system["forces"].as_array_mut().into_iter().flatten() {
+            force.get_mut("noise_field").and_then(Value::as_object_mut).map(|n| n.remove("sample_depth"));
         }
     }
     doc

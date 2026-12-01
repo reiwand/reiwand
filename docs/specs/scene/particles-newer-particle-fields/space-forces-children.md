@@ -72,12 +72,15 @@ The newer fields behave as follows.
   for each particle (the random number every particle draws when it is born) and gives it the
   strength `s = strength.min + u·(strength.max − strength.min)` (pixels per second squared, negative
   pushes the other way) and the phase `φ = phase.min + u·(phase.max − phase.min)` (pixels). It reads
-  the noise at `p = (x + φ + t·drift, σy + φ + t·drift, z + φ + t·drift)·scale`, `t` being the
+  the noise at `p = (x + φ + t·drift, σy + φ + t·drift, τz + φ + t·drift)·scale`, `t` being the
   seconds of the clock of the system and `drift` in pixels per second, and accelerates the particle by
-  `s·mask·(N(p.x, p.y, p.z), σN(p.z, p.x, p.y), N(p.y, p.z, p.x))`, times its `window`, where `σ` is
+  `s·mask·(N(p.x, p.y, p.z), σN(p.z, p.x, p.y), τN(p.y, p.z, p.x))`, times its `window`, where `σ` is
   `1` with `sample_y` `down` (y as the canvas counts it, downwards) and `−1` with `up` (the noise read
   with y counted upwards, and its y push turned the same way, so the field is the mirror image of
-  `down`); x, y and z are the position of the particle in the system, read once per
+  `down`), and `τ` is `1` with `sample_depth` `away` (depth as `perspective` counts it, growing away
+  from the viewer) and `−1` with `toward` (the noise read with depth growing toward the viewer, and
+  its depth push turned the same way; the depth that scales the particle on screen is not changed);
+  x, y and z are the position of the particle in the system, read once per
   simulation step at the position and clock of the start of the step and integrated as a plain
   acceleration: the step adds acceleration·step to the velocity (1/60 s live), with no damping or
   scaling of its own (the `drag` force and `cap` of the system act on the sum of the forces as

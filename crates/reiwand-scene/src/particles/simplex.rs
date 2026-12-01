@@ -78,8 +78,8 @@ pub fn simplex_field([x, y, z]: [f32; 3]) -> [f32; 3] {
 pub(super) fn pushed(p: &super::Particle, [f, a, b]: [[f32; 4]; 3], z: f32) -> [f32; 3] {
     let lerp = super::motion::lerp;
     let (strength, phase) = (lerp(f[1], f[2], p.rand), lerp(a[0], a[1], p.rand));
-    let sense = if b[3] > 0.5 { -1.0 } else { 1.0 };
-    let n = simplex_field([p.pos[0], sense * p.pos[1], z].map(|v| (v + phase) * f[3] + a[3]));
-    let signs = [1.0, sense, 1.0];
+    let bits = b[3] as u32;
+    let signs = [0, 1, 2].map(|i| if i > 0 && bits >> (i - 1) & 1 == 1 { -1.0 } else { 1.0 });
+    let n = simplex_field([p.pos[0], signs[1] * p.pos[1], signs[2] * z].map(|v| (v + phase) * f[3] + a[3]));
     [0, 1, 2].map(|i| strength * signs[i] * b[i] * n[i])
 }

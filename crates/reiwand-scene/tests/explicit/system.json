@@ -27,7 +27,7 @@
     { "slow_near": { "target": [100, 50], "inner": 5, "outer": 10, "factor": 0 } },
     { "keep_between": { "from": [0, 0], "to": [5, 5], "strength": 2000 } },
     { "remap": { "input": "age", "in": [0, 1], "output": "size", "out": [1, 4] } },
-    { "noise_field": { "strength": { "min": 10, "max": 40 }, "phase": { "min": 0, "max": 100 }, "scale": 0.01, "drift": 5, "mask": [1, 1, 0], "sample_y": "down" } },
+    { "noise_field": { "strength": { "min": 10, "max": 40 }, "phase": { "min": 0, "max": 100 }, "scale": 0.01, "drift": 5, "mask": [1, 1, 0], "sample_y": "down", "sample_depth": "away" } },
     { "drag": 0.2 }
   ],
   "collide": [{ "bounds": "canvas", "bounce": 0.5 }],

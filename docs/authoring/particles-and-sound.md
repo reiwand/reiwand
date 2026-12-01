@@ -109,7 +109,8 @@ how they are drawn. The recipe goes in `particles` of `scene.json`, with an id p
         {
           "noise_field": {
             "strength": { "min": 40, "max": 160 }, "phase": { "min": 0, "max": 600 },
-            "scale": 0.003, "drift": 20, "mask": [1, 0.6, 0], "sample_y": "down"
+            "scale": 0.003, "drift": 20, "mask": [1, 0.6, 0], "sample_y": "down",
+            "sample_depth": "away"
           },
           "ramp": "linear", "window": [0, 0.15, 1, 1]
         },
@@ -138,7 +139,8 @@ a 1920×1080 canvas draws the system's `[0, 0]` in the middle of the canvas, but
 corner `[1920, 1080]`; with `"scale": [1, -1]` a particle 300 px above the middle lands 840 px
 below the canvas and nothing shows. To mirror around the system's `[0, 0]` instead, write
 `"origin": [0, 0]` and put that point with `position`, as `"position": [960, 540]`. To read only
-the noise of a `noise_field` upwards, without mirroring the particles, use its `sample_y`.
+the noise of a `noise_field` upwards, without mirroring the particles, use its `sample_y`; to read
+its depth toward the viewer, its `sample_depth`.
 
 The `particles` layer:
 

@@ -82,7 +82,8 @@ fn simplex(p: vec3<f32>) -> f32 {
 
 fn pushed(p: Particle, f: vec4<f32>, a: vec4<f32>, b: vec4<f32>, z: f32) -> vec3<f32> {
     let strength = lerp(f.y, f.z, p.rand);
-    let sense = vec3<f32>(1.0, select(1.0, -1.0, b.w > 0.5), 1.0);
+    let bits = u32(b.w);
+    let sense = vec3<f32>(1.0, select(1.0, -1.0, (bits & 1u) == 1u), select(1.0, -1.0, (bits & 2u) == 2u));
     let q = (vec3<f32>(p.pos, z) * sense + lerp(a.x, a.y, p.rand)) * f.w + a.w;
     let n = vec3<f32>(simplex(q), simplex(q.zxy), simplex(q.yzx));
     return strength * sense * b.xyz * n;

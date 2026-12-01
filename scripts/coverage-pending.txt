@@ -347,6 +347,7 @@ Rope.subdivide
 Rope.uv_scale
 Rope.uv_scroll
 Rope.width
+SampleDepth=toward
 SampleY=up
 Scene.ext
 Scene.pools

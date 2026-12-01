@@ -18,7 +18,7 @@ fn noisy(more: Value) -> Value {
 
 fn sensed(more: Value, sense: &str) -> Value {
     let field = json!({ "strength": { "min": STRENGTH[0], "max": STRENGTH[1] }, "phase": { "min": PHASE[0], "max": PHASE[1] },
-        "scale": SCALE, "drift": DRIFT, "mask": MASK, "sample_y": sense });
+        "scale": SCALE, "drift": DRIFT, "mask": MASK, "sample_y": sense, "sample_depth": "away" });
     let mut s =
         system(json!({ "box": { "from": [20, 15], "to": [140, 65] } }), json!({ "life": [30, 30] }), more);
     s["emitters"] =
@@ -78,7 +78,12 @@ fn the_noise_field_agrees_on_both_paths_in_the_plane_and_in_depth() {
     let mut deep = noisy(json!({ "perspective": { "focal": 600, "near": 1, "drag": "plane" } }));
     deep["init"]["depth"] = json!([0, 200]);
     deep["forces"][0]["noise_field"]["mask"] = json!([1, 1, 1]);
-    let Some(found) = both(r, &json!({ "s": deep }), &layers(), 20) else { return };
+    let Some(found) = both(r, &json!({ "s": deep.clone() }), &layers(), 20) else { return };
     agree("noise field in depth", &found, 0.05);
     assert!(found[1].iter().any(|p| p.depth[1].abs() > 1.0), "depth moves with the third axis");
+    deep["forces"][0]["noise_field"]["sample_depth"] = json!("toward");
+    let Some(toward) = both(r, &json!({ "s": deep }), &layers(), 20) else { return };
+    agree("noise field read toward the viewer", &toward, 0.05);
+    let apart = found[1].iter().zip(&toward[1]).map(|(a, t)| (a.pos[0] - t.pos[0]).abs());
+    assert!(apart.fold(0.0f32, f32::max) > 0.5, "toward reads other noise on the GPU");
 }

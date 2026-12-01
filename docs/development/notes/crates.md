@@ -422,7 +422,7 @@
 - Module: 3D simplex noise over the standard table of 256 permutations: one octave, skewed by 1/3 and unskewed by 1/6, each corner weighed by (0.6 − r²)⁴ over the 12 edge gradients, times 32, so it stays within −1..1. The gradient of a corner at cell offset (a, b, c) is `perm[i + a + perm[j + b + perm[k + c]]] % 12`, except the last corner (1, 1, 1), which takes `perm[i + 1 + perm[j + 1 + perm[k]]] % 12`. `simplex.wgsl` of the renderer computes the same numbers on the GPU.
 - `pub const SIMPLEX_PERIOD: f64 = 128.0;`: The noise adds the same value again 128 units further along all three axes at once.
 - `pub fn simplex_field([x, y, z]: [f32; 3]) -> [f32; 3] {`: The three components of the noise force at `p`: N(x, y, z), N(z, x, y) and N(y, z, x).
-- `pub(super) fn pushed(p: &super::Particle, [f, a, b]: [[f32; 4]; 3], z:`: The acceleration of the `noise_field` force packed as `[17, strength, scale]`, `[phase, drift, moved]` and `[mask, up]` on a particle at depth `z`; with `up` (`sample_y` `up`) it reads the noise at `-y` and turns the push along y.
+- `pub(super) fn pushed(p: &super::Particle, [f, a, b]: [[f32; 4]; 3], z:`: The acceleration of the `noise_field` force packed as `[17, strength, scale]`, `[phase, drift, moved]` and `[mask, senses]` on a particle at depth `z`, `senses` holding `up` (`sample_y` `up`) in its first bit and `toward` (`sample_depth` `toward`) in its second; with `up` it reads the noise at `-y` and turns the push along y, with `toward` it reads it at `-z` and turns the push in depth.
 
 ### `crates/reiwand-scene/src/particles/steer.rs`
 

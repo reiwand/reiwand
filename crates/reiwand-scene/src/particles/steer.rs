@@ -103,6 +103,7 @@ pub struct NoiseField {
     #[schemars(extend("x-range" = [0, 1]))]
     pub mask: [f32; 3],
     pub sample_y: SampleY,
+    pub sample_depth: SampleDepth,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -110,6 +111,13 @@ pub struct NoiseField {
 pub enum SampleY {
     Down,
     Up,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SampleDepth {
+    Away,
+    Toward,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]

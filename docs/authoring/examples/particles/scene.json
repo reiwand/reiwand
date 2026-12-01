@@ -515,6 +515,7 @@
               0.6,
               0
             ],
+            "sample_depth": "away",
             "sample_y": "down"
           },
           "ramp": "linear",

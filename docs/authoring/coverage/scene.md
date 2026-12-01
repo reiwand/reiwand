@@ -279,6 +279,7 @@
 | `Render.size_over_life` | [advanced-particles](../examples/advanced-particles) |
 | `Render.texture` | [scenes/campfire](../../../scenes/campfire) |
 | `Render.trail` | [advanced-particles](../examples/advanced-particles) |
+| `SampleDepth=away` | [particles](../examples/particles) |
 | `SampleY=down` | [particles](../examples/particles) |
 | `Scene.assets` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Scene.audio` | [sound](../examples/sound) |
