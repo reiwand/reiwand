@@ -7,6 +7,13 @@ pub(crate) fn first_load(
     store: &crate::store::Store,
 ) -> anyhow::Result<Result<Config, reiwand_core::ConfigError>> {
     use anyhow::Context;
+    if let reiwand_core::upgrade::Upgraded::Done { backup } = reiwand_core::upgrade::config(path)? {
+        tracing::info!(
+            "upgraded the configuration to format {}, the old file is kept beside it",
+            Config::FORMAT
+        );
+        tracing::debug!(backup = %backup.display(), "old configuration");
+    }
     if !path.exists() {
         Config::first_start(path).context("cannot write the first configuration")?;
     }

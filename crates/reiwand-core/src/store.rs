@@ -18,6 +18,8 @@ pub enum ConfigError {
     Fields(#[from] crate::explicit::ReadError),
     #[error("{path} is in format {found}, this version reads format {wanted}: {fix}")]
     Format { path: String, found: String, wanted: u32, fix: String },
+    #[error("{path} could not be upgraded from format 3 to format 4 ({why}); it was left as it was")]
+    Upgrade { path: String, why: String },
     #[error("no configuration directory could be determined")]
     NoConfigDir,
 }
@@ -100,6 +102,9 @@ impl ConfigError {
         let fix = match found {
             Some(n) if n == i64::from(wanted) => return Ok(()),
             Some(n) if n > i64::from(wanted) => "update Reiwand",
+            Some(crate::upgrade::FROM) => {
+                "the service upgrades it the next time it starts, keeping the old file beside it"
+            }
             _ => "it was made by an older version, which this version does not read; nothing was overwritten",
         };
         let found = found.map_or_else(|| "none".to_owned(), |n| n.to_string());

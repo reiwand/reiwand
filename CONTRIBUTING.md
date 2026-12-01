@@ -58,9 +58,12 @@ What each part does today is described in `docs/specs/*.md` (`scene.md`, `editor
   templates, as a prefilled value; what is saved carries every value.
 - **One version in the code.** The code knows only the current version of each format, stored data,
   route and API: no aliases of old routes, no fields kept for old clients, no readers of older
-  formats, no two models side by side. A change that breaks something is a major version and brings
-  no code that reads or converts the old one (there is no migration tool); data of another version is
-  refused with a message that says so. The change that completes it ships in the same major version.
+  formats, no two models side by side. A change that breaks something is a major version. That
+  version ships an upgrade step, kept apart from the readers, that runs by itself the first time it
+  starts and converts what it breaks from the previous major only, keeping the old file beside the
+  new one, so the user does nothing and loses nothing; the readers still read only the current
+  format. Data the step does not cover is refused with a message that says so. The change that
+  completes it ships in the same major version.
 - **Everything a user can do is also in the command line.** Each user action (library, playback,
   settings, repositories, server) has its own `reiwand-ctl` subcommand and D-Bus method
   (`apps/reiwand-ctl/tests/parity.rs` checks it). Editor actions get no subcommand of their own:

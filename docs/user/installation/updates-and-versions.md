@@ -51,10 +51,19 @@ The RPM is updated by its package manager and the Flatpak with `flatpak update`.
 Each version knows only the current format of each piece of data it stores: settings, image edits,
 permissions, accounts, library, repository records, exported files, scenes and packages.
 
-A change that breaks a format is a major version, and no program reads or converts the previous
-format.
+A change that breaks a format is a major version. The first time a new major version starts, it
+upgrades by itself what it changed from the previous major version: you do nothing and lose
+nothing, and the old file stays beside the new one.
 
-If a program finds data from another version it refuses to start or to open it, says so and
+| Version | What it upgrades |
+|---------|------------------|
+| 2.0.0 | The settings (`config.toml`, format 3 to 4): `playback.auto_pace` is gone (scenes no longer halve their frame rate by themselves) and the quality choices `min-q1` and `min-q2` become `auto`. Everything else stays as it was. The old file is kept as `config.toml.format-3`. The service does it when it starts, also in the Flatpak; the phone app does it when it opens. |
+
+If the upgrade cannot read the file, it leaves it as it was and says why: «… could not be upgraded
+from format 3 to format 4 (…); it was left as it was». Until the service has started once,
+`reiwand-ctl` says the file is in format 3 and that the service upgrades it the next time it starts.
+
+If a program finds data from any other version it refuses to start or to open it, says so and
 overwrites nothing:
 
 | Who | What it says |

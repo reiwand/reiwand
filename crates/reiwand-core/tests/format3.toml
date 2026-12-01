@@ -1,0 +1,104 @@
+format = 3
+profile = ""
+
+[default]
+image = ""
+fit = "general"
+background = "general"
+playlist = ""
+preset = ""
+clicks = "general"
+quality = "general"
+hdr = "general"
+transition = "general"
+
+[default.scenes]
+
+[outputs]
+
+# the left screen
+[outputs.DP-1]
+image = ""
+fit = "general"
+background = "general"
+playlist = ""
+preset = ""
+clicks = "general"
+quality = "min-q1"
+hdr = "general"
+transition = "general"
+
+[outputs.DP-1.scenes]
+
+[playback]
+volume = 0.3
+muted = true
+max_fps = "display"
+software_parallax = false
+allow_flashing = false
+scene_sound = true
+scene_capture = true
+duck = false
+quality = "min-q2"
+auto_pace = "smooth"
+hdr = "auto"
+lowest_below_percent = 0
+
+[transition]
+kind = "own"
+duration_ms = 600
+less_motion = "system"
+
+[pause]
+when_covered = true
+on_battery = "always"
+when_locked = true
+
+[library]
+watch = true
+thumb_cache_mb = 512
+hide_mature = false
+show_mature = false
+
+[repos]
+auto_refresh = true
+auto_update = false
+vote_counts = true
+
+[models]
+allow_download = true
+
+[media]
+remote_covers = false
+
+[network]
+private = false
+
+[rgb]
+enabled = false
+server = "127.0.0.1:6742"
+when_covered = "pause"
+
+[rgb.places]
+
+[shortcuts]
+enabled = false
+next = "LOGO+ALT+N"
+previous = "LOGO+ALT+P"
+apply = "LOGO+ALT+Return"
+cancel = "LOGO+ALT+Escape"
+
+[layout]
+bezel_mm = 0.0
+
+[layout.monitors]
+
+[layout.follow]
+
+[render]
+gpu = "auto"
+
+[surfaces]
+layer_namespace = "auto"
+
+[providers]

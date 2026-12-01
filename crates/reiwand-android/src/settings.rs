@@ -36,6 +36,9 @@ fn cached() -> Result<MutexGuard<'static, Option<Config>>, Error> {
     let mut cached = CONFIG.lock().unwrap_or_else(PoisonError::into_inner);
     if cached.is_none() {
         let path = store::dir()?.join(SHARED);
+        if reiwand_core::upgrade::config(&path)? != reiwand_core::upgrade::Upgraded::Nothing {
+            log::info!("upgraded the settings to format {}", Config::FORMAT);
+        }
         let mut config = Config::load(&path)?;
         if !std::fs::read_to_string(&path).is_ok_and(|text| text.contains("on_battery")) {
             config.pause.on_battery = reiwand_core::BatteryPause::Never;

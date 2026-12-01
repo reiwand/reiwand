@@ -136,8 +136,9 @@ first instead of a pull request.
   - an example behind a reverse proxy with automatic TLS.
 - The image is published as `ghcr.io/reiwand/reiwand-server`. A local build from the repository
   (`deploy/compose.build.yaml`) stays available.
-- The server checks the version of its data. If the data is from another version, it refuses to
-  start and says so; nothing migrates it.
+- The server checks the version of its data. A major version that changes it upgrades it from the
+  previous major by itself at the first start; data from any other version is refused, with a
+  message that says so.
 
 ## Phone
 
