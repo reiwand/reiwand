@@ -106,6 +106,7 @@ Ease=out_expo
 Ease=out_quart
 Ease=out_quint
 Ease=out_sine
+EffectDensity=picture
 EffectEmitter.angle
 EffectEmitter.to
 EmitShape:between
@@ -343,6 +344,7 @@ Rope.subdivide
 Rope.uv_scale
 Rope.uv_scroll
 Rope.width
+SampleY=up
 Scene.ext
 Scene.listens
 Scene.pools
@@ -407,6 +409,8 @@ Surface:mask
 Surface:mask.mask.threshold
 Surface:segment
 Sweep=mirror
+System.first_step
+System.first_step=one_step_in
 System.lock
 System.perspective
 Taper.position

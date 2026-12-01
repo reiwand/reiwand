@@ -118,6 +118,7 @@
 | `Ease=out_cubic` | [properties](../examples/properties) |
 | `Ease=out_quad` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Ease=step` | [timelines](../examples/timelines) |
+| `EffectDensity=screen` | [depth](../examples/depth) |
 | `EffectUse.enabled` | [stacked-effects](../examples/stacked-effects) |
 | `EffectUse.mask` | [stacked-effects](../examples/stacked-effects) |
 | `EffectUse.name` | [stacked-effects](../examples/stacked-effects) |
@@ -266,6 +267,7 @@
 | `Render.size_over_life` | [advanced-particles](../examples/advanced-particles) |
 | `Render.texture` | [scenes/campfire](../../../scenes/campfire) |
 | `Render.trail` | [advanced-particles](../examples/advanced-particles) |
+| `SampleY=down` | [particles](../examples/particles) |
 | `Scene.assets` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Scene.audio` | [sound](../examples/sound) |
 | `Scene.camera3d` | [mesh-with-bones](../examples/mesh-with-bones) |
@@ -319,6 +321,7 @@
 | `Sweep=repeat` | [advanced-particles](../examples/advanced-particles) |
 | `System.children` | [advanced-particles](../examples/advanced-particles) |
 | `System.collide` | [particles](../examples/particles) |
+| `System.first_step=at_start` | [advanced-particles](../examples/advanced-particles) |
 | `System.forces` | [advanced-particles](../examples/advanced-particles) |
 | `System.init` | [advanced-particles](../examples/advanced-particles) |
 | `System.points` | [advanced-particles](../examples/advanced-particles) |

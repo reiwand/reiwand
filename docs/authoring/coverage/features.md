@@ -171,6 +171,7 @@ On this page: `requires.features`, effects, blend modes and layers.
 | `Layer.anchor` | [canvas-and-clock](../examples/canvas-and-clock) |
 | `Layer.blend` | [advanced-particles](../examples/advanced-particles) |
 | `Layer.brightness` | [canvas-extras](../examples/canvas-extras) |
+| `Layer.effect_density` | [depth](../examples/depth) |
 | `Layer.effects` | [depth](../examples/depth) |
 | `Layer.inherit` | [animation-and-interaction](../examples/animation-and-interaction) |
 | `Layer.lighting` | [lights](../examples/lights) |
