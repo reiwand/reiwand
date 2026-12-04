@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The libraries · Reiwand</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/search.js" data-root="../../"></script>
+</head>
+<body class="page">
+<header class="bar">
+  <a class="brand" href="../../index.html"><img class="mark" src="../../assets/reiwand.svg" alt="" width="28" height="28">Reiwand <em>docs</em></a>
+  <label class="find"><span class="sr">Search the documentation</span>
+    <input type="search" id="find" placeholder="Search" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </label>
+  <a class="code" href="https://github.com/reiwand/reiwand">Source</a>
+</header>
+<div id="found" hidden></div>
+<div class="frame">
+  <nav class="side" aria-label="Documentation">
+    <details class="menu"><summary>Pages</summary><div><details><summary>Get started</summary><ul><li><a href="../../user/index.html">Getting started</a></li></ul></details><details><summary>Using Reiwand</summary><ul><li><details class=sub><summary>Desktop app</summary><ul><li class=has><details><summary><a href="../../user/app.html">The desktop app</a></summary><ul><li><a href="../../user/app/library.html">Keys and the library</a></li><li><a href="../../user/app/getting-wallpapers.html">Getting and making wallpapers</a></li><li><a href="../../user/app/lists-and-tray.html">Lists, the preview and the tray</a></li><li><a href="../../user/app/settings.html">Settings and permissions</a></li></ul></details></li><li><a href="../../user/other-desktops.html">Sway, Hyprland, river, niri and COSMIC</a></li><li><a href="../../user/keyboard-switching.html">Changing the wallpaper with the keyboard</a></li><li class=has><details><summary><a href="../../user/packages.html">Packages: rating, languages and credits</a></summary><ul><li><a href="../../user/packages/manifest.html">The package manifest</a></li><li><a href="../../user/packages/ratings-and-search.html">Mature content, flashing and search</a></li><li><a href="../../user/packages/assets-and-presets.html">Assets, presets and dependencies</a></li><li><a href="../../user/packages/playback.html">Accent color, playback and shortcuts</a></li><li><a href="../../user/packages/scene-features.html">Scene features</a></li><li><a href="../../user/packages/timelines-and-sound.html">Timelines, sound and video clocks</a></li><li><a href="../../user/packages/package-effects.html">Package effects</a></li><li><a href="../../user/packages/built-in-effects.html">Built-in effects</a></li><li><a href="../../user/packages/advanced-scenes.html">Advanced scenes</a></li><li><a href="../../user/packages/meshes.html">Skeleton meshes</a></li><li><a href="../../user/packages/particles.html">Particles</a></li><li><a href="../../user/packages/lights.html">Lights</a></li><li><a href="../../user/packages/models.html">3D models</a></li><li><a href="../../user/packages/compatibility.html">Compatibility and versions</a></li></ul></details></li><li><a href="../../user/web-wallpapers.html">Web wallpapers</a></li><li><a href="../../user/rgb-lighting.html">RGB lighting</a></li><li><a href="../../user/player.html">Media player</a></li><li class=has><details><summary><a href="../../user/privacy.html">Privacy</a></summary><ul><li><a href="../../user/privacy/network.html">Network and updates</a></li><li><a href="../../user/privacy/stored-data.html">Stored data and secrets</a></li><li><a href="../../user/privacy/scene-permissions.html">Scenes and what they can see</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Phone</summary><ul><li><a href="../../user/phone.html">The phone app</a></li><li class=has><details><summary><a href="../../user/android.html">Android</a></summary><ul><li><a href="../../user/android/install.html">Installing on Android</a></li><li><a href="../../user/android/library.html">The app and the library</a></li><li><a href="../../user/android/images.html">Images and setting the wallpaper</a></li><li><a href="../../user/android/lists.html">Lists</a></li><li><a href="../../user/android/videos.html">Videos</a></li><li><a href="../../user/android/parallax-depth.html">Parallax and depth</a></li><li><a href="../../user/android/packages.html">Packages</a></li><li><a href="../../user/android/scenes.html">Scenes</a></li><li><a href="../../user/android/media-sound-touch.html">Media, sound and touch</a></li><li><a href="../../user/android/settings.html">Settings</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Command line</summary><ul><li class=has><details><summary><a href="../../user/command-line.html">Using it from the terminal</a></summary><ul><li><a href="../../user/command-line/everyday-commands.html">Everyday commands</a></li><li><a href="../../user/command-line/stepping-with-the-keyboard.html">Stepping through wallpapers with the keyboard</a></li><li><a href="../../user/command-line/library-lists-and-packages.html">Library, lists and packages</a></li><li><a href="../../user/command-line/scripts-jobs-and-output.html">Scripts, jobs and output</a></li><li><a href="../../user/command-line/providers.html">Providers</a></li><li><a href="../../user/command-line/repositories.html">Repositories</a></li><li><a href="../../user/command-line/accounts-and-phone.html">Accounts and the phone&#x27;s repositories</a></li><li><a href="../../user/command-line/frame-rate-and-automatic-quality.html">Frame rate and automatic scene quality</a></li><li><a href="../../user/command-line/choosing-scene-quality.html">Choosing the scene quality</a></li><li><a href="../../user/command-line/hdr-power-and-motion.html">HDR, power, motion and flashing</a></li><li><a href="../../user/command-line/graphics-card.html">Choosing the graphics card</a></li><li><a href="../../user/command-line/streams-and-video-decoding.html">Streams and video decoding</a></li><li><a href="../../user/command-line/editing-images.html">Editing images</a></li><li><a href="../../user/command-line/depth-and-parallax.html">Depth maps and parallax</a></li><li><a href="../../user/command-line/parallax-layers.html">3D parallax layers</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Installation</summary><ul><li class=has><details><summary><a href="../../user/installation.html">Installation (without root)</a></summary><ul><li><a href="../../user/installation/appimage.html">Download and install the AppImage</a></li><li><a href="../../user/installation/requirements.html">Requirements</a></li><li><a href="../../user/installation/plasma.html">Setting up Plasma and the tray</a></li><li><a href="../../user/installation/updates-and-versions.html">Updates and versions</a></li><li><a href="../../user/installation/logs.html">Where the logs are</a></li></ul></details></li><li><a href="../../user/flatpak.html">Installation with Flatpak</a></li></ul></details></li></ul></details><details><summary>Your own server</summary><ul><li class=has><details><summary><a href="../../user/server.html">Your own server</a></summary><ul><li><a href="../../user/server/install.html">Installing the server</a></li><li><a href="../../user/server/configuration.html">Image and configuration</a></li><li><a href="../../user/server/https.html">HTTPS</a></li><li><a href="../../user/server/backups-and-versions.html">Backups and data from another version</a></li><li><a href="../../user/server/repositories-and-accounts.html">Repositories and accounts</a></li><li><a href="../../user/server/uploads-and-catalog.html">Uploads and the catalog</a></li><li><a href="../../user/server/taking-wallpapers-away.html">Taking a wallpaper away</a></li><li><a href="../../user/server/author-keys.html">Author keys and package tools</a></li><li><a href="../../user/server/static-repositories.html">Static repositories</a></li><li><a href="../../user/server/moving-configuration.html">Moving the configuration to another computer</a></li><li><a href="../../user/server/scenes.html">Scene properties</a></li><li><a href="../../user/server/scene-sound-and-examples.html">Example scenes and sound</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/server.html">Self-hosted server</a></summary><ul><li><a href="../../specs/server/running.html">Running</a></li><li><a href="../../specs/server/conventions.html">Conventions and Discovery and health</a></li><li><a href="../../specs/server/repository.html">Repository</a></li><li><a href="../../specs/server/catalog.html">Catalog and Accounts</a></li><li><a href="../../specs/server/uploads.html">Uploads</a></li><li><a href="../../specs/server/moderation-and-administration.html">Moderation and administration</a></li><li><a href="../../specs/server/legal-pages.html">Legal pages and Operating a public server</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/repo.html">Signed repositories</a></summary><ul><li><a href="../../specs/repo/keys-and-roles.html">Keys and roles, Signature files, Layout and Identity and URL</a></li><li><a href="../../specs/repo/formats.html">Formats and Package signatures</a></li><li><a href="../../specs/repo/online-authors.html">Online authors, Operator workflow, Client update, Package installation, Broken repositories and Client storage</a></li><li><a href="../../specs/repo/bundled-example-repository.html">Bundled example repository, Network interface and Adding a repository in the desktop app</a></li></ul></details></li></ul></details><details><summary>Creating wallpapers</summary><ul><li><details class=sub><summary>First scene</summary><ul><li><a href="../../authoring/index.html">Creating scenes</a></li><li><a href="../../authoring/start/first-scene.html">Your first scene</a></li><li class=has><details><summary><a href="../../authoring/scene.html">The scene file</a></summary><ul><li><a href="../../authoring/scene/folder.html">The folder, the clock and the assets</a></li><li><a href="../../authoring/scene/canvas.html">The canvas</a></li><li><a href="../../authoring/scene/cost.html">What a scene costs</a></li><li><a href="../../authoring/scene/values.html">Values that move</a></li><li><a href="../../authoring/scene/timelines-and-inputs.html">Timelines and inputs</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Layers</summary><ul><li class=has><details><summary><a href="../../authoring/layers.html">Layers</a></summary><ul><li><a href="../../authoring/layers/basics.html">Layer basics</a></li><li><a href="../../authoring/layers/image-and-video.html">Image and video layers</a></li><li><a href="../../authoring/layers/text.html">Text layer (text)</a></li><li><a href="../../authoring/layers/shapes.html">Shape, solid and spectrum layers</a></li><li><a href="../../authoring/layers/groups.html">Group and adjustment layers</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/properties.html">User properties</a></summary><ul><li><a href="../../authoring/properties/declaring.html">Declaring properties</a></li><li><a href="../../authoring/properties/behavior.html">Conditions, presets and translations</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/meshes.html">Meshes, bones and animation</a></summary><ul><li><a href="../../authoring/meshes/layer-and-parts.html">The mesh layer and its parts</a></li><li><a href="../../authoring/meshes/motion.html">Clips, bones and expressions</a></li><li><a href="../../authoring/meshes/attaching.html">Attached layers and models</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/3d.html">Lights, 3D, camera and depth</a></summary><ul><li><a href="../../authoring/3d/flat-lights.html">Lights on flat layers</a></li><li><a href="../../authoring/3d/models.html">3D models</a></li><li><a href="../../authoring/3d/lights-and-camera.html">Lights, shadows and the camera</a></li><li><a href="../../authoring/3d/depth-and-hdr.html">Depth and bright colors</a></li></ul></details></li><li><a href="../../authoring/transitions.html">Make and try your own transition</a></li></ul></details></li><li><details class=sub><summary>Effects</summary><ul><li class=has><details><summary><a href="../../authoring/effects.html">Effects</a></summary><ul><li><a href="../../authoring/effects/on-a-layer.html">Putting effects on a layer</a></li><li><a href="../../authoring/effects/motion.html">Motion effects</a></li><li><a href="../../authoring/effects/light-and-color.html">Light and color effects</a></li><li><a href="../../authoring/effects/blur-and-style.html">Blur, distortion and style effects</a></li><li><a href="../../authoring/effects/own-descriptor.html">Your own effect: the descriptor</a></li><li><a href="../../authoring/effects/own-shader.html">Your own effect: the shader</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Particles and sound</summary><ul><li class=has><details><summary><a href="../../authoring/particles-and-sound.html">Particles and sound</a></summary><ul><li><a href="../../authoring/particles-and-sound/systems.html">Particle systems and emitters</a></li><li><a href="../../authoring/particles-and-sound/motion.html">How particles start and move</a></li><li><a href="../../authoring/particles-and-sound/drawing.html">How particles are drawn</a></li><li><a href="../../authoring/particles-and-sound/control-points.html">Control points, children and depth</a></li><li><a href="../../authoring/particles-and-sound/sound.html">Sound</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Scripts</summary><ul><li><a href="../../authoring/scripts-guide.html">Guide for script authors</a></li><li class=has><details><summary><a href="../../authoring/scripts.html">Scripts</a></summary><ul><li><a href="../../authoring/scripts/basics.html">Script basics</a></li><li><a href="../../authoring/scripts/exports-and-events.html">Exports, events and inputs</a></li><li><a href="../../authoring/scripts/interface-scene.html">The scene from a script</a></li><li><a href="../../authoring/scripts/interface-more.html">More of the script interface</a></li><li><a href="../../authoring/scripts/testing.html">Test and debug</a></li><li><a href="../../authoring/scripts/examples.html">Complete examples</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Web</summary><ul><li class=has><details><summary><a href="../../authoring/web-wallpapers.html">Web wallpapers</a></summary><ul><li><a href="../../authoring/web-wallpapers/basics.html">The minimum web wallpaper</a></li><li><a href="../../authoring/web-wallpapers/interface.html">The page and the program</a></li><li><a href="../../authoring/web-wallpapers/isolation.html">What a page may reach</a></li><li><a href="../../authoring/web-wallpapers/phone-and-apps.html">Phones and existing applications</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Publishing</summary><ul><li class=has><details><summary><a href="../../authoring/package.html">From the scene folder to a package that others install</a></summary><ul><li><a href="../../authoring/package/manifest.html">The manifest</a></li><li><a href="../../authoring/package/manifest-rights.html">Languages, licenses and ratings</a></li><li><a href="../../authoring/package/checking.html">Previews and checking</a></li><li><a href="../../authoring/package/signing.html">Packaging and signing</a></li><li><a href="../../authoring/package/publishing.html">Publishing and copies</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/cli.html">The reiwand-ctl authoring commands</a></summary><ul><li><a href="../../authoring/cli/create.html">Create, change and import</a></li><li><a href="../../authoring/cli/view.html">Viewing the scene</a></li><li><a href="../../authoring/cli/capture.html">Capture</a></li><li><a href="../../authoring/cli/check-and-publish.html">Check, package and publish</a></li><li><a href="../../authoring/cli/actions.html">The editor&#x27;s actions from the terminal</a></li></ul></details></li><li><a href="../../authoring/provider-plugins.html">Provider plugins</a></li></ul></details></li><li><details class=sub><summary>The editor</summary><ul><li class=has><details><summary><a href="../../authoring/editor.html">The scene editor: getting started, saving, undo, preview and shortcuts</a></summary><ul><li><a href="../../authoring/editor/opening.html">The editor and its window</a></li><li><a href="../../authoring/editor/creating-and-saving.html">Creating, saving and undoing</a></li><li><a href="../../authoring/editor/checking-and-viewing.html">Problems and previews</a></li><li><a href="../../authoring/editor/cost-and-package.html">Cost, the package and the image editor</a></li><li><a href="../../authoring/editor/shortcuts.html">All keyboard shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-features.html">Scene editor</a></summary><ul><li><a href="../../authoring/editor-features/parts.html">The parts of the editor</a></li><li><a href="../../authoring/editor-features/package-and-assets.html">The package, properties and assets</a></li><li><a href="../../authoring/editor-features/problems-and-masks.html">Problems and painted masks</a></li><li><a href="../../authoring/editor-features/meshes.html">Meshes, clips and chains</a></li><li><a href="../../authoring/editor-features/particles.html">Particle tools</a></li><li><a href="../../authoring/editor-features/files-and-3d.html">Layers from files and 3D models</a></li><li><a href="../../authoring/editor-features/fbx-and-obj.html">Converting FBX and OBJ models to glTF with Blender</a></li></ul></details></li><li><a href="../../authoring/other-editor-packages.html">Web wallpapers and other packages in the editor</a></li><li class=has><details><summary><a href="../../authoring/editor-canvas.html">Canvas, layers and inspector of the editor</a></summary><ul><li><a href="../../authoring/editor-canvas/choosing-and-moving.html">Choosing and moving layers</a></li><li><a href="../../authoring/editor-canvas/view-and-canvas.html">The view and the canvas</a></li><li><a href="../../authoring/editor-canvas/layers.html">Adding and arranging layers</a></li><li><a href="../../authoring/editor-canvas/inspector-and-assets.html">The inspector, templates and assets</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-drawing.html">Drawing in the editor: shapes, text, maps, sprites and depth</a></summary><ul><li><a href="../../authoring/editor-drawing/shapes-and-text.html">Shapes, gradients and text</a></li><li><a href="../../authoring/editor-drawing/fonts-and-maps.html">Fonts, light maps and sprite sheets</a></li><li><a href="../../authoring/editor-drawing/depth.html">Depth maps and cuts</a></li><li><a href="../../authoring/editor-drawing/regions.html">Regions and the parallax model</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-effects.html">Effects, masks and shaders in the scene editor</a></summary><ul><li><a href="../../authoring/editor-effects/basics.html">Adding effects</a></li><li><a href="../../authoring/editor-effects/catalog.html">The effect catalog and parameters</a></li><li><a href="../../authoring/editor-effects/masks.html">Masks, maps and glow</a></li><li><a href="../../authoring/editor-effects/adjust-and-cost.html">Adjustment layers, rest rules and cost</a></li><li><a href="../../authoring/editor-effects/package-effects.html">Package effects and shaders</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-animation.html">Animation in the editor: timelines, keys, curves and clips</a></summary><ul><li><a href="../../authoring/editor-animation/clips-and-videos.html">Clips and videos</a></li><li><a href="../../authoring/editor-animation/keys.html">Keys and the time strip</a></li><li><a href="../../authoring/editor-animation/timelines.html">Timelines, triggers and curves</a></li><li><a href="../../authoring/editor-animation/sprites-and-rest.html">Sprites, rest rules and shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-particles-and-sound.html">Particles and sound in the editor</a></summary><ul><li><a href="../../authoring/editor-particles-and-sound/systems-and-emitters.html">Particle systems and emitters</a></li><li><a href="../../authoring/editor-particles-and-sound/starts-and-forces.html">How particles start and the forces</a></li><li><a href="../../authoring/editor-particles-and-sound/colliders-and-look.html">Colliders, trails and the look</a></li><li><a href="../../authoring/editor-particles-and-sound/sound.html">Sound layers and links</a></li><li><a href="../../authoring/editor-particles-and-sound/sound-response.html">Sound levels and shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-meshes.html">Meshes, bones and expressions in the editor</a></summary><ul><li><a href="../../authoring/editor-meshes/bones.html">Meshes and bones</a></li><li><a href="../../authoring/editor-meshes/motion-and-shapes.html">Bone motion, blend shapes and parts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-3d.html">Editor: 3D, lights, camera and materials</a></summary><ul><li><a href="../../authoring/editor-3d/models.html">Models and moving in 3D</a></li><li><a href="../../authoring/editor-3d/camera-and-lights.html">The camera and lights</a></li><li><a href="../../authoring/editor-3d/light-and-materials.html">Light, shadows and materials</a></li><li><a href="../../authoring/editor-3d/animation-and-cost.html">3D animation and cost</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-properties.html">User properties and presets in the editor</a></summary><ul><li><a href="../../authoring/editor-properties/adding.html">Adding properties</a></li><li><a href="../../authoring/editor-properties/types-and-order.html">Other types and order</a></li><li><a href="../../authoring/editor-properties/behavior.html">Following properties and conditions</a></li><li><a href="../../authoring/editor-properties/presets.html">Translations and presets</a></li><li><a href="../../authoring/editor-properties/preset-packages.html">Making a preset package</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Editor actions from the terminal</summary><ul><li><a href="../../authoring/actions.html">Editor actions and queries from the command line</a></li><li class=has><details><summary><a href="../../authoring/actions-layers.html">Actions: layers, assets and canvas</a></summary><ul><li><a href="../../authoring/actions-layers/before-you-start.html">Before you start</a></li><li><a href="../../authoring/actions-layers/layers.html">Layers</a></li><li><a href="../../authoring/actions-layers/place-and-shape-a-layer.html">Place and shape a layer</a></li><li><a href="../../authoring/actions-layers/assets.html">Assets</a></li><li><a href="../../authoring/actions-layers/canvas.html">Canvas</a></li><li><a href="../../authoring/actions-layers/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-effects.html">Actions: effects and masks</a></summary><ul><li><a href="../../authoring/actions-effects/a-layer-s-effects.html">A layer&#x27;s effects</a></li><li><a href="../../authoring/actions-effects/masks-and-painted-maps.html">Masks, painted maps and own transitions</a></li><li><a href="../../authoring/actions-effects/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-meshes.html">Actions: meshes, bones and animation</a></summary><ul><li><a href="../../authoring/actions-meshes/before-you-start-with-meshes-bones-and-a.html">Before you start and creating a mesh</a></li><li><a href="../../authoring/actions-meshes/bones-and-weights.html">Bones and weights</a></li><li><a href="../../authoring/actions-meshes/clips-and-keys.html">Clips and keys</a></li><li><a href="../../authoring/actions-meshes/blend-shapes-and-expressions.html">Blend shapes and expressions</a></li><li><a href="../../authoring/actions-meshes/kinematics-and-physics.html">Kinematics and physics</a></li><li><a href="../../authoring/actions-meshes/parts-and-attachments.html">Parts and attachments</a></li><li><a href="../../authoring/actions-meshes/play-and-blend-animations.html">Play and blend animations</a></li><li><a href="../../authoring/actions-meshes/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-particles-and-lights.html">Actions: particles, lights and sound</a></summary><ul><li><a href="../../authoring/actions-particles-and-lights/particles.html">Particles</a></li><li><a href="../../authoring/actions-particles-and-lights/lights-and-ambient-light.html">Lights and ambient light</a></li><li><a href="../../authoring/actions-particles-and-lights/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-3d.html">Actions: 3D scene</a></summary><ul><li><a href="../../authoring/actions-3d/3d-scene-how-it-works.html">How 3D works, models and groups</a></li><li><a href="../../authoring/actions-3d/3d-scene-materials.html">Materials</a></li><li><a href="../../authoring/actions-3d/3d-scene-camera-and-view.html">Camera, view, lights and shadows</a></li><li><a href="../../authoring/actions-3d/3d-scene-camera-paths.html">Camera paths and dragging handles</a></li><li><a href="../../authoring/actions-3d/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-time-and-package.html">Actions: time, package, properties and scripts</a></summary><ul><li><a href="../../authoring/actions-time-and-package/timeline-and-keys.html">Timeline and keys</a></li><li><a href="../../authoring/actions-time-and-package/package.html">Package</a></li><li><a href="../../authoring/actions-time-and-package/user-properties.html">User properties</a></li><li><a href="../../authoring/actions-time-and-package/scripts-and-templates.html">Scripts and templates</a></li><li><a href="../../authoring/actions-time-and-package/shaders.html">Shaders, undo and redo</a></li><li><a href="../../authoring/actions-time-and-package/queries.html">Queries</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Examples</summary><ul><li class=has><details><summary><a href="../../authoring/coverage.html">What each example shows</a></summary><ul><li><a href="../../authoring/coverage/features.html">Features, effects, blends and layers</a></li><li><a href="../../authoring/coverage/values-and-scripts.html">Values, triggers, files and scripts</a></li><li><a href="../../authoring/coverage/scene.html">Everything else in scene.json</a></li></ul></details></li><li><a href="../../authoring/examples/ORIGIN.html">Origin of the example files</a></li></ul></details></li></ul></details><details><summary>Reference</summary><ul><li><details class=sub><summary>Formats and interfaces</summary><ul><li class=has><details><summary><a href="../../specs/scene.html">Scene format</a></summary><ul><li><a href="../../specs/scene/every-value-is-written.html">Every value is written</a></li><li><a href="../../specs/scene/canvas-clock-and-assets.html">Canvas, clock and assets</a></li><li><a href="../../specs/scene/canvas-clock-and-assets-ktx2-textures.html">KTX2 textures</a></li><li><a href="../../specs/scene/cost-and-frame-rate.html">Cost and frame rate</a></li><li><a href="../../specs/scene/layers.html">Layers</a></li><li><a href="../../specs/scene/layers-text.html">Text</a></li><li><a href="../../specs/scene/layers-lights.html">Lights</a></li><li><a href="../../specs/scene/layers-meshes.html">Meshes</a></li><li><a href="../../specs/scene/layers-models-and-3d.html">Models and 3D</a></li><li><a href="../../specs/scene/values.html">Values</a></li><li><a href="../../specs/scene/effects.html">Effects</a></li><li><a href="../../specs/scene/effects-writing-an-effect.html">Writing an effect</a></li><li><a href="../../specs/scene/effects-package-effects.html">Package effects</a></li><li><a href="../../specs/scene/effects-package-transitions.html">Package transitions</a></li><li><a href="../../specs/scene/effects-newer-effects-and-parame.html">Newer effects and parameters</a></li><li><a href="../../specs/scene/sound.html">Sound</a></li><li><a href="../../specs/scene/particles.html">Particles</a></li><li><a href="../../specs/scene/particles-newer-particle-fields.html">Newer particle fields</a></li><li><a href="../../specs/scene/user-properties-and-presets.html">User properties and presets</a></li><li><a href="../../specs/scene/inputs.html">Inputs</a></li><li><a href="../../specs/scene/scripts.html">Scripts</a></li><li><a href="../../specs/scene/scripts-the-reiwand-module.html">The reiwand module</a></li><li><a href="../../specs/scene/scripts-parents-the-camera-shape.html">Parents, the camera, shapes, storage and folders</a></li><li><a href="../../specs/scene/scripts-when-a-script-fails.html">When a script fails, Listening to the audio from a script and Script declarations</a></li><li><a href="../../specs/scene/rebuilding-a-scene-by-hand.html">Rebuilding a scene by hand</a></li><li><a href="../../specs/scene/rebuilding-a-scene-by-hand-porting-a-shader-to-wgsl.html">Porting a shader to WGSL</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/package.html">Packages</a></summary><ul><li><a href="../../specs/package/versions.html">Versions and Manifest</a></li><li><a href="../../specs/package/display-and-playback.html">Display and playback and Rating and photosensitivity</a></li><li><a href="../../specs/package/inputs.html">Inputs</a></li><li><a href="../../specs/package/features.html">Features</a></li><li><a href="../../specs/package/profiles.html">Profiles, Platforms, Dependencies, Origin and Web pages</a></li><li><a href="../../specs/package/presets.html">Presets, Shared resources, Languages and Markup</a></li><li><a href="../../specs/package/facets-and-tags.html">Facets and tags</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/web.html">Web pages</a></summary><ul><li><a href="../../specs/web/engine.html">Engine, Frames, Lifecycle and Session and the page&#x27;s view</a></li><li><a href="../../specs/web/protocol.html">Protocol, Frame clock, Console of a preview and Sandbox</a></li><li><a href="../../specs/web/privacy.html">Privacy and The page interface</a></li><li><a href="../../specs/web/on-the-phone.html">On the phone</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/editor.html">Scene editor</a></summary><ul><li><a href="../../specs/editor/document.html">Document and Operations</a></li><li><a href="../../specs/editor/actions.html">Actions</a></li><li><a href="../../specs/editor/actions-curve-editor.html">Curve editor</a></li><li><a href="../../specs/editor/actions-from-the-command-line.html">Actions from the command line and Scripts and templates</a></li><li><a href="../../specs/editor/package-effects-and-shaders.html">Package effects and shaders and History</a></li><li><a href="../../specs/editor/inspector.html">Inspector</a></li><li><a href="../../specs/editor/inspector-shapes-text-and-fonts.html">Shapes, text and fonts, Hearing, shaping and trying a binding and Sound layers</a></li><li><a href="../../specs/editor/package-details.html">Package details</a></li><li><a href="../../specs/editor/user-properties-and-presets.html">User properties and presets</a></li><li><a href="../../specs/editor/user-properties-and-presets-mesh-layers.html">Mesh layers</a></li><li><a href="../../specs/editor/user-properties-and-presets-particle-systems.html">Particle systems</a></li><li><a href="../../specs/editor/user-properties-and-presets-lights.html">Lights</a></li><li><a href="../../specs/editor/user-properties-and-presets-models-and-3d.html">Models and 3D</a></li><li><a href="../../specs/editor/editor-frame.html">Editor frame</a></li><li><a href="../../specs/editor/editor-layouts.html">Layouts</a></li><li><a href="../../specs/editor/editor-panels.html">Editor panels</a></li><li><a href="../../specs/editor/preview.html">Preview</a></li><li><a href="../../specs/editor/pointer-areas-and-sound-bindings.html">Pointer areas and sound bindings and Shared parts</a></li><li><a href="../../specs/editor/web-pages-and-other-packages.html">Web pages and other packages</a></li><li><a href="../../specs/editor/web-pages-and-other-packages-preset-packages.html">Preset packages</a></li><li><a href="../../specs/editor/starting-points-building-and-applying.html">Starting points, building and applying</a></li><li><a href="../../specs/editor/picture-depth-tools.html">Picture depth tools</a></li><li><a href="../../specs/editor/editor-keyboard-and-non-scene-packages.html">Editor keyboard and non-scene packages and The own transition of a scene</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/dbus.html">D-Bus interface</a></summary><ul><li><a href="../../specs/dbus/conventions.html">Conventions, Errors and Streams and claims</a></li><li><a href="../../specs/dbus/layer-shell-and-x11-outputs.html">Layer-shell and X11 outputs</a></li><li><a href="../../specs/dbus/frame-rate.html">Frame rate and Video decoding</a></li><li><a href="../../specs/dbus/stream-buffers.html">Stream buffers</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1.html">io.github.reiwand.Daemon1</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-clearwallpaper-s-output.html">io.github.reiwand.Daemon1: ClearWallpaper to SetSceneProperty</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-listapplications-s-json.html">io.github.reiwand.Daemon1: ListApplications → to ShareSceneValues</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-setoption-s-key-s-value.html">io.github.reiwand.Daemon1: SetOption</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-reload.html">io.github.reiwand.Daemon1: Reload to Signal JobFinished</a></li><li><a href="../../specs/dbus/io-github-reiwand-library1.html">io.github.reiwand.Library1</a></li><li><a href="../../specs/dbus/io-github-reiwand-library1-renametag-s-from-s-to.html">io.github.reiwand.Library1: RenameTag to Signal ThumbnailReady</a></li><li><a href="../../specs/dbus/io-github-reiwand-playlists1.html">io.github.reiwand.Playlists1</a></li><li><a href="../../specs/dbus/io-github-reiwand-playlists1-history-s-output-u-limit.html">io.github.reiwand.Playlists1: History → to Signal BrowseChanged</a></li><li><a href="../../specs/dbus/io-github-reiwand-profiles1.html">io.github.reiwand.Profiles1</a></li><li><a href="../../specs/dbus/io-github-reiwand-providers1.html">io.github.reiwand.Providers1</a></li><li><a href="../../specs/dbus/io-github-reiwand-providers1-clearcache-s-id.html">io.github.reiwand.Providers1: ClearCache to RemovePlugin</a></li><li><a href="../../specs/dbus/io-github-reiwand-repos1.html">io.github.reiwand.Repos1</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1.html">io.github.reiwand.Inputs1</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1-decide-s-scene-s-key-as-.html">io.github.reiwand.Inputs1: Decide to Bands →</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1-touch-s-output-d-x-d-y-u.html">io.github.reiwand.Inputs1: Touch to SetPointer</a></li><li><a href="../../specs/dbus/io-github-reiwand-rgb1.html">io.github.reiwand.Rgb1</a></li><li><a href="../../specs/dbus/io-github-reiwand-publish1.html">io.github.reiwand.Publish1, io.github.reiwand.Carry1 and io.github.reiwand.Accounts1</a></li><li><a href="../../specs/dbus/the-app-io-github-reiwand.html">The app: io.github.reiwand</a></li><li><a href="../../specs/dbus/edits-and-spanning.html">Edits and spanning</a></li><li><a href="../../specs/dbus/scenes.html">Scenes, Scene sound and Change notification</a></li><li><a href="../../specs/dbus/jobs.html">Jobs and Thumbnails</a></li><li><a href="../../specs/dbus/json-model.html">JSON model</a></li><li><a href="../../specs/dbus/configuration-file.html">Configuration file</a></li></ul></details></li><li><a href="../../specs/export.html">Export and import file (.reiwand)</a></li><li><a href="../../specs/explicit-values.html">Explicit values</a></li><li><a href="../../specs/provider-plugins.html">Provider plugins</a></li></ul></details></li><li><details class=sub><summary>The app and its screens</summary><ul><li class=has><details><summary><a href="../../specs/library.html">Library of the desktop app</a></summary><ul><li><a href="../../specs/library/shelf.html">Shelf</a></li><li><a href="../../specs/library/see-all.html">See all, Several chosen, Damaged or missing file, No results and failures, First start, Options of a wallpaper, My presets, Permission question, Still on its poster and Damaged scene</a></li></ul></details></li><li><a href="../../specs/create.html">Create page</a></li><li class=has><details><summary><a href="../../specs/shell.html">Window of the desktop app</a></summary><ul><li><a href="../../specs/shell/image-and-tones.html">Image and tones, Menu, Skeletons, Keyboard, Choosing files and folders, Notices, Size and What a page declares</a></li><li><a href="../../specs/shell/low-band-of-the-title-screens.html">Low band of the title screens, Sources and Settings</a></li><li><a href="../../specs/shell/private-mode.html">Private mode, Name of the screens, Now block, Lists and Third-party licenses</a></li></ul></details></li><li><a href="../../specs/look.html">Look of the desktop app</a></li><li><a href="../../specs/palette.html">Interface palette</a></li><li><a href="../../specs/icon.html">Icon</a></li><li><a href="../../specs/settings-pieces.html">Pieces for what is adjusted and for what each screen says</a></li><li><a href="../../specs/choose-pieces.html">Pieces for choosing wallpapers</a></li><li><a href="../../specs/phone-daily-use.html">Phone: daily use</a></li></ul></details></li></ul></details><details open><summary>Development</summary><ul><li><a href="../../development/development.html">Development</a></li><li><a href="../../development/design.html">Design guide</a></li><li><a href="../../development/qml.html">Known QML pitfalls</a></li><li><a href="../../development/regression-net.html">Regression net</a></li><li><a href="../../guidelines.html">Reiwand guidelines</a></li><li><a href="../../development/notes/index.html">Notes from the code</a></li><li><a href="../../development/notes/app.html">The desktop app</a></li><li><a href="../../development/notes/crates.html" aria-current=page>The libraries</a></li><li><a href="../../development/notes/platforms.html">Android, integrations, packaging and scripts</a></li><li><a href="../../development/notes/services.html">The service, the command line, the server and the web helper</a></li></ul></details><details><summary>Specifications</summary><ul><li><a href="../../specs/dbus/edits-and-spanning/adjustments-and-spanning.html">Adjustments and spanning</a></li><li><a href="../../specs/dbus/edits-and-spanning/depth.html">Depth maps and depth layers</a></li><li><a href="../../specs/dbus/edits-and-spanning/edit-file.html">The edit file</a></li><li><a href="../../specs/dbus/json-model/lists-providers-inputs.html">Lists, providers, inputs and accounts</a></li><li><a href="../../specs/dbus/json-model/rules.html">The rules of the model</a></li><li><a href="../../specs/dbus/json-model/state-jobs-library.html">State, jobs and the library</a></li><li><a href="../../specs/editor/actions/animation-and-3d.html">Animation and 3D</a></li><li><a href="../../specs/editor/actions/bones-clips-and-expressions.html">Bones, clips and expressions</a></li><li><a href="../../specs/editor/actions/document-and-layers.html">Document and layers</a></li><li><a href="../../specs/editor/actions/effects-and-layer-fields.html">Effects and layer fields</a></li><li><a href="../../specs/editor/actions/keys-imports-and-effects.html">Keys, imports and effects</a></li><li><a href="../../specs/editor/actions/kinematics-physics-and-parts.html">Kinematics, physics and parts</a></li><li><a href="../../specs/editor/actions/lights-and-maps.html">Lights and maps</a></li><li><a href="../../specs/editor/actions/manifest-canvas-timelines-and-media.html">Manifest, canvas, timelines and media</a></li><li><a href="../../specs/editor/actions/media-assets-and-sprites.html">Media, assets, ids, keys and timelines</a></li><li><a href="../../specs/editor/actions/particles.html">Particles</a></li><li><a href="../../specs/editor/actions/scripts-templates-and-assets.html">Scripts, templates and assets</a></li><li><a href="../../specs/editor/actions/translations-captures-and-properties.html">Translations, captures and properties</a></li><li><a href="../../specs/editor/preview/outlines.html">Layer outlines on the canvas</a></li><li><a href="../../specs/editor/preview/pictures-and-console.html">Pictures, clips and the console</a></li><li><a href="../../specs/editor/preview/stream-and-level.html">The preview stream and its level</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/audio-media-fonts.html">Scene audio, media and fonts</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/main-fields.html">The main fields</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/newer-canvas-fields.html">Newer canvas fields</a></li><li><a href="../../specs/scene/cost-and-frame-rate/drawing-less.html">Drawing less</a></li><li><a href="../../specs/scene/cost-and-frame-rate/frame-cost-and-tier.html">The cost of a frame and the tier</a></li><li><a href="../../specs/scene/cost-and-frame-rate/quality-levels.html">Quality levels and the budget</a></li><li><a href="../../specs/scene/effects-package-effects/descriptor.html">The descriptor</a></li><li><a href="../../specs/scene/effects-package-effects/passes-and-compiling.html">Passes, the check and compiling</a></li><li><a href="../../specs/scene/effects-package-effects/running.html">Running package effects</a></li><li><a href="../../specs/scene/layers-meshes/fields-and-clips.html">Mesh fields, clips and animation layers</a></li><li><a href="../../specs/scene/layers-meshes/mesh-file.html">The mesh file</a></li><li><a href="../../specs/scene/layers-meshes/reaching-and-swinging.html">Reaching and swinging</a></li><li><a href="../../specs/scene/layers-models-and-3d/camera-and-animation.html">The 3D camera and animated models</a></li><li><a href="../../specs/scene/layers-models-and-3d/lights-and-groups.html">Shadows, lights and 3D groups</a></li><li><a href="../../specs/scene/layers-models-and-3d/model-and-materials.html">The model layer and materials</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/fields.html">The newer fields</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/look-and-births.html">Looks and births</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/shaders-colliders-limits.html">Shaders, colliders and limits</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/space-forces-children.html">Space, forces and children</a></li><li><a href="../../specs/scene/values/newer-forms-and-media.html">Newer forms, events and media</a></li><li><a href="../../specs/scene/values/sources-and-timelines.html">Sources, modifiers and timelines</a></li></ul></details></div></details>
+    <div class="wide"><details><summary>Get started</summary><ul><li><a href="../../user/index.html">Getting started</a></li></ul></details><details><summary>Using Reiwand</summary><ul><li><details class=sub><summary>Desktop app</summary><ul><li class=has><details><summary><a href="../../user/app.html">The desktop app</a></summary><ul><li><a href="../../user/app/library.html">Keys and the library</a></li><li><a href="../../user/app/getting-wallpapers.html">Getting and making wallpapers</a></li><li><a href="../../user/app/lists-and-tray.html">Lists, the preview and the tray</a></li><li><a href="../../user/app/settings.html">Settings and permissions</a></li></ul></details></li><li><a href="../../user/other-desktops.html">Sway, Hyprland, river, niri and COSMIC</a></li><li><a href="../../user/keyboard-switching.html">Changing the wallpaper with the keyboard</a></li><li class=has><details><summary><a href="../../user/packages.html">Packages: rating, languages and credits</a></summary><ul><li><a href="../../user/packages/manifest.html">The package manifest</a></li><li><a href="../../user/packages/ratings-and-search.html">Mature content, flashing and search</a></li><li><a href="../../user/packages/assets-and-presets.html">Assets, presets and dependencies</a></li><li><a href="../../user/packages/playback.html">Accent color, playback and shortcuts</a></li><li><a href="../../user/packages/scene-features.html">Scene features</a></li><li><a href="../../user/packages/timelines-and-sound.html">Timelines, sound and video clocks</a></li><li><a href="../../user/packages/package-effects.html">Package effects</a></li><li><a href="../../user/packages/built-in-effects.html">Built-in effects</a></li><li><a href="../../user/packages/advanced-scenes.html">Advanced scenes</a></li><li><a href="../../user/packages/meshes.html">Skeleton meshes</a></li><li><a href="../../user/packages/particles.html">Particles</a></li><li><a href="../../user/packages/lights.html">Lights</a></li><li><a href="../../user/packages/models.html">3D models</a></li><li><a href="../../user/packages/compatibility.html">Compatibility and versions</a></li></ul></details></li><li><a href="../../user/web-wallpapers.html">Web wallpapers</a></li><li><a href="../../user/rgb-lighting.html">RGB lighting</a></li><li><a href="../../user/player.html">Media player</a></li><li class=has><details><summary><a href="../../user/privacy.html">Privacy</a></summary><ul><li><a href="../../user/privacy/network.html">Network and updates</a></li><li><a href="../../user/privacy/stored-data.html">Stored data and secrets</a></li><li><a href="../../user/privacy/scene-permissions.html">Scenes and what they can see</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Phone</summary><ul><li><a href="../../user/phone.html">The phone app</a></li><li class=has><details><summary><a href="../../user/android.html">Android</a></summary><ul><li><a href="../../user/android/install.html">Installing on Android</a></li><li><a href="../../user/android/library.html">The app and the library</a></li><li><a href="../../user/android/images.html">Images and setting the wallpaper</a></li><li><a href="../../user/android/lists.html">Lists</a></li><li><a href="../../user/android/videos.html">Videos</a></li><li><a href="../../user/android/parallax-depth.html">Parallax and depth</a></li><li><a href="../../user/android/packages.html">Packages</a></li><li><a href="../../user/android/scenes.html">Scenes</a></li><li><a href="../../user/android/media-sound-touch.html">Media, sound and touch</a></li><li><a href="../../user/android/settings.html">Settings</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Command line</summary><ul><li class=has><details><summary><a href="../../user/command-line.html">Using it from the terminal</a></summary><ul><li><a href="../../user/command-line/everyday-commands.html">Everyday commands</a></li><li><a href="../../user/command-line/stepping-with-the-keyboard.html">Stepping through wallpapers with the keyboard</a></li><li><a href="../../user/command-line/library-lists-and-packages.html">Library, lists and packages</a></li><li><a href="../../user/command-line/scripts-jobs-and-output.html">Scripts, jobs and output</a></li><li><a href="../../user/command-line/providers.html">Providers</a></li><li><a href="../../user/command-line/repositories.html">Repositories</a></li><li><a href="../../user/command-line/accounts-and-phone.html">Accounts and the phone&#x27;s repositories</a></li><li><a href="../../user/command-line/frame-rate-and-automatic-quality.html">Frame rate and automatic scene quality</a></li><li><a href="../../user/command-line/choosing-scene-quality.html">Choosing the scene quality</a></li><li><a href="../../user/command-line/hdr-power-and-motion.html">HDR, power, motion and flashing</a></li><li><a href="../../user/command-line/graphics-card.html">Choosing the graphics card</a></li><li><a href="../../user/command-line/streams-and-video-decoding.html">Streams and video decoding</a></li><li><a href="../../user/command-line/editing-images.html">Editing images</a></li><li><a href="../../user/command-line/depth-and-parallax.html">Depth maps and parallax</a></li><li><a href="../../user/command-line/parallax-layers.html">3D parallax layers</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Installation</summary><ul><li class=has><details><summary><a href="../../user/installation.html">Installation (without root)</a></summary><ul><li><a href="../../user/installation/appimage.html">Download and install the AppImage</a></li><li><a href="../../user/installation/requirements.html">Requirements</a></li><li><a href="../../user/installation/plasma.html">Setting up Plasma and the tray</a></li><li><a href="../../user/installation/updates-and-versions.html">Updates and versions</a></li><li><a href="../../user/installation/logs.html">Where the logs are</a></li></ul></details></li><li><a href="../../user/flatpak.html">Installation with Flatpak</a></li></ul></details></li></ul></details><details><summary>Your own server</summary><ul><li class=has><details><summary><a href="../../user/server.html">Your own server</a></summary><ul><li><a href="../../user/server/install.html">Installing the server</a></li><li><a href="../../user/server/configuration.html">Image and configuration</a></li><li><a href="../../user/server/https.html">HTTPS</a></li><li><a href="../../user/server/backups-and-versions.html">Backups and data from another version</a></li><li><a href="../../user/server/repositories-and-accounts.html">Repositories and accounts</a></li><li><a href="../../user/server/uploads-and-catalog.html">Uploads and the catalog</a></li><li><a href="../../user/server/taking-wallpapers-away.html">Taking a wallpaper away</a></li><li><a href="../../user/server/author-keys.html">Author keys and package tools</a></li><li><a href="../../user/server/static-repositories.html">Static repositories</a></li><li><a href="../../user/server/moving-configuration.html">Moving the configuration to another computer</a></li><li><a href="../../user/server/scenes.html">Scene properties</a></li><li><a href="../../user/server/scene-sound-and-examples.html">Example scenes and sound</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/server.html">Self-hosted server</a></summary><ul><li><a href="../../specs/server/running.html">Running</a></li><li><a href="../../specs/server/conventions.html">Conventions and Discovery and health</a></li><li><a href="../../specs/server/repository.html">Repository</a></li><li><a href="../../specs/server/catalog.html">Catalog and Accounts</a></li><li><a href="../../specs/server/uploads.html">Uploads</a></li><li><a href="../../specs/server/moderation-and-administration.html">Moderation and administration</a></li><li><a href="../../specs/server/legal-pages.html">Legal pages and Operating a public server</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/repo.html">Signed repositories</a></summary><ul><li><a href="../../specs/repo/keys-and-roles.html">Keys and roles, Signature files, Layout and Identity and URL</a></li><li><a href="../../specs/repo/formats.html">Formats and Package signatures</a></li><li><a href="../../specs/repo/online-authors.html">Online authors, Operator workflow, Client update, Package installation, Broken repositories and Client storage</a></li><li><a href="../../specs/repo/bundled-example-repository.html">Bundled example repository, Network interface and Adding a repository in the desktop app</a></li></ul></details></li></ul></details><details><summary>Creating wallpapers</summary><ul><li><details class=sub><summary>First scene</summary><ul><li><a href="../../authoring/index.html">Creating scenes</a></li><li><a href="../../authoring/start/first-scene.html">Your first scene</a></li><li class=has><details><summary><a href="../../authoring/scene.html">The scene file</a></summary><ul><li><a href="../../authoring/scene/folder.html">The folder, the clock and the assets</a></li><li><a href="../../authoring/scene/canvas.html">The canvas</a></li><li><a href="../../authoring/scene/cost.html">What a scene costs</a></li><li><a href="../../authoring/scene/values.html">Values that move</a></li><li><a href="../../authoring/scene/timelines-and-inputs.html">Timelines and inputs</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Layers</summary><ul><li class=has><details><summary><a href="../../authoring/layers.html">Layers</a></summary><ul><li><a href="../../authoring/layers/basics.html">Layer basics</a></li><li><a href="../../authoring/layers/image-and-video.html">Image and video layers</a></li><li><a href="../../authoring/layers/text.html">Text layer (text)</a></li><li><a href="../../authoring/layers/shapes.html">Shape, solid and spectrum layers</a></li><li><a href="../../authoring/layers/groups.html">Group and adjustment layers</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/properties.html">User properties</a></summary><ul><li><a href="../../authoring/properties/declaring.html">Declaring properties</a></li><li><a href="../../authoring/properties/behavior.html">Conditions, presets and translations</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/meshes.html">Meshes, bones and animation</a></summary><ul><li><a href="../../authoring/meshes/layer-and-parts.html">The mesh layer and its parts</a></li><li><a href="../../authoring/meshes/motion.html">Clips, bones and expressions</a></li><li><a href="../../authoring/meshes/attaching.html">Attached layers and models</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/3d.html">Lights, 3D, camera and depth</a></summary><ul><li><a href="../../authoring/3d/flat-lights.html">Lights on flat layers</a></li><li><a href="../../authoring/3d/models.html">3D models</a></li><li><a href="../../authoring/3d/lights-and-camera.html">Lights, shadows and the camera</a></li><li><a href="../../authoring/3d/depth-and-hdr.html">Depth and bright colors</a></li></ul></details></li><li><a href="../../authoring/transitions.html">Make and try your own transition</a></li></ul></details></li><li><details class=sub><summary>Effects</summary><ul><li class=has><details><summary><a href="../../authoring/effects.html">Effects</a></summary><ul><li><a href="../../authoring/effects/on-a-layer.html">Putting effects on a layer</a></li><li><a href="../../authoring/effects/motion.html">Motion effects</a></li><li><a href="../../authoring/effects/light-and-color.html">Light and color effects</a></li><li><a href="../../authoring/effects/blur-and-style.html">Blur, distortion and style effects</a></li><li><a href="../../authoring/effects/own-descriptor.html">Your own effect: the descriptor</a></li><li><a href="../../authoring/effects/own-shader.html">Your own effect: the shader</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Particles and sound</summary><ul><li class=has><details><summary><a href="../../authoring/particles-and-sound.html">Particles and sound</a></summary><ul><li><a href="../../authoring/particles-and-sound/systems.html">Particle systems and emitters</a></li><li><a href="../../authoring/particles-and-sound/motion.html">How particles start and move</a></li><li><a href="../../authoring/particles-and-sound/drawing.html">How particles are drawn</a></li><li><a href="../../authoring/particles-and-sound/control-points.html">Control points, children and depth</a></li><li><a href="../../authoring/particles-and-sound/sound.html">Sound</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Scripts</summary><ul><li><a href="../../authoring/scripts-guide.html">Guide for script authors</a></li><li class=has><details><summary><a href="../../authoring/scripts.html">Scripts</a></summary><ul><li><a href="../../authoring/scripts/basics.html">Script basics</a></li><li><a href="../../authoring/scripts/exports-and-events.html">Exports, events and inputs</a></li><li><a href="../../authoring/scripts/interface-scene.html">The scene from a script</a></li><li><a href="../../authoring/scripts/interface-more.html">More of the script interface</a></li><li><a href="../../authoring/scripts/testing.html">Test and debug</a></li><li><a href="../../authoring/scripts/examples.html">Complete examples</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Web</summary><ul><li class=has><details><summary><a href="../../authoring/web-wallpapers.html">Web wallpapers</a></summary><ul><li><a href="../../authoring/web-wallpapers/basics.html">The minimum web wallpaper</a></li><li><a href="../../authoring/web-wallpapers/interface.html">The page and the program</a></li><li><a href="../../authoring/web-wallpapers/isolation.html">What a page may reach</a></li><li><a href="../../authoring/web-wallpapers/phone-and-apps.html">Phones and existing applications</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Publishing</summary><ul><li class=has><details><summary><a href="../../authoring/package.html">From the scene folder to a package that others install</a></summary><ul><li><a href="../../authoring/package/manifest.html">The manifest</a></li><li><a href="../../authoring/package/manifest-rights.html">Languages, licenses and ratings</a></li><li><a href="../../authoring/package/checking.html">Previews and checking</a></li><li><a href="../../authoring/package/signing.html">Packaging and signing</a></li><li><a href="../../authoring/package/publishing.html">Publishing and copies</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/cli.html">The reiwand-ctl authoring commands</a></summary><ul><li><a href="../../authoring/cli/create.html">Create, change and import</a></li><li><a href="../../authoring/cli/view.html">Viewing the scene</a></li><li><a href="../../authoring/cli/capture.html">Capture</a></li><li><a href="../../authoring/cli/check-and-publish.html">Check, package and publish</a></li><li><a href="../../authoring/cli/actions.html">The editor&#x27;s actions from the terminal</a></li></ul></details></li><li><a href="../../authoring/provider-plugins.html">Provider plugins</a></li></ul></details></li><li><details class=sub><summary>The editor</summary><ul><li class=has><details><summary><a href="../../authoring/editor.html">The scene editor: getting started, saving, undo, preview and shortcuts</a></summary><ul><li><a href="../../authoring/editor/opening.html">The editor and its window</a></li><li><a href="../../authoring/editor/creating-and-saving.html">Creating, saving and undoing</a></li><li><a href="../../authoring/editor/checking-and-viewing.html">Problems and previews</a></li><li><a href="../../authoring/editor/cost-and-package.html">Cost, the package and the image editor</a></li><li><a href="../../authoring/editor/shortcuts.html">All keyboard shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-features.html">Scene editor</a></summary><ul><li><a href="../../authoring/editor-features/parts.html">The parts of the editor</a></li><li><a href="../../authoring/editor-features/package-and-assets.html">The package, properties and assets</a></li><li><a href="../../authoring/editor-features/problems-and-masks.html">Problems and painted masks</a></li><li><a href="../../authoring/editor-features/meshes.html">Meshes, clips and chains</a></li><li><a href="../../authoring/editor-features/particles.html">Particle tools</a></li><li><a href="../../authoring/editor-features/files-and-3d.html">Layers from files and 3D models</a></li><li><a href="../../authoring/editor-features/fbx-and-obj.html">Converting FBX and OBJ models to glTF with Blender</a></li></ul></details></li><li><a href="../../authoring/other-editor-packages.html">Web wallpapers and other packages in the editor</a></li><li class=has><details><summary><a href="../../authoring/editor-canvas.html">Canvas, layers and inspector of the editor</a></summary><ul><li><a href="../../authoring/editor-canvas/choosing-and-moving.html">Choosing and moving layers</a></li><li><a href="../../authoring/editor-canvas/view-and-canvas.html">The view and the canvas</a></li><li><a href="../../authoring/editor-canvas/layers.html">Adding and arranging layers</a></li><li><a href="../../authoring/editor-canvas/inspector-and-assets.html">The inspector, templates and assets</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-drawing.html">Drawing in the editor: shapes, text, maps, sprites and depth</a></summary><ul><li><a href="../../authoring/editor-drawing/shapes-and-text.html">Shapes, gradients and text</a></li><li><a href="../../authoring/editor-drawing/fonts-and-maps.html">Fonts, light maps and sprite sheets</a></li><li><a href="../../authoring/editor-drawing/depth.html">Depth maps and cuts</a></li><li><a href="../../authoring/editor-drawing/regions.html">Regions and the parallax model</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-effects.html">Effects, masks and shaders in the scene editor</a></summary><ul><li><a href="../../authoring/editor-effects/basics.html">Adding effects</a></li><li><a href="../../authoring/editor-effects/catalog.html">The effect catalog and parameters</a></li><li><a href="../../authoring/editor-effects/masks.html">Masks, maps and glow</a></li><li><a href="../../authoring/editor-effects/adjust-and-cost.html">Adjustment layers, rest rules and cost</a></li><li><a href="../../authoring/editor-effects/package-effects.html">Package effects and shaders</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-animation.html">Animation in the editor: timelines, keys, curves and clips</a></summary><ul><li><a href="../../authoring/editor-animation/clips-and-videos.html">Clips and videos</a></li><li><a href="../../authoring/editor-animation/keys.html">Keys and the time strip</a></li><li><a href="../../authoring/editor-animation/timelines.html">Timelines, triggers and curves</a></li><li><a href="../../authoring/editor-animation/sprites-and-rest.html">Sprites, rest rules and shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-particles-and-sound.html">Particles and sound in the editor</a></summary><ul><li><a href="../../authoring/editor-particles-and-sound/systems-and-emitters.html">Particle systems and emitters</a></li><li><a href="../../authoring/editor-particles-and-sound/starts-and-forces.html">How particles start and the forces</a></li><li><a href="../../authoring/editor-particles-and-sound/colliders-and-look.html">Colliders, trails and the look</a></li><li><a href="../../authoring/editor-particles-and-sound/sound.html">Sound layers and links</a></li><li><a href="../../authoring/editor-particles-and-sound/sound-response.html">Sound levels and shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-meshes.html">Meshes, bones and expressions in the editor</a></summary><ul><li><a href="../../authoring/editor-meshes/bones.html">Meshes and bones</a></li><li><a href="../../authoring/editor-meshes/motion-and-shapes.html">Bone motion, blend shapes and parts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-3d.html">Editor: 3D, lights, camera and materials</a></summary><ul><li><a href="../../authoring/editor-3d/models.html">Models and moving in 3D</a></li><li><a href="../../authoring/editor-3d/camera-and-lights.html">The camera and lights</a></li><li><a href="../../authoring/editor-3d/light-and-materials.html">Light, shadows and materials</a></li><li><a href="../../authoring/editor-3d/animation-and-cost.html">3D animation and cost</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-properties.html">User properties and presets in the editor</a></summary><ul><li><a href="../../authoring/editor-properties/adding.html">Adding properties</a></li><li><a href="../../authoring/editor-properties/types-and-order.html">Other types and order</a></li><li><a href="../../authoring/editor-properties/behavior.html">Following properties and conditions</a></li><li><a href="../../authoring/editor-properties/presets.html">Translations and presets</a></li><li><a href="../../authoring/editor-properties/preset-packages.html">Making a preset package</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Editor actions from the terminal</summary><ul><li><a href="../../authoring/actions.html">Editor actions and queries from the command line</a></li><li class=has><details><summary><a href="../../authoring/actions-layers.html">Actions: layers, assets and canvas</a></summary><ul><li><a href="../../authoring/actions-layers/before-you-start.html">Before you start</a></li><li><a href="../../authoring/actions-layers/layers.html">Layers</a></li><li><a href="../../authoring/actions-layers/place-and-shape-a-layer.html">Place and shape a layer</a></li><li><a href="../../authoring/actions-layers/assets.html">Assets</a></li><li><a href="../../authoring/actions-layers/canvas.html">Canvas</a></li><li><a href="../../authoring/actions-layers/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-effects.html">Actions: effects and masks</a></summary><ul><li><a href="../../authoring/actions-effects/a-layer-s-effects.html">A layer&#x27;s effects</a></li><li><a href="../../authoring/actions-effects/masks-and-painted-maps.html">Masks, painted maps and own transitions</a></li><li><a href="../../authoring/actions-effects/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-meshes.html">Actions: meshes, bones and animation</a></summary><ul><li><a href="../../authoring/actions-meshes/before-you-start-with-meshes-bones-and-a.html">Before you start and creating a mesh</a></li><li><a href="../../authoring/actions-meshes/bones-and-weights.html">Bones and weights</a></li><li><a href="../../authoring/actions-meshes/clips-and-keys.html">Clips and keys</a></li><li><a href="../../authoring/actions-meshes/blend-shapes-and-expressions.html">Blend shapes and expressions</a></li><li><a href="../../authoring/actions-meshes/kinematics-and-physics.html">Kinematics and physics</a></li><li><a href="../../authoring/actions-meshes/parts-and-attachments.html">Parts and attachments</a></li><li><a href="../../authoring/actions-meshes/play-and-blend-animations.html">Play and blend animations</a></li><li><a href="../../authoring/actions-meshes/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-particles-and-lights.html">Actions: particles, lights and sound</a></summary><ul><li><a href="../../authoring/actions-particles-and-lights/particles.html">Particles</a></li><li><a href="../../authoring/actions-particles-and-lights/lights-and-ambient-light.html">Lights and ambient light</a></li><li><a href="../../authoring/actions-particles-and-lights/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-3d.html">Actions: 3D scene</a></summary><ul><li><a href="../../authoring/actions-3d/3d-scene-how-it-works.html">How 3D works, models and groups</a></li><li><a href="../../authoring/actions-3d/3d-scene-materials.html">Materials</a></li><li><a href="../../authoring/actions-3d/3d-scene-camera-and-view.html">Camera, view, lights and shadows</a></li><li><a href="../../authoring/actions-3d/3d-scene-camera-paths.html">Camera paths and dragging handles</a></li><li><a href="../../authoring/actions-3d/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-time-and-package.html">Actions: time, package, properties and scripts</a></summary><ul><li><a href="../../authoring/actions-time-and-package/timeline-and-keys.html">Timeline and keys</a></li><li><a href="../../authoring/actions-time-and-package/package.html">Package</a></li><li><a href="../../authoring/actions-time-and-package/user-properties.html">User properties</a></li><li><a href="../../authoring/actions-time-and-package/scripts-and-templates.html">Scripts and templates</a></li><li><a href="../../authoring/actions-time-and-package/shaders.html">Shaders, undo and redo</a></li><li><a href="../../authoring/actions-time-and-package/queries.html">Queries</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Examples</summary><ul><li class=has><details><summary><a href="../../authoring/coverage.html">What each example shows</a></summary><ul><li><a href="../../authoring/coverage/features.html">Features, effects, blends and layers</a></li><li><a href="../../authoring/coverage/values-and-scripts.html">Values, triggers, files and scripts</a></li><li><a href="../../authoring/coverage/scene.html">Everything else in scene.json</a></li></ul></details></li><li><a href="../../authoring/examples/ORIGIN.html">Origin of the example files</a></li></ul></details></li></ul></details><details><summary>Reference</summary><ul><li><details class=sub><summary>Formats and interfaces</summary><ul><li class=has><details><summary><a href="../../specs/scene.html">Scene format</a></summary><ul><li><a href="../../specs/scene/every-value-is-written.html">Every value is written</a></li><li><a href="../../specs/scene/canvas-clock-and-assets.html">Canvas, clock and assets</a></li><li><a href="../../specs/scene/canvas-clock-and-assets-ktx2-textures.html">KTX2 textures</a></li><li><a href="../../specs/scene/cost-and-frame-rate.html">Cost and frame rate</a></li><li><a href="../../specs/scene/layers.html">Layers</a></li><li><a href="../../specs/scene/layers-text.html">Text</a></li><li><a href="../../specs/scene/layers-lights.html">Lights</a></li><li><a href="../../specs/scene/layers-meshes.html">Meshes</a></li><li><a href="../../specs/scene/layers-models-and-3d.html">Models and 3D</a></li><li><a href="../../specs/scene/values.html">Values</a></li><li><a href="../../specs/scene/effects.html">Effects</a></li><li><a href="../../specs/scene/effects-writing-an-effect.html">Writing an effect</a></li><li><a href="../../specs/scene/effects-package-effects.html">Package effects</a></li><li><a href="../../specs/scene/effects-package-transitions.html">Package transitions</a></li><li><a href="../../specs/scene/effects-newer-effects-and-parame.html">Newer effects and parameters</a></li><li><a href="../../specs/scene/sound.html">Sound</a></li><li><a href="../../specs/scene/particles.html">Particles</a></li><li><a href="../../specs/scene/particles-newer-particle-fields.html">Newer particle fields</a></li><li><a href="../../specs/scene/user-properties-and-presets.html">User properties and presets</a></li><li><a href="../../specs/scene/inputs.html">Inputs</a></li><li><a href="../../specs/scene/scripts.html">Scripts</a></li><li><a href="../../specs/scene/scripts-the-reiwand-module.html">The reiwand module</a></li><li><a href="../../specs/scene/scripts-parents-the-camera-shape.html">Parents, the camera, shapes, storage and folders</a></li><li><a href="../../specs/scene/scripts-when-a-script-fails.html">When a script fails, Listening to the audio from a script and Script declarations</a></li><li><a href="../../specs/scene/rebuilding-a-scene-by-hand.html">Rebuilding a scene by hand</a></li><li><a href="../../specs/scene/rebuilding-a-scene-by-hand-porting-a-shader-to-wgsl.html">Porting a shader to WGSL</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/package.html">Packages</a></summary><ul><li><a href="../../specs/package/versions.html">Versions and Manifest</a></li><li><a href="../../specs/package/display-and-playback.html">Display and playback and Rating and photosensitivity</a></li><li><a href="../../specs/package/inputs.html">Inputs</a></li><li><a href="../../specs/package/features.html">Features</a></li><li><a href="../../specs/package/profiles.html">Profiles, Platforms, Dependencies, Origin and Web pages</a></li><li><a href="../../specs/package/presets.html">Presets, Shared resources, Languages and Markup</a></li><li><a href="../../specs/package/facets-and-tags.html">Facets and tags</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/web.html">Web pages</a></summary><ul><li><a href="../../specs/web/engine.html">Engine, Frames, Lifecycle and Session and the page&#x27;s view</a></li><li><a href="../../specs/web/protocol.html">Protocol, Frame clock, Console of a preview and Sandbox</a></li><li><a href="../../specs/web/privacy.html">Privacy and The page interface</a></li><li><a href="../../specs/web/on-the-phone.html">On the phone</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/editor.html">Scene editor</a></summary><ul><li><a href="../../specs/editor/document.html">Document and Operations</a></li><li><a href="../../specs/editor/actions.html">Actions</a></li><li><a href="../../specs/editor/actions-curve-editor.html">Curve editor</a></li><li><a href="../../specs/editor/actions-from-the-command-line.html">Actions from the command line and Scripts and templates</a></li><li><a href="../../specs/editor/package-effects-and-shaders.html">Package effects and shaders and History</a></li><li><a href="../../specs/editor/inspector.html">Inspector</a></li><li><a href="../../specs/editor/inspector-shapes-text-and-fonts.html">Shapes, text and fonts, Hearing, shaping and trying a binding and Sound layers</a></li><li><a href="../../specs/editor/package-details.html">Package details</a></li><li><a href="../../specs/editor/user-properties-and-presets.html">User properties and presets</a></li><li><a href="../../specs/editor/user-properties-and-presets-mesh-layers.html">Mesh layers</a></li><li><a href="../../specs/editor/user-properties-and-presets-particle-systems.html">Particle systems</a></li><li><a href="../../specs/editor/user-properties-and-presets-lights.html">Lights</a></li><li><a href="../../specs/editor/user-properties-and-presets-models-and-3d.html">Models and 3D</a></li><li><a href="../../specs/editor/editor-frame.html">Editor frame</a></li><li><a href="../../specs/editor/editor-layouts.html">Layouts</a></li><li><a href="../../specs/editor/editor-panels.html">Editor panels</a></li><li><a href="../../specs/editor/preview.html">Preview</a></li><li><a href="../../specs/editor/pointer-areas-and-sound-bindings.html">Pointer areas and sound bindings and Shared parts</a></li><li><a href="../../specs/editor/web-pages-and-other-packages.html">Web pages and other packages</a></li><li><a href="../../specs/editor/web-pages-and-other-packages-preset-packages.html">Preset packages</a></li><li><a href="../../specs/editor/starting-points-building-and-applying.html">Starting points, building and applying</a></li><li><a href="../../specs/editor/picture-depth-tools.html">Picture depth tools</a></li><li><a href="../../specs/editor/editor-keyboard-and-non-scene-packages.html">Editor keyboard and non-scene packages and The own transition of a scene</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/dbus.html">D-Bus interface</a></summary><ul><li><a href="../../specs/dbus/conventions.html">Conventions, Errors and Streams and claims</a></li><li><a href="../../specs/dbus/layer-shell-and-x11-outputs.html">Layer-shell and X11 outputs</a></li><li><a href="../../specs/dbus/frame-rate.html">Frame rate and Video decoding</a></li><li><a href="../../specs/dbus/stream-buffers.html">Stream buffers</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1.html">io.github.reiwand.Daemon1</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-clearwallpaper-s-output.html">io.github.reiwand.Daemon1: ClearWallpaper to SetSceneProperty</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-listapplications-s-json.html">io.github.reiwand.Daemon1: ListApplications → to ShareSceneValues</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-setoption-s-key-s-value.html">io.github.reiwand.Daemon1: SetOption</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-reload.html">io.github.reiwand.Daemon1: Reload to Signal JobFinished</a></li><li><a href="../../specs/dbus/io-github-reiwand-library1.html">io.github.reiwand.Library1</a></li><li><a href="../../specs/dbus/io-github-reiwand-library1-renametag-s-from-s-to.html">io.github.reiwand.Library1: RenameTag to Signal ThumbnailReady</a></li><li><a href="../../specs/dbus/io-github-reiwand-playlists1.html">io.github.reiwand.Playlists1</a></li><li><a href="../../specs/dbus/io-github-reiwand-playlists1-history-s-output-u-limit.html">io.github.reiwand.Playlists1: History → to Signal BrowseChanged</a></li><li><a href="../../specs/dbus/io-github-reiwand-profiles1.html">io.github.reiwand.Profiles1</a></li><li><a href="../../specs/dbus/io-github-reiwand-providers1.html">io.github.reiwand.Providers1</a></li><li><a href="../../specs/dbus/io-github-reiwand-providers1-clearcache-s-id.html">io.github.reiwand.Providers1: ClearCache to RemovePlugin</a></li><li><a href="../../specs/dbus/io-github-reiwand-repos1.html">io.github.reiwand.Repos1</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1.html">io.github.reiwand.Inputs1</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1-decide-s-scene-s-key-as-.html">io.github.reiwand.Inputs1: Decide to Bands →</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1-touch-s-output-d-x-d-y-u.html">io.github.reiwand.Inputs1: Touch to SetPointer</a></li><li><a href="../../specs/dbus/io-github-reiwand-rgb1.html">io.github.reiwand.Rgb1</a></li><li><a href="../../specs/dbus/io-github-reiwand-publish1.html">io.github.reiwand.Publish1, io.github.reiwand.Carry1 and io.github.reiwand.Accounts1</a></li><li><a href="../../specs/dbus/the-app-io-github-reiwand.html">The app: io.github.reiwand</a></li><li><a href="../../specs/dbus/edits-and-spanning.html">Edits and spanning</a></li><li><a href="../../specs/dbus/scenes.html">Scenes, Scene sound and Change notification</a></li><li><a href="../../specs/dbus/jobs.html">Jobs and Thumbnails</a></li><li><a href="../../specs/dbus/json-model.html">JSON model</a></li><li><a href="../../specs/dbus/configuration-file.html">Configuration file</a></li></ul></details></li><li><a href="../../specs/export.html">Export and import file (.reiwand)</a></li><li><a href="../../specs/explicit-values.html">Explicit values</a></li><li><a href="../../specs/provider-plugins.html">Provider plugins</a></li></ul></details></li><li><details class=sub><summary>The app and its screens</summary><ul><li class=has><details><summary><a href="../../specs/library.html">Library of the desktop app</a></summary><ul><li><a href="../../specs/library/shelf.html">Shelf</a></li><li><a href="../../specs/library/see-all.html">See all, Several chosen, Damaged or missing file, No results and failures, First start, Options of a wallpaper, My presets, Permission question, Still on its poster and Damaged scene</a></li></ul></details></li><li><a href="../../specs/create.html">Create page</a></li><li class=has><details><summary><a href="../../specs/shell.html">Window of the desktop app</a></summary><ul><li><a href="../../specs/shell/image-and-tones.html">Image and tones, Menu, Skeletons, Keyboard, Choosing files and folders, Notices, Size and What a page declares</a></li><li><a href="../../specs/shell/low-band-of-the-title-screens.html">Low band of the title screens, Sources and Settings</a></li><li><a href="../../specs/shell/private-mode.html">Private mode, Name of the screens, Now block, Lists and Third-party licenses</a></li></ul></details></li><li><a href="../../specs/look.html">Look of the desktop app</a></li><li><a href="../../specs/palette.html">Interface palette</a></li><li><a href="../../specs/icon.html">Icon</a></li><li><a href="../../specs/settings-pieces.html">Pieces for what is adjusted and for what each screen says</a></li><li><a href="../../specs/choose-pieces.html">Pieces for choosing wallpapers</a></li><li><a href="../../specs/phone-daily-use.html">Phone: daily use</a></li></ul></details></li></ul></details><details open><summary>Development</summary><ul><li><a href="../../development/development.html">Development</a></li><li><a href="../../development/design.html">Design guide</a></li><li><a href="../../development/qml.html">Known QML pitfalls</a></li><li><a href="../../development/regression-net.html">Regression net</a></li><li><a href="../../guidelines.html">Reiwand guidelines</a></li><li><a href="../../development/notes/index.html">Notes from the code</a></li><li><a href="../../development/notes/app.html">The desktop app</a></li><li><a href="../../development/notes/crates.html" aria-current=page>The libraries</a></li><li><a href="../../development/notes/platforms.html">Android, integrations, packaging and scripts</a></li><li><a href="../../development/notes/services.html">The service, the command line, the server and the web helper</a></li></ul></details><details><summary>Specifications</summary><ul><li><a href="../../specs/dbus/edits-and-spanning/adjustments-and-spanning.html">Adjustments and spanning</a></li><li><a href="../../specs/dbus/edits-and-spanning/depth.html">Depth maps and depth layers</a></li><li><a href="../../specs/dbus/edits-and-spanning/edit-file.html">The edit file</a></li><li><a href="../../specs/dbus/json-model/lists-providers-inputs.html">Lists, providers, inputs and accounts</a></li><li><a href="../../specs/dbus/json-model/rules.html">The rules of the model</a></li><li><a href="../../specs/dbus/json-model/state-jobs-library.html">State, jobs and the library</a></li><li><a href="../../specs/editor/actions/animation-and-3d.html">Animation and 3D</a></li><li><a href="../../specs/editor/actions/bones-clips-and-expressions.html">Bones, clips and expressions</a></li><li><a href="../../specs/editor/actions/document-and-layers.html">Document and layers</a></li><li><a href="../../specs/editor/actions/effects-and-layer-fields.html">Effects and layer fields</a></li><li><a href="../../specs/editor/actions/keys-imports-and-effects.html">Keys, imports and effects</a></li><li><a href="../../specs/editor/actions/kinematics-physics-and-parts.html">Kinematics, physics and parts</a></li><li><a href="../../specs/editor/actions/lights-and-maps.html">Lights and maps</a></li><li><a href="../../specs/editor/actions/manifest-canvas-timelines-and-media.html">Manifest, canvas, timelines and media</a></li><li><a href="../../specs/editor/actions/media-assets-and-sprites.html">Media, assets, ids, keys and timelines</a></li><li><a href="../../specs/editor/actions/particles.html">Particles</a></li><li><a href="../../specs/editor/actions/scripts-templates-and-assets.html">Scripts, templates and assets</a></li><li><a href="../../specs/editor/actions/translations-captures-and-properties.html">Translations, captures and properties</a></li><li><a href="../../specs/editor/preview/outlines.html">Layer outlines on the canvas</a></li><li><a href="../../specs/editor/preview/pictures-and-console.html">Pictures, clips and the console</a></li><li><a href="../../specs/editor/preview/stream-and-level.html">The preview stream and its level</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/audio-media-fonts.html">Scene audio, media and fonts</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/main-fields.html">The main fields</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/newer-canvas-fields.html">Newer canvas fields</a></li><li><a href="../../specs/scene/cost-and-frame-rate/drawing-less.html">Drawing less</a></li><li><a href="../../specs/scene/cost-and-frame-rate/frame-cost-and-tier.html">The cost of a frame and the tier</a></li><li><a href="../../specs/scene/cost-and-frame-rate/quality-levels.html">Quality levels and the budget</a></li><li><a href="../../specs/scene/effects-package-effects/descriptor.html">The descriptor</a></li><li><a href="../../specs/scene/effects-package-effects/passes-and-compiling.html">Passes, the check and compiling</a></li><li><a href="../../specs/scene/effects-package-effects/running.html">Running package effects</a></li><li><a href="../../specs/scene/layers-meshes/fields-and-clips.html">Mesh fields, clips and animation layers</a></li><li><a href="../../specs/scene/layers-meshes/mesh-file.html">The mesh file</a></li><li><a href="../../specs/scene/layers-meshes/reaching-and-swinging.html">Reaching and swinging</a></li><li><a href="../../specs/scene/layers-models-and-3d/camera-and-animation.html">The 3D camera and animated models</a></li><li><a href="../../specs/scene/layers-models-and-3d/lights-and-groups.html">Shadows, lights and 3D groups</a></li><li><a href="../../specs/scene/layers-models-and-3d/model-and-materials.html">The model layer and materials</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/fields.html">The newer fields</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/look-and-births.html">Looks and births</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/shaders-colliders-limits.html">Shaders, colliders and limits</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/space-forces-children.html">Space, forces and children</a></li><li><a href="../../specs/scene/values/newer-forms-and-media.html">Newer forms, events and media</a></li><li><a href="../../specs/scene/values/sources-and-timelines.html">Sources, modifiers and timelines</a></li></ul></details></div>
+  </nav>
+  <main>
+    <p class="crumbs"><a href="../../index.html">Docs</a><span>Development</span></p>
+    <article>
+<h1 id="the-libraries">The libraries</h1>
+<h2 id="crates--reiwand-account">crates / reiwand-account<a class="anchor" href="#crates--reiwand-account" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-accountsrcapirs"><code>crates/reiwand-account/src/api.rs</code></h3>
+<ul>
+<li><code>pub async fn put_file_counted(</code>: <code>put_file</code>,
+adding to <code>sent</code> each part of the file as it is handed to the
+connection.</li>
+</ul>
+<h3
+id="cratesreiwand-accountsrccountedrs"><code>crates/reiwand-account/src/counted.rs</code></h3>
+<ul>
+<li><code>pub(crate) struct Counted&lt;R&gt; {</code>: A reader that
+adds what it reads to <code>sent</code>, so whoever waits on an upload
+sees it move, or stall.</li>
+</ul>
+<h2 id="crates--reiwand-android">crates / reiwand-android<a class="anchor" href="#crates--reiwand-android" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-androidsrclibraryemptiedrs"><code>crates/reiwand-android/src/library/emptied.rs</code></h3>
+<ul>
+<li><code>pub(super) fn lists_of(lib: &amp;Library, uids: &amp;[&amp;str]) -&gt; Vec&lt;String&gt; {</code>:
+The lists that hold any of these items, before they leave the
+library.</li>
+<li><code>pub(super) fn release(lib: &amp;Library, lists: &amp;[String]) -&gt; Result&lt;(), E</code>:
+A list that was left empty stops being the list of any screen, so no
+screen points at a list that has nothing to show.</li>
+<li><code>pub(crate) fn impact(lib: &amp;Library, uid: &amp;str) -&gt; Result&lt;Value, Error&gt;</code>:
+What removing an item takes along: whether a screen shows it (on its own
+or as the only item of its list) and the presets of the library that
+need it as their base.</li>
+</ul>
+<h3
+id="cratesreiwand-androidsrcpagescriptrs"><code>crates/reiwand-android/src/page/script.rs</code></h3>
+<ul>
+<li><code>const POST: &amp;str = "((h) =&gt; (m) =&gt; (h.postMessage || h.post).call(h, J</code>:
+The app's listener gives <code>postMessage</code>; an older WebView
+gives the interface with <code>post</code>.</li>
+</ul>
+<h3
+id="cratesreiwand-androidsrcprovidersrs"><code>crates/reiwand-android/src/providers.rs</code></h3>
+<ul>
+<li><code>let (known, broken) = match kind(&amp;entry.kind) {</code>: a
+source whose plugin no longer opens is still listed, with why, so that
+it can be removed</li>
+</ul>
+<h3
+id="cratesreiwand-androidsrcproviderskindsrs"><code>crates/reiwand-android/src/providers/kinds.rs</code></h3>
+<ul>
+<li><code>pub(super) enum Known {</code>: A kind of source: one of the
+phone's own, or one an installed provider plugin adds.</li>
+</ul>
+<h3
+id="cratesreiwand-androidsrcproviderspluggedrs"><code>crates/reiwand-android/src/providers/plugged.rs</code></h3>
+<ul>
+<li><code>pub(super) fn kinds() -&gt; Vec&lt;Value&gt; {</code>: The
+kinds of source the installed plugins add, described like the phone's
+own kinds, with the plugin's title and the label of each setting.</li>
+<li><code>pub(super) fn inspect(path: &amp;str) -&gt; Result&lt;Value, Error&gt; {</code>:
+What the consent shows before a plugin is installed: the plugin, what
+changes against the installed version, and the token that installing
+must give back.</li>
+</ul>
+<h3
+id="cratesreiwand-androidsrcstorers"><code>crates/reiwand-android/src/store.rs</code></h3>
+<ul>
+<li><code>pub(crate) fn write_from(</code>: Writes a file as it comes,
+so a large video or sound of a package never sits whole in memory.</li>
+</ul>
+<h3
+id="cratesreiwand-androidsrctestsshownrs"><code>crates/reiwand-android/src/tests/shown.rs</code></h3>
+<ul>
+<li><code>pub(super) fn green_stretched() -&gt; String {</code>: Stores
+the green picture and shows it stretched with sound on, as a first
+wallpaper chosen by hand.</li>
+</ul>
+<h3
+id="cratesreiwand-androidtestsfullrs"><code>crates/reiwand-android/tests/full.rs</code></h3>
+<ul>
+<li><code>let probe = format!("mount -t tmpfs -o size=1m none '{}'", mount.displ</code>:
+Some machines forbid a private namespace with its own mounts: there is
+no small disk to fill.</li>
+</ul>
+<h2 id="crates--reiwand-audio">crates / reiwand-audio<a class="anchor" href="#crates--reiwand-audio" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-audiosrcothersrs"><code>crates/reiwand-audio/src/others.rs</code></h3>
+<ul>
+<li><code>pub type Owner = (&amp;'static str, &amp;'static str);</code>:
+The property every sound stream of this process carries, and its
+value.</li>
+<li><code>fn theirs&lt;'a&gt;(value: impl Fn(&amp;str) -&gt; Option&lt;&amp;'a str&gt;, ours: &amp;dyn Fn(u</code>:
+Whether a PipeWire node is a sound another application plays: a playback
+stream that neither carries this process's own mark (<code>owner</code>,
+a property and its value) nor comes from a process <code>ours</code>
+claims. Streams made through PipeWire itself carry no process id, so the
+mark is what tells ours.</li>
+<li><code>let class = global.props.and_then(|p| p.get("media.class"));</code>:
+The registry only carries a few properties of a node (its class, not the
+mark or the process id): which node is whose is read from the node's own
+info below.</li>
+<li><code>if let Some(props) =</code>: Only an info that says its
+properties changed carries them.</li>
+</ul>
+<h3
+id="cratesreiwand-audiotestsothersrs"><code>crates/reiwand-audio/tests/others.rs</code></h3>
+<ul>
+<li><code>fn tone() -&gt; PathBuf {</code>: Two seconds of a quiet tone,
+as a WAV file pw-cat plays.</li>
+<li><code>fn told(rx: &amp;mpsc::Receiver&lt;bool&gt;, wait: Duration) -&gt; bool {</code>:
+Whether the watcher says another application plays within
+<code>wait</code>.</li>
+<li><code>let Some(mut other) = play(&amp;file, "someone-else") else {</code>:
+Another application first: without it heard, this computer cannot play a
+stream at all.</li>
+</ul>
+<h2 id="crates--reiwand-carry">crates / reiwand-carry<a class="anchor" href="#crates--reiwand-carry" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-carrysrcdevicers"><code>crates/reiwand-carry/src/device.rs</code></h3>
+<ul>
+<li><code>"playback.allow_flashing",</code>: What each device consents
+to by itself: a file never turns these on or off.</li>
+</ul>
+<h2 id="crates--reiwand-core">crates / reiwand-core<a class="anchor" href="#crates--reiwand-core" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-corebuildrs"><code>crates/reiwand-core/build.rs</code></h3>
+<ul>
+<li><code>fn dbus_spec() -&gt; String {</code>: The D-Bus interfaces as
+one text, the way docs/specs/dbus.md held them before it was split into
+pages: "## <code>io.github.reiwand.X</code>" for each interface, "###
+<code>Member(…)</code>" for each member, whatever level a page heads
+them at; a page holds one interface under its title, or several under
+headings.</li>
+<li><code>let mut dirs = vec![PathBuf::from("../../docs/specs/dbus")];</code>:
+Builds from a copy without docs/ (the server image, the phone library)
+get an empty text; only the checks of the source tree read it.</li>
+<li><code>fn member(text: &amp;str) -&gt; bool {</code>: A heading of a
+member: a method "<code>Name(…)</code>", a signal "Signal
+<code>Name(…)</code>" or a property "Property <code>name</code>".</li>
+</ul>
+<h3
+id="cratesreiwand-coresrcdbusrs"><code>crates/reiwand-core/src/dbus.rs</code></h3>
+<ul>
+<li><code>pub const SPEC: &amp;str = include_str!(concat!(env!("OUT_DIR"), "/dbus.md</code>:
+The interfaces and their members as one text, gathered from the pages of
+docs/specs/dbus.</li>
+</ul>
+<h3
+id="cratesreiwand-coresrcloaderrs"><code>crates/reiwand-core/src/loader.rs</code></h3>
+<ul>
+<li>Module: Serialises the first-time loading of foreign graphics and
+media libraries. The graphics driver takes its own dispatch lock and
+then asks the dynamic loader for its lock (it opens another library); a
+media codec plug-in is opened while the loader holds its lock and then
+asks for the graphics lock. Two threads doing one each can wait for each
+other for ever. Every one-time path that may open such a library runs
+inside [<code>serialised</code>], so the two orders never interleave.
+The lock is taken on one-time paths only, never per frame.</li>
+<li><code>pub fn serialised&lt;T&gt;(work: impl FnOnce() -&gt; T) -&gt; T {</code>:
+Runs <code>work</code> while holding the process-wide loader lock. Calls
+nested on one thread are fine.</li>
+</ul>
+<h3
+id="cratesreiwand-coresrclockrs"><code>crates/reiwand-core/src/lock.rs</code></h3>
+<ul>
+<li><code>pub desktop: Option&lt;bool&gt;,</code>: Only for one screen:
+<code>true</code> shows its desktop even while every lock screen has a
+choice. Absent, the screen follows the choice for every screen, as
+before.</li>
+</ul>
+<h3
+id="cratesreiwand-coresrcmodelgpurs"><code>crates/reiwand-core/src/model/gpu.rs</code></h3>
+<ul>
+<li><code>pub left_out: Vec&lt;String&gt;,</code>: The effects the
+preview leaves out and why, as <code>outputs[x].left_out</code> says
+them.</li>
+</ul>
+<h3
+id="cratesreiwand-coresrcmodelpluginsrs"><code>crates/reiwand-core/src/model/plugins.rs</code></h3>
+<ul>
+<li><code>pub step: String,</code>: <code>new</code>,
+<code>newer</code>, <code>same</code> or <code>older</code> than the
+installed version.</li>
+</ul>
+<h3
+id="cratesreiwand-coresrcmodelstaters"><code>crates/reiwand-core/src/model/state.rs</code></h3>
+<ul>
+<li><code>pub flatpak_commit: Option&lt;String&gt;,</code>: The
+deployment of the Flatpak this daemon runs from, null outside one: how
+the tray knows an installed Flatpak concerns the running service.</li>
+</ul>
+<h3
+id="cratesreiwand-coresrcnetrs"><code>crates/reiwand-core/src/net.rs</code></h3>
+<ul>
+<li><code>pub struct Updates {</code>: The daily check for a new version
+that the AppImage installs (<code>[updates]</code>; without the block
+the check is on). Private mode stops it as well.</li>
+<li><code>pub fn auto_updates(&amp;self) -&gt; bool {</code>: Whether
+the daily check for a new version is on (private mode stops it apart
+from this).</li>
+</ul>
+<h2 id="crates--reiwand-depth">crates / reiwand-depth<a class="anchor" href="#crates--reiwand-depth" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-depthsrcfetchrs"><code>crates/reiwand-depth/src/fetch.rs</code></h3>
+<ul>
+<li><code>const SLOWEST: u64 = 32 &lt;&lt; 10;</code>: Slowest speed a
+download may keep, so a stalled one ends; it resumes next time.</li>
+<li><code>pub(crate) fn patience(rest: u64) -&gt; Duration {</code>:
+Time for a whole request: a minute plus the rest of the file at the
+slowest speed. One fixed minute cut every model larger than a minute of
+the line's speed.</li>
+</ul>
+<h3
+id="cratesreiwand-depthsrcinstallrs"><code>crates/reiwand-depth/src/install.rs</code></h3>
+<ul>
+<li><code>fn hold(dir: &amp;Path, asset: &amp;Asset) -&gt; Result&lt;File&gt; {</code>:
+One download or install of an asset at a time, across the app, the
+daemon and the command line: they would otherwise write the same partial
+file.</li>
+</ul>
+<h3
+id="cratesreiwand-depthsrcstorers"><code>crates/reiwand-depth/src/store.rs</code></h3>
+<ul>
+<li><code>pub fn sized(&amp;self, sha256: &amp;str, depth: &amp;Depth) -&gt; Vec&lt;PathBuf&gt; {</code>:
+Maps made for the same picture and model at any input size, so moving
+the input size keeps showing the last map until a new one is made.</li>
+</ul>
+<h2 id="crates--reiwand-editor">crates / reiwand-editor<a class="anchor" href="#crates--reiwand-editor" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-editorsrcbatchrs"><code>crates/reiwand-editor/src/batch.rs</code></h3>
+<ul>
+<li><code>for _ in 0..2 {</code>: The manifest follows the whole batch
+at once: a sync per action read the whole scene each time, so a batch of
+n actions took about n^1.5.</li>
+<li><code>crate::scripts::restore(&amp;self.dir, &amp;self.doc, &amp;back);</code>:
+like Undo, scripts go back to the code their recorded version names, and
+the files the batch's actions created leave the folder</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrccuedrs"><code>crates/reiwand-editor/src/cued.rs</code></h3>
+<ul>
+<li><code>pub fn cues(doc: &amp;Value) -&gt; Value {</code>: Every
+trigger the timelines and sound layers of the scene start on, each with
+what it starts.</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcdivergedrs"><code>crates/reiwand-editor/src/diverged.rs</code></h3>
+<ul>
+<li><code>match self.dir.is_dir() {</code>: The folder may be gone
+(moved or deleted while editing): the scene is still saved there.</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcfindingsrs"><code>crates/reiwand-editor/src/findings.rs</code></h3>
+<ul>
+<li><code>error.chain().map(one).fold(String::new(), |all, next| match all.is_em</code>:
+A message often holds its cause already ("I/O error: X" over X): each
+text shows once.</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrchiddenrs"><code>crates/reiwand-editor/src/hidden.rs</code></h3>
+<ul>
+<li><code>let mut from = 0;</code>: What lies below an earlier cover was
+already named by it, and the first name of a layer is the one kept.</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcinspectwalkrs"><code>crates/reiwand-editor/src/inspect/walk.rs</code></h3>
+<ul>
+<li><code>"numbers" if f.default.is_array() =&gt; f.sample = f.default.clone(),</code>:
+A fixed row of numbers: what to start from while it is not set (its
+length tells how many).</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcoutliners"><code>crates/reiwand-editor/src/outline.rs</code></h3>
+<ul>
+<li><code>pub fn picture(doc: &amp;Value, layer: &amp;Value) -&gt; Value {</code>:
+The file of the picture an image layer shows (for its thumbnail in the
+list of layers), or null.</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcprojectrs"><code>crates/reiwand-editor/src/project.rs</code></h3>
+<ul>
+<li><code>let batching = self.history.batching;</code>: in a batch the
+manifest follows once at its end (batch.rs); each action only
+completes</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcreachrs"><code>crates/reiwand-editor/src/reach.rs</code></h3>
+<ul>
+<li><code>struct Decoder(std::path::PathBuf);</code>: Decodes the videos
+of the scene in a folder for renders, at the second each of them is
+at.</li>
+<li><code>pub fn films(dir: &amp;Path) -&gt; std::sync::Arc&lt;dyn reiwand_render::Films&gt;</code>:
+What renders of the scene in this folder decode its videos with.</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcsessionrs"><code>crates/reiwand-editor/src/session.rs</code></h3>
+<ul>
+<li><code>pub(crate) fn write_all(files: &amp;[(PathBuf, String)], mode: u32) -&gt; Res</code>:
+Writes every file to a temporary one next to it and flushes them all
+before the first one takes the place of its file, in the order given, so
+a failure leaves the files as they were and a cut leaves each file
+whole; the folders are flushed last so the new names survive a cut.</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcswarmsemitsrs"><code>crates/reiwand-editor/src/swarms/emits.rs</code></h3>
+<ul>
+<li><code>pub(super) fn ramp(doc: &amp;Value, sys: &amp;str, index: usize, ramp: Option&lt;</code>:
+<code>linear</code> or <code>smooth</code> writes how the force's window
+fades; none removes the field (smooth).</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcswarmssaltrs"><code>crates/reiwand-editor/src/swarms/salt.rs</code></h3>
+<ul>
+<li><code>pub fn preview_reseed(scene: &amp;mut Value, look: &amp;Value) {</code>:
+The seed the canvas asked for with "New seed": the preview runs with it,
+the scene keeps its own.</li>
+</ul>
+<h3
+id="cratesreiwand-editorsrcunbornrs"><code>crates/reiwand-editor/src/unborn.rs</code></h3>
+<ul>
+<li>Module: Whether the canvas held at second 0 shows nothing yet: every
+layer that would draw is a particle system that starts empty (no
+prewarm), so the paused preview is the bare background until the scene
+plays.</li>
+</ul>
+<h3
+id="cratesreiwand-editortestsbatchrs"><code>crates/reiwand-editor/tests/batch.rs</code></h3>
+<ul>
+<li><code>assert!(large &lt; small * 6.0, "400 adds took {large:.2} s, 100 took {sm</code>:
+Four times the actions: about 5 times the time now, 7 when each action
+synced the manifest.</li>
+</ul>
+<h3
+id="cratesreiwand-editortestsinspectorrs"><code>crates/reiwand-editor/tests/inspector.rs</code></h3>
+<ul>
+<li><code>assert_eq!((field("margin").widget.as_str(), &amp;field("margin").sample),</code>:
+A row of numbers not set yet starts from as many zeros as it holds.</li>
+</ul>
+<h2 id="crates--reiwand-format">crates / reiwand-format<a class="anchor" href="#crates--reiwand-format" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-formatsrcbuildrs"><code>crates/reiwand-format/src/build.rs</code></h3>
+<ul>
+<li><code>let part = out.with_file_name(format!(".{}.part", out.file_name().unwr</code>:
+Written next to it and put in its place whole: a full disk or a cut
+keeps an earlier package.</li>
+</ul>
+<h3
+id="cratesreiwand-formatsrccontentsrs"><code>crates/reiwand-format/src/contents.rs</code></h3>
+<ul>
+<li><code>pub(crate) type Ends = (Vec&lt;u8&gt;, Vec&lt;u8&gt;, u64);</code>:
+The head and tail of a sound file and the size of the tag in front of
+its sound.</li>
+</ul>
+<h3
+id="cratesreiwand-formatsrcsourcers"><code>crates/reiwand-format/src/source.rs</code></h3>
+<ul>
+<li><code>let invalid = |e: reiwand_scene::SceneError| Error::Invalid {</code>:
+The message of the scene starts with "invalid scene" itself: the reason
+is what follows.</li>
+<li><code>crate::store::place(&amp;source.join(MANIFEST), false, |file| Ok(file.writ</code>:
+The author's manifest stays whole, old or new, if the write is stopped
+midway.</li>
+</ul>
+<h3
+id="cratesreiwand-formattestsfieldstextsrs"><code>crates/reiwand-format/tests/fields/texts.rs</code></h3>
+<ul>
+<li><code>let docs = include_str!("../../../../docs/specs/package/features.md");</code>:
+The table of features is a page of its own since the package reference
+was split into pages.</li>
+</ul>
+<h2 id="crates--reiwand-ktx2">crates / reiwand-ktx2<a class="anchor" href="#crates--reiwand-ktx2" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-ktx2srckvrs"><code>crates/reiwand-ktx2/src/kv.rs</code></h3>
+<ul>
+<li><code>pub fn predicted(bytes: &amp;[u8]) -&gt; bool {</code>:
+Whether a BasisLZ (ETC1S) file holds a predicted frame, one that needs
+the frame before it. Only then is it a video: <code>KTXanimData</code>
+alone (which these files carry for their timing) is not.</li>
+</ul>
+<h3
+id="cratesreiwand-ktx2srcshapesrs"><code>crates/reiwand-ktx2/src/shapes.rs</code></h3>
+<ul>
+<li><code>if !video {</code>: frames that do not lean on the one before
+start from a clean state each, even when the file's timing key makes the
+transcoder take the array for a video</li>
+</ul>
+<h2 id="crates--reiwand-mix">crates / reiwand-mix<a class="anchor" href="#crates--reiwand-mix" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-mixsrclibrs"><code>crates/reiwand-mix/src/lib.rs</code></h3>
+<ul>
+<li><code>const GLIDE: f32 = 960.0;</code>: Frames a change of the
+master volume takes from silence to full: 20 ms, short enough to follow
+a slider and long enough not to click.</li>
+<li><code>struct Gain {</code>: The master volume: where it is now and
+where it is going, a frame at a time.</li>
+<li><code>pub fn set_gain(&amp;mut self, gain: f32, now: bool) {</code>:
+Sets the master volume, 0 to 1: it glides there over a few milliseconds,
+or jumps there at once when <code>now</code>, as for the first volume of
+a sound that has not started.</li>
+</ul>
+<h2 id="crates--reiwand-palette">crates / reiwand-palette<a class="anchor" href="#crates--reiwand-palette" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-palettesrcpaperrs"><code>crates/reiwand-palette/src/paper.rs</code></h3>
+<ul>
+<li><code>pub const INK: Rgb = Rgb::hex(0x1c1a17);</code>: The ink of a
+light set: the text tone where a dark set has Frost.</li>
+<li><code>pub fn paper(dark: &amp;Palette) -&gt; Palette {</code>: The
+light set of a dark one: the same hues, as paper (the surfaces), soft
+ink (secondary text) and a darker accent, every text tone at 4.5:1 or
+more on every surface.</li>
+</ul>
+<h2 id="crates--reiwand-pipewire">crates / reiwand-pipewire<a class="anchor" href="#crates--reiwand-pipewire" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-pipewiresrcexporterrs"><code>crates/reiwand-pipewire/src/exporter.rs</code></h3>
+<ul>
+<li><code>pub fn stream_state(&amp;self, output: &amp;str) -&gt; Option&lt;String&gt; {</code>:
+The last state PipeWire gave the stream of <code>output</code>, such as
+Paused or Streaming.</li>
+</ul>
+<h3
+id="cratesreiwand-pipewiresrcsharedrs"><code>crates/reiwand-pipewire/src/shared.rs</code></h3>
+<ul>
+<li><code>pub state: Mutex&lt;String&gt;,</code>: The last state
+PipeWire gave the stream (Paused, Streaming…), for the logs.</li>
+</ul>
+<h2 id="crates--reiwand-plugin">crates / reiwand-plugin<a class="anchor" href="#crates--reiwand-plugin" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-pluginsrcbundlers"><code>crates/reiwand-plugin/src/bundle.rs</code></h3>
+<ul>
+<li><code>pub fn token(&amp;self) -&gt; String {</code>: What the user
+agreed to: a hash of every file, so an install refuses a plugin whose
+files changed after its consent was shown.</li>
+</ul>
+<h3
+id="cratesreiwand-pluginsrcinstallrs"><code>crates/reiwand-plugin/src/install.rs</code></h3>
+<ul>
+<li><code>pub fn step(installed: Option&lt;&amp;str&gt;, offered: &amp;str) -&gt; &amp;'static str {</code>:
+How an offered version stands against the installed one:
+<code>new</code> (none installed), <code>newer</code>, <code>same</code>
+or <code>older</code>, so a consent can warn before going back.</li>
+<li><code>pub fn open(dir: &amp;Path) -&gt; Result&lt;Installed, Error&gt; {</code>:
+Reads an installed plugin and strips its source again: the JavaScript it
+runs must be what the reviewed TypeScript gives, so a <code>js/</code>
+file changed on disk refuses the plugin.</li>
+</ul>
+<h3
+id="cratesreiwand-pluginsrcpluginrs"><code>crates/reiwand-plugin/src/plugin.rs</code></h3>
+<ul>
+<li><code>pub fn parse(setting: &amp;Setting, text: &amp;str) -&gt; Value {</code>:
+The value a form's text stands for: a number, a yes or no, or the text
+itself; <code>null</code> when the text is none of what the setting
+takes, which <code>Setting::value</code> then refuses.</li>
+</ul>
+<h3
+id="cratesreiwand-pluginsrcproviderrs"><code>crates/reiwand-plugin/src/provider.rs</code></h3>
+<ul>
+<li><code>pub struct Reach {</code>: Where the plugin's requests may go
+beyond the public web: trusted certificates and fixed addresses (a local
+test server).</li>
+<li><code>pub fn build(</code>: A source that lists through the
+installed plugin <code>id</code> with the source's options (its own
+settings and the ones every source has) and the key the user gave
+it.</li>
+</ul>
+<h2 id="crates--reiwand-render">crates / reiwand-render<a class="anchor" href="#crates--reiwand-render" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-rendersrcscenepaintdensityrs"><code>crates/reiwand-render/src/scene/paint/density.rs</code></h3>
+<ul>
+<li><code>pub(crate) fn closing&lt;T&gt;(&amp;mut self, last: bool, draw: impl FnOnce(&amp;mut Self) -&gt; T) -&gt; T {</code>:
+Runs <code>draw</code> at the density of the screen when it is the last
+pass of the last effect of a layer that runs its other passes on the
+texels of its picture.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcscenepaintgeometryrs"><code>crates/reiwand-render/src/scene/paint/geometry.rs</code></h3>
+<ul>
+<li><code>let [l, t, r, b] = d.layer.margin.map_or([0.0; 4], |m| m.map(|v| v.max</code>:
+The layer's margin widens the box its effects draw into, on each side in
+layer pixels.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcscenepaintkeptrs"><code>crates/reiwand-render/src/scene/paint/kept.rs</code></h3>
+<ul>
+<li><code>pub(crate) fn kept(&amp;mut self, canvas: Src) -&gt; (Target, usize) {</code>:
+Where the layers go and where the layers the engine draws over the whole
+scene (the glow of the canvas and the veil) begin. A scene that keeps
+its canvas between frames draws its layers into a texture of its own,
+which the canvas copies before those are drawn over it, so they reach
+the screen each frame without piling up in what is kept.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcscenerehearsers"><code>crates/reiwand-render/src/scene/rehearse.rs</code></h3>
+<ul>
+<li><code>view.set_gpu_particles(self, false);</code>: The particles
+step on the processor here: the graphics card hands out slots and orders
+equal depths as its threads race, so two renders of one seed could blend
+translucent sprites in another order.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcscenerehearseaheadrs"><code>crates/reiwand-render/src/scene/rehearse/ahead.rs</code></h3>
+<ul>
+<li><code>pub const MAX_SIMULATE: f64 = 600.0;</code>: The longest
+stretch of the scene clock a render plays through before its first
+frame.</li>
+<li><code>pub fn start(&amp;self) -&gt; f64 {</code>: The second of the
+first frame: a seek, or with <code>simulate</code> the end of the frames
+played from 0.</li>
+<li><code>pub fn ahead(&amp;self) -&gt; usize {</code>: The frames
+played from second 0 at the frame step before the first frame, which
+comes at <code>start</code> after a last shorter step when
+<code>start</code> is no whole number of frames.</li>
+<li><code>pub fn moment(&amp;self, n: usize) -&gt; f64 {</code>: The
+second of the scene clock of the frame <code>n</code>, counting the
+frames played ahead.</li>
+<li><code>pub(super) fn ahead_done(&amp;self) -&gt; Result&lt;(), crate::RenderError&gt; {</code>:
+Waits for a frame played ahead, so that a long stretch does not pile up
+work on the device.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcscenerehearsefilmedrs"><code>crates/reiwand-render/src/scene/rehearse/filmed.rs</code></h3>
+<ul>
+<li><code>pub trait Films: Send + Sync + std::fmt::Debug {</code>:
+Decodes the videos of a scene for renders made outside the daemon, which
+has players of its own.</li>
+<li><code>fn length(&amp;self, path: &amp;str) -&gt; Option&lt;f32&gt;;</code>:
+Seconds the video at this path of the package lasts, when its file
+says.</li>
+<li><code>fn frame(&amp;self, path: &amp;str, at: f64) -&gt; Result&lt;RgbaImage, String&gt;;</code>:
+The picture of the video at this path of the package at this
+second.</li>
+<li><code>pub(crate) struct Filmed {</code>: The frames of the videos a
+render shows, decoded where the clock of each video is.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcsceneswarmsimplexwgsl"><code>crates/reiwand-render/src/scene/swarm/simplex.wgsl</code></h3>
+<ul>
+<li><code>var&lt;private&gt; PERM: array&lt;u32, 256&gt; = array&lt;u32, 256&gt;(</code>:
+3D simplex noise of the <code>noise_field</code> force: the same numbers
+as <code>simplex.rs</code> of the scene crate (one octave, within -1..1;
+the last corner takes its gradient from
+perm[i+1+perm[j+1+perm[k]]]).</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcsceneswarmsimulatewgsl"><code>crates/reiwand-render/src/scene/swarm/simulate.wgsl</code></h3>
+<ul>
+<li><code>fn window(k: u32, t: f32) -&gt; f32 {</code>: Bit k of
+sim.remap.y: force k's window ramps in a straight line instead of
+easing.</li>
+<li><code>let tied = sim.forces[k * 4u].w &gt; 0.5;</code>: A shared
+draw takes the frequency's random number for the scale and the phase
+too.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcsceneswarmspritewgsl"><code>crates/reiwand-render/src/scene/swarm/sprite.wgsl</code></h3>
+<ul>
+<li><code>let lead = select(0.0, 0.5 * tail, spanned || look.turn.w &gt; 0.5);</code>:
+A segment, or a stretch anchored at its centre (look.turn.w), is centred
+on the particle.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcsceneswarmsteprs"><code>crates/reiwand-render/src/scene/swarm/step.rs</code></h3>
+<ul>
+<li><code>pub(super) fn share(cut: Duration, turn: u32, of: u32) -&gt; Duration {</code>:
+How long the systems catching up after a seek may have run, together,
+once the one at <code>turn</code> (of <code>of</code> that catch up in
+this frame) is done: each gets an even share of the budget, and what one
+leaves goes to the next, so a later system is not left empty by the ones
+before it.</li>
+<li><code>let ends = if count &gt; 1 { share(cut(), turn, catching) } else { cut()</code>:
+One step is a frame as usual, against the whole budget; more are a catch
+up after a seek, which keeps to this system's share.</li>
+</ul>
+<h3
+id="cratesreiwand-rendersrcscenetoneswgsl"><code>crates/reiwand-render/src/scene/tones.wgsl</code></h3>
+<ul>
+<li><code>if item.mode.z &gt; 2.5 {</code>: srgb_to_linear: the color
+the screen would show, glow included, read once more as sRGB.</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestseffectsharnessrs"><code>crates/reiwand-render/tests/effects/harness.rs</code></h3>
+<ul>
+<li><code>pub fn src(self, src: Value) -&gt; Fx {</code>: Fields that
+replace those of the picture layer the effects run on (its size,
+margin…).</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestseffectsmarginsrs"><code>crates/reiwand-render/tests/effects/margins.rs</code></h3>
+<ul>
+<li><code>const LIFT: &amp;str = "@vertex fn vs_lift(@builtin(vertex_index) i: u32)</code>:
+Lifts the top edge of the layer by a quarter of its height, in layer
+coordinates, so it passes above the layer's rectangle; the bottom edge
+stays.</li>
+<li><code>let Some(cut) = lifted(None) else { return };</code>: The
+32×16 layer sits in the middle of the 64×32 canvas: rows 8 to 23,
+columns 16 to 47.</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestslightsmodrs"><code>crates/reiwand-render/tests/lights/mod.rs</code></h3>
+<ul>
+<li><code>pub fn renderer() -&gt; Option&lt;&amp;'static reiwand_render::Renderer&gt; {</code>:
+Like the scene and model tests, the light tests share one renderer with
+the rest of the binary: give its effect timing a wide budget, so a slow
+software GPU on a loaded runner does not leave an effect (refraction)
+out of one shot.</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestsloaderrs"><code>crates/reiwand-render/tests/loader.rs</code></h3>
+<ul>
+<li>Module: Creating the renderer and starting video on different
+threads must never deadlock: the graphics driver and a codec plug-in
+take the dynamic loader's lock and the driver's own lock in opposite
+orders unless first-time loading is serialised
+(<code>reiwand_core::loader</code>).</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestsrehearse_playedrs"><code>crates/reiwand-render/tests/rehearse_played.rs</code></h3>
+<ul>
+<li><code>struct Halves;</code>: A video one second long: red in its
+first half, blue in its second.</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestsskinsgridrs"><code>crates/reiwand-render/tests/skins/grid.rs</code></h3>
+<ul>
+<li><code>assert!(line[lit[0]].abs_diff(227) &lt;= 1, "{line:?}");</code>:
+The pixel centre lies 0.109 texel from the centre of the column: 255 *
+(1 - 0.109) in stored values; with <code>filter_values: "light"</code>
+the same weight mixed in linear light reads 242.</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestsswarmsanchorsrs"><code>crates/reiwand-render/tests/swarms/anchors.rs</code></h3>
+<ul>
+<li><code>fn dash(anchor: Option&lt;&amp;str&gt;) -&gt; Value {</code>:
+One white square of side 6 moving right at 30 px/s; a stretch of 1 s
+adds 30 px of trail.</li>
+<li><code>assert!(</code>: 30 px/s for 1 s: the centred stroke is moved
+forward by half of the 30 px trail.</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestsswarmsnoisedrs"><code>crates/reiwand-render/tests/swarms/noised.rs</code></h3>
+<ul>
+<li><code>fn formula(p: &amp;mut Particle, t: f64) {</code>: One step of
+the formula: the acceleration of the noise read where the particle is,
+then the velocity and the position, as every force of the system
+integrates.</li>
+</ul>
+<h3
+id="cratesreiwand-rendertestsswarmsrampsrs"><code>crates/reiwand-render/tests/swarms/ramps.rs</code></h3>
+<ul>
+<li><code>assert!(c &gt; smooth * 1.2, "linear {c} against smooth {smooth}");</code>:
+After 1 s of a 2 s life the gravity has faded in by half: a straight
+ramp has pushed more.</li>
+</ul>
+<h2 id="crates--reiwand-scene">crates / reiwand-scene<a class="anchor" href="#crates--reiwand-scene" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-sceneeffectstrailwgsl"><code>crates/reiwand-scene/effects/trail.wgsl</code></h3>
+<ul>
+<li><code>let next = max(now, kept * param(0u).x);</code>: The newest
+picture stays whole: the faded copies only show where they are brighter
+than it.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrccliprs"><code>crates/reiwand-scene/src/clip.rs</code></h3>
+<ul>
+<li><code>pub(crate) fn tag_size(head: &amp;[u8]) -&gt; u64 {</code>:
+Bytes in front of the sound: an ID3v2 tag, which an MP3 may carry before
+its first frame.</li>
+<li><code>pub fn sound_edges&lt;R: std::io::Read + std::io::Seek&gt;(</code>:
+The first and last <code>edge</code> bytes of a sound file, past any tag
+in front of it, and the size of that tag.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcdocumentrs"><code>crates/reiwand-scene/src/document.rs</code></h3>
+<ul>
+<li><code>let value: Json = serde_json::from_str(text.trim_start_matches('\u{fef</code>:
+A text editor may write a byte order mark first, which JSON does not
+have.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrclayerrs"><code>crates/reiwand-scene/src/layer.rs</code></h3>
+<ul>
+<li><code>pub enum EffectDensity {</code>: Where the effects of a layer
+run: on the pixels of the screen (<code>screen</code>) or on the texels
+of the picture, shrunk or enlarged, with at least 4 on each side
+(<code>picture</code>).</li>
+<li><code>pub margin: Option&lt;[f32; 4]&gt;,</code>: Room around the
+layer for its effects, in layer pixels:
+<code>[left, top, right, bottom]</code>.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcpackagers"><code>crates/reiwand-scene/src/package.rs</code></h3>
+<ul>
+<li><code>checked.inspect(|d| {</code>: the lighter variant comes from
+the same shader, checked whole above: it passes with the effect</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcparticlesdrivers"><code>crates/reiwand-scene/src/particles/drive.rs</code></h3>
+<ul>
+<li><code>sim.remap[1] = 0;</code>: Bit k of the second remap word:
+force k's window ramps in a straight line.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcparticlesopsrs"><code>crates/reiwand-scene/src/particles/ops.rs</code></h3>
+<ul>
+<li><code>pub enum Ramp {</code>: How a force's <code>window</code>
+fades in and out between its two ends.</li>
+<li><code>Smooth,</code>: Eases in and out, <code>x²(3 − 2x)</code>
+(what a window without <code>ramp</code> does).</li>
+<li><code>Linear,</code>: A straight line from one end to the
+other.</li>
+<li><code>pub ramp: Option&lt;Ramp&gt;,</code>: An optional block
+(<code>explicit::block</code>): absent and <code>null</code> both mean
+the smooth ramp.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcparticlessimplexrs"><code>crates/reiwand-scene/src/particles/simplex.rs</code></h3>
+<ul>
+<li>Module: 3D simplex noise over the standard table of 256
+permutations: one octave, skewed by 1/3 and unskewed by 1/6, each corner
+weighed by (0.6 − r²)⁴ over the 12 edge gradients, times 32, so it stays
+within −1..1. The gradient of a corner at cell offset (a, b, c) is
+<code>perm[i + a + perm[j + b + perm[k + c]]] % 12</code>, except the
+last corner (1, 1, 1), which takes
+<code>perm[i + 1 + perm[j + 1 + perm[k]]] % 12</code>.
+<code>simplex.wgsl</code> of the renderer computes the same numbers on
+the GPU.</li>
+<li><code>pub const SIMPLEX_PERIOD: f64 = 128.0;</code>: The noise adds
+the same value again 128 units further along all three axes at
+once.</li>
+<li><code>pub fn simplex_field([x, y, z]: [f32; 3]) -&gt; [f32; 3] {</code>:
+The three components of the noise force at <code>p</code>: N(x, y, z),
+N(z, x, y) and N(y, z, x).</li>
+<li><code>pub(super) fn pushed(p: &amp;super::Particle, [f, a, b]: [[f32; 4]; 3], z:</code>:
+The acceleration of the <code>noise_field</code> force packed as
+<code>[17, strength, scale]</code>, <code>[phase, drift, moved]</code>
+and <code>[mask, up]</code> on a particle at depth <code>z</code>; with
+<code>up</code> (<code>sample_y</code> <code>up</code>) it reads the
+noise at <code>-y</code> and turns the push along y.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcparticlessteerrs"><code>crates/reiwand-scene/src/particles/steer.rs</code></h3>
+<ul>
+<li><code>pub enum OscillateRandom {</code>: How an oscillation draws
+its frequency, scale and phase for each particle.</li>
+<li><code>Separate,</code>: One random number each (what an oscillation
+without <code>random</code> does).</li>
+<li><code>Shared,</code>: One random number for the three, so a faster
+particle also swings wider and later.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcparticlesstrokesrs"><code>crates/reiwand-scene/src/particles/strokes.rs</code></h3>
+<ul>
+<li><code>pub enum StretchAnchor {</code>: Which point of a stretched
+sprite sits on its particle.</li>
+<li><code>Tip,</code>: The front stays on the particle and the stroke
+trails behind (what a stretch without <code>anchor</code> does).</li>
+<li><code>Centre,</code>: The middle of the stroke sits on the particle,
+half ahead of it and half behind.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcparticleswavers"><code>crates/reiwand-scene/src/particles/wave.rs</code></h3>
+<ul>
+<li><code>pub(super) fn window(s: &amp;Sim, k: usize, t: f32) -&gt; f32 {</code>:
+The fade of force <code>k</code> at the fraction <code>t</code> of a
+life, with the ramp its <code>window</code> asks for.</li>
+<li><code>pub(super) fn draws(f: [f32; 4], g: [f32; 4], shared: bool, r: impl Fn</code>:
+Frequency, scale, phase (in turns) and peak of one particle's
+oscillation: from one random number each, or with <code>shared</code>
+all from the first one (the phase then scaled by
+<code>frequency / 2π</code>).</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrcparticleswave_testsrs"><code>crates/reiwand-scene/src/particles/wave_tests.rs</code></h3>
+<ul>
+<li><code>assert!(correlation(&amp;freq, &amp;scale) &gt; 0.9999, "{}", correlation(&amp;freq,</code>:
+The phase is lerp(phase)·freq/2π, a product of two rising lines:
+rank-perfect, nearly linear.</li>
+</ul>
+<h3
+id="cratesreiwand-scenesrctypesetrs"><code>crates/reiwand-scene/src/typeset.rs</code></h3>
+<ul>
+<li><code>pub whole: bool,</code>: Each glyph advance (and kerning) cut
+to whole pixels of the layer (<code>TextLayer::advances</code>
+<code>whole</code>).</li>
+<li><code>pub enum Advances {</code>: How far the pen moves after each
+glyph: <code>exact</code> (absent, the font's advance) or
+<code>whole</code> (cut down to whole pixels of the layer, kerning cut
+toward zero).</li>
+</ul>
+<h3
+id="cratesreiwand-scenetestscatalogtimelinesrs"><code>crates/reiwand-scene/tests/catalog/timelines.rs</code></h3>
+<ul>
+<li><code>let section = include_str!("../../../../docs/specs/scene/effects-newer</code>:
+The section is a page of its own since the scene reference was split
+into pages.</li>
+</ul>
+<h3
+id="cratesreiwand-scenetestsflocksrampsrs"><code>crates/reiwand-scene/tests/flocks/ramps.rs</code></h3>
+<ul>
+<li><code>fn faded(ramp: Option&lt;&amp;str&gt;, seconds: f64) -&gt; f32 {</code>:
+A size pulse that rises from a floor of 0: its size is 1 − fade, so the
+size reads the window.</li>
+<li><code>assert!((faded(Some("linear"), 1.0) - 0.25).abs() &lt; 0.02, "{}", faded(</code>:
+The ramp fills the first 40% of a 10 s life: a quarter of it is 1 s,
+half of it 2 s.</li>
+</ul>
+<h2 id="crates--reiwand-type">crates / reiwand-type<a class="anchor" href="#crates--reiwand-type" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-typesrctextrs"><code>crates/reiwand-type/src/text.rs</code></h3>
+<ul>
+<li><code>fn cut(&amp;self, v: f32, cut: fn(f32) -&gt; f32) -&gt; f32 {</code>:
+A length in pixels of the raster, rounded by <code>cut</code> to whole
+pixels of the layer with <code>whole</code>.</li>
+</ul>
+<h3
+id="cratesreiwand-typesrctext_testsrs"><code>crates/reiwand-type/src/text_tests.rs</code></h3>
+<ul>
+<li><code>fn pens(text: &amp;str, size: f32, k: f32, whole: bool) -&gt; Vec&lt;f32&gt; {</code>:
+Pen positions in layer pixels of the glyphs of <code>text</code> at
+<code>size</code>, drawn <code>k</code> times larger.</li>
+<li><code>fn expected(text: &amp;str, size: f32, cut: fn(f32) -&gt; f32, kern_cut: fn(f</code>:
+The pens the font gives at <code>size</code> layer pixels (ascender to
+descender), each advance and kerning <code>cut</code>.</li>
+</ul>
+<h2 id="crates--reiwand-video">crates / reiwand-video<a class="anchor" href="#crates--reiwand-video" aria-label="Link to this section">#</a></h2>
+<h3
+id="cratesreiwand-videosrcfeedrs"><code>crates/reiwand-video/src/feed.rs</code></h3>
+<ul>
+<li><code>fn place(&amp;self, buffer: &amp;gst::BufferRef, end: u64) -&gt; u64 {</code>:
+Where a decoded buffer starts, in frames. Decoded sound is contiguous: a
+buffer starts where the one before it ended, counted in frames. Its
+timestamp, which the decoder rounds to the nanosecond, only places it
+after a seek, a discontinuity or when it is further away than an audio
+sink would align (40 ms); placing every buffer by its timestamp leaves a
+frame out every few buffers, a click.</li>
+</ul>
+<h3
+id="cratesreiwand-videosrcgliders"><code>crates/reiwand-video/src/glide.rs</code></h3>
+<ul>
+<li>Module: The volume of a video glides: a change takes 20 ms, sample
+by sample, instead of one step, which clicks. It starts where the last
+buffer the volume element let through ends, not at what is heard, so the
+buffers already queued after it do not jump. Once the sound leaves the
+stretch of the glide (past its end, or back before its start after a
+loop or a seek) the points go and the volume stays where it went: points
+left in stream time would glide again from the old volume on every
+loop.</li>
+<li><code>struct Course {</code>: Where the sound is (the stream time
+the next buffer starts at) and the glide under way: its stretch of
+stream time and the volume it goes to.</li>
+<li><code>pub(crate) fn new(volume: f64) -&gt; Result&lt;(gst::Element, Glide), Error&gt;</code>:
+The audio filter of the player (scaletempo when there is one, then the
+gliding volume) and the handle that moves its volume, which starts at
+<code>volume</code>.</li>
+<li><code>pub(crate) fn set(&amp;self, volume: f64) {</code>: Glides to
+<code>volume</code>, 0 to 1, from where the sound is now.</li>
+<li><code>fn watch(&amp;self) {</code>: Follows the stream time of the
+buffers that reach the volume element: the controller places its points
+there. A buffer outside the stretch of the glide ends it; a flush or a
+new segment forgets where the sound was.</li>
+</ul>
+<h3
+id="cratesreiwand-videosrcglidetestsrs"><code>crates/reiwand-video/src/glide/tests.rs</code></h3>
+<ul>
+<li><code>struct Feed {</code>: The glide's filter fed by hand, as
+playbin feeds it: buffers of 10 ms at full scale.</li>
+<li><code>fn restart(&amp;mut self) {</code>: Starts again from 0, as a
+loop of the video does: a flush and a new segment.</li>
+<li><code>fn restart_at(&amp;mut self, rate: f64) {</code>: Starts again
+from 0 with a segment that plays at <code>rate</code>.</li>
+<li><code>fn play(&amp;mut self, n: u64) -&gt; Vec&lt;f32&gt; {</code>:
+Plays <code>n</code> buffers and gives back the levels that came
+out.</li>
+</ul>
+<h3
+id="cratesreiwand-videosrcloadingrs"><code>crates/reiwand-video/src/loading.rs</code></h3>
+<ul>
+<li><code>pub(crate) fn preload_hardware() {</code>: Opens the plug-ins
+of hardware codecs now, under the loader lock held by <code>init</code>,
+instead of lazily on whichever thread first needs one: they ask the
+graphics driver for its lock when opened, which must never happen while
+another thread holds that lock and wants the loader's.</li>
+<li><code>pub fn create_first_elements() -&gt; usize {</code>: Creates
+one element of each kind a first video needs, as opening a file does
+(tests of the start-up order use it; it returns how many the machine
+has).</li>
+</ul>
+<h3
+id="cratesreiwand-videosrcpipewirers"><code>crates/reiwand-video/src/pipewire.rs</code></h3>
+<ul>
+<li><code>pub fn stream_owner() -&gt; (&amp;'static str, &amp;'static str) {</code>:
+The property every sound stream of this process carries, and its value,
+unique to this process. A process id cannot tell: PipeWire streams leave
+it out, and a sandbox numbers its own processes.</li>
+</ul>
+<h3
+id="cratesreiwand-videosrcplayerrs"><code>crates/reiwand-video/src/player.rs</code></h3>
+<ul>
+<li><code>let start = if options.muted { 0.0 } else { options.volume };</code>:
+The volume glides in the audio filter; the player's own volume would
+jump and click.</li>
+</ul>
+<h3
+id="cratesreiwand-videosrcsoundrs"><code>crates/reiwand-video/src/sound.rs</code></h3>
+<ul>
+<li><code>playbin.set_property("volume", 1.0f64);</code>: The volume is
+the mix's own, which glides; a jump of the player's volume clicks.</li>
+<li><code>if let Some(pipeline) = playbin.downcast_ref::&lt;gst::Pipeline&gt;() {</code>:
+The sound pauses while its screen is covered. With GStreamer 1.26 the
+clock of the audio output runs on through a pause and then stands still
+for as long as it lasted, so after each cover the sound came back that
+much later; the system clock keeps time across pauses.</li>
+</ul>
+<h3
+id="cratesreiwand-videosrcstillrs"><code>crates/reiwand-video/src/still.rs</code></h3>
+<ul>
+<li><code>pub fn still_within(path: &amp;Path, seconds: Option&lt;f64&gt;, most: u32) -&gt; R</code>:
+A frame at <code>seconds</code> (or a tenth into the video) scaled to
+fit <code>most</code> pixels a side.</li>
+</ul>
+<h3
+id="cratesreiwand-videotestssoundtrackrs"><code>crates/reiwand-video/tests/soundtrack.rs</code></h3>
+<ul>
+<li><code>std::thread::sleep(Duration::from_secs(2));</code>: A pause as
+long as a window covering the screen: the sound comes back at once, not
+that much later.</li>
+<li><code>let mut heard = Vec::new();</code>: Paced faster than real
+time, as the sound card asks, so the decoder keeps ahead.</li>
+</ul>
+    </article>
+    <nav class="near" aria-label="Pages around this one"><a class="previous" href="../../development/notes/app.html"><span>Previous</span>The desktop app</a><a class="next" href="../../development/notes/platforms.html"><span>Next</span>Android, integrations, packaging and scripts</a></nav>
+    <p class="source"><a href="https://github.com/reiwand/reiwand/blob/master/docs/development/notes/crates.md">Edit or read this page as Markdown</a> · GPL-3.0-or-later</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><ul>
+<li><a href="#the-libraries" id="toc-the-libraries">The libraries</a>
+<ul>
+<li><a href="#crates--reiwand-account"
+id="toc-crates--reiwand-account">crates / reiwand-account</a>
+<ul>
+<li><a href="#cratesreiwand-accountsrcapirs"
+id="toc-cratesreiwand-accountsrcapirs"><code>crates/reiwand-account/src/api.rs</code></a></li>
+<li><a href="#cratesreiwand-accountsrccountedrs"
+id="toc-cratesreiwand-accountsrccountedrs"><code>crates/reiwand-account/src/counted.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-android"
+id="toc-crates--reiwand-android">crates / reiwand-android</a>
+<ul>
+<li><a href="#cratesreiwand-androidsrclibraryemptiedrs"
+id="toc-cratesreiwand-androidsrclibraryemptiedrs"><code>crates/reiwand-android/src/library/emptied.rs</code></a></li>
+<li><a href="#cratesreiwand-androidsrcpagescriptrs"
+id="toc-cratesreiwand-androidsrcpagescriptrs"><code>crates/reiwand-android/src/page/script.rs</code></a></li>
+<li><a href="#cratesreiwand-androidsrcprovidersrs"
+id="toc-cratesreiwand-androidsrcprovidersrs"><code>crates/reiwand-android/src/providers.rs</code></a></li>
+<li><a href="#cratesreiwand-androidsrcproviderskindsrs"
+id="toc-cratesreiwand-androidsrcproviderskindsrs"><code>crates/reiwand-android/src/providers/kinds.rs</code></a></li>
+<li><a href="#cratesreiwand-androidsrcproviderspluggedrs"
+id="toc-cratesreiwand-androidsrcproviderspluggedrs"><code>crates/reiwand-android/src/providers/plugged.rs</code></a></li>
+<li><a href="#cratesreiwand-androidsrcstorers"
+id="toc-cratesreiwand-androidsrcstorers"><code>crates/reiwand-android/src/store.rs</code></a></li>
+<li><a href="#cratesreiwand-androidsrctestsshownrs"
+id="toc-cratesreiwand-androidsrctestsshownrs"><code>crates/reiwand-android/src/tests/shown.rs</code></a></li>
+<li><a href="#cratesreiwand-androidtestsfullrs"
+id="toc-cratesreiwand-androidtestsfullrs"><code>crates/reiwand-android/tests/full.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-audio"
+id="toc-crates--reiwand-audio">crates / reiwand-audio</a>
+<ul>
+<li><a href="#cratesreiwand-audiosrcothersrs"
+id="toc-cratesreiwand-audiosrcothersrs"><code>crates/reiwand-audio/src/others.rs</code></a></li>
+<li><a href="#cratesreiwand-audiotestsothersrs"
+id="toc-cratesreiwand-audiotestsothersrs"><code>crates/reiwand-audio/tests/others.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-carry"
+id="toc-crates--reiwand-carry">crates / reiwand-carry</a>
+<ul>
+<li><a href="#cratesreiwand-carrysrcdevicers"
+id="toc-cratesreiwand-carrysrcdevicers"><code>crates/reiwand-carry/src/device.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-core" id="toc-crates--reiwand-core">crates
+/ reiwand-core</a>
+<ul>
+<li><a href="#cratesreiwand-corebuildrs"
+id="toc-cratesreiwand-corebuildrs"><code>crates/reiwand-core/build.rs</code></a></li>
+<li><a href="#cratesreiwand-coresrcdbusrs"
+id="toc-cratesreiwand-coresrcdbusrs"><code>crates/reiwand-core/src/dbus.rs</code></a></li>
+<li><a href="#cratesreiwand-coresrcloaderrs"
+id="toc-cratesreiwand-coresrcloaderrs"><code>crates/reiwand-core/src/loader.rs</code></a></li>
+<li><a href="#cratesreiwand-coresrclockrs"
+id="toc-cratesreiwand-coresrclockrs"><code>crates/reiwand-core/src/lock.rs</code></a></li>
+<li><a href="#cratesreiwand-coresrcmodelgpurs"
+id="toc-cratesreiwand-coresrcmodelgpurs"><code>crates/reiwand-core/src/model/gpu.rs</code></a></li>
+<li><a href="#cratesreiwand-coresrcmodelpluginsrs"
+id="toc-cratesreiwand-coresrcmodelpluginsrs"><code>crates/reiwand-core/src/model/plugins.rs</code></a></li>
+<li><a href="#cratesreiwand-coresrcmodelstaters"
+id="toc-cratesreiwand-coresrcmodelstaters"><code>crates/reiwand-core/src/model/state.rs</code></a></li>
+<li><a href="#cratesreiwand-coresrcnetrs"
+id="toc-cratesreiwand-coresrcnetrs"><code>crates/reiwand-core/src/net.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-depth"
+id="toc-crates--reiwand-depth">crates / reiwand-depth</a>
+<ul>
+<li><a href="#cratesreiwand-depthsrcfetchrs"
+id="toc-cratesreiwand-depthsrcfetchrs"><code>crates/reiwand-depth/src/fetch.rs</code></a></li>
+<li><a href="#cratesreiwand-depthsrcinstallrs"
+id="toc-cratesreiwand-depthsrcinstallrs"><code>crates/reiwand-depth/src/install.rs</code></a></li>
+<li><a href="#cratesreiwand-depthsrcstorers"
+id="toc-cratesreiwand-depthsrcstorers"><code>crates/reiwand-depth/src/store.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-editor"
+id="toc-crates--reiwand-editor">crates / reiwand-editor</a>
+<ul>
+<li><a href="#cratesreiwand-editorsrcbatchrs"
+id="toc-cratesreiwand-editorsrcbatchrs"><code>crates/reiwand-editor/src/batch.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrccuedrs"
+id="toc-cratesreiwand-editorsrccuedrs"><code>crates/reiwand-editor/src/cued.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcdivergedrs"
+id="toc-cratesreiwand-editorsrcdivergedrs"><code>crates/reiwand-editor/src/diverged.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcfindingsrs"
+id="toc-cratesreiwand-editorsrcfindingsrs"><code>crates/reiwand-editor/src/findings.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrchiddenrs"
+id="toc-cratesreiwand-editorsrchiddenrs"><code>crates/reiwand-editor/src/hidden.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcinspectwalkrs"
+id="toc-cratesreiwand-editorsrcinspectwalkrs"><code>crates/reiwand-editor/src/inspect/walk.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcoutliners"
+id="toc-cratesreiwand-editorsrcoutliners"><code>crates/reiwand-editor/src/outline.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcprojectrs"
+id="toc-cratesreiwand-editorsrcprojectrs"><code>crates/reiwand-editor/src/project.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcreachrs"
+id="toc-cratesreiwand-editorsrcreachrs"><code>crates/reiwand-editor/src/reach.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcsessionrs"
+id="toc-cratesreiwand-editorsrcsessionrs"><code>crates/reiwand-editor/src/session.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcswarmsemitsrs"
+id="toc-cratesreiwand-editorsrcswarmsemitsrs"><code>crates/reiwand-editor/src/swarms/emits.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcswarmssaltrs"
+id="toc-cratesreiwand-editorsrcswarmssaltrs"><code>crates/reiwand-editor/src/swarms/salt.rs</code></a></li>
+<li><a href="#cratesreiwand-editorsrcunbornrs"
+id="toc-cratesreiwand-editorsrcunbornrs"><code>crates/reiwand-editor/src/unborn.rs</code></a></li>
+<li><a href="#cratesreiwand-editortestsbatchrs"
+id="toc-cratesreiwand-editortestsbatchrs"><code>crates/reiwand-editor/tests/batch.rs</code></a></li>
+<li><a href="#cratesreiwand-editortestsinspectorrs"
+id="toc-cratesreiwand-editortestsinspectorrs"><code>crates/reiwand-editor/tests/inspector.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-format"
+id="toc-crates--reiwand-format">crates / reiwand-format</a>
+<ul>
+<li><a href="#cratesreiwand-formatsrcbuildrs"
+id="toc-cratesreiwand-formatsrcbuildrs"><code>crates/reiwand-format/src/build.rs</code></a></li>
+<li><a href="#cratesreiwand-formatsrccontentsrs"
+id="toc-cratesreiwand-formatsrccontentsrs"><code>crates/reiwand-format/src/contents.rs</code></a></li>
+<li><a href="#cratesreiwand-formatsrcsourcers"
+id="toc-cratesreiwand-formatsrcsourcers"><code>crates/reiwand-format/src/source.rs</code></a></li>
+<li><a href="#cratesreiwand-formattestsfieldstextsrs"
+id="toc-cratesreiwand-formattestsfieldstextsrs"><code>crates/reiwand-format/tests/fields/texts.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-ktx2" id="toc-crates--reiwand-ktx2">crates
+/ reiwand-ktx2</a>
+<ul>
+<li><a href="#cratesreiwand-ktx2srckvrs"
+id="toc-cratesreiwand-ktx2srckvrs"><code>crates/reiwand-ktx2/src/kv.rs</code></a></li>
+<li><a href="#cratesreiwand-ktx2srcshapesrs"
+id="toc-cratesreiwand-ktx2srcshapesrs"><code>crates/reiwand-ktx2/src/shapes.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-mix" id="toc-crates--reiwand-mix">crates /
+reiwand-mix</a>
+<ul>
+<li><a href="#cratesreiwand-mixsrclibrs"
+id="toc-cratesreiwand-mixsrclibrs"><code>crates/reiwand-mix/src/lib.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-palette"
+id="toc-crates--reiwand-palette">crates / reiwand-palette</a>
+<ul>
+<li><a href="#cratesreiwand-palettesrcpaperrs"
+id="toc-cratesreiwand-palettesrcpaperrs"><code>crates/reiwand-palette/src/paper.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-pipewire"
+id="toc-crates--reiwand-pipewire">crates / reiwand-pipewire</a>
+<ul>
+<li><a href="#cratesreiwand-pipewiresrcexporterrs"
+id="toc-cratesreiwand-pipewiresrcexporterrs"><code>crates/reiwand-pipewire/src/exporter.rs</code></a></li>
+<li><a href="#cratesreiwand-pipewiresrcsharedrs"
+id="toc-cratesreiwand-pipewiresrcsharedrs"><code>crates/reiwand-pipewire/src/shared.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-plugin"
+id="toc-crates--reiwand-plugin">crates / reiwand-plugin</a>
+<ul>
+<li><a href="#cratesreiwand-pluginsrcbundlers"
+id="toc-cratesreiwand-pluginsrcbundlers"><code>crates/reiwand-plugin/src/bundle.rs</code></a></li>
+<li><a href="#cratesreiwand-pluginsrcinstallrs"
+id="toc-cratesreiwand-pluginsrcinstallrs"><code>crates/reiwand-plugin/src/install.rs</code></a></li>
+<li><a href="#cratesreiwand-pluginsrcpluginrs"
+id="toc-cratesreiwand-pluginsrcpluginrs"><code>crates/reiwand-plugin/src/plugin.rs</code></a></li>
+<li><a href="#cratesreiwand-pluginsrcproviderrs"
+id="toc-cratesreiwand-pluginsrcproviderrs"><code>crates/reiwand-plugin/src/provider.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-render"
+id="toc-crates--reiwand-render">crates / reiwand-render</a>
+<ul>
+<li><a href="#cratesreiwand-rendersrcscenepaintdensityrs"
+id="toc-cratesreiwand-rendersrcscenepaintdensityrs"><code>crates/reiwand-render/src/scene/paint/density.rs</code></a></li>
+<li><a href="#cratesreiwand-rendersrcscenepaintgeometryrs"
+id="toc-cratesreiwand-rendersrcscenepaintgeometryrs"><code>crates/reiwand-render/src/scene/paint/geometry.rs</code></a></li>
+<li><a href="#cratesreiwand-rendersrcscenepaintkeptrs"
+id="toc-cratesreiwand-rendersrcscenepaintkeptrs"><code>crates/reiwand-render/src/scene/paint/kept.rs</code></a></li>
+<li><a href="#cratesreiwand-rendersrcscenerehearsers"
+id="toc-cratesreiwand-rendersrcscenerehearsers"><code>crates/reiwand-render/src/scene/rehearse.rs</code></a></li>
+<li><a href="#cratesreiwand-rendersrcscenerehearseaheadrs"
+id="toc-cratesreiwand-rendersrcscenerehearseaheadrs"><code>crates/reiwand-render/src/scene/rehearse/ahead.rs</code></a></li>
+<li><a href="#cratesreiwand-rendersrcscenerehearsefilmedrs"
+id="toc-cratesreiwand-rendersrcscenerehearsefilmedrs"><code>crates/reiwand-render/src/scene/rehearse/filmed.rs</code></a></li>
+<li><a href="#cratesreiwand-rendersrcsceneswarmsimplexwgsl"
+id="toc-cratesreiwand-rendersrcsceneswarmsimplexwgsl"><code>crates/reiwand-render/src/scene/swarm/simplex.wgsl</code></a></li>
+<li><a href="#cratesreiwand-rendersrcsceneswarmsimulatewgsl"
+id="toc-cratesreiwand-rendersrcsceneswarmsimulatewgsl"><code>crates/reiwand-render/src/scene/swarm/simulate.wgsl</code></a></li>
+<li><a href="#cratesreiwand-rendersrcsceneswarmspritewgsl"
+id="toc-cratesreiwand-rendersrcsceneswarmspritewgsl"><code>crates/reiwand-render/src/scene/swarm/sprite.wgsl</code></a></li>
+<li><a href="#cratesreiwand-rendersrcsceneswarmsteprs"
+id="toc-cratesreiwand-rendersrcsceneswarmsteprs"><code>crates/reiwand-render/src/scene/swarm/step.rs</code></a></li>
+<li><a href="#cratesreiwand-rendersrcscenetoneswgsl"
+id="toc-cratesreiwand-rendersrcscenetoneswgsl"><code>crates/reiwand-render/src/scene/tones.wgsl</code></a></li>
+<li><a href="#cratesreiwand-rendertestseffectsharnessrs"
+id="toc-cratesreiwand-rendertestseffectsharnessrs"><code>crates/reiwand-render/tests/effects/harness.rs</code></a></li>
+<li><a href="#cratesreiwand-rendertestseffectsmarginsrs"
+id="toc-cratesreiwand-rendertestseffectsmarginsrs"><code>crates/reiwand-render/tests/effects/margins.rs</code></a></li>
+<li><a href="#cratesreiwand-rendertestslightsmodrs"
+id="toc-cratesreiwand-rendertestslightsmodrs"><code>crates/reiwand-render/tests/lights/mod.rs</code></a></li>
+<li><a href="#cratesreiwand-rendertestsloaderrs"
+id="toc-cratesreiwand-rendertestsloaderrs"><code>crates/reiwand-render/tests/loader.rs</code></a></li>
+<li><a href="#cratesreiwand-rendertestsrehearse_playedrs"
+id="toc-cratesreiwand-rendertestsrehearse_playedrs"><code>crates/reiwand-render/tests/rehearse_played.rs</code></a></li>
+<li><a href="#cratesreiwand-rendertestsskinsgridrs"
+id="toc-cratesreiwand-rendertestsskinsgridrs"><code>crates/reiwand-render/tests/skins/grid.rs</code></a></li>
+<li><a href="#cratesreiwand-rendertestsswarmsanchorsrs"
+id="toc-cratesreiwand-rendertestsswarmsanchorsrs"><code>crates/reiwand-render/tests/swarms/anchors.rs</code></a></li>
+<li><a href="#cratesreiwand-rendertestsswarmsnoisedrs"
+id="toc-cratesreiwand-rendertestsswarmsnoisedrs"><code>crates/reiwand-render/tests/swarms/noised.rs</code></a></li>
+<li><a href="#cratesreiwand-rendertestsswarmsrampsrs"
+id="toc-cratesreiwand-rendertestsswarmsrampsrs"><code>crates/reiwand-render/tests/swarms/ramps.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-scene"
+id="toc-crates--reiwand-scene">crates / reiwand-scene</a>
+<ul>
+<li><a href="#cratesreiwand-sceneeffectstrailwgsl"
+id="toc-cratesreiwand-sceneeffectstrailwgsl"><code>crates/reiwand-scene/effects/trail.wgsl</code></a></li>
+<li><a href="#cratesreiwand-scenesrccliprs"
+id="toc-cratesreiwand-scenesrccliprs"><code>crates/reiwand-scene/src/clip.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcdocumentrs"
+id="toc-cratesreiwand-scenesrcdocumentrs"><code>crates/reiwand-scene/src/document.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrclayerrs"
+id="toc-cratesreiwand-scenesrclayerrs"><code>crates/reiwand-scene/src/layer.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcpackagers"
+id="toc-cratesreiwand-scenesrcpackagers"><code>crates/reiwand-scene/src/package.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcparticlesdrivers"
+id="toc-cratesreiwand-scenesrcparticlesdrivers"><code>crates/reiwand-scene/src/particles/drive.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcparticlesopsrs"
+id="toc-cratesreiwand-scenesrcparticlesopsrs"><code>crates/reiwand-scene/src/particles/ops.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcparticlessimplexrs"
+id="toc-cratesreiwand-scenesrcparticlessimplexrs"><code>crates/reiwand-scene/src/particles/simplex.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcparticlessteerrs"
+id="toc-cratesreiwand-scenesrcparticlessteerrs"><code>crates/reiwand-scene/src/particles/steer.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcparticlesstrokesrs"
+id="toc-cratesreiwand-scenesrcparticlesstrokesrs"><code>crates/reiwand-scene/src/particles/strokes.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcparticleswavers"
+id="toc-cratesreiwand-scenesrcparticleswavers"><code>crates/reiwand-scene/src/particles/wave.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrcparticleswave_testsrs"
+id="toc-cratesreiwand-scenesrcparticleswave_testsrs"><code>crates/reiwand-scene/src/particles/wave_tests.rs</code></a></li>
+<li><a href="#cratesreiwand-scenesrctypesetrs"
+id="toc-cratesreiwand-scenesrctypesetrs"><code>crates/reiwand-scene/src/typeset.rs</code></a></li>
+<li><a href="#cratesreiwand-scenetestscatalogtimelinesrs"
+id="toc-cratesreiwand-scenetestscatalogtimelinesrs"><code>crates/reiwand-scene/tests/catalog/timelines.rs</code></a></li>
+<li><a href="#cratesreiwand-scenetestsflocksrampsrs"
+id="toc-cratesreiwand-scenetestsflocksrampsrs"><code>crates/reiwand-scene/tests/flocks/ramps.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-type" id="toc-crates--reiwand-type">crates
+/ reiwand-type</a>
+<ul>
+<li><a href="#cratesreiwand-typesrctextrs"
+id="toc-cratesreiwand-typesrctextrs"><code>crates/reiwand-type/src/text.rs</code></a></li>
+<li><a href="#cratesreiwand-typesrctext_testsrs"
+id="toc-cratesreiwand-typesrctext_testsrs"><code>crates/reiwand-type/src/text_tests.rs</code></a></li>
+</ul></li>
+<li><a href="#crates--reiwand-video"
+id="toc-crates--reiwand-video">crates / reiwand-video</a>
+<ul>
+<li><a href="#cratesreiwand-videosrcfeedrs"
+id="toc-cratesreiwand-videosrcfeedrs"><code>crates/reiwand-video/src/feed.rs</code></a></li>
+<li><a href="#cratesreiwand-videosrcgliders"
+id="toc-cratesreiwand-videosrcgliders"><code>crates/reiwand-video/src/glide.rs</code></a></li>
+<li><a href="#cratesreiwand-videosrcglidetestsrs"
+id="toc-cratesreiwand-videosrcglidetestsrs"><code>crates/reiwand-video/src/glide/tests.rs</code></a></li>
+<li><a href="#cratesreiwand-videosrcloadingrs"
+id="toc-cratesreiwand-videosrcloadingrs"><code>crates/reiwand-video/src/loading.rs</code></a></li>
+<li><a href="#cratesreiwand-videosrcpipewirers"
+id="toc-cratesreiwand-videosrcpipewirers"><code>crates/reiwand-video/src/pipewire.rs</code></a></li>
+<li><a href="#cratesreiwand-videosrcplayerrs"
+id="toc-cratesreiwand-videosrcplayerrs"><code>crates/reiwand-video/src/player.rs</code></a></li>
+<li><a href="#cratesreiwand-videosrcsoundrs"
+id="toc-cratesreiwand-videosrcsoundrs"><code>crates/reiwand-video/src/sound.rs</code></a></li>
+<li><a href="#cratesreiwand-videosrcstillrs"
+id="toc-cratesreiwand-videosrcstillrs"><code>crates/reiwand-video/src/still.rs</code></a></li>
+<li><a href="#cratesreiwand-videotestssoundtrackrs"
+id="toc-cratesreiwand-videotestssoundtrackrs"><code>crates/reiwand-video/tests/soundtrack.rs</code></a></li>
+</ul></li>
+</ul></li>
+</ul></aside>
+</div>
+</body>
+</html>

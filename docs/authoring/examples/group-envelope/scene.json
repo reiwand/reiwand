@@ -1,0 +1,304 @@
+{
+  "schema": "reiwand.scene/5",
+  "canvas": {
+    "size": [
+      1920,
+      1080
+    ],
+    "fit": "fill",
+    "background": "#000000",
+    "blend_space": "srgb",
+    "hdr": false,
+    "clear": true
+  },
+  "clock": {
+    "max_fps": 60,
+    "poster_time": 0.0,
+    "seed": 1700000000,
+    "step": 60.0
+  },
+  "assets": {},
+  "layers": [
+    {
+      "id": "meter",
+      "transform": {
+        "position": [
+          960.0,
+          540.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "skew": [
+          0.0,
+          0.0
+        ],
+        "origin": [
+          0.5,
+          0.5
+        ]
+      },
+      "opacity": 1.0,
+      "visible": true,
+      "blend": "normal",
+      "blend_space": "canvas",
+      "effect_density": "screen",
+      "effect_edge": "exact",
+      "effect_output": "premultiplied",
+      "effect_plane": "screen",
+      "effects": [
+        {
+          "effect": "meter",
+          "name": "meter",
+          "enabled": true,
+          "over": "box",
+          "params": {
+            "levels": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "optional": false
+        }
+      ],
+      "parallax": [
+        0.0,
+        0.0
+      ],
+      "solid": false,
+      "cache": false,
+      "depth_test": false,
+      "type": "solid",
+      "size": [
+        480,
+        270
+      ],
+      "color": "#000000"
+    }
+  ],
+  "particles": {},
+  "timelines": [],
+  "scripts": [
+    {
+      "path": "scripts/groups.js",
+      "uses": [
+        "audio",
+        "effects"
+      ],
+      "events": [],
+      "params": {
+        "floor": {
+          "type": "number",
+          "default": 0.333,
+          "min": null,
+          "max": null
+        },
+        "rise": {
+          "type": "number",
+          "default": 1,
+          "min": null,
+          "max": null
+        },
+        "fall": {
+          "type": "number",
+          "default": 0.5,
+          "min": null,
+          "max": null
+        },
+        "settle": {
+          "type": "number",
+          "default": 0.0001,
+          "min": null,
+          "max": null
+        },
+        "rearm": {
+          "type": "number",
+          "default": 0.0001,
+          "min": null,
+          "max": null
+        },
+        "minimum": {
+          "type": "number",
+          "default": 0.001,
+          "min": null,
+          "max": null
+        },
+        "average": {
+          "type": "number",
+          "default": 20,
+          "min": null,
+          "max": null
+        },
+        "limit": {
+          "type": "number",
+          "default": 40,
+          "min": null,
+          "max": null
+        },
+        "cut": {
+          "type": "number",
+          "default": 0.0001,
+          "min": null,
+          "max": null
+        }
+      },
+      "applies": "same_frame"
+    }
+  ],
+  "effects": {
+    "meter": {
+      "descriptor": "effects/meter.json",
+      "wgsl": "effects/meter.wgsl"
+    }
+  },
+  "listens": [
+    {
+      "kind": "absolute",
+      "unit": "amplitude",
+      "channel": "left",
+      "analysis": "blocks"
+    },
+    {
+      "kind": "absolute",
+      "unit": "amplitude",
+      "channel": "right",
+      "analysis": "blocks"
+    }
+  ],
+  "templates": {},
+  "pools": {},
+  "ext": {},
+  "audio": {
+    "attack": 0.001,
+    "gain_release": 5,
+    "release": 0.01
+  }
+}

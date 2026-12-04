@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android, integrations, packaging and scripts · Reiwand</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/search.js" data-root="../../"></script>
+</head>
+<body class="page">
+<header class="bar">
+  <a class="brand" href="../../index.html"><img class="mark" src="../../assets/reiwand.svg" alt="" width="28" height="28">Reiwand <em>docs</em></a>
+  <label class="find"><span class="sr">Search the documentation</span>
+    <input type="search" id="find" placeholder="Search" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </label>
+  <a class="code" href="https://github.com/reiwand/reiwand">Source</a>
+</header>
+<div id="found" hidden></div>
+<div class="frame">
+  <nav class="side" aria-label="Documentation">
+    <details class="menu"><summary>Pages</summary><div><details><summary>Get started</summary><ul><li><a href="../../user/index.html">Getting started</a></li></ul></details><details><summary>Using Reiwand</summary><ul><li><details class=sub><summary>Desktop app</summary><ul><li class=has><details><summary><a href="../../user/app.html">The desktop app</a></summary><ul><li><a href="../../user/app/library.html">Keys and the library</a></li><li><a href="../../user/app/getting-wallpapers.html">Getting and making wallpapers</a></li><li><a href="../../user/app/lists-and-tray.html">Lists, the preview and the tray</a></li><li><a href="../../user/app/settings.html">Settings and permissions</a></li></ul></details></li><li><a href="../../user/other-desktops.html">Sway, Hyprland, river, niri and COSMIC</a></li><li><a href="../../user/keyboard-switching.html">Changing the wallpaper with the keyboard</a></li><li class=has><details><summary><a href="../../user/packages.html">Packages: rating, languages and credits</a></summary><ul><li><a href="../../user/packages/manifest.html">The package manifest</a></li><li><a href="../../user/packages/ratings-and-search.html">Mature content, flashing and search</a></li><li><a href="../../user/packages/assets-and-presets.html">Assets, presets and dependencies</a></li><li><a href="../../user/packages/playback.html">Accent color, playback and shortcuts</a></li><li><a href="../../user/packages/scene-features.html">Scene features</a></li><li><a href="../../user/packages/timelines-and-sound.html">Timelines, sound and video clocks</a></li><li><a href="../../user/packages/package-effects.html">Package effects</a></li><li><a href="../../user/packages/built-in-effects.html">Built-in effects</a></li><li><a href="../../user/packages/advanced-scenes.html">Advanced scenes</a></li><li><a href="../../user/packages/meshes.html">Skeleton meshes</a></li><li><a href="../../user/packages/particles.html">Particles</a></li><li><a href="../../user/packages/lights.html">Lights</a></li><li><a href="../../user/packages/models.html">3D models</a></li><li><a href="../../user/packages/compatibility.html">Compatibility and versions</a></li></ul></details></li><li><a href="../../user/web-wallpapers.html">Web wallpapers</a></li><li><a href="../../user/rgb-lighting.html">RGB lighting</a></li><li><a href="../../user/player.html">Media player</a></li><li class=has><details><summary><a href="../../user/privacy.html">Privacy</a></summary><ul><li><a href="../../user/privacy/network.html">Network and updates</a></li><li><a href="../../user/privacy/stored-data.html">Stored data and secrets</a></li><li><a href="../../user/privacy/scene-permissions.html">Scenes and what they can see</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Phone</summary><ul><li><a href="../../user/phone.html">The phone app</a></li><li class=has><details><summary><a href="../../user/android.html">Android</a></summary><ul><li><a href="../../user/android/install.html">Installing on Android</a></li><li><a href="../../user/android/library.html">The app and the library</a></li><li><a href="../../user/android/images.html">Images and setting the wallpaper</a></li><li><a href="../../user/android/lists.html">Lists</a></li><li><a href="../../user/android/videos.html">Videos</a></li><li><a href="../../user/android/parallax-depth.html">Parallax and depth</a></li><li><a href="../../user/android/packages.html">Packages</a></li><li><a href="../../user/android/scenes.html">Scenes</a></li><li><a href="../../user/android/media-sound-touch.html">Media, sound and touch</a></li><li><a href="../../user/android/settings.html">Settings</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Command line</summary><ul><li class=has><details><summary><a href="../../user/command-line.html">Using it from the terminal</a></summary><ul><li><a href="../../user/command-line/everyday-commands.html">Everyday commands</a></li><li><a href="../../user/command-line/stepping-with-the-keyboard.html">Stepping through wallpapers with the keyboard</a></li><li><a href="../../user/command-line/library-lists-and-packages.html">Library, lists and packages</a></li><li><a href="../../user/command-line/scripts-jobs-and-output.html">Scripts, jobs and output</a></li><li><a href="../../user/command-line/providers.html">Providers</a></li><li><a href="../../user/command-line/repositories.html">Repositories</a></li><li><a href="../../user/command-line/accounts-and-phone.html">Accounts and the phone&#x27;s repositories</a></li><li><a href="../../user/command-line/frame-rate-and-automatic-quality.html">Frame rate and automatic scene quality</a></li><li><a href="../../user/command-line/choosing-scene-quality.html">Choosing the scene quality</a></li><li><a href="../../user/command-line/hdr-power-and-motion.html">HDR, power, motion and flashing</a></li><li><a href="../../user/command-line/graphics-card.html">Choosing the graphics card</a></li><li><a href="../../user/command-line/streams-and-video-decoding.html">Streams and video decoding</a></li><li><a href="../../user/command-line/editing-images.html">Editing images</a></li><li><a href="../../user/command-line/depth-and-parallax.html">Depth maps and parallax</a></li><li><a href="../../user/command-line/parallax-layers.html">3D parallax layers</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Installation</summary><ul><li class=has><details><summary><a href="../../user/installation.html">Installation (without root)</a></summary><ul><li><a href="../../user/installation/appimage.html">Download and install the AppImage</a></li><li><a href="../../user/installation/requirements.html">Requirements</a></li><li><a href="../../user/installation/plasma.html">Setting up Plasma and the tray</a></li><li><a href="../../user/installation/updates-and-versions.html">Updates and versions</a></li><li><a href="../../user/installation/logs.html">Where the logs are</a></li></ul></details></li><li><a href="../../user/flatpak.html">Installation with Flatpak</a></li></ul></details></li></ul></details><details><summary>Your own server</summary><ul><li class=has><details><summary><a href="../../user/server.html">Your own server</a></summary><ul><li><a href="../../user/server/install.html">Installing the server</a></li><li><a href="../../user/server/configuration.html">Image and configuration</a></li><li><a href="../../user/server/https.html">HTTPS</a></li><li><a href="../../user/server/backups-and-versions.html">Backups and data from another version</a></li><li><a href="../../user/server/repositories-and-accounts.html">Repositories and accounts</a></li><li><a href="../../user/server/uploads-and-catalog.html">Uploads and the catalog</a></li><li><a href="../../user/server/taking-wallpapers-away.html">Taking a wallpaper away</a></li><li><a href="../../user/server/author-keys.html">Author keys and package tools</a></li><li><a href="../../user/server/static-repositories.html">Static repositories</a></li><li><a href="../../user/server/moving-configuration.html">Moving the configuration to another computer</a></li><li><a href="../../user/server/scenes.html">Scene properties</a></li><li><a href="../../user/server/scene-sound-and-examples.html">Example scenes and sound</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/server.html">Self-hosted server</a></summary><ul><li><a href="../../specs/server/running.html">Running</a></li><li><a href="../../specs/server/conventions.html">Conventions and Discovery and health</a></li><li><a href="../../specs/server/repository.html">Repository</a></li><li><a href="../../specs/server/catalog.html">Catalog and Accounts</a></li><li><a href="../../specs/server/uploads.html">Uploads</a></li><li><a href="../../specs/server/moderation-and-administration.html">Moderation and administration</a></li><li><a href="../../specs/server/legal-pages.html">Legal pages and Operating a public server</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/repo.html">Signed repositories</a></summary><ul><li><a href="../../specs/repo/keys-and-roles.html">Keys and roles, Signature files, Layout and Identity and URL</a></li><li><a href="../../specs/repo/formats.html">Formats and Package signatures</a></li><li><a href="../../specs/repo/online-authors.html">Online authors, Operator workflow, Client update, Package installation, Broken repositories and Client storage</a></li><li><a href="../../specs/repo/bundled-example-repository.html">Bundled example repository, Network interface and Adding a repository in the desktop app</a></li></ul></details></li></ul></details><details><summary>Creating wallpapers</summary><ul><li><details class=sub><summary>First scene</summary><ul><li><a href="../../authoring/index.html">Creating scenes</a></li><li><a href="../../authoring/start/first-scene.html">Your first scene</a></li><li class=has><details><summary><a href="../../authoring/scene.html">The scene file</a></summary><ul><li><a href="../../authoring/scene/folder.html">The folder, the clock and the assets</a></li><li><a href="../../authoring/scene/canvas.html">The canvas</a></li><li><a href="../../authoring/scene/cost.html">What a scene costs</a></li><li><a href="../../authoring/scene/values.html">Values that move</a></li><li><a href="../../authoring/scene/timelines-and-inputs.html">Timelines and inputs</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Layers</summary><ul><li class=has><details><summary><a href="../../authoring/layers.html">Layers</a></summary><ul><li><a href="../../authoring/layers/basics.html">Layer basics</a></li><li><a href="../../authoring/layers/image-and-video.html">Image and video layers</a></li><li><a href="../../authoring/layers/text.html">Text layer (text)</a></li><li><a href="../../authoring/layers/shapes.html">Shape, solid and spectrum layers</a></li><li><a href="../../authoring/layers/groups.html">Group and adjustment layers</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/properties.html">User properties</a></summary><ul><li><a href="../../authoring/properties/declaring.html">Declaring properties</a></li><li><a href="../../authoring/properties/behavior.html">Conditions, presets and translations</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/meshes.html">Meshes, bones and animation</a></summary><ul><li><a href="../../authoring/meshes/layer-and-parts.html">The mesh layer and its parts</a></li><li><a href="../../authoring/meshes/motion.html">Clips, bones and expressions</a></li><li><a href="../../authoring/meshes/attaching.html">Attached layers and models</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/3d.html">Lights, 3D, camera and depth</a></summary><ul><li><a href="../../authoring/3d/flat-lights.html">Lights on flat layers</a></li><li><a href="../../authoring/3d/models.html">3D models</a></li><li><a href="../../authoring/3d/lights-and-camera.html">Lights, shadows and the camera</a></li><li><a href="../../authoring/3d/depth-and-hdr.html">Depth and bright colors</a></li></ul></details></li><li><a href="../../authoring/transitions.html">Make and try your own transition</a></li></ul></details></li><li><details class=sub><summary>Effects</summary><ul><li class=has><details><summary><a href="../../authoring/effects.html">Effects</a></summary><ul><li><a href="../../authoring/effects/on-a-layer.html">Putting effects on a layer</a></li><li><a href="../../authoring/effects/motion.html">Motion effects</a></li><li><a href="../../authoring/effects/light-and-color.html">Light and color effects</a></li><li><a href="../../authoring/effects/blur-and-style.html">Blur, distortion and style effects</a></li><li><a href="../../authoring/effects/own-descriptor.html">Your own effect: the descriptor</a></li><li><a href="../../authoring/effects/own-shader.html">Your own effect: the shader</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Particles and sound</summary><ul><li class=has><details><summary><a href="../../authoring/particles-and-sound.html">Particles and sound</a></summary><ul><li><a href="../../authoring/particles-and-sound/systems.html">Particle systems and emitters</a></li><li><a href="../../authoring/particles-and-sound/motion.html">How particles start and move</a></li><li><a href="../../authoring/particles-and-sound/drawing.html">How particles are drawn</a></li><li><a href="../../authoring/particles-and-sound/control-points.html">Control points, children and depth</a></li><li><a href="../../authoring/particles-and-sound/sound.html">Sound</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Scripts</summary><ul><li><a href="../../authoring/scripts-guide.html">Guide for script authors</a></li><li class=has><details><summary><a href="../../authoring/scripts.html">Scripts</a></summary><ul><li><a href="../../authoring/scripts/basics.html">Script basics</a></li><li><a href="../../authoring/scripts/exports-and-events.html">Exports, events and inputs</a></li><li><a href="../../authoring/scripts/interface-scene.html">The scene from a script</a></li><li><a href="../../authoring/scripts/interface-more.html">More of the script interface</a></li><li><a href="../../authoring/scripts/testing.html">Test and debug</a></li><li><a href="../../authoring/scripts/examples.html">Complete examples</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Web</summary><ul><li class=has><details><summary><a href="../../authoring/web-wallpapers.html">Web wallpapers</a></summary><ul><li><a href="../../authoring/web-wallpapers/basics.html">The minimum web wallpaper</a></li><li><a href="../../authoring/web-wallpapers/interface.html">The page and the program</a></li><li><a href="../../authoring/web-wallpapers/isolation.html">What a page may reach</a></li><li><a href="../../authoring/web-wallpapers/phone-and-apps.html">Phones and existing applications</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Publishing</summary><ul><li class=has><details><summary><a href="../../authoring/package.html">From the scene folder to a package that others install</a></summary><ul><li><a href="../../authoring/package/manifest.html">The manifest</a></li><li><a href="../../authoring/package/manifest-rights.html">Languages, licenses and ratings</a></li><li><a href="../../authoring/package/checking.html">Previews and checking</a></li><li><a href="../../authoring/package/signing.html">Packaging and signing</a></li><li><a href="../../authoring/package/publishing.html">Publishing and copies</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/cli.html">The reiwand-ctl authoring commands</a></summary><ul><li><a href="../../authoring/cli/create.html">Create, change and import</a></li><li><a href="../../authoring/cli/view.html">Viewing the scene</a></li><li><a href="../../authoring/cli/capture.html">Capture</a></li><li><a href="../../authoring/cli/check-and-publish.html">Check, package and publish</a></li><li><a href="../../authoring/cli/actions.html">The editor&#x27;s actions from the terminal</a></li></ul></details></li><li><a href="../../authoring/provider-plugins.html">Provider plugins</a></li></ul></details></li><li><details class=sub><summary>The editor</summary><ul><li class=has><details><summary><a href="../../authoring/editor.html">The scene editor: getting started, saving, undo, preview and shortcuts</a></summary><ul><li><a href="../../authoring/editor/opening.html">The editor and its window</a></li><li><a href="../../authoring/editor/creating-and-saving.html">Creating, saving and undoing</a></li><li><a href="../../authoring/editor/checking-and-viewing.html">Problems and previews</a></li><li><a href="../../authoring/editor/cost-and-package.html">Cost, the package and the image editor</a></li><li><a href="../../authoring/editor/shortcuts.html">All keyboard shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-features.html">Scene editor</a></summary><ul><li><a href="../../authoring/editor-features/parts.html">The parts of the editor</a></li><li><a href="../../authoring/editor-features/package-and-assets.html">The package, properties and assets</a></li><li><a href="../../authoring/editor-features/problems-and-masks.html">Problems and painted masks</a></li><li><a href="../../authoring/editor-features/meshes.html">Meshes, clips and chains</a></li><li><a href="../../authoring/editor-features/particles.html">Particle tools</a></li><li><a href="../../authoring/editor-features/files-and-3d.html">Layers from files and 3D models</a></li><li><a href="../../authoring/editor-features/fbx-and-obj.html">Converting FBX and OBJ models to glTF with Blender</a></li></ul></details></li><li><a href="../../authoring/other-editor-packages.html">Web wallpapers and other packages in the editor</a></li><li class=has><details><summary><a href="../../authoring/editor-canvas.html">Canvas, layers and inspector of the editor</a></summary><ul><li><a href="../../authoring/editor-canvas/choosing-and-moving.html">Choosing and moving layers</a></li><li><a href="../../authoring/editor-canvas/view-and-canvas.html">The view and the canvas</a></li><li><a href="../../authoring/editor-canvas/layers.html">Adding and arranging layers</a></li><li><a href="../../authoring/editor-canvas/inspector-and-assets.html">The inspector, templates and assets</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-drawing.html">Drawing in the editor: shapes, text, maps, sprites and depth</a></summary><ul><li><a href="../../authoring/editor-drawing/shapes-and-text.html">Shapes, gradients and text</a></li><li><a href="../../authoring/editor-drawing/fonts-and-maps.html">Fonts, light maps and sprite sheets</a></li><li><a href="../../authoring/editor-drawing/depth.html">Depth maps and cuts</a></li><li><a href="../../authoring/editor-drawing/regions.html">Regions and the parallax model</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-effects.html">Effects, masks and shaders in the scene editor</a></summary><ul><li><a href="../../authoring/editor-effects/basics.html">Adding effects</a></li><li><a href="../../authoring/editor-effects/catalog.html">The effect catalog and parameters</a></li><li><a href="../../authoring/editor-effects/masks.html">Masks, maps and glow</a></li><li><a href="../../authoring/editor-effects/adjust-and-cost.html">Adjustment layers, rest rules and cost</a></li><li><a href="../../authoring/editor-effects/package-effects.html">Package effects and shaders</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-animation.html">Animation in the editor: timelines, keys, curves and clips</a></summary><ul><li><a href="../../authoring/editor-animation/clips-and-videos.html">Clips and videos</a></li><li><a href="../../authoring/editor-animation/keys.html">Keys and the time strip</a></li><li><a href="../../authoring/editor-animation/timelines.html">Timelines, triggers and curves</a></li><li><a href="../../authoring/editor-animation/sprites-and-rest.html">Sprites, rest rules and shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-particles-and-sound.html">Particles and sound in the editor</a></summary><ul><li><a href="../../authoring/editor-particles-and-sound/systems-and-emitters.html">Particle systems and emitters</a></li><li><a href="../../authoring/editor-particles-and-sound/starts-and-forces.html">How particles start and the forces</a></li><li><a href="../../authoring/editor-particles-and-sound/colliders-and-look.html">Colliders, trails and the look</a></li><li><a href="../../authoring/editor-particles-and-sound/sound.html">Sound layers and links</a></li><li><a href="../../authoring/editor-particles-and-sound/sound-response.html">Sound levels and shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-meshes.html">Meshes, bones and expressions in the editor</a></summary><ul><li><a href="../../authoring/editor-meshes/bones.html">Meshes and bones</a></li><li><a href="../../authoring/editor-meshes/motion-and-shapes.html">Bone motion, blend shapes and parts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-3d.html">Editor: 3D, lights, camera and materials</a></summary><ul><li><a href="../../authoring/editor-3d/models.html">Models and moving in 3D</a></li><li><a href="../../authoring/editor-3d/camera-and-lights.html">The camera and lights</a></li><li><a href="../../authoring/editor-3d/light-and-materials.html">Light, shadows and materials</a></li><li><a href="../../authoring/editor-3d/animation-and-cost.html">3D animation and cost</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-properties.html">User properties and presets in the editor</a></summary><ul><li><a href="../../authoring/editor-properties/adding.html">Adding properties</a></li><li><a href="../../authoring/editor-properties/types-and-order.html">Other types and order</a></li><li><a href="../../authoring/editor-properties/behavior.html">Following properties and conditions</a></li><li><a href="../../authoring/editor-properties/presets.html">Translations and presets</a></li><li><a href="../../authoring/editor-properties/preset-packages.html">Making a preset package</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Editor actions from the terminal</summary><ul><li><a href="../../authoring/actions.html">Editor actions and queries from the command line</a></li><li class=has><details><summary><a href="../../authoring/actions-layers.html">Actions: layers, assets and canvas</a></summary><ul><li><a href="../../authoring/actions-layers/before-you-start.html">Before you start</a></li><li><a href="../../authoring/actions-layers/layers.html">Layers</a></li><li><a href="../../authoring/actions-layers/place-and-shape-a-layer.html">Place and shape a layer</a></li><li><a href="../../authoring/actions-layers/assets.html">Assets</a></li><li><a href="../../authoring/actions-layers/canvas.html">Canvas</a></li><li><a href="../../authoring/actions-layers/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-effects.html">Actions: effects and masks</a></summary><ul><li><a href="../../authoring/actions-effects/a-layer-s-effects.html">A layer&#x27;s effects</a></li><li><a href="../../authoring/actions-effects/masks-and-painted-maps.html">Masks, painted maps and own transitions</a></li><li><a href="../../authoring/actions-effects/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-meshes.html">Actions: meshes, bones and animation</a></summary><ul><li><a href="../../authoring/actions-meshes/before-you-start-with-meshes-bones-and-a.html">Before you start and creating a mesh</a></li><li><a href="../../authoring/actions-meshes/bones-and-weights.html">Bones and weights</a></li><li><a href="../../authoring/actions-meshes/clips-and-keys.html">Clips and keys</a></li><li><a href="../../authoring/actions-meshes/blend-shapes-and-expressions.html">Blend shapes and expressions</a></li><li><a href="../../authoring/actions-meshes/kinematics-and-physics.html">Kinematics and physics</a></li><li><a href="../../authoring/actions-meshes/parts-and-attachments.html">Parts and attachments</a></li><li><a href="../../authoring/actions-meshes/play-and-blend-animations.html">Play and blend animations</a></li><li><a href="../../authoring/actions-meshes/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-particles-and-lights.html">Actions: particles, lights and sound</a></summary><ul><li><a href="../../authoring/actions-particles-and-lights/particles.html">Particles</a></li><li><a href="../../authoring/actions-particles-and-lights/lights-and-ambient-light.html">Lights and ambient light</a></li><li><a href="../../authoring/actions-particles-and-lights/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-3d.html">Actions: 3D scene</a></summary><ul><li><a href="../../authoring/actions-3d/3d-scene-how-it-works.html">How 3D works, models and groups</a></li><li><a href="../../authoring/actions-3d/3d-scene-materials.html">Materials</a></li><li><a href="../../authoring/actions-3d/3d-scene-camera-and-view.html">Camera, view, lights and shadows</a></li><li><a href="../../authoring/actions-3d/3d-scene-camera-paths.html">Camera paths and dragging handles</a></li><li><a href="../../authoring/actions-3d/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-time-and-package.html">Actions: time, package, properties and scripts</a></summary><ul><li><a href="../../authoring/actions-time-and-package/timeline-and-keys.html">Timeline and keys</a></li><li><a href="../../authoring/actions-time-and-package/package.html">Package</a></li><li><a href="../../authoring/actions-time-and-package/user-properties.html">User properties</a></li><li><a href="../../authoring/actions-time-and-package/scripts-and-templates.html">Scripts and templates</a></li><li><a href="../../authoring/actions-time-and-package/shaders.html">Shaders, undo and redo</a></li><li><a href="../../authoring/actions-time-and-package/queries.html">Queries</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Examples</summary><ul><li class=has><details><summary><a href="../../authoring/coverage.html">What each example shows</a></summary><ul><li><a href="../../authoring/coverage/features.html">Features, effects, blends and layers</a></li><li><a href="../../authoring/coverage/values-and-scripts.html">Values, triggers, files and scripts</a></li><li><a href="../../authoring/coverage/scene.html">Everything else in scene.json</a></li></ul></details></li><li><a href="../../authoring/examples/ORIGIN.html">Origin of the example files</a></li></ul></details></li></ul></details><details><summary>Reference</summary><ul><li><details class=sub><summary>Formats and interfaces</summary><ul><li class=has><details><summary><a href="../../specs/scene.html">Scene format</a></summary><ul><li><a href="../../specs/scene/every-value-is-written.html">Every value is written</a></li><li><a href="../../specs/scene/canvas-clock-and-assets.html">Canvas, clock and assets</a></li><li><a href="../../specs/scene/canvas-clock-and-assets-ktx2-textures.html">KTX2 textures</a></li><li><a href="../../specs/scene/cost-and-frame-rate.html">Cost and frame rate</a></li><li><a href="../../specs/scene/layers.html">Layers</a></li><li><a href="../../specs/scene/layers-text.html">Text</a></li><li><a href="../../specs/scene/layers-lights.html">Lights</a></li><li><a href="../../specs/scene/layers-meshes.html">Meshes</a></li><li><a href="../../specs/scene/layers-models-and-3d.html">Models and 3D</a></li><li><a href="../../specs/scene/values.html">Values</a></li><li><a href="../../specs/scene/effects.html">Effects</a></li><li><a href="../../specs/scene/effects-writing-an-effect.html">Writing an effect</a></li><li><a href="../../specs/scene/effects-package-effects.html">Package effects</a></li><li><a href="../../specs/scene/effects-package-transitions.html">Package transitions</a></li><li><a href="../../specs/scene/effects-newer-effects-and-parame.html">Newer effects and parameters</a></li><li><a href="../../specs/scene/sound.html">Sound</a></li><li><a href="../../specs/scene/particles.html">Particles</a></li><li><a href="../../specs/scene/particles-newer-particle-fields.html">Newer particle fields</a></li><li><a href="../../specs/scene/user-properties-and-presets.html">User properties and presets</a></li><li><a href="../../specs/scene/inputs.html">Inputs</a></li><li><a href="../../specs/scene/scripts.html">Scripts</a></li><li><a href="../../specs/scene/scripts-the-reiwand-module.html">The reiwand module</a></li><li><a href="../../specs/scene/scripts-parents-the-camera-shape.html">Parents, the camera, shapes, storage and folders</a></li><li><a href="../../specs/scene/scripts-when-a-script-fails.html">When a script fails, Listening to the audio from a script and Script declarations</a></li><li><a href="../../specs/scene/rebuilding-a-scene-by-hand.html">Rebuilding a scene by hand</a></li><li><a href="../../specs/scene/rebuilding-a-scene-by-hand-porting-a-shader-to-wgsl.html">Porting a shader to WGSL</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/package.html">Packages</a></summary><ul><li><a href="../../specs/package/versions.html">Versions and Manifest</a></li><li><a href="../../specs/package/display-and-playback.html">Display and playback and Rating and photosensitivity</a></li><li><a href="../../specs/package/inputs.html">Inputs</a></li><li><a href="../../specs/package/features.html">Features</a></li><li><a href="../../specs/package/profiles.html">Profiles, Platforms, Dependencies, Origin and Web pages</a></li><li><a href="../../specs/package/presets.html">Presets, Shared resources, Languages and Markup</a></li><li><a href="../../specs/package/facets-and-tags.html">Facets and tags</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/web.html">Web pages</a></summary><ul><li><a href="../../specs/web/engine.html">Engine, Frames, Lifecycle and Session and the page&#x27;s view</a></li><li><a href="../../specs/web/protocol.html">Protocol, Frame clock, Console of a preview and Sandbox</a></li><li><a href="../../specs/web/privacy.html">Privacy and The page interface</a></li><li><a href="../../specs/web/on-the-phone.html">On the phone</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/editor.html">Scene editor</a></summary><ul><li><a href="../../specs/editor/document.html">Document and Operations</a></li><li><a href="../../specs/editor/actions.html">Actions</a></li><li><a href="../../specs/editor/actions-curve-editor.html">Curve editor</a></li><li><a href="../../specs/editor/actions-from-the-command-line.html">Actions from the command line and Scripts and templates</a></li><li><a href="../../specs/editor/package-effects-and-shaders.html">Package effects and shaders and History</a></li><li><a href="../../specs/editor/inspector.html">Inspector</a></li><li><a href="../../specs/editor/inspector-shapes-text-and-fonts.html">Shapes, text and fonts, Hearing, shaping and trying a binding and Sound layers</a></li><li><a href="../../specs/editor/package-details.html">Package details</a></li><li><a href="../../specs/editor/user-properties-and-presets.html">User properties and presets</a></li><li><a href="../../specs/editor/user-properties-and-presets-mesh-layers.html">Mesh layers</a></li><li><a href="../../specs/editor/user-properties-and-presets-particle-systems.html">Particle systems</a></li><li><a href="../../specs/editor/user-properties-and-presets-lights.html">Lights</a></li><li><a href="../../specs/editor/user-properties-and-presets-models-and-3d.html">Models and 3D</a></li><li><a href="../../specs/editor/editor-frame.html">Editor frame</a></li><li><a href="../../specs/editor/editor-layouts.html">Layouts</a></li><li><a href="../../specs/editor/editor-panels.html">Editor panels</a></li><li><a href="../../specs/editor/preview.html">Preview</a></li><li><a href="../../specs/editor/pointer-areas-and-sound-bindings.html">Pointer areas and sound bindings and Shared parts</a></li><li><a href="../../specs/editor/web-pages-and-other-packages.html">Web pages and other packages</a></li><li><a href="../../specs/editor/web-pages-and-other-packages-preset-packages.html">Preset packages</a></li><li><a href="../../specs/editor/starting-points-building-and-applying.html">Starting points, building and applying</a></li><li><a href="../../specs/editor/picture-depth-tools.html">Picture depth tools</a></li><li><a href="../../specs/editor/editor-keyboard-and-non-scene-packages.html">Editor keyboard and non-scene packages and The own transition of a scene</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/dbus.html">D-Bus interface</a></summary><ul><li><a href="../../specs/dbus/conventions.html">Conventions, Errors and Streams and claims</a></li><li><a href="../../specs/dbus/layer-shell-and-x11-outputs.html">Layer-shell and X11 outputs</a></li><li><a href="../../specs/dbus/frame-rate.html">Frame rate and Video decoding</a></li><li><a href="../../specs/dbus/stream-buffers.html">Stream buffers</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1.html">io.github.reiwand.Daemon1</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-clearwallpaper-s-output.html">io.github.reiwand.Daemon1: ClearWallpaper to SetSceneProperty</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-listapplications-s-json.html">io.github.reiwand.Daemon1: ListApplications → to ShareSceneValues</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-setoption-s-key-s-value.html">io.github.reiwand.Daemon1: SetOption</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-reload.html">io.github.reiwand.Daemon1: Reload to Signal JobFinished</a></li><li><a href="../../specs/dbus/io-github-reiwand-library1.html">io.github.reiwand.Library1</a></li><li><a href="../../specs/dbus/io-github-reiwand-library1-renametag-s-from-s-to.html">io.github.reiwand.Library1: RenameTag to Signal ThumbnailReady</a></li><li><a href="../../specs/dbus/io-github-reiwand-playlists1.html">io.github.reiwand.Playlists1</a></li><li><a href="../../specs/dbus/io-github-reiwand-playlists1-history-s-output-u-limit.html">io.github.reiwand.Playlists1: History → to Signal BrowseChanged</a></li><li><a href="../../specs/dbus/io-github-reiwand-profiles1.html">io.github.reiwand.Profiles1</a></li><li><a href="../../specs/dbus/io-github-reiwand-providers1.html">io.github.reiwand.Providers1</a></li><li><a href="../../specs/dbus/io-github-reiwand-providers1-clearcache-s-id.html">io.github.reiwand.Providers1: ClearCache to RemovePlugin</a></li><li><a href="../../specs/dbus/io-github-reiwand-repos1.html">io.github.reiwand.Repos1</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1.html">io.github.reiwand.Inputs1</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1-decide-s-scene-s-key-as-.html">io.github.reiwand.Inputs1: Decide to Bands →</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1-touch-s-output-d-x-d-y-u.html">io.github.reiwand.Inputs1: Touch to SetPointer</a></li><li><a href="../../specs/dbus/io-github-reiwand-rgb1.html">io.github.reiwand.Rgb1</a></li><li><a href="../../specs/dbus/io-github-reiwand-publish1.html">io.github.reiwand.Publish1, io.github.reiwand.Carry1 and io.github.reiwand.Accounts1</a></li><li><a href="../../specs/dbus/the-app-io-github-reiwand.html">The app: io.github.reiwand</a></li><li><a href="../../specs/dbus/edits-and-spanning.html">Edits and spanning</a></li><li><a href="../../specs/dbus/scenes.html">Scenes, Scene sound and Change notification</a></li><li><a href="../../specs/dbus/jobs.html">Jobs and Thumbnails</a></li><li><a href="../../specs/dbus/json-model.html">JSON model</a></li><li><a href="../../specs/dbus/configuration-file.html">Configuration file</a></li></ul></details></li><li><a href="../../specs/export.html">Export and import file (.reiwand)</a></li><li><a href="../../specs/explicit-values.html">Explicit values</a></li><li><a href="../../specs/provider-plugins.html">Provider plugins</a></li></ul></details></li><li><details class=sub><summary>The app and its screens</summary><ul><li class=has><details><summary><a href="../../specs/library.html">Library of the desktop app</a></summary><ul><li><a href="../../specs/library/shelf.html">Shelf</a></li><li><a href="../../specs/library/see-all.html">See all, Several chosen, Damaged or missing file, No results and failures, First start, Options of a wallpaper, My presets, Permission question, Still on its poster and Damaged scene</a></li></ul></details></li><li><a href="../../specs/create.html">Create page</a></li><li class=has><details><summary><a href="../../specs/shell.html">Window of the desktop app</a></summary><ul><li><a href="../../specs/shell/image-and-tones.html">Image and tones, Menu, Skeletons, Keyboard, Choosing files and folders, Notices, Size and What a page declares</a></li><li><a href="../../specs/shell/low-band-of-the-title-screens.html">Low band of the title screens, Sources and Settings</a></li><li><a href="../../specs/shell/private-mode.html">Private mode, Name of the screens, Now block, Lists and Third-party licenses</a></li></ul></details></li><li><a href="../../specs/look.html">Look of the desktop app</a></li><li><a href="../../specs/palette.html">Interface palette</a></li><li><a href="../../specs/icon.html">Icon</a></li><li><a href="../../specs/settings-pieces.html">Pieces for what is adjusted and for what each screen says</a></li><li><a href="../../specs/choose-pieces.html">Pieces for choosing wallpapers</a></li><li><a href="../../specs/phone-daily-use.html">Phone: daily use</a></li></ul></details></li></ul></details><details open><summary>Development</summary><ul><li><a href="../../development/development.html">Development</a></li><li><a href="../../development/design.html">Design guide</a></li><li><a href="../../development/qml.html">Known QML pitfalls</a></li><li><a href="../../development/regression-net.html">Regression net</a></li><li><a href="../../guidelines.html">Reiwand guidelines</a></li><li><a href="../../development/notes/index.html">Notes from the code</a></li><li><a href="../../development/notes/app.html">The desktop app</a></li><li><a href="../../development/notes/crates.html">The libraries</a></li><li><a href="../../development/notes/platforms.html" aria-current=page>Android, integrations, packaging and scripts</a></li><li><a href="../../development/notes/services.html">The service, the command line, the server and the web helper</a></li></ul></details><details><summary>Specifications</summary><ul><li><a href="../../specs/dbus/edits-and-spanning/adjustments-and-spanning.html">Adjustments and spanning</a></li><li><a href="../../specs/dbus/edits-and-spanning/depth.html">Depth maps and depth layers</a></li><li><a href="../../specs/dbus/edits-and-spanning/edit-file.html">The edit file</a></li><li><a href="../../specs/dbus/json-model/lists-providers-inputs.html">Lists, providers, inputs and accounts</a></li><li><a href="../../specs/dbus/json-model/rules.html">The rules of the model</a></li><li><a href="../../specs/dbus/json-model/state-jobs-library.html">State, jobs and the library</a></li><li><a href="../../specs/editor/actions/animation-and-3d.html">Animation and 3D</a></li><li><a href="../../specs/editor/actions/bones-clips-and-expressions.html">Bones, clips and expressions</a></li><li><a href="../../specs/editor/actions/document-and-layers.html">Document and layers</a></li><li><a href="../../specs/editor/actions/effects-and-layer-fields.html">Effects and layer fields</a></li><li><a href="../../specs/editor/actions/keys-imports-and-effects.html">Keys, imports and effects</a></li><li><a href="../../specs/editor/actions/kinematics-physics-and-parts.html">Kinematics, physics and parts</a></li><li><a href="../../specs/editor/actions/lights-and-maps.html">Lights and maps</a></li><li><a href="../../specs/editor/actions/manifest-canvas-timelines-and-media.html">Manifest, canvas, timelines and media</a></li><li><a href="../../specs/editor/actions/media-assets-and-sprites.html">Media, assets, ids, keys and timelines</a></li><li><a href="../../specs/editor/actions/particles.html">Particles</a></li><li><a href="../../specs/editor/actions/scripts-templates-and-assets.html">Scripts, templates and assets</a></li><li><a href="../../specs/editor/actions/translations-captures-and-properties.html">Translations, captures and properties</a></li><li><a href="../../specs/editor/preview/outlines.html">Layer outlines on the canvas</a></li><li><a href="../../specs/editor/preview/pictures-and-console.html">Pictures, clips and the console</a></li><li><a href="../../specs/editor/preview/stream-and-level.html">The preview stream and its level</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/audio-media-fonts.html">Scene audio, media and fonts</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/main-fields.html">The main fields</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/newer-canvas-fields.html">Newer canvas fields</a></li><li><a href="../../specs/scene/cost-and-frame-rate/drawing-less.html">Drawing less</a></li><li><a href="../../specs/scene/cost-and-frame-rate/frame-cost-and-tier.html">The cost of a frame and the tier</a></li><li><a href="../../specs/scene/cost-and-frame-rate/quality-levels.html">Quality levels and the budget</a></li><li><a href="../../specs/scene/effects-package-effects/descriptor.html">The descriptor</a></li><li><a href="../../specs/scene/effects-package-effects/passes-and-compiling.html">Passes, the check and compiling</a></li><li><a href="../../specs/scene/effects-package-effects/running.html">Running package effects</a></li><li><a href="../../specs/scene/layers-meshes/fields-and-clips.html">Mesh fields, clips and animation layers</a></li><li><a href="../../specs/scene/layers-meshes/mesh-file.html">The mesh file</a></li><li><a href="../../specs/scene/layers-meshes/reaching-and-swinging.html">Reaching and swinging</a></li><li><a href="../../specs/scene/layers-models-and-3d/camera-and-animation.html">The 3D camera and animated models</a></li><li><a href="../../specs/scene/layers-models-and-3d/lights-and-groups.html">Shadows, lights and 3D groups</a></li><li><a href="../../specs/scene/layers-models-and-3d/model-and-materials.html">The model layer and materials</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/fields.html">The newer fields</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/look-and-births.html">Looks and births</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/shaders-colliders-limits.html">Shaders, colliders and limits</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/space-forces-children.html">Space, forces and children</a></li><li><a href="../../specs/scene/values/newer-forms-and-media.html">Newer forms, events and media</a></li><li><a href="../../specs/scene/values/sources-and-timelines.html">Sources, modifiers and timelines</a></li></ul></details></div></details>
+    <div class="wide"><details><summary>Get started</summary><ul><li><a href="../../user/index.html">Getting started</a></li></ul></details><details><summary>Using Reiwand</summary><ul><li><details class=sub><summary>Desktop app</summary><ul><li class=has><details><summary><a href="../../user/app.html">The desktop app</a></summary><ul><li><a href="../../user/app/library.html">Keys and the library</a></li><li><a href="../../user/app/getting-wallpapers.html">Getting and making wallpapers</a></li><li><a href="../../user/app/lists-and-tray.html">Lists, the preview and the tray</a></li><li><a href="../../user/app/settings.html">Settings and permissions</a></li></ul></details></li><li><a href="../../user/other-desktops.html">Sway, Hyprland, river, niri and COSMIC</a></li><li><a href="../../user/keyboard-switching.html">Changing the wallpaper with the keyboard</a></li><li class=has><details><summary><a href="../../user/packages.html">Packages: rating, languages and credits</a></summary><ul><li><a href="../../user/packages/manifest.html">The package manifest</a></li><li><a href="../../user/packages/ratings-and-search.html">Mature content, flashing and search</a></li><li><a href="../../user/packages/assets-and-presets.html">Assets, presets and dependencies</a></li><li><a href="../../user/packages/playback.html">Accent color, playback and shortcuts</a></li><li><a href="../../user/packages/scene-features.html">Scene features</a></li><li><a href="../../user/packages/timelines-and-sound.html">Timelines, sound and video clocks</a></li><li><a href="../../user/packages/package-effects.html">Package effects</a></li><li><a href="../../user/packages/built-in-effects.html">Built-in effects</a></li><li><a href="../../user/packages/advanced-scenes.html">Advanced scenes</a></li><li><a href="../../user/packages/meshes.html">Skeleton meshes</a></li><li><a href="../../user/packages/particles.html">Particles</a></li><li><a href="../../user/packages/lights.html">Lights</a></li><li><a href="../../user/packages/models.html">3D models</a></li><li><a href="../../user/packages/compatibility.html">Compatibility and versions</a></li></ul></details></li><li><a href="../../user/web-wallpapers.html">Web wallpapers</a></li><li><a href="../../user/rgb-lighting.html">RGB lighting</a></li><li><a href="../../user/player.html">Media player</a></li><li class=has><details><summary><a href="../../user/privacy.html">Privacy</a></summary><ul><li><a href="../../user/privacy/network.html">Network and updates</a></li><li><a href="../../user/privacy/stored-data.html">Stored data and secrets</a></li><li><a href="../../user/privacy/scene-permissions.html">Scenes and what they can see</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Phone</summary><ul><li><a href="../../user/phone.html">The phone app</a></li><li class=has><details><summary><a href="../../user/android.html">Android</a></summary><ul><li><a href="../../user/android/install.html">Installing on Android</a></li><li><a href="../../user/android/library.html">The app and the library</a></li><li><a href="../../user/android/images.html">Images and setting the wallpaper</a></li><li><a href="../../user/android/lists.html">Lists</a></li><li><a href="../../user/android/videos.html">Videos</a></li><li><a href="../../user/android/parallax-depth.html">Parallax and depth</a></li><li><a href="../../user/android/packages.html">Packages</a></li><li><a href="../../user/android/scenes.html">Scenes</a></li><li><a href="../../user/android/media-sound-touch.html">Media, sound and touch</a></li><li><a href="../../user/android/settings.html">Settings</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Command line</summary><ul><li class=has><details><summary><a href="../../user/command-line.html">Using it from the terminal</a></summary><ul><li><a href="../../user/command-line/everyday-commands.html">Everyday commands</a></li><li><a href="../../user/command-line/stepping-with-the-keyboard.html">Stepping through wallpapers with the keyboard</a></li><li><a href="../../user/command-line/library-lists-and-packages.html">Library, lists and packages</a></li><li><a href="../../user/command-line/scripts-jobs-and-output.html">Scripts, jobs and output</a></li><li><a href="../../user/command-line/providers.html">Providers</a></li><li><a href="../../user/command-line/repositories.html">Repositories</a></li><li><a href="../../user/command-line/accounts-and-phone.html">Accounts and the phone&#x27;s repositories</a></li><li><a href="../../user/command-line/frame-rate-and-automatic-quality.html">Frame rate and automatic scene quality</a></li><li><a href="../../user/command-line/choosing-scene-quality.html">Choosing the scene quality</a></li><li><a href="../../user/command-line/hdr-power-and-motion.html">HDR, power, motion and flashing</a></li><li><a href="../../user/command-line/graphics-card.html">Choosing the graphics card</a></li><li><a href="../../user/command-line/streams-and-video-decoding.html">Streams and video decoding</a></li><li><a href="../../user/command-line/editing-images.html">Editing images</a></li><li><a href="../../user/command-line/depth-and-parallax.html">Depth maps and parallax</a></li><li><a href="../../user/command-line/parallax-layers.html">3D parallax layers</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Installation</summary><ul><li class=has><details><summary><a href="../../user/installation.html">Installation (without root)</a></summary><ul><li><a href="../../user/installation/appimage.html">Download and install the AppImage</a></li><li><a href="../../user/installation/requirements.html">Requirements</a></li><li><a href="../../user/installation/plasma.html">Setting up Plasma and the tray</a></li><li><a href="../../user/installation/updates-and-versions.html">Updates and versions</a></li><li><a href="../../user/installation/logs.html">Where the logs are</a></li></ul></details></li><li><a href="../../user/flatpak.html">Installation with Flatpak</a></li></ul></details></li></ul></details><details><summary>Your own server</summary><ul><li class=has><details><summary><a href="../../user/server.html">Your own server</a></summary><ul><li><a href="../../user/server/install.html">Installing the server</a></li><li><a href="../../user/server/configuration.html">Image and configuration</a></li><li><a href="../../user/server/https.html">HTTPS</a></li><li><a href="../../user/server/backups-and-versions.html">Backups and data from another version</a></li><li><a href="../../user/server/repositories-and-accounts.html">Repositories and accounts</a></li><li><a href="../../user/server/uploads-and-catalog.html">Uploads and the catalog</a></li><li><a href="../../user/server/taking-wallpapers-away.html">Taking a wallpaper away</a></li><li><a href="../../user/server/author-keys.html">Author keys and package tools</a></li><li><a href="../../user/server/static-repositories.html">Static repositories</a></li><li><a href="../../user/server/moving-configuration.html">Moving the configuration to another computer</a></li><li><a href="../../user/server/scenes.html">Scene properties</a></li><li><a href="../../user/server/scene-sound-and-examples.html">Example scenes and sound</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/server.html">Self-hosted server</a></summary><ul><li><a href="../../specs/server/running.html">Running</a></li><li><a href="../../specs/server/conventions.html">Conventions and Discovery and health</a></li><li><a href="../../specs/server/repository.html">Repository</a></li><li><a href="../../specs/server/catalog.html">Catalog and Accounts</a></li><li><a href="../../specs/server/uploads.html">Uploads</a></li><li><a href="../../specs/server/moderation-and-administration.html">Moderation and administration</a></li><li><a href="../../specs/server/legal-pages.html">Legal pages and Operating a public server</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/repo.html">Signed repositories</a></summary><ul><li><a href="../../specs/repo/keys-and-roles.html">Keys and roles, Signature files, Layout and Identity and URL</a></li><li><a href="../../specs/repo/formats.html">Formats and Package signatures</a></li><li><a href="../../specs/repo/online-authors.html">Online authors, Operator workflow, Client update, Package installation, Broken repositories and Client storage</a></li><li><a href="../../specs/repo/bundled-example-repository.html">Bundled example repository, Network interface and Adding a repository in the desktop app</a></li></ul></details></li></ul></details><details><summary>Creating wallpapers</summary><ul><li><details class=sub><summary>First scene</summary><ul><li><a href="../../authoring/index.html">Creating scenes</a></li><li><a href="../../authoring/start/first-scene.html">Your first scene</a></li><li class=has><details><summary><a href="../../authoring/scene.html">The scene file</a></summary><ul><li><a href="../../authoring/scene/folder.html">The folder, the clock and the assets</a></li><li><a href="../../authoring/scene/canvas.html">The canvas</a></li><li><a href="../../authoring/scene/cost.html">What a scene costs</a></li><li><a href="../../authoring/scene/values.html">Values that move</a></li><li><a href="../../authoring/scene/timelines-and-inputs.html">Timelines and inputs</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Layers</summary><ul><li class=has><details><summary><a href="../../authoring/layers.html">Layers</a></summary><ul><li><a href="../../authoring/layers/basics.html">Layer basics</a></li><li><a href="../../authoring/layers/image-and-video.html">Image and video layers</a></li><li><a href="../../authoring/layers/text.html">Text layer (text)</a></li><li><a href="../../authoring/layers/shapes.html">Shape, solid and spectrum layers</a></li><li><a href="../../authoring/layers/groups.html">Group and adjustment layers</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/properties.html">User properties</a></summary><ul><li><a href="../../authoring/properties/declaring.html">Declaring properties</a></li><li><a href="../../authoring/properties/behavior.html">Conditions, presets and translations</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/meshes.html">Meshes, bones and animation</a></summary><ul><li><a href="../../authoring/meshes/layer-and-parts.html">The mesh layer and its parts</a></li><li><a href="../../authoring/meshes/motion.html">Clips, bones and expressions</a></li><li><a href="../../authoring/meshes/attaching.html">Attached layers and models</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/3d.html">Lights, 3D, camera and depth</a></summary><ul><li><a href="../../authoring/3d/flat-lights.html">Lights on flat layers</a></li><li><a href="../../authoring/3d/models.html">3D models</a></li><li><a href="../../authoring/3d/lights-and-camera.html">Lights, shadows and the camera</a></li><li><a href="../../authoring/3d/depth-and-hdr.html">Depth and bright colors</a></li></ul></details></li><li><a href="../../authoring/transitions.html">Make and try your own transition</a></li></ul></details></li><li><details class=sub><summary>Effects</summary><ul><li class=has><details><summary><a href="../../authoring/effects.html">Effects</a></summary><ul><li><a href="../../authoring/effects/on-a-layer.html">Putting effects on a layer</a></li><li><a href="../../authoring/effects/motion.html">Motion effects</a></li><li><a href="../../authoring/effects/light-and-color.html">Light and color effects</a></li><li><a href="../../authoring/effects/blur-and-style.html">Blur, distortion and style effects</a></li><li><a href="../../authoring/effects/own-descriptor.html">Your own effect: the descriptor</a></li><li><a href="../../authoring/effects/own-shader.html">Your own effect: the shader</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Particles and sound</summary><ul><li class=has><details><summary><a href="../../authoring/particles-and-sound.html">Particles and sound</a></summary><ul><li><a href="../../authoring/particles-and-sound/systems.html">Particle systems and emitters</a></li><li><a href="../../authoring/particles-and-sound/motion.html">How particles start and move</a></li><li><a href="../../authoring/particles-and-sound/drawing.html">How particles are drawn</a></li><li><a href="../../authoring/particles-and-sound/control-points.html">Control points, children and depth</a></li><li><a href="../../authoring/particles-and-sound/sound.html">Sound</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Scripts</summary><ul><li><a href="../../authoring/scripts-guide.html">Guide for script authors</a></li><li class=has><details><summary><a href="../../authoring/scripts.html">Scripts</a></summary><ul><li><a href="../../authoring/scripts/basics.html">Script basics</a></li><li><a href="../../authoring/scripts/exports-and-events.html">Exports, events and inputs</a></li><li><a href="../../authoring/scripts/interface-scene.html">The scene from a script</a></li><li><a href="../../authoring/scripts/interface-more.html">More of the script interface</a></li><li><a href="../../authoring/scripts/testing.html">Test and debug</a></li><li><a href="../../authoring/scripts/examples.html">Complete examples</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Web</summary><ul><li class=has><details><summary><a href="../../authoring/web-wallpapers.html">Web wallpapers</a></summary><ul><li><a href="../../authoring/web-wallpapers/basics.html">The minimum web wallpaper</a></li><li><a href="../../authoring/web-wallpapers/interface.html">The page and the program</a></li><li><a href="../../authoring/web-wallpapers/isolation.html">What a page may reach</a></li><li><a href="../../authoring/web-wallpapers/phone-and-apps.html">Phones and existing applications</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Publishing</summary><ul><li class=has><details><summary><a href="../../authoring/package.html">From the scene folder to a package that others install</a></summary><ul><li><a href="../../authoring/package/manifest.html">The manifest</a></li><li><a href="../../authoring/package/manifest-rights.html">Languages, licenses and ratings</a></li><li><a href="../../authoring/package/checking.html">Previews and checking</a></li><li><a href="../../authoring/package/signing.html">Packaging and signing</a></li><li><a href="../../authoring/package/publishing.html">Publishing and copies</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/cli.html">The reiwand-ctl authoring commands</a></summary><ul><li><a href="../../authoring/cli/create.html">Create, change and import</a></li><li><a href="../../authoring/cli/view.html">Viewing the scene</a></li><li><a href="../../authoring/cli/capture.html">Capture</a></li><li><a href="../../authoring/cli/check-and-publish.html">Check, package and publish</a></li><li><a href="../../authoring/cli/actions.html">The editor&#x27;s actions from the terminal</a></li></ul></details></li><li><a href="../../authoring/provider-plugins.html">Provider plugins</a></li></ul></details></li><li><details class=sub><summary>The editor</summary><ul><li class=has><details><summary><a href="../../authoring/editor.html">The scene editor: getting started, saving, undo, preview and shortcuts</a></summary><ul><li><a href="../../authoring/editor/opening.html">The editor and its window</a></li><li><a href="../../authoring/editor/creating-and-saving.html">Creating, saving and undoing</a></li><li><a href="../../authoring/editor/checking-and-viewing.html">Problems and previews</a></li><li><a href="../../authoring/editor/cost-and-package.html">Cost, the package and the image editor</a></li><li><a href="../../authoring/editor/shortcuts.html">All keyboard shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-features.html">Scene editor</a></summary><ul><li><a href="../../authoring/editor-features/parts.html">The parts of the editor</a></li><li><a href="../../authoring/editor-features/package-and-assets.html">The package, properties and assets</a></li><li><a href="../../authoring/editor-features/problems-and-masks.html">Problems and painted masks</a></li><li><a href="../../authoring/editor-features/meshes.html">Meshes, clips and chains</a></li><li><a href="../../authoring/editor-features/particles.html">Particle tools</a></li><li><a href="../../authoring/editor-features/files-and-3d.html">Layers from files and 3D models</a></li><li><a href="../../authoring/editor-features/fbx-and-obj.html">Converting FBX and OBJ models to glTF with Blender</a></li></ul></details></li><li><a href="../../authoring/other-editor-packages.html">Web wallpapers and other packages in the editor</a></li><li class=has><details><summary><a href="../../authoring/editor-canvas.html">Canvas, layers and inspector of the editor</a></summary><ul><li><a href="../../authoring/editor-canvas/choosing-and-moving.html">Choosing and moving layers</a></li><li><a href="../../authoring/editor-canvas/view-and-canvas.html">The view and the canvas</a></li><li><a href="../../authoring/editor-canvas/layers.html">Adding and arranging layers</a></li><li><a href="../../authoring/editor-canvas/inspector-and-assets.html">The inspector, templates and assets</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-drawing.html">Drawing in the editor: shapes, text, maps, sprites and depth</a></summary><ul><li><a href="../../authoring/editor-drawing/shapes-and-text.html">Shapes, gradients and text</a></li><li><a href="../../authoring/editor-drawing/fonts-and-maps.html">Fonts, light maps and sprite sheets</a></li><li><a href="../../authoring/editor-drawing/depth.html">Depth maps and cuts</a></li><li><a href="../../authoring/editor-drawing/regions.html">Regions and the parallax model</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-effects.html">Effects, masks and shaders in the scene editor</a></summary><ul><li><a href="../../authoring/editor-effects/basics.html">Adding effects</a></li><li><a href="../../authoring/editor-effects/catalog.html">The effect catalog and parameters</a></li><li><a href="../../authoring/editor-effects/masks.html">Masks, maps and glow</a></li><li><a href="../../authoring/editor-effects/adjust-and-cost.html">Adjustment layers, rest rules and cost</a></li><li><a href="../../authoring/editor-effects/package-effects.html">Package effects and shaders</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-animation.html">Animation in the editor: timelines, keys, curves and clips</a></summary><ul><li><a href="../../authoring/editor-animation/clips-and-videos.html">Clips and videos</a></li><li><a href="../../authoring/editor-animation/keys.html">Keys and the time strip</a></li><li><a href="../../authoring/editor-animation/timelines.html">Timelines, triggers and curves</a></li><li><a href="../../authoring/editor-animation/sprites-and-rest.html">Sprites, rest rules and shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-particles-and-sound.html">Particles and sound in the editor</a></summary><ul><li><a href="../../authoring/editor-particles-and-sound/systems-and-emitters.html">Particle systems and emitters</a></li><li><a href="../../authoring/editor-particles-and-sound/starts-and-forces.html">How particles start and the forces</a></li><li><a href="../../authoring/editor-particles-and-sound/colliders-and-look.html">Colliders, trails and the look</a></li><li><a href="../../authoring/editor-particles-and-sound/sound.html">Sound layers and links</a></li><li><a href="../../authoring/editor-particles-and-sound/sound-response.html">Sound levels and shortcuts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-meshes.html">Meshes, bones and expressions in the editor</a></summary><ul><li><a href="../../authoring/editor-meshes/bones.html">Meshes and bones</a></li><li><a href="../../authoring/editor-meshes/motion-and-shapes.html">Bone motion, blend shapes and parts</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-3d.html">Editor: 3D, lights, camera and materials</a></summary><ul><li><a href="../../authoring/editor-3d/models.html">Models and moving in 3D</a></li><li><a href="../../authoring/editor-3d/camera-and-lights.html">The camera and lights</a></li><li><a href="../../authoring/editor-3d/light-and-materials.html">Light, shadows and materials</a></li><li><a href="../../authoring/editor-3d/animation-and-cost.html">3D animation and cost</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/editor-properties.html">User properties and presets in the editor</a></summary><ul><li><a href="../../authoring/editor-properties/adding.html">Adding properties</a></li><li><a href="../../authoring/editor-properties/types-and-order.html">Other types and order</a></li><li><a href="../../authoring/editor-properties/behavior.html">Following properties and conditions</a></li><li><a href="../../authoring/editor-properties/presets.html">Translations and presets</a></li><li><a href="../../authoring/editor-properties/preset-packages.html">Making a preset package</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Editor actions from the terminal</summary><ul><li><a href="../../authoring/actions.html">Editor actions and queries from the command line</a></li><li class=has><details><summary><a href="../../authoring/actions-layers.html">Actions: layers, assets and canvas</a></summary><ul><li><a href="../../authoring/actions-layers/before-you-start.html">Before you start</a></li><li><a href="../../authoring/actions-layers/layers.html">Layers</a></li><li><a href="../../authoring/actions-layers/place-and-shape-a-layer.html">Place and shape a layer</a></li><li><a href="../../authoring/actions-layers/assets.html">Assets</a></li><li><a href="../../authoring/actions-layers/canvas.html">Canvas</a></li><li><a href="../../authoring/actions-layers/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-effects.html">Actions: effects and masks</a></summary><ul><li><a href="../../authoring/actions-effects/a-layer-s-effects.html">A layer&#x27;s effects</a></li><li><a href="../../authoring/actions-effects/masks-and-painted-maps.html">Masks, painted maps and own transitions</a></li><li><a href="../../authoring/actions-effects/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-meshes.html">Actions: meshes, bones and animation</a></summary><ul><li><a href="../../authoring/actions-meshes/before-you-start-with-meshes-bones-and-a.html">Before you start and creating a mesh</a></li><li><a href="../../authoring/actions-meshes/bones-and-weights.html">Bones and weights</a></li><li><a href="../../authoring/actions-meshes/clips-and-keys.html">Clips and keys</a></li><li><a href="../../authoring/actions-meshes/blend-shapes-and-expressions.html">Blend shapes and expressions</a></li><li><a href="../../authoring/actions-meshes/kinematics-and-physics.html">Kinematics and physics</a></li><li><a href="../../authoring/actions-meshes/parts-and-attachments.html">Parts and attachments</a></li><li><a href="../../authoring/actions-meshes/play-and-blend-animations.html">Play and blend animations</a></li><li><a href="../../authoring/actions-meshes/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-particles-and-lights.html">Actions: particles, lights and sound</a></summary><ul><li><a href="../../authoring/actions-particles-and-lights/particles.html">Particles</a></li><li><a href="../../authoring/actions-particles-and-lights/lights-and-ambient-light.html">Lights and ambient light</a></li><li><a href="../../authoring/actions-particles-and-lights/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-3d.html">Actions: 3D scene</a></summary><ul><li><a href="../../authoring/actions-3d/3d-scene-how-it-works.html">How 3D works, models and groups</a></li><li><a href="../../authoring/actions-3d/3d-scene-materials.html">Materials</a></li><li><a href="../../authoring/actions-3d/3d-scene-camera-and-view.html">Camera, view, lights and shadows</a></li><li><a href="../../authoring/actions-3d/3d-scene-camera-paths.html">Camera paths and dragging handles</a></li><li><a href="../../authoring/actions-3d/queries.html">Queries</a></li></ul></details></li><li class=has><details><summary><a href="../../authoring/actions-time-and-package.html">Actions: time, package, properties and scripts</a></summary><ul><li><a href="../../authoring/actions-time-and-package/timeline-and-keys.html">Timeline and keys</a></li><li><a href="../../authoring/actions-time-and-package/package.html">Package</a></li><li><a href="../../authoring/actions-time-and-package/user-properties.html">User properties</a></li><li><a href="../../authoring/actions-time-and-package/scripts-and-templates.html">Scripts and templates</a></li><li><a href="../../authoring/actions-time-and-package/shaders.html">Shaders, undo and redo</a></li><li><a href="../../authoring/actions-time-and-package/queries.html">Queries</a></li></ul></details></li></ul></details></li><li><details class=sub><summary>Examples</summary><ul><li class=has><details><summary><a href="../../authoring/coverage.html">What each example shows</a></summary><ul><li><a href="../../authoring/coverage/features.html">Features, effects, blends and layers</a></li><li><a href="../../authoring/coverage/values-and-scripts.html">Values, triggers, files and scripts</a></li><li><a href="../../authoring/coverage/scene.html">Everything else in scene.json</a></li></ul></details></li><li><a href="../../authoring/examples/ORIGIN.html">Origin of the example files</a></li></ul></details></li></ul></details><details><summary>Reference</summary><ul><li><details class=sub><summary>Formats and interfaces</summary><ul><li class=has><details><summary><a href="../../specs/scene.html">Scene format</a></summary><ul><li><a href="../../specs/scene/every-value-is-written.html">Every value is written</a></li><li><a href="../../specs/scene/canvas-clock-and-assets.html">Canvas, clock and assets</a></li><li><a href="../../specs/scene/canvas-clock-and-assets-ktx2-textures.html">KTX2 textures</a></li><li><a href="../../specs/scene/cost-and-frame-rate.html">Cost and frame rate</a></li><li><a href="../../specs/scene/layers.html">Layers</a></li><li><a href="../../specs/scene/layers-text.html">Text</a></li><li><a href="../../specs/scene/layers-lights.html">Lights</a></li><li><a href="../../specs/scene/layers-meshes.html">Meshes</a></li><li><a href="../../specs/scene/layers-models-and-3d.html">Models and 3D</a></li><li><a href="../../specs/scene/values.html">Values</a></li><li><a href="../../specs/scene/effects.html">Effects</a></li><li><a href="../../specs/scene/effects-writing-an-effect.html">Writing an effect</a></li><li><a href="../../specs/scene/effects-package-effects.html">Package effects</a></li><li><a href="../../specs/scene/effects-package-transitions.html">Package transitions</a></li><li><a href="../../specs/scene/effects-newer-effects-and-parame.html">Newer effects and parameters</a></li><li><a href="../../specs/scene/sound.html">Sound</a></li><li><a href="../../specs/scene/particles.html">Particles</a></li><li><a href="../../specs/scene/particles-newer-particle-fields.html">Newer particle fields</a></li><li><a href="../../specs/scene/user-properties-and-presets.html">User properties and presets</a></li><li><a href="../../specs/scene/inputs.html">Inputs</a></li><li><a href="../../specs/scene/scripts.html">Scripts</a></li><li><a href="../../specs/scene/scripts-the-reiwand-module.html">The reiwand module</a></li><li><a href="../../specs/scene/scripts-parents-the-camera-shape.html">Parents, the camera, shapes, storage and folders</a></li><li><a href="../../specs/scene/scripts-when-a-script-fails.html">When a script fails, Listening to the audio from a script and Script declarations</a></li><li><a href="../../specs/scene/rebuilding-a-scene-by-hand.html">Rebuilding a scene by hand</a></li><li><a href="../../specs/scene/rebuilding-a-scene-by-hand-porting-a-shader-to-wgsl.html">Porting a shader to WGSL</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/package.html">Packages</a></summary><ul><li><a href="../../specs/package/versions.html">Versions and Manifest</a></li><li><a href="../../specs/package/display-and-playback.html">Display and playback and Rating and photosensitivity</a></li><li><a href="../../specs/package/inputs.html">Inputs</a></li><li><a href="../../specs/package/features.html">Features</a></li><li><a href="../../specs/package/profiles.html">Profiles, Platforms, Dependencies, Origin and Web pages</a></li><li><a href="../../specs/package/presets.html">Presets, Shared resources, Languages and Markup</a></li><li><a href="../../specs/package/facets-and-tags.html">Facets and tags</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/web.html">Web pages</a></summary><ul><li><a href="../../specs/web/engine.html">Engine, Frames, Lifecycle and Session and the page&#x27;s view</a></li><li><a href="../../specs/web/protocol.html">Protocol, Frame clock, Console of a preview and Sandbox</a></li><li><a href="../../specs/web/privacy.html">Privacy and The page interface</a></li><li><a href="../../specs/web/on-the-phone.html">On the phone</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/editor.html">Scene editor</a></summary><ul><li><a href="../../specs/editor/document.html">Document and Operations</a></li><li><a href="../../specs/editor/actions.html">Actions</a></li><li><a href="../../specs/editor/actions-curve-editor.html">Curve editor</a></li><li><a href="../../specs/editor/actions-from-the-command-line.html">Actions from the command line and Scripts and templates</a></li><li><a href="../../specs/editor/package-effects-and-shaders.html">Package effects and shaders and History</a></li><li><a href="../../specs/editor/inspector.html">Inspector</a></li><li><a href="../../specs/editor/inspector-shapes-text-and-fonts.html">Shapes, text and fonts, Hearing, shaping and trying a binding and Sound layers</a></li><li><a href="../../specs/editor/package-details.html">Package details</a></li><li><a href="../../specs/editor/user-properties-and-presets.html">User properties and presets</a></li><li><a href="../../specs/editor/user-properties-and-presets-mesh-layers.html">Mesh layers</a></li><li><a href="../../specs/editor/user-properties-and-presets-particle-systems.html">Particle systems</a></li><li><a href="../../specs/editor/user-properties-and-presets-lights.html">Lights</a></li><li><a href="../../specs/editor/user-properties-and-presets-models-and-3d.html">Models and 3D</a></li><li><a href="../../specs/editor/editor-frame.html">Editor frame</a></li><li><a href="../../specs/editor/editor-layouts.html">Layouts</a></li><li><a href="../../specs/editor/editor-panels.html">Editor panels</a></li><li><a href="../../specs/editor/preview.html">Preview</a></li><li><a href="../../specs/editor/pointer-areas-and-sound-bindings.html">Pointer areas and sound bindings and Shared parts</a></li><li><a href="../../specs/editor/web-pages-and-other-packages.html">Web pages and other packages</a></li><li><a href="../../specs/editor/web-pages-and-other-packages-preset-packages.html">Preset packages</a></li><li><a href="../../specs/editor/starting-points-building-and-applying.html">Starting points, building and applying</a></li><li><a href="../../specs/editor/picture-depth-tools.html">Picture depth tools</a></li><li><a href="../../specs/editor/editor-keyboard-and-non-scene-packages.html">Editor keyboard and non-scene packages and The own transition of a scene</a></li></ul></details></li><li class=has><details><summary><a href="../../specs/dbus.html">D-Bus interface</a></summary><ul><li><a href="../../specs/dbus/conventions.html">Conventions, Errors and Streams and claims</a></li><li><a href="../../specs/dbus/layer-shell-and-x11-outputs.html">Layer-shell and X11 outputs</a></li><li><a href="../../specs/dbus/frame-rate.html">Frame rate and Video decoding</a></li><li><a href="../../specs/dbus/stream-buffers.html">Stream buffers</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1.html">io.github.reiwand.Daemon1</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-clearwallpaper-s-output.html">io.github.reiwand.Daemon1: ClearWallpaper to SetSceneProperty</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-listapplications-s-json.html">io.github.reiwand.Daemon1: ListApplications → to ShareSceneValues</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-setoption-s-key-s-value.html">io.github.reiwand.Daemon1: SetOption</a></li><li><a href="../../specs/dbus/io-github-reiwand-daemon1-reload.html">io.github.reiwand.Daemon1: Reload to Signal JobFinished</a></li><li><a href="../../specs/dbus/io-github-reiwand-library1.html">io.github.reiwand.Library1</a></li><li><a href="../../specs/dbus/io-github-reiwand-library1-renametag-s-from-s-to.html">io.github.reiwand.Library1: RenameTag to Signal ThumbnailReady</a></li><li><a href="../../specs/dbus/io-github-reiwand-playlists1.html">io.github.reiwand.Playlists1</a></li><li><a href="../../specs/dbus/io-github-reiwand-playlists1-history-s-output-u-limit.html">io.github.reiwand.Playlists1: History → to Signal BrowseChanged</a></li><li><a href="../../specs/dbus/io-github-reiwand-profiles1.html">io.github.reiwand.Profiles1</a></li><li><a href="../../specs/dbus/io-github-reiwand-providers1.html">io.github.reiwand.Providers1</a></li><li><a href="../../specs/dbus/io-github-reiwand-providers1-clearcache-s-id.html">io.github.reiwand.Providers1: ClearCache to RemovePlugin</a></li><li><a href="../../specs/dbus/io-github-reiwand-repos1.html">io.github.reiwand.Repos1</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1.html">io.github.reiwand.Inputs1</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1-decide-s-scene-s-key-as-.html">io.github.reiwand.Inputs1: Decide to Bands →</a></li><li><a href="../../specs/dbus/io-github-reiwand-inputs1-touch-s-output-d-x-d-y-u.html">io.github.reiwand.Inputs1: Touch to SetPointer</a></li><li><a href="../../specs/dbus/io-github-reiwand-rgb1.html">io.github.reiwand.Rgb1</a></li><li><a href="../../specs/dbus/io-github-reiwand-publish1.html">io.github.reiwand.Publish1, io.github.reiwand.Carry1 and io.github.reiwand.Accounts1</a></li><li><a href="../../specs/dbus/the-app-io-github-reiwand.html">The app: io.github.reiwand</a></li><li><a href="../../specs/dbus/edits-and-spanning.html">Edits and spanning</a></li><li><a href="../../specs/dbus/scenes.html">Scenes, Scene sound and Change notification</a></li><li><a href="../../specs/dbus/jobs.html">Jobs and Thumbnails</a></li><li><a href="../../specs/dbus/json-model.html">JSON model</a></li><li><a href="../../specs/dbus/configuration-file.html">Configuration file</a></li></ul></details></li><li><a href="../../specs/export.html">Export and import file (.reiwand)</a></li><li><a href="../../specs/explicit-values.html">Explicit values</a></li><li><a href="../../specs/provider-plugins.html">Provider plugins</a></li></ul></details></li><li><details class=sub><summary>The app and its screens</summary><ul><li class=has><details><summary><a href="../../specs/library.html">Library of the desktop app</a></summary><ul><li><a href="../../specs/library/shelf.html">Shelf</a></li><li><a href="../../specs/library/see-all.html">See all, Several chosen, Damaged or missing file, No results and failures, First start, Options of a wallpaper, My presets, Permission question, Still on its poster and Damaged scene</a></li></ul></details></li><li><a href="../../specs/create.html">Create page</a></li><li class=has><details><summary><a href="../../specs/shell.html">Window of the desktop app</a></summary><ul><li><a href="../../specs/shell/image-and-tones.html">Image and tones, Menu, Skeletons, Keyboard, Choosing files and folders, Notices, Size and What a page declares</a></li><li><a href="../../specs/shell/low-band-of-the-title-screens.html">Low band of the title screens, Sources and Settings</a></li><li><a href="../../specs/shell/private-mode.html">Private mode, Name of the screens, Now block, Lists and Third-party licenses</a></li></ul></details></li><li><a href="../../specs/look.html">Look of the desktop app</a></li><li><a href="../../specs/palette.html">Interface palette</a></li><li><a href="../../specs/icon.html">Icon</a></li><li><a href="../../specs/settings-pieces.html">Pieces for what is adjusted and for what each screen says</a></li><li><a href="../../specs/choose-pieces.html">Pieces for choosing wallpapers</a></li><li><a href="../../specs/phone-daily-use.html">Phone: daily use</a></li></ul></details></li></ul></details><details open><summary>Development</summary><ul><li><a href="../../development/development.html">Development</a></li><li><a href="../../development/design.html">Design guide</a></li><li><a href="../../development/qml.html">Known QML pitfalls</a></li><li><a href="../../development/regression-net.html">Regression net</a></li><li><a href="../../guidelines.html">Reiwand guidelines</a></li><li><a href="../../development/notes/index.html">Notes from the code</a></li><li><a href="../../development/notes/app.html">The desktop app</a></li><li><a href="../../development/notes/crates.html">The libraries</a></li><li><a href="../../development/notes/platforms.html" aria-current=page>Android, integrations, packaging and scripts</a></li><li><a href="../../development/notes/services.html">The service, the command line, the server and the web helper</a></li></ul></details><details><summary>Specifications</summary><ul><li><a href="../../specs/dbus/edits-and-spanning/adjustments-and-spanning.html">Adjustments and spanning</a></li><li><a href="../../specs/dbus/edits-and-spanning/depth.html">Depth maps and depth layers</a></li><li><a href="../../specs/dbus/edits-and-spanning/edit-file.html">The edit file</a></li><li><a href="../../specs/dbus/json-model/lists-providers-inputs.html">Lists, providers, inputs and accounts</a></li><li><a href="../../specs/dbus/json-model/rules.html">The rules of the model</a></li><li><a href="../../specs/dbus/json-model/state-jobs-library.html">State, jobs and the library</a></li><li><a href="../../specs/editor/actions/animation-and-3d.html">Animation and 3D</a></li><li><a href="../../specs/editor/actions/bones-clips-and-expressions.html">Bones, clips and expressions</a></li><li><a href="../../specs/editor/actions/document-and-layers.html">Document and layers</a></li><li><a href="../../specs/editor/actions/effects-and-layer-fields.html">Effects and layer fields</a></li><li><a href="../../specs/editor/actions/keys-imports-and-effects.html">Keys, imports and effects</a></li><li><a href="../../specs/editor/actions/kinematics-physics-and-parts.html">Kinematics, physics and parts</a></li><li><a href="../../specs/editor/actions/lights-and-maps.html">Lights and maps</a></li><li><a href="../../specs/editor/actions/manifest-canvas-timelines-and-media.html">Manifest, canvas, timelines and media</a></li><li><a href="../../specs/editor/actions/media-assets-and-sprites.html">Media, assets, ids, keys and timelines</a></li><li><a href="../../specs/editor/actions/particles.html">Particles</a></li><li><a href="../../specs/editor/actions/scripts-templates-and-assets.html">Scripts, templates and assets</a></li><li><a href="../../specs/editor/actions/translations-captures-and-properties.html">Translations, captures and properties</a></li><li><a href="../../specs/editor/preview/outlines.html">Layer outlines on the canvas</a></li><li><a href="../../specs/editor/preview/pictures-and-console.html">Pictures, clips and the console</a></li><li><a href="../../specs/editor/preview/stream-and-level.html">The preview stream and its level</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/audio-media-fonts.html">Scene audio, media and fonts</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/main-fields.html">The main fields</a></li><li><a href="../../specs/scene/canvas-clock-and-assets/newer-canvas-fields.html">Newer canvas fields</a></li><li><a href="../../specs/scene/cost-and-frame-rate/drawing-less.html">Drawing less</a></li><li><a href="../../specs/scene/cost-and-frame-rate/frame-cost-and-tier.html">The cost of a frame and the tier</a></li><li><a href="../../specs/scene/cost-and-frame-rate/quality-levels.html">Quality levels and the budget</a></li><li><a href="../../specs/scene/effects-package-effects/descriptor.html">The descriptor</a></li><li><a href="../../specs/scene/effects-package-effects/passes-and-compiling.html">Passes, the check and compiling</a></li><li><a href="../../specs/scene/effects-package-effects/running.html">Running package effects</a></li><li><a href="../../specs/scene/layers-meshes/fields-and-clips.html">Mesh fields, clips and animation layers</a></li><li><a href="../../specs/scene/layers-meshes/mesh-file.html">The mesh file</a></li><li><a href="../../specs/scene/layers-meshes/reaching-and-swinging.html">Reaching and swinging</a></li><li><a href="../../specs/scene/layers-models-and-3d/camera-and-animation.html">The 3D camera and animated models</a></li><li><a href="../../specs/scene/layers-models-and-3d/lights-and-groups.html">Shadows, lights and 3D groups</a></li><li><a href="../../specs/scene/layers-models-and-3d/model-and-materials.html">The model layer and materials</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/fields.html">The newer fields</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/look-and-births.html">Looks and births</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/shaders-colliders-limits.html">Shaders, colliders and limits</a></li><li><a href="../../specs/scene/particles-newer-particle-fields/space-forces-children.html">Space, forces and children</a></li><li><a href="../../specs/scene/values/newer-forms-and-media.html">Newer forms, events and media</a></li><li><a href="../../specs/scene/values/sources-and-timelines.html">Sources, modifiers and timelines</a></li></ul></details></div>
+  </nav>
+  <main>
+    <p class="crumbs"><a href="../../index.html">Docs</a><span>Development</span></p>
+    <article>
+<h1
+id="android-integrations-packaging-and-scripts">Android, integrations,
+packaging and scripts</h1>
+<h2 id="android">android<a class="anchor" href="#android" aria-label="Link to this section">#</a></h2>
+<h3
+id="androidappsrcmainkotlinappinstallkt"><code>android/app/src/main/kotlin/AppInstall.kt</code></h3>
+<ul>
+<li><code>class AppCheck(context: Context, params: WorkerParameters) : Worker(co</code>:
+The daily check of the Android app's own releases, while the automatic
+switch in About is on.</li>
+<li><code>object AppInstall {</code>: Hands the checked APK to the
+system installer, which asks the person before replacing the app.</li>
+<li><code>fun opened(context: Context, intent: Intent?) {</code>: Called
+by Main for every intent it gets: only the notification's own action
+installs.</li>
+<li><code>class Installed : BroadcastReceiver() {</code>: The
+installer's answer: the system's confirmation to show, or why it did not
+install.</li>
+</ul>
+<h3
+id="androidappsrcmainkotlinappupdatekt"><code>android/app/src/main/kotlin/AppUpdate.kt</code></h3>
+<ul>
+<li><code>fun newerRelease(installed: String?, tag: String): Boolean {</code>:
+The release tag <code>vX.Y.Z</code> is newer than the installed version
+name (build data after <code>+</code> ignored).</li>
+<li><code>fun sameRelease(name: String?, tag: String): Boolean =</code>:
+The version name is the release of that tag (build data after
+<code>+</code> ignored).</li>
+<li><code>fun apkFor(abis: List&lt;String&gt;): String = when (val abi = abis.firstOrN</code>:
+The APK of the release made for the first ABI of the device that has one
+of its own.</li>
+<li><code>fun listedSum(sums: String, name: String): String? =</code>:
+The checksum that SHA256SUMS lists for exactly that file name, if
+any.</li>
+<li><code>fun ready(context: Context): String? {</code>: The version
+downloaded and checked earlier, while it is still newer than the
+installed one.</li>
+<li><code>fun check(context: Context): Found {</code>: Looks for a newer
+release and, if there is one, downloads its APK and checks it.
+Blocking.</li>
+<li><code>private fun sameSigner(context: Context, archive: PackageInfo): Boolea</code>:
+The download is signed with the very certificates of the installed app
+(Android refuses anything else).</li>
+</ul>
+<h3
+id="androidappsrcmainkotlinpagekt"><code>android/app/src/main/kotlin/Page.kt</code></h3>
+<ul>
+<li><code>blockNetworkLoads = !spec.getBoolean("network") || !Net.open() || !Rea</code>:
+Without a proxy override WebSocket and WebRTC would skip the request
+filter: no network then.</li>
+<li><code>if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTE</code>:
+Only the package's own frames talk to the app: frames of other origins
+do not get the bridge.</li>
+</ul>
+<h3
+id="androidappsrcmainkotlinplaylistskt"><code>android/app/src/main/kotlin/Playlists.kt</code></h3>
+<ul>
+<li><code>fun intervalMinutes(interval: String): Int? {</code>: The
+minutes of a stored interval such as "45m", "1h30m" or "2d", or null
+when it is not one.</li>
+<li><code>fun intervalParts(minutes: Int): List&lt;Pair&lt;String, Int&gt;&gt; =</code>:
+Days, hours and minutes of an interval, largest first, each with its
+count.</li>
+</ul>
+<h3
+id="androidappsrcmainkotlinpluginskt"><code>android/app/src/main/kotlin/Plugins.kt</code></h3>
+<ul>
+<li><code>data class Said(@StringRes val id: Int, val args: List&lt;String&gt; = empty</code>:
+One line of what a plugin's consent says, as a string and its
+arguments.</li>
+<li><code>fun consent(version: String, license: String, hosts: List&lt;String&gt;, ins</code>:
+What the phone tells before a plugin is installed or updated: the same
+facts as the desktop's consent.</li>
+<li><code>fun Plugins(main: Main, changes: Int, run: Run) {</code>: The
+installed provider plugins, how to install one from a zip file and how
+to remove one.</li>
+<li><code>internal fun PluginRows(plugins: JSONArray, install: () -&gt; Unit, open:</code>:
+The installed plugins with what uses each, and the button that installs
+one (no state of its own).</li>
+</ul>
+<h3
+id="androidappsrcmainkotlinproviderwordskt"><code>android/app/src/main/kotlin/ProviderWords.kt</code></h3>
+<ul>
+<li><code>fun kindName(kind: String, described: JSONObject?) =</code>:
+The name of a kind of source: the phone's own words, or the title a
+provider plugin gives.</li>
+<li><code>fun fieldLabel(field: JSONObject): String {</code>: The label
+of a setting: a provider plugin's own label, else the phone's words for
+its key.</li>
+</ul>
+<h3
+id="androidappsrcmainkotlinreachkt"><code>android/app/src/main/kotlin/Reach.kt</code></h3>
+<ul>
+<li><code>val enforced get() = WebViewFeature.isFeatureSupported(WebViewFeature.</code>:
+Whether the declared sites can be enforced; without it pages run without
+network.</li>
+</ul>
+<h3
+id="androidappsrcmainkotlinrootskt"><code>android/app/src/main/kotlin/Roots.kt</code></h3>
+<ul>
+<li><code>fun saveUserRoots(file: File) {</code>: The native side trusts
+only its built-in roots, so it reads the certificate authorities that
+the user installed (a home server with its own CA) from this file, each
+after its length.</li>
+</ul>
+<h3
+id="androidappsrcmainkotlinwordskt"><code>android/app/src/main/kotlin/Words.kt</code></h3>
+<ul>
+<li><code>fun sentence(message: String): String = message.lineSequence().first()</code>:
+A daemon message in the app's wording: its first line, starting with a
+capital letter.</li>
+</ul>
+<h3
+id="androidappsrctestkotlinphoneshotskt"><code>android/app/src/test/kotlin/PhoneShots.kt</code></h3>
+<ul>
+<li><code>class PhoneShots {</code>: Phone screens drawn on the JVM, for
+captures without an emulator:
+<code>./gradlew -p android testDebugUnitTest --tests '*PhoneShots*' -Pshots=DIR -x :app:cargo</code>.
+Without <code>-Pshots</code> the tests are skipped.</li>
+<li><code>compose.mainClock.autoAdvance = false</code>: A text field's
+cursor blinks for ever: the clock is moved by hand instead of waiting
+for idle.</li>
+<li><code>compose.onNode(isDialog()).captureRoboImage("$dir/plugins-source.png")</code>:
+Under Robolectric a text field never lets the main loop go idle, so this
+form is drawn with choices and switches only, and its dialog on its
+own.</li>
+</ul>
+<h2 id="integrations">integrations<a class="anchor" href="#integrations" aria-label="Link to this section">#</a></h2>
+<h3
+id="integrationsplasma-traycontentsuidaemonqml"><code>integrations/plasma-tray/contents/ui/Daemon.qml</code></h3>
+<ul>
+<li><code>property string loaded: ""</code>: The version of the tray
+Plasma loaded, and whether the service runs another one: after an update
+the tray keeps its old code until Plasma starts again. A build of one's
+own ("-local") is not compared. "Later" hides the notice until Plasma
+starts again.</li>
+<li><code>property string installed: ""</code>: The Flatpak version
+installed on the host (empty without one): after
+<code>flatpak update</code> the service and this tray both run the old
+one, so only this tells a newer one is ready.</li>
+<li><code>function restartPlasma() {</code>: Plasma starts again with
+its user service, which loads the new tray.</li>
+</ul>
+<h3
+id="integrationsplasma-traycontentsuiflatpakprobeqml"><code>integrations/plasma-tray/contents/ui/FlatpakProbe.qml</code></h3>
+<ul>
+<li><code>P5Support.DataSource {</code>: Runs the host commands of
+flatpak.js. Loaded through a Loader, so a Plasma without this module
+keeps the rest of the tray.</li>
+</ul>
+<h3
+id="integrationsplasma-traycontentsuiheadqml"><code>integrations/plasma-tray/contents/ui/Head.qml</code></h3>
+<ul>
+<li><code>Layout.preferredWidth: Math.max(pauseProbe.implicitWidth, resumeProbe.</code>:
+As wide as the longer of its two labels, so the volume beside it stays
+put on a pause.</li>
+<li><code>Binding on value {</code>: While it is held, or what it sent
+is still on its way back, a state that comes in does not move it under
+the pointer.</li>
+</ul>
+<h3
+id="integrationsplasma-traycontentsuiupdatedqml"><code>integrations/plasma-tray/contents/ui/Updated.qml</code></h3>
+<ul>
+<li><code>ColumnLayout {</code>: After an update the tray keeps running
+the code Plasma loaded when it started: this says so, once, and offers
+to start Plasma again so the new tray loads. With the Flatpak, after
+<code>flatpak update</code> the service runs the old version too: it
+offers one restart that also refreshes Plasma's copies.</li>
+</ul>
+<h3
+id="integrationsplasma-traycontentsuimainqml"><code>integrations/plasma-tray/contents/ui/main.qml</code></h3>
+<ul>
+<li><code>Timer {</code>: A <code>flatpak update</code> runs on its own
+(Discover, a timer): look again now and then.</li>
+</ul>
+<h3
+id="integrationsplasma-wallpapercontentsuicoverageqml"><code>integrations/plasma-wallpaper/contents/ui/Coverage.qml</code></h3>
+<ul>
+<li><code>readonly property bool lockScreen: Qt.application.name === "kscreenloc</code>:
+The lock screen is drawn above every window, so the windows under it
+never cover its wallpaper.</li>
+</ul>
+<h3
+id="integrationsplasma-wallpapercontentsuilockqml"><code>integrations/plasma-wallpaper/contents/ui/Lock.qml</code></h3>
+<ul>
+<li><code>readonly property bool own: mine ? !mine.desktop : !!chosen.every</code>:
+a screen marked to keep its desktop shows the desktop's own stream</li>
+</ul>
+<h3
+id="integrationsplasma-wallpapercontentsuistreamqml"><code>integrations/plasma-wallpaper/contents/ui/Stream.qml</code></h3>
+<ul>
+<li><code>if (owned === target)</code>: The stream of the screen this
+wallpaper showed before goes back only now that the new one is here:
+when Plasma swaps the desktops of two screens, the other wallpaper asks
+for it first and the stream stays open instead of closing and starting
+again.</li>
+<li><code>function reconnect() {</code>: Connects again to the stream
+already given, as when the service announces it changed.</li>
+</ul>
+<h3
+id="integrationsplasma-wallpapercontentsuistreamwaitqml"><code>integrations/plasma-wallpaper/contents/ui/StreamWait.qml</code></h3>
+<ul>
+<li><code>Timer {</code>: A stream that gives no picture leaves the
+wallpaper black for good: when the wallpaper is shown and uncovered and
+its stream gives no picture for a while, connect to it again once, then
+ask the service for a new stream, and say so in the log (plasmashell's
+journal). While covered the service draws nothing, so the wait only
+counts while the wallpaper can be seen.</li>
+</ul>
+<h3
+id="integrationsplasma-wallpapercontentsuiconfigqml"><code>integrations/plasma-wallpaper/contents/ui/config.qml</code></h3>
+<ul>
+<li><code>property var configDialog</code>: Plasma hands every
+wallpaper's settings page these two; this one keeps no settings of its
+own.</li>
+</ul>
+<h2 id="packaging">packaging<a class="anchor" href="#packaging" aria-label="Link to this section">#</a></h2>
+<h3
+id="packagingappimageintegratesh"><code>packaging/appimage/integrate.sh</code></h3>
+<ul>
+<li><code>[ -e "$UNIT_DIR/reiwand-update.timer" ] || first_update=1</code>:
+The check is on from the first install; one switched off stays off
+across upgrades.</li>
+</ul>
+<h3
+id="packagingappimageupdatesh"><code>packaging/appimage/update.sh</code></h3>
+<ul>
+<li><code>set -euo pipefail</code>: reiwand --update [--check | --auto]:
+looks for a newer release on GitHub, checks the signature of its
+SHA256SUMS with the release key carried in this AppImage and the
+AppImage's checksum against it, and installs that version over this one.
+Never installs an older or equal version. With private mode on it
+contacts nothing (<code>reiwand-ctl update allowed</code> reads the
+configuration). --check only says whether a newer version exists --auto
+what the daily timer runs: nothing while its setting is off
+(<code>reiwand-ctl update auto off</code>), and waits while on battery
+or on a metered connection</li>
+<li><code>[ "$MODE" = auto ] || fail "${why#Error: }"</code>: The timer
+ends quietly when stopped on purpose (private mode or the setting);
+asked by hand, it fails.</li>
+<li><code>sed '1,/^$/d; /^=/d; /^-----END/d' "$HERE/release-key.asc" | base64 -d</code>:
+gpgv reads only binary keyrings: the carried key is armored, so take its
+base64 body.</li>
+<li><code>got=$(APPIMAGE_EXTRACT_AND_RUN=1 "$T/$FILE" --version)</code>:
+Extracting instead of mounting: no FUSE needed, also from the
+timer.</li>
+<li><code>if command -v kpackagetool6 &gt;/dev/null 2&gt;&amp;1 &amp;&amp; pgrep -u "$(id -u)" -x</code>:
+Plasma keeps the tray icon and the wallpaper plugin it already loaded
+until it starts again.</li>
+</ul>
+<h2 id="scripts">scripts<a class="anchor" href="#scripts" aria-label="Link to this section">#</a></h2>
+<h3 id="scriptsapk-signersh"><code>scripts/apk-signer.sh</code><a class="anchor" href="#scriptsapk-signersh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>set -euo pipefail</code>: Verifies the signature of an APK
+and, with CERT_SHA256 (the SHA-256 of the release certificate, hex with
+or without colons), that its signer is that certificate. With
+REQUIRE_CERT=true a missing CERT_SHA256 is an error: a published APK is
+always checked against the release certificate. [CERT_SHA256=<sha256>]
+[REQUIRE_CERT=true] ANDROID_HOME=<sdk> scripts/apk-signer.sh <apk></li>
+<li><code>mapfile -t found &lt; &lt;(sed -n 's/^.*[Ss]igner[^:]*:\? certificate SHA-25</code>:
+"Signer #1 certificate …" or, per scheme, "V3.0 Signer: certificate …":
+one certificate in all.</li>
+</ul>
+<h3 id="scriptsci-aptsh"><code>scripts/ci-apt.sh</code><a class="anchor" href="#scriptsci-aptsh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>try() {</code>: a mirror that trickles never trips apt's own
+timeouts, so each call gets its own limit (90 s for
+<code>apt-get update</code>, 240 s for <code>apt-get install</code>,
+<code>CI_APT_BRIEF</code> and <code>CI_APT_PATIENCE</code>) and three
+tries; a call cut while dpkg was configuring leaves it half done, so
+dpkg finishes that before the next try</li>
+<li><code>elsewhere() {</code>: the next try must not go back to the
+mirror that trickled: with the runner's mirror list
+(<code>/etc/apt/apt-mirrors.txt</code>, <code>CI_APT_MIRRORS</code>) its
+first mirror is dropped; with plain sources a regional
+<code>*.archive.ubuntu.com</code> becomes
+<code>archive.ubuntu.com</code>. On 1 December 2026 the EC2 mirror
+served <code>libclang-18-dev</code> (28.8 MB) in eight minutes, and
+Clippy and a test shard ran out of their 20 minutes installing
+packages</li>
+<li><code>.github/actions/apt</code>: the <em>Checks</em> jobs install
+through this action, which restores the downloads master saved
+(<code>apt-&lt;job&gt;-&lt;hash of the packages&gt;</code>, a pull
+request can read the caches of master) and saves them only on master;
+the step stops at 14 minutes so a job names it when it gives up</li>
+</ul>
+<h3 id="scriptsdiscardsh"><code>scripts/discard.sh</code><a class="anchor" href="#scriptsdiscardsh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>discard() {</code>: discard DIR...: removes the folders a test
+made for itself. A folder that still has something mounted in it stays
+where it is, and the removal never crosses into another file
+system.</li>
+</ul>
+<h3 id="scriptsdocs-sitesh"><code>scripts/docs-site.sh</code><a class="anchor" href="#scriptsdocs-sitesh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>set -euo pipefail</code>: Builds the documentation website
+from docs/ into <out-dir> (needs python3 and pandoc); the work is in
+scripts/docs-site.py, the template, styles, search and link filter in
+packaging/docs/. scripts/docs-site.sh <out-dir></li>
+</ul>
+<h3 id="scriptsflatpak-reposh"><code>scripts/flatpak-repo.sh</code><a class="anchor" href="#scriptsflatpak-reposh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>set -euo pipefail</code>: Adds the release's Flatpak bundles
+to the signed Flatpak repository published on GitHub Pages and writes
+the bundles again so that a bundle installed by hand also updates from
+that repository with <code>flatpak update</code>. Each architecture
+keeps only its newest commit plus a static delta from the previous one
+(a bundle is about 140 MB and Pages serves at most 1 GB); older
+installations pull the objects one by one.
+FLATPAK_GPG_PRIVATE_KEY=<armored key>
+PAGES_URL=https://<owner>.github.io/<repo> \ scripts/flatpak-repo.sh
+<bundles-dir> <pages-dir> <out-dir> The repository lands in
+<pages-dir>/flatpak/repo, next to reiwand.flatpakrepo and
+io.github.reiwand.Reiwand.flatpakref; nothing else in <pages-dir> is
+touched.</li>
+<li><code>MAX_SITE_MB=${MAX_SITE_MB:-900} MAX_FILE_MB=95</code>: Pages
+serves at most 1 GB and git refuses files over 100 MB.</li>
+<li><code>mkdir -p "$REPO"/{extensions,objects,state,tmp/cache,refs/heads,refs/m</code>:
+Git keeps no empty folders, and OSTree fails without these in a
+repository checked out from Pages.</li>
+<li><code>for pair in "${BUNDLES[@]}"; do</code>: The bundles keep the
+branch the builder gave them; existing installations follow that
+branch.</li>
+</ul>
+<h3
+id="scriptsintegration-librarysh"><code>scripts/integration-library.sh</code></h3>
+<ul>
+<li><code>sleep 1</code>: a library card shows a wallpaper without
+recording its use, so the library announces no change (the open library
+would load again and lose its place); the notices of the confirmation
+above go out first</li>
+</ul>
+<h3
+id="scriptsintegration-testsh"><code>scripts/integration-test.sh</code></h3>
+<ul>
+<li><code>bash "$(dirname "$0")"/integration-carry.sh "$BIN"</code>:
+export and import run two daemons of their own, so they go as a separate
+script</li>
+</ul>
+<h3
+id="scriptsintegration-videosh"><code>scripts/integration-video.sh</code></h3>
+<ul>
+<li><code>if [ -S "$XDG_RUNTIME_DIR/pulse/native" ] &amp;&amp; gst-inspect-1.0 pulsesink</code>:
+the sound goes straight to PipeWire through a plugin from 1.2, or
+through the PulseAudio interface when it runs</li>
+<li><code>$pulse || wait_for 10 grep -q "no audio output" "$WORK/reiwandd.log" |</code>:
+through the PulseAudio interface the server always takes the stream, so
+only the plugin path reports it</li>
+</ul>
+<h3
+id="scriptspages-publishsh"><code>scripts/pages-publish.sh</code></h3>
+<ul>
+<li><code>set -euo pipefail</code>: Keeps the GitHub Pages branch
+(gh-pages) of the repository as one commit, so the Flatpak objects of
+older releases do not pile up in its history. scripts/pages-publish.sh
+fetch <dir> current branch, or an empty one the first time TOKEN=<token>
+scripts/pages-publish.sh push <dir> <message> GITHUB_REPOSITORY names
+the repository (owner/name); PAGES_REMOTE replaces its URL in
+tests.</li>
+</ul>
+<h3 id="scriptsplasma-imagesh"><code>scripts/plasma-image.sh</code><a class="anchor" href="#scriptsplasma-imagesh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>day=$(sed -n 's/.*:base-\([0-9]\{4\}\)\([0-9]\{2\}\)\([0-9]\{2\}\).*/\</code>:
+The packages of the day of the base image (its tag base-YYYYMMDD…), from
+the Arch archive: the same set every run instead of whatever the mirrors
+hold that day.</li>
+</ul>
+<h3
+id="scriptsplasma-screenssh"><code>scripts/plasma-screens.sh</code></h3>
+<ul>
+<li><code>set -euo pipefail</code>: A screen that Plasma shows again at
+another size or scale, then loses, gives its stream back: the plugin
+releases every claim it took, so the daemon closes the stream of the
+removed screen. After a daemon restart the plugin asks again without
+giving back the claim the old daemon held.</li>
+<li><code>ready() { grep "stream ready" "$OUT/reiwandd-again.log" | grep -c "$ma</code>:
+Plasma may make it the primary one and swap the desktops of the two
+screens; each wallpaper then asks for its new screen before giving back
+the old one, so the first screen keeps its stream.</li>
+</ul>
+<h3
+id="scriptsrelease-finishsh"><code>scripts/release-finish.sh</code></h3>
+<ul>
+<li><code>set -euo pipefail</code>: Finishes the draft that
+scripts/release.sh made: adds the Flatpak bundles to it when they were
+built, signs SHA256SUMS once (cosign and the release key) and publishes
+the version. Updaters only see published versions, so none ever finds
+checksums without their signature or the other way round.
+VERSION=<semver> scripts/release-finish.sh [<bundles-dir>]</li>
+<li><code>own=$(gh api "repos/$GH_REPO/releases" --paginate --jq ".[] | select(.</code>:
+What gets signed must be what the release holds: every file of the draft
+is listed in SHA256SUMS with the SHA-256 that GitHub computed on upload
+(bundles about to be added are checked above).</li>
+</ul>
+<h3 id="scriptsreleasesh"><code>scripts/release.sh</code><a class="anchor" href="#scriptsreleasesh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>(cd "$OUT/files" &amp;&amp; sha256sum -- * &gt; SHA256SUMS)</code>:
+The checksums are signed once, by scripts/release-finish.sh, after the
+Flatpak bundles join them: until then the version is a draft that no
+updater sees.</li>
+</ul>
+<h3 id="scriptssign-sumssh"><code>scripts/sign-sums.sh</code><a class="anchor" href="#scriptssign-sumssh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>set -euo pipefail</code>: Writes <SHA256SUMS>.asc, a detached
+OpenPGP signature made with the release key (the one that also signs the
+Flatpak repository), which <code>reiwand --update</code> checks before
+installing a new AppImage. FLATPAK_GPG_PRIVATE_KEY=<armored key>
+scripts/sign-sums.sh <SHA256SUMS></li>
+</ul>
+<h3 id="scriptstranslationssh"><code>scripts/translations.sh</code><a class="anchor" href="#scriptstranslationssh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>rusty() {</code>: xgettext reads Rust as C++: raw strings
+(r#"…"#), strings over several lines and lifetimes ('a) would look like
+unterminated literals, so a copy without them is read, at the same
+paths.</li>
+</ul>
+<h3 id="scriptsgradle-retrysh"><code>scripts/gradle-retry.sh</code><a class="anchor" href="#scriptsgradle-retrysh" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>network=</code>: runs a Gradle command up to three times,
+waiting 30 s and then 60 s, but only when its output shows that
+something could not be downloaded (a plugin "not found in any of the
+following sources", "Could not resolve/GET/HEAD", a time-out, a reset
+connection, a 429 or a 5xx answer); any other failure ends at once with
+its own exit code. On 1 December 2026 the release of 1.3.1 failed with
+the Kotlin Compose plugin "not found" fourteen seconds into the APK
+build (<code>--refresh-dependencies</code> asks the repositories again
+even with a warm cache), and the same job passed when run again.</li>
+<li><code>untrusted=</code>: a failed dependency verification is never
+tried again, even when the same output also says "Could not resolve": it
+ends at once, so a changed artifact is always seen.</li>
+</ul>
+<h3
+id="androidgradleverification-metadataxml"><code>android/gradle/verification-metadata.xml</code></h3>
+<ul>
+<li><code>org.jetbrains.kotlin.plugin.compose.gradle.plugin-2.4.21.pom</code>,
+<code>also-trust 2fbd59de…6825</code>: the plugin marker exists in two
+forms. Maven Central serves the one JetBrains published (1434 bytes,
+sha256 <code>ee66712b…d4f9</code>, its <code>.sha1</code>
+<code>491a1a28…3001</code> agrees); the Gradle plugin portal answers the
+same path itself with a marker it writes (705 bytes, sha256
+<code>2fbd59de…6825</code>, last-modified 8 October 2026). Both name
+<code>org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.4.21</code>
+with one dependency,
+<code>org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.21</code>;
+the portal's has no name, licence, developers or scm. Gradle takes the
+marker from the first repository that answers (<code>google()</code>,
+<code>mavenCentral()</code>, <code>gradlePluginPortal()</code>); when
+Maven Central answers 429 (Too Many Requests, as it does to shared
+runners) Gradle disables it for the build and the portal's marker
+arrives, which failed verification in the third try of the 1.3.1
+release. Checked on 1 December 2026: the plugin itself,
+<code>compose-compiler-gradle-plugin-2.4.21-gradle96.jar</code>
+(<code>17b7d35e…395f</code>) and <code>.module</code>
+(<code>e7bc61da…f24d</code>), has its pinned sha256 from Maven Central
+and from the portal (which redirects to
+<code>plugins-artifacts.gradle.org/…/&lt;sha256&gt;/…</code>). Only the
+marker gets a second value; the old one stays in case the portal or the
+build alternate. A build that takes the marker from the portal and keeps
+the old file fails ("Dependency verification failed"), and passes
+verification with this file.</li>
+</ul>
+<h3
+id="scriptswait-artifactsh"><code>scripts/wait-artifact.sh</code></h3>
+<ul>
+<li><code>fresh() {</code>: waits for the artifact that the named job
+uploads in this run and downloads it into the folder, instead of leaving
+that to <code>actions/download-artifact</code>. The REST list shows an
+artifact a moment before the artifact service can hand it out: on 1
+December 2026 the Fedora job saw the AppImage one second after Package
+uploaded it and <code>download-artifact</code> answered "Artifact not
+found" three seconds later. A failed download is tried again every 10 s.
+Only an artifact created after the job started counts, so a run
+attempted again never takes the one of an earlier attempt; one of a job
+that was not run again is still found</li>
+<li><code>id=$(fresh) || { sleep 15; continue; }</code>: an empty or
+broken answer from the API is asked again, not taken as an end</li>
+</ul>
+<h3
+id="scriptsweb-engine-testsh"><code>scripts/web-engine-test.sh</code></h3>
+<ul>
+<li><code>xvfb-run -a sh -c 'target/debug/web-page --test-threads 1 &amp;&amp; scripts/w</code>:
+The pages need a display for their GL context; the video test must not
+see one, or the daemon opens its own X11 surface ("screen") next to the
+test outputs.</li>
+</ul>
+    </article>
+    <nav class="near" aria-label="Pages around this one"><a class="previous" href="../../development/notes/crates.html"><span>Previous</span>The libraries</a><a class="next" href="../../development/notes/services.html"><span>Next</span>The service, the command line, the server and the web helper</a></nav>
+    <p class="source"><a href="https://github.com/reiwand/reiwand/blob/master/docs/development/notes/platforms.md">Edit or read this page as Markdown</a> · GPL-3.0-or-later</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><ul>
+<li><a href="#android-integrations-packaging-and-scripts"
+id="toc-android-integrations-packaging-and-scripts">Android,
+integrations, packaging and scripts</a>
+<ul>
+<li><a href="#android" id="toc-android">android</a>
+<ul>
+<li><a href="#androidappsrcmainkotlinappinstallkt"
+id="toc-androidappsrcmainkotlinappinstallkt"><code>android/app/src/main/kotlin/AppInstall.kt</code></a></li>
+<li><a href="#androidappsrcmainkotlinappupdatekt"
+id="toc-androidappsrcmainkotlinappupdatekt"><code>android/app/src/main/kotlin/AppUpdate.kt</code></a></li>
+<li><a href="#androidappsrcmainkotlinpagekt"
+id="toc-androidappsrcmainkotlinpagekt"><code>android/app/src/main/kotlin/Page.kt</code></a></li>
+<li><a href="#androidappsrcmainkotlinplaylistskt"
+id="toc-androidappsrcmainkotlinplaylistskt"><code>android/app/src/main/kotlin/Playlists.kt</code></a></li>
+<li><a href="#androidappsrcmainkotlinpluginskt"
+id="toc-androidappsrcmainkotlinpluginskt"><code>android/app/src/main/kotlin/Plugins.kt</code></a></li>
+<li><a href="#androidappsrcmainkotlinproviderwordskt"
+id="toc-androidappsrcmainkotlinproviderwordskt"><code>android/app/src/main/kotlin/ProviderWords.kt</code></a></li>
+<li><a href="#androidappsrcmainkotlinreachkt"
+id="toc-androidappsrcmainkotlinreachkt"><code>android/app/src/main/kotlin/Reach.kt</code></a></li>
+<li><a href="#androidappsrcmainkotlinrootskt"
+id="toc-androidappsrcmainkotlinrootskt"><code>android/app/src/main/kotlin/Roots.kt</code></a></li>
+<li><a href="#androidappsrcmainkotlinwordskt"
+id="toc-androidappsrcmainkotlinwordskt"><code>android/app/src/main/kotlin/Words.kt</code></a></li>
+<li><a href="#androidappsrctestkotlinphoneshotskt"
+id="toc-androidappsrctestkotlinphoneshotskt"><code>android/app/src/test/kotlin/PhoneShots.kt</code></a></li>
+</ul></li>
+<li><a href="#integrations" id="toc-integrations">integrations</a>
+<ul>
+<li><a href="#integrationsplasma-traycontentsuidaemonqml"
+id="toc-integrationsplasma-traycontentsuidaemonqml"><code>integrations/plasma-tray/contents/ui/Daemon.qml</code></a></li>
+<li><a href="#integrationsplasma-traycontentsuiflatpakprobeqml"
+id="toc-integrationsplasma-traycontentsuiflatpakprobeqml"><code>integrations/plasma-tray/contents/ui/FlatpakProbe.qml</code></a></li>
+<li><a href="#integrationsplasma-traycontentsuiheadqml"
+id="toc-integrationsplasma-traycontentsuiheadqml"><code>integrations/plasma-tray/contents/ui/Head.qml</code></a></li>
+<li><a href="#integrationsplasma-traycontentsuiupdatedqml"
+id="toc-integrationsplasma-traycontentsuiupdatedqml"><code>integrations/plasma-tray/contents/ui/Updated.qml</code></a></li>
+<li><a href="#integrationsplasma-traycontentsuimainqml"
+id="toc-integrationsplasma-traycontentsuimainqml"><code>integrations/plasma-tray/contents/ui/main.qml</code></a></li>
+<li><a href="#integrationsplasma-wallpapercontentsuicoverageqml"
+id="toc-integrationsplasma-wallpapercontentsuicoverageqml"><code>integrations/plasma-wallpaper/contents/ui/Coverage.qml</code></a></li>
+<li><a href="#integrationsplasma-wallpapercontentsuilockqml"
+id="toc-integrationsplasma-wallpapercontentsuilockqml"><code>integrations/plasma-wallpaper/contents/ui/Lock.qml</code></a></li>
+<li><a href="#integrationsplasma-wallpapercontentsuistreamqml"
+id="toc-integrationsplasma-wallpapercontentsuistreamqml"><code>integrations/plasma-wallpaper/contents/ui/Stream.qml</code></a></li>
+<li><a href="#integrationsplasma-wallpapercontentsuistreamwaitqml"
+id="toc-integrationsplasma-wallpapercontentsuistreamwaitqml"><code>integrations/plasma-wallpaper/contents/ui/StreamWait.qml</code></a></li>
+<li><a href="#integrationsplasma-wallpapercontentsuiconfigqml"
+id="toc-integrationsplasma-wallpapercontentsuiconfigqml"><code>integrations/plasma-wallpaper/contents/ui/config.qml</code></a></li>
+</ul></li>
+<li><a href="#packaging" id="toc-packaging">packaging</a>
+<ul>
+<li><a href="#packagingappimageintegratesh"
+id="toc-packagingappimageintegratesh"><code>packaging/appimage/integrate.sh</code></a></li>
+<li><a href="#packagingappimageupdatesh"
+id="toc-packagingappimageupdatesh"><code>packaging/appimage/update.sh</code></a></li>
+</ul></li>
+<li><a href="#scripts" id="toc-scripts">scripts</a>
+<ul>
+<li><a href="#scriptsapk-signersh"
+id="toc-scriptsapk-signersh"><code>scripts/apk-signer.sh</code></a></li>
+<li><a href="#scriptsci-aptsh"
+id="toc-scriptsci-aptsh"><code>scripts/ci-apt.sh</code></a></li>
+<li><a href="#scriptsdiscardsh"
+id="toc-scriptsdiscardsh"><code>scripts/discard.sh</code></a></li>
+<li><a href="#scriptsdocs-sitesh"
+id="toc-scriptsdocs-sitesh"><code>scripts/docs-site.sh</code></a></li>
+<li><a href="#scriptsflatpak-reposh"
+id="toc-scriptsflatpak-reposh"><code>scripts/flatpak-repo.sh</code></a></li>
+<li><a href="#scriptsintegration-librarysh"
+id="toc-scriptsintegration-librarysh"><code>scripts/integration-library.sh</code></a></li>
+<li><a href="#scriptsintegration-testsh"
+id="toc-scriptsintegration-testsh"><code>scripts/integration-test.sh</code></a></li>
+<li><a href="#scriptsintegration-videosh"
+id="toc-scriptsintegration-videosh"><code>scripts/integration-video.sh</code></a></li>
+<li><a href="#scriptspages-publishsh"
+id="toc-scriptspages-publishsh"><code>scripts/pages-publish.sh</code></a></li>
+<li><a href="#scriptsplasma-imagesh"
+id="toc-scriptsplasma-imagesh"><code>scripts/plasma-image.sh</code></a></li>
+<li><a href="#scriptsplasma-screenssh"
+id="toc-scriptsplasma-screenssh"><code>scripts/plasma-screens.sh</code></a></li>
+<li><a href="#scriptsrelease-finishsh"
+id="toc-scriptsrelease-finishsh"><code>scripts/release-finish.sh</code></a></li>
+<li><a href="#scriptsreleasesh"
+id="toc-scriptsreleasesh"><code>scripts/release.sh</code></a></li>
+<li><a href="#scriptssign-sumssh"
+id="toc-scriptssign-sumssh"><code>scripts/sign-sums.sh</code></a></li>
+<li><a href="#scriptstranslationssh"
+id="toc-scriptstranslationssh"><code>scripts/translations.sh</code></a></li>
+<li><a href="#scriptsgradle-retrysh"
+id="toc-scriptsgradle-retrysh"><code>scripts/gradle-retry.sh</code></a></li>
+<li><a href="#androidgradleverification-metadataxml"
+id="toc-androidgradleverification-metadataxml"><code>android/gradle/verification-metadata.xml</code></a></li>
+<li><a href="#scriptswait-artifactsh"
+id="toc-scriptswait-artifactsh"><code>scripts/wait-artifact.sh</code></a></li>
+<li><a href="#scriptsweb-engine-testsh"
+id="toc-scriptsweb-engine-testsh"><code>scripts/web-engine-test.sh</code></a></li>
+</ul></li>
+</ul></li>
+</ul></aside>
+</div>
+</body>
+</html>
