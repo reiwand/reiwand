@@ -1,0 +1,189 @@
+use super::chains::Lease;
+use super::pool::{Pool, Tex};
+use super::state::Sim;
+use super::{Cached, Image, SceneStats, swarm};
+use crate::texture::GpuImage;
+use reiwand_core::Fit;
+use reiwand_scene::Affine;
+use std::collections::HashMap;
+use std::sync::Arc;
+use wgpu::TextureFormat as Format;
+
+pub struct SceneView {
+    pub(super) fit: Fit,
+    pub(super) span: Option<[f32; 4]>,
+    pub(crate) headroom: f32,
+    pub(super) canvas: [u32; 2],
+    pub(super) srgb: bool,
+    pub(super) format: Format,
+    pub(super) images: HashMap<String, Image>,
+    pub(super) samplings: HashMap<String, super::sampling::Sampling>,
+    pub(super) sources: HashMap<String, Arc<super::Pixels>>,
+    pub(super) fonts: reiwand_type::Fonts,
+    pub(super) texts: HashMap<u64, super::rasters::Raster>,
+    pub(super) pool: Pool,
+    pub(super) caches: HashMap<usize, Cached>,
+    pub(super) luts: Vec<(String, Tex)>,
+    pub(super) states: HashMap<usize, Sim>,
+    pub(super) state_format: Format,
+    pub(super) target: Option<(Tex, GpuImage)>,
+    pub(super) uniform: wgpu::Buffer,
+    pub(super) stats: SceneStats,
+    pub(super) swarms: Option<swarm::Swarms>,
+    pub(super) _lease: Lease,
+    pub(super) refused: std::collections::BTreeMap<String, String>,
+    pub(super) dropped: Vec<(String, &'static str)>,
+    pub(super) shown: Option<super::shown::Shown>,
+    pub(super) scratch: super::Scratch,
+    pub(crate) marks: Vec<super::damage::Mark>,
+    pub(super) stamp: u64,
+    pub(super) backdrop: [f32; 4],
+    pub(super) trimmed: bool,
+    pub(super) taps: super::tap::Taps,
+    pub(super) region: Option<reiwand_core::Region>,
+    pub(super) shrink: (f32, u32),
+    pub(super) id: usize,
+    pub(super) paints: Vec<(String, String, Image)>,
+    pub(super) clock: super::clock::Clock,
+    pub(super) hitboxes: reiwand_scene::Hitboxes,
+    pub(super) covers: HashMap<String, Option<Arc<reiwand_scene::AlphaMap>>>,
+    pub(super) molds: HashMap<String, super::molds::Mold>,
+    pub(super) skins: HashMap<String, super::skins::Skin>,
+    pub(super) solids: HashMap<String, super::solids::Staged>,
+    pub(super) models: HashMap<u64, super::solids::GpuModel>,
+    pub(super) envs: HashMap<String, (u64, crate::texture::GpuImage)>,
+    pub(super) hdr: bool,
+    pub(super) tone: u8,
+    pub(super) split: f32,
+    pub(super) debug3d: reiwand_scene::Drafted,
+    pub(super) timed: bool,
+}
+
+impl Drop for SceneView {
+    fn drop(&mut self) {
+        super::flight::forget(self.id);
+    }
+}
+
+impl SceneView {
+    pub fn spread(&mut self, part: Option<[f32; 4]>, fit: Fit) {
+        let usable = part.filter(|r| r.iter().all(|v| v.is_finite()) && r[2] > 0.0 && r[3] > 0.0);
+        if (usable, fit) != (self.span, self.fit) {
+            (self.span, self.fit) = (usable, fit);
+            self.marks.clear();
+        }
+    }
+
+    pub fn magnify(&self, size: (u32, u32)) -> f32 {
+        let [_, _, w, h] = self.view(size);
+        (size.0 as f32 / w.max(1e-3) * size.1 as f32 / h.max(1e-3)).sqrt()
+    }
+
+    pub fn left(&self) -> Vec<(String, String)> {
+        let short = |why: &String| {
+            why.lines()
+                .find(|l| !l.trim().is_empty())
+                .unwrap_or_default()
+                .chars()
+                .take(240)
+                .collect::<String>()
+        };
+        let dropped = self.dropped.iter().map(|(id, why)| (id.clone(), (*why).to_owned()));
+        self.refused.iter().map(|(id, why)| (id.clone(), short(why))).chain(dropped).collect()
+    }
+
+    pub fn left_out(&self) -> Vec<String> {
+        let kind = |id: &str| if self.refused.contains_key(id) { "effect" } else { "layer" };
+        let lighter = self.pool.ledger.light.iter().map(|(id, why)| (id.clone(), why.clone()));
+        let lighter =
+            lighter.map(|(id, why)| format!("the effect {id} was drawn with its lighter variant: {why}"));
+        let left =
+            self.left().into_iter().map(|(id, why)| format!("the {} {id} was left out: {why}", kind(&id)));
+        left.chain(lighter).collect()
+    }
+
+    pub fn left_key(&self) -> u64 {
+        use std::hash::{DefaultHasher, Hash, Hasher};
+        let mut h = DefaultHasher::new();
+        (&self.refused, &self.dropped, &self.pool.ledger.light).hash(&mut h);
+        let none = self.refused.is_empty() && self.dropped.is_empty() && self.pool.ledger.light.is_empty();
+        if none { 0 } else { h.finish() | 1 }
+    }
+
+    pub fn retry(&mut self) -> bool {
+        self.marks.clear();
+        self.pool.glow.baked = None;
+        let pool = &mut self.pool;
+        self.caches.drain().for_each(|(_, c)| pool.give(c.tex));
+        let again = !self.refused.is_empty();
+        self.refused.clear();
+        again
+    }
+
+    pub fn show_shift(&mut self, on: bool) {
+        if let Some(swarms) = self.swarms.as_mut().filter(|s| s.shown != on) {
+            swarms.shown = on;
+            self.marks.clear();
+        }
+    }
+
+    pub fn time_passes(&mut self, on: bool) {
+        self.timed = on;
+    }
+
+    pub fn stamping(&mut self, stamping: super::clock::Stamping) {
+        self.clock.stamping = stamping;
+    }
+
+    pub(crate) fn meter(&mut self, on: bool) -> Option<&mut crate::luma::Meter> {
+        if !on {
+            self.pool.meter = None;
+        }
+        on.then(|| self.pool.meter.get_or_insert_with(Default::default))
+    }
+
+    pub fn stats(&self) -> SceneStats {
+        self.stats
+    }
+
+    pub fn trim(&mut self) {
+        self.trimmed = true;
+        self.pool.trim();
+        self.states.clear();
+        self.swarms.iter_mut().for_each(swarm::Swarms::trim);
+    }
+
+    pub fn model_renders(&self) -> u64 {
+        self.solids.values().map(|s| s.renders).sum()
+    }
+
+    pub fn held_models(&self) -> (usize, usize) {
+        (self.models.len(), self.envs.len())
+    }
+
+    pub fn cross_renders(&self) -> u64 {
+        self.solids.values().map(|s| s.cross_renders).sum()
+    }
+
+    pub fn shadow_renders(&self) -> u64 {
+        self.solids.values().map(|s| s.shadow_renders).sum()
+    }
+
+    pub fn shadow_sides(&self) -> Vec<(u32, u32)> {
+        self.solids.values().flat_map(|s| s.maps.iter().flatten().map(|m| (m.side, m.layers))).collect()
+    }
+
+    pub fn damage(&self) -> Option<reiwand_core::Region> {
+        self.region
+    }
+
+    pub fn image(&self) -> Option<&GpuImage> {
+        self.target.as_ref().map(|(_, image)| image)
+    }
+
+    pub(super) fn screen(&self, size: (u32, u32)) -> Affine {
+        let [x, y, w, h] = self.view(size);
+        let (sx, sy) = (size.0 as f32 / w, size.1 as f32 / h);
+        Affine([sx, 0.0, 0.0, sy, -x * sx, -y * sy])
+    }
+}

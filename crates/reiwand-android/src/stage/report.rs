@@ -1,0 +1,158 @@
+use super::{RETRIES, Stage};
+use crate::power::Power;
+use reiwand_core::QualityChoice;
+use reiwand_scene::{Budget, Measure, Quality, Tier, Why};
+use serde_json::json;
+use std::sync::atomic::Ordering::Relaxed;
+use std::sync::{Mutex, PoisonError};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+pub(crate) fn retry() {
+    reiwand_render::retry_effects();
+    if let Err(e) = reiwand_scene::forgive_strikes() {
+        log::warn!("cannot forget the effects that stopped the GPU or the app: {e}");
+    }
+    match crate::library::with(|lib| Ok(lib.recheck(reiwand_scene::STOPPED)?)) {
+        Ok(uids) if uids.is_empty() => {}
+        Ok(_) => crate::store::changed(),
+        Err(e) => log::warn!("cannot check the left-out packages again: {e}"),
+    }
+    RETRIES.fetch_add(1, Relaxed);
+}
+
+pub(crate) fn finish() {
+    if !reiwand_render::stop_builds() {
+        log::warn!("a package shader is still building while the wallpaper closes");
+    }
+    reiwand_scene::end_trials();
+}
+
+pub(crate) fn flashes() -> &'static str {
+    ["", "slowed", "paused"][usize::from(shown().map_or(0, |s| s.marks[1]).min(2))]
+}
+
+pub(crate) fn particles() -> &'static str {
+    ["", "gpu", "cpu"][usize::from(shown().map_or(0, |s| s.marks[0]).min(2))]
+}
+
+pub(crate) fn mark(slot: usize, which: usize, value: u8) {
+    slots(|(_, shown)| shown[slot].marks[which] = value);
+}
+
+pub(crate) fn wallpaper() -> serde_json::Value {
+    let shown = shown().unwrap_or(NOTHING);
+    let (auto, over, slow) = shown.cost.map_or(("", None, None), |kept| judged(kept, crate::power::choice()));
+    let [tier, quality, reason] = level(shown.level).unwrap_or_default();
+    let left: Vec<_> = shown.left.1.iter().map(|(id, why)| json!({ "id": id, "reason": why })).collect();
+    let (frame, period, verdict) =
+        shown.cost.map_or((None, None, ""), |c| (c.frame, Some(c.period), c.verdict.name()));
+    let fps = shown.cost.map(|c| c.fps);
+    json!({ "tier": tier, "quality": quality, "reason": reason, "left_out": left, "over": over, "slow": slow, "auto": auto,
+        "frame_ms": frame, "period_ms": period, "verdict": verdict, "fps": fps })
+}
+
+fn level(level: u32) -> Option<[String; 3]> {
+    let level = level.checked_sub(1)?;
+    let why = Why::ALL.get(level as usize % 8)?.name();
+    Some([format!("T{}", level / 32), format!("Q{}", level / 8 % 4), why.into()])
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct Cost {
+    pub(crate) budget: Budget,
+    pub(crate) auto: Quality,
+    pub(crate) quality: Quality,
+    pub(crate) costs: [f32; 4],
+    pub(crate) crowded: bool,
+    pub(crate) frame: Option<f32>,
+    pub(crate) period: f32,
+    pub(crate) verdict: Measure,
+    pub(crate) fps: u32,
+}
+
+pub(crate) const HOME: usize = 0;
+
+#[derive(Clone)]
+struct Shown {
+    cost: Option<Cost>,
+    level: u32,
+    left: (u64, Vec<(String, String)>),
+    marks: [u8; 2],
+}
+
+const NOTHING: Shown = Shown { cost: None, level: 0, left: (0, Vec::new()), marks: [0; 2] };
+
+static SHOWN: Mutex<(usize, [Shown; 2])> = Mutex::new((0, [NOTHING, NOTHING]));
+
+fn slots<T>(with: impl FnOnce(&mut (usize, [Shown; 2])) -> T) -> T {
+    with(&mut SHOWN.lock().unwrap_or_else(PoisonError::into_inner))
+}
+
+pub(crate) fn keep(slot: usize, cost: Cost, level: u32) {
+    slots(|(last, shown)| {
+        *last = slot;
+        (shown[slot].cost, shown[slot].level) = (Some(cost), level);
+    });
+}
+
+pub(crate) fn leave(slot: usize, key: u64, left: impl FnOnce() -> Vec<(String, String)>) {
+    slots(|(_, shown)| {
+        if shown[slot].left.0 != key {
+            shown[slot].left = (key, left());
+        }
+    });
+}
+
+pub(crate) fn forget(slot: usize) {
+    slots(|(_, shown)| shown[slot] = NOTHING);
+}
+
+fn shown() -> Option<Shown> {
+    slots(|(last, shown)| {
+        [*last, 1 - *last].into_iter().map(|s| &shown[s]).find(|s| s.cost.is_some()).cloned()
+    })
+}
+
+type Judged = (&'static str, Option<[f32; 2]>, Option<[f32; 2]>);
+
+fn judged(kept: Cost, choice: QualityChoice) -> Judged {
+    let budget = Budget { choice, ..kept.budget };
+    let same = budget == kept.budget;
+    let quality = if same { kept.quality } else { budget.choose((kept.auto, Why::User)).0 };
+    let (cost, most) = (kept.costs[quality as usize], budget.tier.budget());
+    let over = (!budget.choice.is_auto() && cost > most).then_some([cost, most]);
+    let timing = kept.frame.filter(|_| same).map(|frame| (frame, kept.period));
+    let lowered = !budget.choice.is_auto() && reiwand_scene::lowers(over.is_some(), timing);
+    match () {
+        _ if budget.choice.is_auto() => ("", None, None),
+        _ if kept.crowded => ("heavy", over, None),
+        _ if lowered => ("lower", over.filter(|_| timing.is_none()), timing.map(|(f, p)| [f, p])),
+        _ => ("", None, None),
+    }
+}
+
+impl Stage {
+    pub(super) fn steer(&mut self, budget: Budget, power: Power, tier: Tier) -> ((Quality, Why), Quality) {
+        let (quality, why) = self.guided.level(&self.pack.id, budget, power);
+        let ceiling = self.guided.top(budget, power);
+        if let Some(slot) = self.reports {
+            let costs = [Quality::Q0, Quality::Q1, Quality::Q2, Quality::Q3].map(|q| self.runtime.cost(q));
+            let crowded = budget.crowded(&self.runtime);
+            let fps = budget.timed_fps(&self.runtime, 0).max(1);
+            let (frame, verdict) = (self.guided.guide.frame_ms(), self.guided.guide.verdict());
+            let period = 1000.0 / fps as f32;
+            let auto = if budget.choice.is_auto() { quality } else { ceiling };
+            let cost = Cost { budget, auto, quality, costs, crowded, frame, period, verdict, fps };
+            keep(slot, cost, 1 + (tier as u32 * 4 + quality as u32) * 8 + why as u32);
+        }
+        ((quality, why), ceiling)
+    }
+}
+
+pub(crate) fn wall() -> f64 {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default();
+    let seconds = libc::time_t::try_from(now.as_secs()).unwrap_or_default();
+    let mut local = unsafe { std::mem::zeroed::<libc::tm>() };
+    let found = !unsafe { libc::localtime_r(&seconds, &mut local) }.is_null();
+    now.as_secs_f64() + if found { local.tm_gmtoff as f64 } else { 0.0 }
+}

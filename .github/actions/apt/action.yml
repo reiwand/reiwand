@@ -1,0 +1,32 @@
+name: System packages
+description: Install Ubuntu packages with scripts/ci-apt.sh, reusing the downloads that master saved.
+inputs:
+  packages:
+    description: The packages, separated by spaces or new lines.
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+      run: echo "key=apt-${{ github.job }}-$(echo $PACKAGES | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
+    - id: cache
+      uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+      with:
+        path: ~/.cache/ci-apt
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: apt-${{ github.job }}-
+
+    - shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+      run: scripts/ci-apt.sh $PACKAGES
+
+    - if: github.ref == 'refs/heads/master' && steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+      with:
+        path: ~/.cache/ci-apt
+        key: ${{ steps.key.outputs.key }}
