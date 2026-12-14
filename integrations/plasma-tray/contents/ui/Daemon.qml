@@ -35,12 +35,14 @@ QtObject {
             "Inputs1.GrantPackage": "(sss)",
             "Inputs1.Revoke": "(ss)",
             "Inputs1.GetInputs": "()",
+            "Inputs1.Decide": "(ssasas)",
             "Inputs1.SetClicks": "(sb)",
             "Library1.Thumbnail": "(su)",
             "Library1.GetItem": "(s)",
             "Library1.SetFavorite": "(asb)",
             "Library1.Confirm": "(ass)",
             "Playlists1.Next": "(s)",
+            "Playlists1.Previous": "(s)",
             "Playlists1.Browse": "(ssi)",
             "Profiles1.Activate": "(s)"
         })

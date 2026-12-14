@@ -62,18 +62,13 @@ ColumnLayout {
             onActivated: index => index > 0 ? host.daemon.act("Start", [host.playlists[index - 1].uid, host.name], "Playlists1") : host.daemon.act("Stop", [host.name], "Playlists1")
         }
 
-        QQC2.ToolButton {
-            visible: host.playing !== null
-            icon.name: "media-skip-backward"
-            text: host.daemon.tr("Previous")
-            onClicked: host.daemon.act("Previous", [host.name], "Playlists1")
+        SkipButton {
+            host: controls.host
+            back: true
         }
 
-        QQC2.ToolButton {
-            visible: host.playing !== null
-            icon.name: "media-skip-forward"
-            text: host.daemon.tr("Next")
-            onClicked: host.daemon.act("Next", [host.name], "Playlists1")
+        SkipButton {
+            host: controls.host
         }
 
         QQC2.ToolButton {

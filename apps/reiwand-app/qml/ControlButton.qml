@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Controls.impl
 import io.github.reiwand.app
 
@@ -11,7 +12,9 @@ Item {
     property bool off: false
     property bool first: false
     property bool trailing: false
-    readonly property bool hovered: hover.hovered
+    property string tip: ""
+    property string reason: ""
+    readonly property bool hovered: hover.hovered && !off
     default property alias extra: more.data
 
     signal clicked
@@ -20,7 +23,11 @@ Item {
     implicitHeight: Look.controlHeight
     activeFocusOnTab: !off
     Accessible.role: Accessible.Button
-    Accessible.name: text
+    Accessible.name: text || tip
+    Accessible.description: reason
+    QQC2.ToolTip.visible: hover.hovered && (off ? reason : tip) !== ""
+    QQC2.ToolTip.delay: 600
+    QQC2.ToolTip.text: off ? reason : tip
     Keys.onReturnPressed: !off && clicked()
     Keys.onEnterPressed: !off && clicked()
     Keys.onSpacePressed: !off && clicked()
@@ -28,8 +35,7 @@ Item {
     HoverHandler {
         id: hover
 
-        enabled: !control.off
-        cursorShape: Qt.PointingHandCursor
+        cursorShape: control.off ? Qt.ArrowCursor : Qt.PointingHandCursor
     }
 
     TapHandler {
@@ -56,6 +62,7 @@ Item {
         id: row
 
         x: Look.e4 - Look.e1
+        opacity: control.off && control.text === "" ? 0.4 : 1
         anchors.verticalCenter: parent.verticalCenter
         spacing: Look.e2
         LayoutMirroring.enabled: control.trailing

@@ -50,6 +50,33 @@ accent and the Frost keyboard focus ring.
   Sizes are in rem and fluid, nothing is icon-only, a confirmation is a state of the page and
   there are no keyboard hints.
 
+## Principles
+
+Every change to what the user sees and does meets all of these.
+
+1. **Stable.** A control does not appear and disappear with state. It changes its words (Pause
+   becomes Resume) or is turned off with its reason. Hide only what never applies on this
+   computer (Extend with one screen), or everything at once when nothing is there to act on.
+2. **Options in sight.** The user sees the options before choosing; they are not found by
+   stepping through them one at a time.
+3. **Expected effect.** Moving through options applies nothing. A clear act applies, and Esc
+   undoes what is being typed.
+4. **A setting lives on what it changes.** What belongs to a wallpaper is kept with the wallpaper;
+   what belongs to a screen, with the screen.
+5. **Frequency.** What is used every day is one click away, in the tray or at the top of the app.
+   What is used now and then lives in the app.
+6. **Nothing is lost.** What leaves one place stays reachable in another.
+7. **A note does not fix a control.** If a control needs a sentence to be used, the control
+   changes.
+8. **Mouse, keyboard and both.** Everything can be done with each of them.
+9. **State in sight.** What is on shows; the user does not have to work it out.
+10. **Consistent.** The same gesture does the same thing everywhere, and follows the conventions
+    of KDE.
+11. **Obvious controls are bare.** Previous, Play or Pause, Next keep that order wherever they
+    appear and show only their icon; the name is in the tooltip and for screen readers.
+12. **Reasons where there is room.** A turned-off control in a small surface (tray, toolbar)
+    gives its reason in its tooltip; a page with room writes it beside the control.
+
 ## Colours
 
 One deep family, one light family, one accent per wallpaper, four fixed colours. The default set
@@ -423,8 +450,10 @@ for a source; the sentences live in `src/faults.rs`), the tray with `Faults.qml`
   what a click does now: "Mute everything" while it sounds, "Unmute everything" while it is muted.
 - Tray panel: the operations used most, at hand, and nothing else; every other setting lives in
   the app. One view with no second page: the wallpaper (picture, title, *Favorite*; with several
-  screens one compact row each, with *Next* while a list runs there), one framed row with *Pause*,
-  *Next* (only while a list runs) and the volume, then *Change wallpaper…* and *Open Reiwand*. No
+  screens one compact row each, with *Previous* and *Next*), the permissions of the wallpaper as
+  switches under its row when it has any, one framed row with *Previous*, *Pause*, *Next* and the
+  volume, then *Change wallpaper…* and *Open Reiwand*. *Previous* and *Next* are icons only and
+  stay in place without a list, turned off, with the reason in their tooltip. No
   "Playing" label: the pause button and the tray icon say it. It opens on that view every time,
   scrolled to the top with the focus on *Pause*. A failed action is one line at the foot that does
   not move what is above it; only a service that does not answer takes the place of the content.
@@ -462,7 +491,8 @@ preview is ready or has failed; a card that failed shows its icon or its picture
 
 - Take every tone from the wallpaper in use, through `Look`, `Tones` or the CSS variables.
 - Light one thing per view; give the accent to the current place, the main action and "In use".
-- Keep one main button per view, and a disabled control with its reason in words beside it.
+- Keep one main button per view, and a disabled control with its reason: in words beside it on a
+  page, in its tooltip in a small surface.
 - Write state in words with an icon and its tone; use `Tone.of` on lit rows.
 - Confirm only what cannot be undone, with the coral button; offer "Undo" for the rest.
 - Say what happened, put the button that fixes it beside the message and fold the technical part
@@ -481,7 +511,8 @@ preview is ready or has failed; a card that failed shows its icon or its picture
 - Do not make it look like a technical panel: no ids, paths, fingerprints, hashes or `REIWAND_*`
   names in the main view.
 - Do not wrap everything in a bordered card, or use loose colours or sizes in a page.
-- Do not put an icon alone (except "close" and keys), or draw your own focus outline.
+- Do not put an icon alone (except "close", keys and Previous, Play or Pause, Next), or draw your
+  own focus outline.
 - Do not use keyboard hints or hover on the phone, or add authoring tools to it.
 - Do not add an eyebrow or small-caps label above titles.
 

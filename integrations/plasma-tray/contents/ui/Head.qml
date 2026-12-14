@@ -24,24 +24,6 @@ ColumnLayout {
         border.width: Look.line
         border.color: Look.nightLine
 
-        Command {
-            id: pauseProbe
-
-            visible: false
-            quiet: true
-            glyph: "pause-fill"
-            text: i18n("Pause")
-        }
-
-        Command {
-            id: resumeProbe
-
-            visible: false
-            quiet: true
-            glyph: "play-fill"
-            text: i18n("Resume")
-        }
-
         RowLayout {
             id: group
 
@@ -49,31 +31,31 @@ ColumnLayout {
             anchors.margins: Look.line
             spacing: 0
 
-            Command {
+            Transport {
+                Layout.fillHeight: true
+                visible: head.next !== ""
+                glyph: "skip-back"
+                label: i18n("Previous")
+                reason: head.listed ? "" : i18n("No list on this screen")
+                onClicked: off || head.daemon.act("Previous", [head.next], "Playlists1")
+            }
+
+            Transport {
                 id: pausing
 
                 Layout.fillHeight: true
-                Layout.preferredWidth: Math.max(pauseProbe.implicitWidth, resumeProbe.implicitWidth)
-                quiet: true
                 glyph: head.paused ? "play-fill" : "pause-fill"
-                text: head.paused ? i18n("Resume") : i18n("Pause")
+                label: head.paused ? i18n("Resume") : i18n("Pause")
                 onClicked: head.daemon.act("SetPaused", [!head.paused])
             }
 
-            Rectangle {
+            Transport {
                 Layout.fillHeight: true
-                visible: head.listed
-                implicitWidth: Look.line
-                color: Look.nightLine
-            }
-
-            Command {
-                Layout.fillHeight: true
-                visible: head.listed
-                quiet: true
+                visible: head.next !== ""
                 glyph: "skip-forward"
-                text: i18n("Next")
-                onClicked: head.daemon.act("Next", [head.next], "Playlists1")
+                label: i18n("Next")
+                reason: head.listed ? "" : i18n("No list on this screen")
+                onClicked: off || head.daemon.act("Next", [head.next], "Playlists1")
             }
 
             Rectangle {

@@ -7,7 +7,6 @@ ColumnLayout {
     id: row
 
     required property var daemon
-    required property int index
     property bool single: false
     required property string name
     required property var info
@@ -147,17 +146,22 @@ ColumnLayout {
             }
         }
 
-        Command {
+        Transport {
             Layout.alignment: Qt.AlignVCenter
-            visible: !row.single && row.playing !== null
-            quiet: true
+            visible: !row.single
+            glyph: "skip-back"
+            label: i18n("Previous")
+            reason: row.playing !== null ? "" : i18n("No list on this screen")
+            onClicked: off || row.daemon.act("Previous", [row.name], "Playlists1")
+        }
+
+        Transport {
+            Layout.alignment: Qt.AlignVCenter
+            visible: !row.single
             glyph: "skip-forward"
-            text: ""
-            Accessible.name: i18n("Next")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: 600
-            QQC2.ToolTip.text: i18n("Next")
-            onClicked: row.daemon.act("Next", [row.name], "Playlists1")
+            label: i18n("Next")
+            reason: row.playing !== null ? "" : i18n("No list on this screen")
+            onClicked: off || row.daemon.act("Next", [row.name], "Playlists1")
         }
 
         Command {

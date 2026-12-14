@@ -23322,3 +23322,7 @@ msgstr "coloca las letras de un texto en la rejilla de píxeles de la pantalla"
 #: apps/reiwand-app/qml/PlaylistEditor.qml
 msgid "days"
 msgstr "días"
+
+#: apps/reiwand-app/qml/NowPlayback.qml apps/reiwand-app/qml/SkipButton.qml
+msgid "No list on this screen"
+msgstr "Ninguna lista en esta pantalla"

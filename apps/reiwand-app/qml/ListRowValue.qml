@@ -10,16 +10,11 @@ RowLayout {
     required property Item row
     readonly property bool lit: row.lit && !row.off
     readonly property color quiet: lit ? Look.night : row.off ? (row.lit ? Look.mist : Look.mistLow) : Look.mistLow
-    readonly property alias amountField: amountBox.field
+    readonly property alias amount: amountBox
     readonly property color dim: Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.25)
 
     function begin() {
-        if (row.kind === "amount")
-            amountBox.begin();
-        else if (row.kind === "field")
-            field.forceActiveFocus(Qt.TabFocusReason);
-        else
-            capture.listen();
+        row.kind === "amount" ? amountBox.begin() : row.kind === "field" ? field.forceActiveFocus(Qt.TabFocusReason) : capture.listen();
     }
 
     function back(item) {
@@ -30,23 +25,6 @@ RowLayout {
     Layout.alignment: Qt.AlignVCenter
     spacing: Look.valueGap
 
-    component Caret: IconImage {
-        required property string glyph
-        property int by: 0
-
-        name: glyph
-        sourceSize: Qt.size(Look.icon, Look.icon)
-        color: valueBox.quiet
-
-        TapHandler {
-            enabled: parent.by !== 0
-            onTapped: {
-                valueBox.row.forceActiveFocus(Qt.MouseFocusReason);
-                valueBox.row.step(parent.by);
-            }
-        }
-    }
-
     component Words: Text {
         font.family: Look.textFont
         font.pixelSize: Look.tValue
@@ -54,7 +32,8 @@ RowLayout {
         color: valueBox.row.soft
     }
 
-    Caret {
+    ListRowCaret {
+        box: valueBox
         visible: valueBox.row.kind === "choice"
         glyph: "caret-left"
         by: -1
@@ -202,7 +181,8 @@ RowLayout {
         onDone: valueBox.back(capture)
     }
 
-    Caret {
+    ListRowCaret {
+        box: valueBox
         visible: valueBox.row.kind === "choice" || valueBox.row.kind === "page" || valueBox.row.kind === "expand"
         glyph: valueBox.row.kind === "expand" && valueBox.row.open ? "caret-down" : "caret-right"
         by: valueBox.row.kind === "choice" ? 1 : 0

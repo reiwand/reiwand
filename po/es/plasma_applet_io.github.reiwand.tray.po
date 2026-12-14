@@ -727,3 +727,27 @@ msgstr "Cambiar fondo…"
 #, kde-format
 msgid "Other settings: reiwand-ctl"
 msgstr "Los demás ajustes: reiwand-ctl"
+
+#: integrations/plasma-tray/contents/ui/Head.qml
+#: integrations/plasma-tray/contents/ui/ScreenRow.qml
+#, kde-format
+msgid "Previous"
+msgstr "Anterior"
+
+#: integrations/plasma-tray/contents/ui/Head.qml
+#: integrations/plasma-tray/contents/ui/ScreenRow.qml
+#, kde-format
+msgid "No list on this screen"
+msgstr "Ninguna lista en esta pantalla"
+
+#: integrations/plasma-tray/contents/ui/Permits.qml
+msgid ""
+"Reiwand could not change this permission now; try again, or change it in "
+"Reiwand."
+msgstr ""
+"Reiwand no pudo cambiar este permiso ahora; vuelve a intentarlo o cámbialo "
+"en Reiwand."
+
+#: integrations/plasma-tray/contents/ui/Permits.qml
+msgid "Permissions of this wallpaper"
+msgstr "Permisos de este fondo"

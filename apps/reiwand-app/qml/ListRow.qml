@@ -60,12 +60,8 @@ FocusScope {
             return;
         if (kind === "text" && words.length > 1) {
             wordAt = Math.max(0, Math.min(words.length - 1, wordAt + by));
-        } else if (kind === "amount" && units.length > 0) {
-            const next = Math.max(0, Math.min(units.length - 1, unit + by));
-            if (next !== unit) {
-                unit = next;
-                amounted(amount, unit);
-            }
+        } else if (kind === "amount") {
+            valueBox.amount.shift(by);
         } else if (kind === "choice" && options.length > 0) {
             const next = Math.max(0, Math.min(options.length - 1, current + by));
             if (next !== current) {
@@ -114,13 +110,7 @@ FocusScope {
     Keys.onDownPressed: Keyboard.arrow(row, true)
     Keys.onLeftPressed: step(-1)
     Keys.onRightPressed: step(1)
-    Keys.onPressed: event => {
-        if (kind === "amount" && !off && event.text.length === 1 && event.text >= "0" && event.text <= "9") {
-            valueBox.begin();
-            valueBox.amountField.text = event.text;
-            event.accepted = true;
-        }
-    }
+    Keys.onPressed: event => kind === "amount" && !off && valueBox.amount.typed(event)
     Keys.onSpacePressed: act()
     Keys.onReturnPressed: act()
     Keys.onEnterPressed: act()

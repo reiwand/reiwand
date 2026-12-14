@@ -21,25 +21,26 @@ ControlButtons {
 
     ControlButton {
         first: true
-        visible: !!bar.playlist
         icon: "skip-back"
-        text: App.tr("Previous")
+        tip: App.tr("Previous")
+        off: !bar.playlist
+        reason: App.tr("No list on this screen")
         onClicked: App.act("Previous", [bar.screen], "Playlists1")
     }
 
     ControlButton {
         id: pause
 
-        first: !bar.playlist
         icon: bar.paused ? "play-fill" : "pause-fill"
-        text: bar.paused ? App.tr("Resume") : App.tr("Pause")
+        tip: bar.paused ? App.tr("Resume") : App.tr("Pause")
         onClicked: App.act("SetPaused", [!bar.paused])
     }
 
     ControlButton {
-        visible: !!bar.playlist
         icon: "skip-forward"
-        text: App.tr("Next")
+        tip: App.tr("Next")
+        off: !bar.playlist
+        reason: App.tr("No list on this screen")
         onClicked: App.act("Next", [bar.screen], "Playlists1")
     }
 

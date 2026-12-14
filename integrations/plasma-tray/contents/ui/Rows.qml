@@ -13,14 +13,26 @@ ColumnLayout {
     Repeater {
         model: rows.names
 
-        delegate: ScreenRow {
+        delegate: ColumnLayout {
             required property string modelData
 
             Layout.fillWidth: true
-            daemon: rows.daemon
-            name: modelData
-            single: rows.names.length === 1
-            info: (rows.daemon.current.outputs ?? {})[modelData] ?? {}
+            spacing: 0
+
+            ScreenRow {
+                Layout.fillWidth: true
+                daemon: rows.daemon
+                name: modelData
+                single: rows.names.length === 1
+                info: (rows.daemon.current.outputs ?? {})[modelData] ?? {}
+            }
+
+            Permits {
+                Layout.fillWidth: true
+                daemon: rows.daemon
+                inputs: rows.daemon.inputs
+                output: modelData
+            }
         }
     }
 }

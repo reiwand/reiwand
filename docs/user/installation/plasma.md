@@ -40,8 +40,9 @@ without starting again.
 The Reiwand tray icon keeps the operations used most at hand, with the look of the app:
 
 - the wallpaper of each screen, with its name and *Favorite* (with several screens, one row each,
-  with *Next* while a list runs there);
-- pause or resume, *Next* while a list runs, mute and the volume;
+  with *Previous* and *Next* for the list that runs there);
+- the permissions the wallpaper has, as switches you can turn off;
+- *Previous*, pause or resume, *Next*, mute and the volume;
 - *Change wallpaper…*, which opens the library picker;
 - *Open Reiwand*, also from a click on the picture.
 

@@ -19,7 +19,6 @@ Item {
         }
 
         width: 400
-        index: 0
         name: "X-1"
         info: ({
                 "item": "A",
@@ -62,6 +61,49 @@ Item {
         }
     }
 
+    Rows {
+        id: rows
+
+        y: 320
+        width: 400
+        names: ["X-1"]
+        daemon: QtObject {
+            property var current: ({
+                    "outputs": {
+                        "X-1": {
+                            "item": ""
+                        }
+                    }
+                })
+            property var inputs: ({
+                    "shown": {
+                        "X-1": {
+                            "scene": "s",
+                            "granted": ["pointer"]
+                        }
+                    }
+                })
+
+            signal updated(string topic, var ids)
+
+            function tr(text) {
+                return text;
+            }
+
+            function screen(name) {
+                return name;
+            }
+
+            function query() {}
+
+            function act() {}
+
+            function url(path) {
+                return path;
+            }
+        }
+    }
+
     App.Thumbnail {
         id: shown
 
@@ -90,6 +132,13 @@ Item {
             return test(item) ? item : Array.from(item.data ?? []).map(child => find(child, test)).find(found => found) ?? null;
         }
 
+        function test_each_screen_has_its_row_and_its_permissions() {
+            const screen = find(rows, item => item.name === "X-1" && item.single !== undefined);
+            const permits = find(rows, item => item.listed !== undefined && item.granted !== undefined);
+            verify(screen !== null, "a screen lost its row");
+            compare([permits.visible, permits.listed], [true, ["pointer"]]);
+        }
+
         function test_row_shows_the_wallpaper_and_its_actions() {
             tryVerify(() => row.thumb !== "");
             compare(row.asked, ["GetItem", "Thumbnail"]);
@@ -97,7 +146,9 @@ Item {
             const next = find(row, item => item.glyph === "skip-forward");
             const heart = find(row, item => item.glyph === "heart");
             const where = find(row, item => String(item.text ?? "") === "Monitor");
-            compare([next.visible, where !== null], [false, true]);
+            compare([next.visible, next.off, where !== null], [true, true, true]);
+            mouseClick(next);
+            compare(row.acts, []);
             compare(find(row, item => String(item.text ?? "") === "Choose…"), null);
             compare(find(row, item => item.glyph === "dots-three"), null);
             compare(find(row, item => String(item.text ?? "").startsWith("Mature content")), null);
@@ -109,7 +160,7 @@ Item {
                     "count": 3
                 }
             };
-            compare(next.visible, true);
+            compare(next.off, false);
             mouseClick(next);
             compare(row.acts, [["Playlists1", "Next", "X-1"]]);
             mouseClick(heart);

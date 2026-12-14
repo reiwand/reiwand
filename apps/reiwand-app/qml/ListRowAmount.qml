@@ -15,6 +15,22 @@ RowLayout {
         number.selectAll();
     }
 
+    function shift(by) {
+        const next = Math.max(0, Math.min(row.units.length - 1, row.unit + by));
+        if (next !== row.unit) {
+            row.unit = next;
+            row.amounted(row.amount, row.unit);
+        }
+    }
+
+    function typed(event) {
+        if (event.text.length !== 1 || event.text < "0" || event.text > "9")
+            return;
+        begin();
+        number.text = event.text;
+        event.accepted = true;
+    }
+
     function done() {
         number.focus = false;
         row.forceActiveFocus(Qt.TabFocusReason);

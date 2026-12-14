@@ -53,13 +53,13 @@ fn the_tray_leaves_every_advanced_setting_to_the_settings_page() {
         .collect();
     let settings = shown_by("SettingsPage");
     assert!(settings.contains("[part.page.output].concat(part.several ? [\"\"] : [])"));
-    for call in ["SetBackground", "Start", "Stop", "Previous", "GetSceneProperties", "Every screen"] {
+    for call in ["SetBackground", "Start", "Stop", "GetSceneProperties", "Every screen"] {
         let quoted = format!("\"{call}\"");
         assert!(!tray.contains(&quoted) && settings.contains(&quoted), "{call}");
     }
     assert!(!tray.contains("\"playback.") && !tray.contains("\"SetOption\""), "the tray sets no option");
     assert!(settings.contains("\"SetOption\""));
-    for call in ["SetPaused", "SetMuted", "SetVolume", "Next", "SetFavorite"] {
+    for call in ["SetPaused", "SetMuted", "SetVolume", "Previous", "Next", "SetFavorite", "Decide"] {
         assert!(tray.contains(&format!("act(\"{call}\"")), "{call}");
     }
 }
