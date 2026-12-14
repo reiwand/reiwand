@@ -176,6 +176,7 @@ Column {
         id: tasks
 
         anchors.right: parent.right
+        page: nowBlock.page
         topPadding: Look.e3
         height: nowBlock.compact ? 0 : implicitHeight
         clip: nowBlock.compact

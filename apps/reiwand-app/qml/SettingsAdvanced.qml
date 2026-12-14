@@ -55,7 +55,7 @@ FocusScope {
             note: off ? App.tr("No connected screen supports it") : ""
             off: !MachineWords.hdrSeen(App.state.outputs) && part.hdr !== "off"
             kind: off ? "text" : "choice"
-            value: off ? App.tr("not detected") : ""
+            value: off ? App.tr("Not detected") : ""
             options: [App.tr("Automatic"), App.tr("Always"), App.tr("Never")]
             current: Math.max(0, part.hdrWords.indexOf(part.hdr))
             explain: App.tr("Screens and desktops that support HDR show bright scenes brighter than white, tone mapped to how bright each screen gets. It uses more power, so the automatic choice keeps it to mains power and the highest scene quality.")
@@ -76,7 +76,7 @@ FocusScope {
         }
 
         ListRow {
-            text: App.tr("If something is missing")
+            text: App.tr("Repair")
             explain: App.tr("Reload settings reads the configuration file again. Check the library looks through every folder again.")
             words: [
                 {

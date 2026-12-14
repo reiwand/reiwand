@@ -39,8 +39,8 @@ ColumnLayout {
     }
 
     readonly property string meta: info.kind === "scene" ? i18n("Scene") : info.kind === "video" ? i18n("Video") : info.kind === "image" ? i18n("Image") : info.kind === "web" ? i18n("Web page") : info.kind === "color" ? i18n("Color") : ""
-    readonly property string listed: playing ? i18n("List “%1” · %2 of %3", playing.name, playing.position + 1, playing.count) : ""
-    readonly property string where: single ? (listed || meta) : [daemon.screen(name), listed].filter(part => part !== "").join(" · ")
+    readonly property string listed: playing ? i18n("List “%1” · %2 of %3", playing.name, playing.position + 1, playing.count).replace(/ · ([^·]+)$/, (all, place) => "\u00a0·\u00a0" + place.replace(/ /g, "\u00a0")) : ""
+    readonly property string where: single ? (listed || meta) : [daemon.screen(name), listed].filter(part => part !== "").join("\n")
 
     spacing: Look.e2
     onItemChanged: {
@@ -108,6 +108,8 @@ ColumnLayout {
     }
 
     RowLayout {
+        id: top
+
         Layout.fillWidth: true
         Layout.leftMargin: row.single ? Look.e4 : 0
         Layout.rightMargin: row.single ? Look.e4 : 0
@@ -128,6 +130,8 @@ ColumnLayout {
         }
 
         ColumnLayout {
+            id: words
+
             Layout.fillWidth: true
             spacing: 0
 
@@ -135,9 +139,16 @@ ColumnLayout {
                 Layout.fillWidth: true
                 text: row.title
                 title: row.single
-                lines: 2
+                lines: row.single ? 2 : 1
                 font.pixelSize: row.single ? Look.tRow : Look.tBody
                 font.weight: row.single ? Font.Bold : Font.DemiBold
+                QQC2.ToolTip.visible: truncated && named.hovered
+                QQC2.ToolTip.delay: 600
+                QQC2.ToolTip.text: text
+
+                HoverHandler {
+                    id: named
+                }
             }
 
             Words {
@@ -148,6 +159,13 @@ ColumnLayout {
                 font.pixelSize: Look.tFoot
             }
         }
+    }
+
+    // Beside the words with one screen; under them with several, so a name has the width of the row.
+    RowLayout {
+        parent: row.single ? top : words
+        Layout.alignment: row.single ? Qt.AlignVCenter : Qt.AlignRight
+        spacing: Look.e3
 
         Transport {
             Layout.alignment: Qt.AlignVCenter
@@ -167,26 +185,9 @@ ColumnLayout {
             onClicked: off || row.daemon.act("Next", [row.name], "Playlists1")
         }
 
-        Command {
+        Favorite {
             Layout.alignment: Qt.AlignVCenter
-            enabled: row.item !== ""
-            quiet: true
-            glyph: row.favorite ? "heart-fill" : "heart"
-            text: ""
-            Accessible.name: row.favorite ? i18n("Remove from favorites") : i18n("Add to favorites")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: 600
-            QQC2.ToolTip.text: row.favorite ? i18n("Remove from favorites") : i18n("Add to favorites")
-            onClicked: {
-                const item = row.item;
-                const next = !row.favorite;
-                row.daemon.act("SetFavorite", [[item], next], "Library1", () => {
-                    if (row.item === item)
-                        row.details = Object.assign({}, row.details, {
-                            "favorite": next
-                        });
-                });
-            }
+            host: row
         }
     }
 

@@ -57,11 +57,15 @@ FocusScope {
                 }
             ]
             onWorded: index => index === 0 ? fill.download() : index === 1 ? fill.check() : fill.remove()
+
+            ListRowReasons {
+                row: parent
+            }
         }
 
         ListRow {
             text: App.tr("Saved layers")
-            note: App.tr("Computing the layers of a picture takes a few minutes")
+            note: App.tr("Computing layers takes a few minutes")
             value: fill.building.length > 0 ? App.tr("Building") : fill.sets > 0 ? App.tr("%1 sets · %2", fill.sets, part.mb(fill.kept.bytes ?? 0)) : App.tr("None yet")
             number: fill.building.length > 0 ? App.tr("%1 %", Math.round(fill.building[0].total > 0 ? 100 * fill.building[0].done / fill.building[0].total : 0)) : ""
             words: [
@@ -72,6 +76,10 @@ FocusScope {
                 }
             ]
             onWorded: fill.rebuild()
+
+            ListRowReasons {
+                row: parent
+            }
         }
 
         ListRow {

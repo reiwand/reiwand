@@ -43,7 +43,7 @@ QtObject {
             "days": App.tr("Days"),
             "synced": App.tr("Same picture on every screen"),
             "resume": App.tr("Resume where it stopped"),
-            "advance_while_paused": App.tr("Advance while paused"),
+            "advance_while_paused": App.tr("Keep changing while paused"),
             "skip_videos_on_battery": App.tr("Skip videos on battery"),
             "transition_ms": App.tr("Transition length"),
             "outputs": App.tr("When exactly these screens are connected"),

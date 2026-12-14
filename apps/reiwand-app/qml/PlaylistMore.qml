@@ -39,10 +39,10 @@ QQC2.ScrollView {
 
         ListRow {
             visible: !more.mixed
-            text: App.tr("Search")
+            text: App.tr("Pick wallpapers by search")
             kind: "field"
             fieldText: more.playlist.query ?? ""
-            note: more.manual ? App.tr("Empty: you choose the wallpapers by hand") : more.matches >= 0 ? App.tr("Matches: %1", more.matches) : ""
+            note: more.manual ? App.tr("None: you pick them by hand") : more.matches >= 0 ? App.tr("Matches: %1", more.matches) : ""
             onEdited: text => App.act("SetQuery", [more.uid, text.trim()], "Playlists1")
         }
 

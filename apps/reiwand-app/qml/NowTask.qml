@@ -6,6 +6,9 @@ Column {
     id: tasks
 
     property var dismissed: []
+    // A failure is said once: when its page is left, it stays down on the next one.
+    property var page
+    property var was: null
     property real room: parent && parent.room !== undefined ? parent.room : 0
     readonly property var all: pick(App.jobs)
     readonly property var shown: rows(all)
@@ -21,6 +24,11 @@ Column {
 
     spacing: Look.e1
     visible: shown.length > 0
+    onPageChanged: {
+        if (was)
+            dismissed = dismissed.concat(shown.filter(job => job.state === "failed").map(job => job.id));
+        was = page;
+    }
 
     Repeater {
         model: tasks.shown

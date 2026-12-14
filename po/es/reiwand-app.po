@@ -2858,8 +2858,8 @@ msgid "Now %1 draws"
 msgstr "Ahora dibuja %1"
 
 #: apps/reiwand-app/qml/GpuChoices.qml
-msgid "dedicated card: not detected"
-msgstr "tarjeta dedicada: no detectada"
+msgid "Dedicated card: not detected"
+msgstr "Tarjeta dedicada: no detectada"
 
 #: apps/reiwand-app/qml/GpuChoices.qml
 msgid "The new choice takes effect the next time the daemon starts."
@@ -3651,8 +3651,7 @@ msgstr "Renombrar la etiqueta…"
 msgid "Search in %1"
 msgstr "Buscar en %1"
 
-#: apps/reiwand-app/qml/LibraryBar.qml apps/reiwand-app/qml/PlaylistMore.qml
-#: apps/reiwand-app/qml/facade/Labels.qml
+#: apps/reiwand-app/qml/LibraryBar.qml apps/reiwand-app/qml/facade/Labels.qml
 msgid "Search"
 msgstr "Búsqueda"
 
@@ -4073,10 +4072,6 @@ msgstr "El trabajo falló sin dar ningún motivo"
 #: apps/reiwand-app/qml/NowTask.qml
 msgid "%1: %2 of %3"
 msgstr "%1: %2 de %3"
-
-#: apps/reiwand-app/qml/OptionsFrame.qml
-msgid "back"
-msgstr "volver"
 
 #: apps/reiwand-app/qml/OutputControls.qml
 msgid "Bring back the wallpaper"
@@ -16131,8 +16126,8 @@ msgid "No connected screen supports it"
 msgstr "Ninguna pantalla conectada lo admite"
 
 #: apps/reiwand-app/qml/SettingsAdvanced.qml
-msgid "not detected"
-msgstr "no detectado"
+msgid "Not detected"
+msgstr "No detectado"
 
 #: apps/reiwand-app/qml/SettingsAdvanced.qml
 #: apps/reiwand-app/qml/SettingsPause.qml
@@ -16662,7 +16657,7 @@ msgstr "Lo que estás escuchando"
 
 #: apps/reiwand-app/qml/SettingsMachine.qml
 msgid "Scenes can show the song that plays"
-msgstr "Las escenas pueden mostrar la canción que suena"
+msgstr "Las escenas pueden mostrar qué suena"
 
 #: apps/reiwand-app/qml/SettingsMachine.qml
 msgid "With covers from the internet"
@@ -19140,8 +19135,8 @@ msgid "Resume where it stopped"
 msgstr "Seguir donde se quedó"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
-msgid "Advance while paused"
-msgstr "Avanzar en pausa"
+msgid "Keep changing while paused"
+msgstr "Seguir cambiando aunque esté en pausa"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Skip videos on battery"
@@ -23394,8 +23389,8 @@ msgstr "Viene con el relleno inteligente"
 msgid "Compute shaders"
 msgstr "Shaders de cómputo"
 
-msgid "Computing the layers of a picture takes a few minutes"
-msgstr "Calcular las capas de una imagen lleva unos minutos"
+msgid "Computing layers takes a few minutes"
+msgstr "Calcular las capas lleva unos minutos"
 
 msgid "Contact"
 msgstr "Contacto"
@@ -23655,8 +23650,11 @@ msgstr "Público"
 msgid "Each source shows all its wallpapers before repeating one; the weight is its share of the changes."
 msgstr "Cada fuente muestra todos sus fondos antes de repetir uno; el peso es su parte de los cambios."
 
-msgid "Empty: you choose the wallpapers by hand"
-msgstr "Vacía: eliges los fondos a mano"
+msgid "None: you pick them by hand"
+msgstr "Ninguna: los eliges a mano"
+
+msgid "Pick wallpapers by search"
+msgstr "Elegir fondos por búsqueda"
 
 msgid "Fixed times"
 msgstr "Horas fijas"
@@ -23737,8 +23735,8 @@ msgstr "Conexión"
 msgid "Fix the file and use “Reload settings” in Advanced."
 msgstr "Corrige el archivo y usa «Recargar ajustes» en Avanzado."
 
-msgid "If something is missing"
-msgstr "Si falta algo"
+msgid "Repair"
+msgstr "Reparar"
 
 msgid "It is dark already"
 msgstr "Ya está a oscuras"
@@ -23795,7 +23793,7 @@ msgid "Wallpaper, general fit, background color"
 msgstr "Fondo, ajuste general, color de fondo"
 
 msgid "When a covered wallpaper pauses"
-msgstr "Cuando un fondo tapado se pausa"
+msgstr "Fondo tapado en pausa"
 
 msgid "graphics card: class %1 of 4, estimated from its model"
 msgstr "tarjeta gráfica: clase %1 de 4, estimada según su modelo"

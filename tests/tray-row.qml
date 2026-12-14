@@ -161,7 +161,7 @@ Item {
                 }
             };
             compare(next.off, false);
-            verify(find(row, item => String(item.text ?? "") === "Monitor · List “Calm” · 1 of 3") !== null, "the list and its place are not written in full");
+            verify(find(row, item => String(item.text ?? "").replace(/\u00a0/g, " ") === "Monitor\nList “Calm” · 1 of 3") !== null, "the list and its place are not written in full");
             mouseClick(next);
             compare(row.acts, [["Playlists1", "Next", "X-1"]]);
             mouseClick(heart);

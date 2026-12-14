@@ -56,7 +56,7 @@ QtObject {
                 }
             }
         }), false, "a screen without HDR");
-        row(part, App.tr("If something is missing"));
+        row(part, App.tr("Repair"));
         page.open("depth");
         same(JSON.stringify(page.route), JSON.stringify([App.tr("Device"), App.tr("Advanced"), App.tr("Depth quality")]), "the route under Advanced");
         page.routeBack();
