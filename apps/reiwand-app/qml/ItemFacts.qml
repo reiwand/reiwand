@@ -105,13 +105,13 @@ ColumnLayout {
 
         delegate: ListRow {
             required property var modelData
-            readonly property bool long: modelData.text.length > 28
+            readonly property bool lengthy: modelData.text.length > 28
 
             Layout.fillWidth: true
             kind: "text"
             text: modelData.label
-            value: long ? "" : modelData.text
-            note: long ? modelData.text : ""
+            value: lengthy ? "" : modelData.text
+            note: lengthy ? modelData.text : ""
             noteTone: modelData.tone ?? ""
         }
     }
