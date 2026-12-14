@@ -56,7 +56,9 @@ Every change to what the user sees and does meets all of these.
 
 1. **Stable.** A control does not appear and disappear with state. It changes its words (Pause
    becomes Resume) or is turned off with its reason. Hide only what never applies on this
-   computer (Extend with one screen), or everything at once when nothing is there to act on.
+   computer, or everything at once when nothing is there to act on. A saved setting that waits
+   for another screen (Extend, the same image on every screen) stays: it applies when one is
+   connected.
 2. **Options in sight.** The user sees the options before choosing; they are not found by
    stepping through them one at a time.
 3. **Expected effect.** Moving through options applies nothing. A clear act applies, and Esc
