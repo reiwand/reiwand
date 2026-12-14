@@ -1,73 +1,56 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls as QQC2
-import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
 ColumnLayout {
     id: extras
 
     required property var host
+    readonly property var tags: host.item.tags ?? []
+    readonly property var lists: host.details.playlists ?? []
 
-    Kirigami.Heading {
-        level: 4
-        text: App.tr("Tags")
-    }
+    spacing: Look.e2
 
-    Flow {
+    ListRow {
         Layout.fillWidth: true
-        spacing: Kirigami.Units.smallSpacing
-
-        Repeater {
-            model: extras.host.item.tags ?? []
-
-            delegate: Kirigami.Chip {
-                required property string modelData
-
-                text: Labels.tag(modelData)
-                closable: true
-                checkable: false
-                onRemoved: App.act("SetTags", [[extras.host.uid], [], [modelData]], "Library1")
-            }
-        }
-
-        QQC2.TextField {
-            placeholderText: App.tr("Add a tag")
-            onAccepted: {
-                if (text.trim())
-                    App.act("SetTags", [[extras.host.uid], [text.trim()], []], "Library1");
-                clear();
-            }
+        kind: "field"
+        text: App.tr("Tags")
+        placeholder: App.tr("Add a tag")
+        fieldText: extras.tags.join(", ")
+        onEdited: text => {
+            const next = text.split(",").map(t => t.trim()).filter(t => t !== "");
+            const add = next.filter(t => !extras.tags.includes(t));
+            const gone = extras.tags.filter(t => !next.includes(t));
+            if (add.length + gone.length > 0)
+                App.act("SetTags", [[extras.host.uid], add, gone], "Library1");
         }
     }
 
-    Kirigami.Heading {
-        level: 4
-        visible: playlists.count > 0
+    ListRow {
+        id: inLists
+
+        Layout.fillWidth: true
+        kind: "expand"
+        off: extras.lists.length === 0
         text: App.tr("In lists")
+        value: extras.lists.length === 0 ? App.tr("None") : String(extras.lists.length)
     }
 
     Repeater {
-        id: playlists
+        model: inLists.open ? extras.lists : []
 
-        model: extras.host.details.playlists ?? []
-
-        delegate: RowLayout {
+        delegate: ListRow {
             required property var modelData
 
-            QQC2.Label {
-                Layout.fillWidth: true
-                text: modelData.name
-            }
-
-            QQC2.ToolButton {
-                icon.name: "list-remove"
-                text: App.tr("Remove from this list")
-                display: QQC2.AbstractButton.IconOnly
-                QQC2.ToolTip.text: text
-                QQC2.ToolTip.visible: hovered
-                onClicked: App.act("RemoveItems", [modelData.uid, [extras.host.uid]], "Playlists1")
-            }
+            Layout.fillWidth: true
+            kind: "text"
+            text: modelData.name
+            words: [
+                {
+                    "text": App.tr("Remove from this list")
+                }
+            ]
+            onWorded: App.act("RemoveItems", [modelData.uid, [extras.host.uid]], "Playlists1")
         }
     }
 }

@@ -19,6 +19,8 @@ Row {
 
             required property var modelData
             required property int index
+            readonly property bool off: modelData.off === true
+            readonly property color ink: off ? (wordList.lit ? Look.mist : Look.mistLow) : Tone.of(modelData.tone ?? "", wordList.lit, wordList.lit ? Look.night : Look.frost)
             readonly property bool on: wordList.row.lit && wordList.row.words.length > 1 && index === wordList.row.wordAt
 
             spacing: Look.e1
@@ -28,7 +30,7 @@ Row {
                 anchors.verticalCenter: parent.verticalCenter
                 name: word.modelData.icon ?? ""
                 sourceSize: Qt.size(Look.icon, Look.icon)
-                color: Tone.of(word.modelData.tone ?? "", wordList.lit, wordList.lit ? Look.night : Look.frost)
+                color: word.ink
             }
 
             Text {
@@ -38,10 +40,11 @@ Row {
                 font.pixelSize: Look.tValue
                 font.weight: Font.Bold
                 font.underline: word.on
-                color: Tone.of(word.modelData.tone ?? "", wordList.lit, wordList.lit ? Look.night : Look.frost)
+                color: word.ink
             }
 
             TapHandler {
+                enabled: !word.off
                 onTapped: {
                     wordList.row.forceActiveFocus(Qt.MouseFocusReason);
                     wordList.row.wordAt = word.index;

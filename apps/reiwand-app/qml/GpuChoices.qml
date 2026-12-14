@@ -45,7 +45,7 @@ QtObject {
     }
     readonly property int current: Math.max(0, choices.findIndex(c => c.value.toLowerCase() === chosen.toLowerCase()))
     readonly property var used: adapters.find(a => a.used) ?? null
-    readonly property string now: [used ? (used.kind === "integrated" ? App.tr("Now the integrated card draws") : used.kind === "dedicated" ? App.tr("Now the dedicated card draws") : App.tr("Now %1 draws", used.name)) : "", adapters.some(a => a.kind === "dedicated") ? "" : App.tr("dedicated card: not detected")].filter(t => t).join(" · ")
+    readonly property string now: [used ? (used.kind === "integrated" ? App.tr("Now the integrated card draws") : used.kind === "dedicated" ? App.tr("Now the dedicated card draws") : App.tr("Now %1 draws", used.name)) : "", used ? detail(used) : "", adapters.some(a => a.kind === "dedicated") ? "" : App.tr("dedicated card: not detected")].filter(t => t).join(" · ")
     readonly property string said: [App.state.gpu_restart === true ? App.tr("The new choice takes effect the next time the daemon starts.") : "", App.state.gpu_note ?? "", App.state.gpu_warning ?? ""].filter(t => t).join(" ")
 
     function backend(name) {
@@ -56,9 +56,12 @@ QtObject {
     }
 
     function label(name, same) {
-        const used = same.some(a => a.used) ? App.tr("in use") : "";
-        const desktop = same.some(a => a.compositor) ? App.tr("draws the desktop") : "";
-        const ways = same.map(a => backend(a.backend)).join(", ");
-        return [name, kinds[same[0].kind] ?? same[0].kind, ways, used, desktop].filter(t => t).join(" · ");
+        return [name, kinds[same[0].kind] ?? same[0].kind].filter(t => t).join(" · ");
+    }
+
+    function detail(card) {
+        const desktop = card.compositor ? App.tr("draws the desktop") : "";
+        const bus = card.bus ? App.tr("on PCI bus %1", card.bus) : "";
+        return [backend(card.backend), App.tr("in use"), desktop, bus].filter(t => t).join(" · ");
     }
 }

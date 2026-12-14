@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 FocusScope {
@@ -9,12 +8,6 @@ FocusScope {
     readonly property var options: App.state.options ?? {}
     readonly property var hdrWords: ["auto", "on", "off"]
     readonly property string hdr: String(options["playback.hdr"])
-
-    function move(item, ahead) {
-        const next = item.nextItemInFocusChain(ahead);
-        if (next)
-            next.forceActiveFocus(Qt.TabFocusReason);
-    }
 
     implicitHeight: rows.height
 
@@ -42,9 +35,9 @@ FocusScope {
         }
 
         ListRow {
-            text: App.tr("Restart the daemon now")
-            note: App.tr("A change waits for the next start")
-            visible: App.state.gpu_restart === true || (App.state.layer_shell ?? {}).restart === true
+            text: App.tr("Restart the wallpaper service now")
+            note: off ? App.tr("Nothing waiting") : App.tr("A change waits for the next start")
+            off: App.state.gpu_restart !== true && (App.state.layer_shell ?? {}).restart !== true
             kind: "page"
             onOpened: App.act("Restart", [], "Daemon1")
         }
@@ -74,42 +67,18 @@ FocusScope {
             text: App.tr("Maintenance")
         }
 
-        Item {
-            implicitWidth: missing.implicitWidth
-            implicitHeight: missing.implicitHeight
-
-            ListRow {
-                id: missing
-
-                anchors.fill: parent
-                text: App.tr("If something does not show")
-                explain: App.tr("Reload the settings reads the configuration file again. Check the whole library looks through every folder again.")
-            }
-
-            Row {
-                anchors.right: parent.right
-                anchors.rightMargin: Look.rowEnd
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: Look.e3
-
-                QQC2.Button {
-                    id: reload
-
-                    text: App.tr("Reload the settings")
-                    Keys.onUpPressed: event => part.move(reload, false)
-                    Keys.onDownPressed: event => part.move(reload, true)
-                    onClicked: App.act("Reload", [])
+        ListRow {
+            text: App.tr("If something does not show")
+            explain: App.tr("Reload the settings reads the configuration file again. Check the whole library looks through every folder again.")
+            words: [
+                {
+                    "text": App.tr("Reload the settings")
+                },
+                {
+                    "text": App.tr("Check the whole library")
                 }
-
-                QQC2.Button {
-                    id: rescan
-
-                    text: App.tr("Check the whole library")
-                    Keys.onUpPressed: event => part.move(rescan, false)
-                    Keys.onDownPressed: event => part.move(rescan, true)
-                    onClicked: part.page.sources.forEach(source => App.act("Rescan", [source.uid], "Library1"))
-                }
-            }
+            ]
+            onWorded: index => index === 0 ? App.act("Reload", []) : part.page.sources.forEach(source => App.act("Rescan", [source.uid], "Library1"))
         }
 
         ListRow {

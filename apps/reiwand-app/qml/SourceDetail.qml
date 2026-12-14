@@ -23,7 +23,7 @@ FocusScope {
         rotate.forceActiveFocus(Qt.TabFocusReason);
     }
 
-    implicitHeight: rows.implicitHeight + Look.e3 + tail.implicitHeight
+    implicitHeight: rows.implicitHeight
     Keys.onEscapePressed: closed()
 
     ListRows {
@@ -36,18 +36,34 @@ FocusScope {
         ListRow {
             text: App.tr("Photos")
             value: App.tr("%1 photos, updated %2", detail.provider.items, SourceKinds.ago(detail.provider.last_sync))
+            note: detail.provider.last_error ? Faults.source(detail.kind.name, detail.provider.last_error) : ""
+            noteTone: "amber"
             explain: detail.provider.next_sync ? App.tr("The next update comes %1.", App.time(detail.provider.next_sync)) : ""
+        }
+
+        ListRow {
+            id: hosts
+
+            text: App.tr("Details")
+            kind: "expand"
+            visible: (detail.provider.hosts || []).length > 0
+            status: detail.plain ? App.tr("Not protected") : ""
+            statusTone: "amber"
         }
 
         ListRow {
             text: App.tr("Connects to")
             value: (detail.provider.hosts || []).join(", ")
-            visible: (detail.provider.hosts || []).length > 0
+            note: detail.plain ? App.tr("Plain http: the key and the pictures travel unprotected.") : ""
+            noteTone: "amber"
+            visible: hosts.open && (detail.provider.hosts || []).length > 0
         }
 
         ListRow {
             visible: !!(App.schema.providers || []).find(p => p.kind === detail.provider.kind && p.secret)
             text: App.tr("Key")
+            note: detail.provider.orphan_secret === true ? App.tr("A key was left behind by an earlier source of this name.") : ""
+            noteTone: "amber"
             value: !detail.provider.has_secret ? App.tr("None") : detail.store === "file" ? App.tr("Saved in a private file") : App.tr("Saved in your keyring")
             words: [{
                     "text": App.tr("Change")
@@ -97,32 +113,6 @@ FocusScope {
             kind: "expand"
             text: App.tr("Remove this source")
             onOpened: ask.open()
-        }
-    }
-
-    Column {
-        id: tail
-
-        anchors.top: rows.bottom
-        anchors.topMargin: Look.e3
-        spacing: Look.e2
-
-        Note {
-            visible: detail.plain
-            tone: "coral"
-            text: App.tr("This address uses plain http: the key and the pictures travel unprotected.")
-        }
-
-        Note {
-            visible: detail.provider.orphan_secret === true
-            tone: "amber"
-            text: App.tr("A key was left behind by an earlier source of this name.")
-        }
-
-        Note {
-            visible: !!detail.provider.last_error
-            tone: "amber"
-            text: Faults.source(SourceKinds.of(detail.provider.kind).name, detail.provider.last_error)
         }
     }
 

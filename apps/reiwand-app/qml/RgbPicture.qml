@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
@@ -18,9 +17,8 @@ Rectangle {
         handle.height = r.h * height;
     }
 
-    Layout.fillWidth: true
-    Layout.maximumWidth: Kirigami.Units.gridUnit * 30
-    Layout.preferredHeight: width * (strip ? strip[1] / strip[0] : 0.25)
+    width: Math.min(Look.rowsWidth - Look.rowSide * 2, Kirigami.Units.gridUnit * 30)
+    height: width * (strip ? strip[1] / strip[0] : 0.25)
     color: Kirigami.Theme.alternateBackgroundColor
     border.color: Kirigami.Theme.disabledTextColor
     clip: true
@@ -54,7 +52,7 @@ Rectangle {
     }
 
     Repeater {
-        model: picture.board.targets.filter(t => t !== picture.board.target && picture.board.parse(String(picture.board.places[t.key] ?? "")))
+        model: picture.board.targets.filter(t => t.key !== picture.board.target.key && picture.board.parse(String(picture.board.places[t.key] ?? "")))
 
         delegate: Rectangle {
             required property var modelData

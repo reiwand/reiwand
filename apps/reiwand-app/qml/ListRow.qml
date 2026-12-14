@@ -81,7 +81,8 @@ FocusScope {
         if (off)
             return;
         if (kind === "text" && words.length > 0) {
-            worded(wordAt);
+            if (words[wordAt].off !== true)
+                worded(wordAt);
         } else if (kind === "switch") {
             checked = !checked;
             toggled();

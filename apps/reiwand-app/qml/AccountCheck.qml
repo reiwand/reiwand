@@ -41,11 +41,11 @@ QtObject {
         first.row.open = true;
         second.row.open = true;
         expect(first.row.text === App.tr("%1 at %2", "reader", "repo.example.org") && first.row.note === "repo.example.org/r/example", "a row names the user, the server and its repositories");
-        expect(first.signOut.visible && !first.signIn.visible && first.remove.visible, "a signed-in account offers to sign out and to remove");
-        expect(second.signIn.visible && !second.signOut.visible && second.row.note === App.tr("Not linked to a repository"), "a signed-out account offers to sign in again");
+        expect(first.session.value === App.tr("Signed in") && first.session.words[1].text === App.tr("Sign out") && first.remove.words[0].tone === "coral", "a signed-in account offers to sign out and to remove");
+        expect(second.session.value === App.tr("Signed out") && second.session.words[0].text === App.tr("Sign in again") && second.row.note === App.tr("Not linked to a repository"), "a signed-out account offers to sign in again");
         second.code = "ABCD-EFGH";
         second.link = "https://home.example/link";
-        expect(second.signIn.text === App.tr("Open in the browser"), "after asking, the code is shown and the browser is offered");
+        expect(second.session.words[0].text === App.tr("Open in the browser"), "after asking, the code is shown and the browser is offered");
         const repo = first.repoList.itemAt(0).item;
         expect(repo !== null && repo.address === "https://repo.example.org/r/example/", "a signed-in account shows its repository");
         expect(second.repoList.count === 0 && second.row.open, "a signed-out account opens by itself and shows no repository");
@@ -77,14 +77,14 @@ QtObject {
         repo.keys.items = [{
                 "fingerprint": "5a5a"
             }];
-        expect(repo.keys.list.count === 1 && repo.keys.add.visible, "the author keys are listed and a new one can be registered");
+        expect(repo.keys.list.count === 1 && repo.keys.add.words.length === 1, "the author keys are listed and a new one can be registered");
         expect(!repo.again.visible, "a working account offers no new sign-in");
         repo.uploads.failed({
             "name": "io.github.reiwand.Error.SignedOut",
             "message": "sign in again"
         });
         expect(repo.lost && repo.again.visible && repo.again.button.text === App.tr("Sign in again"), "a refused account offers to sign in again right there");
-        first.remove.clicked();
+        first.remove.worded(0);
         expect(first.remover.opened || first.remover.visible, "removing asks first");
         first.remover.close();
         expect(page.keyHints.length === 3 && page.keyHints[1].keys[0] === "Intro", "the key bar says what the keys do");

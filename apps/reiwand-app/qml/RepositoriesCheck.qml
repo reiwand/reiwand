@@ -34,7 +34,7 @@ QtObject {
         expect(page.list.count === 2, "each repository must get its row");
         const bundled = page.list.itemAt(0);
         const home = page.list.itemAt(1);
-        expect(bundled.row.text === App.tr("Examples") && !bundled.remove.visible, "the examples must keep their name and cannot be removed");
+        expect(bundled.row.text === App.tr("Examples") && bundled.remove.off, "the examples must keep their name and cannot be removed");
         expect(home.row.text === "Home" && home.row.note === "home.example" && home.row.statusTone === "coral", "a failing repository must show its host and its trouble");
         expect(page.examples, "with the examples present there is nothing to add back");
         page.accounts = [{

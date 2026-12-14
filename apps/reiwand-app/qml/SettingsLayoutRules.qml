@@ -1,7 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
-import QtQuick.Controls as QQC2
-import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
 SmallPanel {
@@ -20,9 +17,9 @@ SmallPanel {
     function set(key, value) {
         trouble = "";
         profile && App.act("SetAuto", [profile.uid, key, value], "Profiles1", () => {}, failed => {
-            asked = null;
-            trouble = Faults.said(failed);
-        });
+                asked = null;
+                trouble = Faults.said(failed);
+            });
     }
 
     function toggle(name) {
@@ -36,65 +33,60 @@ SmallPanel {
     text: App.tr("The layout is used on its own when these are true. With nothing set, only when you choose it.")
     quiet: App.tr("Close")
 
-    Kirigami.FormLayout {
-        width: parent ? parent.width : implicitWidth
+    Section {
+        text: App.tr("Screens")
+    }
 
-        Flow {
-            Kirigami.FormData.label: App.tr("Screens") + ":"
-            Layout.preferredWidth: Kirigami.Units.gridUnit * 14
-            spacing: Kirigami.Units.smallSpacing
+    Repeater {
+        model: panel.names
 
-            Repeater {
-                model: panel.names
+        delegate: ListRow {
+            required property string modelData
 
-                delegate: QQC2.Button {
-                    required property string modelData
-
-                    text: App.screen(modelData, panel.names)
-                    checked: panel.shown.includes(modelData)
-                    onClicked: panel.toggle(modelData)
-                }
-            }
+            width: panel.width - 2 * Look.e4
+            kind: "switch"
+            text: App.screen(modelData, panel.names)
+            checked: panel.shown.includes(modelData)
+            onToggled: panel.toggle(modelData)
         }
+    }
 
-        RowLayout {
-            Kirigami.FormData.label: App.tr("Power") + ":"
-            visible: panel.battery || panel.power !== "any"
+    ListRow {
+        id: powered
 
-            Repeater {
-                model: [["any", App.tr("Any")], ["battery", App.tr("On battery")], ["plugged", App.tr("Plugged in")]]
+        readonly property var choices: ["any", "battery", "plugged"]
 
-                delegate: QQC2.Button {
-                    required property var modelData
+        width: panel.width - 2 * Look.e4
+        kind: "choice"
+        text: App.tr("Power")
+        options: [App.tr("Any"), App.tr("On battery"), App.tr("Plugged in")]
+        current: Math.max(0, choices.indexOf(panel.power))
+        off: !panel.battery && panel.power === "any"
+        note: panel.battery ? "" : App.tr("No battery")
+        onChosen: index => panel.set("on_battery", index === 0 ? "" : String(index === 1))
+    }
 
-                    text: modelData[1]
-                    checked: panel.power === modelData[0]
-                    onClicked: panel.set("on_battery", modelData[0] === "any" ? "" : String(modelData[0] === "battery"))
-                }
-            }
+    ListRow {
+        id: priority
+
+        width: panel.width - 2 * Look.e4
+        kind: "field"
+        text: App.tr("Priority")
+        fieldText: String(panel.profile?.priority ?? 0)
+        onEdited: text => {
+            const value = Number(text.trim());
+            if (text.trim() !== "" && Number.isInteger(value) && value >= -1000 && value <= 1000)
+                panel.set("priority", value);
+            else
+                fieldText = String(panel.profile?.priority ?? 0);
         }
+    }
 
-        QQC2.Label {
-            Layout.preferredWidth: Kirigami.Units.gridUnit * 14
-            visible: !panel.battery && panel.power !== "any"
-            wrapMode: Text.Wrap
-            text: App.tr("This computer has no battery, so this rule never holds. Choose “Any” to let the layout come by itself.")
-        }
-
-        Kirigami.InlineMessage {
-            Layout.fillWidth: true
-            visible: panel.trouble !== ""
-            type: Kirigami.MessageType.Error
-            text: panel.trouble
-        }
-
-        Settings {
-            daemon: App
-            model: (App.schema.auto ?? []).filter(field => field.key === "priority")
-            values: ({
-                    "priority": panel.profile?.priority ?? 0
-                })
-            onEdited: (key, value) => panel.set(key, value)
-        }
+    ListRow {
+        visible: panel.trouble !== ""
+        width: panel.width - 2 * Look.e4
+        text: App.tr("Not saved")
+        note: panel.trouble
+        noteTone: "coral"
     }
 }

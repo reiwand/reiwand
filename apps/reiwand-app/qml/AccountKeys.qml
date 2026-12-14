@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 Column {
@@ -40,13 +39,18 @@ Column {
     spacing: Look.e2
     Component.onCompleted: load()
 
-    Section {
-        text: App.tr("Author keys")
-    }
+    ListRow {
+        id: add
 
-    BrowseTerm {
-        text: App.tr("The public keys with which you sign the packages you upload. Create a pair in the build dialog of the editor; only the public key goes here.")
-        small: true
+        width: parent.width
+        text: App.tr("Author keys")
+        value: keys.items.length === 0 ? App.tr("None yet") : String(keys.items.length)
+        words: [
+            {
+                "text": App.tr("Register a key from a file…")
+            }
+        ]
+        onWorded: files.open()
     }
 
     StatusLine {
@@ -62,7 +66,11 @@ Column {
         model: keys.items
 
         Column {
+            id: item
+
             required property var modelData
+            required property int index
+            readonly property string title: modelData.name || (modelData.created ? App.time(modelData.created) : App.tr("Key %1", index + 1))
 
             width: keys.width
             spacing: Look.e2
@@ -71,44 +79,62 @@ Column {
                 id: row
 
                 width: parent.width
-                text: modelData.fingerprint
+                text: item.title
                 kind: "expand"
                 status: App.tr("Registered")
                 statusTone: "sprout"
             }
 
-            Row {
+            Column {
                 visible: row.open
                 leftPadding: Look.e5
-                spacing: Look.e3
+                spacing: Look.e2
 
-                QQC2.Button {
+                ListRow {
                     id: handOver
 
-                    text: App.tr("Hand over…")
-                    icon.name: "go-next"
-                    onClicked: {
-                        keys.pending = modelData.fingerprint;
+                    width: item.width - Look.e5
+                    text: App.tr("Hand over to a new key")
+                    words: [
+                        {
+                            "text": App.tr("Hand over…")
+                        }
+                    ]
+                    onWorded: {
+                        keys.pending = item.modelData.fingerprint;
                         handing.opener = handOver;
                         handing.open();
                     }
                 }
 
-                QQC2.Button {
-                    text: App.tr("Remove")
-                    icon.name: "trash"
-                    onClicked: keys.call("RemoveAuthorKey", [modelData.fingerprint])
+                ListRow {
+                    width: item.width - Look.e5
+                    text: App.tr("Remove the key")
+                    words: [
+                        {
+                            "text": App.tr("Remove"),
+                            "tone": "coral"
+                        }
+                    ]
+                    onWorded: keys.call("RemoveAuthorKey", [item.modelData.fingerprint])
+                }
+
+                ListRow {
+                    id: more
+
+                    width: item.width - Look.e5
+                    text: App.tr("Details")
+                    kind: "expand"
+                }
+
+                ListRow {
+                    visible: more.open
+                    width: item.width - Look.e5
+                    text: App.tr("Fingerprint")
+                    value: item.modelData.fingerprint
                 }
             }
         }
-    }
-
-    QQC2.Button {
-        id: add
-
-        text: App.tr("Register a key from a file…")
-        icon.name: "list-add"
-        onClicked: files.open()
     }
 
     SmallPanel {
@@ -118,35 +144,26 @@ Column {
         text: App.tr("Sign the hand-over with the old key in Manage keys… of the step “Sign it” when you publish, and paste the signature here.")
         quiet: App.tr("Cancel")
         primary: App.tr("OK")
-        onAccepted: keys.call("RotateAuthorKey", [keys.pending, successor.text.trim(), signature.text.trim()])
+        onAccepted: keys.call("RotateAuthorKey", [keys.pending, successor.fieldText.trim(), signature.fieldText.trim()])
         onClosed: {
-            successor.text = "";
-            signature.text = "";
+            successor.fieldText = "";
+            signature.fieldText = "";
         }
 
-        QQC2.Label {
-            width: handing.width - 2 * Look.e4
-            text: App.tr("New public key:")
-        }
-
-        QQC2.TextField {
+        ListRow {
             id: successor
 
             width: handing.width - 2 * Look.e4
-            Accessible.name: App.tr("New public key:")
+            text: App.tr("New public key")
+            kind: "field"
         }
 
-        QQC2.Label {
-            width: handing.width - 2 * Look.e4
-            text: App.tr("Signature:")
-        }
-
-        Area {
+        ListRow {
             id: signature
 
             width: handing.width - 2 * Look.e4
-            font.family: "monospace"
-            Accessible.name: App.tr("Signature:")
+            text: App.tr("Signature")
+            kind: "field"
         }
     }
 

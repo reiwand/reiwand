@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 Column {
@@ -11,27 +10,33 @@ Column {
     readonly property string kind: modelData.kind
     readonly property var picked: rules.values[key] ?? []
     readonly property var steps: [null].concat(Array.from({
-            "length": 21
-        }, (_, at) => at * 500))
+                "length": 21
+            }, (_, at) => at * 500))
     readonly property var lengths: steps.includes(rules.values[key] ?? null) ? steps : steps.concat([rules.values[key]]).sort((a, b) => (a ?? -1) - (b ?? -1))
     readonly property alias row: row
-    readonly property alias chips: chips
-    readonly property alias time: time
+    readonly property alias days: dayRows
+    readonly property alias times: timeRows
+    readonly property alias adder: adder
+    readonly property int limit: modelData.max ?? 24
+    readonly property bool full: picked.length >= limit
+    readonly property bool every: picked.length === 0
+    readonly property string last: kind === "weekdays" && picked.length === 1 ? picked[0] : ""
+    readonly property string dayWords: every || picked.length === 7 ? App.tr("Every day") : picked.join() === "Mon,Tue,Wed,Thu,Fri" ? App.tr("Weekdays") : picked.map(day => rules.days[day] ?? day).join(", ")
 
     function seconds(ms) {
         return ms === null ? App.tr("Default") : Number(ms / 1000).toLocaleString(Qt.locale(), "f", ms % 100 ? 2 : ms % 1000 ? 1 : 0) + " s";
     }
 
     function toggled(day) {
-        const next = picked.includes(day) ? picked.filter(at => at !== day) : picked.concat([day]);
+        const now = every ? modelData.values : picked;
+        const next = now.includes(day) ? now.filter(at => at !== day) : now.concat([day]);
         rules.set(key, modelData.values.filter(at => next.includes(at)).join(","));
     }
 
     function timed(text) {
-        if (!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(text) || picked.includes(text))
+        if (full || !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(text) || picked.includes(text))
             return;
         rules.set(key, picked.concat([text]).sort().join(","));
-        time.clear();
     }
 
     width: rules.width
@@ -44,55 +49,66 @@ Column {
 
         width: rule.width
         text: App.field(rule.key)
-        kind: rule.kind === "bool" ? "switch" : rule.kind === "enum" || rule.kind === "int" ? "choice" : rule.kind === "times" || rule.kind === "weekdays" ? "text" : "field"
+        kind: rule.kind === "bool" ? "switch" : rule.kind === "enum" || rule.kind === "int" ? "choice" : rule.kind === "weekdays" ? "expand" : rule.kind === "times" ? "text" : "field"
         checked: rule.rules.values[rule.key] === true
         options: rule.kind === "int" ? rule.lengths.map(ms => rule.seconds(ms)) : choices.map(value => App.value(value))
         current: rule.kind === "int" ? Math.max(0, rule.lengths.indexOf(rule.rules.values[rule.key] ?? null)) : Math.max(0, choices.indexOf(rule.rules.shown(rule.key)))
-        value: rule.kind === "weekdays" ? (rule.picked.length === 0 ? App.tr("Every day") : rule.picked.map(day => rule.rules.days[day] ?? day).join(", ")) : rule.kind === "times" ? rule.picked.join(", ") : ""
+        note: rule.kind === "weekdays" ? rule.dayWords : ""
         fieldText: rule.rules.shown(rule.key)
         onToggled: rule.rules.set(rule.key, String(checked))
         onChosen: index => rule.rules.set(rule.key, rule.kind === "int" ? (rule.lengths[index] === null ? "" : String(rule.lengths[index])) : choices[index])
         onEdited: text => rule.rules.set(rule.key, text.trim())
     }
 
-    Flow {
-        id: chips
+    Repeater {
+        id: dayRows
 
-        property bool skipsArrows: true
+        model: rule.kind === "weekdays" ? rule.modelData.values : []
 
-        visible: rule.kind === "weekdays" || rule.kind === "times"
-        x: Look.rowSide + Look.e4
-        width: rule.width - x - Look.rowEnd
-        spacing: Look.e2
-        bottomPadding: Look.e2
-        Keys.onUpPressed: Keyboard.arrow(Window.activeFocusItem, false)
-        Keys.onDownPressed: Keyboard.arrow(Window.activeFocusItem, true)
+        ListRow {
+            required property string modelData
 
-        Repeater {
-            model: rule.kind === "weekdays" ? rule.modelData.values : rule.kind === "times" ? rule.picked : []
-
-            QQC2.Button {
-                required property string modelData
-
-                text: rule.kind === "weekdays" ? rule.rules.days[modelData] ?? modelData : modelData
-                icon.name: rule.kind === "times" ? "x" : ""
-                checkable: rule.kind === "weekdays"
-                checked: rule.picked.includes(modelData)
-                Accessible.name: rule.kind === "times" ? App.tr("Remove") + " " + modelData : text
-                onClicked: rule.kind === "weekdays" ? rule.toggled(modelData) : rule.rules.set(rule.key, rule.picked.filter(at => at !== modelData).join(","))
-            }
+            visible: rule.row.open
+            width: rule.width
+            kind: "switch"
+            text: rule.rules.days[modelData] ?? modelData
+            checked: rule.every || rule.picked.includes(modelData)
+            off: rule.last === modelData
+            note: off ? App.tr("Keep at least one day") : ""
+            onToggled: rule.toggled(modelData)
         }
+    }
 
-        QQC2.TextField {
-            id: time
+    Repeater {
+        id: timeRows
 
-            visible: rule.kind === "times" && rule.picked.length < 24
-            width: Look.thumbnail * 1.5
-            inputMask: "99:99;_"
-            Accessible.name: App.field(rule.key)
-            onActiveFocusChanged: activeFocus && text === ":" && (cursorPosition = 0)
-            onReleased: text === ":" && (cursorPosition = 0)
-            onAccepted: rule.timed(text)
+        model: rule.kind === "times" ? rule.picked : []
+
+        ListRow {
+            required property string modelData
+
+            width: rule.width
+            text: modelData
+            words: [{
+                    "text": App.tr("Remove")
+                }]
+            onWorded: rule.rules.set(rule.key, rule.picked.filter(at => at !== modelData).join(","))
+        }
+    }
+
+    ListRow {
+        id: adder
+
+        visible: rule.kind === "times"
+        width: rule.width
+        kind: "field"
+        text: App.tr("Add a time…")
+        placeholder: "HH:MM"
+        off: rule.full
+        note: rule.full ? App.tr("Up to %1 times", rule.limit) : ""
+        onEdited: text => {
+            rule.timed(text.trim());
+            fieldText = "";
         }
     }
 }

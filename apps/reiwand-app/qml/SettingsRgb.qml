@@ -13,6 +13,29 @@ FocusScope {
     readonly property string covered: String(options["rgb.when_covered"])
     readonly property bool pauses: options["pause.when_covered"] !== false
     readonly property var devices: status.devices ?? []
+    readonly property var targets: {
+        const found = [];
+        for (const d of devices) {
+            const key = d.key ?? d.name;
+            found.push({
+                "key": key,
+                "name": d.name ?? key,
+                "text": d.name ?? key,
+                "note": !d.own_mode ? App.tr("%1 lights", d.leds) : d.taken ? App.tr("%1 lights; its own mode %2 comes back when the lights stop", d.leds, d.own_mode) : App.tr("%1 lights, in its own mode %2", d.leds, d.own_mode),
+                "zone": -1,
+                "index": d.index
+            });
+            (d.zones ?? []).forEach((z, i) => found.push({
+                    "key": key + "#" + i,
+                    "name": z.name,
+                    "text": App.tr("%1, zone %2", d.name ?? key, z.name),
+                    "note": "",
+                    "zone": i,
+                    "index": d.index
+                }));
+        }
+        return found;
+    }
     readonly property alias coveredRow: coveredRow
 
     function load() {
@@ -33,7 +56,7 @@ FocusScope {
         App.act("SetOption", [key, value], "Daemon1", () => lights && lights.load(), error => lights && (lights.problem = Faults.said(error)));
     }
 
-    implicitHeight: rows.height + board.height + Look.e4
+    implicitHeight: rows.height
     Component.onCompleted: load()
 
     Timer {
@@ -103,18 +126,18 @@ FocusScope {
         }
 
         Repeater {
-            model: lights.devices
+            model: lights.targets.length
 
-            delegate: ListRow {
-                required property var modelData
+            delegate: RgbBoard {
+                required property int index
 
                 objectName: "dynamic"
-                text: modelData.key ?? modelData.name
-                note: !modelData.own_mode ? App.tr("%1 lights", modelData.leds) : modelData.taken ? App.tr("%1 lights; its own mode %2 comes back when the lights stop", modelData.leds, modelData.own_mode) : App.tr("%1 lights, in its own mode %2", modelData.leds, modelData.own_mode)
-                kind: "page"
-                value: App.tr("Test")
-                off: lights.status.testing === true
-                onOpened: lights.ask("Test", [modelData.index])
+                status: lights.status
+                target: lights.targets[index]
+                targets: lights.targets
+                onSaved: lights.load()
+                onFailed: error => lights.failed(error)
+                onTried: lights.ask("Test", [target.index])
             }
         }
 
@@ -125,18 +148,5 @@ FocusScope {
             off: lights.status.testing === true
             onOpened: lights.ask("Test", [-1])
         }
-    }
-
-    RgbBoard {
-        id: board
-
-        x: Look.rowSide
-        y: rows.height + Look.e4
-        width: rows.width - Look.rowSide * 2
-        visible: lights.devices.length > 0
-        height: visible ? implicitHeight : 0
-        status: lights.status
-        onSaved: lights.load()
-        onFailed: error => lights.failed(error)
     }
 }

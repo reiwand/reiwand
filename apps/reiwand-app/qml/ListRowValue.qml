@@ -116,7 +116,7 @@ RowLayout {
             radius: height / 2
             color: valueBox.lit ? (valueBox.row.checked ? Look.frost : Look.night) : valueBox.row.checked ? Look.night : Look.mist
 
-            Behavior on x {
+            Behavior on x  {
                 enabled: valueBox.visible
                 NumberAnimation {
                     duration: Look.pace
@@ -155,7 +155,10 @@ RowLayout {
             border.width: 1
             border.color: valueBox.lit ? Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.35) : Look.nightLine
         }
-        Keys.onEscapePressed: valueBox.back(field)
+        Keys.onEscapePressed: {
+            text = valueBox.row.fieldText;
+            valueBox.back(field);
+        }
         Keys.onReturnPressed: valueBox.back(field)
         Keys.onEnterPressed: valueBox.back(field)
         Keys.onUpPressed: Keyboard.arrow(valueBox.row, false)

@@ -58,7 +58,7 @@ FocusScope {
         return lines.join("\n");
     }
 
-    implicitHeight: rows.implicitHeight + Look.e3 + tail.implicitHeight
+    implicitHeight: rows.implicitHeight
     Keys.onEscapePressed: closed()
 
     ListRows {
@@ -80,8 +80,9 @@ FocusScope {
                 value: App.tr("Version %1", modelData.version)
                 status: modelData.error ? App.tr("Does not work") : ""
                 statusTone: "amber"
-                note: modelData.sources.length > 0 ? App.tr("Used by %1", modelData.sources.join(", ")) : App.tr("No source uses it")
-                explain: [App.tr("It contacts %1.", modelData.hosts.join(", ")), modelData.secret ? App.tr("It asks for a key: %1.", modelData.secret.label) : App.tr("It asks for no key."), modelData.error || ""].filter(l => l).join("\n")
+                note: modelData.error ? modelData.error : modelData.sources.length > 0 ? App.tr("Used by %1", modelData.sources.join(", ")) : App.tr("No source uses it")
+                noteTone: modelData.error ? "amber" : ""
+                explain: [App.tr("It contacts %1.", modelData.hosts.join(", ")), modelData.secret ? App.tr("It asks for a key: %1.", modelData.secret.label) : App.tr("It asks for no key.")].join("\n")
                 words: [{
                         "text": App.tr("Remove…"),
                         "icon": "trash"
@@ -108,21 +109,6 @@ FocusScope {
             kind: "expand"
             text: App.tr("Install a plugin from a folder")
             onOpened: folder.open()
-        }
-    }
-
-    Column {
-        id: tail
-
-        anchors.top: rows.bottom
-        anchors.topMargin: Look.e3
-        width: rows.width
-        spacing: Look.e2
-
-        Note {
-            width: Math.min(Look.rowsWidth, plugged.width)
-            wraps: true
-            text: App.tr("A provider plugin adds a new kind of source. It is readable code that runs closed off: it reaches only the places it names, which you see before installing, and never your files.")
         }
     }
 

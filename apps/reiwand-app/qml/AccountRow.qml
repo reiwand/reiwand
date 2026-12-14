@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 Column {
@@ -11,8 +10,7 @@ Column {
     property string link
     readonly property string host: String(account.server).replace(/^[a-z]+:\/\//i, "").replace(/\/+$/, "")
     readonly property alias row: row
-    readonly property alias signOut: signOut
-    readonly property alias signIn: signIn
+    readonly property alias session: session
     readonly property alias remove: remove
     readonly property alias remover: remover
     readonly property alias repoList: repoList
@@ -44,28 +42,32 @@ Column {
     Column {
         visible: row.open
         leftPadding: Look.e5
-        spacing: Look.e3
+        spacing: Look.e2
 
-        BrowseTerm {
-            text: App.tr("Server · %1", details.account.server)
+        ListRow {
+            width: details.width - Look.e5
+            text: App.tr("Server")
+            value: details.host
         }
 
-        BrowseTerm {
-            text: App.tr("User · %1", details.account.user)
+        ListRow {
+            width: details.width - Look.e5
+            text: App.tr("User")
+            value: details.account.user
         }
 
-        BrowseTerm {
-            text: details.account.repos.length > 0 ? App.tr("Used for · %1", details.repos) : App.tr("Used for · no repository yet")
+        ListRow {
+            width: details.width - Look.e5
+            text: App.tr("Used for")
+            value: details.account.repos.length > 0 ? details.repos : App.tr("No repository yet")
         }
 
-        Text {
+        ListRow {
             visible: details.code !== ""
-            text: App.tr("Open %1 and enter the code %2", details.account.server, details.code)
-            wrapMode: Text.Wrap
-            width: Math.min(parent.width, Look.emptyWidth)
-            font.family: Look.textFont
-            font.pixelSize: Look.tBody
-            color: Look.frost
+            width: details.width - Look.e5
+            text: App.tr("Code")
+            value: details.code
+            note: App.tr("Open %1 and enter this code", details.host)
         }
 
         Repeater {
@@ -85,35 +87,40 @@ Column {
             }
         }
 
-        Row {
-            spacing: Look.e3
+        ListRow {
+            id: session
 
-            QQC2.Button {
-                id: signIn
-
-                visible: details.account.pending
-                highlighted: true
-                text: details.code !== "" ? App.tr("Open in the browser") : App.tr("Sign in again")
-                icon.name: "sign-in"
-                onClicked: details.code !== "" ? Qt.openUrlExternally(details.link) : details.again()
+            width: details.width - Look.e5
+            text: App.tr("Session")
+            value: details.account.pending ? App.tr("Signed out") : App.tr("Signed in")
+            words: [
+                {
+                    "text": details.code !== "" ? App.tr("Open in the browser") : App.tr("Sign in again")
+                },
+                {
+                    "text": App.tr("Sign out")
+                }
+            ]
+            onWorded: index => {
+                if (index === 0)
+                    details.code !== "" ? Qt.openUrlExternally(details.link) : details.again();
+                else if (!details.account.pending)
+                    App.act("SignOut", [details.account.id], "Accounts1");
             }
+        }
 
-            QQC2.Button {
-                id: signOut
+        ListRow {
+            id: remove
 
-                visible: !details.account.pending
-                text: App.tr("Sign out")
-                icon.name: "sign-out"
-                onClicked: App.act("SignOut", [details.account.id], "Accounts1")
-            }
-
-            QQC2.Button {
-                id: remove
-
-                text: App.tr("Remove the account…")
-                icon.name: "trash"
-                onClicked: remover.open()
-            }
+            width: details.width - Look.e5
+            text: App.tr("Remove the account")
+            words: [
+                {
+                    "text": App.tr("Remove…"),
+                    "tone": "coral"
+                }
+            ]
+            onWorded: remover.open()
         }
     }
 

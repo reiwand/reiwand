@@ -20,7 +20,7 @@ QtObject {
             ["lights", App.tr("While a window covers the wallpaper and it pauses")],
             ["lights", App.tr("Test every device")],
             ["advanced", App.tr("Graphics card")],
-            ["advanced", App.tr("Restart the daemon now")],
+            ["advanced", App.tr("Restart the wallpaper service now")],
             ["advanced", App.tr("HDR, extra bright colors")],
             ["advanced", App.tr("Depth quality")],
             ["advanced", App.tr("If something does not show")],

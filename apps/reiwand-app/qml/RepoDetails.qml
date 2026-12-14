@@ -14,7 +14,7 @@ Column {
     readonly property alias remove: remove
     readonly property alias remover: remover
 
-    spacing: Look.e3
+    spacing: Look.e2
 
     ListRow {
         id: row
@@ -31,71 +31,82 @@ Column {
     Column {
         visible: row.open
         leftPadding: Look.e5
-        spacing: Look.e3
+        spacing: Look.e2
 
-        StatusLine {
-            visible: details.broken
-            text: details.repo.broken ? App.tr("The stored copy cannot be read: check for news to fetch it again.") : Faults.told(details.repo.last_error_name, details.repo.last_error)
-            tone: "coral"
-            icon: "warning"
+        ListRow {
+            id: check
+
+            width: details.width - Look.e5
+            text: App.tr("Last check")
+            value: details.repo.checked ? App.time(details.repo.checked) : App.tr("never")
+            note: details.broken ? (details.repo.broken ? App.tr("The stored copy cannot be read: look for news to fetch it again.") : Faults.told(details.repo.last_error_name, details.repo.last_error)) : App.cut ? App.tr("Turned off while the network is cut") : ""
+            noteTone: details.broken ? "coral" : ""
+            off: App.cut
+            words: [
+                {
+                    "text": App.tr("Look for news")
+                }
+            ]
+            onWorded: !App.cut && App.act("Refresh", [details.repo.repo_id], "Repos1")
         }
 
         Repeater {
             model: details.repo.warnings
 
-            StatusLine {
+            ListRow {
                 required property var modelData
 
+                width: details.width - Look.e5
                 text: Labels.value(modelData)
-                tone: ["signature_changed", "certificate_changed"].includes(modelData) ? "coral" : "amber"
-                icon: "warning"
+                status: App.tr("Needs a look")
+                statusTone: ["signature_changed", "certificate_changed"].includes(modelData) ? "coral" : "amber"
             }
         }
 
-        BrowseTerm {
-            text: App.tr("Last check · %1", details.repo.checked ? App.time(details.repo.checked) : App.tr("never"))
-        }
-
-        BrowseTerm {
+        ListRow {
             visible: details.account !== ""
-            text: App.tr("Account · %1", details.account)
+            width: details.width - Look.e5
+            text: App.tr("Account")
+            value: details.account
         }
 
-        BrowseTerm {
-            visible: details.repo.hosts.length > 0
-            text: App.tr("Contact · %1", details.repo.hosts.join(", "))
+        ListRow {
+            id: remove
+
+            width: details.width - Look.e5
+            text: App.tr("Remove the repository")
+            off: !!details.repo.bundled
+            note: details.repo.bundled ? App.tr("The examples stay; you can hide what you do not want from your library.") : ""
+            words: [
+                {
+                    "text": App.tr("Remove…"),
+                    "tone": "coral"
+                }
+            ]
+            onWorded: !remove.off && remover.open()
         }
 
-        BrowseTerm {
-            visible: details.repo.fingerprints.length > 0
-            small: true
-            text: App.tr("Fingerprint · %1", details.repo.fingerprints.join(", "))
+        ListRow {
+            id: more
+
+            width: details.width - Look.e5
+            text: App.tr("Details")
+            kind: "expand"
+            visible: details.repo.hosts.length > 0 || details.repo.fingerprints.length > 0
         }
 
-        Row {
-            spacing: Look.e3
+        ListRow {
+            visible: more.open && details.repo.hosts.length > 0
+            width: details.width - Look.e5
+            text: App.tr("Contact")
+            value: details.repo.hosts.join(", ")
+        }
 
-            QQC2.Button {
-                text: App.tr("Check for news")
-                icon.name: "arrows-clockwise"
-                enabled: !App.cut
-                onClicked: App.act("Refresh", [details.repo.repo_id], "Repos1")
-            }
-
-            QQC2.Button {
-                id: remove
-
-                visible: !details.repo.bundled
-                text: App.tr("Remove the repository…")
-                icon.name: "trash"
-                onClicked: remover.open()
-            }
-
-            BrowseTerm {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: !!details.repo.bundled
-                text: App.tr("The examples stay; you can hide what you do not want from your library.")
-            }
+        ListRow {
+            visible: more.open && details.repo.fingerprints.length > 0
+            width: details.width - Look.e5
+            text: App.tr("Fingerprint")
+            value: details.repo.fingerprints.join(", ")
         }
     }
 

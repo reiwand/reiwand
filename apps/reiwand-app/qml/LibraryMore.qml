@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 ColumnLayout {
@@ -10,7 +9,7 @@ ColumnLayout {
     readonly property var host: page.host
     readonly property var pkg: host.pkg
 
-    spacing: Look.e3
+    spacing: Look.e2
 
     ScenePermissions {
         Layout.fillWidth: true
@@ -26,55 +25,13 @@ ColumnLayout {
         id: sound
 
         Layout.fillWidth: true
-        daemon: App
         item: more.host.item.kind === "video" || (!!more.pkg && ["video", "scene", "web"].includes(more.pkg.kind)) ? more.host.uid : ""
+        daemon: App
     }
 
     SceneQualityRow {
         Layout.fillWidth: true
         uid: more.host.uid
-    }
-
-    ItemCopyButton {
-        drawer: more.host
-    }
-
-    QQC2.TextField {
-        Layout.fillWidth: true
-        text: Names.of(more.host.item)
-        onAccepted: App.act("SetTitle", [more.host.uid, text], "Library1")
-    }
-
-    Stars {
-        rating: more.host.item.rating ?? 0
-        onRated: stars => App.act("SetRating", [[more.host.uid], stars], "Library1")
-    }
-
-    ItemExtras {
-        Layout.fillWidth: true
-        host: more.host
-    }
-
-    Section {
-        text: App.tr("Details")
-    }
-
-    ItemKin {
-        Layout.fillWidth: true
-        host: more.host
-    }
-
-    PackageAbout {
-        Layout.fillWidth: true
-        visible: !!more.host.details.about
-        info: more.host.details.about ?? {}
-        uid: more.host.uid
-        pkg: more.pkg
-    }
-
-    ItemFacts {
-        Layout.fillWidth: true
-        host: more.host
     }
 
     ListRow {
@@ -84,7 +41,6 @@ ColumnLayout {
         text: App.tr("Keep moving")
         note: App.tr("Even when the desktop asks for reduced motion")
         checked: !!more.pkg && (more.pkg.confirmed ?? []).includes("motion")
-        value: checked ? App.tr("On") : App.tr("Off")
         onToggled: {
             App.act(checked ? "Confirm" : "Unconfirm", [[more.host.uid], "motion"], "Library1");
             checked = Qt.binding(() => !!more.pkg && (more.pkg.confirmed ?? []).includes("motion"));
@@ -97,14 +53,21 @@ ColumnLayout {
         pkg: more.pkg
     }
 
-    QQC2.Button {
+    ListRow {
         id: trying
 
+        Layout.fillWidth: true
         visible: !!more.pkg && more.pkg.kind === "web"
-        enabled: !!more.pkg && !more.pkg.unshown
-        text: App.tr("Try the page and its lights…")
-        icon.name: "lightbulb"
-        onClicked: {
+        off: !more.pkg || more.pkg.unshown === true
+        kind: "text"
+        text: App.tr("Page and its lights")
+        words: [
+            {
+                "text": App.tr("Try…"),
+                "icon": "lightbulb"
+            }
+        ]
+        onWorded: {
             lights.opener = trying;
             lights.start(more.host.uid);
         }
@@ -114,30 +77,111 @@ ColumnLayout {
         id: lights
     }
 
-    RowLayout {
-        spacing: Look.e3
+    Section {
+        text: App.tr("This wallpaper")
+    }
 
-        QQC2.Button {
-            text: App.tr("Edit…")
-            icon.name: "pencil-simple"
-            visible: more.host.item.kind === "image" && !more.host.item.missing
-            onClicked: App.edit(more.host.item)
+    ListRow {
+        Layout.fillWidth: true
+        kind: "field"
+        text: App.tr("Name")
+        note: facts.problem
+        noteTone: "coral"
+        fieldText: Names.of(more.host.item)
+        onEdited: text => App.act("SetTitle", [more.host.uid, text], "Library1")
+    }
+
+    ListRow {
+        Layout.fillWidth: true
+        kind: "choice"
+        text: App.tr("Rating")
+        options: [App.tr("No stars")].concat([1, 2, 3, 4, 5].map(n => App.tr("Stars: %1", n)))
+        current: Math.max(0, Math.min(5, more.host.item.rating ?? 0))
+        onChosen: index => App.act("SetRating", [[more.host.uid], index], "Library1")
+    }
+
+    ItemExtras {
+        Layout.fillWidth: true
+        host: more.host
+    }
+
+    ItemKin {
+        Layout.fillWidth: true
+        visible: !!more.pkg
+        host: more.host
+    }
+
+    ListRow {
+        id: details
+
+        Layout.fillWidth: true
+        kind: "expand"
+        text: App.tr("Details")
+    }
+
+    PackageAbout {
+        Layout.fillWidth: true
+        visible: details.open && !!more.host.details.about
+        info: more.host.details.about ?? {}
+        uid: more.host.uid
+        pkg: more.pkg
+    }
+
+    ItemFacts {
+        id: facts
+
+        Layout.fillWidth: true
+        visible: details.open
+        host: more.host
+    }
+
+    ListRow {
+        id: actions
+
+        Layout.fillWidth: true
+        kind: "text"
+        text: App.tr("This item")
+        readonly property bool image: more.host.item.kind === "image" && !more.host.item.missing
+        readonly property bool wpak: !!more.pkg && String(more.host.item.path ?? "").endsWith(".wpak") && !more.host.item.missing
+        readonly property var list: [wpak ? {
+                "id": "copy",
+                "text": App.tr("Edit a copy…"),
+                "icon": "edit-copy"
+            } : null, image ? {
+                "id": "edit",
+                "text": App.tr("Edit…"),
+                "icon": "pencil-simple"
+            } : null,
+            {
+                "id": "remove",
+                "text": App.tr("Remove from the library…"),
+                "icon": "trash",
+                "tone": "coral"
+            }
+        ].filter(w => w !== null)
+        words: list
+        onWorded: index => {
+            const what = list[index].id;
+            if (what === "copy") {
+                const path = String(more.host.item.path);
+                more.host.close();
+                copying.start(path);
+            } else if (what === "edit") {
+                App.edit(more.host.item);
+            } else {
+                confirm.open();
+            }
         }
+    }
 
-        QQC2.Button {
-            id: remove
-
-            flat: true
-            text: App.tr("Remove from the library…")
-            icon.name: "trash"
-            onClicked: confirm.open()
-        }
+    ItemCopy {
+        id: copying
     }
 
     SmallPanel {
         id: confirm
 
-        opener: remove
+        opener: actions
         title: App.tr("Remove “%1” from the library?", Names.of(more.host.item))
         text: App.tr("The file stays where it is.")
         primary: App.tr("Remove")

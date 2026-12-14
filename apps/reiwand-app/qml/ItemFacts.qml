@@ -1,65 +1,117 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls as QQC2
-import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
-Kirigami.FormLayout {
+ColumnLayout {
+    id: facts
+
     required property var host
+    readonly property var pkg: host.pkg
+    readonly property var about: host.details.about ?? {}
+    readonly property var kin: pkg?.facets ?? []
+    readonly property var made: kin.filter(p => ["desktop", "android"].includes(p))
+    readonly property var platforms: about.platforms ?? []
+    readonly property var refused: host.item.error ? about.refused ?? [] : []
+    readonly property string problem: host.item.missing ? App.tr("The file is missing") : platforms.length > 0 && !platforms.includes("desktop") && !!host.item.error ? App.tr("This package is made for %1 only", platforms.map(Labels.value).join(", ")) : refused.length > 0 ? App.tr("This package needs a newer version of Reiwand: it %1", refused.map(Labels.feature).join(", ")) : host.item.error ?? ""
+    readonly property var installed: host.details.installed ?? null
+    readonly property var credit: host.credit ?? null
+    readonly property var rows: [
+        {
+            "label": App.tr("Kind"),
+            "text": [Labels.value(host.item.package?.kind === "scene" ? "scene" : host.item.kind), host.item.width ? host.item.width + "×" + host.item.height : ""].filter(t => t).join(" · ")
+        },
+        {
+            "label": App.tr("Works fully on"),
+            "text": !pkg ? "" : made.length ? made.map(Labels.value).join(", ") : App.tr("It does not work fully on any device yet")
+        },
+        {
+            "label": App.tr("Compute shaders"),
+            "text": kin.includes("compute") && App.state.compute === false ? App.tr("It needs compute shaders, which the graphics of this computer lack or run in software, so it may draw slowly or leave parts out.") : "",
+            "tone": "amber"
+        },
+        {
+            "label": App.tr("Version"),
+            "text": host.item.package ? [host.item.package.version, host.item.package.license].join(" · ") : ""
+        },
+        {
+            "label": App.tr("Installed from"),
+            "text": installed ? [host.repo || installed.repo_id.slice(0, 8), installed.signer ? App.tr("signed by %1", installed.signer) : ""].filter(t => t).join(" · ") : !!host.item.package && !host.item.source ? App.tr("Local · Unverified signature") : ""
+        },
+        {
+            "label": App.tr("Revoked"),
+            "text": host.details.revoked ? Labels.value(host.details.revoked) : "",
+            "tone": "coral"
+        },
+        {
+            "label": App.tr("Credit"),
+            "text": credit ? [credit.title, credit.attribution, credit.license, credit.link].filter(t => t).join(" · ") : ""
+        },
+        {
+            "label": App.tr("Rating"),
+            "text": !about.content ? "" : [Labels.value(about.content), words(about.descriptors)].filter(t => t).join(" · ")
+        },
+        {
+            "label": App.tr("Origin"),
+            "text": !about.origin ? "" : [Labels.value(about.origin)].concat(works, about.provider ?? [], about.source_url ?? []).join(" · ")
+        },
+        {
+            "label": App.tr("Authors"),
+            "text": (about.authors ?? []).join(", ")
+        },
+        {
+            "label": App.tr("Credits"),
+            "text": (about.credits ?? []).map(c => c.paths.join(", ") + ": " + c.attribution + " (" + c.license + ")" + (c.source ? " · " + c.source : "")).join(" · ")
+        },
+        {
+            "label": App.tr("Uses"),
+            "text": words(about.inputs)
+        },
+        {
+            "label": App.tr("Needs"),
+            "text": (about.features ?? []).map(f => Labels.feature(f.name)).join(", ")
+        },
+        {
+            "label": App.tr("Made for"),
+            "text": words(about.platforms)
+        },
+        {
+            "label": App.tr("Needs packages"),
+            "text": (about.packages ?? []).join(", ")
+        },
+        {
+            "label": App.tr("Languages"),
+            "text": (about.languages ?? []).length > 1 ? about.languages.join(", ") : ""
+        },
+        {
+            "label": App.tr("What's new"),
+            "text": plain(about.changes)
+        }
+    ]
+    readonly property var works: (about.derived_from ?? []).map(w => w.title ? App.tr("%1 by %2", w.title, w.author) : w.author)
 
-    QQC2.Label {
-        Kirigami.FormData.label: App.tr("Kind:")
-        text: [Labels.value(host.item.package?.kind === "scene" ? "scene" : host.item.kind), host.item.width ? host.item.width + "×" + host.item.height : ""].filter(t => t).join(" · ")
-        textFormat: Text.PlainText
+    function words(list) {
+        return (list ?? []).map(Labels.value).join(", ");
     }
 
-    QQC2.Label {
-        readonly property var made: host.details.about?.platforms ?? []
-        readonly property bool elsewhere: made.length > 0 && !made.includes("desktop") && !!host.item.error
-        readonly property var refused: host.item.error ? host.details.about?.refused ?? [] : []
-        Kirigami.FormData.label: App.tr("Problem:")
-        visible: text !== ""
-        text: host.item.missing ? App.tr("The file is missing") : elsewhere ? App.tr("This package is made for %1 only", made.map(Labels.value).join(", ")) : refused.length > 0 ? App.tr("This package needs a newer version of Reiwand: it %1", refused.map(Labels.feature).join(", ")) : host.item.error ?? ""
-        textFormat: Text.PlainText
-        color: Look.coral
+    function plain(text) {
+        return String(text ?? "").replace(/<[^>]*>/g, "");
     }
 
-    QQC2.Label {
-        Kirigami.FormData.label: App.tr("Package:")
-        visible: !!host.item.package
-        text: host.item.package ? [host.item.package.version, host.item.package.license].join(" · ") : ""
-        textFormat: Text.PlainText
-    }
+    spacing: Look.e2
 
-    QQC2.Label {
-        Kirigami.FormData.label: App.tr("Installed from:")
-        visible: !!host.details.installed
-        Layout.maximumWidth: Kirigami.Units.gridUnit * 14
-        text: host.details.installed ? [host.repo || host.details.installed.repo_id.slice(0, 8), host.details.installed.signer ? App.tr("signed by %1", host.details.installed.signer) : ""].filter(t => t).join("\n") : ""
-        textFormat: Text.PlainText
-        wrapMode: Text.WrapAnywhere
-    }
+    Repeater {
+        model: facts.rows.filter(r => r.text !== "")
 
-    QQC2.Label {
-        Kirigami.FormData.label: App.tr("Source:")
-        visible: !!host.item.package && !host.details.installed && !host.item.source
-        text: App.tr("Local · Unverified signature")
-        textFormat: Text.PlainText
-    }
+        delegate: ListRow {
+            required property var modelData
+            readonly property bool long: modelData.text.length > 28
 
-    QQC2.Label {
-        Kirigami.FormData.label: App.tr("Revoked:")
-        visible: !!host.details.revoked
-        text: Labels.value(host.details.revoked)
-        textFormat: Text.PlainText
-        color: Look.coral
-    }
-
-    QQC2.Label {
-        Kirigami.FormData.label: App.tr("Credit:")
-        visible: !!host.credit
-        text: host.credit ? [host.credit.title, host.credit.attribution, host.credit.license, host.credit.link].filter(t => t).join("\n") : ""
-        textFormat: Text.PlainText
-        wrapMode: Text.Wrap
+            Layout.fillWidth: true
+            kind: "text"
+            text: modelData.label
+            value: long ? "" : modelData.text
+            note: long ? modelData.text : ""
+            noteTone: modelData.tone ?? ""
+        }
     }
 }

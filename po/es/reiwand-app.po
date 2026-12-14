@@ -23366,3 +23366,204 @@ msgstr "Este fondo tiene su propio ajuste: %1"
 #: apps/reiwand-app/qml/OutputControls.qml
 msgid "List in rotation"
 msgstr "Lista en rotación"
+
+msgid "%1 sets · %2 MB"
+msgstr "%1 juegos · %2 MB"
+
+msgid "%1 · license %2"
+msgstr "%1 · licencia %2"
+
+msgid "Add a time…"
+msgstr "Añadir una hora…"
+
+msgid "Building"
+msgstr "Construyendo"
+
+msgid "Check"
+msgstr "Comprobar"
+
+msgid "Checked with"
+msgstr "Comprobado con"
+
+msgid "Clicks and taps on this screen"
+msgstr "Clics y toques en esta pantalla"
+
+msgid "Comes with the smart fill"
+msgstr "Viene con el relleno inteligente"
+
+msgid "Compute shaders"
+msgstr "Shaders de cómputo"
+
+msgid "Computing the layers of a picture takes a few minutes"
+msgstr "Calcular las capas de una imagen lleva unos minutos"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Downloaded from"
+msgstr "Descargado de"
+
+msgid "Downloading"
+msgstr "Descargando"
+
+msgid "Downloads are turned off in the settings"
+msgstr "Las descargas están desactivadas en los ajustes"
+
+msgid "Fingerprint"
+msgstr "Huella"
+
+msgid "Flashes or shows fast patterns"
+msgstr "Destella o muestra patrones rápidos"
+
+msgid "Installed from"
+msgstr "Instalado desde"
+
+msgid "It stays dark"
+msgstr "Se queda oscuro"
+
+msgid "Keep at least one day"
+msgstr "Deja al menos un día"
+
+msgid "Key %1"
+msgstr "Clave %1"
+
+msgid "Keyring"
+msgstr "Llavero"
+
+msgid "Languages"
+msgstr "Idiomas"
+
+msgid "Last check"
+msgstr "Última comprobación"
+
+msgid "Leave dark"
+msgstr "Dejar oscuro"
+
+msgid "Look for news"
+msgstr "Buscar novedades"
+
+msgid "Needs"
+msgstr "Necesita"
+
+msgid "Needs packages"
+msgstr "Necesita paquetes"
+
+msgid "New public key"
+msgstr "Clave pública nueva"
+
+msgid "No battery"
+msgstr "Sin batería"
+
+msgid "No repository yet"
+msgstr "Aún sin repositorio"
+
+msgid "No stars"
+msgstr "Sin estrellas"
+
+msgid "None yet"
+msgstr "Ninguna aún"
+
+msgid "Not installed"
+msgstr "No instalado"
+
+msgid "Not protected"
+msgstr "Sin protección"
+
+msgid "Nothing waiting"
+msgstr "Nada pendiente"
+
+msgid "Open %1 and enter this code"
+msgstr "Abre %1 e introduce este código"
+
+msgid "Page and its lights"
+msgstr "Página y sus luces"
+
+msgid "Part"
+msgstr "Parte"
+
+msgid "Pictures use the simple fill"
+msgstr "Las imágenes usan el relleno simple"
+
+msgid "Place on the picture"
+msgstr "Colocar en la imagen"
+
+msgid "Plain http: the key and the pictures travel unprotected."
+msgstr "http sin cifrar: la clave y las imágenes viajan sin protección."
+
+msgid "Private file"
+msgstr "Archivo privado"
+
+msgid "Rebuild"
+msgstr "Reconstruir"
+
+msgid "Remove the account"
+msgstr "Quitar la cuenta"
+
+msgid "Remove the repository"
+msgstr "Quitar el repositorio"
+
+msgid "Repository"
+msgstr "Repositorio"
+
+msgid "Restart the wallpaper service now"
+msgstr "Reiniciar ahora el servicio del fondo"
+
+msgid "Revoked"
+msgstr "Revocado"
+
+msgid "Runs with"
+msgstr "Funciona con"
+
+msgid "Saved layers"
+msgstr "Capas guardadas"
+
+msgid "Session"
+msgstr "Sesión"
+
+msgid "Signature"
+msgstr "Firma"
+
+msgid "Signed out"
+msgstr "Sesión cerrada"
+
+msgid "Sound is off for this wallpaper"
+msgstr "El sonido de este fondo está apagado"
+
+msgid "The global mute still wins"
+msgstr "El silencio global manda"
+
+msgid "The stored copy cannot be read: look for news to fetch it again."
+msgstr "No se puede leer la copia guardada: busca novedades para descargarla de nuevo."
+
+msgid "This item"
+msgstr "Este elemento"
+
+msgid "This wallpaper"
+msgstr "Este fondo"
+
+msgid "Try…"
+msgstr "Probar…"
+
+msgid "Turned off while the network is cut"
+msgstr "Desactivado mientras la red está cortada"
+
+msgid "Up to %1 times"
+msgstr "Hasta %1 horarios"
+
+msgid "Used for"
+msgstr "Se usa para"
+
+msgid "Weekdays"
+msgstr "Entre semana"
+
+msgid "Where it is kept"
+msgstr "Dónde se guarda"
+
+msgid "Working"
+msgstr "Trabajando"
+
+msgid "Works fully on"
+msgstr "Funciona del todo en"
+
+msgid "on PCI bus %1"
+msgstr "en el bus PCI %1"

@@ -1,7 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls as QQC2
-import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
 ColumnLayout {
@@ -57,18 +55,20 @@ ColumnLayout {
         onTriggered: scene.load()
     }
 
-    Kirigami.InlineMessage {
-        Layout.fillWidth: true
-        visible: scene.problem !== ""
-        type: Kirigami.MessageType.Error
-        text: scene.problem
-    }
-
-    QQC2.Switch {
+    ListRow {
         id: screenClicks
 
+        readonly property bool unreached: (scene.inputs.unreached ?? []).includes(scene.output)
+
+        Layout.fillWidth: true
         visible: scene.uses.clicks === true
-        text: scene.daemon.tr("Let clicks and taps on this screen reach its wallpaper")
+        kind: "switch"
+        off: unreached
+        text: scene.daemon.tr("Clicks and taps on this screen")
+        note: scene.problem !== "" ? scene.problem : unreached ? scene.daemon.tr("Clicks and taps cannot reach the wallpaper of this screen here, so this wallpaper does not react to them.") : ""
+        noteTone: scene.problem !== "" ? "coral" : ""
+        status: scene.problem
+        statusTone: "coral"
         checked: (scene.inputs.clicks ?? []).includes(scene.output)
         onToggled: scene.daemon.act("SetClicks", [scene.output, checked], "Inputs1", () => scene && scene.load(), error => {
             if (!scene)
@@ -84,13 +84,6 @@ ColumnLayout {
                 screenClicks.checked = Qt.binding(() => (scene.inputs.clicks ?? []).includes(scene.output));
             }
         }
-    }
-
-    Kirigami.InlineMessage {
-        Layout.fillWidth: true
-        visible: scene.uses.clicks === true && (scene.inputs.unreached ?? []).includes(scene.output)
-        type: Kirigami.MessageType.Warning
-        text: scene.daemon.tr("Clicks and taps cannot reach the wallpaper of this screen here, so this wallpaper does not react to them.")
     }
 
     ScenePresets {

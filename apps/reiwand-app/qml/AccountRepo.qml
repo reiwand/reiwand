@@ -12,8 +12,10 @@ Column {
 
     spacing: Look.e3
 
-    BrowseTerm {
-        text: App.tr("Repository · %1", place.address.replace(/^[a-z]+:\/\//i, "").replace(/\/+$/, ""))
+    ListRow {
+        width: parent.width
+        text: App.tr("Repository")
+        value: place.address.replace(/^[a-z]+:\/\//i, "").replace(/\/+$/, "")
     }
 
     SignInAgain {

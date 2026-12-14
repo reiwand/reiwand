@@ -19,38 +19,33 @@ QtObject {
         return null;
     }
 
-    function type(field, time) {
-        field.forceActiveFocus(Qt.TabFocusReason);
-        field.text = time;
-        App.backend.press(Qt.Key_Return, 0);
-        field.clear();
-    }
-
     function ruling() {
         const rules = page.editor.more.rules;
         const kept = rules.playlist;
         rules.playlist = Object.assign({}, kept, {
-            "rules": Object.assign({}, kept.rules ?? {}, {
-                "at": ["08:00"],
-                "days": ["Mon"],
-                "transition_ms": 1500
-            })
-        });
+                "rules": Object.assign({}, kept.rules ?? {}, {
+                        "at": ["08:00"],
+                        "days": ["Mon"],
+                        "transition_ms": 1500
+                    })
+            });
         const heard = [];
         const hear = (key, value) => heard.push(key + "=" + value);
         rules.ruled.connect(hear);
         const raw = Array.from({
-            "length": rules.rows.count
-        }, (_, at) => rules.rows.itemAt(at).row.text).filter(text => text.includes("(") || text.includes("HH:MM"));
+                "length": rules.rows.count
+            }, (_, at) => rules.rows.itemAt(at).row.text).filter(text => text.includes("(") || text.includes("HH:MM"));
         const days = rule(rules, "days");
-        const wed = CheckKit.find(days.chips, item => item.text === rules.days.Wed);
-        const shown = [days.chips.visible, days.row.value, wed.checkable];
-        wed.clicked();
+        const wed = days.days.itemAt(2);
+        const shown = [days.row.kind, days.row.note, wed.kind, wed.visible, days.days.itemAt(0).checked];
+        days.row.open = true;
+        const opened = [wed.visible, days.days.count];
+        wed.toggled();
         const at = rule(rules, "at");
-        const times = [at.chips.visible, at.row.value, at.time.visible];
-        type(at.time, "25:00");
-        type(at.time, "07:30");
-        CheckKit.find(at.chips, item => item.text === "08:00").clicked();
+        const times = [at.times.count, at.times.itemAt(0).text, at.times.itemAt(0).words[0].text, at.adder.kind, at.adder.visible, at.adder.off];
+        at.adder.edited("25:00");
+        at.adder.edited("07:30");
+        at.times.itemAt(0).worded(0);
         const length = rule(rules, "transition_ms");
         const lengths = [length.row.kind, length.row.options[0], length.row.options[length.row.current]];
         length.row.step(1);
@@ -59,8 +54,8 @@ QtObject {
         rules.ruled.disconnect(hear);
         rules.playlist = kept;
         must(raw.length === 0, "the rules of a list still ask for raw formats: " + raw.join(" | "));
-        must(shown.join() === ["true", rules.days.Mon, "true"].join(), "the days of a list are not chips that say which are on: " + shown.join());
-        must(times.join() === "true,08:00,true", "the times of a list are not chips with a place to add one: " + times.join());
+        must(shown.join() === ["expand", rules.days.Mon, "switch", "false", "true"].join() && opened.join() === "true,7", "the days of a list are not one row that opens seven switches: " + shown.join() + " " + opened.join());
+        must(times.join() === "1,08:00," + App.tr("Remove") + ",field,true,false", "the times of a list are not rows with Remove and an Add a time row: " + times.join());
         must(lengths[0] === "choice" && lengths[1] === App.tr("Default") && lengths[2] === Number(1.5).toLocaleString(Qt.locale(), "f", 1) + " s", "the transition is not a choice of seconds with a default: " + lengths.join());
         must(heard.join(" ") === "days=Mon,Wed at=07:30,08:00 at= transition_ms=2000 transition_ms=", "the rules do not keep the values they kept before: " + heard.join(" "));
     }
@@ -71,9 +66,9 @@ QtObject {
         const level = page.level;
         page.level = "hand";
         const make = uids => uids.map(uid => ({
-                    "uid": uid,
-                    "title": uid.toUpperCase()
-                }));
+                            "uid": uid,
+                            "title": uid.toUpperCase()
+                        }));
         editor.items = make(["a", "b", "c", "d"]);
         list.forceLayout();
         list.chosen = [1, 2];
@@ -101,10 +96,10 @@ QtObject {
         const level = page.level;
         page.level = "hand";
         editor.items = ["a", "b", "c"].map(uid => ({
-                    "uid": uid,
-                    "title": uid.toUpperCase(),
-                    "thumb": ""
-                }));
+                        "uid": uid,
+                        "title": uid.toUpperCase(),
+                        "thumb": ""
+                    }));
         list.forceLayout();
         const row = list.rows.itemAt(1);
         list.tap(1, Qt.ControlModifier);
@@ -141,11 +136,11 @@ QtObject {
 
     function exercise() {
         Qt.createComponent("PlaylistRestCheck.qml").createObject(check, {
-            "page": page
-        }).exercise();
+                "page": page
+            }).exercise();
         Qt.createComponent("PlaylistUndoCheck.qml").createObject(check, {
-            "page": page
-        }).exercise();
+                "page": page
+            }).exercise();
         shelf();
         ruling();
         steady();

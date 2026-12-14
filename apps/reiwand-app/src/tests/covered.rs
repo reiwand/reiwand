@@ -18,7 +18,7 @@ fn the_library_warns_before_applying_a_web_page_this_build_cannot_show() {
     let text = |name: &str| files.iter().find(|(n, _)| n == name).map(|(_, t)| t.clone()).unwrap();
     assert!(text("WebPrivacy.qml").contains("visible: !!privacy.pkg?.unshown"));
     assert!(
-        text("LibraryMore.qml").contains("enabled: !!more.pkg && !more.pkg.unshown"),
+        text("LibraryMore.qml").contains("off: !more.pkg || more.pkg.unshown === true"),
         "a page that cannot run was tried"
     );
     let rows = include_str!("../rows.rs");
@@ -34,8 +34,11 @@ fn the_lights_board_places_devices_and_zones_by_their_own_keys() {
     let text = |name: &str| files.iter().find(|(n, _)| n == name).map(|(_, t)| t.clone()).unwrap();
     let (board, picture) = (text("RgbBoard.qml"), text("RgbPicture.qml"));
     assert!(board.contains(r#""rgb.place." + target.key"#), "the board wrote another setting");
-    assert!(board.contains(r##"(d.key ?? d.name) + "#" + i"##), "zones were not placed by their index");
-    assert!(board.contains(r#"board.save("off")"#) && board.contains(r#"board.save("none")"#));
+    let settings = text("SettingsRgb.qml");
+    assert!(settings.contains(r##""key": key + "#" + i"##), "zones were not placed by their index");
+    assert!(settings.contains(r#"const key = d.key ?? d.name;"#), "devices were not placed by their key");
+    assert!(board.contains(r#"board.save(word === "dark" ? "off" : "none")"#), "dark and whole picture are not words");
+    assert!(board.contains(r#"App.tr("Try")"#) && board.contains(r#"App.tr("Leave dark")"#));
     for flow in ["right", "left", "down", "up"] {
         assert!(board.contains(&format!(r#""value": "{flow}""#)), "{flow} cannot be chosen");
     }
@@ -88,6 +91,9 @@ fn identical_cards_are_offered_by_their_pci_bus() {
     let picker = files.iter().find(|(n, _)| n == "GpuChoices.qml").map(|(_, t)| t.clone()).unwrap();
     assert!(picker.contains(r#"const value = twins ? "pci:" + card.bus : card.name;"#));
     assert!(picker.contains(r#"App.tr("%1 · on PCI bus %2", label(card.name, same), card.bus)"#));
+    let label = &picker[picker.find("function label").unwrap()..picker.find("function detail").unwrap()];
+    assert!(!label.contains("backend(") && !label.contains("in use"), "the choice carries the long detail");
+    assert!(picker.contains(r#"App.tr("on PCI bus %1", card.bus)"#), "the current card does not tell its bus");
 }
 
 #[test]
