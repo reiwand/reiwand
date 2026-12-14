@@ -121,7 +121,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 visible: text !== ""
                 wrapMode: Text.Wrap
-                text: row.name === "" ? "" : row.info.error || (row.playing ? row.daemon.tr("List %1 (%2 of %3)", row.playing.name, row.playing.position + 1, row.playing.count) : "")
+                text: row.name === "" ? "" : row.info.error || (row.playing ? row.daemon.tr("List “%1” · %2 of %3", row.playing.name, row.playing.position + 1, row.playing.count) : "")
                 textFormat: Text.PlainText
                 font.family: Look.textFont
                 font.pixelSize: Look.tFoot

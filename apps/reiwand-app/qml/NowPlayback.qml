@@ -47,7 +47,7 @@ ControlButtons {
     ControlButton {
         id: stopper
 
-        icon: "stop"
+        icon: "stop-fill"
         text: App.tr("Stop the list")
         off: !bar.playlist
         reason: App.tr("No list on this screen")

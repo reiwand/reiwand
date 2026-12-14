@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 SmallPanel {
@@ -28,6 +29,13 @@ SmallPanel {
     }
 
     onChosenChanged: asked = null
+
+    // Its switches change the layout at once: the page and its keys wait under a veil until it closes.
+    modal: true
+    dim: true
+    QQC2.Overlay.modal: Rectangle {
+        color: Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.95)
+    }
 
     title: profile ? App.tr("When “%1” comes by itself", profile.name) : ""
     text: App.tr("The layout is used on its own when these are true. With nothing set, only when you choose it.")

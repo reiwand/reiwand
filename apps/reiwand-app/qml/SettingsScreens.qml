@@ -14,7 +14,7 @@ FocusScope {
     readonly property var passage: SettingsWords.transition(several, page.output, info, options)
     readonly property string fps: String(options["playback.max_fps"])
     readonly property var rates: ["display", "15", "24", "30", "60", "120"].concat(["display", "15", "24", "30", "60", "120"].includes(fps) ? [] : [fps])
-    readonly property var rows: [adjust, scenes, rate, lowest, change, general, span, calm, pause, more, layouts, save].map(row => SettingsWords.entry(row)).concat([
+    readonly property var rows: [adjust, scenes, rate, lowest, change, general, span, calm, pause, more, layouts].map(row => SettingsWords.entry(row)).concat([
         {
             "text": App.tr("Pause when a full-screen window covers the wallpaper"),
             "place": "pause",
@@ -33,7 +33,7 @@ FocusScope {
             "place": "layouts"
         },
         {
-            "text": App.tr("New preset…"),
+            "text": App.tr("Save this layout…"),
             "place": "layouts"
         }
     ]).concat(SettingsMachineRows.screen())
@@ -55,6 +55,10 @@ FocusScope {
             onChosen: index => tab.page.screen = index
         }
 
+        Section {
+            text: App.tr("Quality")
+        }
+
         ListRow {
             id: scenes
 
@@ -71,7 +75,7 @@ FocusScope {
             id: rate
 
             text: App.tr("Highest frames per second")
-            note: tab.every
+            note: [tab.every, App.tr("Fewer use less battery")].filter(t => t).join(" · ")
             kind: "choice"
             options: tab.rates.map(value => value === "display" ? App.tr("According to the screen") : App.tr("%1 per second", value))
             current: Math.max(0, tab.rates.indexOf(tab.fps))
@@ -83,7 +87,7 @@ FocusScope {
             id: lowest
 
             text: App.tr("Lowest quality on battery")
-            note: tab.every
+            note: [tab.every, App.tr("Saves battery when little is left")].filter(t => t).join(" · ")
             kind: "slider"
             from: 0
             to: 100
@@ -92,6 +96,20 @@ FocusScope {
             number: at > 0 ? App.tr("Below %1 %", Math.round(at)) : App.tr("Never")
             explain: App.tr("Below this charge every scene plays at the lowest quality, whatever you fixed.")
             onMoved: value => App.act("SetOption", ["playback.lowest_below_percent", String(Math.round(value))])
+        }
+
+        ListRow {
+            id: pause
+
+            text: App.tr("Pause")
+            note: tab.every
+            kind: "page"
+            value: App.tr("Full screen, battery, lock")
+            onOpened: tab.page.open("pause", pause)
+        }
+
+        Section {
+            text: App.tr("Change of wallpaper")
         }
 
         ListRow {
@@ -136,7 +154,7 @@ FocusScope {
             id: calm
 
             text: App.tr("Less motion")
-            note: tab.every
+            note: [tab.every, App.tr("With it, every change is a plain fade")].filter(t => t).join(" · ")
             kind: "choice"
             options: [App.tr("Like the system"), App.tr("Always"), App.tr("Never")]
             current: Math.max(0, ["system", "always", "never"].indexOf(String(tab.options["transition.less_motion"])))
@@ -144,14 +162,8 @@ FocusScope {
             onChosen: index => App.act("SetOption", ["transition.less_motion", ["system", "always", "never"][index]])
         }
 
-        ListRow {
-            id: pause
-
-            text: App.tr("Pause")
-            note: tab.every
-            kind: "page"
-            value: App.tr("Full screen, battery, lock")
-            onOpened: tab.page.open("pause", pause)
+        Section {
+            text: App.tr("Image")
         }
 
         ListRow {
@@ -163,6 +175,10 @@ FocusScope {
             onOpened: tab.page.open("screen", more)
         }
 
+        Section {
+            text: App.tr("Layouts")
+        }
+
         ListRow {
             id: layouts
 
@@ -172,20 +188,5 @@ FocusScope {
             value: tab.profile ? tab.profile.name : tab.page.profiles.length > 0 ? App.tr("No layout") : App.tr("None yet")
             onOpened: tab.page.open("layouts", layouts)
         }
-
-        ListRow {
-            id: save
-
-            text: App.tr("Save this layout…")
-            note: App.tr("What each screen shows now, under a name")
-            kind: "page"
-            onOpened: saver.ask(save)
-        }
-    }
-
-    SettingsLayoutSave {
-        id: saver
-
-        page: tab.page
     }
 }

@@ -156,9 +156,10 @@ RowLayout {
 
         background: Rectangle {
             radius: Look.radiusSmall
-            color: valueBox.lit ? "transparent" : Look.nightHigh
+            // On the lit row an empty field still reads as a box to write in.
+            color: valueBox.lit ? Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.08) : Look.nightHigh
             border.width: 1
-            border.color: valueBox.lit ? Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.35) : Look.nightLine
+            border.color: valueBox.lit ? Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.6) : Look.nightLine
         }
         Keys.onEscapePressed: {
             text = valueBox.row.fieldText;
@@ -192,6 +193,6 @@ RowLayout {
     ListRowCaret {
         box: valueBox
         visible: valueBox.row.kind === "choice" || valueBox.row.kind === "page" || valueBox.row.kind === "expand"
-        glyph: valueBox.row.kind === "choice" || valueBox.row.kind === "expand" && valueBox.row.open ? "caret-down" : "caret-right"
+        glyph: valueBox.row.kind === "expand" ? (valueBox.row.open ? "caret-up" : "caret-down") : valueBox.row.kind === "choice" ? "caret-down" : "caret-right"
     }
 }

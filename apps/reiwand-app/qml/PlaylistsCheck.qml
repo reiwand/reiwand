@@ -39,6 +39,8 @@ QtObject {
         const sea = {
             "uid": "x",
             "name": "Sea",
+            "position": 1,
+            "count": 6,
             "next_at": Date.now() / 1000 + 400
         };
         const line = Qt.createComponent("NowPlaylist.qml").createObject(page, {
@@ -62,10 +64,10 @@ QtObject {
         const bare = shown();
         bar.destroy();
         must(text === App.tr("Rotating on your desktop: the list “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the list in the header is not named in full for screen readers: " + text);
-        must(brief === App.tr("List “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the list in the header does not say which list and when it changes next: " + brief);
+        must(brief === App.tr("List “%1” · %2 of %3", "Sea", 2, 6), "the list in the header is not named List “Name” · N of M: " + brief);
         must(alone && !loose, "the rotating list shares its row with something else, or is a loose sentence again");
         must(steered.join("|") === [App.tr("Previous"), App.tr("Pause"), App.tr("Next"), App.tr("Stop the list")].join("|"), "the playback group is not Previous, Pause, Next, Stop the list: " + steered.join("|"));
-        must(stopIcon === "stop", "the stop of the list does not show the stop icon: " + stopIcon);
+        must(stopIcon === "stop-fill", "the stop of the list does not show the stop icon: " + stopIcon);
         must(bare.join("|") === [App.tr("Previous") + "-", App.tr("Pause"), App.tr("Next") + "-", App.tr("Stop the list") + "-"].join("|"), "without a list the playback group does not keep Previous, Next and Stop the list in place, turned off: " + bare.join("|"));
     }
 

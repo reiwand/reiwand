@@ -23,9 +23,9 @@ Column {
     }
 
     function brief() {
-        if (remaining < 0)
+        if (!playlist || !(playlist.count > 0))
             return App.tr("List “%1”", playlist ? playlist.name : "");
-        return App.tr("List “%1” · next in %2", playlist.name, span());
+        return App.tr("List “%1” · %2 of %3", playlist.name, playlist.position + 1, playlist.count);
     }
 
     function open() {

@@ -17,14 +17,15 @@ Rectangle {
         text: swatch.row.value
     }
 
-    width: Math.round(Look.tValue * 0.9)
-    height: width
+    // A wide chip of the colour, so a dark one is not read as an empty box or a radio button.
+    height: Math.round(Look.tValue * 0.9)
+    width: Math.round(height * 1.6)
     radius: Look.radiusSmall
     x: swatch.row.width - Look.rowEnd - Look.icon - Look.valueGap - words.advanceWidth - Look.e2 - width
     y: Math.round((swatch.row.base - height) / 2)
     visible: swatch.row.value !== ""
     color: shade
     border.width: 1
-    border.color: swatch.row.lit ? Look.night : Look.mist
+    border.color: swatch.row.lit ? Look.nightLine : Look.mistLow
     Accessible.ignored: true
 }

@@ -37,6 +37,10 @@ QQC2.ScrollView {
     ListRows {
         id: rows
 
+        Section {
+            text: App.tr("What it shows")
+        }
+
         ListRow {
             visible: !more.mixed
             text: App.tr("Pick wallpapers by search")
@@ -58,6 +62,10 @@ QQC2.ScrollView {
 
             width: parent.width
             playlist: more.playlist
+        }
+
+        Section {
+            text: App.tr("The list")
         }
 
         PlaylistHistory {

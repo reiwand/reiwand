@@ -4238,9 +4238,10 @@ msgstr ""
 msgid "Every screen"
 msgstr "Todas las pantallas"
 
-#: apps/reiwand-app/qml/OutputRow.qml
-msgid "List %1 (%2 of %3)"
-msgstr "Lista %1 (%2 de %3)"
+#: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/OutputRow.qml
+#: apps/reiwand-app/qml/PlaylistsCheck.qml
+msgid "List “%1” · %2 of %3"
+msgstr "Lista «%1» · %2 de %3"
 
 #: apps/reiwand-app/qml/OutputRow.qml
 msgid "Flashes or shows fast patterns; you allowed it"
@@ -22813,10 +22814,6 @@ msgstr "Verticales"
 msgid "List “%1”"
 msgstr "Lista «%1»"
 
-#: apps/reiwand-app/qml/NowPlaylist.qml apps/reiwand-app/qml/PlaylistsCheck.qml
-msgid "List “%1” · next in %2"
-msgstr "Lista «%1» · cambia en %2"
-
 #: apps/reiwand-app/qml/NowControls.qml
 msgid "The wallpaper"
 msgstr "El fondo"
@@ -23800,3 +23797,67 @@ msgstr "tarjeta gráfica: clase %1 de 4, estimada según su modelo"
 
 msgid "graphics card: class %1 of 4, measured on this computer"
 msgstr "tarjeta gráfica: clase %1 de 4, medida en este equipo"
+
+#: apps/reiwand-app/qml/PlaylistRule.qml apps/reiwand-app/qml/PlaylistRulesCheck.qml
+msgid "Like the screen: %1"
+msgstr "Como la pantalla: %1"
+
+#: apps/reiwand-app/qml/PlaylistRule.qml apps/reiwand-app/qml/PlaylistRulesCheck.qml
+msgid "Its own"
+msgstr "Propia"
+
+#: apps/reiwand-app/qml/PlaylistRule.qml
+msgid "Its own length"
+msgstr "Duración propia"
+
+#: apps/reiwand-app/qml/OutputAbout.qml
+msgid "Shown at the quality you chose"
+msgstr "Se ve con la calidad que elegiste"
+
+#: apps/reiwand-app/qml/OutputAbout.qml
+msgid "Shown at a lower quality to stay smooth"
+msgstr "Se ve con menos calidad para ir fluido"
+
+#: apps/reiwand-app/qml/OutputAbout.qml
+msgid "Shown with fewer particles to stay smooth"
+msgstr "Se ve con menos partículas para ir fluido"
+
+#: apps/reiwand-app/qml/OutputAbout.qml
+msgid "Shown at the highest quality"
+msgstr "Se ve con la calidad más alta"
+
+#: apps/reiwand-app/qml/SettingsScreens.qml
+msgid "Change of wallpaper"
+msgstr "Cambio de fondo"
+
+#: apps/reiwand-app/qml/SettingsScreens.qml
+msgid "Fewer use less battery"
+msgstr "Menos gastan menos batería"
+
+#: apps/reiwand-app/qml/SettingsScreens.qml
+msgid "Saves battery when little is left"
+msgstr "Ahorra batería cuando queda poca"
+
+#: apps/reiwand-app/qml/SettingsScreens.qml
+msgid "With it, every change is a plain fade"
+msgstr "Con él, cada cambio es un fundido simple"
+
+#: apps/reiwand-app/qml/PlaylistMore.qml
+msgid "The list"
+msgstr "La lista"
+
+#: apps/reiwand-app/qml/PlaylistRule.qml
+msgid "When and where"
+msgstr "Cuándo y dónde"
+
+#: apps/reiwand-app/qml/PlaylistRule.qml
+msgid "Each change"
+msgstr "Cada cambio"
+
+#: apps/reiwand-app/qml/PlaylistRule.qml
+msgid "After a restart it goes on from the last wallpaper shown"
+msgstr "Al volver a arrancar, sigue por el último fondo que mostró"
+
+#: apps/reiwand-app/qml/PlaylistRule.qml
+msgid "It keeps changing while the wallpaper is paused"
+msgstr "Sigue cambiando aunque el fondo esté en pausa"

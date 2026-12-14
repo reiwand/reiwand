@@ -52,8 +52,8 @@ QtObject {
         at.times.itemAt(0).worded(0);
         page.level = "more";
         const length = rule(rules, "transition_ms");
-        const lengths = [length.row.kind, length.row.options[0], length.row.options[length.row.current]];
-        length.row.step(1);
+        const lengths = [length.row.kind, length.row.options[0], length.row.options[length.row.current], length.own.visible, length.own.kind, length.own.number];
+        length.own.step(1);
         length.row.current = 0;
         length.row.chosen(0);
         rules.ruled.disconnect(hear);
@@ -63,8 +63,9 @@ QtObject {
         must(raw.length === 0, "the rules of a list still ask for raw formats: " + raw.join(" | "));
         must(shown.join() === ["expand", rules.days.Mon, "switch", "false", "true"].join() && opened.join() === "true,7", "the days of a list are not one row that opens seven switches: " + shown.join() + " " + opened.join());
         must(times.join() === "1,08:00," + App.tr("Remove") + ",field,true,false", "the times of a list are not rows with Remove and an Add a time row: " + times.join());
-        must(lengths[0] === "choice" && lengths[1] === App.tr("Default") && lengths[2] === Number(1.5).toLocaleString(Qt.locale(), "f", 1) + " s", "the transition is not a choice of seconds with a default: " + lengths.join());
-        must(heard.join(" ") === "days=Mon,Wed at=07:30,08:00 at= transition_ms=2000 transition_ms=", "the rules do not keep the values they kept before: " + heard.join(" "));
+        const screen = SettingsWords.seconds(Number(App.state.options?.["transition.duration_ms"] ?? 0));
+        must(lengths.join() === ["choice", App.tr("Like the screen: %1", screen), App.tr("Its own"), "true", "slider", SettingsWords.seconds(1500)].join(), "the transition does not follow the screen in words, with the screens' slider for its own: " + lengths.join());
+        must(heard.join(" ") === "days=Mon,Wed at=07:30,08:00 at= transition_ms=1600 transition_ms=", "the rules do not keep the values they kept before: " + heard.join(" "));
     }
 
     function refocusing() {
@@ -136,7 +137,7 @@ QtObject {
         const back = main.highlighted;
         page.shelf.covers.currentIndex = 0;
         page.target = target;
-        must(running.join() === [App.tr("Stop the list"), "stop", "true"].join(), "a list that rotates offers Start on the shelf: " + running.join());
+        must(running.join() === [App.tr("Stop the list"), "stop-fill", "true"].join(), "a list that rotates offers Start on the shelf: " + running.join());
         must(stopped !== App.tr("Stop the list"), "a stopped list offers to stop");
         must(!quiet && back, "with New playlist open the shelf keeps its accented Start: " + [quiet, back].join());
     }

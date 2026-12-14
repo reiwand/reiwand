@@ -84,6 +84,8 @@ FocusScope {
     }
 
     QQC2.ScrollView {
+        id: main
+
         anchors.fill: parent
         contentWidth: availableWidth
         visible: editor.page.level === ""
@@ -98,7 +100,7 @@ FocusScope {
                 note: editor.running ? editor.page.shelf.note(editor.playlist) : ""
                 words: [editor.running ? {
                         "text": App.tr("Stop the list"),
-                        "icon": "stop"
+                        "icon": "stop-fill"
                     } : {
                         "text": App.trc("playlists", "Start"),
                         "icon": "play-fill"
@@ -186,5 +188,11 @@ FocusScope {
         page: editor.page
         playlist: editor.playlist
         onDeparted: editor.page.level === "" && moreRow.forceActiveFocus(Qt.TabFocusReason)
+    }
+
+    SettingsFade {
+        area: more.visible ? more : main
+        scroll: area.contentItem
+        visible: main.visible || more.visible
     }
 }

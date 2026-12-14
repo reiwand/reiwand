@@ -7,7 +7,6 @@ FocusScope {
     required property var page
     property var chosen: null
     property Item opener: null
-    property var presets: []
 
     function when(profile) {
         const auto = profile.auto ?? {};
@@ -21,20 +20,20 @@ FocusScope {
             said.push(App.tr("on battery"));
         else if (auto.on_battery === false)
             said.push(App.tr("plugged in"));
-        return said.length > 0 ? said.join(", ") : App.tr("Only when you choose it");
+        // Kept on one line where it fits, so no word of it is left alone on the next.
+        return said.length > 0 ? said.join(", ").replace(/ /g, "\u00a0") : App.tr("Only when you choose it");
     }
 
-    function act(profile, row, index) {
+    function act(profile, row, word) {
         chosen = profile;
         opener = row;
-        if (index === 0)
+        if (word.panel === undefined)
             App.act("Activate", [profile.uid], "Profiles1");
         else
-            Qt.callLater(() => [rules, renamer, confirm][index - 1].open());
+            Qt.callLater(() => [rules, renamer, confirm][word.panel].open());
     }
 
     implicitHeight: rows.height
-    Component.onCompleted: App.query("ListPresets", [""], "Profiles1", reply => part && (part.presets = reply.presets))
 
     ListRows {
         id: rows
@@ -50,25 +49,29 @@ FocusScope {
                 objectName: "dynamic"
                 width: parent.width
                 text: modelData.name
-                note: [modelData.uid === part.page.active ? App.tr("In use") : "", part.when(modelData)].filter(t => t).join(" · ")
-                words: [
+                // In use on its own line, the conditions whole on the next.
+                note: [modelData.uid === part.page.active ? App.tr("In use") : "", part.when(modelData)].filter(t => t).join("\n")
+                // The layout in use offers no Use it: there is nothing to do with it.
+                words: (modelData.uid === part.page.active ? [] : [
+                        {
+                            "text": App.tr("Use it")
+                        }
+                    ]).concat([
                     {
-                        "text": App.tr("Use it"),
-                        "off": layout.modelData.uid === part.page.active,
-                        "reason": App.tr("It is in use")
+                        "text": App.tr("Rules…"),
+                        "panel": 0
                     },
                     {
-                        "text": App.tr("Rules…")
-                    },
-                    {
-                        "text": App.tr("Rename…")
+                        "text": App.tr("Rename…"),
+                        "panel": 1
                     },
                     {
                         "text": App.tr("Delete…"),
-                        "tone": "coral"
+                        "tone": "coral",
+                        "panel": 2
                     }
-                ]
-                onWorded: index => part.act(modelData, layout, index)
+                ])
+                onWorded: index => part.act(modelData, layout, words[index])
             }
         }
 
@@ -84,49 +87,12 @@ FocusScope {
         ListRow {
             text: App.tr("No layout")
             note: [part.page.active === "" ? App.tr("In use") : "", App.tr("Stop following a layout; what is on now stays")].filter(t => t).join(" · ")
-            words: [
+            words: part.page.active === "" ? [] : [
                 {
-                    "text": App.tr("Use it"),
-                    "off": part.page.active === "",
-                    "reason": App.tr("It is in use")
+                    "text": App.tr("Use it")
                 }
             ]
             onWorded: App.act("Activate", [""], "Profiles1")
-        }
-
-        Section {
-            text: App.tr("Presets for every wallpaper")
-        }
-
-        Repeater {
-            model: part.presets
-
-            ListRow {
-                required property var modelData
-
-                objectName: "dynamic"
-                width: parent.width
-                text: modelData.name
-                note: [Labels.value(modelData.value.fit), modelData.value.background].filter(word => !!word).join(" · ")
-                words: [
-                    {
-                        "text": App.tr("Delete"),
-                        "tone": "coral"
-                    }
-                ]
-                onWorded: App.act("DeletePreset", [modelData.uid], "Profiles1")
-            }
-        }
-
-        ListRow {
-            id: making
-
-            text: App.tr("New preset…")
-            kind: "page"
-            onOpened: {
-                preset.opener = making;
-                preset.open();
-            }
         }
     }
 
@@ -161,18 +127,5 @@ FocusScope {
         primaryIcon: "trash"
         destructive: true
         onAccepted: App.act("Delete", [part.chosen.uid], "Profiles1")
-    }
-
-    PresetDialog {
-        id: preset
-    }
-
-    Connections {
-        target: App.backend
-
-        function onChanged(topic) {
-            if (topic === "profiles")
-                App.query("ListPresets", [""], "Profiles1", reply => part && (part.presets = reply.presets));
-        }
     }
 }

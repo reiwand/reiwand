@@ -131,7 +131,7 @@ list-remove minus
 lock lock
 media-playback-pause pause
 media-playback-start play
-media-playback-stop stop
+media-playback-stop stop-fill
 media-playlist-repeat repeat
 media-record record
 media-skip-backward skip-back
