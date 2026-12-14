@@ -111,6 +111,7 @@ impl Daemon {
             .map(|m| reiwand_core::model::About { animated, ..m.about(&reiwand_core::locale::languages()) });
         let (exposes, (variants, base)) = (self.exposes(&item), self.kin(&item));
         let mut item: reiwand_core::model::Item = whole_item(item, Value::Null)?;
+        let own_fit = self.store.read(|lib| lib.fit(uid))?.and_then(|fit| fit.parse().ok());
         let off = !self.state().config.playback.allow_flashing;
         item.package.iter_mut().for_each(|p| shape(p, &exposes, off));
         item.error = item.error.or_else(|| self.page_problem(&item.path));
@@ -127,6 +128,7 @@ impl Daemon {
             about,
             variants,
             base,
+            own_fit,
         })
     }
 

@@ -41,7 +41,7 @@ pub async fn set(client: &Client, uid: &str, state: Option<&str>, volume: Option
     Ok(())
 }
 
-async fn shown(client: &Client, output: &str) -> Result<String> {
+pub(crate) async fn shown(client: &Client, output: &str) -> Result<String> {
     let state: State = serde_json::from_str(&client.daemon.get_state().await?)?;
     let found = state.outputs.iter().find(|(name, _)| output.is_empty() || name.as_str() == output);
     match found.and_then(|(_, o)| o.item.clone()) {

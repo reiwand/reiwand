@@ -28,7 +28,7 @@ fn item_details_list_only_what_is_set() {
     let details =
         reply(json!({"item": item(), "thumb": null, "presets": [preset], "credit": null, "revoked": null,
         "playlists": [{"uid": "01J9Z0X9Z6Q7X4F3K5E1V0L001", "name": "Mornings"}], "installed": installed,
-        "about": null, "variants": [], "base": null}));
+        "about": null, "variants": [], "base": null, "own_fit": null}));
     let expected = format!(
         "item = 01J9Z0X9Z6Q7X4F3K5E1V0R1AB\ntitle = Dawn\nkind = package\npath = /srv/example/dawn.wpak\n\
          size = 1.5 MiB\ndimensions = 1920x1080\ncolor = #3366ff\ntags = sky\nrating = 0\nfavorite = false\n\
@@ -55,7 +55,7 @@ fn package_details_add_their_metadata() {
         "provider": null, "source_url": "https://example.org/harbor", "platforms": [], "packages": [], "refused": [],
         "animated": null, "spread": false});
     let details = reply(json!({"item": item, "thumb": null, "presets": [], "credit": null, "revoked": null,
-        "playlists": [], "installed": null, "about": about, "variants": [], "base": null}));
+        "playlists": [], "installed": null, "about": about, "variants": [], "base": null, "own_fit": null}));
     let shown = items::details(parse(&details).unwrap());
     let tail = "package = org.example.dawn 1.0.0 (image, CC0-1.0)\ncontent = mature (violence)\n\
         mature shown = false\nphotosensitive = yes, allowed\norigin = derived from Harbor by Ana\n\

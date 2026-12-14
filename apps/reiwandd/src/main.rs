@@ -32,6 +32,7 @@ mod error;
 mod examples;
 #[cfg(test)]
 mod exit_tests;
+mod fits;
 mod flatpak;
 mod folders;
 mod gpus;

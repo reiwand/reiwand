@@ -125,9 +125,9 @@ QtObject {
                 walk(child);
         };
         walk(row);
-        const combo = all.find(item => item.valueRole === "value" && item.model?.[0]?.value === "fill");
+        const fit = all.find(item => item.kind === "choice" && item.text === App.tr("General fit"));
         const note = all.find(item => item.text === App.tr("This picture has its own placement: %1", App.value(info.shown_fit)));
-        const found = [combo.visible, combo.currentValue, note?.visible === true];
+        const found = [fit.visible, (App.schema.fits ?? [])[fit.current], note?.visible === true];
         row.destroy();
         return JSON.stringify(found);
     }

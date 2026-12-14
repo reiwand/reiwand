@@ -103,7 +103,7 @@ pub fn said(command: &Command) -> Option<String> {
         Command::Set { path, output, .. } => fill(told("wallpaper set: %1 on %2"), &[path, &on(output)]),
         Command::Clear(out) => fill(told("wallpaper cleared on %1"), &[&on(&out.output)]),
         Command::Restore(out) => fill(told("previous wallpaper restored on %1"), &[&on(&out.output)]),
-        Command::Fit { fit, output } => fill(told("fit %1 on %2"), &[&fit.as_str(), &on(output)]),
+        Command::Fit(args) => fill(told("fit %1 on %2"), &[&args.word(), &on(&args.output)]),
         Command::Background { color, output } => fill(told("background %1 on %2"), &[color, &on(output)]),
         Command::Config { key: Some(key), value: Some(value), .. } => {
             fill(told("%1 set to %2"), &[key, value])

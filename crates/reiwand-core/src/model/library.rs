@@ -1,4 +1,5 @@
 use super::{About, InstalledPackage, Preset, Reason, Time, Uid};
+use crate::Fit;
 use std::path::PathBuf;
 
 model! {
@@ -124,6 +125,8 @@ model! {
         pub variants: Vec<PlaylistRef>,
         #[serde(default, deserialize_with = "crate::explicit::block")]
         pub base: Option<PlaylistRef>,
+        #[serde(deserialize_with = "crate::explicit::null")]
+        pub own_fit: Option<Fit>,
     }
 
     pub struct PlaylistRef { pub uid: Uid, pub name: String }

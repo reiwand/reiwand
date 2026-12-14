@@ -64,11 +64,16 @@ fn version(db: &Connection) -> Result<u32> {
 fn create(db: &mut Connection) -> Result<()> {
     let tx = db.transaction()?;
     match version(&tx)? {
-        SCHEMA_VERSION => return Ok(()),
+        SCHEMA_VERSION if crate::fits::present(&tx)? => return Ok(()),
+        SCHEMA_VERSION => {
+            tx.execute_batch(crate::fits::TABLE)?;
+            return Ok(tx.commit()?);
+        }
         0 if empty(&tx)? => {}
         other => return Err(Error::Foreign(other)),
     }
     tx.execute_batch(SCHEMA)?;
+    tx.execute_batch(crate::fits::TABLE)?;
     tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
     Ok(tx.commit()?)
 }

@@ -31,13 +31,10 @@ pub enum Command {
     PlasmaBack,
     #[command(about = "Bring back the wallpaper that clear removed")]
     Restore(Out),
-    #[command(about = "Change only the placement of the current wallpaper")]
-    Fit {
-        #[arg(help = FIT)]
-        fit: Fit,
-        #[arg(short, long, default_value = "", help = OUTPUT)]
-        output: String,
-    },
+    #[command(
+        about = "Change only the placement of the current wallpaper, of its screen or of the wallpaper"
+    )]
+    Fit(crate::fitting::Fitting),
     #[command(about = "Set the color shown around and behind the wallpaper")]
     Background {
         #[arg(help = "Color as #rrggbb")]

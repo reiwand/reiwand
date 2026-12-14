@@ -66,13 +66,18 @@ ControlButtons {
 
         opener: fit
         title: App.tr("Fit setting")
-        options: bar.fits.map(name => ({
-                    "text": App.value(name)
+        readonly property bool owned: bar.item !== ""
+        readonly property var first: owned ? [App.tr("As the screen: %1", App.value(bar.info.fit))] : []
+        options: first.concat(bar.fits.map(name => App.value(name))).map(text => ({
+                    "text": text
                 }))
-        current: Math.max(0, bar.fits.indexOf(bar.info.fit))
+        current: owned ? (bar.info.own_fit ? bar.fits.indexOf(bar.info.own_fit) + 1 : 0) : Math.max(0, bar.fits.indexOf(bar.info.fit))
         onChosen: index => {
             close();
-            App.act("SetWallpaper", ["", bar.screen, bar.fits[index]]);
+            if (owned)
+                App.act("SetFit", [[bar.item], index === 0 ? "none" : bar.fits[index - 1]], "Library1");
+            else
+                App.act("SetWallpaper", ["", bar.screen, bar.fits[index]]);
         }
     }
 

@@ -4,6 +4,7 @@ mod db;
 mod edits;
 mod entries;
 mod filter;
+mod fits;
 mod import;
 mod items;
 mod loose;

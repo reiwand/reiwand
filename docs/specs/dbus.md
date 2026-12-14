@@ -171,6 +171,7 @@ The sections of this page moved to the pages above; links to them still land her
 - <a id="settitles-uid-s-title"></a>[`SetTitle(s uid, s title)`](dbus/io-github-reiwand-library1.md#settitles-uid-s-title)
 - <a id="setratingas-uids-u-rating"></a>[`SetRating(as uids, u rating)`](dbus/io-github-reiwand-library1.md#setratingas-uids-u-rating)
 - <a id="setsoundas-uids-s-muted-s-volume"></a>[`SetSound(as uids, s muted, s volume)`](dbus/io-github-reiwand-library1.md#setsoundas-uids-s-muted-s-volume)
+- <a id="setfitas-uids-s-fit"></a>[`SetFit(as uids, s fit)`](dbus/io-github-reiwand-library1.md#setfitas-uids-s-fit)
 - <a id="setfavoriteas-uids-b-favorite"></a>[`SetFavorite(as uids, b favorite)`](dbus/io-github-reiwand-library1.md#setfavoriteas-uids-b-favorite)
 - <a id="settagsas-uids-as-add-as-remove"></a>[`SetTags(as uids, as add, as remove)`](dbus/io-github-reiwand-library1.md#settagsas-uids-as-add-as-remove)
 - <a id="listtags--s-json"></a>[`ListTags() → (s json)`](dbus/io-github-reiwand-library1.md#listtags--s-json)

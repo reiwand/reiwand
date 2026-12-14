@@ -848,8 +848,11 @@ msgid "Bring back the wallpaper that clear removed"
 msgstr "Recupera el fondo que quitó clear"
 
 #: apps/reiwand-ctl/src/cli.rs
-msgid "Change only the placement of the current wallpaper"
-msgstr "Cambiar solo la ubicación del fondo actual"
+msgid ""
+"Change only the placement of the current wallpaper, of its screen or of the "
+"wallpaper"
+msgstr ""
+"Cambiar solo la ubicación del fondo actual, de su pantalla o del propio fondo"
 
 #: apps/reiwand-ctl/src/cli.rs
 msgid "Set the color shown around and behind the wallpaper"
@@ -6895,3 +6898,14 @@ msgstr "la capa %1 no dibujó nada en ese cuadro"
 #: apps/reiwand-ctl/src/stages.rs
 msgid "the stage %1 is stored as %2 and cannot be read back"
 msgstr "la etapa %1 está guardada como %2 y no se puede leer"
+
+#: apps/reiwand-ctl/src/fitting.rs
+msgid ""
+"Keep the placement with the wallpaper shown there, wherever it is shown later"
+msgstr ""
+"Guardar la ubicación con el fondo que se muestra ahí, dondequiera que se "
+"muestre después"
+
+#: apps/reiwand-ctl/src/fitting.rs
+msgid "Let the wallpaper follow the placement of its screen again"
+msgstr "Hacer que el fondo vuelva a seguir la ubicación de su pantalla"

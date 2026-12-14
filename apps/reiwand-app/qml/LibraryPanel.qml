@@ -141,6 +141,12 @@ QQC2.ScrollView {
             text: App.tr("Yours")
         }
 
+        ItemFit {
+            Layout.fillWidth: true
+            host: panel.host
+            visible: panel.first && panel.host.uid !== ""
+        }
+
         ItemDepth {
             Layout.fillWidth: true
             host: panel.host

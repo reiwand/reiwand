@@ -5,7 +5,7 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
-RowLayout {
+ColumnLayout {
     id: row
 
     required property var daemon
@@ -79,111 +79,62 @@ RowLayout {
         onTriggered: row.load()
     }
 
-    Thumbnail {
-        Layout.preferredWidth: Kirigami.Units.gridUnit * 6
-        Layout.preferredHeight: Kirigami.Units.gridUnit * 4
-        visible: row.item !== ""
-        daemon: row.daemon
-        item: row.item
-        source: row.daemon.url(row.thumb)
-        mature: row.mature
-        animated: row.pkg.photosensitive === true && !row.allowed ? "" : row.daemon.url(row.animated)
-        moving: !(row.daemon.state?.on_battery ?? false)
-        scene: row.scene
+    spacing: Look.e3
+
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: Look.e4
+
+        Thumbnail {
+            Layout.preferredWidth: Look.e4 * 6
+            Layout.preferredHeight: Look.e4 * 4
+            visible: row.item !== ""
+            daemon: row.daemon
+            item: row.item
+            source: row.daemon.url(row.thumb)
+            mature: row.mature
+            animated: row.pkg.photosensitive === true && !row.allowed ? "" : row.daemon.url(row.animated)
+            moving: !(row.daemon.state?.on_battery ?? false)
+            scene: row.scene
+        }
+
+        Column {
+            Layout.fillWidth: true
+            spacing: Look.e1
+
+            Text {
+                width: parent.width
+                elide: Text.ElideRight
+                text: row.name === "" ? row.daemon.tr("Every screen") : row.details.title ?? (row.item === "" && !row.info.image ? row.daemon.tr("Background color") : row.daemon.tr("A file"))
+                textFormat: Text.PlainText
+                font.family: Look.titleFont
+                font.pixelSize: Look.tValue
+                font.weight: Font.Bold
+                color: Look.frost
+            }
+
+            Text {
+                width: parent.width
+                visible: text !== ""
+                wrapMode: Text.Wrap
+                text: row.name === "" ? "" : row.info.error || (row.playing ? row.daemon.tr("List %1 (%2 of %3)", row.playing.name, row.playing.position + 1, row.playing.count) : "")
+                textFormat: Text.PlainText
+                font.family: Look.textFont
+                font.pixelSize: Look.tFoot
+                color: row.info.error ? Look.coral : Look.mist
+            }
+        }
     }
 
-    ColumnLayout {
+    OutputControls {
         Layout.fillWidth: true
+        host: row
+    }
 
-        QQC2.Label {
-            Layout.fillWidth: true
-            elide: Text.ElideMiddle
-            font.bold: true
-            text: row.name ? row.daemon.screen(row.name) + " · " + row.name + (row.info.width ? " · " + row.info.width + "×" + row.info.height : "") : row.daemon.tr("Every screen")
-            textFormat: Text.PlainText
-        }
-
-        QQC2.Label {
-            Layout.fillWidth: true
-            visible: row.name !== ""
-            elide: Text.ElideMiddle
-            text: row.info.error || (row.playing ? row.daemon.tr("List %1 (%2 of %3)", row.playing.name, row.playing.position + 1, row.playing.count) : (row.info.image ?? "").split("/").pop()) || row.daemon.tr("Background color")
-            textFormat: Text.PlainText
-        }
-
-        OutputNotes {
-            Layout.fillWidth: true
-            info: row.info
-            daemon: row.daemon
-        }
-
-        QQC2.Label {
-            Layout.fillWidth: true
-            visible: row.pkg.photosensitive === true
-            wrapMode: Text.Wrap
-            text: row.allowed ? row.daemon.tr("Flashes or shows fast patterns; you allowed it") : row.daemon.tr("Flashes or shows fast patterns that can trigger seizures")
-            color: row.allowed ? Kirigami.Theme.disabledTextColor : Look.coral
-            font: Kirigami.Theme.smallFont
-        }
-
-        PrivacyNotice {
-            Layout.fillWidth: true
-            exposes: row.pkg.exposes ?? []
-            reduced: row.info.sandbox === "reduced"
-        }
-
-        SmallNote {
-            visible: row.mature
-            text: row.daemon.tr("Mature content: click the picture to always show this package")
-        }
-
-        QQC2.Label {
-            Layout.fillWidth: true
-            visible: row.credit !== null
-            elide: Text.ElideRight
-            text: row.credit ? [row.credit.title, row.credit.attribution, row.credit.license].filter(t => t).join(" · ") : ""
-            textFormat: Text.PlainText
-            font: Kirigami.Theme.smallFont
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            visible: (row.info.left_out ?? []).length > 0
-
-            QQC2.Label {
-                Layout.fillWidth: true
-                wrapMode: Text.Wrap
-                text: (row.info.left_out ?? []).map(l => reasons.text(l)).join("\n")
-                textFormat: Text.PlainText
-                color: Kirigami.Theme.disabledTextColor
-                font: Kirigami.Theme.smallFont
-            }
-
-            QQC2.ToolButton {
-                text: row.daemon.tr("Try again")
-                icon.name: "view-refresh"
-                onClicked: row.daemon.act("RetryEffects", [])
-            }
-        }
-
-        SmallNote {
-            visible: row.info.particles === "cpu"
-            text: row.daemon.tr("Its particles run on the processor, so fewer of them are shown")
-        }
-
-        SmallNote {
-            visible: !!row.info.quality
-            text: row.info.quality ? reasons.level(row.info, row.daemon.state) : ""
-        }
-
-        SmallNote {
-            visible: row.info.shown_fit !== row.info.fit
-            text: row.daemon.tr("This picture has its own placement: %1", row.daemon.value(row.info.shown_fit))
-        }
-
-        OutputControls {
-            Layout.fillWidth: true
-            host: row
-        }
+    OutputAbout {
+        Layout.fillWidth: true
+        visible: row.name !== ""
+        row: row
+        reasons: reasons
     }
 }

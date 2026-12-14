@@ -90,6 +90,8 @@ model! {
         pub buffers: String,
         pub sound: String,
         pub shown_fit: Fit,
+        #[serde(deserialize_with = "crate::explicit::null")]
+        pub own_fit: Option<Fit>,
         pub flashes: String,
         pub left_out: Vec<String>,
         pub page_errors: Vec<String>,

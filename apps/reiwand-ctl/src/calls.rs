@@ -102,6 +102,7 @@ pub const CALLS: &[(&str, &str, &str, &[&str])] = &[
     ("Playlists1", "ForgetSource", "playlist source rm", &["PL", "INDEX"]),
     ("Playlists1", "MoveSource", "playlist source move", &["PL", "FROM", "TO"]),
     ("Library1", "SetSound", "sound", &["--item", "STATE", "--volume"]),
+    ("Library1", "SetFit", "fit", &["FIT", "--wallpaper", "--item", "--follow"]),
     ("Playlists1", "AddFolder", "playlist add", &["PL", "--folder", "--follow"]),
     (
         "Playlists1",

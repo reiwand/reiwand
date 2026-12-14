@@ -7,7 +7,7 @@ pub fn output(fields: Value) -> OutputState {
         "playing": true, "active": true, "covered": false, "still_reason": null, "clients": 0, "error": null,
         "item": null, "preset": null, "playlist": null, "credit": null, "edited": false, "screen": null,
         "mm": null, "follows": null, "parallax": false, "still": null, "frames": 0, "page_frames": 0,
-        "refresh": 0, "fps": 0, "buffers": "", "sound": "", "shown_fit": "fill", "flashes": "",
+        "refresh": 0, "fps": 0, "buffers": "", "sound": "", "shown_fit": "fill", "own_fit": null, "flashes": "",
         "left_out": [], "page_errors": [], "blank": false, "previous": false, "released": false
     });
     let rest = json!({

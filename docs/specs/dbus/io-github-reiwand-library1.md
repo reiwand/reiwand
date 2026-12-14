@@ -158,6 +158,16 @@ sound layers of scenes (they scale with the `volume` property of the scene) and 
 tells the page engine; the page decides what it does with it, and `0` mutes it). `Item` and `ItemSummary` carry
 `sound_muted` and `sound_volume` (`null` follows). Outputs showing the wallpaper change at once.
 
+## `SetFit(as uids, s fit)`
+
+Sets the own fit of wallpapers: `fill`, `fit`, `stretch`, `center`, `tile` or `span`, or `none` to follow the
+fit of the screen again. Like the own sound it belongs to the wallpaper, not to a screen: wherever the wallpaper
+is shown (any screen, a playlist, the lock) it is placed with it. It is a setting of this computer: it lives in
+the library database (table `item_fits`, one row per wallpaper that has one), is not part of the package and is
+not synced. A wallpaper without one is placed with the fit of its screen (`fit` of the output), as before. Every
+uid is checked first. In the state, `own_fit` of an output is the own fit of the wallpaper it shows (`null`
+follows the screen) and `shown_fit` the fit in use. Outputs showing the wallpaper change at once.
+
 ## `SetFavorite(as uids, b favorite)`
 
 Sets or clears the favorite flag of every item.

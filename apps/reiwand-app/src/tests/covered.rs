@@ -67,8 +67,8 @@ fn a_page_preview_shows_its_lights_and_gives_its_stream_back() {
 #[test]
 fn screens_that_show_a_page_choose_their_own_quality() {
     let files = qml_files();
-    let controls = files.iter().find(|(n, _)| n == "OutputControls.qml").map(|(_, t)| t.clone()).unwrap();
-    assert!(controls.contains(r#"visible: (host.scene || host.info?.kind === "web") && host.name !== """#));
+    let more = files.iter().find(|(n, _)| n == "SettingsScreenMore.qml").map(|(_, t)| t.clone()).unwrap();
+    assert!(more.contains(r#""playback.quality." + part.page.output"#));
 }
 
 #[test]
@@ -79,7 +79,7 @@ fn screens_that_show_a_web_page_can_open_its_settings() {
         r#"readonly property bool tunable: scene || info.kind === "web" || (info.kind === "video" && pkg.kind === "video")"#
     ));
     let controls = files.iter().find(|(n, _)| n == "OutputControls.qml").map(|(_, t)| t.clone()).unwrap();
-    assert!(controls.contains(r#"host.info?.kind === "web" ? host.daemon.tr("Web settings")"#));
+    assert!(controls.contains(r#"controls.host.info?.kind === "web" ? controls.daemon.tr("Web settings")"#));
 }
 
 #[test]

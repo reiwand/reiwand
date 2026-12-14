@@ -23326,3 +23326,43 @@ msgstr "días"
 #: apps/reiwand-app/qml/NowPlayback.qml apps/reiwand-app/qml/SkipButton.qml
 msgid "No list on this screen"
 msgstr "Ninguna lista en esta pantalla"
+
+#: apps/reiwand-app/qml/NowControls.qml
+msgid "As the screen: %1"
+msgstr "Como la pantalla: %1"
+
+#: apps/reiwand-app/qml/ItemFit.qml
+msgid "As the screen"
+msgstr "Como la pantalla"
+
+#: apps/reiwand-app/qml/ItemFit.qml
+msgid "How it fits"
+msgstr "Cómo se ajusta"
+
+#: apps/reiwand-app/qml/OutputRow.qml
+msgid "A file"
+msgstr "Un archivo"
+
+#: apps/reiwand-app/qml/OutputAbout.qml
+msgid "Effects left out"
+msgstr "Efectos que faltan"
+
+#: apps/reiwand-app/qml/OutputControls.qml
+msgid "File…"
+msgstr "Archivo…"
+
+#: apps/reiwand-app/qml/OutputControls.qml
+msgid "For wallpapers without their own"
+msgstr "Para los fondos sin ajuste propio"
+
+#: apps/reiwand-app/qml/OutputControls.qml
+msgid "General fit"
+msgstr "Ajuste general"
+
+#: apps/reiwand-app/qml/OutputAbout.qml
+msgid "This wallpaper has its own fit: %1"
+msgstr "Este fondo tiene su propio ajuste: %1"
+
+#: apps/reiwand-app/qml/OutputControls.qml
+msgid "List in rotation"
+msgstr "Lista en rotación"

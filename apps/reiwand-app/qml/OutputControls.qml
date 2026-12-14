@@ -1,157 +1,166 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls as QQC2
-import org.kde.kirigami as Kirigami
+import io.github.reiwand.app
 
 ColumnLayout {
     id: controls
 
     required property var host
-    readonly property bool restorable: host.name === "" ? Object.values(host.daemon.state?.outputs ?? {}).some(o => o.previous === true) : host.info.previous === true
+    readonly property var daemon: host.daemon
+    readonly property string name: host.name
+    readonly property bool restorable: name === "" ? Object.values(daemon.state?.outputs ?? {}).some(o => o.previous === true) : host.info.previous === true
+    readonly property bool blank: host.info.blank === true
+    readonly property bool plasma: daemon.state?.plasma === true
+    readonly property var actions: [
+        {
+            "text": daemon.tr("Change…"),
+            "act": () => daemon.act("Browse", [name, "", 1], "Playlists1")
+        },
+        {
+            "text": daemon.tr("File…"),
+            "act": () => dialogs.files.open()
+        }
+    ].concat(blank ? [] : [
+            {
+                "text": daemon.tr("Remove"),
+                "act": () => daemon.act("ClearWallpaper", [name])
+            }
+        ]).concat(restorable ? [
+            {
+                "text": daemon.tr("Bring back the wallpaper"),
+                "act": () => daemon.act("RestoreWallpaper", [name])
+            }
+        ] : []).concat(plasma && name === "" ? [
+            {
+                "text": daemon.tr("Use Plasma's own wallpaper"),
+                "act": () => daemon.act("HandBackToPlasma", [])
+            }
+        ] : [])
+
+    spacing: Look.e2
 
     PlasmaHint {
         host: controls.host
     }
 
-    Flow {
+    ListRow {
         Layout.fillWidth: true
-        spacing: Kirigami.Units.smallSpacing
-
-        QQC2.Button {
-            text: host.daemon.tr("Choose…")
-            icon.name: "document-open"
-            onClicked: dialogs.files.open()
-        }
-
-        RemoveButton {
-            host: controls.host
-        }
-
-        PlasmaBack {
-            host: controls.host
-        }
-
-        QQC2.Button {
-            visible: controls.restorable
-            text: host.daemon.tr("Bring back the wallpaper")
-            icon.name: "edit-undo"
-            onClicked: host.daemon.act("RestoreWallpaper", [host.name])
-        }
-
-        QQC2.ComboBox {
-            visible: host.info.kind !== "web"
-            model: host.fits.map(fit => ({
-                        "value": fit,
-                        "text": host.daemon.value(fit)
-                    }))
-            textRole: "text"
-            valueRole: "value"
-            currentIndex: Math.max(0, host.fits.indexOf(host.info.fit))
-            onActivated: host.daemon.act("SetWallpaper", ["", host.name, currentValue])
-        }
-
-        QQC2.Button {
-            text: host.daemon.tr("Background color")
-            icon.name: "color-picker"
-            onClicked: dialogs.colors.open()
-        }
-
-        QQC2.ComboBox {
-            model: [host.daemon.tr("No list")].concat(host.playlists.map(p => p.name))
-            currentIndex: host.playing ? host.playlists.findIndex(p => p.uid === host.playing.uid) + 1 : 0
-            onActivated: index => index > 0 ? host.daemon.act("Start", [host.playlists[index - 1].uid, host.name], "Playlists1") : host.daemon.act("Stop", [host.name], "Playlists1")
-        }
-
-        SkipButton {
-            host: controls.host
-            back: true
-        }
-
-        SkipButton {
-            host: controls.host
-        }
-
-        QQC2.ToolButton {
-            id: settings
-
-            visible: host.tunable
-            checkable: true
-            checked: host.daemon.checking === true
-            icon.name: "configure"
-            text: host.scene ? host.daemon.tr("Scene settings") : host.info?.kind === "web" ? host.daemon.tr("Web settings") : host.daemon.tr("Video settings")
-        }
-
-        QQC2.ToolButton {
-            id: spreading
-
-            visible: (host.info.shown_fit ?? host.info.fit) === "span"
-            checkable: true
-            icon.name: "view-split-left-right"
-            text: host.daemon.tr("Where the screens are")
-        }
-
-        QQC2.ToolButton {
-            id: filtering
-
-            checkable: true
-            icon.name: "color-management"
-            text: host.daemon.tr("Filter")
-        }
-
-        OutputLoudness {
-            host: controls.host
-        }
-
-        QQC2.ToolButton {
-            visible: host.item !== ""
-            icon.name: host.favorite ? "emblem-favorite" : "bookmark-new"
-            text: host.favorite ? host.daemon.tr("Unfavorite") : host.daemon.tr("Favorite")
-            onClicked: host.daemon.act("SetFavorite", [[host.item], !host.favorite], "Library1")
-        }
+        kind: "text"
+        text: controls.daemon.tr("Wallpaper")
+        words: controls.actions
+        onWorded: index => controls.actions[index].act()
     }
 
-    QualityPicker {
-        visible: (host.scene || host.info?.kind === "web") && host.name !== ""
-        daemon: host.daemon
-        output: host.name
-        info: host.info
+    ListRow {
+        Layout.fillWidth: true
+        visible: controls.host.info.kind !== "web"
+        kind: "choice"
+        text: controls.daemon.tr("General fit")
+        note: controls.daemon.tr("For wallpapers without their own")
+        options: controls.host.fits.map(fit => controls.daemon.value(fit))
+        current: Math.max(0, controls.host.fits.indexOf(controls.host.info.fit))
+        onChosen: index => controls.daemon.act("SetWallpaper", ["", controls.name, controls.host.fits[index]])
     }
 
-    ScreenPickers {
-        visible: host.name !== ""
-        daemon: host.daemon
-        output: host.name
-        info: host.info
+    ListRow {
+        Layout.fillWidth: true
+        kind: "page"
+        text: controls.daemon.tr("Background color")
+        value: controls.host.info.background ?? ""
+        onOpened: dialogs.colors.open()
     }
 
-    SoundPicker {
-        visible: host.sound !== "" && host.item !== ""
-        daemon: host.daemon
-        item: host.item
+    ListRow {
+        Layout.fillWidth: true
+        kind: "choice"
+        text: controls.daemon.tr("List in rotation")
+        options: [controls.daemon.tr("No list")].concat(controls.host.playlists.map(p => p.name))
+        current: controls.host.playing ? controls.host.playlists.findIndex(p => p.uid === controls.host.playing.uid) + 1 : 0
+        onChosen: index => index > 0 ? controls.daemon.act("Start", [controls.host.playlists[index - 1].uid, controls.name], "Playlists1") : controls.daemon.act("Stop", [controls.name], "Playlists1")
+    }
+
+    OutputPickers {
+        Layout.fillWidth: true
+        visible: controls.name !== ""
+        daemon: controls.daemon
+        output: controls.name
+        info: controls.host.info
+    }
+
+    ListRow {
+        id: own
+
+        Layout.fillWidth: true
+        visible: controls.host.sound !== "" && controls.host.item !== ""
+        kind: "switch"
+        text: controls.daemon.tr("Sound of this wallpaper")
+        checked: controls.host.details.sound_muted !== true
+        onToggled: controls.daemon.act("SetSound", [[controls.host.item], checked ? "false" : "true", ""], "Library1")
+    }
+
+    ListRow {
+        Layout.fillWidth: true
+        visible: own.visible
+        off: !own.checked
+        kind: "slider"
+        text: controls.daemon.tr("Volume of this wallpaper")
+        from: 0
+        to: 100
+        stepSize: 5
+        at: controls.host.details.sound_volume ?? 100
+        number: controls.daemon.tr("%1 %", Math.round(at))
+        onMoved: value => controls.daemon.act("SetSound", [[controls.host.item], "", String(Math.round(value))], "Library1")
+    }
+
+    ListRow {
+        id: settings
+
+        Layout.fillWidth: true
+        visible: controls.host.tunable
+        kind: "expand"
+        text: controls.host.scene ? controls.daemon.tr("Scene settings") : controls.host.info?.kind === "web" ? controls.daemon.tr("Web settings") : controls.daemon.tr("Video settings")
     }
 
     Loader {
         Layout.fillWidth: true
-        active: host.tunable && settings.checked
+        active: controls.host.tunable && settings.open
         visible: active
 
         sourceComponent: SceneControls {
-            daemon: host.daemon
-            output: host.name
+            daemon: controls.daemon
+            output: controls.name
         }
+    }
+
+    ListRow {
+        id: spreading
+
+        Layout.fillWidth: true
+        visible: (controls.host.info.shown_fit ?? controls.host.info.fit) === "span"
+        kind: "expand"
+        text: controls.daemon.tr("Where the screens are")
     }
 
     Loader {
         Layout.fillWidth: true
-        active: spreading.visible && spreading.checked
+        active: spreading.visible && spreading.open
         visible: active
 
         sourceComponent: EditLayout {}
     }
 
+    ListRow {
+        id: filtering
+
+        Layout.fillWidth: true
+        kind: "expand"
+        text: controls.daemon.tr("Filter")
+        value: controls.host.info.filter ? controls.daemon.tr("On") : ""
+    }
+
     Loader {
         Layout.fillWidth: true
-        active: filtering.checked
+        active: filtering.open
         visible: active
 
         sourceComponent: OutputFilter {

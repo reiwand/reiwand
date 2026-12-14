@@ -32,7 +32,7 @@ impl Daemon {
         }
         let (image, mut transition) = self.media_of(output, resolved.playlist.take(), resolved.image.take());
         let display = image.as_deref().map(crate::look::display).unwrap_or_default();
-        let shown = image.as_deref().map(|_| crate::look::look(chosen, || crate::look::author(&display)));
+        let shown = image.as_deref().map(|path| self.shown_look((output, path), chosen, &display));
         (resolved.fit, resolved.background) = shown.unwrap_or((resolved.fit, resolved.background));
         let draft = self.state().drafts.get(output).map(|d| (d.pack.clone(), d.hold, d.values.clone()));
         transition = draft.as_ref().map_or(transition, |_| Some(Duration::ZERO));

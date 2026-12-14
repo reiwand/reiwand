@@ -18,7 +18,7 @@ pub async fn run(command: Command) -> Result<()> {
         Command::Set { path, output, fit } => {
             daemon.set_wallpaper(&path_arg(&path)?, &output, fit.map_or("", Fit::as_str)).await?
         }
-        Command::Fit { fit, output } => daemon.set_wallpaper("", &output, fit.as_str()).await?,
+        Command::Fit(args) => crate::fitting::run(client, args).await?,
         Command::Clear(out) => {
             daemon.clear_wallpaper(&out.output).await?;
             crate::blanks::note(client).await

@@ -87,19 +87,16 @@ impl Library {
         self.d()?.run(move |d| d.set_sound(&uids, &muted, &volume)).await
     }
 
+    async fn set_fit(&self, uids: Vec<String>, fit: String) -> Result<()> {
+        self.d()?.run(move |d| d.set_item_fit(&uids, &fit)).await
+    }
+
     async fn set_favorite(&self, uids: Vec<String>, favorite: bool) -> Result<()> {
         self.d()?.run(move |d| d.edit_items(&uids, |lib, uids| lib.set_favorite_many(uids, favorite))).await
     }
 
     async fn set_tags(&self, uids: Vec<String>, add: Vec<String>, remove: Vec<String>) -> Result<()> {
-        self.d()?
-            .run(move |d| {
-                limited(&add, crate::items::MAX_UIDS).and(limited(&remove, crate::items::MAX_UIDS))?;
-                d.edit_items(&uids, |lib, uids| lib.retag(uids, &strs(&add), &strs(&remove)))?;
-                d.changes.changed("library", Vec::new());
-                Ok::<_, Error>(())
-            })
-            .await
+        self.d()?.run(move |d| d.retag_items(&uids, &add, &remove)).await
     }
 
     async fn confirm(&self, uids: Vec<String>, what: String) -> Result<()> {

@@ -36,6 +36,7 @@ pub(crate) struct State {
     pub(crate) battery_percent: Option<u8>,
     pub(crate) locked: bool,
     pub(crate) items: HashMap<PathBuf, String>,
+    pub(crate) fits: HashMap<String, reiwand_core::Fit>,
     pub(crate) installed: Vec<Installed>,
     pub(crate) playing: HashMap<String, Playing>,
     pub(crate) held: HashMap<String, String>,

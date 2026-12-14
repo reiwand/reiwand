@@ -23,7 +23,7 @@ struct OutputState {
     kind: Shown, playing: bool, active: bool, covered: bool, still_reason: Option<StillReason>, clients: u32, error: Option<String>,
     item: Option<Uid>, preset: Option<Uid>, playlist: Option<OutputPlaylist>, credit: Option<Credit>,
     edited: bool, screen: Option<Screen>, mm: Option<[f64; 4]>, parallax: bool, frames: u64, page_frames: u64, refresh: u32, fps: u32,
-    buffers: String, sound: String, shown_fit: Fit, flashes: String, left_out: Vec<String>,
+    buffers: String, sound: String, shown_fit: Fit, own_fit: Option<Fit>, flashes: String, left_out: Vec<String>,
     particles: String, quality: String, quality_reason: String, quality_choice: Option<String>,
     quality_cost: f64, quality_budget: f64, quality_auto: String, quality_frame_ms: Option<f64>,
     quality_period_ms: Option<f64>, quality_verdict: String, sandbox: String,
@@ -134,7 +134,8 @@ struct SearchPage {
 struct ItemDetails {
     model: u32, serial: u64, item: Item, thumb: Option<PathBuf>, presets: Vec<Preset>,
     playlists: Vec<PlaylistRef>, credit: Option<Credit>, installed: Option<InstalledPackage>,
-    revoked: Option<Reason>, about: Option<About>,
+    revoked: Option<Reason>, about: Option<About>, variants: Vec<PlaylistRef>, base: Option<PlaylistRef>,
+    own_fit: Option<Fit>,
 }
 struct PlaylistRef { uid: Uid, name: String }
 struct Source {

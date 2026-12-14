@@ -32,6 +32,7 @@ pub mod edit;
 mod editing;
 mod facts;
 mod filtering;
+mod fitting;
 #[cfg(test)]
 mod fixture;
 mod folder;
