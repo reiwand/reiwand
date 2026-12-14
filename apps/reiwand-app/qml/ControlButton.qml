@@ -62,7 +62,7 @@ Item {
         id: row
 
         x: Look.e4 - Look.e1
-        opacity: control.off && control.text === "" ? 0.4 : 1
+        opacity: control.off ? (control.text === "" ? 0.4 : 0.6) : 1
         anchors.verticalCenter: parent.verticalCenter
         spacing: Look.e2
         LayoutMirroring.enabled: control.trailing

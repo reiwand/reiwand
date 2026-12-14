@@ -175,8 +175,10 @@ FocusScope {
             onOpened: tab.page.open("screen", more)
         }
 
-        Section {
-            text: App.tr("Layouts")
+        // Its own group; a title would only repeat the one row it holds.
+        Item {
+            width: 1
+            height: Look.e5
         }
 
         ListRow {
