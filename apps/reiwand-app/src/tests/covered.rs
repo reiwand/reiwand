@@ -37,7 +37,10 @@ fn the_lights_board_places_devices_and_zones_by_their_own_keys() {
     let settings = text("SettingsRgb.qml");
     assert!(settings.contains(r##""key": key + "#" + i"##), "zones were not placed by their index");
     assert!(settings.contains(r#"const key = d.key ?? d.name;"#), "devices were not placed by their key");
-    assert!(board.contains(r#"board.save(word === "dark" ? "off" : "none")"#), "dark and whole picture are not words");
+    assert!(
+        board.contains(r#"board.save(word === "dark" ? "off" : "none")"#),
+        "dark and whole picture are not words"
+    );
     assert!(board.contains(r#"App.tr("Try")"#) && board.contains(r#"App.tr("Leave dark")"#));
     for flow in ["right", "left", "down", "up"] {
         assert!(board.contains(&format!(r#""value": "{flow}""#)), "{flow} cannot be chosen");
@@ -93,7 +96,10 @@ fn identical_cards_are_offered_by_their_pci_bus() {
     assert!(picker.contains(r#"App.tr("%1 · on PCI bus %2", label(card.name, same), card.bus)"#));
     let label = &picker[picker.find("function label").unwrap()..picker.find("function detail").unwrap()];
     assert!(!label.contains("backend(") && !label.contains("in use"), "the choice carries the long detail");
-    assert!(picker.contains(r#"App.tr("on PCI bus %1", card.bus)"#), "the current card does not tell its bus");
+    assert!(
+        picker.contains(r#"App.tr("on PCI bus %1", card.bus)"#),
+        "the current card does not tell its bus"
+    );
 }
 
 #[test]

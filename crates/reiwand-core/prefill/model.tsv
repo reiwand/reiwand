@@ -148,3 +148,5 @@ LockChoice.image	value	null
 LockChoice.item	value	null
 LockChoice.playlist	value	null
 LockReply.every	value	null
+OutputState.own_fit	value	null
+ItemDetails.own_fit	value	null

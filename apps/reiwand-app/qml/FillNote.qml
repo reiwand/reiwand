@@ -36,8 +36,7 @@ QtObject {
         maps.rebuildLayers();
     }
 
-    DepthMaps {
-        id: maps
+    readonly property DepthMaps maps: DepthMaps {
 
         Component.onCompleted: open("")
         onBusyChanged: {

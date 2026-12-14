@@ -78,7 +78,12 @@ FocusScope {
                     "text": App.tr("Check the whole library")
                 }
             ]
-            onWorded: index => index === 0 ? App.act("Reload", []) : part.page.sources.forEach(source => App.act("Rescan", [source.uid], "Library1"))
+            onWorded: index => {
+                if (index === 0)
+                    App.act("Reload", []);
+                else
+                    part.page.sources.forEach(source => App.act("Rescan", [source.uid], "Library1"));
+            }
         }
 
         ListRow {

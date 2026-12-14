@@ -16,7 +16,14 @@ fn parsed(line: &str) -> String {
 fn daemon_commands_keep_their_syntax_and_gain_json() {
     let cases = [
         ("set a.png -o DP-1 -f fit", r#"Set { path: "a.png", output: "DP-1", fit: Some(Fit) }"#),
-        ("fit tile", r#"Fit { fit: Tile, output: "" }"#),
+        (
+            "fit tile",
+            r#"Fit(Fitting { fit: Some(Tile), output: "", wallpaper: false, follow: false, item: None })"#,
+        ),
+        (
+            "fit --follow --item abc",
+            r#"Fit(Fitting { fit: None, output: "", wallpaper: false, follow: true, item: Some("abc") })"#,
+        ),
         ("background #203040 -o DP-1", r##"Background { color: "#203040", output: "DP-1" }"##),
         ("config --json", "Config { key: None, value: None, json: true }"),
         (

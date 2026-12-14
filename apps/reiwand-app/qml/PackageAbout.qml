@@ -30,11 +30,15 @@ ColumnLayout {
         onWorded: allow.open()
     }
 
-    ListRow {
+    QQC2.Label {
         Layout.fillWidth: true
+        Layout.leftMargin: Look.e3
+        Layout.rightMargin: Look.e3
         visible: text !== ""
-        kind: "text"
-        text: String(about.info.description ?? "").replace(/<[^>]*>/g, "")
+        text: App.markup(about.info.description)
+        textFormat: Text.StyledText
+        wrapMode: Text.Wrap
+        onLinkActivated: link => browsing.ask(link, null)
     }
 
     ListRow {

@@ -82,7 +82,9 @@ fn the_tray_offers_the_app_only_where_it_is_installed() {
     assert_eq!(actions.matches("visible: actions.daemon.hasApp\n").count(), 2);
     assert!(actions.contains("openApp(\"\")") && actions.contains("openApp(\"settings\")"));
     let panel = read("../../integrations/plasma-tray/contents/ui/Panel.qml");
-    assert!(panel.contains("visible: !panel.daemon.hasApp\n") && panel.contains("visible: panel.daemon.hasApp\n"));
+    assert!(
+        panel.contains("visible: !panel.daemon.hasApp\n") && panel.contains("visible: panel.daemon.hasApp\n")
+    );
     let notes = read("../../integrations/plasma-tray/contents/ui/Notes.qml");
     assert!(notes.contains("daemon.act(\"RetryEffects\", [])") && notes.contains("i18n(\"Try again\")"));
 }
