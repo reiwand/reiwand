@@ -118,6 +118,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: controls.host.tunable
         kind: "expand"
+        objectName: "dynamic"
         text: controls.host.scene ? controls.daemon.tr("Scene settings") : controls.host.info?.kind === "web" ? controls.daemon.tr("Web settings") : controls.daemon.tr("Video settings")
     }
 

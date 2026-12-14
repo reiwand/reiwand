@@ -91,7 +91,7 @@ FocusScope {
             "text": App.tr("New preset…"),
             "place": "layouts"
         }
-    ]
+    ].concat(SettingsMachineRows.screen())
 
     implicitHeight: column.height
 

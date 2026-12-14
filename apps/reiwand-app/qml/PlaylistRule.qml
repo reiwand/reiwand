@@ -21,7 +21,7 @@ Column {
     readonly property bool full: picked.length >= limit
     readonly property bool every: picked.length === 0
     readonly property string last: kind === "weekdays" && picked.length === 1 ? picked[0] : ""
-    readonly property string dayWords: every || picked.length === 7 ? App.tr("Every day") : picked.join() === "Mon,Tue,Wed,Thu,Fri" ? App.tr("Weekdays") : picked.map(day => rules.days[day] ?? day).join(", ")
+    readonly property string dayWords: !Array.isArray(picked) ? "" : every || picked.length === 7 ? App.tr("Every day") : picked.join() === "Mon,Tue,Wed,Thu,Fri" ? App.tr("Weekdays") : picked.map(day => rules.days[day] ?? day).join(", ")
 
     function seconds(ms) {
         return ms === null ? App.tr("Default") : Number(ms / 1000).toLocaleString(Qt.locale(), "f", ms % 100 ? 2 : ms % 1000 ? 1 : 0) + " s";

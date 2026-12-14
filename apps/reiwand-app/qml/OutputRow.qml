@@ -98,12 +98,13 @@ ColumnLayout {
             scene: row.scene
         }
 
-        Column {
+        ColumnLayout {
             Layout.fillWidth: true
+            Layout.minimumWidth: 0
             spacing: Look.e1
 
             Text {
-                width: parent.width
+                Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: row.name === "" ? row.daemon.tr("Every screen") : row.details.title ?? (row.item === "" && !row.info.image ? row.daemon.tr("Background color") : row.daemon.tr("A file"))
                 textFormat: Text.PlainText
@@ -114,7 +115,7 @@ ColumnLayout {
             }
 
             Text {
-                width: parent.width
+                Layout.fillWidth: true
                 visible: text !== ""
                 wrapMode: Text.Wrap
                 text: row.name === "" ? "" : row.info.error || (row.playing ? row.daemon.tr("List %1 (%2 of %3)", row.playing.name, row.playing.position + 1, row.playing.count) : "")

@@ -11,11 +11,11 @@ FocusScope {
     readonly property var steps: [["s", 1], ["m", 60], ["h", 3600], ["d", 86400]]
     readonly property var every: {
         const text = String(playlist.rules ? playlist.rules.interval : "");
-        let total = 0;
-        for (const part of text.matchAll(/(\d+)\s*([smhd])/g))
+        let total = 0, parts = /(\d+)\s*([smhd])/g;
+        for (let part = parts.exec(text); part; part = parts.exec(text))
             total += Number(part[1]) * steps.find(step => step[0] === part[2])[1];
-        total = total > 0 ? total : 1800;
         let at = steps.length - 1;
+        total = total || 1800;
         while (at > 0 && total % steps[at][1] !== 0)
             at--;
         return [total / steps[at][1], at];

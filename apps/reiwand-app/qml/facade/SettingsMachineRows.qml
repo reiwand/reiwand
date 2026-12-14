@@ -4,6 +4,14 @@ import QtQuick
 import io.github.reiwand.app
 
 QtObject {
+    // The rows of the page of one screen, found by the search under the Screens tab.
+    function screen() {
+        return [App.tr("Wallpaper"), App.tr("General fit"), App.tr("Background color"), App.tr("List in rotation"), App.tr("HDR"), App.tr("Transition"), App.tr("Sound of this wallpaper"), App.tr("Volume of this wallpaper"), App.tr("Where the screens are"), App.tr("Filter"), App.tr("Effects left out")].map(text => ({
+                    "place": "screen",
+                    "text": text
+                }));
+    }
+
     function places() {
         return [
             ["carry", App.tr("Export my configuration…")],
@@ -29,11 +37,18 @@ QtObject {
             ["advanced", App.tr("Licenses")],
             ["advanced", App.tr("For tests")],
             ["depth", App.tr("Allow downloading the depth model")],
+            ["depth", App.tr("Smart fill")],
+            ["depth", App.tr("Saved layers")],
+            ["depth", App.tr("Details")],
+            ["depth", App.tr("Downloaded from")],
+            ["depth", App.tr("Checked with")],
+            ["depth", App.tr("Runs with")],
             ["version", App.tr("Version")],
             ["version", App.tr("Install new versions by itself")],
             ["version", App.tr("Graphics")],
             ["version", App.tr("Data model")],
             ["version", App.tr("Configuration")],
+            ["testing", App.tr("Restart the daemon now")],
             ["testing", App.tr("Surface name")],
             ["testing", App.tr("Draw with the processor")],
             ["testing", App.tr("Depth drawn by the processor")]
