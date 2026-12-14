@@ -63,7 +63,6 @@ FocusScope {
             note: App.tr("For the next folder you add")
             kind: "switch"
             checked: true
-            value: checked ? App.tr("Yes") : App.tr("No")
         }
     }
 

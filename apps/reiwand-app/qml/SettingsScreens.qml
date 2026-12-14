@@ -7,36 +7,14 @@ FocusScope {
     required property var page
     readonly property var options: App.state.options ?? {}
     readonly property bool several: page.outputs.length > 1
+    readonly property string every: several ? App.tr("On every screen") : ""
     readonly property var info: (App.state.outputs ?? {})[page.output] ?? {}
-    readonly property bool battery: App.state.on_battery === true || App.state.battery_percent !== null && App.state.battery_percent !== undefined
     readonly property var profile: page.profiles.find(entry => entry.uid === page.active) ?? null
     readonly property var quality: SettingsWords.quality(several, page.output, info, options)
     readonly property var passage: SettingsWords.transition(several, page.output, info, options)
-    readonly property var rows: [
-        {
-            "text": App.tr("Screen you adjust")
-        },
-        {
-            "text": scenes.text,
-            "value": scenes.options[scenes.current],
-            "explain": scenes.explain
-        },
-        {
-            "text": change.text,
-            "value": change.options[change.current]
-        },
-        {
-            "text": App.tr("Transition on every screen")
-        },
-        {
-            "text": calm.text,
-            "value": calm.options[calm.current],
-            "explain": calm.explain
-        },
-        {
-            "text": pause.text,
-            "value": pause.value
-        },
+    readonly property string fps: String(options["playback.max_fps"])
+    readonly property var rates: ["display", "15", "24", "30", "60", "120"].concat(["display", "15", "24", "30", "60", "120"].includes(fps) ? [] : [fps])
+    readonly property var rows: [adjust, scenes, rate, lowest, change, general, span, calm, pause, more, layouts, save].map(row => SettingsWords.entry(row)).concat([
         {
             "text": App.tr("Pause when a full-screen window covers the wallpaper"),
             "place": "pause",
@@ -51,39 +29,6 @@ FocusScope {
             "place": "pause"
         },
         {
-            "text": more.text,
-            "value": more.value
-        },
-        {
-            "text": App.tr("Every quality level"),
-            "place": "screen"
-        },
-        {
-            "text": App.tr("Highest frames per second"),
-            "place": "screen"
-        },
-        {
-            "text": App.tr("When a scene is heavy"),
-            "place": "screen"
-        },
-        {
-            "text": App.tr("Lowest quality on battery below"),
-            "place": "screen"
-        },
-        {
-            "text": App.tr("Length of the transition"),
-            "place": "screen"
-        },
-        {
-            "text": layouts.text,
-            "value": layouts.value,
-            "off": layouts.off
-        },
-        {
-            "text": App.tr("Save this layout…"),
-            "place": "layouts"
-        },
-        {
             "text": App.tr("No layout"),
             "place": "layouts"
         },
@@ -91,7 +36,7 @@ FocusScope {
             "text": App.tr("New preset…"),
             "place": "layouts"
         }
-    ].concat(SettingsMachineRows.screen())
+    ]).concat(SettingsMachineRows.screen())
 
     implicitHeight: column.height
 
@@ -99,6 +44,8 @@ FocusScope {
         id: column
 
         ListRow {
+            id: adjust
+
             visible: tab.several
             text: App.tr("Screen you adjust")
             kind: "choice"
@@ -112,12 +59,39 @@ FocusScope {
             id: scenes
 
             text: App.tr("Scene quality")
-            note: tab.quality.note
+            note: [tab.several ? App.screen(tab.page.output) : "", tab.quality.note].filter(t => t).join(" · ")
             kind: "choice"
             options: tab.quality.words
             current: tab.quality.current
-            explain: App.tr("It lowers itself on battery, when hot or if a scene weighs too much, and goes back up when it can. The other two: Save battery and Highest. Every level is in “More”.")
+            explain: App.tr("Automatic lowers itself on battery, when hot or if a scene weighs too much, and goes back up when it can. The other levels are kept even on battery.")
             onChosen: index => App.act("SetOption", [tab.quality.key, tab.quality.values[index]])
+        }
+
+        ListRow {
+            id: rate
+
+            text: App.tr("Highest frames per second")
+            note: tab.every
+            kind: "choice"
+            options: tab.rates.map(value => value === "display" ? App.tr("According to the screen") : App.tr("%1 per second", value))
+            current: Math.max(0, tab.rates.indexOf(tab.fps))
+            explain: App.tr("Fewer frames per second use less battery. According to the screen follows its refresh rate.")
+            onChosen: index => App.act("SetOption", ["playback.max_fps", tab.rates[index]])
+        }
+
+        ListRow {
+            id: lowest
+
+            text: App.tr("Lowest quality on battery")
+            note: tab.every
+            kind: "slider"
+            from: 0
+            to: 100
+            stepSize: 5
+            at: Number(tab.options["playback.lowest_below_percent"])
+            number: at > 0 ? App.tr("Below %1 %", Math.round(at)) : App.tr("Never")
+            explain: App.tr("Below this charge every scene plays at the lowest quality, whatever you fixed.")
+            onMoved: value => App.act("SetOption", ["playback.lowest_below_percent", String(Math.round(value))])
         }
 
         ListRow {
@@ -129,14 +103,15 @@ FocusScope {
             options: tab.passage.words
             current: tab.passage.current
             status: tab.passage.why
-            explain: App.tr("The passage from one wallpaper to the next. Its length is in “More”.")
+            explain: App.tr("The passage from one wallpaper to the next.")
             onChosen: index => App.act("SetOption", [tab.passage.key, tab.passage.values[index]])
         }
 
         ListRow {
+            id: general
+
             visible: tab.several
             text: App.tr("Transition on every screen")
-            note: App.tr("On every screen")
             kind: "choice"
             options: SettingsWords.passages.map(value => SettingsWords.passage(value))
             current: Math.max(0, SettingsWords.passages.indexOf(String(tab.options["transition.kind"])))
@@ -144,10 +119,24 @@ FocusScope {
         }
 
         ListRow {
+            id: span
+
+            text: App.tr("Length of the transition")
+            note: tab.every
+            kind: "slider"
+            from: 0
+            to: 3000
+            stepSize: 100
+            at: Number(tab.options["transition.duration_ms"])
+            number: SettingsWords.seconds(at)
+            onMoved: value => App.act("SetOption", ["transition.duration_ms", String(Math.round(value))])
+        }
+
+        ListRow {
             id: calm
 
             text: App.tr("Less motion")
-            note: App.tr("On every screen")
+            note: tab.every
             kind: "choice"
             options: [App.tr("Like the system"), App.tr("Always"), App.tr("Never")]
             current: Math.max(0, ["system", "always", "never"].indexOf(String(tab.options["transition.less_motion"])))
@@ -159,7 +148,7 @@ FocusScope {
             id: pause
 
             text: App.tr("Pause")
-            note: App.tr("On every screen")
+            note: tab.every
             kind: "page"
             value: App.tr("Full screen, battery, lock")
             onOpened: tab.page.open("pause", pause)
@@ -170,7 +159,7 @@ FocusScope {
 
             text: App.tr("More of %1", App.screen(tab.page.output))
             kind: "page"
-            value: App.tr("Smoothness, fill color, HDR")
+            value: tab.several ? App.tr("Wallpaper, general fit, HDR") : App.tr("Wallpaper, general fit, background color")
             onOpened: tab.page.open("screen", more)
         }
 
@@ -178,11 +167,25 @@ FocusScope {
             id: layouts
 
             text: App.tr("Layouts")
-            note: [App.tr("They keep which wallpaper goes on each screen"), layouts.off ? App.tr("useful with several screens or a laptop") : App.tr("they change by themselves when you connect or remove a screen")].join(" · ")
-            off: !tab.several && !tab.battery && tab.page.profiles.length === 0
+            note: App.tr("They keep which wallpaper goes on each screen and come back by themselves")
             kind: "page"
-            value: tab.profile ? tab.profile.name : App.tr("Save this…")
+            value: tab.profile ? tab.profile.name : tab.page.profiles.length > 0 ? App.tr("No layout") : App.tr("None yet")
             onOpened: tab.page.open("layouts", layouts)
         }
+
+        ListRow {
+            id: save
+
+            text: App.tr("Save this layout…")
+            note: App.tr("What each screen shows now, under a name")
+            kind: "page"
+            onOpened: saver.ask(save)
+        }
+    }
+
+    SettingsLayoutSave {
+        id: saver
+
+        page: tab.page
     }
 }

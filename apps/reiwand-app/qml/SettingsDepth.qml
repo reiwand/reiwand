@@ -8,6 +8,12 @@ FocusScope {
     readonly property var options: App.state.options ?? {}
     readonly property string wait: App.tr("Wait until the current work ends")
 
+    // A size in megabytes written the way this language writes numbers.
+    function mb(value) {
+        const amount = typeof value === "number" ? value / 1e6 : parseFloat(String(value));
+        return isNaN(amount) ? String(value ?? "") : App.tr("%1 MB", Number(amount).toLocaleString(Qt.locale(), "f", amount < 10 ? 1 : 0));
+    }
+
     implicitHeight: rows.height
 
     FillNote {
@@ -22,17 +28,12 @@ FocusScope {
             note: App.tr("Downloaded once, when a picture first needs it")
             kind: "switch"
             checked: part.options["models.allow_download"] !== false
-            value: checked ? App.tr("Yes") : App.tr("No")
             onToggled: App.act("SetOption", ["models.allow_download", String(checked)])
-        }
-
-        Section {
-            text: App.tr("Smart fill")
         }
 
         ListRow {
             text: App.tr("Smart fill")
-            note: fill.error !== "" ? fill.error : !fill.lama ? "" : [App.tr("%1 · license %2", fill.lama.size, fill.lama.license), fill.installed ? "" : App.tr("Pictures use the simple fill"), fill.installed || fill.allowed ? "" : App.tr("Downloads are turned off above")].filter(t => t).join(" · ")
+            note: fill.error !== "" ? fill.error : fill.lama && !fill.installed ? App.tr("The simple fill is used") : ""
             noteTone: fill.error !== "" ? "coral" : ""
             status: fill.error === "" && fill.verified ? App.tr("The smart fill is whole") : ""
             statusTone: "sprout"
@@ -61,7 +62,7 @@ FocusScope {
         ListRow {
             text: App.tr("Saved layers")
             note: App.tr("Computing the layers of a picture takes a few minutes")
-            value: fill.building.length > 0 ? App.tr("Building") : fill.sets > 0 ? App.tr("%1 sets · %2 MB", fill.sets, Math.round(fill.kept.bytes / 1e6)) : App.tr("None yet")
+            value: fill.building.length > 0 ? App.tr("Building") : fill.sets > 0 ? App.tr("%1 sets · %2", fill.sets, part.mb(fill.kept.bytes ?? 0)) : App.tr("None yet")
             number: fill.building.length > 0 ? App.tr("%1 %", Math.round(fill.building[0].total > 0 ? 100 * fill.building[0].done / fill.building[0].total : 0)) : ""
             words: [
                 {
@@ -82,6 +83,12 @@ FocusScope {
 
         ListRow {
             visible: details.open
+            text: App.tr("Size and license")
+            value: fill.lama ? [part.mb(fill.lama.size), fill.lama.license].join(" · ") : ""
+        }
+
+        ListRow {
+            visible: details.open
             text: App.tr("Downloaded from")
             value: fill.lama ? String(fill.lama.hosts) : ""
         }
@@ -95,7 +102,7 @@ FocusScope {
         ListRow {
             visible: details.open && fill.runtime !== undefined
             text: App.tr("Runs with")
-            note: fill.runtime ? [App.tr("%1 · license %2", fill.runtime.size, fill.runtime.license), fill.runtime.installed ? App.tr("Installed") : App.tr("Comes with the smart fill"), String(fill.runtime.hosts)].join(" · ") : ""
+            note: fill.runtime ? [App.tr("%1 · license %2", part.mb(fill.runtime.size), fill.runtime.license), fill.runtime.installed ? App.tr("Installed") : App.tr("Comes with the smart fill"), String(fill.runtime.hosts)].join(" · ") : ""
             value: "ONNX Runtime"
         }
     }

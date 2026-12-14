@@ -14,7 +14,7 @@ QtObject {
             "other": App.tr("other kind")
         })
     readonly property var words: ({
-            "auto": App.tr("Automatic"),
+            "auto": App.trc("graphics card", "Automatic"),
             "integrated": App.tr("Any integrated card"),
             "dedicated": App.tr("Any dedicated card"),
             "software": App.tr("Drawn by the processor instead of a graphics card, for tests")

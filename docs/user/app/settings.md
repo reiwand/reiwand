@@ -39,12 +39,17 @@ on every lock screen" picks it for all of them.
 | Row | What it sets |
 |-----|--------------|
 | "Screen you adjust" | The screen (with several). |
-| "Scene quality" | Automatic, Save battery or Maximum; the five choices are under "More of …". What you set is always respected. |
-| "Transition when the wallpaper changes" | The transition. |
+| "Scene quality" | Automatic and the four fixed levels, all in sight. What you set is always respected. |
+| "Highest frames per second", "Lowest quality on battery" | Smoothness and battery. |
+| "Transition when the wallpaper changes" | The transition; "Length of the transition" is the next row. |
 | "Less motion" | Like the system, Always, Never. |
 | "Pause" | Full screen, battery and lock. |
-| "More of …" | Smoothness, fill color and HDR. |
-| "Layouts" | Use it, Automatic rules, Rename and Delete it. |
+| "More of …" | What belongs to that screen: wallpaper, general fit, background color and, with several screens, HDR. |
+| "Layouts" | Each layout has Use it, Rules…, Rename… and Delete… on its row. |
+| "Save this layout…" | Saves what each screen shows now, under a name. |
+
+With one screen nothing says "On every screen"; with several, the rows that apply to all of them
+say so.
 
 ### Device
 
@@ -53,7 +58,7 @@ on every lock screen" picks it for all of them.
 | "Private mode" | See [Private mode](#private-mode). |
 | "Scene permissions" | Each permission of each scene is a row that withdraws it with Enter. |
 | "Sound of the scenes", "What you are listening to" and "RGB lights" | Sound, media and lights (with OpenRGB). |
-| "Advanced" | "Graphics card", HDR, "Depth quality", Maintenance ("Reload the settings", "Check the whole library"), the version and "Licenses". |
+| "Advanced" | "Graphics card", HDR, "Depth quality", Maintenance ("Reload settings", "Check the library"), the version and "Licenses". |
 
 The details of the version hold "Install new versions by itself" when Reiwand came from the
 AppImage.

@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
 import io.github.reiwand.app
 
 ColumnLayout {
@@ -24,7 +23,7 @@ ColumnLayout {
             "building_simple": notes.daemon.tr("The picture stays still until its depth layers are built. They are built with the simple fill because LaMa, which fills the hidden parts better, is not installed. You can download it from the depth tool of the editor; nothing is downloaded until you ask.")
         })
 
-    spacing: 0
+    spacing: Look.e2
 
     QQC2.Label {
         Layout.fillWidth: true
@@ -35,7 +34,11 @@ ColumnLayout {
         text: notes.errorText
         textFormat: Text.PlainText
         color: Look.coral
-        font: Kirigami.Theme.smallFont
+        lineHeight: 1.35
+        font: Qt.font({
+            "family": Look.textFont,
+            "pixelSize": Look.tFoot
+        })
     }
 
     QQC2.Label {
@@ -44,8 +47,12 @@ ColumnLayout {
         wrapMode: Text.Wrap
         text: notes.stills[notes.info.still ?? ""] ?? ""
         textFormat: Text.PlainText
-        color: Kirigami.Theme.disabledTextColor
-        font: Kirigami.Theme.smallFont
+        color: Look.mist
+        lineHeight: 1.35
+        font: Qt.font({
+            "family": Look.textFont,
+            "pixelSize": Look.tFoot
+        })
     }
 
     QQC2.Label {
@@ -54,8 +61,12 @@ ColumnLayout {
         wrapMode: Text.Wrap
         text: notes.layerNote
         textFormat: Text.PlainText
-        color: notes.layering?.state === "failed" ? Look.coral : Kirigami.Theme.disabledTextColor
-        font: Kirigami.Theme.smallFont
+        color: notes.layering?.state === "failed" ? Look.coral : Look.mist
+        lineHeight: 1.35
+        font: Qt.font({
+            "family": Look.textFont,
+            "pixelSize": Look.tFoot
+        })
     }
 
     ThinProgress {

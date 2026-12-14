@@ -20,7 +20,6 @@ FocusScope {
             text: App.tr("Pause when a full-screen window covers the wallpaper")
             kind: "switch"
             checked: part.options["pause.when_covered"] !== false
-            value: checked ? App.tr("Yes") : App.tr("No")
             explain: App.tr("When you play or watch a film in full screen, the wallpaper stops drawing and uses nothing.")
             onToggled: App.act("SetOption", ["pause.when_covered", String(checked)])
         }
@@ -48,7 +47,6 @@ FocusScope {
             text: App.tr("Pause with the screen locked")
             kind: "switch"
             checked: part.options["pause.when_locked"] !== false
-            value: checked ? App.tr("Yes") : App.tr("No")
             onToggled: App.act("SetOption", ["pause.when_locked", String(checked)])
         }
     }

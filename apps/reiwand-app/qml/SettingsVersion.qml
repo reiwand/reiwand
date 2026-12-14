@@ -23,7 +23,6 @@ FocusScope {
             visible: part.updating
             kind: "switch"
             checked: (App.state.options ?? {})["updates.auto"] !== false
-            value: checked ? App.tr("Yes") : App.tr("No")
             explain: App.tr("Once a day it asks GitHub (github.com) for the latest release of Reiwand and, when it is newer and signed with the Reiwand key, installs it. Nothing else is sent. Private mode stops it too.")
             status: checked && App.cut ? App.tr("Private mode is on: no check is made.") : ""
             onToggled: App.act("SetOption", ["updates.auto", String(checked)], "Daemon1")
@@ -44,7 +43,7 @@ FocusScope {
             text: App.tr("Configuration")
             value: part.problem === "" ? App.tr("No problems") : App.tr("Has a problem")
             explain: part.problem
-            status: part.problem === "" ? "" : App.tr("Fix the file and use “Reload the settings”.")
+            status: part.problem === "" ? "" : App.tr("Fix the file and use “Reload settings” in Advanced.")
             statusTone: "coral"
         }
     }

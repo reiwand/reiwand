@@ -35,12 +35,16 @@ FocusScope {
         }
 
         ListRow {
+            id: restart
+
             text: App.tr("Restart the wallpaper service now")
             note: off ? App.tr("Nothing waiting") : App.tr("A change waits for the next start")
             off: App.state.gpu_restart !== true && (App.state.layer_shell ?? {}).restart !== true
             words: [
                 {
-                    "text": App.tr("Restart")
+                    "text": App.tr("Restart"),
+                    "off": restart.off,
+                    "reason": App.tr("Nothing waiting")
                 }
             ]
             onWorded: App.act("Restart", [], "Daemon1")
@@ -72,14 +76,14 @@ FocusScope {
         }
 
         ListRow {
-            text: App.tr("If something does not show")
-            explain: App.tr("Reload the settings reads the configuration file again. Check the whole library looks through every folder again.")
+            text: App.tr("If something is missing")
+            explain: App.tr("Reload settings reads the configuration file again. Check the library looks through every folder again.")
             words: [
                 {
-                    "text": App.tr("Reload the settings")
+                    "text": App.tr("Reload settings")
                 },
                 {
-                    "text": App.tr("Check the whole library")
+                    "text": App.tr("Check the library")
                 }
             ]
             onWorded: index => {

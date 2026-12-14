@@ -73,19 +73,39 @@ FocusScope {
             text: App.tr("Send colors to RGB lighting")
             kind: "switch"
             checked: lights.on
-            value: checked ? App.tr("Yes") : App.tr("No")
-            explain: App.tr("Wallpapers that send colors to keyboards, mice and other lights reach them through an OpenRGB server, and only after you allow it for each package. Turn this on to let them; the address is this computer unless you change it.")
+            explain: App.tr("Keyboards, mice and other lights follow the wallpapers you allow, through an OpenRGB server.")
             onToggled: lights.set("rgb.enabled", String(checked))
         }
 
         ListRow {
+            text: App.tr("Connection")
+            note: lights.problem || (lights.status.error ? Faults.told("", lights.status.error) : "") || (!lights.on ? App.tr("Turn on sending colors to connect") : lights.status.connected ? App.tr("Connected; %1 sends the colors now.", lights.status.source ?? App.tr("nothing")) : App.tr("Not connected."))
+            noteTone: lights.problem || lights.status.error ? "coral" : lights.status.local === false ? "amber" : ""
+            words: [
+                {
+                    "text": App.tr("Connect"),
+                    "off": !lights.on,
+                    "reason": App.tr("Turn on sending colors to connect")
+                }
+            ]
+            onWorded: lights.ask("Connect", [])
+        }
+
+        ListRow {
+            id: elsewhere
+
+            text: App.tr("OpenRGB on another computer")
+            kind: "expand"
+            value: lights.status.local === false ? lights.server : ""
+        }
+
+        ListRow {
+            visible: elsewhere.open
             text: App.tr("OpenRGB server")
             kind: "field"
             fieldText: lights.server
             placeholder: "127.0.0.1:6742"
             explain: lights.status.local === false ? App.tr("The colors of your wallpaper go over the network to %1. Anyone who can watch that network could see them; use an address on this computer to keep them here.", lights.server) : ""
-            status: lights.problem || (lights.status.error ? Faults.told("", lights.status.error) : "") || (lights.status.connected ? App.tr("Connected; %1 sends the colors now.", lights.status.source ?? App.tr("nothing")) : App.tr("Not connected."))
-            statusTone: lights.problem || lights.status.error ? "coral" : lights.status.local === false ? "amber" : ""
             onEdited: text => {
                 if (text !== lights.server)
                     lights.set("rgb.server", text);
@@ -93,16 +113,9 @@ FocusScope {
         }
 
         ListRow {
-            text: App.tr("Connect")
-            kind: "page"
-            off: !lights.on
-            onOpened: lights.ask("Connect", [])
-        }
-
-        ListRow {
             id: coveredRow
 
-            text: App.tr("While a window covers the wallpaper and it pauses")
+            text: App.tr("When a covered wallpaper pauses")
             kind: "choice"
             off: !lights.pauses
             options: [App.tr("Keep following the wallpaper"), App.tr("Pause and leave the lights as they are")]
@@ -144,9 +157,14 @@ FocusScope {
         ListRow {
             text: App.tr("Test every device")
             visible: lights.devices.length > 1
-            kind: "page"
-            off: lights.status.testing === true
-            onOpened: lights.ask("Test", [-1])
+            words: [
+                {
+                    "text": App.tr("Try"),
+                    "off": lights.status.testing === true,
+                    "reason": App.tr("A test is running")
+                }
+            ]
+            onWorded: lights.ask("Test", [-1])
         }
     }
 }

@@ -84,6 +84,8 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
+        Layout.leftMargin: Look.rowSide
+        Layout.rightMargin: Look.rowEnd
         spacing: Look.e4
 
         Thumbnail {

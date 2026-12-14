@@ -88,6 +88,6 @@ source.
   address or turn them off.
 - Advanced groups the graphics card (Automatic, any integrated, any dedicated or a specific one;
   "dedicated card: not detected" if there is none), HDR (gray with "not detected" if no screen
-  supports it and it is not at Never), Depth quality, Maintenance (Reload the settings, Check the
-  whole library), the version with its details and For tests (surface name, draw with the
+  supports it and it is not at Never), Depth quality, Maintenance (Reload settings, Check the library),
+  the version with its details and For tests (surface name, draw with the
   processor). The places inside Advanced carry the full path and "Esc back" returns to Advanced.

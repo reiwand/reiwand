@@ -24,44 +24,21 @@ ColumnLayout {
             "battery": daemon.tr("on battery"),
             "quality": daemon.tr("no HDR video and no scene with bright colors at the highest quality is shown")
         })
-    readonly property var transition: info.transition ?? null
-    readonly property var kinds: ["general", "own", "fade", "none"]
-    readonly property var kindWords: ({
-            "own": daemon.tr("The wallpaper's own"),
-            "fade": daemon.tr("Fade"),
-            "none": daemon.tr("None")
-        })
-    readonly property var kindWhy: ({
-            "own": daemon.tr("Last change: the wallpaper's own transition."),
-            "chosen": daemon.tr("Last change: what you chose."),
-            "reduced": daemon.tr("Last change: a plain fade, because of less motion."),
-            "fallen": daemon.tr("Last change: a plain fade, because the wallpaper's transition could not play."),
-            "plain": daemon.tr("Last change: a plain fade, neither wallpaper brings a transition.")
-        })
-
     function like(word) {
         return daemon.tr("Like every screen: %1", word ?? "");
     }
 
     spacing: Look.e2
 
+    // With one screen the setting of every screen, in Advanced, is the only one.
     ListRow {
         Layout.fillWidth: true
+        visible: (pickers.daemon.outputs ?? []).length > 1
         kind: "choice"
         text: pickers.daemon.tr("HDR")
         note: pickers.hdr ? (pickers.hdr.active ? pickers.daemon.tr("HDR is on: %1", pickers.hdrWhy[pickers.hdr.reason] ?? pickers.hdr.reason) : pickers.daemon.tr("HDR is off: %1", pickers.hdrWhy[pickers.hdr.reason] ?? pickers.hdr.reason)) : ""
         options: pickers.hdrs.map(value => value === "none" ? pickers.like(pickers.hdrWords[String(pickers.options["playback.hdr"])]) : pickers.hdrWords[value])
         current: Math.max(0, pickers.hdrs.indexOf(pickers.hdr?.own ?? "none"))
         onChosen: index => pickers.daemon.act("SetOption", ["playback.hdr." + pickers.output, pickers.hdrs[index]])
-    }
-
-    ListRow {
-        Layout.fillWidth: true
-        kind: "choice"
-        text: pickers.daemon.tr("Transition")
-        note: pickers.kindWhy[pickers.transition?.why ?? ""] ?? ""
-        options: pickers.kinds.map(value => value === "general" ? pickers.like(pickers.kindWords[String(pickers.options["transition.kind"])]) : pickers.kindWords[value])
-        current: Math.max(0, pickers.kinds.indexOf(pickers.transition?.own ?? "general"))
-        onChosen: index => pickers.daemon.act("SetOption", ["transition.kind." + pickers.output, pickers.kinds[index]])
     }
 }

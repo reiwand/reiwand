@@ -90,7 +90,9 @@ QtObject {
     function checkLayout() {
         home(1);
         page.open("layouts");
-        same(has(page.shown.item, "Desk", "the layouts").value, App.tr("In use"), "the layout in use");
+        const desk = has(page.shown.item, "Desk", "the layouts");
+        same(desk.note.startsWith(App.tr("In use")), true, "the layout in use");
+        same(desk.words.map(word => word.text).join(" "), [App.tr("Use it"), App.tr("Rules…"), App.tr("Rename…"), App.tr("Delete…")].join(" "), "the words of a layout");
         const offer = Qt.createComponent("LayoutOffer.qml").createObject(check, {
             "host": page
         });
@@ -128,12 +130,14 @@ QtObject {
 
     function error() {
         const kept = page.sources;
-        page.sources = kept.concat([{
+        page.sources = kept.concat([
+            {
                 "uid": "lost",
                 "path": "photos/old",
                 "error": "missing",
                 "items": 3
-            }]);
+            }
+        ]);
         home(0);
         same(has(page.tabs[0], App.tr("Library folders"), "folders").note, App.tr("%1 cannot be found", "old"), "a folder that is lost");
         page.open("folders");
@@ -162,8 +166,8 @@ QtObject {
         const tab = page.tab;
         const place = page.place;
         Qt.createComponent("CarryCheck.qml").createObject(page, {
-                "page": page
-            }).exercise();
+            "page": page
+        }).exercise();
         checkWallpapers();
         checkLock();
         checkMore();

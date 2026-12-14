@@ -56,7 +56,7 @@ QtObject {
                 }
             }
         }), false, "a screen without HDR");
-        row(part, App.tr("If something does not show"));
+        row(part, App.tr("If something is missing"));
         page.open("depth");
         same(JSON.stringify(page.route), JSON.stringify([App.tr("Device"), App.tr("Advanced"), App.tr("Depth quality")]), "the route under Advanced");
         page.routeBack();
@@ -85,7 +85,7 @@ QtObject {
     function checkParts() {
         row(open("sound"), App.tr("Let scenes react to the sound that plays"));
         row(open("media"), App.tr("Fetch covers from the internet"));
-        row(open("lights"), App.tr("OpenRGB server"));
+        row(open("lights"), App.tr("OpenRGB on another computer"));
         row(open("depth"), App.tr("Allow downloading the depth model"));
         row(open("version"), App.tr("Configuration"));
         row(open("testing"), App.tr("Surface name"));

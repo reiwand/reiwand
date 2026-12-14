@@ -44,7 +44,6 @@ FocusScope {
             note: App.tr("Instead of a graphics card, slow")
             kind: "switch"
             checked: field.software
-            value: checked ? App.tr("Yes") : App.tr("No")
             explain: App.tr("Drawn by the processor instead of a graphics card, for tests")
             onToggled: App.act("SetOption", ["render.gpu", checked ? "software" : "auto"])
         }
@@ -53,7 +52,6 @@ FocusScope {
             text: App.tr("Depth drawn by the processor")
             kind: "switch"
             checked: field.options["playback.software_parallax"] === true
-            value: checked ? App.tr("Yes") : App.tr("No")
             explain: App.tr("Depth parallax with software rendering")
             onToggled: App.act("SetOption", ["playback.software_parallax", String(checked)])
         }

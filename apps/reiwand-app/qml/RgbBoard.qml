@@ -79,28 +79,33 @@ Column {
         text: board.zone ? board.target.text : board.target.name
         note: board.target.note
         value: board.dark ? (board.zone ? App.tr("Dark") : App.tr("Own mode")) : board.framed ? App.tr("Part") : App.tr("Whole picture")
-        explain: board.dark ? (board.zone ? App.tr("This zone stays dark while the rest of the device follows the wallpaper.") : App.tr("This device keeps its own mode and gets no colors.")) : board.framed ? App.tr("Takes the framed part of the picture.") : App.tr("Takes the whole picture.")
+        explain: board.dark ? (board.zone ? App.tr("This zone stays dark while the rest of the device follows the wallpaper.") : App.tr("This device keeps its own mode and gets no colors.")) : ""
         words: board.zone ? [
             {
                 "text": App.tr("Leave dark"),
-                "off": board.dark
+                "off": board.dark,
+                "reason": App.tr("It is dark already")
             },
             {
                 "text": App.tr("Whole picture"),
-                "off": !board.framed && !board.dark
+                "off": !board.framed && !board.dark,
+                "reason": App.tr("It takes the whole picture already")
             }
         ] : [
             {
                 "text": App.tr("Try"),
-                "off": board.status.testing === true || board.dark
+                "off": board.status.testing === true || board.dark,
+                "reason": board.dark ? App.tr("It keeps its own mode") : App.tr("A test is running")
             },
             {
                 "text": App.tr("Leave alone"),
-                "off": board.dark
+                "off": board.dark,
+                "reason": App.tr("It keeps its own mode")
             },
             {
                 "text": App.tr("Whole picture"),
-                "off": !board.framed && !board.dark
+                "off": !board.framed && !board.dark,
+                "reason": App.tr("It takes the whole picture already")
             }
         ]
         onWorded: index => {

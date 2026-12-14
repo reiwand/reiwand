@@ -39,7 +39,6 @@ SmallPanel {
             note: App.tr("Quality, pauses and transitions come back with it")
             kind: "switch"
             checked: false
-            value: checked ? App.tr("Yes") : App.tr("No")
         }
     }
 }

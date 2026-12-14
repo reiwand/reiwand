@@ -29,8 +29,7 @@ FocusScope {
         },
         {
             "text": lights.text,
-            "value": lights.value,
-            "off": lights.off
+            "value": lights.value
         },
         {
             "text": move.text,
@@ -60,7 +59,6 @@ FocusScope {
             text: App.tr("Private mode")
             kind: "switch"
             checked: App.cut
-            value: checked ? App.tr("On") : App.tr("Off")
             explain: App.tr("Cuts all network: sources and repositories are not updated, covers are not downloaded, web wallpapers load only files of this computer and nothing talks to your server or your phone.")
             onToggled: App.act("SetOption", ["network.private", String(checked)], "Daemon1")
         }
@@ -99,11 +97,9 @@ FocusScope {
             id: lights
 
             text: App.tr("RGB lights")
-            note: off ? App.tr("They are handled by OpenRGB, which is not running on this computer") : App.tr("Keyboards, mice and other lights follow the wallpaper")
-            kind: off ? "text" : "page"
-            off: !MachineWords.lightsFound(tab.lightsOn, tab.lightsStatus)
+            note: MachineWords.lightsFound(tab.lightsOn, tab.lightsStatus) ? App.tr("Keyboards, mice and other lights follow the wallpaper") : App.tr("They are handled by OpenRGB, which is not running on this computer")
+            kind: "page"
             value: MachineWords.lights(tab.lightsOn, tab.lightsStatus)
-            explain: off ? App.tr("Start OpenRGB and its server, or search for “OpenRGB” to change its address or turn the lights off.") : ""
             onOpened: tab.page.open("lights", lights)
         }
 

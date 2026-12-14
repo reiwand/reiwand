@@ -73,8 +73,8 @@ fn a_page_preview_shows_its_lights_and_gives_its_stream_back() {
 #[test]
 fn screens_that_show_a_page_choose_their_own_quality() {
     let files = qml_files();
-    let more = files.iter().find(|(n, _)| n == "SettingsScreenMore.qml").map(|(_, t)| t.clone()).unwrap();
-    assert!(more.contains(r#""playback.quality." + part.page.output"#));
+    let words = files.iter().find(|(n, _)| n == "SettingsWords.qml").map(|(_, t)| t.clone()).unwrap();
+    assert!(words.contains(r#""playback.quality." + output"#));
 }
 
 #[test]

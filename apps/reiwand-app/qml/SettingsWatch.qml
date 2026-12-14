@@ -7,7 +7,7 @@ Connections {
     target: App.backend
 
     function onChanged(topic) {
-        if (topic === "library" || topic === "inputs")
+        if (["library", "inputs", "playlists", "profiles", "lock"].includes(topic))
             owner.load();
     }
 }

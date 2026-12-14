@@ -23,8 +23,8 @@ Kirigami.Page {
     readonly property var tabs: [wallpapers, screens, machine]
     readonly property var words: [App.tr("Wallpapers"), App.tr("Screens"), App.tr("Device")]
     readonly property var entries: tabs.reduce((all, owner, at) => all.concat(owner.rows.map(row => Object.assign({
-                    "tab": at
-                }, row))), [])
+                "tab": at
+            }, row))), [])
     readonly property alias found: found
     readonly property var route: place === "" ? [] : [words[SettingsPlaces.tab(place)]].concat(SettingsPlaces.trail(place, output))
     readonly property var keyHints: SettingsPlaces.hints(query !== "", place, tab, bar.activeFocus)
@@ -100,15 +100,6 @@ Kirigami.Page {
         owner: page
     }
 
-    Connections {
-        target: App.backend
-
-        function onChanged(topic) {
-            if (topic === "playlists" || topic === "profiles" || topic === "lock")
-                page.load();
-        }
-    }
-
     Filter {
         id: bar
 
@@ -125,8 +116,7 @@ Kirigami.Page {
     Flickable {
         id: scroll
 
-        QQC2.ScrollBar.vertical: AlwaysBar {
-        }
+        QQC2.ScrollBar.vertical: AlwaysBar {}
         y: bar.visible ? bar.height + Look.e5 : 0
         width: parent.width
         height: parent.height - y
@@ -180,6 +170,10 @@ Kirigami.Page {
                 visible: page.query !== ""
             }
         }
+    }
+
+    SettingsFade {
+        scroll: scroll
     }
 
     SettingsPlacesList {

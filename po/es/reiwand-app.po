@@ -23705,3 +23705,100 @@ msgstr "p. ej., 9:00"
 
 msgid "has settings of its own"
 msgstr "tiene ajustes propios"
+
+msgctxt "graphics card"
+msgid "Automatic"
+msgstr "Automática"
+
+msgid "%1 sets · %2"
+msgstr "%1 conjuntos · %2"
+
+msgid "A test is running"
+msgstr "Hay una prueba en curso"
+
+msgid "After the others"
+msgstr "Después de las demás"
+
+msgid "Automatic lowers itself on battery, when hot or if a scene weighs too much, and goes back up when it can. The other levels are kept even on battery."
+msgstr "La automática baja sola con batería, con calor o si una escena pesa demasiado, y vuelve a subir cuando puede. Los demás niveles se mantienen incluso con batería."
+
+msgid "Before the others"
+msgstr "Antes que las demás"
+
+msgid "Bring back"
+msgstr "Recuperar"
+
+msgid "Check the library"
+msgstr "Revisar la biblioteca"
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid "Fix the file and use “Reload settings” in Advanced."
+msgstr "Corrige el archivo y usa «Recargar ajustes» en Avanzado."
+
+msgid "If something is missing"
+msgstr "Si falta algo"
+
+msgid "It is dark already"
+msgstr "Ya está a oscuras"
+
+msgid "It is in use"
+msgstr "Está en uso"
+
+msgid "It takes the whole picture already"
+msgstr "Ya toma toda la imagen"
+
+msgid "Keyboards, mice and other lights follow the wallpapers you allow, through an OpenRGB server."
+msgstr "Teclados, ratones y otras luces siguen los fondos que permitas, a través de un servidor de OpenRGB."
+
+msgid "Lowest quality on battery"
+msgstr "Calidad mínima con batería"
+
+msgid "OpenRGB on another computer"
+msgstr "OpenRGB en otro equipo"
+
+msgid "Reload settings"
+msgstr "Recargar ajustes"
+
+msgid "Reload settings reads the configuration file again. Check the library looks through every folder again."
+msgstr "Recargar ajustes vuelve a leer el archivo de configuración. Revisar la biblioteca vuelve a recorrer todas las carpetas."
+
+msgid "Remove the wallpaper"
+msgstr "Quitar el fondo"
+
+msgid "Rules…"
+msgstr "Reglas…"
+
+msgid "Scene quality: level %1 of 4"
+msgstr "Calidad de la escena: nivel %1 de 4"
+
+msgid "Size and license"
+msgstr "Tamaño y licencia"
+
+msgid "The passage from one wallpaper to the next."
+msgstr "El paso de un fondo al siguiente."
+
+msgid "The simple fill is used"
+msgstr "Se usa el relleno simple"
+
+msgid "They keep which wallpaper goes on each screen and come back by themselves"
+msgstr "Guardan qué fondo va en cada pantalla y vuelven solas"
+
+msgid "Turn on sending colors to connect"
+msgstr "Activa el envío de colores para conectar"
+
+msgid "Wallpaper, general fit, HDR"
+msgstr "Fondo, ajuste general, HDR"
+
+msgid "Wallpaper, general fit, background color"
+msgstr "Fondo, ajuste general, color de fondo"
+
+msgid "When a covered wallpaper pauses"
+msgstr "Cuando un fondo tapado se pausa"
+
+msgid "graphics card: class %1 of 4, estimated from its model"
+msgstr "tarjeta gráfica: clase %1 de 4, estimada según su modelo"
+
+msgid "graphics card: class %1 of 4, measured on this computer"
+msgstr "tarjeta gráfica: clase %1 de 4, medida en este equipo"

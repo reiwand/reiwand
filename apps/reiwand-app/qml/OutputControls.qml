@@ -19,18 +19,6 @@ ColumnLayout {
         {
             "text": daemon.tr("File…"),
             "act": () => dialogs.files.open()
-        },
-        {
-            "text": daemon.tr("Remove"),
-            "off": blank,
-            "reason": daemon.tr("Nothing to remove"),
-            "act": () => daemon.act("ClearWallpaper", [name])
-        },
-        {
-            "text": daemon.tr("Bring back the wallpaper"),
-            "off": !restorable,
-            "reason": daemon.tr("Nothing to bring back"),
-            "act": () => daemon.act("RestoreWallpaper", [name])
         }
     ].concat(plasma && name === "" ? [
         {
@@ -38,6 +26,22 @@ ColumnLayout {
             "act": () => daemon.act("HandBackToPlasma", [])
         }
     ] : [])
+
+    readonly property var removal: [
+        {
+            "text": daemon.tr("Remove"),
+            "tone": "coral",
+            "off": blank,
+            "reason": daemon.tr("Nothing to remove"),
+            "act": () => daemon.act("ClearWallpaper", [name])
+        },
+        {
+            "text": daemon.tr("Bring back"),
+            "off": !restorable,
+            "reason": daemon.tr("Nothing to bring back"),
+            "act": () => daemon.act("RestoreWallpaper", [name])
+        }
+    ]
 
     spacing: Look.e2
 
@@ -55,6 +59,14 @@ ColumnLayout {
 
     ListRow {
         Layout.fillWidth: true
+        kind: "text"
+        text: controls.daemon.tr("Remove the wallpaper")
+        words: controls.removal
+        onWorded: index => controls.removal[index].act()
+    }
+
+    ListRow {
+        Layout.fillWidth: true
         visible: controls.host.info.kind !== "web"
         kind: "choice"
         text: controls.daemon.tr("General fit")
@@ -65,11 +77,18 @@ ColumnLayout {
     }
 
     ListRow {
+        id: background
+
         Layout.fillWidth: true
         kind: "page"
         text: controls.daemon.tr("Background color")
-        value: controls.host.info.background ?? ""
+        value: SettingsWords.color(controls.host.info.background)
         onOpened: dialogs.colors.open()
+
+        OutputSwatch {
+            row: background
+            shade: controls.host.info.background ?? "transparent"
+        }
     }
 
     ListRow {

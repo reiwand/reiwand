@@ -83,7 +83,6 @@ FocusScope {
             noteTone: part.unmet ? "coral" : ""
             kind: "switch"
             checked: part.options["shortcuts.enabled"] === true
-            value: checked ? App.tr("Yes") : App.tr("No")
             explain: App.tr("Where the desktop cannot give them, bind the commands of the terminal tool to your own keys.")
             onToggled: part.flag("shortcuts.enabled", checked)
         }
@@ -114,7 +113,6 @@ FocusScope {
             text: App.tr("Show the number of votes")
             kind: "switch"
             checked: part.options["repos.vote_counts"] === true
-            value: checked ? App.tr("Yes") : App.tr("No")
             onToggled: part.flag("repos.vote_counts", checked)
         }
 
@@ -123,7 +121,6 @@ FocusScope {
             note: App.tr("New wallpapers in your folders appear by themselves")
             kind: "switch"
             checked: part.options["library.watch"] !== false
-            value: checked ? App.tr("Yes") : App.tr("No")
             onToggled: part.flag("library.watch", checked)
         }
     }

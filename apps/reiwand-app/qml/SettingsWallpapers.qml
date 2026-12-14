@@ -179,7 +179,6 @@ FocusScope {
             text: App.tr("Light editor")
             kind: "switch"
             checked: EditorLight.saved.light
-            value: checked ? App.tr("Yes") : App.tr("No")
             explain: App.tr("Dark ink on light paper, in the editor only. Its View menu changes it too.")
             onToggled: EditorLight.saved.light = checked
         }

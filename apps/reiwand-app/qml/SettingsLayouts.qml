@@ -9,11 +9,14 @@ FocusScope {
     property Item opener: null
     property var presets: []
 
-    function rules(profile) {
+    function when(profile) {
         const auto = profile.auto ?? {};
+        const outputs = auto.outputs ?? [];
+        const seen = App.state.outputs ?? {};
+        const among = Object.keys(seen).sort().concat(outputs.filter(name => !(name in seen)));
         const said = [];
-        if ((auto.outputs ?? []).length > 0)
-            said.push(App.tr("With %1", auto.outputs.join(" + ")));
+        if (outputs.length > 0)
+            said.push(App.tr("With %1", App.screens(outputs, among)));
         if (auto.on_battery === true)
             said.push(App.tr("on battery"));
         else if (auto.on_battery === false)
@@ -21,11 +24,13 @@ FocusScope {
         return said.length > 0 ? said.join(", ") : App.tr("Only when you choose it");
     }
 
-    function choose(profile, row) {
+    function act(profile, row, index) {
         chosen = profile;
         opener = row;
-        menu.opener = row;
-        menu.open();
+        if (index === 0)
+            App.act("Activate", [profile.uid], "Profiles1");
+        else
+            Qt.callLater(() => [rules, renamer, confirm][index - 1].open());
     }
 
     implicitHeight: rows.height
@@ -45,10 +50,25 @@ FocusScope {
                 objectName: "dynamic"
                 width: parent.width
                 text: modelData.name
-                note: part.rules(modelData)
-                value: modelData.uid === part.page.active ? App.tr("In use") : ""
-                kind: "page"
-                onOpened: part.choose(modelData, layout)
+                note: [modelData.uid === part.page.active ? App.tr("In use") : "", part.when(modelData)].filter(t => t).join(" · ")
+                words: [
+                    {
+                        "text": App.tr("Use it"),
+                        "off": layout.modelData.uid === part.page.active,
+                        "reason": App.tr("It is in use")
+                    },
+                    {
+                        "text": App.tr("Rules…")
+                    },
+                    {
+                        "text": App.tr("Rename…")
+                    },
+                    {
+                        "text": App.tr("Delete…"),
+                        "tone": "coral"
+                    }
+                ]
+                onWorded: index => part.act(modelData, layout, index)
             }
         }
 
@@ -63,10 +83,15 @@ FocusScope {
 
         ListRow {
             text: App.tr("No layout")
-            note: App.tr("Stop following a layout; what is on now stays")
-            kind: "page"
-            value: part.page.active === "" ? App.tr("In use") : ""
-            onOpened: App.act("Activate", [""], "Profiles1")
+            note: [part.page.active === "" ? App.tr("In use") : "", App.tr("Stop following a layout; what is on now stays")].filter(t => t).join(" · ")
+            words: [
+                {
+                    "text": App.tr("Use it"),
+                    "off": part.page.active === "",
+                    "reason": App.tr("It is in use")
+                }
+            ]
+            onWorded: App.act("Activate", [""], "Profiles1")
         }
 
         Section {
@@ -83,9 +108,13 @@ FocusScope {
                 width: parent.width
                 text: modelData.name
                 note: [Labels.value(modelData.value.fit), modelData.value.background].filter(word => !!word).join(" · ")
-                kind: "page"
-                value: App.tr("Delete")
-                onOpened: App.act("DeletePreset", [modelData.uid], "Profiles1")
+                words: [
+                    {
+                        "text": App.tr("Delete"),
+                        "tone": "coral"
+                    }
+                ]
+                onWorded: App.act("DeletePreset", [modelData.uid], "Profiles1")
             }
         }
 
@@ -98,39 +127,6 @@ FocusScope {
                 preset.opener = making;
                 preset.open();
             }
-        }
-    }
-
-    OptionMenu {
-        id: menu
-
-        options: [
-            {
-                "text": App.tr("Use it"),
-                "icon": "play"
-            },
-            {
-                "text": App.tr("Automatic rules"),
-                "icon": "magic-wand"
-            },
-            {
-                "text": App.tr("Change the name…"),
-                "icon": "pencil-simple"
-            },
-            {
-                "text": App.tr("Delete it…"),
-                "icon": "trash",
-                "tone": "coral"
-            }
-        ]
-        onChosen: index => {
-            const profile = part.chosen;
-            if (!profile)
-                return;
-            if (index === 0)
-                App.act("Activate", [profile.uid], "Profiles1");
-            else
-                Qt.callLater(() => [rules, renamer, confirm][index - 1].open());
         }
     }
 

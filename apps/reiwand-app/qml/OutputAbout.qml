@@ -9,15 +9,29 @@ ColumnLayout {
     required property var reasons
     readonly property var lost: row.info.left_out ?? []
 
+    // A line of the foot, on the left edge of the rows' text and with the spacing of their notes.
+    component Foot: SmallNote {
+        Layout.leftMargin: Look.rowSide
+        Layout.rightMargin: Look.rowEnd
+        lineHeight: 1.35
+        font: Qt.font({
+            "family": Look.textFont,
+            "pixelSize": Look.tFoot
+        })
+        color: Look.mist
+    }
+
     spacing: Look.e2
 
     OutputNotes {
         Layout.fillWidth: true
+        Layout.leftMargin: Look.rowSide
+        Layout.rightMargin: Look.rowEnd
         info: about.row.info
         daemon: about.row.daemon
     }
 
-    SmallNote {
+    Foot {
         visible: about.row.pkg.photosensitive === true
         text: about.row.allowed ? about.row.daemon.tr("Flashes or shows fast patterns; you allowed it") : about.row.daemon.tr("Flashes or shows fast patterns that can trigger seizures")
         color: about.row.allowed ? Look.mist : Look.coral
@@ -25,6 +39,8 @@ ColumnLayout {
 
     PrivacyNotice {
         Layout.fillWidth: true
+        Layout.leftMargin: Look.rowSide
+        Layout.rightMargin: Look.rowEnd
         exposes: about.row.pkg.exposes ?? []
         reduced: about.row.info.sandbox === "reduced"
     }
@@ -43,7 +59,7 @@ ColumnLayout {
         onWorded: about.row.daemon.act("Confirm", [[about.row.item], "mature"], "Library1")
     }
 
-    SmallNote {
+    Foot {
         visible: about.row.credit !== null
         text: about.row.credit ? [about.row.credit.title, about.row.credit.attribution, about.row.credit.license].filter(t => t).join(" · ") : ""
     }
@@ -62,17 +78,17 @@ ColumnLayout {
         onWorded: about.row.daemon.act("RetryEffects", [])
     }
 
-    SmallNote {
+    Foot {
         visible: about.row.info.particles === "cpu"
         text: about.row.daemon.tr("Its particles run on the processor, so fewer of them are shown")
     }
 
-    SmallNote {
+    Foot {
         visible: !!about.row.info.quality
         text: about.row.info.quality ? about.reasons.level(about.row.info, about.row.daemon.state) : ""
     }
 
-    SmallNote {
+    Foot {
         visible: about.row.info.shown_fit !== about.row.info.fit
         text: about.row.info.own_fit ? about.row.daemon.tr("This wallpaper has its own fit: %1", about.row.daemon.value(about.row.info.shown_fit)) : about.row.daemon.tr("This picture has its own placement: %1", about.row.daemon.value(about.row.info.shown_fit))
     }

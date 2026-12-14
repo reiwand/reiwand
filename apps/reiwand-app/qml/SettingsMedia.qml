@@ -25,7 +25,6 @@ FocusScope {
             text: App.tr("Fetch covers from the internet")
             kind: "switch"
             checked: part.remote
-            value: checked ? App.tr("Yes") : App.tr("No")
             explain: App.tr("Some players give the address of a cover on the internet instead of a file. With this on, such a cover is downloaded (at most 4 MiB, within 5 seconds) while an allowed wallpaper shows it, so that site learns that the track plays here; covers stay in memory only.")
             onToggled: App.act("SetOption", ["media.remote_covers", String(checked)], "Daemon1")
         }

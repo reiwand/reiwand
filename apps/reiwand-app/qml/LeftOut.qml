@@ -30,9 +30,11 @@ QtObject {
             "slow": daemon.tr("lowered because its frames took too long on the graphics card"),
             "user": daemon.tr("chosen by you")
         };
-        const quality = daemon.tr("Quality %1 of 3", info.quality.slice(1));
+        // Both scales are told from 1 to 4, so the weakest card is not “0”.
+        const quality = daemon.tr("Scene quality: level %1 of 4", Number(info.quality.slice(1)) + 1);
         const tier = String(state?.tier ?? "").slice(1);
-        const card = !tier ? "" : state.tier_measured ? daemon.tr("graphics card power %1 of 3 (3 is the strongest), measured on this computer", tier) : daemon.tr("graphics card power %1 of 3 (3 is the strongest), estimated from its model", tier);
+        const rank = Number(tier) + 1;
+        const card = !tier ? "" : state.tier_measured ? daemon.tr("graphics card: class %1 of 4, measured on this computer", rank) : daemon.tr("graphics card: class %1 of 4, estimated from its model", rank);
         return [[reasons[info.quality_reason] ? quality + ": " + reasons[info.quality_reason] : quality, card].filter(t => t).join(" · "), timing(info)].filter(t => t).join("\n");
     }
 

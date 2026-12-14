@@ -17,9 +17,9 @@ SmallPanel {
     function set(key, value) {
         trouble = "";
         profile && App.act("SetAuto", [profile.uid, key, value], "Profiles1", () => {}, failed => {
-                asked = null;
-                trouble = Faults.said(failed);
-            });
+            asked = null;
+            trouble = Faults.said(failed);
+        });
     }
 
     function toggle(name) {
@@ -69,17 +69,15 @@ SmallPanel {
     ListRow {
         id: priority
 
+        readonly property var levels: [10, 0, -10]
+        readonly property int stored: panel.profile?.priority ?? 0
+
         width: panel.width - 2 * Look.e4
-        kind: "field"
+        kind: "choice"
         text: App.tr("Priority")
-        fieldText: String(panel.profile?.priority ?? 0)
-        onEdited: text => {
-            const value = Number(text.trim());
-            if (text.trim() !== "" && Number.isInteger(value) && value >= -1000 && value <= 1000)
-                panel.set("priority", value);
-            else
-                fieldText = String(panel.profile?.priority ?? 0);
-        }
+        options: [App.tr("Before the others"), App.tr("Normal"), App.tr("After the others")]
+        current: stored > 5 ? 0 : stored < -5 ? 2 : 1
+        onChosen: index => panel.set("priority", levels[index])
     }
 
     ListRow {
