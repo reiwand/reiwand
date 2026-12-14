@@ -8,7 +8,7 @@ ColumnLayout {
     required property var daemon
     required property int screens
     property bool details: false
-    readonly property bool broken: daemon.lastError !== ""
+    readonly property bool broken: daemon.pollError !== ""
 
     visible: broken || screens === 0
     spacing: Look.e2
@@ -22,7 +22,7 @@ ColumnLayout {
 
     Words {
         Layout.fillWidth: true
-        text: notice.broken ? i18n("The wallpaper service is not answering") : i18n("No screen shows Reiwand")
+        text: notice.broken ? i18n("Reiwand's wallpaper service is not running") : i18n("No screen shows Reiwand")
         title: true
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
@@ -44,7 +44,7 @@ ColumnLayout {
 
         Command {
             glyph: "arrow-clockwise"
-            text: i18n("Restart the service")
+            text: i18n("Start it again")
             onClicked: notice.daemon.restart()
         }
 
@@ -58,7 +58,7 @@ ColumnLayout {
     Words {
         Layout.fillWidth: true
         visible: notice.broken && notice.details
-        text: notice.daemon.lastError
+        text: notice.daemon.pollError
         soft: true
         font.pixelSize: Look.tFoot
         wrapMode: Text.Wrap

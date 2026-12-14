@@ -10,9 +10,7 @@ PlasmaExtras.Representation {
     readonly property var current: daemon.current
     readonly property var names: Object.keys(current.outputs ?? {})
     readonly property bool single: names.length === 1
-    property string view: "main"
-    property string target: ""
-    readonly property var own: rows.rowOf(single ? names[0] : target)
+    readonly property bool live: daemon.pollError === "" && names.length > 0
     readonly property bool shortcut: (current.options ?? {})["shortcuts.enabled"] === true
     readonly property string keys: String((current.options ?? {})["shortcuts.next"])
     readonly property var screen: (current.outputs ?? {})[names.length > 0 ? names[0] : ""] ?? ({})
@@ -51,17 +49,8 @@ PlasmaExtras.Representation {
         dressed(screen.tones ?? null);
     }
     onScreenChanged: dressed(screen.tones ?? null)
-    onNamesChanged: {
-        if (view === "screen" && !names.includes(target))
-            view = "main";
-    }
-
     background: Rectangle {
         color: Look.night
-    }
-
-    Choose {
-        daemon: panel.daemon
     }
 
     footer: Asks {
@@ -69,20 +58,15 @@ PlasmaExtras.Representation {
         inputs: panel.daemon.inputs
     }
 
-    Component {
-        id: controls
+    function reset() {
+        scroll.contentY = 0;
+        notice.details = false;
+    }
 
-        Item {
-            implicitHeight: head.implicitHeight
-
-            Head {
-                id: head
-
-                x: Look.e4
-                width: parent.width - 2 * Look.e4
-                daemon: panel.daemon
-            }
-        }
+    function opened() {
+        reset();
+        if (live)
+            head.pause.forceActiveFocus();
     }
 
     contentItem: Flickable {
@@ -100,31 +84,16 @@ PlasmaExtras.Representation {
             width: scroll.width
             spacing: Look.e3
 
-            Head {
-                Layout.fillWidth: true
-                Layout.margins: Look.e4
-                Layout.bottomMargin: 0
-                visible: panel.view === "main" && !panel.single
-                titled: !panel.single
-                daemon: panel.daemon
-            }
-
-            Option {
-                Layout.fillWidth: true
-                visible: panel.view !== "main"
-                glyph: "caret-left"
-                text: panel.view === "screen" ? panel.daemon.screen(panel.target) : i18n("More")
-                onClicked: panel.view = "main"
-            }
-
             Updated {
                 Layout.fillWidth: true
                 Layout.margins: Look.e4
-                Layout.topMargin: 0
+                Layout.bottomMargin: 0
                 daemon: panel.daemon
             }
 
             Notice {
+                id: notice
+
                 Layout.fillWidth: true
                 Layout.margins: Look.e4
                 daemon: panel.daemon
@@ -135,63 +104,63 @@ PlasmaExtras.Representation {
                 id: rows
 
                 Layout.fillWidth: true
-                Layout.leftMargin: Look.e4
-                Layout.rightMargin: Look.e4
-                visible: panel.view === "main"
+                Layout.topMargin: panel.single ? 0 : Look.e4
+                Layout.leftMargin: panel.single ? 0 : Look.e4
+                Layout.rightMargin: panel.single ? 0 : Look.e4
+                visible: panel.live
                 daemon: panel.daemon
                 names: panel.names
-                below: panel.single ? controls : null
-                onMore: name => {
-                    panel.target = name;
-                    panel.view = "screen";
-                }
+            }
+
+            Head {
+                id: head
+
+                Layout.fillWidth: true
+                Layout.leftMargin: Look.e4
+                Layout.rightMargin: Look.e4
+                visible: panel.live
+                daemon: panel.daemon
+                next: panel.single ? panel.names[0] : ""
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
-                visible: panel.view === "main" && panel.names.length > 0
+                Layout.bottomMargin: Look.e2
                 spacing: 0
 
                 Option {
                     Layout.fillWidth: true
+                    visible: panel.live
                     glyph: "swap"
-                    text: i18n("Change with preview…")
+                    text: i18n("Change wallpaper…")
                     hint: panel.shortcut ? panel.keys.split("+").join(" ") : ""
-                    onClicked: panel.daemon.browse("")
+                    onClicked: panel.daemon.browse(panel.single ? panel.names[0] : "")
                 }
 
                 Option {
                     Layout.fillWidth: true
-                    glyph: "sliders-horizontal"
-                    text: panel.single ? i18n("More") : i18n("More · all screens")
-                    more: true
-                    onClicked: panel.view = "more"
+                    visible: panel.daemon.hasApp
+                    glyph: "arrow-square-out"
+                    text: i18n("Open Reiwand")
+                    onClicked: panel.daemon.openApp("")
                 }
-            }
 
-            More {
-                Layout.fillWidth: true
-                visible: panel.view === "more"
-                daemon: panel.daemon
-            }
-
-            Loader {
-                Layout.fillWidth: true
-                active: panel.own !== null && (panel.view === "screen" || panel.view === "more" && panel.single)
-                visible: active
-
-                sourceComponent: Own {
-                    daemon: panel.daemon
-                    row: panel.own
+                Toast {
+                    Layout.fillWidth: true
+                    Layout.margins: Look.e3
+                    Layout.bottomMargin: 0
+                    text: panel.daemon.actionError
                 }
-            }
 
-            Foot {
-                Layout.fillWidth: true
-                Layout.margins: Look.e4
-                Layout.topMargin: 0
-                visible: panel.view === "main" && !panel.daemon.hasApp
-                daemon: panel.daemon
+                Words {
+                    Layout.fillWidth: true
+                    Layout.margins: Look.e4
+                    visible: !panel.daemon.hasApp
+                    text: i18n("Other settings: reiwand-ctl")
+                    soft: true
+                    font.pixelSize: Look.tFoot
+                    wrapMode: Text.Wrap
+                }
             }
         }
     }

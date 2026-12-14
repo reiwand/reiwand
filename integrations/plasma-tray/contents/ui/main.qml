@@ -16,7 +16,7 @@ PlasmoidItem {
     Plasmoid.status: consent.ask.inputs.length > 0 || ((daemon.stale || daemon.flatpakNewer) && !daemon.later) ? PlasmaCore.Types.NeedsAttentionStatus : PlasmaCore.Types.ActiveStatus
     Plasmoid.contextualActions: actions.list
     toolTipMainText: "Reiwand"
-    toolTipSubText: daemon.lastError || (paused ? i18n("Paused") : i18n("Playing"))
+    toolTipSubText: daemon.lastError || (paused ? i18n("Paused") : "")
     fullRepresentation: Panel {
         daemon: root.daemon
     }
@@ -28,6 +28,9 @@ PlasmoidItem {
         if (root.expanded) {
             daemon.refresh();
             daemon.probe?.check();
+            root.fullRepresentationItem?.opened();
+        } else {
+            root.fullRepresentationItem?.reset();
         }
     }
 

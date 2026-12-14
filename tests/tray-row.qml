@@ -13,7 +13,6 @@ Item {
         property var decided: []
         property var asked: []
         property var acts: []
-        property var opened: []
 
         function i18n(text, first, second, third) {
             return [text, first, second, third].filter(part => part !== undefined).join(" ");
@@ -36,7 +35,6 @@ Item {
             }
 
             signal updated(string topic, var ids)
-            signal choose(string name)
 
             function query(member, args, iface, onReply) {
                 row.asked.push(member);
@@ -62,8 +60,6 @@ Item {
                 return path;
             }
         }
-
-        onMore: name => opened.push(name)
     }
 
     App.Thumbnail {
@@ -98,12 +94,12 @@ Item {
             tryVerify(() => row.thumb !== "");
             compare(row.asked, ["GetItem", "Thumbnail"]);
             tryCompare(row, "title", "Storm");
-            const next = find(row, item => String(item.text ?? "") === "Next");
-            const choose = find(row, item => String(item.text ?? "") === "Choose…");
-            const more = find(row, item => item.glyph === "dots-three");
-            const where = find(row, item => String(item.text ?? "").startsWith("Monitor · "));
-            compare(next.enabled, false);
-            compare(where.text, "Monitor · no playlist running");
+            const next = find(row, item => item.glyph === "skip-forward");
+            const heart = find(row, item => item.glyph === "heart");
+            const where = find(row, item => String(item.text ?? "") === "Monitor");
+            compare([next.visible, where !== null], [false, true]);
+            compare(find(row, item => String(item.text ?? "") === "Choose…"), null);
+            compare(find(row, item => item.glyph === "dots-three"), null);
             compare(find(row, item => String(item.text ?? "").startsWith("Mature content")), null);
             row.info = {
                 "item": "A",
@@ -113,15 +109,11 @@ Item {
                     "count": 3
                 }
             };
-            compare(next.enabled, true);
+            compare(next.visible, true);
             mouseClick(next);
             compare(row.acts, [["Playlists1", "Next", "X-1"]]);
-            let chosen = [];
-            row.daemon.choose.connect(name => chosen.push(name));
-            mouseClick(choose);
-            compare(chosen, ["X-1"]);
-            mouseClick(more);
-            compare(row.opened, ["X-1"]);
+            mouseClick(heart);
+            compare(row.acts[1], ["Library1", "SetFavorite", ["A"], true]);
         }
 
         function test_the_app_reveals_with_a_key() {

@@ -49,11 +49,6 @@ msgstr "Ahora no"
 msgid "Details"
 msgstr "Detalles"
 
-#: integrations/plasma-tray/contents/ui/Choose.qml
-#, kde-format
-msgid "Images and videos"
-msgstr "Imágenes y vídeos"
-
 #: integrations/plasma-tray/contents/ui/Consent.qml
 msgid "Follow the sound that plays"
 msgstr "Seguir el sonido que se reproduce"
@@ -187,12 +182,6 @@ msgstr "Abrir Reiwand"
 #, kde-format
 msgid "Settings…"
 msgstr "Ajustes…"
-
-#: integrations/plasma-tray/contents/ui/Foot.qml
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "The other settings: in Settings… or with reiwand-ctl"
-msgstr "Los demás ajustes: en Ajustes… o con reiwand-ctl"
 
 #: integrations/plasma-tray/contents/ui/Head.qml
 #, kde-format
@@ -362,46 +351,6 @@ msgstr ""
 msgid "Automatic quality would lower it."
 msgstr "La calidad automática la bajaría."
 
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "Never"
-msgstr "Nunca"
-
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "Always"
-msgstr "Siempre"
-
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "Below 20 %"
-msgstr "Por debajo del 20 %"
-
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "Let scenes play their sounds"
-msgstr "Dejar que las escenas reproduzcan sus sonidos"
-
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "Let scenes react to the sound that plays"
-msgstr "Dejar que las escenas reaccionen al sonido que suena"
-
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "Silence wallpapers while another application plays sound"
-msgstr "Silenciar los fondos mientras otra aplicación reproduce sonido"
-
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "Allow wallpapers that flash"
-msgstr "Permitir los fondos que destellan"
-
-#: integrations/plasma-tray/contents/ui/More.qml
-#, kde-format
-msgid "Pause on battery"
-msgstr "Pausar con batería"
-
 #: integrations/plasma-tray/contents/ui/Names.qml
 msgid "Sound"
 msgstr "Sonido"
@@ -464,11 +413,6 @@ msgstr "Probar de nuevo"
 
 #: integrations/plasma-tray/contents/ui/Notice.qml
 #, kde-format
-msgid "The wallpaper service is not answering"
-msgstr "El servicio del fondo no responde"
-
-#: integrations/plasma-tray/contents/ui/Notice.qml
-#, kde-format
 msgid "No screen shows Reiwand"
 msgstr "Ninguna pantalla muestra Reiwand"
 
@@ -476,173 +420,6 @@ msgstr "Ninguna pantalla muestra Reiwand"
 #, kde-format
 msgid "Choose Reiwand as the wallpaper type in the desktop settings."
 msgstr "Elige Reiwand como tipo de fondo en los ajustes del escritorio."
-
-#: integrations/plasma-tray/contents/ui/Notice.qml
-#, kde-format
-msgid "Restart the service"
-msgstr "Reiniciar el servicio"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Fill"
-msgstr "Rellenar"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Fit"
-msgstr "Ajuste"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Stretch"
-msgstr "Estirar"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Center"
-msgstr "Centrar"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Tile"
-msgstr "Mosaico"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "None"
-msgstr "Ninguno"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Warm"
-msgstr "Cálido"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Cool"
-msgstr "Frío"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Golden"
-msgstr "Dorado"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Vivid"
-msgstr "Vivo"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Punch"
-msgstr "Intenso"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Subdued"
-msgstr "Apagado"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Matte"
-msgstr "Mate"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Faded"
-msgstr "Desvaído"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Black and white"
-msgstr "Blanco y negro"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Noir"
-msgstr "Negro intenso"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Sepia"
-msgstr "Sepia"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Dusk"
-msgstr "Crepúsculo"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Mint"
-msgstr "Menta"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Rose"
-msgstr "Rosa"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Night"
-msgstr "Noche"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Favorite"
-msgstr "Favorito"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Filter"
-msgstr "Filtro"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Let clicks and taps on this screen reach its wallpaper"
-msgstr "Dejar que los clics y toques de esta pantalla lleguen a su fondo"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Remove the wallpaper of this screen"
-msgstr "Quitar el fondo de esta pantalla"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Go back to Plasma's wallpaper"
-msgstr "Volver al fondo de Plasma"
-
-#: integrations/plasma-tray/contents/ui/Own.qml
-#, kde-format
-msgid "Bring back the previous one"
-msgstr "Recuperar el anterior"
-
-#: integrations/plasma-tray/contents/ui/Panel.qml
-#, kde-format
-msgid "More"
-msgstr "Más"
-
-#: integrations/plasma-tray/contents/ui/Panel.qml
-#, kde-format
-msgid "Change with preview…"
-msgstr "Cambiar con vista previa…"
-
-#: integrations/plasma-tray/contents/ui/Panel.qml
-#, kde-format
-msgid "More · all screens"
-msgstr "Más · todas las pantallas"
-
-#: integrations/plasma-tray/contents/ui/Permits.qml
-msgid ""
-"Reiwand could not change this permission now; try again, or change it in "
-"Reiwand."
-msgstr ""
-"Reiwand no pudo cambiar este permiso ahora; vuelve a intentarlo o cámbialo "
-"en Reiwand."
-
-#: integrations/plasma-tray/contents/ui/Permits.qml
-msgid "Permissions of this wallpaper"
-msgstr "Permisos de este fondo"
 
 #: integrations/plasma-tray/contents/ui/Restart.qml
 #, kde-format
@@ -700,35 +477,14 @@ msgstr "«%1», %2 de %3"
 
 #: integrations/plasma-tray/contents/ui/ScreenRow.qml
 #, kde-format
-msgid "no list running"
-msgstr "sin lista en marcha"
-
-#: integrations/plasma-tray/contents/ui/ScreenRow.qml
-#, kde-format
 msgid "Next"
 msgstr "Siguiente"
-
-#: integrations/plasma-tray/contents/ui/ScreenRow.qml
-#, kde-format
-msgid "Choose…"
-msgstr "Elegir…"
-
-#: integrations/plasma-tray/contents/ui/ScreenRow.qml
-#, kde-format
-msgid "Favorite, Fit, Filter and remove"
-msgstr "Favorito, ajuste, filtro y quitar"
 
 #: integrations/plasma-tray/contents/ui/Status.qml
 #: integrations/plasma-tray/contents/ui/main.qml
 #, kde-format
 msgid "Paused"
 msgstr "En pausa"
-
-#: integrations/plasma-tray/contents/ui/Status.qml
-#: integrations/plasma-tray/contents/ui/main.qml
-#, kde-format
-msgid "Playing"
-msgstr "Reproduciendo"
 
 #: integrations/plasma-tray/contents/ui/Updated.qml
 #, kde-format
@@ -787,16 +543,6 @@ msgstr "Reiniciar Plasma"
 #, kde-format
 msgid "Later"
 msgstr "Más tarde"
-
-#: integrations/plasma-tray/contents/ui/Volume.qml
-#, kde-format
-msgid "Unmute"
-msgstr "Activar el sonido"
-
-#: integrations/plasma-tray/contents/ui/Volume.qml
-#, kde-format
-msgid "Mute all"
-msgstr "Silenciar todo"
 
 #: integrations/plasma-tray/contents/ui/Volume.qml
 #, kde-format
@@ -941,3 +687,43 @@ msgid ""
 msgstr ""
 "Esta escena dibuja más triángulos de modelos de los que aguanta este equipo:"
 " puede perder fotogramas y gastar más batería en cualquier nivel."
+
+#: integrations/plasma-tray/contents/ui/ScreenRow.qml
+#, kde-format
+msgid "Add to favorites"
+msgstr "Añadir a favoritos"
+
+#: integrations/plasma-tray/contents/ui/ScreenRow.qml
+#, kde-format
+msgid "Remove from favorites"
+msgstr "Quitar de favoritos"
+
+#: integrations/plasma-tray/contents/ui/Volume.qml
+#, kde-format
+msgid "Mute everything"
+msgstr "Silenciar todo"
+
+#: integrations/plasma-tray/contents/ui/Volume.qml
+#, kde-format
+msgid "Unmute everything"
+msgstr "Activar todo el sonido"
+
+#: integrations/plasma-tray/contents/ui/Notice.qml
+#, kde-format
+msgid "Reiwand's wallpaper service is not running"
+msgstr "El servicio de fondos de Reiwand no está funcionando"
+
+#: integrations/plasma-tray/contents/ui/Notice.qml
+#, kde-format
+msgid "Start it again"
+msgstr "Volver a iniciarlo"
+
+#: integrations/plasma-tray/contents/ui/Panel.qml
+#, kde-format
+msgid "Change wallpaper…"
+msgstr "Cambiar fondo…"
+
+#: integrations/plasma-tray/contents/ui/Panel.qml
+#, kde-format
+msgid "Other settings: reiwand-ctl"
+msgstr "Los demás ajustes: reiwand-ctl"

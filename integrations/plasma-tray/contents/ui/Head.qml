@@ -6,7 +6,8 @@ ColumnLayout {
     id: head
 
     required property var daemon
-    property bool titled: false
+    property string next: ""
+    readonly property bool listed: next !== "" && ((current.outputs ?? {})[next] ?? {}).playlist != null
     readonly property var current: daemon.current
     readonly property bool paused: current.paused === true
     readonly property bool muted: current.muted === true
@@ -14,25 +15,6 @@ ColumnLayout {
 
     enabled: daemon.pollError === ""
     spacing: Look.e3
-
-    RowLayout {
-        Layout.fillWidth: true
-        visible: head.titled
-
-        Words {
-            text: "Reiwand"
-            title: true
-            font.pixelSize: Look.tRow
-        }
-
-        Item {
-            Layout.fillWidth: true
-        }
-
-        Status {
-            paused: head.paused
-        }
-    }
 
     Rectangle {
         Layout.preferredHeight: Look.controlHeight
@@ -80,6 +62,22 @@ ColumnLayout {
 
             Rectangle {
                 Layout.fillHeight: true
+                visible: head.listed
+                implicitWidth: Look.line
+                color: Look.nightLine
+            }
+
+            Command {
+                Layout.fillHeight: true
+                visible: head.listed
+                quiet: true
+                glyph: "skip-forward"
+                text: i18n("Next")
+                onClicked: head.daemon.act("Next", [head.next], "Playlists1")
+            }
+
+            Rectangle {
+                Layout.fillHeight: true
                 implicitWidth: Look.line
                 color: Look.nightLine
             }
@@ -88,7 +86,6 @@ ColumnLayout {
                 id: volume
 
                 Layout.fillHeight: true
-                Layout.rightMargin: Look.e3
                 muted: head.muted
                 onSpeakerClicked: head.daemon.act("SetMuted", [!head.muted])
                 onMoved: owner.set(volume.value)

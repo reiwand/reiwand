@@ -139,16 +139,16 @@ the panel names. `scripts/package.sh` and the Flatpak recipe run it; the `conten
 not stored in the repository.
 
 - The tones of each screen are published by the daemon in `GetState` (`outputs.<screen>.tones`, see
-  `dbus.md`); the panel dresses with those of the first screen or, in the view of one screen, with
-  those of that one. Without a wallpaper to derive them from it uses the fixed tones.
-- With one screen, its cover is the header of the menu. With more than one there is a row per screen
-  (thumbnail, wallpaper name, *Next*, *Choose…* and *⋯*), and *⋯* opens the view of that screen:
-  *Favorite*, *Fit*, *Filter*, clicks and taps, *Remove the wallpaper of this screen*, *Back to the
-  Plasma wallpaper* and *Recover the previous one*.
-- *Change with preview…* calls `Playlists1.Browse` and shows on the right the key of
-  `shortcuts.next` if `shortcuts.enabled` is on.
-- *More* gathers the four switches for sound and flashes and *Pause on battery* (Never, Always or
-  below 20 %).
+  `dbus.md`); the panel dresses with those of the first screen. Without a wallpaper to derive them
+  from it uses the fixed tones.
+- With one screen, its cover is the header of the menu (a click opens the app). With more than one
+  there is a row per screen (thumbnail, wallpaper name, *Next* while a list runs, *Favorite*).
+  There is no second view: the panel always opens on this one, scrolled to the top.
+- *Change wallpaper…* calls `Playlists1.Browse` and shows on the right the key of
+  `shortcuts.next` if `shortcuts.enabled` is on. *Open Reiwand* follows it while the app is
+  installed.
+- The tray sets no option: sound, flashes, pause on battery, fit, filter, clicks and removing a
+  wallpaper are set in the app.
 - The row of a screen does not say why a wallpaper is still: the reason is read only in the terminal
   (`reiwand-ctl status`). A scene too heavy for the computer keeps its notice.
 - The profile is not chosen in the tray: it is done in the app. The thumbnail of an adult

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls as QQC2
 import "../look"
 
 Item {
@@ -44,11 +45,10 @@ Item {
     Rectangle {
         id: pill
 
-        readonly property int pad: Look.e1
+        readonly property int pad: Look.e2
 
         anchors.fill: parent
-        anchors.topMargin: Look.line * 2
-        anchors.bottomMargin: Look.line * 2
+        anchors.margins: Look.e1
         visible: volume.lit
         radius: height / 2
         color: Qt.rgba(Look.frost.r, Look.frost.g, Look.frost.b, 0.1)
@@ -70,7 +70,10 @@ Item {
             quiet: true
             glyph: volume.muted ? "speaker-slash" : "speaker-high"
             text: ""
-            Accessible.name: volume.muted ? i18n("Unmute") : i18n("Mute all")
+            Accessible.name: volume.muted ? i18n("Unmute everything") : i18n("Mute everything")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: 600
+            QQC2.ToolTip.text: volume.muted ? i18n("Unmute everything") : i18n("Mute everything")
             onClicked: volume.speakerClicked()
         }
 
@@ -78,6 +81,7 @@ Item {
             id: level
 
             Layout.preferredWidth: 84
+            Layout.rightMargin: Look.e1
             from: 0
             to: 1
             wheelEnabled: false

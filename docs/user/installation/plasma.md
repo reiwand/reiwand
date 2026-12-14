@@ -37,24 +37,20 @@ without starting again.
 
 ## The tray icon
 
-The Reiwand tray icon gathers the basics with the look of the app:
+The Reiwand tray icon keeps the operations used most at hand, with the look of the app:
 
-- pause or resume, mute and the volume;
-- a cover or a row per screen with the thumbnail and the name of its wallpaper;
-- the buttons *Next* (only with a list running), *Choose…* and *⋯* (favorite, adjust, filter and
-  remove the wallpaper);
-- *Change with preview…*;
-- *More* (sound, flashes and pause on battery).
+- the wallpaper of each screen, with its name and *Favorite* (with several screens, one row each,
+  with *Next* while a list runs there);
+- pause or resume, *Next* while a list runs, mute and the volume;
+- *Change wallpaper…*, which opens the library picker;
+- *Open Reiwand*, also from a click on the picture.
 
 If the wallpaper flashes or is still, the row says so. The tray also asks what to allow to a scene
 that asks for something.
 
-Everything else is in the app:
-
-- *Open Reiwand* opens it (the Reiwand icon in the header of the panel, or the right-click menu of the tray icon).
-- *Settings…* opens it directly on its *Settings* page, with the fit mode, the background color,
-  the filter and the list of each screen or of all at once, the settings of each scene, the frames
-  per second, the pauses and the transitions.
+Everything else is in the app: the fit mode, the filter, clicks and taps, removing the wallpaper of
+a screen, the sound and flashing switches and the pause on battery. *Settings…* in the right-click
+menu of the tray icon opens the app on its *Settings* page.
 
 ## The filter
 

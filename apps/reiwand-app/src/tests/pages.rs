@@ -57,11 +57,9 @@ fn the_tray_leaves_every_advanced_setting_to_the_settings_page() {
         let quoted = format!("\"{call}\"");
         assert!(!tray.contains(&quoted) && settings.contains(&quoted), "{call}");
     }
-    let options: Vec<&str> = tray.split("\"playback.").skip(1).filter_map(|s| s.split('"').next()).collect();
-    let only = ["scene_sound", "scene_capture", "duck", "allow_flashing"];
-    assert_eq!(options, only, "the tray sets only the sound switches and the flashing switch");
+    assert!(!tray.contains("\"playback.") && !tray.contains("\"SetOption\""), "the tray sets no option");
     assert!(settings.contains("\"SetOption\""));
-    for call in ["SetPaused", "SetMuted", "SetOption", "SetVolume", "Next", "SetWallpaper", "SetFavorite"] {
+    for call in ["SetPaused", "SetMuted", "SetVolume", "Next", "SetFavorite"] {
         assert!(tray.contains(&format!("act(\"{call}\"")), "{call}");
     }
 }
@@ -83,10 +81,8 @@ fn the_tray_offers_the_app_only_where_it_is_installed() {
     let actions = read("../../integrations/plasma-tray/contents/ui/Actions.qml");
     assert_eq!(actions.matches("visible: actions.daemon.hasApp\n").count(), 2);
     assert!(actions.contains("openApp(\"\")") && actions.contains("openApp(\"settings\")"));
-    assert!(
-        read("../../integrations/plasma-tray/contents/ui/Foot.qml")
-            .contains("visible: !foot.daemon.hasApp\n")
-    );
+    let panel = read("../../integrations/plasma-tray/contents/ui/Panel.qml");
+    assert!(panel.contains("visible: !panel.daemon.hasApp\n") && panel.contains("visible: panel.daemon.hasApp\n"));
     let notes = read("../../integrations/plasma-tray/contents/ui/Notes.qml");
     assert!(notes.contains("daemon.act(\"RetryEffects\", [])") && notes.contains("i18n(\"Try again\")"));
 }

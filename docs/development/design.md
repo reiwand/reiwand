@@ -421,11 +421,17 @@ for a source; the sentences live in `src/faults.rs`), the tray with `Faults.qml`
   not scroll at the same time. Its speaker shows an icon with its tooltip, with no word beside it:
   the guide does not ask for a label there (owner, 01-12). The tooltip and the accessible name say
   what a click does now: "Mute everything" while it sounds, "Unmute everything" while it is muted.
-- Tray panel: the controls of the wallpaper (*Next*, *Choose…*, then pause and volume) come right
-  after its one-line title, and its notes come after them, so they never move with the length of a
-  note. Permission questions sit in a band at the foot (`Asks.qml`), never above the content: one
-  entry per wallpaper with its name, the inputs as short chips, *Allow*, *Not now* and *Details*
-  for the long text; the band stops growing at four and a half rows and scrolls on its own.
+- Tray panel: the operations used most, at hand, and nothing else; every other setting lives in
+  the app. One view with no second page: the wallpaper (picture, title, *Favorite*; with several
+  screens one compact row each, with *Next* while a list runs there), one framed row with *Pause*,
+  *Next* (only while a list runs) and the volume, then *Change wallpaper…* and *Open Reiwand*. No
+  "Playing" label: the pause button and the tray icon say it. It opens on that view every time,
+  scrolled to the top with the focus on *Pause*. A failed action is one line at the foot that does
+  not move what is above it; only a service that does not answer takes the place of the content.
+  Notes of the wallpaper come after its controls. Permission questions sit in a band at the foot
+  (`Asks.qml`), never above the content: one entry per wallpaper with its name, the inputs as
+  short chips, *Allow*, *Not now* and *Details* for the long text; the band stops growing at four
+  and a half rows and scrolls on its own.
 - Head of the app's pages (`Now.qml`), the same on every page, in rows and nothing beside a row: the
   list that rotates, when there is one, alone in its row ("List “…” · next in 25 min", which opens it); a
   *playback* group (*Previous*, *Pause*, *Next* together and in that order, *Pause the list*, the

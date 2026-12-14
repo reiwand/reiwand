@@ -28,32 +28,24 @@ QtObject {
     readonly property bool flatpakNewer: Flatpak.newer(installed, current.version, current.flatpak_commit != null)
     readonly property string lastError: actionError || pollError
     readonly property var signatures: ({
-            "Daemon1.SetWallpaper": "(sss)",
-            "Daemon1.ClearWallpaper": "(s)",
-            "Daemon1.RestoreWallpaper": "(s)",
-            "Daemon1.HandBackToPlasma": "()",
             "Daemon1.SetPaused": "(b)",
             "Daemon1.SetVolume": "(d)",
             "Daemon1.SetMuted": "(b)",
-            "Daemon1.SetOption": "(ss)",
             "Inputs1.Grant": "(ss)",
             "Inputs1.GrantPackage": "(sss)",
             "Inputs1.Revoke": "(ss)",
-            "Inputs1.Decide": "(ssasas)",
             "Inputs1.GetInputs": "()",
             "Inputs1.SetClicks": "(sb)",
             "Library1.Thumbnail": "(su)",
             "Library1.GetItem": "(s)",
             "Library1.SetFavorite": "(asb)",
             "Library1.Confirm": "(ass)",
-            "Daemon1.SetFilter": "(ss)",
             "Playlists1.Next": "(s)",
             "Playlists1.Browse": "(ssi)",
             "Profiles1.Activate": "(s)"
         })
 
     signal updated(string topic, var ids)
-    signal choose(string name)
 
     function restart() {
         restarter.begin();

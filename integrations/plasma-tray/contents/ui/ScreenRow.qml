@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls as QQC2
 import "../look"
 
 ColumnLayout {
@@ -8,8 +9,6 @@ ColumnLayout {
     required property var daemon
     required property int index
     property bool single: false
-    property Component below: null
-    signal more(string name)
     required property string name
     required property var info
     readonly property string item: info.item ?? ""
@@ -21,6 +20,7 @@ ColumnLayout {
     property string animated
     readonly property var pkg: details.package ?? {}
     readonly property bool allowed: pkg.flash_disabled !== true
+    readonly property bool favorite: details.favorite === true
 
     function load() {
         const item = row.item;
@@ -39,7 +39,8 @@ ColumnLayout {
     }
 
     readonly property string meta: ({"scene": i18n("Scene"), "video": i18n("Video"), "image": i18n("Image"), "web": i18n("Web page"), "color": i18n("Color")})[info.kind] ?? ""
-    readonly property string where: playing ? [daemon.screen(name), i18n("“%1”, %2 of %3", playing.name, playing.position + 1, playing.count)].join(" · ") : [daemon.screen(name), i18n("no list running")].join(" · ")
+    readonly property string listed: playing ? i18n("“%1”, %2 of %3", playing.name, playing.position + 1, playing.count) : ""
+    readonly property string where: single ? (listed || meta) : [daemon.screen(name), listed].filter(part => part !== "").join(" · ")
 
     spacing: Look.e2
     onItemChanged: {
@@ -85,6 +86,10 @@ ColumnLayout {
             moving: row.daemon.state?.on_battery === false
             scene: false
             color: row.info.background || Look.nightHigh
+        }
+
+        TapHandler {
+            onTapped: row.daemon.openApp("")
         }
 
         Rectangle {
@@ -136,58 +141,46 @@ ColumnLayout {
 
             Words {
                 Layout.fillWidth: true
-                text: row.single ? row.meta : row.where
+                text: row.where
                 soft: true
                 font.pixelSize: Look.tFoot
             }
         }
 
-        Status {
-            visible: row.single
-            paused: row.daemon.current.paused === true
-            Layout.alignment: Qt.AlignTop
-        }
-    }
-
-    RowLayout {
-        Layout.fillWidth: true
-        Layout.topMargin: Look.e1
-        Layout.leftMargin: row.single ? Look.e4 : 0
-        spacing: 0
-
         Command {
-            enabled: row.playing !== null
+            Layout.alignment: Qt.AlignVCenter
+            visible: !row.single && row.playing !== null
             quiet: true
             glyph: "skip-forward"
-            text: i18n("Next")
+            text: ""
+            Accessible.name: i18n("Next")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: 600
+            QQC2.ToolTip.text: i18n("Next")
             onClicked: row.daemon.act("Next", [row.name], "Playlists1")
         }
 
         Command {
+            Layout.alignment: Qt.AlignVCenter
+            enabled: row.item !== ""
             quiet: true
-            text: i18n("Choose…")
-            onClicked: row.daemon.choose(row.name)
-        }
-
-        Item {
-            Layout.fillWidth: true
-        }
-
-        Command {
-            visible: !row.single
-            quiet: true
-            glyph: "dots-three"
+            glyph: row.favorite ? "heart-fill" : "heart"
             text: ""
-            Accessible.name: i18n("Favorite, Fit, Filter and remove")
-            onClicked: row.more(row.name)
+            Accessible.name: row.favorite ? i18n("Remove from favorites") : i18n("Add to favorites")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: 600
+            QQC2.ToolTip.text: row.favorite ? i18n("Remove from favorites") : i18n("Add to favorites")
+            onClicked: {
+                const item = row.item;
+                const next = !row.favorite;
+                row.daemon.act("SetFavorite", [[item], next], "Library1", () => {
+                    if (row.item === item)
+                        row.details = Object.assign({}, row.details, {
+                            "favorite": next
+                        });
+                });
+            }
         }
-    }
-
-    Loader {
-        Layout.fillWidth: true
-        active: row.below !== null
-        visible: active
-        sourceComponent: row.below
     }
 
     Notes {
