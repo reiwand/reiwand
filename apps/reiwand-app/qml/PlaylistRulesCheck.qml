@@ -45,10 +45,12 @@ QtObject {
         const opened = [wed.visible, days.days.count];
         wed.toggled();
         const at = rule(fixed, "at");
+        page.level = "times";
         const times = [at.times.count, at.times.itemAt(0).text, at.times.itemAt(0).words[0].text, at.adder.kind, at.adder.visible, at.adder.off];
         at.adder.edited("25:00");
         at.adder.edited("07:30");
         at.times.itemAt(0).worded(0);
+        page.level = "more";
         const length = rule(rules, "transition_ms");
         const lengths = [length.row.kind, length.row.options[0], length.row.options[length.row.current]];
         length.row.step(1);

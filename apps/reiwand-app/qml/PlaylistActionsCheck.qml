@@ -126,6 +126,8 @@ QtObject {
         must(fade !== null, "the options panel has no fade at its foot");
         const view = page.editor.more.contentItem;
         page.editor.more.enter();
+        const pad = Qt.createQmlObject("import QtQuick; Item { width: 1; height: 900 }", page.editor.more.rows);
+        page.editor.more.rows.forceLayout();
         view.contentY = 0;
         const room = frame.seat.height - view.mapToItem(frame.seat, 0, 0).y;
         must(view.contentHeight > room, "More fits its panel here, so its foot cannot be checked: " + view.contentHeight + " " + room);
@@ -133,6 +135,7 @@ QtObject {
         view.contentY = view.contentHeight - room;
         const end = fade.visible;
         view.contentY = 0;
+        pad.destroy();
         must(top && !end, "the row cut at the foot of the panel does not fade, or the fade stays at the end: " + top + " " + end);
     }
 
