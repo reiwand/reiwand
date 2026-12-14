@@ -19,6 +19,9 @@ FocusScope {
     property bool open: false
     property var options: []
     property int current: 0
+    property int amount: 1
+    property var units: []
+    property int unit: 0
     property real from: 0
     property real to: 1
     property real stepSize: 0.1
@@ -45,6 +48,7 @@ FocusScope {
 
     signal toggled
     signal chosen(int index)
+    signal amounted(int amount, int unit)
     signal moved(real value)
     signal edited(string text)
     signal captured(var keys)
@@ -56,6 +60,12 @@ FocusScope {
             return;
         if (kind === "text" && words.length > 1) {
             wordAt = Math.max(0, Math.min(words.length - 1, wordAt + by));
+        } else if (kind === "amount" && units.length > 0) {
+            const next = Math.max(0, Math.min(units.length - 1, unit + by));
+            if (next !== unit) {
+                unit = next;
+                amounted(amount, unit);
+            }
         } else if (kind === "choice" && options.length > 0) {
             const next = Math.max(0, Math.min(options.length - 1, current + by));
             if (next !== current) {
@@ -84,7 +94,7 @@ FocusScope {
             opened();
         } else if (kind === "page") {
             opened();
-        } else if (kind === "field" || kind === "capture") {
+        } else if (kind === "field" || kind === "capture" || kind === "amount") {
             valueBox.begin();
         } else if (kind === "choice") {
             step(current + 1 < options.length ? 1 : -current);
@@ -94,9 +104,9 @@ FocusScope {
     implicitHeight: below ? Math.max(base, labelEnd + side.implicitHeight + Look.e4) : base
     implicitWidth: Look.rowsWidth
     activeFocusOnTab: true
-    Accessible.role: kind === "switch" ? Accessible.CheckBox : kind === "slider" ? Accessible.Slider : kind === "choice" ? Accessible.ComboBox : kind === "field" ? Accessible.EditableText : kind === "text" ? Accessible.StaticText : Accessible.Button
+    Accessible.role: kind === "switch" ? Accessible.CheckBox : kind === "slider" ? Accessible.Slider : kind === "choice" ? Accessible.ComboBox : kind === "field" || kind === "amount" ? Accessible.EditableText : kind === "text" ? Accessible.StaticText : Accessible.Button
     Accessible.name: text
-    Accessible.description: [note, kind === "choice" ? options[current] ?? "" : value, number, explain].filter(part => part !== "").join(". ")
+    Accessible.description: [note, kind === "choice" ? options[current] ?? "" : kind === "amount" ? amount + " " + (units[unit] ?? "") : value, number, explain].filter(part => part !== "").join(". ")
     Accessible.checkable: kind === "switch"
     Accessible.checked: checked
     Accessible.focusable: true
@@ -104,6 +114,13 @@ FocusScope {
     Keys.onDownPressed: Keyboard.arrow(row, true)
     Keys.onLeftPressed: step(-1)
     Keys.onRightPressed: step(1)
+    Keys.onPressed: event => {
+        if (kind === "amount" && !off && event.text.length === 1 && event.text >= "0" && event.text <= "9") {
+            valueBox.begin();
+            valueBox.amountField.text = event.text;
+            event.accepted = true;
+        }
+    }
     Keys.onSpacePressed: act()
     Keys.onReturnPressed: act()
     Keys.onEnterPressed: act()
@@ -128,7 +145,7 @@ FocusScope {
     TapHandler {
         onTapped: {
             row.forceActiveFocus(Qt.MouseFocusReason);
-            if (row.kind !== "choice" && row.kind !== "slider")
+            if (row.kind !== "choice" && row.kind !== "slider" && row.kind !== "amount")
                 row.act();
         }
     }

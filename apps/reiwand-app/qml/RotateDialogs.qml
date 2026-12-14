@@ -7,7 +7,7 @@ Item {
     id: dialogs
 
     required property var owner
-    readonly property alias rotator: rotator
+    readonly property alias rotator: other
     readonly property alias playlist: playlist
     readonly property int inner: Look.smallPanel - 2 * Look.e4
     property string folder
@@ -29,45 +29,25 @@ Item {
         App.act("AddItems", [uid, owner.uids], "Playlists1", () => dialogs && dialogs.tell(App.tr("Added to the list.")));
     }
 
-    OptionMenu {
-        id: rotator
-
-        readonly property var every: ["10m", "30m", "1h", "1d"]
-
-        title: dialogs.owner.uids.length === 1 ? App.tr("Rotate 1 wallpaper") : App.tr("Rotate %1 wallpapers", dialogs.owner.uids.length)
-        onAboutToShow: dialogs.folder = ""
-        options: [App.tr("10 min"), App.tr("30 min"), App.tr("1 h"), App.tr("Every day")].map(text => ({
-                    "text": text,
-                    "icon": "clock"
-                })).concat([{
-                    "separator": true
-                }, {
-                    "text": App.tr("Other…"),
-                    "icon": "dots-three",
-                    "note": App.tr("seconds, minutes or hours")
-                }, {
-                    "text": App.tr("Use a folder instead…"),
-                    "icon": "folder-simple"
-                }])
-        onChosen: index => {
-            if (index < every.length)
-                return dialogs.rotate(every[index], [App.tr("10 min"), App.tr("30 min"), App.tr("1 h"), App.tr("day")][index]);
-            other.opener = rotator.opener;
-            if (index === 5)
-                return other.open();
-            chooser.open();
-        }
-    }
-
     SmallPanel {
         id: other
 
-        title: dialogs.folder !== "" ? App.tr("Folder: %1", dialogs.folder) : App.tr("Rotate these every…")
+        title: dialogs.folder !== "" ? App.tr("Folder: %1", dialogs.folder) : dialogs.owner.uids.length === 1 ? App.tr("Rotate 1 wallpaper") : App.tr("Rotate %1 wallpapers", dialogs.owner.uids.length)
         quiet: App.tr("Cancel")
         primary: App.tr("Rotate")
         primaryIcon: "clock-clockwise"
         first: amount
         onAccepted: dialogs.rotate(amount.value + unit.currentValue, amount.value + " " + unit.currentText)
+        onClosed: dialogs.folder = ""
+        foot: [
+            QQC2.Button {
+                visible: dialogs.folder === ""
+                flat: true
+                icon.name: "folder-simple"
+                text: App.tr("Use a folder instead…")
+                onClicked: chooser.open()
+            }
+        ]
 
         RowLayout {
             width: dialogs.inner
@@ -78,7 +58,7 @@ Item {
 
                 from: 1
                 to: 999
-                value: 10
+                value: 30
                 editable: true
                 Accessible.name: App.tr("Change the wallpaper every")
             }
@@ -102,6 +82,10 @@ Item {
                     {
                         "text": App.tr("hours"),
                         "value": "h"
+                    },
+                    {
+                        "text": App.tr("days"),
+                        "value": "d"
                     }
                 ]
             }

@@ -5515,36 +5515,8 @@ msgstr "Cambia cada"
 
 #: apps/reiwand-app/qml/PlaylistEditor.qml
 #: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "10 min"
-msgstr "10 min"
-
-#: apps/reiwand-app/qml/PlaylistEditor.qml
-#: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "30 min"
-msgstr "30 min"
-
-#: apps/reiwand-app/qml/PlaylistEditor.qml
-#: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "1 h"
-msgstr "1 h"
-
-#: apps/reiwand-app/qml/PlaylistEditor.qml
-#: apps/reiwand-app/qml/RotateDialogs.qml
 msgid "Every day"
 msgstr "Cada día"
-
-#: apps/reiwand-app/qml/PlaylistEditor.qml
-#: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "Other…"
-msgstr "Otro…"
-
-#: apps/reiwand-app/qml/PlaylistEditor.qml
-msgid ""
-"How often it moves to the next wallpaper. “Other…”, at the end, takes "
-"seconds, minutes or hours."
-msgstr ""
-"Cada cuánto pasa al fondo siguiente. «Otro…», al final, admite segundos, "
-"minutos u horas."
 
 #: apps/reiwand-app/qml/PlaylistEditor.qml
 #: apps/reiwand-app/qml/PlaylistHistory.qml
@@ -5611,10 +5583,6 @@ msgstr "Nueva lista"
 #: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Change every"
 msgstr "Cambiar cada"
-
-#: apps/reiwand-app/qml/PlaylistOther.qml
-msgid "Write a number and s, m or h: 45s, 20m or 3h."
-msgstr "Escribe un número y s, m o h: 45s, 20m o 3h."
 
 #: apps/reiwand-app/qml/PlaylistOther.qml
 #: apps/reiwand-app/qml/SceneShortcut.qml
@@ -7389,16 +7357,8 @@ msgid "Rotate %1 wallpapers"
 msgstr "Rotar %1 fondos"
 
 #: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "seconds, minutes or hours"
-msgstr "segundos, minutos u horas"
-
-#: apps/reiwand-app/qml/RotateDialogs.qml
 msgid "Use a folder instead…"
 msgstr "Usar una carpeta en su lugar…"
-
-#: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "day"
-msgstr "día"
 
 #: apps/reiwand-app/qml/RotateDialogs.qml
 msgid "Folder: %1"
@@ -20385,10 +20345,6 @@ msgid "no"
 msgstr "no"
 
 #: apps/reiwand-app/qml/facade/SceneNames.qml
-msgid "Capped"
-msgstr "Con tope"
-
-#: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Padding"
 msgstr "Margen"
 
@@ -23362,3 +23318,7 @@ msgstr "Nítido en la rejilla de píxeles"
 #: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
 msgid "lays the letters of a text on the pixel grid of the screen"
 msgstr "coloca las letras de un texto en la rejilla de píxeles de la pantalla"
+
+#: apps/reiwand-app/qml/PlaylistEditor.qml
+msgid "days"
+msgstr "días"

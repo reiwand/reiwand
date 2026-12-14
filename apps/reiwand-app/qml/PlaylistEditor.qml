@@ -8,8 +8,18 @@ FocusScope {
     required property var page
     required property var playlist
     readonly property string uid: playlist.uid ?? ""
-    readonly property var presets: ["10m", "30m", "1h", "1d"]
-    readonly property int preset: presets.indexOf(String(playlist.rules ? playlist.rules.interval : ""))
+    readonly property var steps: [["s", 1], ["m", 60], ["h", 3600], ["d", 86400]]
+    readonly property var every: {
+        const text = String(playlist.rules ? playlist.rules.interval : "");
+        let total = 0;
+        for (const part of text.matchAll(/(\d+)\s*([smhd])/g))
+            total += Number(part[1]) * steps.find(step => step[0] === part[2])[1];
+        total = total > 0 ? total : 1800;
+        let at = steps.length - 1;
+        while (at > 0 && total % steps[at][1] !== 0)
+            at--;
+        return [total / steps[at][1], at];
+    }
     readonly property var running: (playlist.outputs ?? []).length > 0
     readonly property var sources: playlist.sources ?? []
     readonly property int handAt: sources.findIndex(source => source.kind === "hand")
@@ -124,11 +134,11 @@ FocusScope {
                 id: interval
 
                 text: App.tr("Changes every")
-                kind: "choice"
-                options: [App.tr("10 min"), App.tr("30 min"), App.tr("1 h"), App.tr("Every day"), editor.preset < 0 ? editor.page.shelf.every(editor.playlist.rules ? editor.playlist.rules.interval : "") : App.tr("Other…")]
-                current: editor.preset < 0 ? 4 : editor.preset
-                explain: App.tr("How often it moves to the next wallpaper. “Other…”, at the end, takes seconds, minutes or hours.")
-                onChosen: index => index < 4 ? editor.rule("interval", editor.presets[index]) : other.open()
+                kind: "amount"
+                amount: editor.every[0]
+                unit: editor.every[1]
+                units: [App.tr("seconds"), App.tr("minutes"), App.tr("hours"), App.tr("days")]
+                onAmounted: (amount, unit) => editor.rule("interval", amount + editor.steps[unit][0])
             }
 
             ListRow {
@@ -186,11 +196,5 @@ FocusScope {
         page: editor.page
         playlist: editor.playlist
         onDeparted: editor.page.level === "" && moreRow.forceActiveFocus(Qt.TabFocusReason)
-    }
-
-    PlaylistOther {
-        id: other
-
-        editor: editor
     }
 }

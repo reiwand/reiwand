@@ -10,10 +10,13 @@ RowLayout {
     required property Item row
     readonly property bool lit: row.lit && !row.off
     readonly property color quiet: lit ? Look.night : row.off ? (row.lit ? Look.mist : Look.mistLow) : Look.mistLow
+    readonly property alias amountField: amountBox.field
     readonly property color dim: Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.25)
 
     function begin() {
-        if (row.kind === "field")
+        if (row.kind === "amount")
+            amountBox.begin();
+        else if (row.kind === "field")
             field.forceActiveFocus(Qt.TabFocusReason);
         else
             capture.listen();
@@ -98,6 +101,13 @@ RowLayout {
     }
 
     ListRowWords {
+        row: valueBox.row
+        lit: valueBox.lit
+    }
+
+    ListRowAmount {
+        id: amountBox
+
         row: valueBox.row
         lit: valueBox.lit
     }
