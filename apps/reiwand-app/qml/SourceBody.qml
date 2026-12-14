@@ -76,6 +76,7 @@ Flickable {
             onClosed: scroll.host.open("list")
             onRemoved: scroll.host.open("list")
             onKeyAsked: scroll.dialogs.keys.ask(scroll.host.chosen.id)
+            onKeyFiler: scroll.dialogs.filer.open()
             onMore: scroll.host.deeper("")
             onListed: App.act("Create", [SourceKinds.heading(scroll.host.chosen), "source:" + scroll.host.chosen.source], "Playlists1", () => App.navigate(1, ""))
         }

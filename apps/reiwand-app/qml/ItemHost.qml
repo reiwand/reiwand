@@ -8,6 +8,7 @@ Item {
     property string preview
     property var details: ({})
     property string repo
+    property bool bundled
     readonly property var item: details.item ?? {}
     readonly property var credit: details.credit ?? null
     readonly property var pkg: item.package ?? null
@@ -22,6 +23,7 @@ Item {
         details = {};
         preview = "";
         repo = "";
+        bundled = false;
         if (uid !== "")
             load(true);
     }
@@ -45,6 +47,7 @@ Item {
                         return;
                     const found = list.repos.find(repo => repo.repo_id === reply.installed.repo_id);
                     host.repo = found ? found.name : "";
+                    host.bundled = !!found && found.bundled === true;
                 });
         });
     }

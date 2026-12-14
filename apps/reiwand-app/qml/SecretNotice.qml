@@ -5,7 +5,8 @@ import io.github.reiwand.app
 Column {
     id: notice
 
-    required property var filer
+    signal fileAsked
+
     property string store: "keyring"
     property bool found: true
 
@@ -58,6 +59,6 @@ Column {
         visible: notice.store === "keyring" && !notice.found
         flat: true
         text: App.tr("Keep keys in a private file…")
-        onClicked: notice.filer.open()
+        onClicked: notice.fileAsked()
     }
 }

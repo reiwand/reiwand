@@ -13,7 +13,7 @@ Kirigami.ScrollablePage {
     readonly property alias move: move
     readonly property var keyHints: [{
             "keys": ["up", "down"],
-            "text": App.tr("Move")
+            "text": App.tr("Move around")
         }, {
             "keys": ["Intro"],
             "text": App.tr("Open")
@@ -63,8 +63,9 @@ Kirigami.ScrollablePage {
             id: empty
 
             visible: page.loaded && page.accounts.length === 0
+            small: true
             title: App.tr("No accounts yet")
-            text: App.tr("An account appears when a private repository asks for one or when you publish to a repository. Each account is linked to the repositories it is used for.")
+            text: App.tr("Accounts appear when a private repository asks for one or when you publish.")
             action: App.tr("Add a repository")
             actionIcon: "link-simple"
             onActed: applicationWindow().activate("add:")

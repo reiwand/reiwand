@@ -22,6 +22,11 @@ Row {
     signal flipped
     signal lowered
 
+    function aim() {
+        if (adder.visible)
+            adder.place();
+    }
+
     spacing: Look.e5
 
     Filter {
@@ -97,5 +102,29 @@ Row {
         id: adder
 
         opener: link
+    }
+
+    Connections {
+        target: bar.parent
+
+        function onXChanged() {
+            bar.aim();
+        }
+
+        function onYChanged() {
+            bar.aim();
+        }
+    }
+
+    Connections {
+        target: link
+
+        function onXChanged() {
+            bar.aim();
+        }
+
+        function onYChanged() {
+            bar.aim();
+        }
     }
 }

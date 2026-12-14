@@ -123,7 +123,7 @@ FocusScope {
 
                 highlighted: !shelf.page.creator.opened
                 icon.name: runs ? "stop" : "play-fill"
-                text: runs ? App.tr("Pause the list") : App.outputs.length > 1 ? App.tr("Start on %1", App.screen(shelf.page.target)) : App.trc("playlists", "Start")
+                text: runs ? App.tr("Stop the list") : App.outputs.length > 1 ? App.tr("Start on %1", App.screen(shelf.page.target)) : App.trc("playlists", "Start")
                 onClicked: shelf.page.act(shelf.entry)
             }
 

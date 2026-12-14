@@ -64,9 +64,9 @@ QtObject {
         must(text === App.tr("Rotating on your desktop: the list “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the list in the header is not named in full for screen readers: " + text);
         must(brief === App.tr("List “%1” · next in %2", "Sea", App.tr("%1 min", 7)), "the list in the header does not say which list and when it changes next: " + brief);
         must(alone && !loose, "the rotating list shares its row with something else, or is a loose sentence again");
-        must(steered.join("|") === [App.tr("Previous"), App.tr("Pause"), App.tr("Next"), App.tr("Pause the list")].join("|"), "the playback group is not Previous, Pause, Next, Pause the list: " + steered.join("|"));
-        must(stopIcon !== "pause-fill", "the pause of the list looks like the pause of the wallpaper");
-        must(bare.join("|") === [App.tr("Previous") + "-", App.tr("Pause"), App.tr("Next") + "-"].join("|"), "without a list the playback group does not keep Previous and Next in place, turned off: " + bare.join("|"));
+        must(steered.join("|") === [App.tr("Previous"), App.tr("Pause"), App.tr("Next"), App.tr("Stop the list")].join("|"), "the playback group is not Previous, Pause, Next, Stop the list: " + steered.join("|"));
+        must(stopIcon === "stop", "the stop of the list does not show the stop icon: " + stopIcon);
+        must(bare.join("|") === [App.tr("Previous") + "-", App.tr("Pause"), App.tr("Next") + "-", App.tr("Stop the list") + "-"].join("|"), "without a list the playback group does not keep Previous, Next and Stop the list in place, turned off: " + bare.join("|"));
     }
 
     function creating() {
@@ -111,9 +111,9 @@ QtObject {
         must(page.height === page.parent.height && page.height < applicationWindow().height, "the options page of a list is taller than its seat: " + page.height + " against " + page.parent.height);
         page.level = "more";
         must(page.route.length === 3, "the More level of a playlist has no route");
-        const rules = (App.schema.rules ?? []).length - 1;
+        const rules = (App.schema.rules ?? []).length - 2;
         must(page.editor.more.rows.children.filter(row => row.kind !== undefined).length >= 3, "the More level does not show search and removal as rows");
-        must(rules > 0 && page.editor.more.rules.count === rules, "the More level does not show every rule of the playlist as a row");
+        must(rules > 0 && page.editor.more.rules.count === rules && page.editor.times.rules.count === 1, "the More level does not show every rule but the interval and the fixed times as a row: " + page.editor.more.rules.count);
         actions.more();
         actions.folders();
         actions.fading();

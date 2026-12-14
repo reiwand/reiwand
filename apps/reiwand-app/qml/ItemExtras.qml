@@ -32,8 +32,9 @@ ColumnLayout {
         Layout.fillWidth: true
         kind: "expand"
         off: extras.lists.length === 0
-        text: App.tr("In lists")
+        text: App.tr("In hand-picked lists")
         value: extras.lists.length === 0 ? App.tr("None") : String(extras.lists.length)
+        note: off ? App.tr("No list has it chosen by hand") : ""
     }
 
     Repeater {

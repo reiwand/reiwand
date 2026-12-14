@@ -18,7 +18,7 @@ msgstr ""
 #: apps/reiwand-app/qml/RepositoriesCheck.qml
 #: apps/reiwand-app/qml/RepositoriesPage.qml
 msgid "Add a repository"
-msgstr "Agregar un repositorio"
+msgstr "Añadir un repositorio"
 
 #: apps/reiwand-app/qml/AccountCheck.qml apps/reiwand-app/qml/AccountPage.qml
 #: apps/reiwand-app/qml/CarryCheck.qml apps/reiwand-app/qml/SettingsMachine.qml
@@ -758,7 +758,7 @@ msgstr "Suman %1 al archivo."
 
 #: apps/reiwand-app/qml/CarryExport.qml
 msgid "You have none of your own: nothing would be added."
-msgstr "No tienes fondos propios: no se agregaría nada."
+msgstr "No tienes fondos propios: no se añadiría nada."
 
 #: apps/reiwand-app/qml/CarryExport.qml
 msgid "Include passwords and keys"
@@ -835,11 +835,11 @@ msgstr "Todos los archivos"
 
 #: apps/reiwand-app/qml/CarryResult.qml
 msgid "Nothing was added: you already had all of it."
-msgstr "No se agregó nada: ya tenías todo."
+msgstr "No se añadió nada: ya tenías todo."
 
 #: apps/reiwand-app/qml/CarryResult.qml
 msgid "Added to your configuration:"
-msgstr "Se agregó a tu configuración:"
+msgstr "Se añadió a tu configuración:"
 
 #: apps/reiwand-app/qml/CarryResult.qml apps/reiwand-app/qml/QualityPicker.qml
 #: apps/reiwand-app/qml/SceneNewMaterial.qml
@@ -2595,7 +2595,7 @@ msgstr "Modo privado: la red está cortada."
 
 #: apps/reiwand-app/qml/ExploreBar.qml
 msgid "Do you have wallpapers elsewhere? Add a repository with its address."
-msgstr "¿Tienes fondos en otro sitio? Agrega un repositorio con su dirección."
+msgstr "¿Tienes fondos en otro sitio? Añade un repositorio con su dirección."
 
 #: apps/reiwand-app/qml/ExploreBar.qml apps/reiwand-app/qml/PrivateLine.qml
 msgid "Turn off"
@@ -6278,7 +6278,7 @@ msgstr "%1, con la cuenta %2"
 
 #: apps/reiwand-app/qml/PublishServer.qml
 msgid "One of the repositories you added that takes uploads."
-msgstr "Uno de los repositorios que agregaste que acepta subidas."
+msgstr "Uno de los repositorios que añadiste que acepta subidas."
 
 #: apps/reiwand-app/qml/PublishServer.qml
 msgid "None of your repositories takes uploads yet."
@@ -6305,7 +6305,7 @@ msgstr "La primera vez, tu firma se registra sola en tu cuenta; te avisamos."
 
 #: apps/reiwand-app/qml/PublishServer.qml
 msgid "Add a repository in Explore ›"
-msgstr "Agregar un repositorio en Explorar ›"
+msgstr "Añadir un repositorio en Explorar ›"
 
 #: apps/reiwand-app/qml/PublishShelf.qml
 msgid "Version %1 already exists in “%2”"
@@ -6679,7 +6679,7 @@ msgstr "Aprueba el inicio de sesión en tu navegador"
 
 #: apps/reiwand-app/qml/RepoAddAnswer.qml
 msgid "It was not added"
-msgstr "No se agregó"
+msgstr "No se añadió"
 
 #: apps/reiwand-app/qml/RepoAddAnswer.qml
 msgid ""
@@ -6716,16 +6716,16 @@ msgid ""
 "Open this address and enter the code. The repository is added once you "
 "approve."
 msgstr ""
-"Abre esta dirección e introduce el código. El repositorio se agrega cuando "
+"Abre esta dirección e introduce el código. El repositorio se añade cuando "
 "lo apruebes."
 
 #: apps/reiwand-app/qml/RepoAddAnswer.qml
 msgid "Trust and add"
-msgstr "Confiar y agregar"
+msgstr "Confiar y añadir"
 
 #: apps/reiwand-app/qml/RepoAddLink.qml
 msgid "Repository added."
-msgstr "Repositorio agregado."
+msgstr "Repositorio añadido."
 
 #: apps/reiwand-app/qml/RepoAddLink.qml
 #: apps/reiwand-app/qml/RepositoriesPage.qml
@@ -6746,7 +6746,7 @@ msgid ""
 "publish the folder on the web, replace the start, up to the question mark, "
 "with its web address."
 msgstr ""
-"Dirección para agregar este repositorio. Dásela a quien vaya a instalar "
+"Dirección para añadir este repositorio. Dásela a quien vaya a instalar "
 "desde él. Si publicas la carpeta en la web, cambia el comienzo, hasta el "
 "signo de interrogación, por su dirección web."
 
@@ -7233,7 +7233,7 @@ msgid ""
 "The bundled examples were removed. Add them again, or add a repository with "
 "its address."
 msgstr ""
-"Quitaste los ejemplos incluidos. Vuelve a añadirlos, o agrega un repositorio "
+"Quitaste los ejemplos incluidos. Vuelve a añadirlos, o añade un repositorio "
 "con su dirección."
 
 #: apps/reiwand-app/qml/ReposPage.qml apps/reiwand-app/qml/RepositoriesPage.qml
@@ -16231,7 +16231,7 @@ msgstr ""
 
 #: apps/reiwand-app/qml/SettingsCarry.qml
 msgid "Adds what the file brings; nothing you have is replaced"
-msgstr "Agrega lo que trae el archivo; nada de lo que tienes se reemplaza"
+msgstr "Añade lo que trae el archivo; nada de lo que tienes se reemplaza"
 
 #: apps/reiwand-app/qml/SettingsCarry.qml
 msgid ""
@@ -17961,7 +17961,7 @@ msgid ""
 "This installation brings no example wallpapers. Add a repository with its "
 "address to find more."
 msgstr ""
-"Esta instalación no trae fondos de ejemplo. Agrega un repositorio con su "
+"Esta instalación no trae fondos de ejemplo. Añade un repositorio con su "
 "dirección para encontrar más."
 
 #: apps/reiwand-app/qml/facade/App.qml
@@ -22908,7 +22908,7 @@ msgstr "%1 de %2 fuentes. Cada fuente muestra todos sus fondos antes de repetir 
 
 #: apps/reiwand-app/src/faults.rs
 msgid "It is no longer there. Refresh the list and try again."
-msgstr "Ya no está. Actualizá la lista y probá de nuevo."
+msgstr "Ya no está. Actualiza la lista y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "Something with that name is already there. Choose another name."
@@ -22916,35 +22916,35 @@ msgstr "Ya hay algo con ese nombre. Elegí otro nombre."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "There is no network connection. Connect and try again."
-msgstr "No hay conexión a la red. Conectate y probá de nuevo."
+msgstr "No hay conexión a la red. Conéctate y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "The account is signed out. Sign in again in Account and try again."
-msgstr "La sesión de la cuenta se cerró. Volvé a entrar en Cuenta y probá de nuevo."
+msgstr "La sesión de la cuenta se cerró. Vuelve a entrar en Cuenta y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "This needs an account. Add one in Account and try again."
-msgstr "Esto necesita una cuenta. Agregá una en Cuenta y probá de nuevo."
+msgstr "Esto necesita una cuenta. Añade una en Cuenta y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "This needs its password or key. Enter it and try again."
-msgstr "Esto necesita su contraseña o clave. Escribila y probá de nuevo."
+msgstr "Esto necesita su contraseña o clave. Escríbela y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "The system keyring is locked or missing. Unlock or install it and try again."
-msgstr "El llavero del sistema está bloqueado o no está. Desbloquealo o instalalo y probá de nuevo."
+msgstr "El llavero del sistema está bloqueado o no está. Desbloquéalo o instálalo y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "It changed in the meantime. Look at it again and repeat."
-msgstr "Cambió mientras tanto. Miralo de nuevo y repetí."
+msgstr "Cambió mientras tanto. Míralo de nuevo y repite."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "This needs a newer Reiwand. Update it and try again."
-msgstr "Esto necesita un Reiwand más nuevo. Actualizalo y probá de nuevo."
+msgstr "Esto necesita un Reiwand más nuevo. Actualízalo y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "Wallpapers that flash are not allowed. Allow them in Settings to use this one."
-msgstr "Los fondos que destellan no están permitidos. Permitilos en Ajustes para usar este."
+msgstr "Los fondos que destellan no están permitidos. Permítelos en Ajustes para usar este."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "The repository could not be verified, so nothing changed. Check its address and fingerprint."
@@ -22952,7 +22952,7 @@ msgstr "No se pudo verificar el repositorio, así que no cambió nada. Revisá s
 
 #: apps/reiwand-app/src/faults.rs
 msgid "There is no repository at that address. Check it and try again."
-msgstr "No hay un repositorio en esa dirección. Revisala y probá de nuevo."
+msgstr "No hay un repositorio en esa dirección. Revísala y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "The wallpaper service does not answer. It starts again by itself within a minute."
@@ -22964,7 +22964,7 @@ msgstr "No funcionó. Los detalles están en el registro del sistema (%1)."
 
 #: apps/reiwand-app/qml/facade/Faults.qml
 msgid "There is no connection with %1. Try again later or check the network."
-msgstr "No hay conexión con %1. Probá más tarde o revisá la red."
+msgstr "No hay conexión con %1. Prueba más tarde o revisa la red."
 
 #: apps/reiwand-app/src/scenework.rs
 msgid "Save the scene first."
@@ -23004,7 +23004,7 @@ msgstr "Conservar sus fondos"
 
 #: apps/reiwand-app/qml/PlaylistDropHand.qml
 msgid "they come back if you add it again"
-msgstr "vuelven si la agregás de nuevo"
+msgstr "vuelven si la añades de nuevo"
 
 #: apps/reiwand-app/qml/PlaylistDropHand.qml
 msgid "Forget its %1 wallpapers"
@@ -23040,7 +23040,7 @@ msgid ""
 "Add wallpapers from your library, or a source that fills it by itself: a "
 "folder, your library with filters or a provider."
 msgstr ""
-"Agregá fondos de tu biblioteca, o una fuente que la llene sola: una carpeta, "
+"Añade fondos de tu biblioteca, o una fuente que la llene sola: una carpeta, "
 "tu biblioteca con filtros o un proveedor."
 
 #: apps/reiwand-app/qml/BrowseMenu.qml
@@ -23627,3 +23627,81 @@ msgstr "Espera a que termine el trabajo en curso"
 
 msgid "Write a time from 00:00 to 23:59"
 msgstr "Escribe una hora de 00:00 a 23:59"
+
+msgid "%1 sources; a list holds up to %2."
+msgstr "%1 fuentes; una lista admite hasta %2."
+
+msgid "Accounts appear when a private repository asks for one or when you publish."
+msgstr "Las cuentas aparecen cuando un repositorio privado pide una o cuando publicas."
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "Actions for %1"
+msgstr "Acciones de %1"
+
+msgid "Add the bundled examples"
+msgstr "Añadir los ejemplos incluidos"
+
+msgid "Add the bundled examples, or add a repository with its address."
+msgstr "Añade los ejemplos incluidos o añade un repositorio con su dirección."
+
+msgid "Adds the bundled examples. They need no connection."
+msgstr "Añade los ejemplos incluidos. No necesitan conexión."
+
+msgid "Audience"
+msgstr "Público"
+
+msgid "Each source shows all its wallpapers before repeating one; the weight is its share of the changes."
+msgstr "Cada fuente muestra todos sus fondos antes de repetir uno; el peso es su parte de los cambios."
+
+msgid "Empty: you choose the wallpapers by hand"
+msgstr "Vacía: eliges los fondos a mano"
+
+msgid "Fixed times"
+msgstr "Horas fijas"
+
+msgid "In hand-picked lists"
+msgstr "En listas elegidas a mano"
+
+msgid "In your library"
+msgstr "En tu biblioteca"
+
+msgid "Included with Reiwand"
+msgstr "Incluido con Reiwand"
+
+msgid "It shows all its wallpapers before repeating one."
+msgstr "Muestra todos sus fondos antes de repetir uno."
+
+msgid "No list has it chosen by hand"
+msgstr "Ninguna lista lo tiene elegido a mano"
+
+msgid "No presets of this wallpaper are installed"
+msgstr "No hay preajustes de este fondo instalados"
+
+msgid "One source; a list holds up to %1."
+msgstr "Una fuente; una lista admite hasta %1."
+
+msgid "Or at fixed times"
+msgstr "O a horas fijas"
+
+msgid "Stop the list"
+msgstr "Detener la lista"
+
+msgid "Stopped"
+msgstr "Detenida"
+
+msgid "The list changes at each of these times and also every interval set on its page, whichever comes first; each change starts the interval again."
+msgstr "La lista cambia a cada una de estas horas y también cada intervalo fijado en su página, lo que llegue antes; cada cambio vuelve a empezar el intervalo."
+
+msgid "Whichever comes first"
+msgstr "Lo que llegue antes"
+
+msgid "Your rating"
+msgstr "Tu valoración"
+
+msgid "e.g. 9:00"
+msgstr "p. ej., 9:00"
+
+msgid "has settings of its own"
+msgstr "tiene ajustes propios"

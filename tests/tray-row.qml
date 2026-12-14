@@ -14,8 +14,8 @@ Item {
         property var asked: []
         property var acts: []
 
-        function i18n(text, first, second, third) {
-            return [text, first, second, third].filter(part => part !== undefined).join(" ");
+        function i18n(text, ...values) {
+            return values.reduce((done, value, at) => done.replace("%" + (at + 1), value), text);
         }
 
         width: 400
@@ -161,6 +161,7 @@ Item {
                 }
             };
             compare(next.off, false);
+            verify(find(row, item => String(item.text ?? "") === "Monitor · List “Calm” · 1 of 3") !== null, "the list and its place are not written in full");
             mouseClick(next);
             compare(row.acts, [["Playlists1", "Next", "X-1"]]);
             mouseClick(heart);

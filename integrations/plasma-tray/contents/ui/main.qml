@@ -16,7 +16,7 @@ PlasmoidItem {
     Plasmoid.status: consent.ask.inputs.length > 0 || ((daemon.stale || daemon.flatpakNewer) && !daemon.later) ? PlasmaCore.Types.NeedsAttentionStatus : PlasmaCore.Types.ActiveStatus
     Plasmoid.contextualActions: actions.list
     toolTipMainText: "Reiwand"
-    toolTipSubText: daemon.lastError || (paused ? i18n("Paused") : "")
+    toolTipSubText: daemon.lastError
     fullRepresentation: Panel {
         daemon: root.daemon
     }

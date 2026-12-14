@@ -17,6 +17,7 @@ FocusScope {
     signal removed
     signal listed
     signal keyAsked
+    signal keyFiler
     signal more
 
     function enter() {
@@ -38,6 +39,13 @@ FocusScope {
             value: App.tr("%1 photos, updated %2", detail.provider.items, SourceKinds.ago(detail.provider.last_sync))
             note: detail.provider.last_error ? Faults.source(detail.kind.name, detail.provider.last_error) : ""
             noteTone: "amber"
+            words: [{
+                    "text": detail.provider.last_error ? App.tr("Try again") : App.tr("Update"),
+                    "icon": "arrows-clockwise",
+                    "off": detail.provider.state === "syncing" || detail.provider.state === "needs_secret",
+                    "reason": detail.provider.state === "syncing" ? App.tr("Bringing photos…") : App.tr("%1 rejected the key", detail.kind.name)
+                }]
+            onWorded: App.act("Sync", [detail.provider.id], "Providers1")
             explain: detail.provider.next_sync ? App.tr("The next update comes %1.", App.time(detail.provider.next_sync)) : ""
         }
 
@@ -60,6 +68,8 @@ FocusScope {
         }
 
         ListRow {
+            id: keyRow
+
             visible: !!(App.schema.providers || []).find(p => p.kind === detail.provider.kind && p.secret)
             text: App.tr("Key")
             note: detail.provider.orphan_secret === true ? App.tr("A key was left behind by an earlier source of this name.") : ""
@@ -71,6 +81,14 @@ FocusScope {
                     "text": App.tr("Forget")
                 }]
             onWorded: index => index === 0 ? detail.keyAsked() : App.act("ForgetSecret", [detail.provider.id], "Providers1")
+        }
+
+        SecretNotice {
+            id: keyring
+
+            width: parent.width
+            visible: keyRow.visible && (keyring.store === "file" || !keyring.found)
+            onFileAsked: detail.keyFiler()
         }
 
         ListRow {
@@ -110,9 +128,13 @@ FocusScope {
         ListRow {
             id: removal
 
-            kind: "expand"
             text: App.tr("Remove this source")
-            onOpened: ask.open()
+            words: [{
+                    "text": App.tr("Remove…"),
+                    "icon": "trash",
+                    "tone": "coral"
+                }]
+            onWorded: ask.open()
         }
     }
 

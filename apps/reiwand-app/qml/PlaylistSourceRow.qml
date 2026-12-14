@@ -175,9 +175,9 @@ FocusScope {
 
             flat: true
             focusPolicy: Qt.NoFocus
-            text: App.tr("More")
+            text: App.tr("Actions")
             icon.name: "caret-down"
-            Accessible.name: App.tr("More about %1", row.sources.name(row.source))
+            Accessible.name: App.tr("Actions for %1", row.sources.name(row.source))
             icon.color: row.ink
             onClicked: {
                 row.forceActiveFocus(Qt.MouseFocusReason);

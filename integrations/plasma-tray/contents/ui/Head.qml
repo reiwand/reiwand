@@ -16,66 +16,77 @@ ColumnLayout {
     enabled: daemon.pollError === ""
     spacing: Look.e3
 
-    Rectangle {
-        Layout.preferredHeight: Look.controlHeight
-        Layout.preferredWidth: group.implicitWidth + 2 * Look.line
-        radius: Look.radius
-        color: "transparent"
-        border.width: Look.line
-        border.color: Look.nightLine
+    RowLayout {
+        spacing: Look.e3
 
-        RowLayout {
-            id: group
+        Words {
+            visible: head.next === ""
+            text: i18n("All screens")
+            soft: true
+            font.pixelSize: Look.tFoot
+        }
 
-            anchors.fill: parent
-            anchors.margins: Look.line
-            spacing: 0
+        Rectangle {
+            Layout.preferredHeight: Look.controlHeight
+            Layout.preferredWidth: group.implicitWidth + 2 * Look.line
+            radius: Look.radius
+            color: "transparent"
+            border.width: Look.line
+            border.color: Look.nightLine
 
-            Transport {
-                Layout.fillHeight: true
-                visible: head.next !== ""
-                glyph: "skip-back"
-                label: i18n("Previous")
-                reason: head.listed ? "" : i18n("No list on this screen")
-                onClicked: off || head.daemon.act("Previous", [head.next], "Playlists1")
-            }
+            RowLayout {
+                id: group
 
-            Transport {
-                id: pausing
+                anchors.fill: parent
+                anchors.margins: Look.line
+                spacing: 0
 
-                Layout.fillHeight: true
-                glyph: head.paused ? "play-fill" : "pause-fill"
-                label: head.paused ? i18n("Resume") : i18n("Pause")
-                onClicked: head.daemon.act("SetPaused", [!head.paused])
-            }
+                Transport {
+                    Layout.fillHeight: true
+                    visible: head.next !== ""
+                    glyph: "skip-back"
+                    label: i18n("Previous")
+                    reason: head.listed ? "" : i18n("No list on this screen")
+                    onClicked: off || head.daemon.act("Previous", [head.next], "Playlists1")
+                }
 
-            Transport {
-                Layout.fillHeight: true
-                visible: head.next !== ""
-                glyph: "skip-forward"
-                label: i18n("Next")
-                reason: head.listed ? "" : i18n("No list on this screen")
-                onClicked: off || head.daemon.act("Next", [head.next], "Playlists1")
-            }
+                Transport {
+                    id: pausing
 
-            Rectangle {
-                Layout.fillHeight: true
-                implicitWidth: Look.line
-                color: Look.nightLine
-            }
+                    Layout.fillHeight: true
+                    glyph: head.paused ? "play-fill" : "pause-fill"
+                    label: head.paused ? i18n("Resume") : i18n("Pause")
+                    onClicked: head.daemon.act("SetPaused", [!head.paused])
+                }
 
-            Volume {
-                id: volume
+                Transport {
+                    Layout.fillHeight: true
+                    visible: head.next !== ""
+                    glyph: "skip-forward"
+                    label: i18n("Next")
+                    reason: head.listed ? "" : i18n("No list on this screen")
+                    onClicked: off || head.daemon.act("Next", [head.next], "Playlists1")
+                }
 
-                Layout.fillHeight: true
-                muted: head.muted
-                onSpeakerClicked: head.daemon.act("SetMuted", [!head.muted])
-                onMoved: owner.set(volume.value)
+                Rectangle {
+                    Layout.fillHeight: true
+                    implicitWidth: Look.line
+                    color: Look.nightLine
+                }
 
-                Binding on value {
-                    value: owner.value
-                    when: !volume.pressed
-                    restoreMode: Binding.RestoreNone
+                Volume {
+                    id: volume
+
+                    Layout.fillHeight: true
+                    muted: head.muted
+                    onSpeakerClicked: head.daemon.act("SetMuted", [!head.muted])
+                    onMoved: owner.set(volume.value)
+
+                    Binding on value {
+                        value: owner.value
+                        when: !volume.pressed
+                        restoreMode: Binding.RestoreNone
+                    }
                 }
             }
         }

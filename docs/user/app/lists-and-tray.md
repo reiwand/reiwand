@@ -11,7 +11,7 @@ The screen has the "All" and "Running" filter, "New list…" and a shelf of cove
 thumbnails.
 
 The card says how many wallpapers it has, how often it changes and whether it is stopped or
-rotating, with "Start" (or "Pause the list" for a list that is already rotating) and "Edit ›". The cover of a list with no wallpapers shows the pictures icon and
+rotating, with "Start" (or "Stop the list" for a list that is already rotating) and "Edit ›". The cover of a list with no wallpapers shows the pictures icon and
 "Empty".
 
 ### Edit
@@ -33,8 +33,9 @@ nothing to show says so and gives its turns to the others until it has wallpaper
 asks only for the name; the sources are chosen on the list's page. The same is done from the
 terminal with `reiwand-ctl playlist source`.
 
-While the list runs, the first row, "Rotating", says when it changes next and offers "Pause the list"
-(its notice offers "Resume") and "Stop", in words.
+The first row is always there: "Rotating" says when it changes next and offers "Stop the list" (its
+notice offers "Undo"); "Stopped" offers "Start". Under "Changes every", "Or at fixed times" holds the
+times of day: the list changes at whichever comes first, and each change starts the interval again.
 
 Ctrl+↑ and Ctrl+↓ move the chosen wallpaper.
 

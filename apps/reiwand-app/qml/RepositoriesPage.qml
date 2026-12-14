@@ -114,10 +114,10 @@ Kirigami.ScrollablePage {
 
         ListRow {
             visible: !page.examples
-            text: App.tr("Add the examples again")
+            text: App.tr("Add the bundled examples")
             kind: "page"
             note: App.tr("The wallpapers that come with the app")
-            explain: App.tr("Brings back the bundled examples. They need no connection.")
+            explain: App.tr("Adds the bundled examples. They need no connection.")
             onOpened: App.addExamples(text => page && applicationWindow().showPassiveNotification(text, "long"))
         }
     }

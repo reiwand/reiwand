@@ -14,6 +14,7 @@ ColumnLayout {
     readonly property var refused: host.item.error ? about.refused ?? [] : []
     readonly property string problem: host.item.missing ? App.tr("The file is missing") : platforms.length > 0 && !platforms.includes("desktop") && !!host.item.error ? App.tr("This package is made for %1 only", platforms.map(Labels.value).join(", ")) : refused.length > 0 ? App.tr("This package needs a newer version of Reiwand: it %1", refused.map(Labels.feature).join(", ")) : host.item.error ?? ""
     readonly property var installed: host.details.installed ?? null
+    readonly property bool bundled: host.bundled || String(host.item.path ?? "").includes("/reiwand/examples/")
     readonly property var credit: host.credit ?? null
     readonly property var rows: [
         {
@@ -35,7 +36,7 @@ ColumnLayout {
         },
         {
             "label": App.tr("Installed from"),
-            "text": installed ? [host.repo || installed.repo_id.slice(0, 8), installed.signer ? App.tr("signed by %1", installed.signer) : ""].filter(t => t).join(" · ") : !!host.item.package && !host.item.source ? App.tr("Local · Unverified signature") : ""
+            "text": bundled ? App.tr("Included with Reiwand") : installed ? [host.repo || installed.repo_id.slice(0, 8), installed.signer ? App.tr("signed by %1", installed.signer) : ""].filter(t => t).join(" · ") : !!host.item.package && !host.item.source ? App.tr("Local · Unverified signature") : ""
         },
         {
             "label": App.tr("Revoked"),
@@ -47,7 +48,7 @@ ColumnLayout {
             "text": credit ? [credit.title, credit.attribution, credit.license, credit.link].filter(t => t).join(" · ") : ""
         },
         {
-            "label": App.tr("Rating"),
+            "label": App.tr("Audience"),
             "text": !about.content ? "" : [Labels.value(about.content), words(about.descriptors)].filter(t => t).join(" · ")
         },
         {
@@ -64,11 +65,7 @@ ColumnLayout {
         },
         {
             "label": App.tr("Uses"),
-            "text": words(about.inputs)
-        },
-        {
-            "label": App.tr("Needs"),
-            "text": (about.features ?? []).map(f => Labels.feature(f.name)).join(", ")
+            "text": (about.inputs ?? []).map(Labels.value).concat((about.features ?? []).map(f => Labels.uses(f.name))).join(", ")
         },
         {
             "label": App.tr("Made for"),

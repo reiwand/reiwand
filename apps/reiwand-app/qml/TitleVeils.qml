@@ -26,10 +26,10 @@ Item {
         x: veils.lead.x - 132
         y: veils.lead.y - 96
         width: veils.host.width - x
-        height: veils.lead.height + 96 + 176
+        height: (veils.lead.height + 96 + 176) * 1.15
         centerX: 1
-        centerY: 0.4
-        reachY: height * 0.72
+        centerY: 0.35
+        reachY: height * 0.63
         inner: 0.2 + Look.veil * 0.78
         middle: 0.14 + Look.veil * 0.76
     }

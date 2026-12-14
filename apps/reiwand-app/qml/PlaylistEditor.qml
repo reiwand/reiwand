@@ -8,18 +8,6 @@ FocusScope {
     required property var page
     required property var playlist
     readonly property string uid: playlist.uid ?? ""
-    readonly property var steps: [["s", 1], ["m", 60], ["h", 3600], ["d", 86400]]
-    readonly property var every: {
-        const text = String(playlist.rules ? playlist.rules.interval : "");
-        let total = 0, parts = /(\d+)\s*([smhd])/g;
-        for (let part = parts.exec(text); part; part = parts.exec(text))
-            total += Number(part[1]) * steps.find(step => step[0] === part[2])[1];
-        let at = steps.length - 1;
-        total = total || 1800;
-        while (at > 0 && total % steps[at][1] !== 0)
-            at--;
-        return [total / steps[at][1], at];
-    }
     readonly property var running: (playlist.outputs ?? []).length > 0
     readonly property var sources: playlist.sources ?? []
     readonly property int handAt: sources.findIndex(source => source.kind === "hand")
@@ -30,10 +18,12 @@ FocusScope {
     property var items: []
     readonly property alias rows: rows
     readonly property alias rotating: rotating
-    readonly property alias interval: interval
+    readonly property alias interval: every.interval
     readonly property alias hand: hand
     readonly property alias list: hand.list
     readonly property alias more: more
+    readonly property alias times: times
+    readonly property alias timesRow: every.times
     readonly property alias moreRow: moreRow
     readonly property alias empty: empty
     readonly property bool choosing: page.level === "hand" && list.chosen.length > 0
@@ -62,11 +52,10 @@ FocusScope {
                             }))));
     }
 
-    function stop(again) {
+    function stop() {
         const was = playlist;
         (was.outputs ?? []).forEach(output => App.act("Stop", [output], "Playlists1"));
-        if (again)
-            applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped.", was.name), "long", App.tr("Resume"), () => was.outputs.forEach(output => App.act("Start", [was.uid, output], "Playlists1")));
+        applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped.", was.name), "long", App.tr("Undo"), () => was.outputs.forEach(output => App.act("Start", [was.uid, output], "Playlists1")));
     }
 
     function edit(member, args, done) {
@@ -76,10 +65,6 @@ FocusScope {
             applicationWindow().showPassiveNotification(App.tr("The list changed meanwhile; it was reloaded."));
             editor.load();
         });
-    }
-
-    function rule(key, value) {
-        App.act("SetRule", [uid, key, value], "Playlists1");
     }
 
     function enter() {
@@ -109,16 +94,16 @@ FocusScope {
             ListRow {
                 id: rotating
 
-                visible: editor.running
-                text: App.tr("Rotating")
-                note: editor.page.shelf.note(editor.playlist)
-                words: [{
-                        "text": App.tr("Pause the list"),
+                text: editor.running ? App.tr("Rotating") : App.tr("Stopped")
+                note: editor.running ? editor.page.shelf.note(editor.playlist) : ""
+                words: [editor.running ? {
+                        "text": App.tr("Stop the list"),
                         "icon": "stop"
-                    }, {
-                        "text": App.tr("Stop")
+                    } : {
+                        "text": App.trc("playlists", "Start"),
+                        "icon": "play-fill"
                     }]
-                onWorded: index => editor.stop(index === 0)
+                onWorded: editor.running ? editor.stop() : editor.page.start(editor.playlist)
             }
 
             ListRow {
@@ -130,15 +115,11 @@ FocusScope {
                 onEdited: text => text.trim() !== "" && App.act("Rename", [editor.uid, text.trim()], "Playlists1")
             }
 
-            ListRow {
-                id: interval
+            PlaylistEvery {
+                id: every
 
-                text: App.tr("Changes every")
-                kind: "amount"
-                amount: editor.every[0]
-                unit: editor.every[1]
-                units: [App.tr("seconds"), App.tr("minutes"), App.tr("hours"), App.tr("days")]
-                onAmounted: (amount, unit) => editor.rule("interval", amount + editor.steps[unit][0])
+                width: parent.width
+                editor: editor
             }
 
             ListRow {
@@ -186,6 +167,15 @@ FocusScope {
         visible: editor.page.level === "hand"
         editor: editor
         sources: section
+    }
+
+    PlaylistTimes {
+        id: times
+
+        anchors.fill: parent
+        visible: editor.page.level === "times"
+        playlist: editor.playlist
+        onDeparted: editor.page.level === "" && every.times.forceActiveFocus(Qt.TabFocusReason)
     }
 
     PlaylistMore {

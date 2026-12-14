@@ -22,6 +22,7 @@ ColumnLayout {
         off: kin.count === 0
         text: App.tr("Presets")
         value: kin.count === 0 ? App.tr("None") : String(kin.count)
+        note: off ? App.tr("No presets of this wallpaper are installed") : ""
     }
 
     ListRow {

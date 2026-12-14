@@ -1693,7 +1693,7 @@ msgid ""
 msgstr ""
 "Fija el valor en un puntero JSON, creando los objetos del camino; se rechaza "
 "un valor de tipo equivocado, y uno que rompe una regla se conserva y se "
-"listan los problemas que agrega"
+"listan los problemas que añade"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid ""
@@ -1701,7 +1701,7 @@ msgid ""
 "adds are listed as for set"
 msgstr ""
 "Inserta un valor en una lista o un objeto en un puntero JSON; los problemas "
-"que agrega se listan como en set"
+"que añade se listan como en set"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Remove the value at a JSON Pointer"
@@ -1716,7 +1716,7 @@ msgid ""
 "Add a layer of a kind, optionally from a source, into a group or at a "
 "position"
 msgstr ""
-"Agrega una capa de un tipo, opcionalmente desde una fuente, en un grupo o en "
+"Añade una capa de un tipo, opcionalmente desde una fuente, en un grupo o en "
 "una posición"
 
 #: crates/reiwand-editor/src/manual/about.rs
@@ -1759,7 +1759,7 @@ msgstr "Muestra solo una capa, o todas cuando no se da id"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add, change or remove a keyframe of an animated value"
-msgstr "Agrega, cambia o quita un fotograma clave de un valor animado"
+msgstr "Añade, cambia o quita un fotograma clave de un valor animado"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Import a picture as an asset, optionally as a linear image or an atlas"
@@ -1804,7 +1804,7 @@ msgid ""
 "Set, add or remove the text of a manifest field or of a text layer in one "
 "language"
 msgstr ""
-"Fija, agrega o quita el texto de un campo del manifiesto o de una capa de "
+"Fija, añade o quita el texto de un campo del manifiesto o de una capa de "
 "texto en un idioma"
 
 #: crates/reiwand-editor/src/manual/about.rs
@@ -1833,7 +1833,7 @@ msgstr ""
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add a user property to the manifest"
-msgstr "Agrega una propiedad de usuario al manifiesto"
+msgstr "Añade una propiedad de usuario al manifiesto"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Move a user property to a position or group"
@@ -1851,7 +1851,7 @@ msgstr "Quita una propiedad de usuario"
 msgid ""
 "Add, change or remove a condition that shows or hides parts of the scene"
 msgstr ""
-"Agrega, cambia o quita una condición que muestra u oculta partes de la escena"
+"Añade, cambia o quita una condición que muestra u oculta partes de la escena"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Set the scheduling rules of an effect parameter"
@@ -1859,7 +1859,7 @@ msgstr "Fija las reglas de orden de un parámetro de efecto"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add a preset of the user properties"
-msgstr "Agrega un preajuste de las propiedades de usuario"
+msgstr "Añade un preajuste de las propiedades de usuario"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Paint a stroke into the mask picture of an effect parameter"
@@ -1878,7 +1878,7 @@ msgstr "Hace una malla a partir del contorno de la imagen de una capa"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add, move, rename, parent or remove the bones of a mesh"
-msgstr "Agrega, mueve, renombra, emparenta o quita los huesos de una malla"
+msgstr "Añade, mueve, renombra, emparenta o quita los huesos de una malla"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Paint the depth of a mesh"
@@ -1915,7 +1915,7 @@ msgid ""
 "Add, move, rename or remove a named event of a clip, which fires when the "
 "clip passes it"
 msgstr ""
-"Agrega, mueve, renombra o quita un evento con nombre de un clip, que se "
+"Añade, mueve, renombra o quita un evento con nombre de un clip, que se "
 "dispara cuando el clip lo pasa"
 
 #: crates/reiwand-editor/src/manual/about.rs
@@ -1928,11 +1928,11 @@ msgstr ""
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add, change or remove a facial expression of a rig"
-msgstr "Agrega, cambia o quita una expresión facial de un esqueleto"
+msgstr "Añade, cambia o quita una expresión facial de un esqueleto"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add, change or remove an inverse kinematics chain"
-msgstr "Agrega, cambia o quita una cadena de cinemática inversa"
+msgstr "Añade, cambia o quita una cadena de cinemática inversa"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Make bones follow physics: stiffness, damping and mode"
@@ -1943,12 +1943,12 @@ msgid ""
 "Add, change or remove a capsule or sphere that keeps the swinging bones of a "
 "model or a mesh out"
 msgstr ""
-"Agrega, cambia o quita una cápsula o esfera que mantiene fuera los huesos "
+"Añade, cambia o quita una cápsula o esfera que mantiene fuera los huesos "
 "oscilantes de un modelo o una malla"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add, change or remove a rule that drives a bone from another"
-msgstr "Agrega, cambia o quita una regla que mueve un hueso desde otro"
+msgstr "Añade, cambia o quita una regla que mueve un hueso desde otro"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Set the wind that moves the physical bones and particles"
@@ -1960,7 +1960,7 @@ msgstr "Une una capa a un hueso o a un punto de otra capa"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add, move, rename or remove a named point of a layer"
-msgstr "Agrega, mueve, renombra o quita un punto con nombre de una capa"
+msgstr "Añade, mueve, renombra o quita un punto con nombre de una capa"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Order, hide or show the parts of a layered picture"
@@ -1979,7 +1979,7 @@ msgid ""
 "Add, change, mute or remove the lights of the scene; add places a light at a "
 "position in its group, set moves it to a point of the canvas"
 msgstr ""
-"Agrega, cambia, silencia o quita las luces de la escena; add pone una luz en "
+"Añade, cambia, silencia o quita las luces de la escena; add pone una luz en "
 "una posición de su grupo, set la mueve a un punto del lienzo"
 
 #: crates/reiwand-editor/src/manual/about.rs
@@ -2032,7 +2032,7 @@ msgid ""
 "Add, set, remove, move or mask the effects of a layer, and drag their "
 "handles and masks on the canvas"
 msgstr ""
-"Agrega, fija, quita, mueve o enmascara los efectos de una capa, y arrastra "
+"Añade, fija, quita, mueve o enmascara los efectos de una capa, y arrastra "
 "sus asas y máscaras en el lienzo"
 
 #: crates/reiwand-editor/src/manual/about.rs
@@ -2063,7 +2063,7 @@ msgstr "Edita el lienzo: resplandor y paralaje"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid "Add, change or remove a timeline and its events"
-msgstr "Agrega, cambia o quita una línea de tiempo y sus eventos"
+msgstr "Añade, cambia o quita una línea de tiempo y sus eventos"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid ""
@@ -2082,7 +2082,7 @@ msgid ""
 "Add, change or remove a mesh pool: the shapes that scripts build and shapes "
 "layers draw"
 msgstr ""
-"Agrega, cambia o quita un grupo de mallas: las formas que construyen los "
+"Añade, cambia o quita un grupo de mallas: las formas que construyen los "
 "scripts y que dibujan las capas de formas"
 
 #: crates/reiwand-editor/src/manual/about.rs
@@ -2107,7 +2107,7 @@ msgid ""
 "remove and reorder them"
 msgstr ""
 "Corta una imagen en cuadros con una cuadrícula o rectángulos dibujados, o "
-"cambia, agrega, quita y reordena los cuadros"
+"cambia, añade, quita y reordena los cuadros"
 
 #: crates/reiwand-editor/src/manual/about.rs
 msgid ""
@@ -3330,7 +3330,7 @@ msgid ""
 "cannot read (%1), and saving would add fields it never had"
 msgstr ""
 "Esta escena no se guarda: está escrita en un formato que esta versión de "
-"Reiwand no puede leer (%1), y guardar le agregaría campos que nunca tuvo"
+"Reiwand no puede leer (%1), y guardar le añadiría campos que nunca tuvo"
 
 #: crates/reiwand-editor/src/shaders.rs
 msgid "%1 is larger than %2 KiB"

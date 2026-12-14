@@ -46,9 +46,15 @@ Column {
     width: rules.width
     spacing: Look.e2
 
+    Section {
+        visible: rule.kind === "times"
+        text: App.field(rule.key)
+    }
+
     ListRow {
         id: row
 
+        visible: rule.kind !== "times"
         readonly property var choices: rule.modelData.values ?? []
 
         width: rule.width
@@ -109,7 +115,7 @@ Column {
         width: rule.width
         kind: "field"
         text: App.tr("Add a time…")
-        placeholder: "HH:MM"
+        placeholder: App.tr("e.g. 9:00")
         statusTone: "coral"
         validator: RegularExpressionValidator {
             regularExpression: /\d{0,2}:?\d{0,2}/

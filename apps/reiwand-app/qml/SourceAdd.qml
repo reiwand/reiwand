@@ -38,7 +38,7 @@ FocusScope {
         App.query("List", [], "Providers1", reply => {
             if (!add)
                 return;
-            add.store = reply.store ?? "keyring";
+            add.store = reply.keyring_found === false && (reply.store ?? "keyring") === "keyring" ? "none" : reply.store ?? "keyring";
             kept.current = add.store === "file" ? 1 : 0;
         });
     }
@@ -132,7 +132,7 @@ FocusScope {
             text: App.tr("Where it is kept")
             kind: "choice"
             options: [App.tr("Keyring"), App.tr("Private file")]
-            note: add.noKeyring ? App.tr("No keyring answers, so the key cannot be saved.") : ""
+            note: add.noKeyring || add.store === "none" ? App.tr("No keyring answers, so the key cannot be saved.") : ""
             noteTone: "coral"
             onChosen: index => {
                 if (index === 1) {

@@ -705,7 +705,7 @@ msgid ""
 "Show what an exported file holds, or add what you choose from it; nothing is "
 "replaced"
 msgstr ""
-"Muestra lo que trae un archivo exportado, o agrega lo que elijas de él; no "
+"Muestra lo que trae un archivo exportado, o añade lo que elijas de él; no "
 "se reemplaza nada"
 
 #: apps/reiwand-ctl/src/carrying.rs
@@ -715,10 +715,10 @@ msgid ""
 "skipped, and a rating is set only on an item without one. Without --take "
 "every section is added."
 msgstr ""
-"Muestra lo que trae un archivo exportado, o agrega lo que elijas de él. "
-"Importar solo agrega: un repositorio, proveedor, favorito o etiqueta que ya "
+"Muestra lo que trae un archivo exportado, o añade lo que elijas de él. "
+"Importar solo añade: un repositorio, proveedor, favorito o etiqueta que ya "
 "tienes se omite, y una valoración se pone solo en un elemento que no tenga. "
-"Sin --take se agregan todas las secciones."
+"Sin --take se añaden todas las secciones."
 
 #: apps/reiwand-ctl/src/carrying.rs
 msgid "File written by export"
@@ -742,7 +742,7 @@ msgid ""
 "Text added to the name of an imported list kept beside yours; by default "
 "' (imported)'"
 msgstr ""
-"Texto que se agrega al nombre de una lista importada que se conserva junto a "
+"Texto que se añade al nombre de una lista importada que se conserva junto a "
 "la tuya; por defecto ' (importada)'"
 
 #: apps/reiwand-ctl/src/carrying.rs apps/reiwand-ctl/src/cli.rs
@@ -757,7 +757,7 @@ msgid ""
 "Section to add (repeat it): repositories, providers, lists, favourites, "
 "ratings, tags, installed, settings, own, secrets"
 msgstr ""
-"Sección que se agrega (repítela): repositories, providers, lists, "
+"Sección que se añade (repítela): repositories, providers, lists, "
 "favourites, ratings, tags, installed, settings, own, secrets"
 
 #: apps/reiwand-ctl/src/carrying.rs
@@ -794,7 +794,7 @@ msgstr ""
 
 #: apps/reiwand-ctl/src/carrying_show.rs
 msgid "added %1: %2"
-msgstr "agregado %1: %2"
+msgstr "añadido %1: %2"
 
 #: apps/reiwand-ctl/src/carrying_show.rs
 msgid "%1 entries refer to wallpapers that are not here and were left out"
@@ -4722,7 +4722,7 @@ msgstr ""
 
 #: apps/reiwand-ctl/src/rendering/heard.rs
 msgid "--scene-sound starts at second 0: add --simulate to --time"
-msgstr "--scene-sound empieza en el segundo 0: agregá --simulate a --time"
+msgstr "--scene-sound empieza en el segundo 0: añade --simulate a --time"
 
 #: apps/reiwand-ctl/src/rendering.rs
 msgid ""

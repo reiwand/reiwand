@@ -75,6 +75,10 @@ QtObject {
         return LabelFeatureWords.features[name] ?? String(name);
     }
 
+    function uses(name) {
+        return name === "properties" ? App.tr("has settings of its own") : feature(name);
+    }
+
     function colour(text) {
         const c = Qt.color(String(text ?? ""));
         const l = c.hslLightness;

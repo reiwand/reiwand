@@ -83,6 +83,15 @@ FocusScope {
                     width: parent.width
                     height: heading.implicitHeight
 
+                    Rectangle {
+                        x: heading.leftPadding - Look.e3
+                        y: heading.topPadding - Look.e1
+                        width: heading.contentWidth + 2 * Look.e3
+                        height: heading.contentHeight + 2 * Look.e1
+                        radius: Look.radiusSmall
+                        color: Look.nightHigh
+                    }
+
                     Section {
                         id: heading
 

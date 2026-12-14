@@ -21,17 +21,20 @@ QtObject {
 
     function ruling() {
         const rules = page.editor.more.rules;
+        const fixed = page.editor.times.rules;
         const kept = rules.playlist;
-        rules.playlist = Object.assign({}, kept, {
-                "rules": Object.assign({}, kept.rules ?? {}, {
-                        "at": ["08:00"],
-                        "days": ["Mon"],
-                        "transition_ms": 1500
-                    })
-            });
+        rules.playlist = fixed.playlist = Object.assign({}, kept, {
+            "rules": Object.assign({}, kept.rules ?? {}, {
+                "at": ["08:00"],
+                "days": ["Mon"],
+                "transition_ms": 1500
+            })
+        });
         const heard = [];
         const hear = (key, value) => heard.push(key + "=" + value);
         rules.ruled.connect(hear);
+        fixed.ruled.connect(hear);
+        const apart = [rule(rules, "at") === null, rule(fixed, "days") === null, page.editor.timesRow.value];
         const raw = Array.from({
                 "length": rules.rows.count
             }, (_, at) => rules.rows.itemAt(at).row.text).filter(text => text.includes("(") || text.includes("HH:MM"));
@@ -41,7 +44,7 @@ QtObject {
         days.row.open = true;
         const opened = [wed.visible, days.days.count];
         wed.toggled();
-        const at = rule(rules, "at");
+        const at = rule(fixed, "at");
         const times = [at.times.count, at.times.itemAt(0).text, at.times.itemAt(0).words[0].text, at.adder.kind, at.adder.visible, at.adder.off];
         at.adder.edited("25:00");
         at.adder.edited("07:30");
@@ -52,7 +55,9 @@ QtObject {
         length.row.current = 0;
         length.row.chosen(0);
         rules.ruled.disconnect(hear);
-        rules.playlist = kept;
+        fixed.ruled.disconnect(hear);
+        rules.playlist = fixed.playlist = kept;
+        must(apart.join() === "true,true," + (kept.rules?.at ?? []).join(", ") || apart.join() === "true,true," + App.tr("None"), "the fixed times are not on their own level under Changes every: " + apart.join());
         must(raw.length === 0, "the rules of a list still ask for raw formats: " + raw.join(" | "));
         must(shown.join() === ["expand", rules.days.Mon, "switch", "false", "true"].join() && opened.join() === "true,7", "the days of a list are not one row that opens seven switches: " + shown.join() + " " + opened.join());
         must(times.join() === "1,08:00," + App.tr("Remove") + ",field,true,false", "the times of a list are not rows with Remove and an Add a time row: " + times.join());
@@ -129,8 +134,8 @@ QtObject {
         const back = main.highlighted;
         page.shelf.covers.currentIndex = 0;
         page.target = target;
-        must(running.join() === [App.tr("Pause the list"), "stop", "true"].join(), "a list that rotates offers Start on the shelf: " + running.join());
-        must(stopped !== App.tr("Pause the list"), "a stopped list offers to pause");
+        must(running.join() === [App.tr("Stop the list"), "stop", "true"].join(), "a list that rotates offers Start on the shelf: " + running.join());
+        must(stopped !== App.tr("Stop the list"), "a stopped list offers to stop");
         must(!quiet && back, "with New playlist open the shelf keeps its accented Start: " + [quiet, back].join());
     }
 

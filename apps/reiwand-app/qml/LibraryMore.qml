@@ -25,11 +25,6 @@ ColumnLayout {
         uid: more.host.uid
     }
 
-    Section {
-        visible: sound.item !== ""
-        text: App.tr("This scene")
-    }
-
     SoundPicker {
         id: sound
 
@@ -80,7 +75,7 @@ ColumnLayout {
     }
 
     Section {
-        text: App.tr("This wallpaper")
+        text: App.tr("In your library")
     }
 
     ListRow {
@@ -96,7 +91,7 @@ ColumnLayout {
     ListRow {
         Layout.fillWidth: true
         kind: "choice"
-        text: App.tr("Rating")
+        text: App.tr("Your rating")
         options: [App.tr("No stars")].concat([1, 2, 3, 4, 5].map(n => App.tr("Stars: %1", n)))
         current: Math.max(0, Math.min(5, more.host.item.rating ?? 0))
         onChosen: index => App.act("SetRating", [[more.host.uid], index], "Library1")
@@ -143,7 +138,7 @@ ColumnLayout {
 
         Layout.fillWidth: true
         kind: "text"
-        text: App.tr("This item")
+        text: App.tr("This wallpaper")
         readonly property bool image: more.host.item.kind === "image" && !more.host.item.missing
         readonly property bool wpak: !!more.pkg && String(more.host.item.path ?? "").endsWith(".wpak") && !more.host.item.missing
         readonly property var list: [wpak ? {

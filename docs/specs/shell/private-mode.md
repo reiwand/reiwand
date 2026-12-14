@@ -49,7 +49,7 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
 - Rows, the same on every page, nothing beside a row. If the screen is rotating a list: a button alone
   in its row, "List "Evening" · 7 min" (read in full as "Rotating on your desktop: the list "Evening"
   · next in 7 min"; a press opens the list in Lists). Playback: Previous, pause or resume, Next and
-  "Pause the list" (the three list buttons only with a list), then the master volume with mute (only
+  "Stop the list" (the three list buttons turned off without a list, with the reason in their tooltip), then the master volume with mute (only
   if the wallpaper has sound). Every volume slider (this one, Settings › Screens, the sound of a
   wallpaper, the editor's package volume, a scene's own volume and the tray) owns the value it sent:
   one call at a time, the newest value sent when it ends, the service's value ignored until it
@@ -57,7 +57,7 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
   before it are ignored too. The wallpaper: favorite, fit and filter of that screen and "Options ›",
   which opens the Library with the same options as the shelf for the wallpaper of that screen
   (hidden while they are open). The clock updates once a minute and only with the window visible.
-  "Pause the list" stops the rotation and offers Resume in the notice; with the `resume` rule it
+  "Stop the list" stops the rotation and offers Undo in the notice; with the `resume` rule it
   returns to the same wallpaper.
 - If the wallpaper of a screen asks for permissions not answered yet: a row of its own under the
   groups, "“name” asks for:" with chips and *Allow*, *Without this*, *Details* (see the permission
@@ -83,7 +83,7 @@ At the top right of the title screens is what is on as wallpaper on the chosen s
 The lists page uses the low band: filter All and Running (each word with its number), "New
 list…" and a shelf of covers made with four thumbnails of the list. The card says how many
 wallpapers it has, how often it changes and whether it is "stopped" or "rotating", with "Start" (or
-"… on" the chosen screen) or, for a list that already rotates there, "Pause the list" (the stop
+"… on" the chosen screen) or, for a list that already rotates there, "Stop the list" (the stop
 icon of the header; it stops it there and the notice offers "Resume"), Enter for the same, and
 "Edit ›". A list with no wallpapers has, in place of the thumbnails, the `TileGlyph` with the icon
 `images`, and the note "Empty"; while the "New list…" panel is open its "Create" is the only accented button, so the
@@ -95,9 +95,9 @@ Edit opens the options skeleton with the path "Lists › Evening": Name, "Change
 min, 1 h, Every day or "Other…", which admits seconds, minutes or hours), Screen (with several), the
 wallpapers with Remove, "Add wallpapers…" and "Add the pictures of a folder, once…", and More (history, search, rules and
 remove the list; its first shown row is lit when it opens, and "Remove the list" offers "Remove" as
-coral words, not a caret). While it runs, the first row is "Rotating" with "Changes in N min" and the words "Pause the list"
-(the icon of the pause of the list in the header; its notice offers "Resume") and "Stop", never in a
-menu of the page. Esc from More gives the focus back to the row "More"; "Edit…" of a library source opens its panel attached to the row's "More" and gives the focus to the panel, and Esc there closes it and lights the source again. Removing a list offers
+coral words, not a caret). While it runs, the first row is "Rotating" with "Changes in N min" and the word "Stop the list"
+(the same as in the header; its notice offers "Undo"); when stopped it is "Stopped" with "Start", never
+in a menu of the page. Esc from More gives the focus back to the row "More"; "Edit…" of a library source opens its panel attached to the row's "More" and gives the focus to the panel, and Esc there closes it and lights the source again. Removing a list offers
 Undo in the notice, which creates it again with its wallpapers and its rules.
 
 "New list…" asks only for the name (a list made from a library search takes that search); the

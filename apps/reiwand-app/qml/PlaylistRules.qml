@@ -13,16 +13,15 @@ Column {
 
     readonly property var days: dayNames()
 
+    property var keys: []
+
     function dayNames() {
-        return {
-            "Mon": App.tr("Mon"),
-            "Tue": App.tr("Tue"),
-            "Wed": App.tr("Wed"),
-            "Thu": App.tr("Thu"),
-            "Fri": App.tr("Fri"),
-            "Sat": App.tr("Sat"),
-            "Sun": App.tr("Sun")
-        };
+        const names = {};
+        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach((day, at) => {
+            const name = Qt.locale().dayName(at, Locale.LongFormat);
+            names[day] = name.slice(0, 1).toLocaleUpperCase() + name.slice(1);
+        });
+        return names;
     }
 
     function shown(key) {
@@ -41,7 +40,7 @@ Column {
     Repeater {
         id: repeater
 
-        model: (App.schema.rules ?? []).filter(field => field.key !== "interval")
+        model: (App.schema.rules ?? []).filter(field => rules.keys.length > 0 ? rules.keys.includes(field.key) : !["interval", "at"].includes(field.key))
 
         PlaylistRule {
             rules: repeater.parent

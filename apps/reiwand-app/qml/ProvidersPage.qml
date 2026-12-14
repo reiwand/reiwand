@@ -14,7 +14,6 @@ Kirigami.Page {
     property string store: "keyring"
     readonly property real bandLow: view === "list" && providers.length > 0 ? list.lowest : 0
     readonly property real bandHigh: list.tallest
-    readonly property real upperHeight: notice.visible ? notice.implicitHeight : 0
     property rect band
     property rect upper
     property string current
@@ -137,8 +136,8 @@ Kirigami.Page {
         id: kinds
 
         anchors.bottom: parent.bottom
-        width: Math.min(parent.width, Look.kindsWidth)
-        compact: natural > page.height - (notice.visible ? notice.implicitHeight : 0)
+        width: parent.width
+        compact: natural > page.height
         visible: page.view === "list" && page.providers.length === 0
         onPicked: kind => acts.start(kind)
     }
@@ -147,7 +146,7 @@ Kirigami.Page {
         id: picker
 
         anchors.bottom: parent.bottom
-        width: Math.min(parent.width, Look.kindsWidth)
+        width: parent.width
         visible: page.view === "pick"
         onPicked: kind => acts.start(kind)
         onClosed: page.routeBack()
@@ -165,16 +164,6 @@ Kirigami.Page {
         id: acts
 
         host: page
-    }
-
-    SecretNotice {
-        id: notice
-
-        x: page.bandLow > 0 ? page.upper.x : 0
-        y: page.bandLow > 0 ? page.upper.y : 0
-        width: page.bandLow > 0 ? page.upper.width : page.width
-        visible: page.view === "list"
-        filer: dialogs.filer
     }
 
     Binding {

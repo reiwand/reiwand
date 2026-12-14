@@ -15,7 +15,16 @@ Rectangle {
     color: Look.nightHigh
     clip: true
 
+    Glyph {
+        anchors.centerIn: parent
+        visible: thumbnail.item !== "" && picture.status !== Image.Ready
+        name: "image"
+        tone: Look.mistLow
+    }
+
     Image {
+        id: picture
+
         anchors.fill: parent
         source: thumbnail.source
         asynchronous: true

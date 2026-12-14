@@ -14,7 +14,7 @@ ControlButtons {
     function stop() {
         const was = playlist;
         const output = screen;
-        App.act("Stop", [output], "Playlists1", () => applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped.", was.name), "long", App.tr("Resume"), () => App.act("Start", [was.uid, output], "Playlists1")));
+        App.act("Stop", [output], "Playlists1", () => applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped.", was.name), "long", App.tr("Undo"), () => App.act("Start", [was.uid, output], "Playlists1")));
     }
 
     label: App.tr("Playback")
@@ -47,9 +47,10 @@ ControlButtons {
     ControlButton {
         id: stopper
 
-        visible: !!bar.playlist
         icon: "stop"
-        text: App.tr("Pause the list")
+        text: App.tr("Stop the list")
+        off: !bar.playlist
+        reason: App.tr("No list on this screen")
         onClicked: bar.stop()
     }
 

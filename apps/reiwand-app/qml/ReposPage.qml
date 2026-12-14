@@ -103,8 +103,8 @@ Kirigami.Page {
 
             visible: page.catalog.loaded && page.catalog.repos.length === 0
             title: App.tr("No repositories")
-            text: App.tr("The bundled examples were removed. Add them again, or add a repository with its address.")
-            action: App.tr("Add the examples again")
+            text: App.tr("Add the bundled examples, or add a repository with its address.")
+            action: App.tr("Add the bundled examples")
             actionIcon: "arrow-counter-clockwise"
             onActed: catalog.examples()
         }

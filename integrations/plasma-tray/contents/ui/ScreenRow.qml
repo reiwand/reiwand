@@ -14,6 +14,7 @@ ColumnLayout {
     readonly property var playing: info.playlist ?? null
     readonly property string title: details.title || info.credit?.title || String(info.image ?? "").split("/").pop() || (item ? "" : i18n("Background color"))
     property string thumb
+    readonly property string picture: thumb || (info.kind === "image" ? String(info.image ?? "") : "")
     property LeftOut reasons: LeftOut {}
     property var details: ({})
     property string animated
@@ -37,8 +38,8 @@ ColumnLayout {
         });
     }
 
-    readonly property string meta: ({"scene": i18n("Scene"), "video": i18n("Video"), "image": i18n("Image"), "web": i18n("Web page"), "color": i18n("Color")})[info.kind] ?? ""
-    readonly property string listed: playing ? i18n("“%1”, %2 of %3", playing.name, playing.position + 1, playing.count) : ""
+    readonly property string meta: info.kind === "scene" ? i18n("Scene") : info.kind === "video" ? i18n("Video") : info.kind === "image" ? i18n("Image") : info.kind === "web" ? i18n("Web page") : info.kind === "color" ? i18n("Color") : ""
+    readonly property string listed: playing ? i18n("List “%1” · %2 of %3", playing.name, playing.position + 1, playing.count) : ""
     readonly property string where: single ? (listed || meta) : [daemon.screen(name), listed].filter(part => part !== "").join(" · ")
 
     spacing: Look.e2
@@ -80,7 +81,7 @@ ColumnLayout {
             radius: 0
             daemon: row.daemon
             item: row.item
-            source: row.daemon.url(row.thumb)
+            source: row.daemon.url(row.picture)
             animated: row.pkg.photosensitive === true && !row.allowed ? "" : row.daemon.url(row.animated)
             moving: row.daemon.state?.on_battery === false
             scene: false
@@ -120,7 +121,7 @@ ColumnLayout {
             color: row.info.background || Look.nightHigh
             daemon: row.daemon
             item: row.item
-            source: row.daemon.url(row.thumb)
+            source: row.daemon.url(row.picture)
             animated: row.pkg.photosensitive === true && !row.allowed ? "" : row.daemon.url(row.animated)
             moving: row.daemon.state?.on_battery === false
             scene: row.info.kind === "scene"
@@ -134,6 +135,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 text: row.title
                 title: row.single
+                lines: 2
                 font.pixelSize: row.single ? Look.tRow : Look.tBody
                 font.weight: row.single ? Font.Bold : Font.DemiBold
             }
@@ -142,6 +144,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 text: row.where
                 soft: true
+                lines: 2
                 font.pixelSize: Look.tFoot
             }
         }

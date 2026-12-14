@@ -60,11 +60,14 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
+        Layout.topMargin: Look.e5
         Layout.leftMargin: Look.rowSide
         Layout.rightMargin: Look.rowSide
 
         Section {
             Layout.fillWidth: true
+            Layout.alignment: Qt.AlignVCenter
+            topPadding: 0
             leftPadding: 0
             text: App.tr("What it shows")
         }
@@ -72,6 +75,8 @@ ColumnLayout {
         QQC2.Button {
             id: adder
 
+            Layout.alignment: Qt.AlignVCenter
+            flat: true
             icon.name: "plus"
             text: App.tr("Add")
             enabled: section.list.length < section.most
@@ -117,7 +122,7 @@ ColumnLayout {
 
     Text {
         Layout.leftMargin: Look.rowSide
-        text: App.tr("%1 of %2 sources. Each source shows all its wallpapers before repeating one; the weight is its share of the changes.", section.list.length, section.most)
+        text: (section.list.length === 1 ? App.tr("One source; a list holds up to %1.", section.most) : App.tr("%1 sources; a list holds up to %2.", section.list.length, section.most)) + " " + (section.list.length > 1 ? App.tr("Each source shows all its wallpapers before repeating one; the weight is its share of the changes.") : App.tr("It shows all its wallpapers before repeating one."))
         font.family: Look.textFont
         font.pixelSize: Look.tFoot
         color: Look.mist
