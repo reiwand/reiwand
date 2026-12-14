@@ -93,8 +93,8 @@ FocusScope {
             opened();
         } else if (kind === "field" || kind === "capture" || kind === "amount") {
             valueBox.begin();
-        } else if (kind === "choice") {
-            step(current + 1 < options.length ? 1 : -current);
+        } else if (kind === "choice" && options.length > 0) {
+            valueBox.pick();
         }
     }
 
@@ -109,8 +109,8 @@ FocusScope {
     Accessible.focusable: true
     Keys.onUpPressed: Keyboard.arrow(row, false)
     Keys.onDownPressed: Keyboard.arrow(row, true)
-    Keys.onLeftPressed: step(-1)
-    Keys.onRightPressed: step(1)
+    Keys.onLeftPressed: kind === "choice" ? act() : step(-1)
+    Keys.onRightPressed: kind === "choice" ? act() : step(1)
     Keys.onPressed: event => kind === "amount" && !off && valueBox.amount.typed(event)
     Keys.onSpacePressed: act()
     Keys.onReturnPressed: act()
@@ -136,7 +136,7 @@ FocusScope {
     TapHandler {
         onTapped: {
             row.forceActiveFocus(Qt.MouseFocusReason);
-            if (row.kind !== "choice" && row.kind !== "slider" && row.kind !== "amount")
+            if (row.kind !== "slider" && row.kind !== "amount")
                 row.act();
         }
     }

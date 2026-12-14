@@ -312,14 +312,17 @@ by the width of its buttons: it takes the width of the cover and wraps to a seco
 ### Rows
 
 `ListRow` (`ListRow.qml`) is one setting. Set `kind` for the value (words, switch, field, key
-capture, rail, arrows, a caret for a second level), `explain` for the column that opens beside the
+capture, rail, a choice, a caret for a second level), `explain` for the column that opens beside the
 lit row, `off` for a disabled row, `status` and `statusTone` or `note` and `noteTone` for state.
 Resting: Night, Mist label. Hover: High night. Lit (`lit`, from `activeFocus`): Frost ground,
 Night bold text, deep state tones, `Shadow { kind: "row" }`. A disabled row is Low mist and
 still shows why. All rows share `rowHeight` and one midline; `reiwand-app --check` fails otherwise.
 `words` puts actions on the row as words with their icon (Enter acts, ← and → choose one); a word
 with `tone: "coral"` is a destructive action that is only offered, so a row that removes is never a
-caret to a second level. A page of rows lights its first shown row when it opens.
+caret to a second level. A `choice` row shows its value and a down caret; a click, Enter, Space,
+← or → opens its options (`ListRowPick`) with the current one marked, and only choosing one
+applies it. A word can carry `off: true`: it stays in place, dimmed, and does nothing. A page of
+rows lights its first shown row when it opens.
 
 A folder joins a list in two ways only: once, with "Add the pictures of a folder, once…" under the
 wallpapers chosen by hand, or as a source that keeps following it, with "Add › Folder…". More has no

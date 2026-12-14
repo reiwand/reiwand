@@ -32,11 +32,15 @@ RowLayout {
         color: valueBox.row.soft
     }
 
-    ListRowCaret {
-        box: valueBox
-        visible: valueBox.row.kind === "choice"
-        glyph: "caret-left"
-        by: -1
+    property ListRowPick picker: null
+
+    function pick() {
+        picker = picker ?? Qt.createComponent("io.github.reiwand.app", "ListRowPick").createObject(valueBox, {
+            "row": row
+        });
+        picker.current = row.current;
+        picker.opener = valueBox;
+        picker.open();
     }
 
     QQC2.Slider {
@@ -116,7 +120,7 @@ RowLayout {
             radius: height / 2
             color: valueBox.lit ? (valueBox.row.checked ? Look.frost : Look.night) : valueBox.row.checked ? Look.night : Look.mist
 
-            Behavior on x  {
+            Behavior on x {
                 enabled: valueBox.visible
                 NumberAnimation {
                     duration: Look.pace
@@ -187,7 +191,6 @@ RowLayout {
     ListRowCaret {
         box: valueBox
         visible: valueBox.row.kind === "choice" || valueBox.row.kind === "page" || valueBox.row.kind === "expand"
-        glyph: valueBox.row.kind === "expand" && valueBox.row.open ? "caret-down" : "caret-right"
-        by: valueBox.row.kind === "choice" ? 1 : 0
+        glyph: valueBox.row.kind === "choice" || valueBox.row.kind === "expand" && valueBox.row.open ? "caret-down" : "caret-right"
     }
 }
