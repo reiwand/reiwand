@@ -23,7 +23,7 @@ ColumnLayout {
     property string thumb
     property var details: ({})
     property string animated
-    readonly property string title: name === "" ? App.tr("Every screen") : details.title ?? (item === "" && !info.image ? App.tr("Background color") : App.tr("A file"))
+    readonly property string title: name === "" ? App.tr("Every screen") : item === "" && !info.image ? App.tr("Background color") : details.title ?? App.tr("A file")
     readonly property var pkg: details.package ?? {}
     readonly property var confirmed: pkg.confirmed ?? []
     readonly property bool favorite: details.favorite === true
