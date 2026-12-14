@@ -16150,8 +16150,8 @@ msgid "Downloads are turned off"
 msgstr "Las descargas están apagadas"
 
 #: apps/reiwand-app/qml/SettingsAdvanced.qml
-msgid "What it needs is downloaded by itself, when it is needed"
-msgstr "Lo que necesita se descarga solo, cuando hace falta"
+msgid "Gives photos relief as the mouse moves"
+msgstr "Da relieve a las fotos al mover el ratón"
 
 #: apps/reiwand-app/qml/SettingsAdvanced.qml
 msgid "Maintenance"
@@ -23774,9 +23774,6 @@ msgstr "Tamaño y licencia"
 msgid "The passage from one wallpaper to the next."
 msgstr "El paso de un fondo al siguiente."
 
-msgid "The simple fill is used"
-msgstr "Se usa el relleno simple"
-
 msgid "They keep which wallpaper goes on each screen and come back by themselves"
 msgstr "Guardan qué fondo va en cada pantalla y vuelven solas"
 
@@ -23861,3 +23858,27 @@ msgstr "Al volver a arrancar, sigue por el último fondo que mostró"
 #: apps/reiwand-app/qml/PlaylistRule.qml
 msgid "It keeps changing while the wallpaper is paused"
 msgstr "Sigue cambiando aunque el fondo esté en pausa"
+
+#: apps/reiwand-app/qml/SettingsMachine.qml
+msgid "Nothing goes out to the network"
+msgstr "Nada sale a la red"
+
+#: apps/reiwand-app/qml/SettingsMachine.qml
+msgid "What each scene may use of this computer"
+msgstr "Lo que cada escena puede usar de este equipo"
+
+#: apps/reiwand-app/qml/SettingsAdvanced.qml
+msgid "Use it if something is missing or looks wrong"
+msgstr "Úsalo si falta algo o algo se ve mal"
+
+#: apps/reiwand-app/qml/SettingsDepth.qml
+msgid "A better fill when photos move"
+msgstr "Mejor relleno al mover las fotos"
+
+#: apps/reiwand-app/qml/SettingsRgb.qml
+msgid "Only if the lights are connected to another computer"
+msgstr "Solo si las luces están conectadas a otro equipo"
+
+#: apps/reiwand-app/qml/SettingsRgb.qml
+msgid "What the lights do when a window covers it"
+msgstr "Qué hacen las luces si una ventana lo tapa"

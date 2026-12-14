@@ -95,6 +95,7 @@ FocusScope {
             id: elsewhere
 
             text: App.tr("OpenRGB on another computer")
+            note: App.tr("Only if the lights are connected to another computer")
             kind: "expand"
             value: lights.status.local === false ? lights.server : ""
         }
@@ -116,6 +117,7 @@ FocusScope {
             id: coveredRow
 
             text: App.tr("When a covered wallpaper pauses")
+            note: App.tr("What the lights do when a window covers it")
             kind: "choice"
             off: !lights.pauses
             options: [App.tr("Keep following the wallpaper"), App.tr("Pause and leave the lights as they are")]

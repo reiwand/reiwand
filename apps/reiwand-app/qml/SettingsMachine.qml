@@ -57,6 +57,7 @@ FocusScope {
             id: cut
 
             text: App.tr("Private mode")
+            note: App.tr("Nothing goes out to the network")
             kind: "switch"
             checked: App.cut
             explain: App.tr("Cuts all network: sources and repositories are not updated, covers are not downloaded, web wallpapers load only files of this computer and nothing talks to your server or your phone.")
@@ -67,6 +68,7 @@ FocusScope {
             id: grants
 
             text: App.tr("Scene permissions")
+            note: App.tr("What each scene may use of this computer")
             kind: "page"
             value: MachineWords.scenes(tab.granted)
             explain: App.tr("What each scene can use of this computer: the pointer, the sound, the music that plays. You take it back from here whenever you want.")

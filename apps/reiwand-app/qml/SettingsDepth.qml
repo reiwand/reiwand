@@ -33,7 +33,7 @@ FocusScope {
 
         ListRow {
             text: App.tr("Smart fill")
-            note: fill.error !== "" ? fill.error : fill.lama && !fill.installed ? App.tr("The simple fill is used") : ""
+            note: fill.error !== "" ? fill.error : App.tr("A better fill when photos move")
             noteTone: fill.error !== "" ? "coral" : ""
             status: fill.error === "" && fill.verified ? App.tr("The smart fill is whole") : ""
             statusTone: "sprout"

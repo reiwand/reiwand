@@ -66,7 +66,7 @@ FocusScope {
             id: depth
 
             text: App.tr("Depth quality")
-            note: part.options["models.allow_download"] === false ? App.tr("Downloads are turned off") : App.tr("What it needs is downloaded by itself, when it is needed")
+            note: part.options["models.allow_download"] === false ? App.tr("Downloads are turned off") : App.tr("Gives photos relief as the mouse moves")
             kind: "page"
             onOpened: part.page.open("depth", depth)
         }
@@ -77,6 +77,7 @@ FocusScope {
 
         ListRow {
             text: App.tr("Repair")
+            note: App.tr("Use it if something is missing or looks wrong")
             explain: App.tr("Reload settings reads the configuration file again. Check the library looks through every folder again.")
             words: [
                 {
