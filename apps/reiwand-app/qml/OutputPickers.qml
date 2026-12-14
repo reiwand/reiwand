@@ -30,7 +30,6 @@ ColumnLayout {
 
     spacing: Look.e2
 
-    // With one screen the setting of every screen, in Advanced, is the only one.
     ListRow {
         Layout.fillWidth: true
         visible: (pickers.daemon.outputs ?? []).length > 1

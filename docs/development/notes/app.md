@@ -963,3 +963,24 @@
 ### `apps/reiwand-app/src/updater.rs`
 
 - `pub fn self_updating(&self) -> bool {`: Whether this copy is the AppImage's, which installs new versions itself (`update.sh` sits next to the `bin/` folder of its programs); packages update through their own manager.
+
+## Rows, pages and the tray (why some code is shaped as it is)
+
+- `LeftOut.qml`: Both scales are told from 1 to 4, so the weakest card is not “0”.
+- `ListRowPick.qml`: The options of a choice row, in sight once the row is opened. Moving through them applies nothing; choosing one does.
+- `ListRowReasons.qml`: The reasons of a row's turned-off words, written beside the row on a page with room.
+- `ListRowValue.qml`: On the lit row an empty field still reads as a box to write in.
+- `NowTask.qml`: A failure is said once: when its page is left, it stays down on the next one.
+- `OutputAbout.qml`: A line of the foot, on the left edge of the rows' text and with the spacing of their notes. How the scene is shown, in one line of words; its numbers wait under Details.
+- `OutputPickers.qml`: With one screen the setting of every screen, in Advanced, is the only one.
+- `OutputSwatch.qml`: The color itself, just before the words of a row's value. A wide chip of the colour, so a dark one is not read as an empty box or a radio button.
+- `PlaylistRule.qml`: The length of the transition: null follows the screen, a number is the list's own. Groups of the More level: a title before the first rule of each, and a line for the rules that need one. Opening the days brings all seven into view, Sunday included. The list's own length, with the same slider as the screens. Waits for the seven rows to take their room before scrolling to the last.
+- `SettingsDepth.qml`: A size in megabytes written the way this language writes numbers.
+- `SettingsFade.qml`: Rows that scroll past the top or bottom edge fade out instead of being cut through a line of letters. The box that is faded, a sibling of this item: the Flickable itself or the ScrollView around it.
+- `SettingsLayoutRules.qml`: Its switches change the layout at once: the page and its keys wait under a veil until it closes.
+- `SettingsLayouts.qml`: Kept on one line where it fits, so no word of it is left alone on the next. In use on its own line, the conditions whole on the next. The layout in use offers no Use it: there is nothing to do with it.
+- `SettingsScreens.qml`: Its own group; a title would only repeat the one row it holds.
+- `SettingsMachineRows.qml`: The rows of the page of one screen, found by the search under the Screens tab.
+- `SettingsWords.qml`: A color by its name when it has a plain one, else its hex code. What the search shows of a row: its name, its value, its explanation and whether it is off.
+- `Favorite.qml`: The heart of a screen row: adds its wallpaper to the favorites or takes it out.
+- `ScreenRow.qml`: Beside the words with one screen; under them with several, so a name has the width of the row.

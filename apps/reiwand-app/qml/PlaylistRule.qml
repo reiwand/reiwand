@@ -9,11 +9,9 @@ Column {
     readonly property string key: modelData.key
     readonly property string kind: modelData.kind
     readonly property var picked: rules.values[key] ?? []
-    // The length of the transition: null follows the screen, a number is the list's own.
     readonly property var length: kind === "int" ? rules.values[key] ?? null : null
     readonly property int screenLength: Number(App.state.options?.["transition.duration_ms"] ?? 0)
     readonly property alias row: row
-    // Groups of the More level: a title before the first rule of each, and a line for the rules that need one.
     readonly property string heading: rules.keys.length > 0 ? "" : key === "days" ? App.tr("When and where") : key === "advance_while_paused" ? App.tr("Each change") : ""
     readonly property string help: key === "resume" ? App.tr("After a restart it goes on from the last wallpaper shown") : key === "advance_while_paused" ? App.tr("It keeps changing while the wallpaper is paused") : ""
     readonly property alias own: own
@@ -26,7 +24,6 @@ Column {
     readonly property string last: kind === "weekdays" && picked.length === 1 ? picked[0] : ""
     readonly property string dayWords: !Array.isArray(picked) ? "" : every || picked.length === 7 ? App.tr("Every day") : picked.join() === "Mon,Tue,Wed,Thu,Fri" ? App.tr("Weekdays") : picked.map(day => rules.days[day] ?? day).join(", ")
 
-    // Opening the days brings all seven into view, Sunday included.
     function reveal() {
         let scroll = rule.parent;
         while (scroll && !(scroll instanceof Flickable))
@@ -84,7 +81,6 @@ Column {
         onOpened: open && settle.restart()
     }
 
-    // The list's own length, with the same slider as the screens.
     ListRow {
         id: own
 
@@ -101,7 +97,6 @@ Column {
         onMoved: value => rule.rules.set(rule.key, String(Math.round(value)))
     }
 
-    // Waits for the seven rows to take their room before scrolling to the last.
     Timer {
         id: settle
 

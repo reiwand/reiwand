@@ -30,7 +30,6 @@ QtObject {
             "slow": daemon.tr("lowered because its frames took too long on the graphics card"),
             "user": daemon.tr("chosen by you")
         };
-        // Both scales are told from 1 to 4, so the weakest card is not “0”.
         const quality = daemon.tr("Scene quality: level %1 of 4", Number(info.quality.slice(1)) + 1);
         const tier = String(state?.tier ?? "").slice(1);
         const rank = Number(tier) + 1;

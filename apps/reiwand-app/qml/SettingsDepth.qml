@@ -8,7 +8,6 @@ FocusScope {
     readonly property var options: App.state.options ?? {}
     readonly property string wait: App.tr("Wait until the current work ends")
 
-    // A size in megabytes written the way this language writes numbers.
     function mb(value) {
         const amount = typeof value === "number" ? value / 1e6 : parseFloat(String(value));
         return isNaN(amount) ? String(value ?? "") : App.tr("%1 MB", Number(amount).toLocaleString(Qt.locale(), "f", amount < 10 ? 1 : 0));

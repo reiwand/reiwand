@@ -4,7 +4,6 @@ import QtQuick
 import io.github.reiwand.app
 
 QtObject {
-    // The rows of the page of one screen, found by the search under the Screens tab.
     function screen() {
         return [App.tr("Wallpaper"), App.tr("Remove the wallpaper"), App.tr("General fit"), App.tr("Background color"), App.tr("List in rotation"), App.tr("HDR"), App.tr("Sound of this wallpaper"), App.tr("Volume of this wallpaper"), App.tr("Where the screens are"), App.tr("Filter"), App.tr("Effects left out")].map(text => ({
                     "place": "screen",

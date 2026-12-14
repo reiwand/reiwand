@@ -19,7 +19,6 @@ ColumnLayout {
         return row.info.particles === "cpu" ? row.daemon.tr("Shown with fewer particles to stay smooth") : row.daemon.tr("Shown at the highest quality");
     }
 
-    // A line of the foot, on the left edge of the rows' text and with the spacing of their notes.
     component Foot: SmallNote {
         Layout.leftMargin: Look.rowSide
         Layout.rightMargin: Look.rowEnd
@@ -93,7 +92,6 @@ ColumnLayout {
         text: about.row.info.own_fit ? about.row.daemon.tr("This wallpaper has its own fit: %1", about.row.daemon.value(about.row.info.shown_fit)) : about.row.daemon.tr("This picture has its own placement: %1", about.row.daemon.value(about.row.info.shown_fit))
     }
 
-    // How the scene is shown, in one line of words; its numbers wait under Details.
     Foot {
         visible: about.shown !== ""
         text: about.shown

@@ -20,7 +20,6 @@ FocusScope {
             said.push(App.tr("on battery"));
         else if (auto.on_battery === false)
             said.push(App.tr("plugged in"));
-        // Kept on one line where it fits, so no word of it is left alone on the next.
         return said.length > 0 ? said.join(", ").replace(/ /g, "\u00a0") : App.tr("Only when you choose it");
     }
 
@@ -49,9 +48,7 @@ FocusScope {
                 objectName: "dynamic"
                 width: parent.width
                 text: modelData.name
-                // In use on its own line, the conditions whole on the next.
                 note: [modelData.uid === part.page.active ? App.tr("In use") : "", part.when(modelData)].filter(t => t).join("\n")
-                // The layout in use offers no Use it: there is nothing to do with it.
                 words: (modelData.uid === part.page.active ? [] : [
                         {
                             "text": App.tr("Use it")

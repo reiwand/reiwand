@@ -30,7 +30,6 @@ SmallPanel {
 
     onChosenChanged: asked = null
 
-    // Its switches change the layout at once: the page and its keys wait under a veil until it closes.
     modal: true
     dim: true
     QQC2.Overlay.modal: Rectangle {

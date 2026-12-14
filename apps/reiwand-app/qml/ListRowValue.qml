@@ -156,7 +156,6 @@ RowLayout {
 
         background: Rectangle {
             radius: Look.radiusSmall
-            // On the lit row an empty field still reads as a box to write in.
             color: valueBox.lit ? Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.08) : Look.nightHigh
             border.width: 1
             border.color: valueBox.lit ? Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.6) : Look.nightLine

@@ -161,7 +161,6 @@ ColumnLayout {
         }
     }
 
-    // Beside the words with one screen; under them with several, so a name has the width of the row.
     RowLayout {
         parent: row.single ? top : words
         Layout.alignment: row.single ? Qt.AlignVCenter : Qt.AlignRight

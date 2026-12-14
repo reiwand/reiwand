@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 
-// The heart of a screen row: adds its wallpaper to the favorites or takes it out.
 Command {
     id: heart
 

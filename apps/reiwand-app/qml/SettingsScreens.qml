@@ -175,7 +175,6 @@ FocusScope {
             onOpened: tab.page.open("screen", more)
         }
 
-        // Its own group; a title would only repeat the one row it holds.
         Item {
             width: 1
             height: Look.e5

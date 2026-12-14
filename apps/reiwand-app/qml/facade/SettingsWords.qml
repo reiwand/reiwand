@@ -51,7 +51,6 @@ QtObject {
         };
     }
 
-    // A color by its name when it has a plain one, else its hex code.
     function color(hex) {
         const code = String(hex ?? "").toLowerCase();
         return ({
@@ -69,7 +68,6 @@ QtObject {
         return App.tr("%1 s", Number(ms / 1000).toLocaleString(Qt.locale(), "f", 1));
     }
 
-    // What the search shows of a row: its name, its value, its explanation and whether it is off.
     function entry(row, place) {
         return {
             "text": row.text,

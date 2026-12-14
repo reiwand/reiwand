@@ -1,7 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The reasons of a row's turned-off words, written beside the row on a page with room.
 Column {
     id: reasons
 

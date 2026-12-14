@@ -1,12 +1,10 @@
 import QtQuick
 import io.github.reiwand.app
 
-// Rows that scroll past the top or bottom edge fade out instead of being cut through a line of letters.
 Item {
     id: fade
 
     required property Flickable scroll
-    // The box that is faded, a sibling of this item: the Flickable itself or the ScrollView around it.
     property Item area: scroll
     readonly property real gap: Math.max(0, scroll.contentHeight - scroll.height - scroll.contentY)
 

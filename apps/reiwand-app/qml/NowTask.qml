@@ -6,7 +6,6 @@ Column {
     id: tasks
 
     property var dismissed: []
-    // A failure is said once: when its page is left, it stays down on the next one.
     property var page
     property var was: null
     property real room: parent && parent.room !== undefined ? parent.room : 0

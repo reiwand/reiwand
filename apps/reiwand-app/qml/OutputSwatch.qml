@@ -1,7 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The color itself, just before the words of a row's value.
 Rectangle {
     id: swatch
 
@@ -17,7 +16,6 @@ Rectangle {
         text: swatch.row.value
     }
 
-    // A wide chip of the colour, so a dark one is not read as an empty box or a radio button.
     height: Math.round(Look.tValue * 0.9)
     width: Math.round(height * 1.6)
     radius: Look.radiusSmall

@@ -1,8 +1,6 @@
 import QtQuick
 import io.github.reiwand.app
 
-// The options of a choice row, in sight once the row is opened. Moving through them applies
-// nothing; choosing one does.
 OptionMenu {
     id: pick
 
