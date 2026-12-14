@@ -23567,3 +23567,63 @@ msgstr "Funciona del todo en"
 
 msgid "on PCI bus %1"
 msgstr "en el bus PCI %1"
+
+msgid "%1 is already in the list"
+msgstr "%1 ya está en la lista"
+
+msgid "Already installed"
+msgstr "Ya está instalado"
+
+msgid "Already signed out"
+msgstr "La sesión ya está cerrada"
+
+msgid "Downloads are turned off above"
+msgstr "Las descargas están desactivadas arriba"
+
+msgid "Fill in: %1"
+msgstr "Falta rellenar: %1"
+
+msgid "It is no longer registered for this account. You can register it again from its file."
+msgstr "Deja de estar registrada en esta cuenta. Puedes volver a registrarla desde su archivo."
+
+msgid "It keeps its own mode"
+msgstr "Mantiene su propio modo"
+
+msgid "Leave alone"
+msgstr "Dejar como está"
+
+msgid "No saved layers yet"
+msgstr "Aún no hay capas guardadas"
+
+msgid "Not available"
+msgstr "No disponible"
+
+msgid "Not installed yet"
+msgstr "Aún no está instalado"
+
+msgid "Nothing to bring back"
+msgstr "No hay nada que recuperar"
+
+msgid "Nothing to remove"
+msgstr "No hay nada que quitar"
+
+msgid "Own mode"
+msgstr "Modo propio"
+
+msgid "Remove the key %1?"
+msgstr "¿Quitar la clave %1?"
+
+msgid "Show always"
+msgstr "Mostrar siempre"
+
+msgid "The picture is hidden"
+msgstr "La imagen está oculta"
+
+msgid "The smart fill is whole"
+msgstr "El relleno inteligente está completo"
+
+msgid "Wait until the current work ends"
+msgstr "Espera a que termine el trabajo en curso"
+
+msgid "Write a time from 00:00 to 23:59"
+msgstr "Escribe una hora de 00:00 a 23:59"

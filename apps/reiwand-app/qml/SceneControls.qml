@@ -67,8 +67,6 @@ ColumnLayout {
         text: scene.daemon.tr("Clicks and taps on this screen")
         note: scene.problem !== "" ? scene.problem : unreached ? scene.daemon.tr("Clicks and taps cannot reach the wallpaper of this screen here, so this wallpaper does not react to them.") : ""
         noteTone: scene.problem !== "" ? "coral" : ""
-        status: scene.problem
-        statusTone: "coral"
         checked: (scene.inputs.clicks ?? []).includes(scene.output)
         onToggled: scene.daemon.act("SetClicks", [scene.output, checked], "Inputs1", () => scene && scene.load(), error => {
             if (!scene)

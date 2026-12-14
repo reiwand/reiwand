@@ -9,6 +9,8 @@ ColumnLayout {
     required property var info
     property string uid
     property var pkg: null
+    property bool flash: true
+    property bool rest: true
     readonly property bool asks: !!pkg && pkg.flash_disabled === true
     readonly property var links: info.links ?? []
 
@@ -16,7 +18,7 @@ ColumnLayout {
 
     ListRow {
         Layout.fillWidth: true
-        visible: about.info.photosensitive === true
+        visible: about.flash && about.info.photosensitive === true
         kind: "text"
         text: App.tr("Flashes or shows fast patterns")
         note: about.asks ? App.tr("This wallpaper flashes or shows fast patterns that can trigger seizures in people with photosensitive epilepsy. It is disabled, and lists skip it, until wallpapers that flash are allowed.") : App.tr("This wallpaper flashes or shows fast patterns that can trigger seizures in people with photosensitive epilepsy.")
@@ -34,7 +36,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.leftMargin: Look.e3
         Layout.rightMargin: Look.e3
-        visible: text !== ""
+        visible: about.rest && text !== ""
         text: App.markup(about.info.description)
         textFormat: Text.StyledText
         wrapMode: Text.Wrap
@@ -45,7 +47,7 @@ ColumnLayout {
         id: linking
 
         Layout.fillWidth: true
-        visible: about.links.length > 0
+        visible: about.rest && about.links.length > 0
         kind: "text"
         text: App.tr("Links")
         words: about.links.map(link => ({

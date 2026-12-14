@@ -11,6 +11,15 @@ ColumnLayout {
 
     spacing: Look.e2
 
+    PackageAbout {
+        Layout.fillWidth: true
+        visible: more.host.details.about?.photosensitive === true
+        rest: false
+        info: more.host.details.about ?? {}
+        uid: more.host.uid
+        pkg: more.pkg
+    }
+
     ScenePermissions {
         Layout.fillWidth: true
         uid: more.host.uid
@@ -34,17 +43,10 @@ ColumnLayout {
         uid: more.host.uid
     }
 
-    ListRow {
+    LibraryMotion {
         Layout.fillWidth: true
-        visible: !!more.pkg && more.pkg.kind === "scene" && more.pkg.photosensitive !== true
-        kind: "switch"
-        text: App.tr("Keep moving")
-        note: App.tr("Even when the desktop asks for reduced motion")
-        checked: !!more.pkg && (more.pkg.confirmed ?? []).includes("motion")
-        onToggled: {
-            App.act(checked ? "Confirm" : "Unconfirm", [[more.host.uid], "motion"], "Library1");
-            checked = Qt.binding(() => !!more.pkg && (more.pkg.confirmed ?? []).includes("motion"));
-        }
+        pkg: more.pkg
+        uid: more.host.uid
     }
 
     WebPrivacy {
@@ -122,6 +124,7 @@ ColumnLayout {
     PackageAbout {
         Layout.fillWidth: true
         visible: details.open && !!more.host.details.about
+        flash: false
         info: more.host.details.about ?? {}
         uid: more.host.uid
         pkg: more.pkg

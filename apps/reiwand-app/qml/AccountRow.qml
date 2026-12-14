@@ -93,12 +93,15 @@ Column {
             width: details.width - Look.e5
             text: App.tr("Session")
             value: details.account.pending ? App.tr("Signed out") : App.tr("Signed in")
+            note: details.account.pending ? App.tr("Already signed out") : ""
             words: [
                 {
                     "text": details.code !== "" ? App.tr("Open in the browser") : App.tr("Sign in again")
                 },
                 {
-                    "text": App.tr("Sign out")
+                    "text": App.tr("Sign out"),
+                    "off": details.account.pending === true,
+                    "reason": App.tr("Already signed out")
                 }
             ]
             onWorded: index => {

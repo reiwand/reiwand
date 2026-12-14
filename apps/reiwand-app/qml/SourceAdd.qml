@@ -23,7 +23,8 @@ FocusScope {
     readonly property string address: values.url || values.server || ""
     readonly property bool plain: /^http:\/\/(?!localhost|127\.|\[::1\])/i.test(address)
     readonly property bool noKeyring: errorName.endsWith("KeyringUnavailable")
-    readonly property bool ready: needed.every(o => (values[o.key] || "") !== "") && (!schema.secret || !schema.secret.required || key.text !== "") && name !== "" && !taken.includes(name)
+    readonly property var missing: needed.filter(o => (values[o.key] || "") === "").map(o => Labels.field(o.key)).concat(schema.secret && schema.secret.required && key.text === "" ? [Labels.field(schema.secret.name)] : []).concat(name === "" ? [App.tr("Name")] : [])
+    readonly property bool ready: missing.length === 0 && !taken.includes(name)
 
     signal done(string id)
     signal cancelled
@@ -170,6 +171,12 @@ FocusScope {
             icon.name: "plus"
             onClicked: add.submit()
         }
+
+        QQC2.Label {
+            visible: add.missing.length > 0
+            text: App.tr("Fill in: %1", add.missing.join(", "))
+            color: Look.mist
+        }
     }
 
     SmallPanel {
@@ -179,11 +186,7 @@ FocusScope {
         title: add.schema.secret ? Labels.field(add.schema.secret.name) : ""
         primary: App.tr("Save")
         quiet: App.tr("Cancel")
-        onAccepted: close()
-        onRejected: {
-            key.clear();
-            close();
-        }
+        onRejected: key.clear()
 
         QQC2.TextField {
             id: key

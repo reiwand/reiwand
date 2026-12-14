@@ -29,9 +29,11 @@ FocusScope {
     property bool volume: false
     property string fieldText
     property string placeholder
+    property var validator: null
     property var keys: []
     property var words: []
     property int wordAt: 0
+    property int wordHover: -1
     readonly property bool lit: activeFocus
     readonly property bool hovered: hover.hovered
     readonly property real base: Math.max(Look.rowHeight, label.implicitHeight + Look.e4)
@@ -91,7 +93,9 @@ FocusScope {
             opened();
         } else if (kind === "page") {
             opened();
-        } else if (kind === "field" || kind === "capture" || kind === "amount") {
+        } else if (kind === "amount") {
+            valueBox.amount.settle() || valueBox.begin();
+        } else if (kind === "field" || kind === "capture") {
             valueBox.begin();
         } else if (kind === "choice" && options.length > 0) {
             valueBox.pick();
@@ -103,7 +107,7 @@ FocusScope {
     activeFocusOnTab: true
     Accessible.role: kind === "switch" ? Accessible.CheckBox : kind === "slider" ? Accessible.Slider : kind === "choice" ? Accessible.ComboBox : kind === "field" || kind === "amount" ? Accessible.EditableText : kind === "text" ? Accessible.StaticText : Accessible.Button
     Accessible.name: text
-    Accessible.description: [note, kind === "choice" ? options[current] ?? "" : kind === "amount" ? amount + " " + (units[unit] ?? "") : value, number, explain].filter(part => part !== "").join(". ")
+    Accessible.description: [note, kind === "choice" ? options[current] ?? "" : kind === "amount" ? amount + " " + (units[unit] ?? "") : value, number, explain, side.why].filter(part => part !== "").join(". ")
     Accessible.checkable: kind === "switch"
     Accessible.checked: checked
     Accessible.focusable: true
@@ -112,6 +116,7 @@ FocusScope {
     Keys.onLeftPressed: kind === "choice" ? act() : step(-1)
     Keys.onRightPressed: kind === "choice" ? act() : step(1)
     Keys.onPressed: event => kind === "amount" && !off && valueBox.amount.typed(event)
+    Keys.onEscapePressed: event => event.accepted = kind === "amount" && valueBox.amount.cancel()
     Keys.onSpacePressed: act()
     Keys.onReturnPressed: act()
     Keys.onEnterPressed: act()
@@ -136,7 +141,7 @@ FocusScope {
     TapHandler {
         onTapped: {
             row.forceActiveFocus(Qt.MouseFocusReason);
-            if (row.kind !== "slider" && row.kind !== "amount")
+            if (row.kind !== "slider" && row.kind !== "amount" && row.kind !== "text")
                 row.act();
         }
     }

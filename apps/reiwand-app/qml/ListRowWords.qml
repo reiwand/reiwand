@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Controls.impl
 import io.github.reiwand.app
 
@@ -24,6 +25,15 @@ Row {
             readonly property bool on: wordList.row.lit && wordList.row.words.length > 1 && index === wordList.row.wordAt
 
             spacing: Look.e1
+            QQC2.ToolTip.visible: tip.hovered && off && !wordList.row.lit && (modelData.reason ?? "") !== ""
+            QQC2.ToolTip.text: modelData.reason ?? ""
+            QQC2.ToolTip.delay: 600
+
+            HoverHandler {
+                id: tip
+
+                onHoveredChanged: wordList.row.wordHover = hovered ? word.index : wordList.row.wordHover === word.index ? -1 : wordList.row.wordHover
+            }
 
             IconImage {
                 visible: word.modelData.icon !== undefined

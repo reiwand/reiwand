@@ -141,6 +141,7 @@ RowLayout {
         enabled: !valueBox.row.off
         text: valueBox.row.fieldText
         placeholderText: valueBox.row.placeholder
+        validator: valueBox.row.validator
         font.family: Look.textFont
         font.pixelSize: Look.tBody
         color: valueBox.lit ? Look.night : Look.frost

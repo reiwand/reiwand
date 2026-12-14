@@ -6,6 +6,7 @@ FocusScope {
 
     required property var page
     readonly property var options: App.state.options ?? {}
+    readonly property string wait: App.tr("Wait until the current work ends")
 
     implicitHeight: rows.height
 
@@ -31,24 +32,27 @@ FocusScope {
 
         ListRow {
             text: App.tr("Smart fill")
-            note: fill.error !== "" ? fill.error : !fill.lama ? "" : [App.tr("%1 · license %2", fill.lama.size, fill.lama.license), fill.installed ? "" : App.tr("Pictures use the simple fill"), fill.installed || fill.allowed ? "" : App.tr("Downloads are turned off in the settings")].filter(t => t).join(" · ")
+            note: fill.error !== "" ? fill.error : !fill.lama ? "" : [App.tr("%1 · license %2", fill.lama.size, fill.lama.license), fill.installed ? "" : App.tr("Pictures use the simple fill"), fill.installed || fill.allowed ? "" : App.tr("Downloads are turned off above")].filter(t => t).join(" · ")
             noteTone: fill.error !== "" ? "coral" : ""
-            status: fill.error !== "" ? fill.error : fill.verified ? App.tr("The smart fill (LaMa) is whole") : ""
-            statusTone: fill.error !== "" ? "coral" : "sprout"
+            status: fill.error === "" && fill.verified ? App.tr("The smart fill is whole") : ""
+            statusTone: "sprout"
             value: fill.busy ? (fill.fetching ? App.tr("Downloading") : App.tr("Working")) : !fill.lama ? "" : fill.installed ? App.tr("Installed") : App.tr("Not installed")
             number: fill.busy && fill.percent >= 0 ? App.tr("%1 %", fill.percent) : ""
             words: [
                 {
                     "text": App.tr("Download"),
-                    "off": !fill.lama || fill.installed || !fill.allowed || fill.busy
+                    "off": !fill.lama || fill.installed || !fill.allowed || fill.busy,
+                    "reason": fill.busy ? part.wait : !fill.lama ? App.tr("Not available") : fill.installed ? App.tr("Already installed") : App.tr("Downloads are turned off above")
                 },
                 {
                     "text": App.tr("Check"),
-                    "off": !fill.installed || fill.busy
+                    "off": !fill.installed || fill.busy,
+                    "reason": fill.busy ? part.wait : App.tr("Not installed yet")
                 },
                 {
                     "text": App.tr("Remove"),
-                    "off": !fill.installed || fill.busy
+                    "off": !fill.installed || fill.busy,
+                    "reason": fill.busy ? part.wait : App.tr("Not installed yet")
                 }
             ]
             onWorded: index => index === 0 ? fill.download() : index === 1 ? fill.check() : fill.remove()
@@ -62,7 +66,8 @@ FocusScope {
             words: [
                 {
                     "text": App.tr("Rebuild"),
-                    "off": fill.busy || fill.building.length > 0 || fill.sets === 0
+                    "off": fill.busy || fill.building.length > 0 || fill.sets === 0,
+                    "reason": fill.sets === 0 && !fill.busy ? App.tr("No saved layers yet") : part.wait
                 }
             ]
             onWorded: fill.rebuild()

@@ -5,12 +5,14 @@ Column {
     id: side
 
     required property Item row
+    readonly property var word: row.words[row.wordHover >= 0 ? row.wordHover : row.wordAt]
+    readonly property string why: word && word.off === true ? word.reason ?? "" : ""
 
     x: row.below ? Look.rowSide : row.width + Look.explainGap
     y: row.below ? row.labelEnd : row.base / 2 - 1.6 * Look.tExplain
     width: row.below ? row.width - Look.rowSide - Look.rowEnd : row.lit ? Math.max(Look.explainWidth / 2, Math.min(Look.explainWidth, row.room)) : Look.explainWidth
     spacing: Look.e3
-    visible: row.lit && (row.explain !== "" || row.status !== "")
+    visible: row.lit && (row.explain !== "" || row.status !== "" || why !== "")
 
     Text {
         width: parent.width
@@ -24,10 +26,10 @@ Column {
     }
 
     StatusLine {
-        visible: side.row.status !== ""
+        visible: text !== ""
         wrap: parent.width
         lit: side.row.below && !side.row.off
-        text: side.row.status
-        tone: side.row.statusTone
+        text: side.why !== "" ? side.why : side.row.status
+        tone: side.why !== "" ? "" : side.row.statusTone
     }
 }

@@ -38,8 +38,12 @@ FocusScope {
             text: App.tr("Restart the wallpaper service now")
             note: off ? App.tr("Nothing waiting") : App.tr("A change waits for the next start")
             off: App.state.gpu_restart !== true && (App.state.layer_shell ?? {}).restart !== true
-            kind: "page"
-            onOpened: App.act("Restart", [], "Daemon1")
+            words: [
+                {
+                    "text": App.tr("Restart")
+                }
+            ]
+            onWorded: App.act("Restart", [], "Daemon1")
         }
 
         ListRow {

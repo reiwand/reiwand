@@ -29,9 +29,18 @@ ColumnLayout {
         reduced: about.row.info.sandbox === "reduced"
     }
 
-    SmallNote {
+    ListRow {
+        Layout.fillWidth: true
         visible: about.row.mature
-        text: about.row.daemon.tr("Mature content: click the picture to always show this package")
+        kind: "text"
+        text: about.row.daemon.tr("Mature content")
+        note: about.row.daemon.tr("The picture is hidden")
+        words: [
+            {
+                "text": about.row.daemon.tr("Show always")
+            }
+        ]
+        onWorded: about.row.daemon.act("Confirm", [[about.row.item], "mature"], "Library1")
     }
 
     SmallNote {

@@ -10,8 +10,8 @@ Column {
     readonly property string kind: modelData.kind
     readonly property var picked: rules.values[key] ?? []
     readonly property var steps: [null].concat(Array.from({
-                "length": 21
-            }, (_, at) => at * 500))
+        "length": 21
+    }, (_, at) => at * 500))
     readonly property var lengths: steps.includes(rules.values[key] ?? null) ? steps : steps.concat([rules.values[key]]).sort((a, b) => (a ?? -1) - (b ?? -1))
     readonly property alias row: row
     readonly property alias days: dayRows
@@ -34,9 +34,13 @@ Column {
     }
 
     function timed(text) {
-        if (full || !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(text) || picked.includes(text))
-            return;
-        rules.set(key, picked.concat([text]).sort().join(","));
+        const parts = /^(\d{1,2}):?(\d{2})$/.exec(text);
+        const at = parts !== null && Number(parts[1]) < 24 && Number(parts[2]) < 60 ? parts[1].padStart(2, "0") + ":" + parts[2] : "";
+        adder.status = text === "" ? "" : at === "" ? App.tr("Write a time from 00:00 to 23:59") : picked.includes(at) ? App.tr("%1 is already in the list", at) : "";
+        if (full || at === "" || adder.status !== "")
+            return false;
+        rules.set(key, picked.concat([at]).sort().join(","));
+        return true;
     }
 
     width: rules.width
@@ -89,9 +93,11 @@ Column {
 
             width: rule.width
             text: modelData
-            words: [{
+            words: [
+                {
                     "text": App.tr("Remove")
-                }]
+                }
+            ]
             onWorded: rule.rules.set(rule.key, rule.picked.filter(at => at !== modelData).join(","))
         }
     }
@@ -104,11 +110,15 @@ Column {
         kind: "field"
         text: App.tr("Add a time…")
         placeholder: "HH:MM"
+        statusTone: "coral"
+        validator: RegularExpressionValidator {
+            regularExpression: /\d{0,2}:?\d{0,2}/
+        }
         off: rule.full
         note: rule.full ? App.tr("Up to %1 times", rule.limit) : ""
         onEdited: text => {
-            rule.timed(text.trim());
-            fieldText = "";
+            if (rule.timed(text.trim()))
+                fieldText = "";
         }
     }
 }

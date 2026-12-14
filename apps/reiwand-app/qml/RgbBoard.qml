@@ -78,7 +78,7 @@ Column {
     ListRow {
         text: board.zone ? board.target.text : board.target.name
         note: board.target.note
-        value: board.dark ? App.tr("Dark") : board.framed ? App.tr("Part") : App.tr("Whole picture")
+        value: board.dark ? (board.zone ? App.tr("Dark") : App.tr("Own mode")) : board.framed ? App.tr("Part") : App.tr("Whole picture")
         explain: board.dark ? (board.zone ? App.tr("This zone stays dark while the rest of the device follows the wallpaper.") : App.tr("This device keeps its own mode and gets no colors.")) : board.framed ? App.tr("Takes the framed part of the picture.") : App.tr("Takes the whole picture.")
         words: board.zone ? [
             {
@@ -95,7 +95,7 @@ Column {
                 "off": board.status.testing === true || board.dark
             },
             {
-                "text": App.tr("Leave dark"),
+                "text": App.tr("Leave alone"),
                 "off": board.dark
             },
             {
@@ -116,7 +116,7 @@ Column {
         id: placing
 
         text: App.tr("Place on the picture")
-        note: board.dark ? App.tr("It stays dark") : ""
+        note: board.dark ? (board.zone ? App.tr("It stays dark") : App.tr("It keeps its own mode")) : ""
         kind: "expand"
         off: board.dark
     }

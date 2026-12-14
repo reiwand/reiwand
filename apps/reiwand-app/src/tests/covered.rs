@@ -107,7 +107,7 @@ fn a_choice_that_waits_for_a_restart_offers_one() {
     let files = qml_files();
     for name in ["SettingsAdvanced.qml", "SettingsTesting.qml"] {
         let text = files.iter().find(|(n, _)| n == name).map(|(_, t)| t.clone()).unwrap();
-        assert!(text.contains(r#"onOpened: App.act("Restart", [], "Daemon1")"#), "{name} offers no restart");
+        assert!(text.contains(r#"onWorded: App.act("Restart", [], "Daemon1")"#), "{name} offers no restart");
     }
 }
 

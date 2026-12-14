@@ -62,8 +62,12 @@ FocusScope {
             text: App.tr("Restart the daemon now")
             note: App.tr("A change waits for the next start")
             visible: App.state.gpu_restart === true || field.shell.restart === true
-            kind: "page"
-            onOpened: App.act("Restart", [], "Daemon1")
+            words: [
+                {
+                    "text": App.tr("Restart")
+                }
+            ]
+            onWorded: App.act("Restart", [], "Daemon1")
         }
     }
 }

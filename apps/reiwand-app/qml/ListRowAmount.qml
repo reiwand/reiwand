@@ -9,6 +9,7 @@ RowLayout {
     required property Item row
     required property bool lit
     readonly property alias field: number
+    property int pending: -1
 
     function begin() {
         number.forceActiveFocus(Qt.TabFocusReason);
@@ -16,11 +17,28 @@ RowLayout {
     }
 
     function shift(by) {
-        const next = Math.max(0, Math.min(row.units.length - 1, row.unit + by));
-        if (next !== row.unit) {
-            row.unit = next;
+        pending = Math.max(0, Math.min(row.units.length - 1, (pending < 0 ? row.unit : pending) + by));
+    }
+
+    function apply(index) {
+        pending = -1;
+        if (index !== row.unit) {
+            row.unit = index;
             row.amounted(row.amount, row.unit);
         }
+    }
+
+    function cancel() {
+        const was = pending >= 0;
+        pending = -1;
+        return was;
+    }
+
+    function settle() {
+        if (pending < 0)
+            return false;
+        apply(pending);
+        return true;
     }
 
     function typed(event) {
@@ -47,6 +65,7 @@ RowLayout {
     }
 
     visible: row.kind === "amount"
+    onLitChanged: pending = lit ? pending : -1
     spacing: Look.e3
 
     QQC2.TextField {
@@ -99,10 +118,13 @@ RowLayout {
                 required property string modelData
                 required property int index
                 readonly property bool on: index === amountBox.row.unit
+                readonly property bool next: index === amountBox.pending && !on
 
                 implicitWidth: label.implicitWidth + 2 * Look.e2
                 implicitHeight: Look.controlHeight
                 radius: Look.radiusSmall
+                border.width: next ? 1 : 0
+                border.color: amountBox.lit ? Look.night : Look.frost
                 color: on ? (amountBox.lit ? Look.night : Look.frost) : hover.hovered ? (amountBox.lit ? Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.12) : Look.nightLine) : "transparent"
                 Accessible.role: Accessible.RadioButton
                 Accessible.name: modelData
@@ -127,7 +149,7 @@ RowLayout {
                     enabled: !amountBox.row.off
                     onTapped: {
                         amountBox.row.forceActiveFocus(Qt.MouseFocusReason);
-                        amountBox.row.step(unit.index - amountBox.row.unit);
+                        amountBox.apply(unit.index);
                     }
                 }
             }

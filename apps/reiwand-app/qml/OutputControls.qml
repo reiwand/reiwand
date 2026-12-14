@@ -19,23 +19,25 @@ ColumnLayout {
         {
             "text": daemon.tr("File…"),
             "act": () => dialogs.files.open()
+        },
+        {
+            "text": daemon.tr("Remove"),
+            "off": blank,
+            "reason": daemon.tr("Nothing to remove"),
+            "act": () => daemon.act("ClearWallpaper", [name])
+        },
+        {
+            "text": daemon.tr("Bring back the wallpaper"),
+            "off": !restorable,
+            "reason": daemon.tr("Nothing to bring back"),
+            "act": () => daemon.act("RestoreWallpaper", [name])
         }
-    ].concat(blank ? [] : [
-            {
-                "text": daemon.tr("Remove"),
-                "act": () => daemon.act("ClearWallpaper", [name])
-            }
-        ]).concat(restorable ? [
-            {
-                "text": daemon.tr("Bring back the wallpaper"),
-                "act": () => daemon.act("RestoreWallpaper", [name])
-            }
-        ] : []).concat(plasma && name === "" ? [
-            {
-                "text": daemon.tr("Use Plasma's own wallpaper"),
-                "act": () => daemon.act("HandBackToPlasma", [])
-            }
-        ] : [])
+    ].concat(plasma && name === "" ? [
+        {
+            "text": daemon.tr("Use Plasma's own wallpaper"),
+            "act": () => daemon.act("HandBackToPlasma", [])
+        }
+    ] : [])
 
     spacing: Look.e2
 

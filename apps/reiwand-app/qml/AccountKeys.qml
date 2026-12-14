@@ -108,6 +108,8 @@ Column {
                 }
 
                 ListRow {
+                    id: removeKey
+
                     width: item.width - Look.e5
                     text: App.tr("Remove the key")
                     words: [
@@ -116,7 +118,12 @@ Column {
                             "tone": "coral"
                         }
                     ]
-                    onWorded: keys.call("RemoveAuthorKey", [item.modelData.fingerprint])
+                    onWorded: {
+                        keys.pending = item.modelData.fingerprint;
+                        remover.title = App.tr("Remove the key %1?", item.title);
+                        remover.opener = removeKey;
+                        remover.open();
+                    }
                 }
 
                 ListRow {
@@ -165,6 +172,16 @@ Column {
             text: App.tr("Signature")
             kind: "field"
         }
+    }
+
+    SmallPanel {
+        id: remover
+
+        text: App.tr("It is no longer registered for this account. You can register it again from its file.")
+        primary: App.tr("Remove")
+        primaryIcon: "trash"
+        destructive: true
+        onAccepted: keys.call("RemoveAuthorKey", [keys.pending])
     }
 
     Chooser {
