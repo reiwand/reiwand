@@ -141,18 +141,28 @@ ColumnLayout {
 
             required property int index
             readonly property var row: listed.rows[index]
-            readonly property bool simple: ["bool", "slider", "combo"].includes(row.kind) && (row.label ?? "") !== ""
+            readonly property bool simple: ["bool", "slider", "combo", "file", "folder"].includes(row.kind) && (row.label ?? "") !== ""
 
             Layout.fillWidth: true
             Layout.leftMargin: simple ? 0 : Look.rowSide
             Layout.rightMargin: simple ? 0 : Look.rowEnd
-            sourceComponent: simple ? option : full
+            sourceComponent: !simple ? full : ["file", "folder"].includes(row.kind) ? chooser : option
 
             Component {
                 id: option
 
                 SceneOption {
                     modelData: slot.row
+                    onTuned: (key, value, done) => scene.set(key, value, done)
+                }
+            }
+
+            Component {
+                id: chooser
+
+                SceneFileRow {
+                    modelData: slot.row
+                    daemon: scene.daemon
                     onTuned: (key, value, done) => scene.set(key, value, done)
                 }
             }

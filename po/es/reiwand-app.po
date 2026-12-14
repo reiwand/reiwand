@@ -2770,7 +2770,7 @@ msgstr "Añadir una fuente"
 msgid "Pictures that renew themselves, like a picture of the day."
 msgstr "Fotos que se renuevan solas, como una foto del día."
 
-#: apps/reiwand-app/qml/FirstStart.qml apps/reiwand-app/qml/LibraryImport.qml
+#: apps/reiwand-app/qml/FirstStart.qml
 msgid "Import wallpaper…"
 msgstr "Importar fondo…"
 
@@ -22904,7 +22904,7 @@ msgstr "Ya no está. Actualiza la lista y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "Something with that name is already there. Choose another name."
-msgstr "Ya hay algo con ese nombre. Elegí otro nombre."
+msgstr "Ya hay algo con ese nombre. Elige otro nombre."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "There is no network connection. Connect and try again."
@@ -23521,8 +23521,8 @@ msgstr "Sesión cerrada"
 msgid "Sound is off for this wallpaper"
 msgstr "El sonido de este fondo está apagado"
 
-msgid "The global mute still wins"
-msgstr "El silencio global manda"
+msgid "Mute all silences it too"
+msgstr "Silenciar todo también lo calla"
 
 msgid "The stored copy cannot be read: look for news to fetch it again."
 msgstr "No se puede leer la copia guardada: busca novedades para descargarla de nuevo."
@@ -23635,8 +23635,8 @@ msgstr "Acciones de %1"
 msgid "Add the bundled examples"
 msgstr "Añadir los ejemplos incluidos"
 
-msgid "Add the bundled examples, or add a repository with its address."
-msgstr "Añade los ejemplos incluidos o añade un repositorio con su dirección."
+msgid "A repository brings wallpapers to explore and install; the bundled examples need no connection."
+msgstr "Un repositorio trae fondos para explorar e instalar; los ejemplos incluidos no necesitan conexión."
 
 msgid "Adds the bundled examples. They need no connection."
 msgstr "Añade los ejemplos incluidos. No necesitan conexión."
@@ -23671,8 +23671,11 @@ msgstr "Muestra todos sus fondos antes de repetir uno."
 msgid "No list has it chosen by hand"
 msgstr "Ninguna lista lo tiene elegido a mano"
 
-msgid "No presets of this wallpaper are installed"
-msgstr "No hay preajustes de este fondo instalados"
+msgid "No wallpaper in your library is a preset of this one"
+msgstr "Ningún fondo de tu biblioteca es un preajuste de este"
+
+msgid "Presets installed as wallpapers"
+msgstr "Preajustes instalados como fondos"
 
 msgid "One source; a list holds up to %1."
 msgstr "Una fuente; una lista admite hasta %1."
@@ -23882,3 +23885,18 @@ msgstr "Solo si las luces están conectadas a otro equipo"
 #: apps/reiwand-app/qml/SettingsRgb.qml
 msgid "What the lights do when a window covers it"
 msgstr "Qué hacen las luces si una ventana lo tapa"
+
+msgid "Several at once, separated by commas"
+msgstr "Varias a la vez, separadas por comas"
+
+msgid "Wallpapers that start from this one with other settings"
+msgstr "Fondos que parten de este con otros ajustes"
+
+msgid "Version, origin, credits and what it uses"
+msgstr "Versión, origen, créditos y lo que usa"
+
+msgid "Where it connects"
+msgstr "A dónde se conecta"
+
+msgid "How it fills a screen of another shape"
+msgstr "Cómo llena una pantalla de otra forma"

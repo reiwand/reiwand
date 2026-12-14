@@ -7,6 +7,7 @@ FocusScope {
 
     property alias text: input.text
     property string placeholder
+    property real endRoom: 0
 
     signal accepted
 
@@ -48,7 +49,7 @@ FocusScope {
         anchors.left: glass.right
         anchors.leftMargin: Look.searchGap
         anchors.right: parent.right
-        anchors.rightMargin: Look.searchSide
+        anchors.rightMargin: Look.searchSide + search.endRoom
         anchors.verticalCenter: parent.verticalCenter
         focus: true
         clip: true

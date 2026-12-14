@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 ColumnLayout {
@@ -16,13 +17,36 @@ ColumnLayout {
         kind: "field"
         text: App.tr("Tags")
         placeholder: App.tr("Add a tag")
-        fieldText: extras.tags.join(", ")
+        note: App.tr("Several at once, separated by commas")
+        fieldText: ""
         onEdited: text => {
-            const next = text.split(",").map(t => t.trim()).filter(t => t !== "");
-            const add = next.filter(t => !extras.tags.includes(t));
-            const gone = extras.tags.filter(t => !next.includes(t));
-            if (add.length + gone.length > 0)
-                App.act("SetTags", [[extras.host.uid], add, gone], "Library1");
+            const add = text.split(",").map(t => t.trim()).filter(t => t !== "" && !extras.tags.includes(t));
+            fieldText = "";
+            if (add.length > 0)
+                App.act("SetTags", [[extras.host.uid], add, []], "Library1");
+        }
+    }
+
+    Flow {
+        Layout.fillWidth: true
+        Layout.leftMargin: Look.rowSide
+        Layout.rightMargin: Look.rowSide
+        visible: extras.tags.length > 0
+        spacing: Look.e2
+
+        Repeater {
+            model: extras.tags
+
+            delegate: QQC2.Button {
+                required property string modelData
+
+                text: modelData
+                icon.name: "x"
+                LayoutMirroring.enabled: true
+                checked: true
+                Accessible.name: App.tr("Remove %1", text)
+                onClicked: App.act("SetTags", [[extras.host.uid], [], [modelData]], "Library1")
+            }
         }
     }
 

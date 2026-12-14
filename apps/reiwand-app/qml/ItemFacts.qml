@@ -65,7 +65,7 @@ ColumnLayout {
         },
         {
             "label": App.tr("Uses"),
-            "text": (about.inputs ?? []).map(Labels.value).concat((about.features ?? []).map(f => Labels.uses(f.name))).join(", ")
+            "text": first((about.inputs ?? []).map(Labels.value).concat((about.features ?? []).map(f => Labels.uses(f.name))).join(", "))
         },
         {
             "label": App.tr("Made for"),
@@ -77,7 +77,7 @@ ColumnLayout {
         },
         {
             "label": App.tr("Languages"),
-            "text": (about.languages ?? []).length > 1 ? about.languages.join(", ") : ""
+            "text": (about.languages ?? []).length > 1 ? about.languages.map(ManifestWords.language).join(", ") : ""
         },
         {
             "label": App.tr("What's new"),
@@ -88,6 +88,10 @@ ColumnLayout {
 
     function words(list) {
         return (list ?? []).map(Labels.value).join(", ");
+    }
+
+    function first(text) {
+        return text.charAt(0).toLocaleUpperCase() + text.slice(1);
     }
 
     function plain(text) {

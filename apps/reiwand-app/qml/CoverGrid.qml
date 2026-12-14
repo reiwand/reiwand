@@ -5,6 +5,7 @@ import io.github.reiwand.app
 Collection {
     id: coverGrid
 
+    property Component tail
     property alias currentIndex: grid.currentIndex
     readonly property real room: grid.width - grid.leftMargin - grid.rightMargin
     readonly property int columns: Math.max(1, Math.floor(room / (Look.coverGrid + Look.shelfGap)))
@@ -53,6 +54,7 @@ Collection {
         highlight: Item {
         }
         model: coverGrid.model
+        footer: coverGrid.tail
         Keys.onPressed: event => coverGrid.press(event)
 
         delegate: CoverView {

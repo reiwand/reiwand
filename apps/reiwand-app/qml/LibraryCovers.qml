@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 FocusScope {
@@ -115,6 +116,21 @@ FocusScope {
         selection: LibraryChosen {
             page: covers.page
         }
+        tail: Item {
+            width: flip.implicitWidth + Look.shelfGap
+            height: shelf.view.height
+
+            QQC2.Button {
+                id: flip
+
+                anchors.right: parent.right
+                y: Math.round(Look.coverFocus * 9 / 16 - Look.cover * 9 / 32 - height / 2) + Look.inset + Look.ring
+                flat: true
+                icon.name: "squares-four"
+                text: App.tr("See all")
+                onClicked: covers.page.all = true
+            }
+        }
         onActivated: covers.page.activate()
         onAsked: (index, at) => menu.ask(at)
         onToggled: index => covers.page.toggle(index)
@@ -149,6 +165,12 @@ FocusScope {
         onAsked: (index, at) => menu.ask(at)
         onToggled: index => covers.page.toggle(index)
         onExtended: (from, to) => covers.extend(from, to)
+        tail: QQC2.Button {
+            flat: true
+            icon.name: "rows"
+            text: App.tr("Show shelf")
+            onClicked: covers.page.all = false
+        }
     }
 
     LibraryMenu {

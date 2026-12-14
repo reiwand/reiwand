@@ -34,8 +34,8 @@ ColumnLayout {
 
     QQC2.Label {
         Layout.fillWidth: true
-        Layout.leftMargin: Look.e3
-        Layout.rightMargin: Look.e3
+        Layout.leftMargin: Look.rowSide
+        Layout.rightMargin: Look.rowEnd
         visible: about.rest && text !== ""
         text: App.markup(about.info.description)
         textFormat: Text.StyledText

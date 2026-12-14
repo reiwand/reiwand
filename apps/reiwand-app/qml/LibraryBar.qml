@@ -97,15 +97,6 @@ Flow {
         }
     }
 
-    QQC2.Button {
-        id: filters
-
-        icon.name: "funnel"
-        text: model.terms.length > 0 ? App.tr("Filters · %1", model.terms.length) : App.tr("Filters")
-        checked: panel.opened
-        onClicked: panel.opened ? panel.close() : panel.open()
-    }
-
     LibraryFilters {
         id: panel
 
@@ -113,14 +104,36 @@ Flow {
         opener: filters
     }
 
-    SearchBox {
-        id: find
+    Item {
+        implicitWidth: find.implicitWidth
+        implicitHeight: find.implicitHeight
 
-        placeholder: bar.worded && bar.word > 0 ? App.tr("Search in %1", bar.names[bar.word]) : bar.all ? App.tr("Search") : App.tr("Search your library")
-        onTextChanged: wait.restart()
-        onAccepted: {
-            wait.stop();
-            bar.changed();
+        SearchBox {
+            id: find
+
+            anchors.fill: parent
+            endRoom: filters.width
+            placeholder: bar.worded && bar.word > 0 ? App.tr("Search in %1", bar.names[bar.word]) : bar.all ? App.tr("Search") : App.tr("Search your library")
+            onTextChanged: wait.restart()
+            onAccepted: {
+                wait.stop();
+                bar.changed();
+            }
+        }
+
+        QQC2.ToolButton {
+            id: filters
+
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            focusPolicy: Qt.TabFocus
+            icon.name: "funnel"
+            text: model.terms.length > 0 ? App.tr("Filters · %1", model.terms.length) : App.tr("Filters")
+            display: model.terms.length > 0 ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
+            checked: panel.opened
+            onClicked: panel.opened ? panel.close() : panel.open()
+            QQC2.ToolTip.text: text
+            QQC2.ToolTip.visible: hovered
         }
     }
 
@@ -137,11 +150,6 @@ Flow {
         onTriggered: bar.changed()
     }
 
-    LibraryImport {
-        tools: bar.tools
-        tight: bar.tight
-    }
-
     QQC2.Button {
         id: adder
 
@@ -152,13 +160,6 @@ Flow {
         onClicked: bar.tools.dialogs.importer.start(adder)
         QQC2.ToolTip.text: text
         QQC2.ToolTip.visible: bar.tight && hovered
-    }
-
-    QQC2.Button {
-        flat: true
-        icon.name: bar.all ? "rows" : "squares-four"
-        text: bar.all ? App.tr("Show shelf") : App.tr("See all")
-        onClicked: bar.flipped()
     }
 
     LibraryScope {

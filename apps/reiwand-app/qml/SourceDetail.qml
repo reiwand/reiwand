@@ -35,10 +35,10 @@ FocusScope {
         }
 
         ListRow {
+            id: photos
+
             text: App.tr("Photos")
             value: App.tr("%1 photos, updated %2", detail.provider.items, SourceKinds.ago(detail.provider.last_sync))
-            note: detail.provider.last_error ? Faults.source(detail.kind.name, detail.provider.last_error) : ""
-            noteTone: "amber"
             words: [{
                     "text": detail.provider.last_error ? App.tr("Try again") : App.tr("Update"),
                     "icon": "arrows-clockwise",
@@ -49,10 +49,23 @@ FocusScope {
             explain: detail.provider.next_sync ? App.tr("The next update comes %1.", App.time(detail.provider.next_sync)) : ""
         }
 
+        Text {
+            width: photos.width
+            leftPadding: Look.rowSide
+            rightPadding: Look.rowEnd
+            visible: !!detail.provider.last_error
+            text: detail.provider.last_error ? Faults.source(detail.kind.name, detail.provider.last_error) : ""
+            wrapMode: Text.WordWrap
+            font.family: Look.textFont
+            font.pixelSize: Look.tFoot
+            color: Tone.of("amber", false, Look.mist)
+        }
+
         ListRow {
             id: hosts
 
             text: App.tr("Details")
+            note: App.tr("Where it connects")
             kind: "expand"
             visible: (detail.provider.hosts || []).length > 0
             status: detail.plain ? App.tr("Not protected") : ""
@@ -106,7 +119,7 @@ FocusScope {
 
         ListRow {
             visible: detail.kind.kind === "wallhaven"
-            kind: "expand"
+            kind: "page"
             text: App.tr("More options")
             onOpened: detail.more()
         }
@@ -114,13 +127,13 @@ FocusScope {
         ListRow {
             id: rotate
 
-            kind: "expand"
+            kind: "page"
             text: App.tr("See these photos in the library")
             onOpened: App.navigate(0, "source:" + detail.provider.source)
         }
 
         ListRow {
-            kind: "expand"
+            kind: "page"
             text: App.tr("Make a list with these photos")
             onOpened: detail.listed()
         }

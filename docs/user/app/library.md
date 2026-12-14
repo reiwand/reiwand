@@ -56,8 +56,8 @@ keys at the bottom hides while the card's buttons, or its open **Details**, woul
 
 ### Importing packages
 
-**Import wallpaper…** lets you choose one or several `.wpak` files and puts them in your library.
-There is no need to ask where they end up.
+**Add wallpapers…** also takes `.wpak` files, one or several, and puts them in your library. There
+is no need to ask where they end up.
 
 `.wpak` files are also imported:
 
@@ -106,7 +106,8 @@ The words of the bar are All, Scenes, Images, Videos, Web, From sources and Favo
 its count. They say where you search: the search box says "Search in Scenes" (or the chosen word)
 and accepts `tag:`, `kind:`, `fav:`, `provider:`, `rating:`, `orient:`, `res:` and `sort:`.
 
-**Filters** opens chips under the button: Type (Packages, Assets), Tags and Only (4 stars or more,
+The funnel at the right end of the search box (**Filters**; it shows the count when something
+filters) opens chips under it: Type (Packages, Assets), Tags and Only (4 stars or more,
 Landscape, Portrait, 4K or more). While something filters, a line under the bar says "Searching in
 …" with each active chip and its ✕, "Clear the filters" and how many of how many are shown. The
 same filters work from the terminal with `reiwand-ctl lib search`, for example
@@ -114,17 +115,18 @@ same filters work from the terminal with `reiwand-ctl lib search`, for example
 
 ### Adding wallpapers
 
-**Add wallpapers…** opens the desktop file picker and asks whether to copy them to the library or
-leave them where they are.
+**Add wallpapers…** is the one add button in the header. It opens the desktop file picker, takes one
+or many files, and asks whether to copy pictures and videos to the library or leave them where they
+are; `.wpak` packages are imported without asking.
 
 - "Write the paths…" lets you paste one path per line.
 - Dropping files on the window adds them without copying them.
 
 ### See all
 
-**See all** shows the collection in a grid, with a scroll bar at its right edge that you can drag
-when there is more than fits. The wallpapers set now come first. "Show shelf" goes
-back.
+**See all**, at the end of the shelf, shows the collection in a grid, with a scroll bar at its right edge that you can drag
+when there is more than fits. The wallpapers set now come first. "Show shelf", at the
+end of the grid, goes back.
 
 ### Several wallpapers
 

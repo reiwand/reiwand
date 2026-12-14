@@ -98,7 +98,7 @@ FocusScope {
         ListRow {
             id: fromZip
 
-            kind: "expand"
+            kind: "page"
             text: App.tr("Install a plugin from a zip file")
             onOpened: zip.open()
         }
@@ -106,7 +106,7 @@ FocusScope {
         ListRow {
             id: fromFolder
 
-            kind: "expand"
+            kind: "page"
             text: App.tr("Install a plugin from a folder")
             onOpened: folder.open()
         }

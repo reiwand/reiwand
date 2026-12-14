@@ -171,9 +171,8 @@ SmallPanel {
 
         mode: Chooser.Files
         onAccepted: {
-            add.files = Array.from(selectedFiles, file => App.path(file));
-            add.typing = false;
-            add.opened || add.open();
+            add.receive(Array.from(selectedFiles, file => App.path(file)));
+            add.files.length > 0 || add.close();
         }
     }
 

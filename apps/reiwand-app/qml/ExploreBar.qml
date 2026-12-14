@@ -22,6 +22,11 @@ Row {
     signal flipped
     signal lowered
 
+    function add(from) {
+        adder.opener = from;
+        adder.open();
+    }
+
     function aim() {
         if (adder.visible)
             adder.place();
@@ -58,7 +63,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         text: App.tr("Add a repository")
         icon.name: "link-simple"
-        onClicked: adder.open()
+        onClicked: bar.add(link)
         Keys.onReturnPressed: clicked()
         Keys.onEnterPressed: clicked()
         Keys.onDownPressed: bar.lowered()

@@ -81,6 +81,7 @@ Kirigami.Page {
         ExploreBar {
             id: bar
 
+            visible: !none.visible
             catalog: page.catalog
             full: page.full
             roomy: lower.width >= Look.rowsWidth * 2
@@ -98,15 +99,12 @@ Kirigami.Page {
             onRepositories: applicationWindow().showPage(8)
         }
 
-        Empty {
+        ExploreEmpty {
             id: none
 
             visible: page.catalog.loaded && page.catalog.repos.length === 0
-            title: App.tr("No repositories")
-            text: App.tr("Add the bundled examples, or add a repository with its address.")
-            action: App.tr("Add the bundled examples")
-            actionIcon: "arrow-counter-clockwise"
-            onActed: catalog.examples()
+            catalog: page.catalog
+            bar: bar
         }
 
         CoverShelf {

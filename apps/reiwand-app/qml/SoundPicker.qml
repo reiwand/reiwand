@@ -41,7 +41,7 @@ ColumnLayout {
         Layout.fillWidth: true
         kind: "switch"
         text: picker.daemon.tr("Sound of this wallpaper")
-        note: picker.daemon.tr("The global mute still wins")
+        note: picker.daemon.tr("Mute all silences it too")
         checked: !picker.silenced
         onToggled: {
             picker.save(checked ? "false" : "true", "");

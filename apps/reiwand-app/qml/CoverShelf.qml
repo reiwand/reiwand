@@ -6,6 +6,7 @@ Collection {
 
     property Component actions
     property Component selection
+    property Component tail
     property var first: null
     property alias currentIndex: list.currentIndex
     readonly property Item cardItem: list.currentItem?.cardItem ?? null
@@ -57,6 +58,7 @@ Collection {
                 first: shelf.first
             }
             model: shelf.model
+            footer: shelf.tail
             Keys.onPressed: event => shelf.press(event)
             Component.onCompleted: Qt.callLater(() => {
                 positionViewAtBeginning();

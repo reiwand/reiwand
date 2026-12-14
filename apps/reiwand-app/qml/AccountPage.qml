@@ -62,6 +62,7 @@ Kirigami.ScrollablePage {
         Empty {
             id: empty
 
+            x: Look.rowSide
             visible: page.loaded && page.accounts.length === 0
             small: true
             title: App.tr("No accounts yet")

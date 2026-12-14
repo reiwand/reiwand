@@ -114,6 +114,7 @@ ColumnLayout {
         Layout.fillWidth: true
         kind: "expand"
         text: App.tr("Details")
+        note: App.tr("Version, origin, credits and what it uses")
     }
 
     PackageAbout {

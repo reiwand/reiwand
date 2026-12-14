@@ -135,8 +135,9 @@ Kirigami.Page {
     SourceKindCards {
         id: kinds
 
+        x: Look.e8 - Look.margin
         anchors.bottom: parent.bottom
-        width: parent.width
+        width: parent.width - x
         compact: natural > page.height
         visible: page.view === "list" && page.providers.length === 0
         onPicked: kind => acts.start(kind)

@@ -120,7 +120,7 @@ FocusScope {
 
             visible: !!add.schema.secret
             text: add.schema.secret ? Labels.field(add.schema.secret.name) : ""
-            kind: "expand"
+            kind: "page"
             value: key.text === "" ? (add.schema.secret && add.schema.secret.required ? App.tr("Required") : App.tr("Optional")) : "••••••••"
             onOpened: pad.open()
         }
