@@ -23,6 +23,7 @@ ColumnLayout {
     property string thumb
     property var details: ({})
     property string animated
+    readonly property string title: name === "" ? App.tr("Every screen") : details.title ?? (item === "" && !info.image ? App.tr("Background color") : App.tr("A file"))
     readonly property var pkg: details.package ?? {}
     readonly property var confirmed: pkg.confirmed ?? []
     readonly property bool favorite: details.favorite === true
@@ -106,7 +107,7 @@ ColumnLayout {
             Text {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
-                text: row.name === "" ? row.daemon.tr("Every screen") : row.details.title ?? (row.item === "" && !row.info.image ? row.daemon.tr("Background color") : row.daemon.tr("A file"))
+                text: row.title
                 textFormat: Text.PlainText
                 font.family: Look.titleFont
                 font.pixelSize: Look.tValue
