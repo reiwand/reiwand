@@ -7,8 +7,8 @@ fn package_details_wrap_the_inputs_and_the_preview_text_names_its_kind() {
     let facts = text("ItemFacts.qml");
     assert!(facts.contains("\"label\": App.tr(\"Uses\")"));
     assert!(
-        facts.contains("value: long ? \"\" : modelData.text")
-            && facts.contains("note: long ? modelData.text : \"\"")
+        facts.contains("value: lengthy ? \"\" : modelData.text")
+            && facts.contains("note: lengthy ? modelData.text : \"\"")
     );
     let about = text("PackageAbout.qml");
     assert!(about.contains("App.markup(about.info.description)") && about.contains("wrapMode: Text.Wrap"));
