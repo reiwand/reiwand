@@ -27,7 +27,7 @@ ColumnLayout {
             readonly property var screen: App.state.outputs?.[modelData]
 
             Layout.fillWidth: true
-            text: screen ? App.tr("%1 (%2×%3)", modelData, screen.width, screen.height) : modelData
+            text: screen ? App.tr("%1 (%2×%3)", App.screen(modelData), screen.width, screen.height) : App.screen(modelData)
             checked: modelData in tool.outputs
             onToggled: tool.page.run("crop", checked ? {
                 "output": modelData,

@@ -42,7 +42,7 @@ Selection {
         visible: line.acts
         highlighted: true
         icon.name: "clock-clockwise"
-        text: App.tr("Rotate these every…")
+        text: App.tr("Rotate the chosen…")
         onClicked: line.tools.chosen("rotator", rotate)
     }
 

@@ -1949,10 +1949,6 @@ msgid "Free"
 msgstr "Libre"
 
 #: apps/reiwand-app/qml/EditGeometry.qml
-msgid "Screen %1"
-msgstr "Pantalla %1"
-
-#: apps/reiwand-app/qml/EditGeometry.qml
 msgid "Shape of the crop"
 msgstr "Forma del recorte"
 
@@ -3661,16 +3657,15 @@ msgstr "Mis preajustes"
 
 #: apps/reiwand-app/qml/LibraryChosen.qml
 msgid "Click the covers to choose them"
-msgstr "Haz clic en las tapas para elegirlas"
+msgstr "Haz clic en las portadas para elegirlas"
 
 #: apps/reiwand-app/qml/LibraryChosen.qml
 msgid "Add to “%1”"
 msgstr "Añadir a «%1»"
 
 #: apps/reiwand-app/qml/LibraryChosen.qml
-#: apps/reiwand-app/qml/RotateDialogs.qml
-msgid "Rotate these every…"
-msgstr "Rotar estos cada…"
+msgid "Rotate the chosen…"
+msgstr "Rotar los elegidos…"
 
 #: apps/reiwand-app/qml/LibraryChosen.qml apps/reiwand-app/qml/LibraryKeys.qml
 msgid "Stop choosing"
@@ -3911,8 +3906,8 @@ msgstr ""
 "fondo."
 
 #: apps/reiwand-app/qml/Now.qml
-msgid "Set a moment ago"
-msgstr "Puesto hace un momento"
+msgid "Applied a moment ago"
+msgstr "Aplicado hace un momento"
 
 #: apps/reiwand-app/qml/NowControls.qml
 #: apps/reiwand-app/qml/SceneCanvasTime.qml
@@ -3940,7 +3935,7 @@ msgstr "Volumen general"
 
 #: apps/reiwand-app/qml/NowControls.qml
 msgid "Fit setting"
-msgstr "Ajuste"
+msgstr "Cómo se ajusta"
 
 #: apps/reiwand-app/qml/NowControls.qml apps/reiwand-app/qml/OutputControls.qml
 msgid "Filter"
@@ -11040,7 +11035,7 @@ msgstr "Reducir"
 #: apps/reiwand-app/qml/facade/LabelWords.qml
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "Fit"
-msgstr "Ajustar"
+msgstr "Encajar"
 
 #: apps/reiwand-app/qml/SceneMenuWords.qml
 msgid "Stop testing the pointer"
@@ -16189,7 +16184,7 @@ msgstr "Los fondos y las pantallas quedan como están ahora."
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
 #: apps/reiwand-app/qml/facade/SettingsPlaces.qml
 msgid "List that plays"
-msgstr "Lista que se reproduce"
+msgstr "Lista en rotación"
 
 #: apps/reiwand-app/qml/SettingsLists.qml
 #: apps/reiwand-app/qml/OutputControls.qml
@@ -16857,7 +16852,7 @@ msgstr "Pantalla completa, batería, bloqueo"
 #: apps/reiwand-app/qml/SettingsScreens.qml
 #: apps/reiwand-app/qml/facade/SettingsPlaces.qml
 msgid "More of %1"
-msgstr "Más de %1"
+msgstr "Más opciones de %1"
 
 #: apps/reiwand-app/qml/SettingsScreens.qml
 msgid "Smoothness, fill color, HDR"
@@ -17045,7 +17040,7 @@ msgstr "Ninguna"
 
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
 msgid "List that plays on each screen"
-msgstr "Lista que se reproduce en cada pantalla"
+msgstr "Lista en rotación en cada pantalla"
 
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
 msgid "What is shown"

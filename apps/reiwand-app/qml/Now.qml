@@ -148,7 +148,7 @@ Column {
         anchors.right: parent.right
         visible: nowBlock.fresh && !nowBlock.none && !nowBlock.compact
         tone: "sprout"
-        text: App.tr("Set a moment ago")
+        text: App.tr("Applied a moment ago")
     }
 
     Item {

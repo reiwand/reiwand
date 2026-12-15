@@ -19,7 +19,7 @@ ColumnLayout {
                 "text": ratio
             }))).concat(App.outputs.map(name => ({
                 "value": App.state.outputs[name].width + ":" + App.state.outputs[name].height,
-                "text": App.tr("Screen %1", name)
+                "text": App.screen(name)
             })))
 
     function turn(rotate, straighten, flip) {

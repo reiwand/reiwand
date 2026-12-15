@@ -126,7 +126,7 @@ QtObject {
         const empty = page.shelf.nothing;
         must(!CheckKit.find(empty, item => item.text === App.tr("New list…")), "the empty state offers “New list…” a second time, beside the button of the bar");
         must(!CheckKit.find(empty, item => String(item.text ?? "").includes("already exists")), "the empty state says that Favorites exists as a playlist");
-        must(!CheckKit.find(empty, item => String(item.text ?? "").includes("Rotate these every…")), "the empty state sends the person to remember a button of another page");
+        must(!CheckKit.find(empty, item => String(item.text ?? "").includes("Rotate ") && String(item.text).endsWith("…")), "the empty state sends the person to remember a button of another page");
         page.playlists = all;
     }
 }
