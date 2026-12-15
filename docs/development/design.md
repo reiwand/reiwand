@@ -222,6 +222,13 @@ Spacing is a scale and nothing else.
   Forms are 32 rem wide with the label above and the help and error below; the reason a button is
   disabled sits beside it (`.why`).
 
+**The Inner-Margin Rule.** An icon or a button inside a field or any framed control keeps an inner
+margin equal to the field's own left padding: its icon sits as far from the right edge as the
+leading icon sits from the left (`Look.searchSide`), and its background never touches the border
+(at least `Look.e1` on every side). In the app, put such parts in `SearchBox.ends`, which places
+them and keeps the text clear of them; the check `library.search` fails when one touches the edge.
+On the server the same holds for anything drawn inside a field.
+
 **The Size-From-Tokens Rule.** Use the tokens for tone, size and space: `Look`, `Measure` and
 `Type`, or the `--` variables. A loose hex or pixel value in a page is a bug. If a value has no
 token and will be used twice, add the token. The only singletons beside `Look` are `PreviewLook`
