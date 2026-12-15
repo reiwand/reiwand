@@ -55,7 +55,6 @@ pub struct People {
     pub now: i64,
     pub repos: Vec<super::rights::Repository>,
     pub grants: Vec<super::rights::Grant>,
-    /// A space the server refused: the account, what was typed and why.
     pub space: Option<(i64, String, String)>,
 }
 

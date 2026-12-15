@@ -50,7 +50,6 @@ impl Repos {
         self.all().into_iter().filter(|r| r.ready()).collect()
     }
 
-    /// The name people see for a repository: its title, or its id when it has none.
     pub fn shown(&self, name: &str) -> String {
         self.get(name)
             .and_then(|r| r.title())

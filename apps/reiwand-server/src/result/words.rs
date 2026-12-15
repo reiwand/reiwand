@@ -1,6 +1,3 @@
-//! A server answer said in the reader's words: the headline of a status, the reason of a
-//! refusal under its field, and why an upload could not be read.
-
 use crate::lang::{Lang, current, problem, t, word};
 use crate::said::Said;
 use axum::http::StatusCode;
@@ -33,7 +30,6 @@ fn split(detail: &str) -> (&str, &str) {
     }
 }
 
-/// A refusal of the server said in the reader's words, for a form that shows it under its field.
 pub fn in_words(detail: &str, status: StatusCode) -> String {
     refused(&serde_json::json!({ "detail": detail }), status).text
 }

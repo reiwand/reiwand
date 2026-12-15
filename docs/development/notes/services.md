@@ -172,11 +172,27 @@ The state of the invitation in a sign-up link, read before the form is shown. Wh
 
 ### `apps/reiwand-server/src/naming/mod.rs`
 
-The words a reader sees for a wallpaper: its title and description in the reader's language, and its tags and facets as words instead of ids. Puts the title and description of the package in the reader's language when its manifest has them; the stored ones stay when the file cannot be read. The tags of a package as words; a tag Reiwand has no word for stays as the author wrote it. The facets of a package as words.
+The words a reader sees for a wallpaper: its title and description in the reader's language, and its tags and facets as words instead of ids. `Found` says where a package file is: published in its repository, held for review, or just uploaded. `said` gives the title and description of a package file in the reader's language, read once per file. `localize` puts them on an item when its manifest has them; the stored ones stay when the file cannot be read. The item names its package `id` or `package`, and carries `sha256`, `repo` and `version`. The tags of a package as words; a tag Reiwand has no word for stays as the author wrote it. The facets of a package as words.
 
 ### `apps/reiwand-server/src/naming/tables.rs`
 
 The words for the tags Reiwand knows and for the facets the server derives.
+
+### `apps/reiwand-server/src/people/view.rs`
+
+`People::space` is a space the server refused: the account, what was typed and why; the row of that account opens with the typed value and the reason under its field.
+
+### `apps/reiwand-server/src/repos.rs`
+
+`Repos::shown` is the name people see for a repository: its title, or its id when it has none.
+
+### `apps/reiwand-server/src/result/words.rs`
+
+A server answer said in the reader's words: the headline of a status, the reason of a refusal under its field, and why an upload could not be read. `in_words` is a refusal said in the reader's words, for a form that shows it under its field.
+
+### `apps/reiwand-server/src/signup.rs`
+
+Sign-up: the form, the state of its invitation and what was typed after a refusal. `register_form` shows the sign-up form with what was typed and the reason under its field after a refusal.
 
 ### `apps/reiwand-server/src/package_page.rs`
 

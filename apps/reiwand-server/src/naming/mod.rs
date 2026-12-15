@@ -17,7 +17,6 @@ fn seen() -> &'static Seen {
     SEEN.get_or_init(Mutex::default)
 }
 
-/// Where a package file is: published in its repository, held for review, or just uploaded.
 pub struct Found<'a> {
     pub sha: &'a str,
     pub repo: &'a str,
@@ -36,7 +35,6 @@ fn read(app: &App, at: &Found, lang: &str) -> Option<Said> {
     Some((m.title_in(&wanted), m.pick(&m.description, &wanted))).filter(|(title, _)| !title.is_empty())
 }
 
-/// The title and description of a package file in the reader's language, read once per file.
 pub fn said(app: &App, at: &Found) -> Option<Said> {
     if at.sha.is_empty() {
         return None;
@@ -51,9 +49,6 @@ pub fn said(app: &App, at: &Found) -> Option<Said> {
     })
 }
 
-/// Puts the title and description of the package in the reader's language when its manifest has
-/// them; the stored ones stay when the file cannot be read. The item names its package `id` or
-/// `package`, and carries `sha256`, `repo` and `version`.
 pub fn localize(app: &App, item: &mut Value) {
     let text = |key: &str| item[key].as_str().unwrap_or_default().to_owned();
     let id = if item["id"].is_string() { text("id") } else { text("package") };

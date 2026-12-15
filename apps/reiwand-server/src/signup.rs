@@ -1,5 +1,3 @@
-//! Sign-up: the form, the state of its invitation and what was typed after a refusal.
-
 use crate::account::{Register, create_user};
 use crate::entry::page_in_entry;
 use crate::error::Res;
@@ -29,7 +27,6 @@ pub async fn register_page(State(app): St, Query(n): Query<Next>) -> Res<Markup>
     Ok(register_form(&app, above, "", code, None))
 }
 
-/// The sign-up form, with what was typed and the reason under its field after a refusal.
 fn register_form(
     app: &App,
     above: Option<Markup>,
