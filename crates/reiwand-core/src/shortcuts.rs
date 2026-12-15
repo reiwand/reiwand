@@ -25,7 +25,6 @@ impl Default for Shortcuts {
 
 impl Shortcuts {
     pub const MAX_LEN: usize = 64;
-    /// The word for an action that has no key combination.
     pub const NONE: &str = "none";
 
     pub fn trigger(text: &str) -> Option<&str> {
@@ -37,7 +36,6 @@ impl Shortcuts {
         (text.len() <= Self::MAX_LEN && text.split('+').all(part)).then_some(text)
     }
 
-    /// A key combination, or the word for none.
     pub fn accepts(text: &str) -> bool {
         text.trim() == Self::NONE || Self::trigger(text).is_some()
     }

@@ -100,6 +100,11 @@
 - `pub struct Updates {`: The daily check for a new version that the AppImage installs (`[updates]`; without the block the check is on). Private mode stops it as well.
 - `pub fn auto_updates(&self) -> bool {`: Whether the daily check for a new version is on (private mode stops it apart from this).
 
+### `crates/reiwand-core/src/shortcuts.rs`
+
+- `pub const NONE: &str = "none";`: The word for an action that has no key combination.
+- `pub fn accepts(text: &str) -> bool {`: A key combination, or the word for none.
+
 ## crates / reiwand-dbus-spec
 
 ### `crates/reiwand-dbus-spec/build.rs`
