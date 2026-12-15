@@ -25,7 +25,7 @@ ColumnLayout {
         Layout.fillWidth: true
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: rules.info.own ? App.tr("Each parameter may ask for an input while it is not zero, wait for another parameter or yield to one; the scene sleeps when none of them asks.") : App.tr("A built-in effect keeps these rules; an effect of the package changes them here.")
+        text: rules.info.own ? App.tr("The scene sleeps when no parameter asks for an input.") : App.tr("A built-in effect keeps these rules; an effect of the package changes them here.")
     }
 
     QQC2.Label {

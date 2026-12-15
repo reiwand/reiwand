@@ -45,7 +45,7 @@ ColumnLayout {
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
         color: Kirigami.Theme.disabledTextColor
-        text: App.tr("A value set for a level holds for that level and the lower ones until a level of their own sets another. On a slider it is a ceiling that never raises the user's value.")
+        text: App.tr("A value for a level also holds for the levels below it.")
     }
 
     SceneQuality {

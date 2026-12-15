@@ -933,14 +933,6 @@ msgid "Open a project…"
 msgstr "Abrir un proyecto…"
 
 #: apps/reiwand-app/qml/CreateBand.qml
-msgid ""
-"Choose the folder of a project that is not in this list: the folder that "
-"holds its manifest.json."
-msgstr ""
-"Elige la carpeta de un proyecto que no está en esta lista: la que tiene su "
-"manifest.json."
-
-#: apps/reiwand-app/qml/CreateBand.qml
 msgid "A scene"
 msgstr "Una escena"
 
@@ -1207,10 +1199,6 @@ msgstr "Imágenes (*.png *.jpg *.jpeg *.webp *.gif *.ktx2)"
 #: apps/reiwand-app/qml/CreateMenu.qml
 msgid "Remove from recents"
 msgstr "Quitar de recientes"
-
-#: apps/reiwand-app/qml/CreatePage.qml
-msgid "Choose the folder of a project"
-msgstr "Elige la carpeta de un proyecto"
 
 #: apps/reiwand-app/qml/CreateRecent.qml
 msgid "Continue with yours"
@@ -6747,10 +6735,6 @@ msgstr ""
 "Revocar todas las versiones de %1: los clientes dejan de ofrecerlas e "
 "instalarlas. Publica después."
 
-#: apps/reiwand-app/qml/RepoAdmin.qml apps/reiwand-app/qml/StallOpenCheck.qml
-msgid "New repository…"
-msgstr "Repositorio nuevo…"
-
 #: apps/reiwand-app/qml/RepoAdmin.qml
 msgid "Root…"
 msgstr "Raíz…"
@@ -7098,10 +7082,6 @@ msgstr "Cambiado. Publica el repositorio a continuación."
 #: apps/reiwand-app/qml/RepoStatic.qml
 msgid "Open a static repository…"
 msgstr "Abrir un repositorio estático…"
-
-#: apps/reiwand-app/qml/RepoStatic.qml
-msgid "A folder made with reiwand-ctl repo init"
-msgstr "Una carpeta creada con reiwand-ctl repo init"
 
 #: apps/reiwand-app/qml/RepoStatic.qml
 msgid "Add unlisted"
@@ -8154,10 +8134,6 @@ msgstr ""
 "el puntero"
 
 #: apps/reiwand-app/qml/SceneCameraTool.qml
-msgid "2D camera"
-msgstr "Cámara 2D"
-
-#: apps/reiwand-app/qml/SceneCameraTool.qml
 msgid "The canvas shows the whole scene with the frame of the camera"
 msgstr "El lienzo muestra la escena entera con el marco de la cámara"
 
@@ -8736,16 +8712,6 @@ msgstr "Grupo 3D: modelos, luces y capas planas comparten profundidad"
 #: apps/reiwand-app/qml/SceneDepthToggle.qml
 msgid "Hide behind nearer models"
 msgstr "Ocultarse tras los modelos más cercanos"
-
-#: apps/reiwand-app/qml/SceneDepthToggle.qml
-msgid ""
-"Their bending hides behind nearer models too, but next to such a model it "
-"can still pull in a few of its pixels, since the picture it bends holds no "
-"depth."
-msgstr ""
-"Su desvío también se oculta tras los modelos más cercanos, pero junto a uno "
-"de ellos aún puede arrastrar algunos de sus píxeles, porque la imagen que "
-"desvía no guarda profundidad."
 
 #: apps/reiwand-app/qml/SceneDepthToggle.qml
 msgid ""
@@ -10129,18 +10095,6 @@ msgid "Convert"
 msgstr "Convertir"
 
 #: apps/reiwand-app/qml/SceneKtx2.qml
-msgid ""
-"A KTX2 texture stays compressed on the graphics card: it takes about a "
-"quarter of the memory of a picture and loads faster, most of all on phones. "
-"Each card gets the format it reads best; the crops below show what each one "
-"draws."
-msgstr ""
-"Una textura KTX2 sigue comprimida en la tarjeta gráfica: ocupa cerca de la "
-"cuarta parte de la memoria de una imagen y carga más rápido, sobre todo en "
-"teléfonos. Cada tarjeta recibe el formato que mejor lee; los recortes de "
-"abajo muestran lo que dibuja cada una."
-
-#: apps/reiwand-app/qml/SceneKtx2.qml
 msgid "Sharper (UASTC)"
 msgstr "Más nítida (UASTC)"
 
@@ -10569,16 +10523,6 @@ msgstr "Haces"
 
 #: apps/reiwand-app/qml/SceneLightAir.qml
 msgid ""
-"Shafts let the parts of the layers below the light that are darker than "
-"around the light hold back its glow; the dashed line is the glow over such a "
-"dark part. Layers above the light cover it."
-msgstr ""
-"Los rayos hacen que las partes de las capas de abajo más oscuras que el "
-"entorno de la luz frenen su resplandor; la línea de trazos es el resplandor "
-"sobre una de esas partes oscuras. Las capas de arriba de la luz lo tapan."
-
-#: apps/reiwand-app/qml/SceneLightAir.qml
-msgid ""
 "Phones and older computers light the air at a quarter of the size; the "
 "preview shows the level picked below."
 msgstr ""
@@ -10790,16 +10734,6 @@ msgstr "Reflejo"
 #: apps/reiwand-app/qml/SceneLights3d.qml
 msgid "Lights in 3D"
 msgstr "Luces en 3D"
-
-#: apps/reiwand-app/qml/SceneLights3d.qml
-msgid ""
-"A light in 3D stands at its own point among the models and a spot points at "
-"its aim; on the plane it follows the light layer and its height. Drag its "
-"knobs in the authoring view, with Ctrl along the line of sight."
-msgstr ""
-"Una luz en 3D está en su propio punto entre los modelos y un foco apunta a "
-"su mira; en el plano sigue a la capa de luz y su altura. Arrastra sus "
-"perillas en la vista de autor; con Ctrl, por la línea de visión."
 
 #: apps/reiwand-app/qml/SceneLights3d.qml
 msgid "%1 in 3D"
@@ -11329,16 +11263,6 @@ msgstr "Esfera en su cabeza"
 msgid "How wide the collider is"
 msgstr "Qué tan ancho es el colisionador"
 
-#: apps/reiwand-app/qml/SceneModelColliders.qml
-msgid ""
-"Swinging bones stay out of the colliders: all of them at the two higher "
-"quality levels, the first two at the second lowest and none at the lowest, "
-"where bones keep their animation."
-msgstr ""
-"Los huesos que se balancean quedan fuera de los colisionadores: todos en los "
-"dos niveles de calidad más altos, los dos primeros en el penúltimo y ninguno "
-"en el más bajo, donde los huesos conservan su animación."
-
 #: apps/reiwand-app/qml/SceneModelCost.qml
 msgid "shadow maps of %1 megapixels"
 msgstr "mapas de sombra de %1 megapíxeles"
@@ -11560,17 +11484,6 @@ msgstr "Hundir"
 msgid "Smooth"
 msgstr "Suavizar"
 
-#: apps/reiwand-app/qml/SceneModelSculpt.qml
-msgid ""
-"Each stroke moves the vertices under the brush along their normals, or evens "
-"them out, and saves the shape in a file beside the model; Undo takes the "
-"stroke back. The shape then has a weight slider like those of the file."
-msgstr ""
-"Cada trazo mueve los vértices bajo el pincel a lo largo de sus normales, o "
-"los empareja, y guarda la forma en un archivo junto al modelo; Deshacer "
-"quita el trazo. La forma tiene luego un deslizador de peso como las del "
-"archivo."
-
 #: apps/reiwand-app/qml/SceneModelSwing.qml
 msgid "Hair"
 msgstr "Pelo"
@@ -11685,17 +11598,6 @@ msgstr "Nombre de un shader de material nuevo"
 #: apps/reiwand-app/qml/SceneNewMaterial.qml
 msgid "New material shader"
 msgstr "Shader de material nuevo"
-
-#: apps/reiwand-app/qml/SceneNewMaterial.qml
-msgid ""
-"Material shaders write fn material(s: Surface) -> Surface in effects/NAME."
-"wgsl of the package; they read frame, param(0u) to param(7u) and up to four "
-"pictures of their texture parameters with image0(uv) to image3(uv)."
-msgstr ""
-"Los shaders de material escriben fn material(s: Surface) -> Surface en "
-"effects/NOMBRE.wgsl del paquete; leen frame, de param(0u) a param(7u) y "
-"hasta cuatro imágenes de sus parámetros de textura con image0(uv) a "
-"image3(uv)."
 
 #: apps/reiwand-app/qml/SceneNewMaterial.qml
 msgid "%1 builds"
@@ -11844,10 +11746,6 @@ msgstr "Abrirlo en el editor"
 #: apps/reiwand-app/qml/SceneOfferPart.qml
 msgid "Thumbnail…"
 msgstr "Miniatura…"
-
-#: apps/reiwand-app/qml/SceneOverwrite.qml
-msgid "Write over keyframes"
-msgstr "Escribir sobre las claves"
 
 #: apps/reiwand-app/qml/SceneOverwrite.qml
 msgid "Handles on the canvas write a fixed value over keyframes and links"
@@ -12266,16 +12164,6 @@ msgid "Value in effect at every level"
 msgstr "Valor vigente en cada nivel"
 
 #: apps/reiwand-app/qml/ScenePropLevels.qml
-msgid ""
-"A value set for a level holds for that level and the lower ones until a "
-"level of their own sets another. On a slider it is a ceiling that never "
-"raises the user's value."
-msgstr ""
-"Un valor fijado para un nivel rige para ese nivel y los inferiores, hasta "
-"que alguno de ellos fije otro. En un deslizador es un tope: nunca sube lo "
-"que haya elegido quien usa el fondo."
-
-#: apps/reiwand-app/qml/ScenePropLevels.qml
 msgid "%1: %2 (inherited)"
 msgstr "%1: %2 (heredado)"
 
@@ -12393,18 +12281,6 @@ msgstr "Iluminación RGB"
 #: apps/reiwand-app/qml/SceneRgb.qml
 msgid "Send what this layer captures to RGB lighting"
 msgstr "Enviar lo que capta esta capa a la iluminación RGB"
-
-#: apps/reiwand-app/qml/SceneRgb.qml
-msgid ""
-"The capture is shrunk to at most 64 × 16 and sent to keyboards, mice and "
-"other lights through OpenRGB, at most 30 times a second, only where the user "
-"allowed it. Move the region and drag its corner on the preview to choose "
-"what is sent."
-msgstr ""
-"Lo captado se reduce a 64 × 16 como mucho y se manda a teclados, ratones y "
-"otras luces a través de OpenRGB, como mucho 30 veces por segundo y solo "
-"donde el usuario lo permitió. Mueve la región y arrastra sus esquinas en la "
-"vista previa para elegir qué se manda."
 
 #: apps/reiwand-app/qml/SceneRgb.qml
 msgid "Whole canvas"
@@ -13099,15 +12975,6 @@ msgstr "Empujar hacia fuera"
 msgid "Pull in"
 msgstr "Tirar hacia dentro"
 
-#: apps/reiwand-app/qml/SceneShapeSculpt.qml
-msgid ""
-"Strokes on the mesh move its vertices in the blend shape; the preview shows "
-"the shape at full weight. A new name makes the shape on the first stroke."
-msgstr ""
-"Los trazos sobre la malla mueven sus vértices en la forma de mezcla; la "
-"vista previa muestra la forma con todo su peso. Un nombre nuevo crea la "
-"forma con el primer trazo."
-
 #: apps/reiwand-app/qml/SceneShapes.qml
 msgid "Blend shapes in the preview"
 msgstr "Formas de mezcla en la vista previa"
@@ -13728,25 +13595,6 @@ msgstr "%1: desplaza hasta %2 px a tamaño completo"
 msgid "%1: shifts up to %2 px at half size"
 msgstr "%1: desplaza hasta %2 px a la mitad del tamaño"
 
-#: apps/reiwand-app/qml/SceneSwarmBend.qml
-msgid ""
-"These particles are drawn only as the bend of what is behind them; Q1 and "
-"Q0, where phones often run, leave them out. Pick a color mode or draw the "
-"system with a second layer to paint them too."
-msgstr ""
-"Estas partículas solo se dibujan como el doblez de lo que hay detrás; Q1 y "
-"Q0, donde suelen funcionar los teléfonos, las omiten. Elige un modo de color "
-"o dibuja el sistema con una segunda capa para pintarlas también."
-
-#: apps/reiwand-app/qml/SceneSwarmBend.qml
-msgid ""
-"The bent background is tinted by the color of each particle, its texture and "
-"its opacity; Q1 and Q0, where phones often run, leave these particles out."
-msgstr ""
-"El fondo doblado se tiñe con el color de cada partícula, su textura y su "
-"opacidad; Q1 y Q0, donde suelen funcionar los teléfonos, omiten estas "
-"partículas."
-
 #: apps/reiwand-app/qml/SceneSwarmBudget.qml
 msgid "the graphics card runs compute shaders"
 msgstr "la tarjeta gráfica ejecuta shaders de cómputo"
@@ -13839,17 +13687,6 @@ msgstr "a la mitad del tamaño"
 #: apps/reiwand-app/qml/SceneSwarmBudget.qml
 msgid "%1: lit by up to %2 lights; refraction %3"
 msgstr "%1: iluminadas por hasta %2 luces; refracción %3"
-
-#: apps/reiwand-app/qml/SceneSwarmBudget.qml
-msgid ""
-"Phones and older computers fall on T0 or T1, which keep fewer slots, "
-"neighbours, trail points and rope segments, light particles with up to 8 "
-"lights and refract only from Q2; software rendering runs on the processor."
-msgstr ""
-"Los teléfonos y los ordenadores más antiguos caen en T0 o T1, que guardan "
-"menos huecos, vecinos, puntos de estela y segmentos de cuerda, iluminan las "
-"partículas con hasta 8 luces y solo refractan desde Q2; el dibujado por "
-"software funciona en el procesador."
 
 #: apps/reiwand-app/qml/SceneSwarmBurstMarks.qml
 msgid "Burst %1 starts after %2 s"
@@ -14335,16 +14172,6 @@ msgstr "Nuevo sistema hijo"
 #: apps/reiwand-app/qml/SceneSwarmKin.qml
 msgid "Particle shader"
 msgstr "Shader de partículas"
-
-#: apps/reiwand-app/qml/SceneSwarmKin.qml
-msgid ""
-"Particle shaders come with the package. The engine checks them like other "
-"package effects and leaves out one it cannot build or that is too slow; the "
-"particles are then drawn without it."
-msgstr ""
-"Los shaders de partículas vienen con el paquete. El motor los comprueba como "
-"los demás efectos del paquete y deja fuera el que no puede construir o que "
-"es demasiado lento; entonces las partículas se dibujan sin él."
 
 #: apps/reiwand-app/qml/SceneSwarmLight.qml
 msgid "Take the lights of the scene"
@@ -15527,16 +15354,6 @@ msgstr ""
 "conservan colores de 8 bits antes del mapeo de tonos."
 
 #: apps/reiwand-app/qml/SceneTones.qml
-msgid ""
-"On HDR screens the colors brighter than white are kept and bent softly to "
-"how bright each screen gets, instead of this tone map; the preview here "
-"shows the standard picture."
-msgstr ""
-"En las pantallas HDR los colores más brillantes que el blanco se conservan y "
-"se doblan con suavidad hasta el brillo que alcanza cada pantalla, en lugar "
-"de este mapeo de tonos; la vista previa de aquí muestra la imagen normal."
-
-#: apps/reiwand-app/qml/SceneTones.qml
 msgid "HDR is on for: %1"
 msgstr "HDR activado en: %1"
 
@@ -15903,14 +15720,6 @@ msgstr "El sonido"
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 msgid "Clicks"
 msgstr "Clics"
-
-#: apps/reiwand-app/qml/SceneWakeRules.qml
-msgid ""
-"Each parameter may ask for an input while it is not zero, wait for another "
-"parameter or yield to one; the scene sleeps when none of them asks."
-msgstr ""
-"Cada parámetro puede pedir una entrada mientras no es cero, esperar a otro "
-"parámetro o cederle el paso; la escena duerme cuando ninguno pide nada."
 
 #: apps/reiwand-app/qml/SceneWakeRules.qml
 msgid ""
@@ -23916,3 +23725,99 @@ msgstr "Una imagen fija; luego puede convertirse en escena."
 #: apps/reiwand-app/qml/PackageToScene.qml
 msgid "Turn into a scene"
 msgstr "Convertir en escena"
+
+#: apps/reiwand-app/qml/SceneOverwrite.qml
+msgid "Handles write over keys"
+msgstr "Los tiradores escriben sobre las claves"
+
+#: apps/reiwand-app/qml/SceneOverwrite.qml
+msgid "Handles add keys"
+msgstr "Los tiradores añaden claves"
+
+#: apps/reiwand-app/qml/SceneCameraTool.qml
+msgid "2D camera: whole canvas"
+msgstr "Cámara 2D: lienzo entero"
+
+#: apps/reiwand-app/qml/SceneCameraTool.qml
+msgid "2D camera: through it"
+msgstr "Cámara 2D: a través de ella"
+
+#: apps/reiwand-app/qml/RepoAdmin.qml
+msgid "Create a repository…"
+msgstr "Crear un repositorio…"
+
+#: apps/reiwand-app/qml/CreatePage.qml
+msgid "Choose the manifest.json of a project"
+msgstr "Elige el manifest.json de un proyecto"
+
+#: apps/reiwand-app/qml/CreatePage.qml
+msgid "Project (manifest.json)"
+msgstr "Proyecto (manifest.json)"
+
+#: apps/reiwand-app/qml/CreateBand.qml
+msgid "Open a project that is not in this list by its manifest.json."
+msgstr "Abre un proyecto que no está en esta lista por su manifest.json."
+
+#: apps/reiwand-app/qml/SceneRgb.qml
+msgid "Sent to RGB lights through OpenRGB at 64 × 16 at most, only where the user allows it."
+msgstr "Se manda a las luces RGB por OpenRGB, a 64 × 16 como mucho, solo donde el usuario lo permite."
+
+#: apps/reiwand-app/qml/SceneLights3d.qml
+msgid "In 3D the light stands at its own point among the models."
+msgstr "En 3D la luz está en su propio punto entre los modelos."
+
+#: apps/reiwand-app/qml/SceneKtx2.qml
+msgid "A KTX2 texture takes about a quarter of the memory of a picture on the graphics card."
+msgstr "Una textura KTX2 ocupa una cuarta parte de la memoria de una imagen en la tarjeta gráfica."
+
+#: apps/reiwand-app/qml/SceneModelSculpt.qml
+msgid "The shape is saved in a file beside the model."
+msgstr "La forma se guarda en un archivo junto al modelo."
+
+#: apps/reiwand-app/qml/SceneSwarmBend.qml
+msgid "Drawn only as the bend of what is behind; Q1 and Q0 leave them out."
+msgstr "Solo se dibujan como el desvío de lo que hay detrás; Q1 y Q0 las dejan fuera."
+
+#: apps/reiwand-app/qml/SceneSwarmBend.qml
+msgid "Q1 and Q0 leave these particles out."
+msgstr "Q1 y Q0 dejan fuera estas partículas."
+
+#: apps/reiwand-app/qml/SceneLightAir.qml
+msgid "Dark parts of the layers below hold back the glow; the dashed line marks them."
+msgstr "Las partes oscuras de las capas de abajo frenan el brillo; la línea discontinua las marca."
+
+#: apps/reiwand-app/qml/SceneSwarmBudget.qml
+msgid "Phones and older computers run at T0 or T1, with less of each."
+msgstr "Los teléfonos y los equipos antiguos van en T0 o T1, con menos de cada cosa."
+
+#: apps/reiwand-app/qml/ScenePropLevels.qml
+msgid "A value for a level also holds for the levels below it."
+msgstr "Un valor para un nivel vale también para los niveles de debajo."
+
+#: apps/reiwand-app/qml/SceneSwarmKin.qml
+msgid "A particle shader that cannot be built or is too slow is left out."
+msgstr "Un sombreador de partículas que no se puede compilar o es demasiado lento se deja fuera."
+
+#: apps/reiwand-app/qml/SceneModelColliders.qml
+msgid "Lower quality levels keep fewer bones out of the colliders."
+msgstr "Los niveles de calidad bajos apartan menos huesos de los colisionadores."
+
+#: apps/reiwand-app/qml/SceneNewMaterial.qml
+msgid "A material shader lives in effects/NAME.wgsl of the package."
+msgstr "Un sombreador de material va en effects/NOMBRE.wgsl del paquete."
+
+#: apps/reiwand-app/qml/SceneTones.qml
+msgid "HDR screens use their own brightness instead of this tone map."
+msgstr "Las pantallas HDR usan su propio brillo en vez de este mapa de tonos."
+
+#: apps/reiwand-app/qml/SceneDepthToggle.qml
+msgid "Next to a nearer model the bend can pull in a few of its pixels."
+msgstr "Junto a un modelo más cercano el desvío puede tomar algunos de sus píxeles."
+
+#: apps/reiwand-app/qml/SceneShapeSculpt.qml
+msgid "The preview shows the shape at full weight."
+msgstr "La vista previa muestra la forma a peso completo."
+
+#: apps/reiwand-app/qml/SceneWakeRules.qml
+msgid "The scene sleeps when no parameter asks for an input."
+msgstr "La escena duerme cuando ningún parámetro pide una entrada."

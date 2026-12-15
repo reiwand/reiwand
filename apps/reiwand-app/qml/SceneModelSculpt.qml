@@ -121,6 +121,6 @@ ColumnLayout {
         Layout.fillWidth: true
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: App.tr("Each stroke moves the vertices under the brush along their normals, or evens them out, and saves the shape in a file beside the model; Undo takes the stroke back. The shape then has a weight slider like those of the file.")
+        text: App.tr("The shape is saved in a file beside the model.")
     }
 }

@@ -6,7 +6,7 @@ QQC2.ToolButton {
     required property var page
 
     icon.name: "document-replace"
-    text: App.tr("Write over keyframes")
+    text: checked ? App.tr("Handles write over keys") : App.tr("Handles add keys")
     display: QQC2.AbstractButton.IconOnly
     checkable: true
     checked: page.overwrite

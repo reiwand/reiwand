@@ -142,6 +142,6 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: sculpt.carving
         wrapMode: Text.Wrap
-        text: App.tr("Strokes on the mesh move its vertices in the blend shape; the preview shows the shape at full weight. A new name makes the shape on the first stroke.")
+        text: App.tr("The preview shows the shape at full weight.")
     }
 }

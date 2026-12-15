@@ -87,6 +87,6 @@ ColumnLayout {
         wrapMode: Text.Wrap
         textFormat: Text.PlainText
         font.pixelSize: Look.tFoot
-        text: App.tr("On HDR screens the colors brighter than white are kept and bent softly to how bright each screen gets, instead of this tone map; the preview here shows the standard picture.") + (lit.length > 0 ? " " + App.tr("HDR is on for: %1", lit.join(", ")) : "")
+        text: App.tr("HDR screens use their own brightness instead of this tone map.") + (lit.length > 0 ? " " + App.tr("HDR is on for: %1", lit.join(", ")) : "")
     }
 }

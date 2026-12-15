@@ -105,10 +105,10 @@ Kirigami.Page {
     Chooser {
         id: folders
 
-        mode: Chooser.Folder
-        title: App.tr("Choose the folder of a project")
+        title: App.tr("Choose the manifest.json of a project")
+        nameFilters: [App.tr("Project (manifest.json)")]
         onAccepted: {
-            const folder = App.path(selectedFolder);
+            const folder = App.path(selectedFile).replace(/\/[^\/]*$/, "");
             if (page.missing)
                 recents.forgetProject(page.current.folder);
             page.open(folder);

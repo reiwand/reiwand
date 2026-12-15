@@ -56,7 +56,7 @@ ColumnLayout {
         visible: made.packages.length > 0
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: App.tr("Material shaders write fn material(s: Surface) -> Surface in effects/NAME.wgsl of the package; they read frame, param(0u) to param(7u) and up to four pictures of their texture parameters with image0(uv) to image3(uv).")
+        text: App.tr("A material shader lives in effects/NAME.wgsl of the package.")
     }
 
     SceneRepeater {

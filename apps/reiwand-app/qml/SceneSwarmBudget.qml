@@ -169,6 +169,6 @@ ColumnLayout {
         visible: budget.census !== null
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: App.tr("Phones and older computers fall on T0 or T1, which keep fewer slots, neighbours, trail points and rope segments, light particles with up to 8 lights and refract only from Q2; software rendering runs on the processor.")
+        text: App.tr("Phones and older computers run at T0 or T1, with less of each.")
     }
 }

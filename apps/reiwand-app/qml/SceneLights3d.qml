@@ -39,7 +39,7 @@ ColumnLayout {
         Layout.fillWidth: true
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: App.tr("A light in 3D stands at its own point among the models and a spot points at its aim; on the plane it follows the light layer and its height. Drag its knobs in the authoring view, with Ctrl along the line of sight.")
+        text: App.tr("In 3D the light stands at its own point among the models.")
     }
 
     SceneRepeater {

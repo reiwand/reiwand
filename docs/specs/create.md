@@ -30,9 +30,10 @@ editor is taken down (a real editor takes about a second to leave in a debug bui
   opens the "Edit a copy…" step with the license and the name of the copy; the app first builds a
   temporary package in its cache. Installed packages are copied from their own card (library or
   Explore).
-- "Open a project…": chooses the folder of a project that is not in the list (the one with its
-  `manifest.json` and, if it is a scene, its `scene.json`); its help says so. If the folder is not a
-  project, the notice says what was expected in it and offers "Choose another".
+- "Open a project…": chooses the `manifest.json` of a project that is not in the list (the file
+  dialog shows only files of that name) and opens its folder. If that folder is still not a
+  project (a scene without its `scene.json`), the notice says what was expected in it and offers
+  "Choose another".
 
 Without projects, the page opens on "Learn from an example". The footer follows the marked card:
 title, a line, "Change…" (title and folder) and the main button. "Change…" leaves in a single row

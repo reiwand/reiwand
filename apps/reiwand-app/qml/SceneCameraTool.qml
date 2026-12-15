@@ -13,7 +13,7 @@ QQC2.ToolButton {
     }
 
     icon.name: "camera-video"
-    text: App.tr("2D camera")
+    text: camera ? (camera.whole ? App.tr("2D camera: whole canvas") : App.tr("2D camera: through it")) : App.tr("Add a 2D camera")
     display: QQC2.AbstractButton.IconOnly
     checkable: true
     checked: camera?.whole ?? false

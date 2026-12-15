@@ -71,7 +71,7 @@ ColumnLayout {
         visible: air.info?.on === true
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: App.tr("Shafts let the parts of the layers below the light that are darker than around the light hold back its glow; the dashed line is the glow over such a dark part. Layers above the light cover it.")
+        text: App.tr("Dark parts of the layers below hold back the glow; the dashed line marks them.")
     }
 
     SceneCurvePlot {

@@ -21,7 +21,7 @@ RowLayout {
         id: newOpen
 
         icon.name: "folder-new"
-        text: App.tr("New repository…")
+        text: App.tr("Create a repository…")
         enabled: !admin.stall.busy
         onClicked: charter.start(null, newOpen)
     }

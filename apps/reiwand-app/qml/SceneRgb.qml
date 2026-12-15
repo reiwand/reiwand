@@ -46,7 +46,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: panel.lit
         wrapMode: Text.Wrap
-        text: App.tr("The capture is shrunk to at most 64 × 16 and sent to keyboards, mice and other lights through OpenRGB, at most 30 times a second, only where the user allowed it. Move the region and drag its corner on the preview to choose what is sent.")
+        text: App.tr("Sent to RGB lights through OpenRGB at 64 × 16 at most, only where the user allows it.")
     }
 
     RowLayout {

@@ -113,6 +113,6 @@ ColumnLayout {
         visible: bend.bent !== null
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: bend.bent?.color === "none" ? App.tr("These particles are drawn only as the bend of what is behind them; Q1 and Q0, where phones often run, leave them out. Pick a color mode or draw the system with a second layer to paint them too.") : App.tr("The bent background is tinted by the color of each particle, its texture and its opacity; Q1 and Q0, where phones often run, leave these particles out.")
+        text: bend.bent?.color === "none" ? App.tr("Drawn only as the bend of what is behind; Q1 and Q0 leave them out.") : App.tr("Q1 and Q0 leave these particles out.")
     }
 }

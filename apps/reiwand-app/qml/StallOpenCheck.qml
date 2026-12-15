@@ -28,7 +28,7 @@ Timer {
         finished = true;
         must(host.pageStack.currentItem === opened && opened.stall !== undefined, "Explore did not open it");
         const admin = opened.stall.admin;
-        const making = admin.children.find(child => child instanceof QQC2.Button && child.text === App.tr("New repository…"));
+        const making = admin.children.find(child => child instanceof QQC2.Button && child.text === App.tr("Create a repository…"));
         must(making !== undefined, "it has no button for a new repository");
         making.clicked();
         must(admin.charter.opened || admin.charter.visible, "its button for a new repository opens nothing");

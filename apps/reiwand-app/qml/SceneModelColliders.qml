@@ -97,6 +97,6 @@ ColumnLayout {
         visible: hulls.list.length > 0
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: App.tr("Swinging bones stay out of the colliders: all of them at the two higher quality levels, the first two at the second lowest and none at the lowest, where bones keep their animation.")
+        text: App.tr("Lower quality levels keep fewer bones out of the colliders.")
     }
 }

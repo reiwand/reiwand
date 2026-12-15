@@ -158,6 +158,6 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: kin.shaders.warning === true
         type: Kirigami.MessageType.Warning
-        text: App.tr("Particle shaders come with the package. The engine checks them like other package effects and leaves out one it cannot build or that is too slow; the particles are then drawn without it.")
+        text: App.tr("A particle shader that cannot be built or is too slow is left out.")
     }
 }

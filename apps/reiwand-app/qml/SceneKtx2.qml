@@ -93,7 +93,7 @@ Kirigami.Dialog {
         QQC2.Label {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
-            text: App.tr("A KTX2 texture stays compressed on the graphics card: it takes about a quarter of the memory of a picture and loads faster, most of all on phones. Each card gets the format it reads best; the crops below show what each one draws.")
+            text: App.tr("A KTX2 texture takes about a quarter of the memory of a picture on the graphics card.")
         }
 
         QQC2.ComboBox {

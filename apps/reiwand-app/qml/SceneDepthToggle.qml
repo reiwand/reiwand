@@ -73,7 +73,7 @@ ColumnLayout {
         visible: !toggle.group && toggle.way?.caveat === "refract_edges" && toggle.way.depth_test
         wrapMode: Text.WordWrap
         opacity: 0.8
-        text: App.tr("Their bending hides behind nearer models too, but next to such a model it can still pull in a few of its pixels, since the picture it bends holds no depth.")
+        text: App.tr("Next to a nearer model the bend can pull in a few of its pixels.")
     }
 
     QQC2.Label {

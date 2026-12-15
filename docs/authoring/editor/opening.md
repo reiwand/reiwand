@@ -82,7 +82,7 @@ Where it is: the **Create** page of the app's menu.
 Steps:
 
 1. If the project is under **Continue with yours** or **All my projects** (at the end of that row), choose it and click **Keep editing**. That list has the projects you opened and those in the `reiwand` folder of your Documents (or of your home folder if you have no Documents).
-2. If it is not there, click **Open a project…** and choose the project's folder: the one with its `manifest.json` (and, if it is a scene, its `scene.json`). If you choose another, the notice tells you what was expected.
+2. If it is not there, click **Open a project…** and choose the project's `manifest.json`: the dialog shows only files of that name, and its folder opens. If that folder lacks something (a scene without its `scene.json`), the notice tells you what was expected.
 3. The app looks at what is inside. A scene or an assets package opens in this editor. A web page, a preset, an image or a video opens on the package page ([package](../package.md)).
 
 A scene with another `schema` than `reiwand.scene/1` opens, and Problems shows one line only: "unsupported schema …, expected "reiwand.scene/1"". You can look at it and try changes, but **Save** refuses it ("This scene is not saved…"), so the file stays as it was.

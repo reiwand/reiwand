@@ -62,7 +62,7 @@ Column {
         QQC2.Button {
             text: App.tr("Open a project…")
             display: bar.tight ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
-            QQC2.ToolTip.text: App.tr("Choose the folder of a project that is not in this list: the folder that holds its manifest.json.")
+            QQC2.ToolTip.text: App.tr("Open a project that is not in this list by its manifest.json.")
             QQC2.ToolTip.visible: hovered || activeFocus
             Accessible.description: QQC2.ToolTip.text
             icon.name: "folder-open"

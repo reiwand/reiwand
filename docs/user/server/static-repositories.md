@@ -23,13 +23,13 @@ The *Static repository* tab of *Repositories* matches the terminal commands:
 | Revoke | A package or a version, with its reason and a message | `repo revoke` |
 | Withdraw the revocation | Undoes a revocation | `repo unrevoke` |
 | *Author keys…* | Revokes an author key by its fingerprint | `repo revoke-key` |
-| *New repository…* | Creates one in an empty folder | `repo init` |
+| *Create a repository…* | Creates one in an empty folder | `repo init` |
 | *Root…* | Shows and signs the root | `repo sign-root` |
 | *Rotate the root…* | Writes the next root | `repo rotate-root` |
 
 ## Creating a repository
 
-*New repository…* creates one in an empty folder with:
+*Create a repository…* creates one in an empty folder with:
 
 - its name,
 - the root and online keys (`.pub` files),

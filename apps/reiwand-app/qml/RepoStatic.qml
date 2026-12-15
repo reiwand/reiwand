@@ -80,7 +80,7 @@ ColumnLayout {
         QQC2.Label {
             Layout.fillWidth: true
             elide: Text.ElideMiddle
-            text: stall.shown ? stall.shown.name + " · " + stall.shown.repo_id : App.tr("A folder made with reiwand-ctl repo init")
+            text: stall.shown ? stall.shown.name + " · " + stall.shown.repo_id : ""
         }
 
         QQC2.CheckBox {

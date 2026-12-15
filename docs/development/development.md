@@ -43,7 +43,7 @@ with the end-to-end, compositor and Flatpak tests, is the *Tests* workflow
 image editor and the scene editor, and fails on any QML warning or if it does not finish in 240 s.
 In the scene editor it opens and uses the curve dialog, the timeline menu with its panel, the
 mask, particle and force tools; in a temporary folder it creates a static repository with test
-keys from the *Static repository* tab (dialogs *New repository…*, *Root…*, *Revoke* and
+keys from the *Static repository* tab (dialogs *Create a repository…*, *Root…*, *Revoke* and
 *Publish…*), adds a package, revokes and withdraws the revocation of a version, publishes and
 checks that the page is drawn. It also goes through each page with the keyboard only (Tab, Enter,
 space and Escape) and fails if a control cannot be reached with Tab, if the library items cannot
