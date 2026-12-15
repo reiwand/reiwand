@@ -167,11 +167,16 @@ fn every_feature_has_a_translated_explanation() {
 #[test]
 fn combo_choices_show_the_keyboard_highlight_and_draw_labels_as_plain_text() {
     for (name, text) in qml_files().into_iter().filter(|(_, text)| text.contains("ComboBox")) {
-        let delegates = text.matches("delegate: QQC2.ItemDelegate").count();
+        let delegates = text.matches("delegate: QQC2.ItemDelegate").count()
+            + text.matches("delegate: ComboChoice").count();
         assert_eq!(text.matches(".highlightedIndex === index").count(), delegates, "{name}");
         let drawn =
             text.matches("contentItem: QQC2.Label").count() + text.matches("contentItem: RowLayout").count();
         assert!(text.matches("textFormat: Text.PlainText").count() >= drawn, "{name}");
         assert_eq!(text.matches("Kirigami.Theme.highlightedTextColor").count(), drawn, "{name}");
     }
+    let shared = qml_files().into_iter().find(|(name, _)| name == "ComboChoice.qml").map(|(_, text)| text);
+    let shared = shared.expect("ComboChoice.qml");
+    assert!(shared.contains("textFormat: Text.PlainText") && shared.contains("contentItem: RowLayout"));
+    assert!(shared.contains("choice.highlighted ? Kirigami.Theme.highlightedTextColor"));
 }
