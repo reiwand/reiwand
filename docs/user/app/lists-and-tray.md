@@ -30,7 +30,8 @@ changes are its own: weights 3 and 1 give three of every four changes to the fir
 with no wallpapers says "This list is empty", with "Add wallpapers…" as its main button and "Add a
 source"; "What it shows" appears once it has wallpapers or another source. A source with
 nothing to show says so and gives its turns to the others until it has wallpapers. "New list…"
-asks only for the name; the sources are chosen on the list's page. The same is done from the
+makes the list at once with a free name ("New list", "New list 2"…) and opens its page with the
+name ready to write over; the sources are chosen there. The same is done from the
 terminal with `reiwand-ctl playlist source`.
 
 The first row is always there: "Rotating" says when it changes next and offers "Stop the list" (its

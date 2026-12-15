@@ -12,7 +12,11 @@ The line at the bottom right shows only the keys that work where you are.
 | **← → ↑ ↓** | "Move around" | Moves inside a block (the menu, a row, a list). |
 | **Tab** | "Next part" | Moves to the next block (menu, "now", actions, page). |
 | **Enter** | "Open" | Does the main thing of the block. In the menu, it opens the chosen word. |
-| **Esc** | "Back" or "Menu" | Goes up one level. If there is no level to go up, it moves focus to the menu. |
+| **Esc** | "Back" or "Go to the menu" | Goes up one level. If there is no level to go up, it moves focus to the menu. |
+
+From a cover in the library,
+Tab goes through its buttons and then to the controls of "now". With a panel or a question open,
+the line shows the keys of the panel, and Enter presses the button that has the focus.
 
 > **Note:** In the editors, Esc does not leave: the back word at the top does.
 
@@ -145,7 +149,7 @@ end of the grid, goes back.
 | Choose all | Ctrl+A |
 | Leave | "Stop choosing" or Esc |
 
-The selection line offers "Rotate these every…", "List", "Tags" and "More" (favorite, rating,
+The selection line offers "Rotate the chosen…", "List", "Tags" and "More" (favorite, rating,
 flashes, remove).
 
 ### Keys in the library

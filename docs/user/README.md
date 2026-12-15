@@ -35,7 +35,7 @@ wallpaper goes on each screen and puts them back when you connect or remove one.
 
 A list is a group of wallpapers that take turns. In Lists, "New list…" creates one and in
 "Changes every" you choose how often it changes. To build one in one go, choose several wallpapers
-in the Library and use "Rotate these every…". "Start" turns it on.
+in the Library and use "Rotate the chosen…". "Start" turns it on.
 
 A list can also mix up to 8 sources, each with its share of the turns: the photos of a provider, a
 search of your library, a folder and wallpapers chosen by hand. Choose them in "What it shows" on the

@@ -18,7 +18,7 @@ Ctrl+click, the circle that appears when passing over a cover or Space choose wa
 wallpapers in the library" (in "Lists") opens "See all" already choosing, with a circle on each
 cover; from "Wallpapers" of a list, "Add wallpapers…" does the same and adds the button "Add to
 "list"", which goes back to the list with the chosen ones added. In place of the card appears the
-selection line: "N chosen" ("1 chosen" with one), "Rotate these every…", "List", "Tags", "More"
+selection line: "N chosen" ("1 chosen" with one), "Rotate the chosen…", "List", "Tags", "More"
 (favorite, rating, allow flashes, send the files to the other computers, remove) and "Stop
 choosing" (Esc). Each action opens a small panel next to its button: "Rotate N wallpapers" with 10
 min, 30 min, 1 h, Every day, "Other…" (seconds, minutes or hours) and "Use a folder instead…";
