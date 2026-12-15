@@ -118,7 +118,7 @@ ColumnLayout {
     QQC2.Label {
         Layout.fillWidth: true
         visible: preview.page.regionPreview
-        text: App.tr("Move the dot to play the pointer, or let it orbit. Over the picture, the pointer moves it too.")
+        text: App.tr("Over the picture, the pointer moves it too.")
         wrapMode: Text.Wrap
         font: Kirigami.Theme.smallFont
     }

@@ -156,12 +156,6 @@ ColumnLayout {
         last: tool.page.regionLast
     }
 
-    EditRegionPreview {
-        Layout.fillWidth: true
-        page: tool.page
-        ready: tool.survey.built ?? false
-    }
-
     QQC2.Label {
         Layout.fillWidth: true
         text: App.tr("Each region moves as one piece.")

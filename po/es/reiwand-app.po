@@ -2354,15 +2354,6 @@ msgstr "Suavizado (ms)"
 msgid "Zoom to hide the edges"
 msgstr "Ampliación para ocultar los bordes"
 
-#: apps/reiwand-app/qml/EditParallax.qml
-msgid ""
-"Turn on Show on the desktop to try it. The parallax needs a depth map, "
-"pauses like videos and stays still when the system asks for reduced motion."
-msgstr ""
-"Activa «Ver en el escritorio» para probarlo. El paralaje necesita un mapa de "
-"profundidad, se pausa como los vídeos y se queda quieto cuando el sistema "
-"pide reducir el movimiento."
-
 #: apps/reiwand-app/qml/EditRegionMoves.qml
 msgid "Join"
 msgstr "Unir"
@@ -2456,14 +2447,6 @@ msgstr ""
 #: apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "Orbit"
 msgstr "Órbita"
-
-#: apps/reiwand-app/qml/EditRegionPreview.qml
-msgid ""
-"Move the dot to play the pointer, or let it orbit. Over the picture, the "
-"pointer moves it too."
-msgstr ""
-"Mueve el punto para simular el puntero, o deja que gire. Sobre la imagen, tu "
-"puntero también la mueve."
 
 #: apps/reiwand-app/qml/EditRegionRows.qml
 msgid "Region %1: depth %2, %3 % of the picture"
@@ -23761,3 +23744,7 @@ msgstr "escalar"
 #: apps/reiwand-app/qml/SceneStatus.qml
 msgid "remove points"
 msgstr "quitar puntos"
+
+#: apps/reiwand-app/qml/EditRegionPreview.qml
+msgid "Over the picture, the pointer moves it too."
+msgstr "Sobre la imagen, el puntero también la mueve."

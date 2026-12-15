@@ -54,6 +54,13 @@ ColumnLayout {
         ]
     }
 
+    EditRegionPreview {
+        Layout.fillWidth: true
+        visible: tool.moving && maps.map !== ""
+        page: tool.page
+        ready: JSON.parse(tool.page.relief.survey || "{}").built ?? false
+    }
+
     RowLayout {
         visible: maps.busy
 
@@ -162,13 +169,6 @@ ColumnLayout {
         visible: maps.map !== ""
         page: tool.page
         map: maps.map
-    }
-
-    QQC2.Label {
-        Layout.fillWidth: true
-        text: App.tr("Turn on Show on the desktop to try it. The parallax needs a depth map, pauses like videos and stays still when the system asks for reduced motion.")
-        wrapMode: Text.Wrap
-        font: Kirigami.Theme.smallFont
     }
 
     DepthDialog {

@@ -88,7 +88,7 @@ as the *Depth* tool does and adds the *Regions* group, the author tools for the 
   fails the build; the tool lists them by number and `edit depth regions` prints them on the standard
   error, so they can be cleared or redone.
 - *Undo* and *Redo* are the undo and redo of the picture, so each join, split and move is one step.
-- *Preview the movement while you edit*: once the layers of the current edit are built, a CPU
+- *Preview the movement while you edit* (in the Parallax panel, right under *Move the picture in depth*, while it is on and the picture has a depth map): once the layers of the current edit are built, a CPU
   rendering of the layers at 480 pixels (`reiwand_depth::Preview`, the same travel limit, field lookups and
   zoom as the desktop, `Relief.peek`) replaces the painted regions on the canvas. The pointer is the
   mouse over the picture, the dot of a pad (arrow keys move it when it has focus) or an orbit; each new

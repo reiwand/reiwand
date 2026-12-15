@@ -16,7 +16,7 @@ A region is a part of the image between depth jumps; it moves as one piece and g
 4. To cut a region in two, turn on **Split along a stroke** and draw across it; when you release, it is cut. Each part can go to a different layer.
    Without a mouse: choose a region, turn on **Straight split of the picked region** and move **Where to cut** with the arrows; the dashed line follows the longer side of the region. **Cut along the line** cuts it.
 5. **Undo** and **Redo** work for each join, cut and move. **Put the regions back** removes them all.
-6. **Preview the movement while you edit** (when the layers are built) shows the image moving: the pointer over the image, the box's point or the **Orbit** act as the pointer. The arrows move the point when the box has focus.
+6. **Preview the movement while you edit**, at the top of the Parallax panel (when the layers are built), shows the image moving: the pointer over the image, the box's point or the **Orbit** act as the pointer. The arrows move the point when the box has focus.
 
 A join, split or move that no longer applies (because the image, the map or another mark changed: its two points fall in one region, the stroke crosses none or the region has already been moved or joined) is not applied and does not break the layers; the tool and `reiwand-ctl edit depth regions` report it with the mark's number.
 
