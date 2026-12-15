@@ -2,6 +2,7 @@ use crate::daemon::Daemon;
 use crate::error::{Result, invalid};
 use crate::items::limited;
 use reiwand_core::Fit;
+use reiwand_format::Display;
 use std::path::Path;
 
 impl Daemon {
@@ -15,6 +16,11 @@ impl Daemon {
             None => st.fits.remove(output),
         };
         fit
+    }
+
+    pub(crate) fn scene_fit(&self, output: &str, chosen: Option<Fit>, display: &Display, canvas: Fit) -> Fit {
+        let own = self.state().fits.get(output).copied();
+        own.or(chosen).or(crate::look::author(display).0).unwrap_or(canvas)
     }
 
     pub(crate) fn shown_look(

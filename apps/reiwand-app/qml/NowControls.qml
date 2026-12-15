@@ -12,6 +12,7 @@ ControlButtons {
     property bool favorite: false
     readonly property var fits: App.schema.fits ?? []
     readonly property alias options: options
+    readonly property alias fitMenu: fitMenu
 
     label: App.tr("The wallpaper")
     objectName: "nowControls"
@@ -76,10 +77,12 @@ ControlButtons {
         title: App.tr("How it fits")
         readonly property bool owned: bar.item !== ""
         readonly property var first: owned ? [App.tr("As the screen: %1", App.value(bar.info.fit))] : []
-        options: first.concat(bar.fits.map(name => App.value(name))).map(text => ({
-                    "text": text
+        readonly property int applied: owned ? (bar.info.own_fit ? bar.fits.indexOf(bar.info.own_fit) + 1 : 0) : Math.max(0, bar.fits.indexOf(bar.info.fit))
+        options: first.concat(bar.fits.map(name => App.value(name))).map((text, index) => ({
+                    "text": text,
+                    "current": index === applied
                 }))
-        current: owned ? (bar.info.own_fit ? bar.fits.indexOf(bar.info.own_fit) + 1 : 0) : Math.max(0, bar.fits.indexOf(bar.info.fit))
+        current: applied
         onChosen: index => {
             close();
             if (owned)

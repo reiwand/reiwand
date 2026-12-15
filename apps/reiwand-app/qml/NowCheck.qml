@@ -65,10 +65,11 @@ Timer {
         must(button.visible === (block.item !== ""), "the wallpaper on the desktop has no Options in the library");
         const loose = Qt.createComponent("NowControls.qml").createObject(frame, {
             "screen": block.screen,
-            "info": block.info,
+            "info": Object.assign({}, block.info, {"own_fit": "tile"}),
             "item": "probe"
         });
         must(loose.options.visible, "Options of the wallpaper on the desktop is missing outside the library");
+        must(loose.fitMenu.options.filter(o => o.current).map(o => o.text).join() === App.value("tile"), "the fit menu does not mark the fit in use");
         loose.destroy();
         if (block.item === "")
             return;

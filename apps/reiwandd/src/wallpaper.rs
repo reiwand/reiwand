@@ -70,7 +70,7 @@ impl Daemon {
                 shown_scene = Some(pack.clone());
                 let moving = self.store.read(|lib| lib.moves(&pack.props.id)).unwrap_or(false);
                 let quality = crate::drafts::scene_quality(&self.state().config, output);
-                fit = chosen.0.or(crate::look::author(&display).0).unwrap_or(pack.scene.canvas.fit);
+                fit = self.scene_fit(output, chosen.0, &display, pack.scene.canvas.fit);
                 (
                     Content::Scene(SceneSpec {
                         span: self.scene_span(output, fit, pack.scene.canvas.size),
