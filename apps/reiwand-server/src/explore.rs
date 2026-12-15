@@ -60,9 +60,9 @@ fn card(e: &Entry) -> Markup {
                 @if let Some(at) = e.updated { (tf("Last update {}", &[&date(at)])) } @else { (t("No updates yet")) }
             }
             (copyable_with(&e.address, t("Copy the address"), t("Address copied"), Kind::Plain))
-            p {
+            div.actions.pair {
                 (link_button(Kind::Primary, &open_link(&e.address), t("Open in Reiwand")))
-                " " (link_button(Kind::Plain, &format!("/r/{}/", e.name), t("Browse the catalog")))
+                (link_button(Kind::Plain, &format!("/r/{}/", e.name), t("Browse the catalog")))
             }
         }
     }

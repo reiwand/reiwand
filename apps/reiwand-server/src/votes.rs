@@ -120,11 +120,11 @@ pub fn ballot(base: &str, id: &str, latest: &Value, signed: bool) -> maud::Marku
             @if latest["featured"] == true { strong { (t("Featured by this server.")) " " } }
             "▲ " (up) " · ▼ " (down) " " (t("votes, counted without any list of who voted."))
         }
-        @if signed { @for (vote, label) in [("up", t("Vote up")), ("down", t("Vote down")), ("none", t("Withdraw my vote"))] {
+        @if signed { div.actions.ballot { @for (vote, label) in [("up", t("Vote up")), ("down", t("Vote down")), ("none", t("Withdraw my vote"))] {
             form.inline method="post" action={ "/api/v1" (base) "/packages/" (id) "/vote?back=" (base) "/packages/" (id) } {
                 input type="hidden" name="vote" value=(vote);
                 (crate::ui::button(crate::ui::Kind::Plain, label))
             }
-        } }
+        } } }
     }
 }
