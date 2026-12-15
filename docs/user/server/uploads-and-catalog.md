@@ -21,8 +21,9 @@ When uploading a package you choose whether it is public or hidden: in the uploa
 
 The *Account* page of the web lets you:
 
-- list your uploads and change the visibility of each version (*Hide from the catalog*, *Show in
-  the catalog*),
+- list your uploads, each title leading to its page, and change the visibility of each version
+  (*Hide from the catalog*, *Show in the catalog*),
+- upload a new version of one the moderators refused (*Upload a new version* on its row),
 - see and cancel the upload sessions left half done,
 - register, change (with the signature of `pack rotate-key`) and remove online author keys.
 
@@ -51,6 +52,15 @@ The server accepts mature packages that declare so in their manifest.
 | Order | Newest, title or most votes |
 | Pages | Pages of 24 with *Previous* and *Next* |
 | Warnings | Warns on the page of a photosensitive package |
+| Words | Titles and descriptions in the reader's language when the package has them; tags and facets as words |
+
+Each card shows the title, its author on a line of its own, then the type and license; the votes
+show only once there are some.
+
+The page of a wallpaper offers *Open in Reiwand*, which adds its repository to the app, where the
+wallpaper is there to install. The package id, the SHA-256 of the file, the download of each
+version and the list of versions are behind *Details*. A wallpaper that was taken away says so
+and on which day, instead of answering as an unknown address.
 
 The search, the filters, the order and the page are all in the address
 (`/r/main/?q=sky&sort=title&page=2`), so any page can be bookmarked or shared.

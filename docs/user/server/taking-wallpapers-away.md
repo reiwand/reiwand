@@ -37,7 +37,8 @@ The same is available in two other places:
 
 *Withdraw from the repository* comes with a statement the author sees in *Account*. Every
 published version is revoked and its files are kept for a counter-notice, as with the same
-decision on a case in *Moderation*.
+decision on a case in *Moderation*. Its page on the web then says *This wallpaper was taken out
+of the catalog* with the day, instead of the page of an unknown address.
 
 *Withdrawn* in *Review* lists every withdrawn wallpaper: the hidden ones and the ones withdrawn
 from a case, newest first, each with who uploaded it, when and the reason. *Return to the

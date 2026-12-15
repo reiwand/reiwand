@@ -35,6 +35,10 @@ One person can have several.
 If you add a repository of a server where you already have an account, the app asks whether you
 use that account or another. In the terminal, use `account use` or `account sign-in`.
 
+An invitation link that was used up, expired or mistyped says so as soon as it opens, before the
+form. An account that opens a page its role does not reach, such as *Administration*, is told
+so and stays signed in.
+
 When publishing, the target repository is chosen. If there is no account linked to it, it is
 asked for there, whether it is public or private.
 
