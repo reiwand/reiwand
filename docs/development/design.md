@@ -229,6 +229,10 @@ leading icon sits from the left (`Look.searchSide`), and its background never to
 them and keeps the text clear of them; the check `library.search` fails when one touches the edge.
 On the server the same holds for anything drawn inside a field.
 
+**The One-Window Rule.** One click opens one window. A button that needs a file opens the file
+picker alone; what follows (a form, a check of the file) appears after the file is chosen, never at
+the same time.
+
 **The Size-From-Tokens Rule.** Use the tokens for tone, size and space: `Look`, `Measure` and
 `Type`, or the `--` variables. A loose hex or pixel value in a page is a bug. If a value has no
 token and will be used twice, add the token. The only singletons beside `Look` are `PreviewLook`

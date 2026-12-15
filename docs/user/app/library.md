@@ -126,13 +126,13 @@ same filters work from the terminal with `reiwand-ctl lib search`, for example
 
 ### Adding wallpapers
 
-**Add wallpapers…** is the one add button in the header. It opens the desktop file picker, takes one
-or many files, and asks whether to copy pictures and videos to the library or leave them where they
-are, with the choice of the last time already marked; Enter adds them. `.wpak` packages are
-imported without asking.
+**Add wallpapers…** is the one add button in the header. It opens the desktop file picker and
+nothing else; the files you choose there are added at once. Pictures and videos are always copied
+into the library, so moving or deleting the originals changes nothing; a symbolic link brings a
+copy of the file it points to. `.wpak` packages are imported as they are.
 
-- "Write the paths…" lets you paste one path per line.
-- Dropping files on the window adds them without copying them.
+- Dropping files on the window, or opening them with Reiwand, adds them the same way.
+- In the terminal, `reiwand-ctl lib import` leaves files where they are unless you pass `--copy`.
 
 ### See all
 
