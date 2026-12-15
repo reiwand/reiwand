@@ -1,10 +1,10 @@
-use crate::account::{Register, authenticate, create_user};
+use crate::account::authenticate;
 use crate::approval::{pending_device, user_code};
 use crate::auth::Auth;
 use crate::db::now;
 use crate::error::Res;
 use crate::frame::Frame;
-use crate::lang::{Lang, current, since, t, tf, tm, word};
+use crate::lang::{Lang, current, since, t, tf, word};
 use crate::net::Client;
 use crate::pages::{Next, local, start_session};
 use crate::ui::{Kind, Row, Tone, button, button_named, field, fold, form_actions, notice, quiet_line, rows};
@@ -37,7 +37,7 @@ fn sign_in_form(app: &App, next: &str, handle: &str, wrong: Option<&str>) -> Mar
     page_in_entry(app, "/login", t("Sign in"), body)
 }
 
-fn page_in_entry(app: &App, current: &str, title: &str, body: Markup) -> Markup {
+pub(crate) fn page_in_entry(app: &App, current: &str, title: &str, body: Markup) -> Markup {
     let frame = Frame::new(title).line(quiet_line(&app.cfg.name));
     crate::layout::page_in(app, None, frame, current, body)
 }
@@ -105,43 +105,6 @@ pub async fn login(State(app): St, client: Client, Form(f): Form<Credentials>) -
         }
         Err(problem) => Err(problem),
     }
-}
-
-pub async fn register_page(State(app): St, Query(n): Query<Next>) -> Res<Markup> {
-    let wrong = crate::invitation::wrong(&app, &n.invite).await?;
-    let closed = app.settings().registration != crate::config::Registration::Open;
-    if let (Some(why), true) = (&wrong, closed) {
-        let body = html! {
-            (notice(Tone::Warn, t("This invitation no longer works"), html! { p { (why) } }, None))
-            p.text { (t("Already have an account?")) " " a href="/login" { (t("Sign in")) } }
-        };
-        return Ok(page_in_entry(&app, "", t("Create an account"), body));
-    }
-    let code = if wrong.is_some() { "" } else { n.invite.as_str() };
-    let body = html! {
-        @if let Some(why) = &wrong { (notice(Tone::Warn, t("This invitation no longer works"), html! { p { (why) } }, None)) }
-        form.form method="post" action="/register" {
-            (field(t("Handle"), html! {
-                input name="handle" autocomplete="username" required minlength="3" maxlength="32"; },
-                Some(t("3 to 32 characters.")), None))
-            (field(t("Password"), html! {
-                input type="password" name="password" autocomplete="new-password" required minlength="10"; },
-                Some(t("10 characters or more.")), None))
-            (field(t("Invitation code"), html! { input name="invite" value=(code) autocomplete="off"; },
-                Some(t("It comes filled in if you opened the invitation link.")), None))
-            p.text { (tm("By creating the account you accept the {}. Read the {} too.", &[
-                html! { a href="/legal/terms" { (t("terms")) } },
-                html! { a href="/legal/privacy" { (t("privacy notice")) } },
-            ])) }
-            (form_actions(button(Kind::Primary, t("Create account"))))
-        }
-    };
-    Ok(page_in_entry(&app, "", t("Create an account"), body))
-}
-
-pub async fn register(State(app): St, client: Client, Form(r): Form<Register>) -> Res<Response> {
-    let user = create_user(&app, &client, r).await?;
-    start_session(&app, user, "/account").await
 }
 
 pub async fn link(State(app): St, auth: Option<Auth>, Query(n): Query<Next>) -> Response {

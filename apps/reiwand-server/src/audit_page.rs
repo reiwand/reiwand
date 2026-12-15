@@ -104,7 +104,7 @@ async fn screen(State(app): St, auth: Option<Auth>) -> Res<Response> {
     let Some(auth) = auth.filter(|a| a.role >= Role::Admin) else {
         return Ok(Redirect::to("/login?next=/admin/audit").into_response());
     };
-    let titles = "SELECT package_id AS id, title FROM versions WHERE title IS NOT NULL ORDER BY id";
+    let titles = "SELECT package_id AS id, title, repo, version, sha256 FROM versions WHERE title IS NOT NULL ORDER BY id";
     let (log, users, titles) = app
         .db
         .run(move |c| {
@@ -112,6 +112,8 @@ async fn screen(State(app): St, auth: Option<Auth>) -> Res<Response> {
         })
         .await?;
     let people = users.iter().map(|u| (u["id"].to_string(), text(u, "handle").to_string())).collect();
+    let mut titles = titles;
+    titles.iter_mut().for_each(|v| crate::naming::localize(&app, v));
     let titles = titles.iter().map(|v| (text(v, "id").to_string(), text(v, "title").to_string())).collect();
     let names = Names { people, titles };
     let body = html! {

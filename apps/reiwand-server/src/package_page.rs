@@ -77,7 +77,7 @@ pub async fn package(
         div.actions {
             (link_button(Kind::Primary, &crate::explore::open_link(&address), t("Open in Reiwand")))
         }
-        p.text { (tf("Adds «{}» to Reiwand; this wallpaper is there to install.", &[&repo])) }
+        p.text { (tf("Adds «{}» to Reiwand; this wallpaper is there to install.", &[&app.repos.shown(&repo)])) }
         (crate::votes::ballot(&base, &id, &latest, auth.is_some()))
         dl {
             dt { (t("Type")) } dd { (word(text(&latest, "kind"))) }

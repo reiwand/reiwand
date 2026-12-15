@@ -67,7 +67,8 @@ fn reported(case: &Value) -> Markup {
 
 async fn card(app: &App, auth: &Auth, id: i64, draft: Draft) -> Res<Option<Markup>> {
     let (found, list) = app.db.run(move |c| Ok((case(c, id)?, open_cases(c)?))).await?;
-    let Some(found) = found.filter(|c| c["state"] == "open") else { return Ok(None) };
+    let Some(mut found) = found.filter(|c| c["state"] == "open") else { return Ok(None) };
+    crate::naming::localize(app, &mut found);
     let past = found.clone();
     let history = app.db.run(move |c| history(c, &past)).await?;
     let position = list.iter().position(|c| c["id"] == found["id"]).map_or(1, |p| p + 1);

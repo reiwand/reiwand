@@ -128,8 +128,9 @@ pub enum Lead {
     Decided(Markup),
 }
 
-pub async fn screen(app: &App, auth: &Auth, lead: Lead, cases: Vec<Value>, seen: &Seen) -> Res<Markup> {
-    let (items, blocked) = app.db.run(|c| Ok((hidden(c)?, crate::mod_tools::blocked(c)?))).await?;
+pub async fn screen(app: &App, auth: &Auth, lead: Lead, mut cases: Vec<Value>, seen: &Seen) -> Res<Markup> {
+    let (mut items, blocked) = app.db.run(|c| Ok((hidden(c)?, crate::mod_tools::blocked(c)?))).await?;
+    cases.iter_mut().chain(items.iter_mut()).for_each(|item| crate::naming::localize(app, item));
     let allowed = &app.cfg.licenses;
     let line = frame_line(&cases, matches!(lead, Lead::Failed(_)));
     let body = match lead {

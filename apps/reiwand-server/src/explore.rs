@@ -20,6 +20,7 @@ const STATS: &str = "SELECT v.repo AS repo, COUNT(DISTINCT v.package_id) AS wall
 
 struct Entry {
     name: String,
+    title: String,
     address: String,
     private: bool,
     wallpapers: i64,
@@ -42,6 +43,7 @@ async fn entries(app: &App, auth: Option<&Auth>) -> Res<Vec<Entry>> {
             let found = stat(&name);
             Entry {
                 address: app.cfg.url(&format!("/r/{name}")),
+                title: app.repos.shown(&name),
                 private: rights.private,
                 wallpapers: found.and_then(|s| s["wallpapers"].as_i64()).unwrap_or(0),
                 updated: found.and_then(|s| s["updated"].as_i64()),
@@ -54,7 +56,7 @@ async fn entries(app: &App, auth: Option<&Auth>) -> Res<Vec<Entry>> {
 fn card(e: &Entry) -> Markup {
     html! {
         section.section {
-            h2 { code { (e.name) } @if e.private { " " small { (t("Private")) } } }
+            h2 { (e.title) @if e.private { " " small { (t("Private")) } } }
             p.text {
                 @if e.wallpapers == 1 { (t("1 wallpaper")) } @else { (tf("{} wallpapers", &[&e.wallpapers])) } " · "
                 @if let Some(at) = e.updated { (tf("Last update {}", &[&date(at)])) } @else { (t("No updates yet")) }

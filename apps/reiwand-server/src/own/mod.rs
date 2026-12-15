@@ -31,8 +31,9 @@ pub async fn account(State(app): St, auth: Option<Auth>, Query(ask): Query<Ask>)
         Ok((profile(c, user)?, lists.into_iter().collect::<Res<Vec<_>>>()?))
     });
     let (me, lists) = data.await?;
-    let [versions, uploads, devices, tokens, keys] =
+    let [mut versions, uploads, devices, tokens, keys] =
         <[Vec<Value>; 5]>::try_from(lists).map_err(|_| Problem::internal("account lists"))?;
+    versions.iter_mut().for_each(|v| crate::naming::localize(&app, v));
     let fresh = versions.is_empty() && uploads.is_empty() && devices.is_empty();
     let asking = !ask.remove.is_empty() && devices.iter().any(|d| d["id"].as_str() == Some(&ask.remove));
     let (used, quota) =
@@ -43,11 +44,11 @@ pub async fn account(State(app): St, auth: Option<Auth>, Query(ask): Query<Ask>)
         Some(&tf("You use {} of {} for wallpapers", &[&size(used), &size(quota)])),
     );
     let names = app.repos.ready().iter().map(|r| r.name.clone()).collect();
-    let targets: Vec<String> = crate::access::visible(&app, Some(&auth), names)
+    let targets: Vec<(String, String)> = crate::access::visible(&app, Some(&auth), names)
         .await
         .into_iter()
         .filter(|(_, rights)| rights.may_publish)
-        .map(|(name, _)| name)
+        .map(|(name, _)| (name.clone(), app.repos.shown(&name)))
         .collect();
     let body = html! {
         @if fresh {

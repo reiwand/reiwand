@@ -135,10 +135,16 @@ async fn change(
     let Some(auth) = admin(auth) else { return Ok(login()) };
     let quota_mib = match c.quota_gb.as_deref().filter(|q| !q.trim().is_empty()) {
         None => None,
-        Some(q) => Some(
-            crate::units::parse_gigabytes(q)
-                .ok_or_else(|| Problem::bad("quota_gb: a number of GB, 0 or more"))?,
-        ),
+        Some(q) => match crate::units::parse_gigabytes(q) {
+            Some(mib) => Some(mib),
+            None => {
+                let mut people = load(&app, &auth, None, Draft::default(), None).await?;
+                let why = "quota_gb: a number of GB, 0 or more";
+                people.space =
+                    Some((id, q.to_string(), crate::result::in_words(why, StatusCode::UNPROCESSABLE_ENTITY)));
+                return draw(&app, &auth, StatusCode::UNPROCESSABLE_ENTITY, people).await;
+            }
+        },
     };
     change_user(&app, &auth, id, Edit { role: c.role, status: c.status, quota_mib }).await?;
     Ok(Redirect::to("/admin/people#accounts").into_response())

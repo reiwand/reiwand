@@ -27,10 +27,13 @@ impl<'a> Frame<'a> {
     }
 }
 
-fn credit(shown: &Shown) -> String {
+fn credit(app: &App, shown: &Shown) -> String {
+    let at =
+        crate::naming::Found { sha: &shown.sha, repo: &shown.repo, id: &shown.id, version: &shown.version };
+    let title = crate::naming::said(app, &at).map_or_else(|| shown.title.clone(), |(title, _)| title);
     match &shown.by {
-        Some(by) => tf("Cover: “{}” by {}, the latest published", &[&shown.title, by]),
-        None => tf("Cover: “{}”, the latest published", &[&shown.title]),
+        Some(by) => tf("Cover: “{}” by {}, the latest published", &[&title, by]),
+        None => tf("Cover: “{}”, the latest published", &[&title]),
     }
 }
 
@@ -62,7 +65,7 @@ pub fn render(app: &App, nav: Markup, sub: Option<Markup>, frame: Frame, body: M
                         div.head {
                             h1 { (frame.title) }
                             @if let Some(line) = &frame.line { (line) }
-                            @if let (Some(s), true) = (&shown, frame.credited) { p.cover-by { (credit(s)) } }
+                            @if let (Some(s), true) = (&shown, frame.credited) { p.cover-by { (credit(app, s)) } }
                         }
                     }
                     main.column #content { (crate::said::shown()) (body) }

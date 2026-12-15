@@ -18,4 +18,6 @@ pub const TEXTS: super::Texts = &[
     ("Package id", "Identificador del fondo"),
     ("Note", "Nota"),
     ("Feature", "Destacar"),
+    ("Nothing featured here yet.", "Todavía no hay nada destacado aquí."),
+    ("No note", "Sin nota"),
 ];

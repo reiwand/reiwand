@@ -55,6 +55,8 @@ pub struct People {
     pub now: i64,
     pub repos: Vec<super::rights::Repository>,
     pub grants: Vec<super::rights::Grant>,
+    /// A space the server refused: the account, what was typed and why.
+    pub space: Option<(i64, String, String)>,
 }
 
 pub fn capital(text: &str) -> String {
@@ -132,9 +134,13 @@ fn account_rows(p: &People) -> Markup {
         } else {
             html! { (rest) }
         };
+        let refused = p.space.as_ref().filter(|(id, ..)| *id == a.id);
+        let typed = refused.map_or_else(|| gigabytes(a.quota), |(_, typed, _)| typed.clone());
         let space = html! {
-            div.field { label for={ "q" (a.id) } { (if me { t("Space for wallpapers, in GB") } else { t("Space, in GB") }) }
-                input id={ "q" (a.id) } name="quota_gb" type="number" min="0" step="0.5" value=(gigabytes(a.quota)); }
+            div.field.bad[refused.is_some()] { label for={ "q" (a.id) } { (if me { t("Space for wallpapers, in GB") } else { t("Space, in GB") }) }
+                input id={ "q" (a.id) } name="quota_gb" type="number" min="0" step="0.5" value=(typed)
+                    aria-invalid=[refused.map(|_| "true")];
+                @if let Some((_, _, why)) = refused { span.field-error { (why) } } }
         };
         let who = html! {
             @if !me {
@@ -149,7 +155,11 @@ fn account_rows(p: &People) -> Markup {
             }
         };
         let label = if me { t("Change your space") } else { t("Change") };
-        Row::new(name).value(value).more(fold(label, form, false))
+        let more = match refused {
+            Some(_) => html! { details.more open { summary { (label) } div.more-body { (form) } } },
+            None => fold(label, form, false),
+        };
+        Row::new(name).value(value).more(more)
     });
     rows(items.collect(), false)
 }

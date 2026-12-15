@@ -71,6 +71,7 @@ mod serving;
 mod session_copy;
 pub mod settings;
 mod setup;
+mod signup;
 #[cfg(test)]
 mod tests;
 mod ui;

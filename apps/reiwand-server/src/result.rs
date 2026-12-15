@@ -99,6 +99,11 @@ fn split(detail: &str) -> (&str, &str) {
     }
 }
 
+/// A refusal of the server said in the reader's words, for a form that shows it under its field.
+pub fn in_words(detail: &str, status: StatusCode) -> String {
+    refused(&serde_json::json!({ "detail": detail }), status).text
+}
+
 fn refused(value: &Value, status: StatusCode) -> Said {
     let raw = shown(&value["detail"]);
     let (field, rest) = split(&raw);

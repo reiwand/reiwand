@@ -61,7 +61,7 @@ fn upload_row(u: &Value) -> Row {
     Row::new(html! { (name) }).value(value)
 }
 
-pub fn upload_form(targets: &[String], lit: bool) -> Markup {
+pub fn upload_form(targets: &[(String, String)], lit: bool) -> Markup {
     html! {
         form.form id="upload" method="post" action="/upload?back=/account" enctype="multipart/form-data" {
             (subheading(t("Upload a wallpaper")))
@@ -69,7 +69,7 @@ pub fn upload_form(targets: &[String], lit: bool) -> Markup {
                 div.field {
                     label for="repository" { (t("Repository")) }
                     select #repository name="repo" {
-                        @for name in targets { option value=(name) { (name) } }
+                        @for (name, shown) in targets { option value=(name) { (shown) } }
                     }
                 }
                 div.field {
@@ -93,7 +93,7 @@ pub fn upload_form(targets: &[String], lit: bool) -> Markup {
     }
 }
 
-pub fn works(versions: &[Value], uploads: &[Value], targets: &[String], lit: bool) -> Markup {
+pub fn works(versions: &[Value], uploads: &[Value], targets: &[(String, String)], lit: bool) -> Markup {
     let items: Vec<Row> = versions.iter().map(version_row).chain(uploads.iter().map(upload_row)).collect();
     html! {
         section.section aria-labelledby="wallpapers" {

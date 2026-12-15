@@ -28,7 +28,9 @@ const CASE: &str = concat!(
 const HIDDEN: &str = "SELECT p.repo, p.id, p.hidden AS reason, p.hidden_at, u.handle AS owner, \
     (SELECT v.title FROM versions v WHERE v.repo = p.repo AND v.package_id = p.id ORDER BY v.created_at DESC LIMIT 1) AS title, \
     (SELECT v.sha256 FROM versions v WHERE v.repo = p.repo AND v.package_id = p.id AND v.state = 'published' \
-     ORDER BY v.created_at DESC LIMIT 1) AS sha256 \
+     ORDER BY v.created_at DESC LIMIT 1) AS sha256, \
+    (SELECT v.version FROM versions v WHERE v.repo = p.repo AND v.package_id = p.id AND v.state = 'published' \
+     ORDER BY v.created_at DESC LIMIT 1) AS version \
     FROM packages p LEFT JOIN users u ON u.id = p.owner_id WHERE p.hidden IS NOT NULL ORDER BY p.hidden_at DESC";
 
 pub fn case(c: &Connection, id: i64) -> Res<Option<Value>> {
@@ -36,7 +38,7 @@ pub fn case(c: &Connection, id: i64) -> Res<Option<Value>> {
 }
 
 const REMOVED: &str = "SELECT v.repo, v.package_id AS id, c.statement AS reason, c.decided_at AS hidden_at, \
-    u.handle AS owner, v.title, c.id AS \"case\" FROM versions v \
+    u.handle AS owner, v.title, v.version, v.sha256, c.id AS \"case\" FROM versions v \
     JOIN cases c ON c.id = (SELECT MAX(c2.id) FROM cases c2 WHERE c2.version_id = v.id) \
     LEFT JOIN users u ON u.id = v.uploaded_by WHERE v.state = 'removed' AND c.decision = 'remove'";
 

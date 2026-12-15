@@ -17,33 +17,55 @@ fn seen() -> &'static Seen {
     SEEN.get_or_init(Mutex::default)
 }
 
-fn read(app: &App, item: &Value, lang: &str) -> Option<Said> {
-    let (repo, id, version) = (item["repo"].as_str()?, item["id"].as_str()?, item["version"].as_str()?);
-    let dir = crate::scope::resolve(app, repo).ok()?.dir.clone();
-    let path = dir.join("packages").join(id).join(format!("{version}.wpak"));
-    let package = reiwand_format::open(&path, &Limits::default()).ok()?;
-    let m = package.manifest;
-    let wanted = [lang.to_owned()];
-    Some((m.title_in(&wanted), m.pick(&m.description, &wanted)))
+/// Where a package file is: published in its repository, held for review, or just uploaded.
+pub struct Found<'a> {
+    pub sha: &'a str,
+    pub repo: &'a str,
+    pub id: &'a str,
+    pub version: &'a str,
 }
 
-pub fn localize(app: &App, item: &mut Value) {
-    let Some(sha) = item["sha256"].as_str().map(str::to_owned) else { return };
+fn read(app: &App, at: &Found, lang: &str) -> Option<Said> {
+    let published = crate::scope::resolve(app, at.repo)
+        .ok()
+        .map(|r| r.dir.join("packages").join(at.id).join(format!("{}.wpak", at.version)));
+    let kept = ["held", "blobs"].map(|place| app.cfg.data.join(place).join(format!("{}.wpak", at.sha)));
+    let path = published.into_iter().chain(kept).find(|p| p.is_file())?;
+    let m = reiwand_format::open(&path, &Limits::default()).ok()?.manifest;
+    let wanted = [lang.to_owned()];
+    Some((m.title_in(&wanted), m.pick(&m.description, &wanted))).filter(|(title, _)| !title.is_empty())
+}
+
+/// The title and description of a package file in the reader's language, read once per file.
+pub fn said(app: &App, at: &Found) -> Option<Said> {
+    if at.sha.is_empty() {
+        return None;
+    }
     let lang = current().code();
-    let key = (sha.clone(), lang);
+    let key = (at.sha.to_owned(), lang);
     let cached = seen().lock().unwrap_or_else(PoisonError::into_inner).get(&key).cloned();
-    let said = cached.unwrap_or_else(|| {
-        let found = read(app, item, lang);
+    cached.unwrap_or_else(|| {
+        let found = read(app, at, lang);
         seen().lock().unwrap_or_else(PoisonError::into_inner).insert(key, found.clone());
         found
-    });
-    if let Some((title, description)) = said.filter(|(title, _)| !title.is_empty()) {
+    })
+}
+
+/// Puts the title and description of the package in the reader's language when its manifest has
+/// them; the stored ones stay when the file cannot be read. The item names its package `id` or
+/// `package`, and carries `sha256`, `repo` and `version`.
+pub fn localize(app: &App, item: &mut Value) {
+    let text = |key: &str| item[key].as_str().unwrap_or_default().to_owned();
+    let id = if item["id"].is_string() { text("id") } else { text("package") };
+    let (sha, repo, version) = (text("sha256"), text("repo"), text("version"));
+    let at = Found { sha: &sha, repo: &repo, id: &id, version: &version };
+    if let Some((title, description)) = said(app, &at) {
         item["title"] = Value::String(title);
         item["description"] = Value::String(description);
     }
 }
 
-fn said(table: &[(&str, &str, &str)], id: &str) -> String {
+fn word_of(table: &[(&str, &str, &str)], id: &str) -> String {
     match table.iter().find(|(key, ..)| *key == id) {
         Some((_, en, es)) => (if current() == Lang::Es { es } else { en }).to_string(),
         None => id.to_owned(),
@@ -52,7 +74,7 @@ fn said(table: &[(&str, &str, &str)], id: &str) -> String {
 
 fn listed(table: &[(&str, &str, &str)], value: &Value) -> String {
     let ids = value.as_array().into_iter().flatten().filter_map(Value::as_str);
-    ids.map(|id| said(table, id)).collect::<Vec<_>>().join(", ")
+    ids.map(|id| word_of(table, id)).collect::<Vec<_>>().join(", ")
 }
 
 pub fn tags(value: &Value) -> String {

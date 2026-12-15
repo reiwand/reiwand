@@ -12,7 +12,7 @@ pub fn routes() -> Router {
     Router::new()
         .route("/login", get(crate::entry::login_page).post(crate::entry::login))
         .route("/logout", post(logout))
-        .route("/register", get(crate::entry::register_page).post(crate::entry::register))
+        .route("/register", get(crate::signup::register_page).post(crate::signup::register))
         .route("/link", get(crate::entry::link))
         .route("/account", get(crate::own::account))
 }

@@ -50,6 +50,14 @@ impl Repos {
         self.all().into_iter().filter(|r| r.ready()).collect()
     }
 
+    /// The name people see for a repository: its title, or its id when it has none.
+    pub fn shown(&self, name: &str) -> String {
+        self.get(name)
+            .and_then(|r| r.title())
+            .filter(|t| !t.trim().is_empty())
+            .unwrap_or_else(|| name.to_owned())
+    }
+
     pub fn get(&self, name: &str) -> Option<Arc<Repo>> {
         let find = || self.all().into_iter().find(|r| r.name == name);
         find()

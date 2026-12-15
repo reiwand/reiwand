@@ -17,12 +17,15 @@ pub struct Shown {
     pub sha: String,
     pub title: String,
     pub by: Option<String>,
+    pub repo: String,
+    pub id: String,
+    pub version: String,
 }
 
 #[derive(Default)]
 pub struct Band(RwLock<Option<Arc<Shown>>>);
 
-const NEWEST: &str = "SELECT v.id, v.sha256, v.title, u.handle, v.band_sheet FROM versions v \
+const NEWEST: &str = "SELECT v.id, v.sha256, v.title, u.handle, v.band_sheet, v.repo, v.package_id, v.version FROM versions v \
                       JOIN packages p ON p.repo = v.repo AND p.id = v.package_id LEFT JOIN users u ON u.id = p.owner_id \
                       WHERE v.state = 'published' AND v.listed = 1 AND v.content = 'general' \
                       AND p.hidden IS NULL AND v.id = (SELECT w.id FROM versions w \
@@ -30,12 +33,14 @@ const NEWEST: &str = "SELECT v.id, v.sha256, v.title, u.handle, v.band_sheet FRO
                       ORDER BY w.published_at DESC, w.id DESC LIMIT 1) \
                       ORDER BY v.published_at DESC, v.id DESC LIMIT 1";
 
-type Row = (i64, String, String, Option<String>, Option<String>);
+type Row = (i64, String, String, Option<String>, Option<String>, (String, String, String));
 
 pub fn pick(conn: &Connection, thumbs: &Path) -> Res<Option<Shown>> {
-    let row = |r: &rusqlite::Row| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?));
+    let row = |r: &rusqlite::Row| {
+        Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, (r.get(5)?, r.get(6)?, r.get(7)?)))
+    };
     let found: Option<Row> = conn.query_row(NEWEST, [], row).optional()?;
-    let Some((id, sha, title, by, stored)) = found else { return Ok(None) };
+    let Some((id, sha, title, by, stored, (repo, package, version))) = found else { return Ok(None) };
     let made = match stored {
         Some(made) => made,
         None => {
@@ -44,7 +49,7 @@ pub fn pick(conn: &Connection, thumbs: &Path) -> Res<Option<Shown>> {
             made
         }
     };
-    Ok((!made.is_empty()).then_some(Shown { sha, title, by }))
+    Ok((!made.is_empty()).then_some(Shown { sha, title, by, repo, id: package, version }))
 }
 
 impl Band {

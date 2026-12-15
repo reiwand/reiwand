@@ -125,7 +125,9 @@ async fn catalog(
             }
         }
     };
-    Ok(page(&app, auth.as_ref(), "/", &tf("Wallpapers in {}", &[&repo]), body))
+    let shown = app.repos.shown(&repo);
+    let title = if shown == repo { tf("Wallpapers in {}", &[&repo]) } else { shown };
+    Ok(page(&app, auth.as_ref(), "/", &title, body))
 }
 
 fn voted(item: &Value) -> bool {
