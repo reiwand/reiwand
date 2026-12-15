@@ -16,7 +16,7 @@ ColumnLayout {
             return row.daemon.tr("Shown at the quality you chose");
         if (row.info.quality && row.info.quality !== "q3")
             return row.daemon.tr("Shown at a lower quality to stay smooth");
-        return row.info.particles === "cpu" ? row.daemon.tr("Shown with fewer particles to stay smooth") : row.daemon.tr("Shown at the highest quality");
+        return row.info.particles === "cpu" ? row.daemon.tr("High quality; fewer particles because they move on the processor") : row.daemon.tr("Shown at the highest quality");
     }
 
     component Foot: SmallNote {

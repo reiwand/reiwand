@@ -79,7 +79,7 @@ RowLayout {
     }
 
     Words {
-        visible: valueBox.row.kind === "slider" || valueBox.row.kind === "expand" ? false : text !== ""
+        visible: valueBox.row.kind === "slider" || valueBox.row.kind === "expand" && valueBox.row.open ? false : text !== ""
         text: valueBox.row.kind === "choice" ? valueBox.row.options[valueBox.row.current] ?? "" : valueBox.row.kind === "switch" ? (valueBox.row.checked ? App.tr("Yes") : App.tr("No")) : valueBox.row.value
     }
 

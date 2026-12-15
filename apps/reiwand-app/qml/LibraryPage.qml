@@ -9,6 +9,7 @@ Kirigami.Page {
     property bool all: false
     property bool choosing: false
     property Item crowder: null
+    property Item putter: null
     readonly property bool crowded: crowder !== null
     property var chosen: []
     property var into: null
@@ -58,14 +59,17 @@ Kirigami.Page {
     function activate() {
         if (!entry)
             return;
-        if (entry.missing === true || String(entry.broken ?? "") !== "")
-            return tools.folder(entry.uid);
-        tools.put(entry.uid);
+        putter ? putter.go() : tools.put(entry.uid);
     }
 
     function open(uid) {
         level = "";
         host.show(uid);
+    }
+
+    function home() {
+        all = false;
+        routeBack(level = "");
     }
 
     function routeBack() {
@@ -128,6 +132,7 @@ Kirigami.Page {
             id: bar
 
             visible: !state.alone
+            findable: page.visible && page.opened === ""
             y: page.all ? 0 : covers.y - height - Look.e4
             tools: tools
             total: library.total
@@ -142,7 +147,7 @@ Kirigami.Page {
 
             visible: library.total > 0
             page: page
-            y: page.all ? bar.height + Look.e5 : Math.max(bar.height + Look.e4, parent.height - height)
+            y: page.all ? bar.height + Look.e5 : Math.max(bar.height + Look.e4, parent.height - height - (Look.compact ? Look.shortcutsHeight + Look.e4 : 0))
             width: parent.width
         }
 

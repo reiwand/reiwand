@@ -32,10 +32,10 @@ Item {
         dialogs[open].open();
     }
 
-    function put(uid) {
+    function put(uid, on) {
         if (!uid)
             return;
-        const output = several ? target : "";
+        const output = on ?? (several ? target : "");
         const spot = output !== "" ? output : App.outputs.length > 0 ? App.outputs[0] : "";
         const screens = App.state.outputs ?? {};
         const rotating = screens[spot] ? screens[spot].playlist ?? null : null;
@@ -43,6 +43,7 @@ Item {
             if (!tools)
                 return;
             const spread = several && !!(reply.about && reply.about.spread);
+            applicationWindow().applying = uid;
             App.act("Apply", [uid, spread ? "" : output, spread ? "span" : "", ""], "Library1", () => {
                 if (!tools)
                     return;

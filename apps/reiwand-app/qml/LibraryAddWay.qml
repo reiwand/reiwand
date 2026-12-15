@@ -10,6 +10,7 @@ Rectangle {
     property bool marked
 
     signal picked
+    signal taken
 
     width: parent ? parent.width : implicitWidth
     implicitHeight: words.implicitHeight + 2 * Look.e3
@@ -25,11 +26,11 @@ Rectangle {
     Accessible.checked: marked
     Accessible.onPressAction: picked()
     Keys.onSpacePressed: picked()
-    Keys.onReturnPressed: picked()
-    Keys.onEnterPressed: picked()
+    Keys.onReturnPressed: taken()
+    Keys.onEnterPressed: taken()
 
     FocusHalo {
-        visible: way.marked || way.activeFocus
+        visible: way.activeFocus
         corner: way.radius
     }
 

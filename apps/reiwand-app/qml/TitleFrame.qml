@@ -121,7 +121,7 @@ Item {
             page: frame.page
             room: column.width
             none: frame.none
-            compact: frame.upperLow > 0 || Look.tier === "short"
+            compact: frame.upperLow > 0 || Look.tier === "short" || Look.compact && frame.width < 1100
         }
 
         Rectangle {

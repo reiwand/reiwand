@@ -2,14 +2,15 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
+import io.github.reiwand.app
 
 Kirigami.FormLayout {
     id: form
 
     required property var host
     readonly property var current: host.info.filter ?? ({})
-    readonly property var looks: ["none", "warm", "cool", "golden", "vivid", "punch", "muted", "matte", "fade", "mono", "noir", "sepia", "dusk", "mint", "rose", "night"]
-    readonly property var names: [host.daemon.tr("None"), host.daemon.tr("Warm"), host.daemon.tr("Cool"), host.daemon.tr("Golden"), host.daemon.tr("Vivid"), host.daemon.tr("Punch"), host.daemon.tr("Subdued"), host.daemon.tr("Matte"), host.daemon.tr("Faded"), host.daemon.tr("Black and white"), host.daemon.tr("Noir"), host.daemon.tr("Sepia"), host.daemon.tr("Dusk"), host.daemon.tr("Mint"), host.daemon.tr("Rose"), host.daemon.tr("Night")]
+    readonly property var looks: FilterLooks.looks
+    readonly property var names: FilterLooks.names(text => host.daemon.tr(text))
     readonly property var sliders: [["strength", host.daemon.tr("Strength"), 0, 1, 1], ["exposure", host.daemon.tr("Exposure"), -3, 3, 0], ["contrast", host.daemon.tr("Contrast"), -1, 1, 0], ["saturation", host.daemon.tr("Saturation"), -1, 1, 0], ["warmth", host.daemon.tr("Warmth"), -1, 1, 0], ["hue", host.daemon.tr("Hue"), -180, 180, 0]]
     property var chosen: ({})
 

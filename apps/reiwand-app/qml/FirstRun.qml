@@ -80,6 +80,7 @@ Item {
             if (!found || run.pending !== pkg || run.phase !== "installing")
                 return;
             run.phase = "applying";
+            applicationWindow().applying = found.item;
             App.act("Apply", [found.item, "", "", ""], "Library1", () => run && run.announce(pkg), () => run && run.reset());
         });
     }

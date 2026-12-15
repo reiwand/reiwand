@@ -13,6 +13,7 @@ QtObject {
     readonly property var lead: unique(using.concat(listed.map(entry => entry.uid))).slice(0, 500)
     readonly property string term: lead.length > 0 ? "first:" + lead.join(",") : ""
     property string landing
+    property bool arrived: false
     readonly property Connections watch: Connections {
         target: App.backend
 
@@ -43,6 +44,11 @@ QtObject {
         }));
     }
 
+    function shownRow() {
+        const shown = String((outputs[page.target] ?? {}).item ?? using[0] ?? "");
+        return shown !== "" ? page.library.row(shown) : -1;
+    }
+
     function land(uid) {
         landing = page.all && using.length > 0 ? using[0] : uid;
         page.search();
@@ -50,10 +56,12 @@ QtObject {
 
     function reloaded() {
         const view = page.covers.view;
-        const at = landing !== "" ? page.library.row(landing) : -1;
+        const fresh = !arrived || view.currentIndex < 0 || view.currentIndex >= view.view.count;
+        const at = landing !== "" ? page.library.row(landing) : fresh ? shownRow() : -1;
         page.sync();
-        if (page.library.total > 0 && (landing !== "" || view.currentIndex < 0 || view.currentIndex >= view.view.count))
+        if (page.library.total > 0 && (landing !== "" || fresh))
             view.currentIndex = Math.max(0, at);
+        arrived = arrived || page.library.total > 0 && Object.keys(outputs).length > 0;
         landing = "";
         Qt.callLater(page.covers.keep);
         Qt.callLater(page.covers.look);
@@ -62,7 +70,7 @@ QtObject {
     function refill() {
         const view = page.covers.view;
         if (page.library.total > 0 && view.currentIndex < 0)
-            view.currentIndex = 0;
+            view.currentIndex = Math.max(0, shownRow());
         page.covers.keep();
         Qt.callLater(page.covers.look);
     }
@@ -74,6 +82,7 @@ QtObject {
     }
 
     onKeyChanged: load()
+    onUsingChanged: !arrived && page.library.total > 0 && reloaded()
     onTermChanged: page.all && page.search()
     Component.onCompleted: load()
 }

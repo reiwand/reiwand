@@ -54,7 +54,8 @@ Column {
     Accessible.role: Accessible.Grouping
     Accessible.name: App.tr("On your desktop")
     onItemChanged: {
-        fresh = nowBlock.Window.window !== null && nowBlock.Window.window.visible && details.uid !== undefined;
+        const window = nowBlock.Window.window;
+        fresh = window !== null && window.visible && details.uid !== undefined && item !== "" && window.applying === item;
         load();
         if (fresh)
             freshness.restart();

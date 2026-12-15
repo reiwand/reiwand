@@ -20,9 +20,9 @@ ColumnLayout {
         Layout.fillWidth: true
         kind: "expand"
         off: kin.count === 0
-        text: App.tr("Presets installed as wallpapers")
-        value: kin.count === 0 ? App.tr("None") : String(kin.count)
-        note: off ? App.tr("No wallpaper in your library is a preset of this one") : App.tr("Wallpapers that start from this one with other settings")
+        text: App.tr("Saved variants of this wallpaper")
+        value: kin.count === 0 ? App.trc("variants", "None") : String(kin.count)
+        note: off ? "" : App.tr("Wallpapers that start from this one with other settings")
     }
 
     ListRow {

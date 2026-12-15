@@ -8,7 +8,8 @@ Flow {
     required property var tools
     required property int total
     property bool all: false
-    readonly property bool tight: all || width < Look.coverFocus * 2 + Look.cover
+    property bool findable: false
+    readonly property bool tight: all || width < Look.coverFocus * 2 + Look.cover || width < words.implicitWidth + Look.searchWidth * 0.6 + adding.advanceWidth + Look.icon + Look.e8 + 3 * spacing
     property int word: App.libraryFilter.word ?? 0
     property string chips: App.libraryFilter.chips ?? ""
     property var tags: []
@@ -20,11 +21,11 @@ Flow {
     readonly property var shown: names.map((name, index) => index).filter(index => index === 0 || index === 6 || index === word || counts[index] > 0)
     readonly property bool worded: !model.terms.some(term => term.startsWith("kind:"))
     readonly property string term: worded ? queries[word] : ""
-    readonly property bool filtered: word !== 0 || chips !== "" || find.text !== ""
-    readonly property alias text: find.text
-    readonly property alias find: find
+    readonly property bool filtered: word !== 0 || chips !== "" || text !== ""
+    readonly property string text: search.find.text
+    readonly property alias find: search.find
     readonly property alias words: words
-    readonly property alias filters: filters
+    readonly property alias filters: search.filters
     readonly property alias model: model
 
     signal changed
@@ -51,6 +52,19 @@ Flow {
 
     function countFavorites() {
         queries.forEach((query, index) => App.query("Search", [query, 0, 0], "Library1", reply => bar && (bar.counts = bar.counts.map((count, at) => at === index ? reply.total : count))));
+    }
+
+    function seek(typed) {
+        find.forceActiveFocus(Qt.ShortcutFocusReason);
+        find.text += typed;
+    }
+
+    function typed(event) {
+        const plain = (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)) === 0;
+        if (!plain || !/^[^\s\x00-\x1f\x7f]$/.test(event.text))
+            return false;
+        seek(event.text);
+        return event.accepted = true;
     }
 
     function clear() {
@@ -101,40 +115,30 @@ Flow {
         id: panel
 
         bar: bar
-        opener: filters
+        opener: search.filters
     }
 
-    Item {
-        implicitWidth: find.implicitWidth
-        implicitHeight: find.implicitHeight
+    LibrarySearch {
+        id: search
 
-        SearchBox {
-            id: find
+        readonly property real spare: bar.width - words.implicitWidth - adder.implicitWidth - 2 * bar.spacing - 1
 
-            anchors.fill: parent
-            endRoom: filters.width
-            placeholder: bar.worded && bar.word > 0 ? App.tr("Search in %1", bar.names[bar.word]) : bar.all ? App.tr("Search") : App.tr("Search your library")
-            onTextChanged: wait.restart()
-            onAccepted: {
-                wait.stop();
-                bar.changed();
-            }
+        width: spare < Look.searchWidth * 0.6 ? Look.searchWidth : Math.min(Look.searchWidth, spare)
+        bar: bar
+        panel: panel
+        onTyped: wait.restart()
+        onSent: {
+            wait.stop();
+            bar.changed();
         }
+    }
 
-        QQC2.ToolButton {
-            id: filters
+    Keys.onPressed: event => bar.typed(event)
 
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            focusPolicy: Qt.TabFocus
-            icon.name: "funnel"
-            text: model.terms.length > 0 ? App.tr("Filters · %1", model.terms.length) : App.tr("Filters")
-            display: model.terms.length > 0 ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
-            checked: panel.opened
-            onClicked: panel.opened ? panel.close() : panel.open()
-            QQC2.ToolTip.text: text
-            QQC2.ToolTip.visible: hovered
-        }
+    Shortcut {
+        sequences: [StandardKey.Find]
+        enabled: bar.findable && bar.visible
+        onActivated: bar.seek("")
     }
 
     WheelHandler {
@@ -148,6 +152,13 @@ Flow {
 
         interval: 250
         onTriggered: bar.changed()
+    }
+
+    TextMetrics {
+        id: adding
+
+        font: adder.font
+        text: adder.text
     }
 
     QQC2.Button {

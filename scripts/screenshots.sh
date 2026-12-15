@@ -56,13 +56,19 @@ export DISPLAY=$display QT_QPA_PLATFORM=xcb LANG=C.UTF-8 LC_ALL=C.UTF-8 LANGUAGE
 export HOME=$home XDG_CONFIG_HOME=$home/config XDG_DATA_HOME=$home/data XDG_CACHE_HOME=$home/cache
 export XDG_STATE_HOME=$home/state XDG_RUNTIME_DIR=$home/run
 command -v pipewire >/dev/null && { pipewire >/dev/null 2>&1 & sleep 1; }
+mkdir -p "$home/data/reiwand/examples"
+for scene in "$PWD"/scenes/*/; do
+  "$PWD/$bin/reiwand-ctl" pack build -o "$home/data/reiwand/examples/\$(basename "\$scene").wpak" "\$scene" >/dev/null
+done
 "$PWD/$bin/reiwandd" >"$home/daemon.log" 2>&1 &
 for _ in \$(seq 50); do "$PWD/$bin/reiwand-ctl" state >/dev/null 2>&1 && break; sleep 0.2; done
-mkdir -p "$home/packages"
-for scene in "$PWD"/scenes/*/; do
-  "$PWD/$bin/reiwand-ctl" pack build -o "$home/packages/\$(basename "\$scene").wpak" "\$scene" >/dev/null
+for _ in \$(seq 150); do
+  "$PWD/$bin/reiwand-ctl" pkg search example --json | jq -e '.packages | length > 0' >/dev/null 2>&1 && break
+  sleep 0.2
 done
-"$PWD/$bin/reiwand-ctl" pkg import --wait "$home"/packages/*.wpak >/dev/null
+for id in \$("$PWD/$bin/reiwand-ctl" pkg search example --json | jq -r '.packages[].id' | sort -u); do
+  "$PWD/$bin/reiwand-ctl" pkg install "\$id" --wait >/dev/null
+done
 "$PWD/$bin/reiwand-ctl" lib search --json --limit 500 >"$home/items.json"
 uid=\$(jq -r '.items[] | select(.package.id == "io.github.reiwand.example.$wallpaper") | .uid' "$home/items.json")
 "$PWD/$bin/reiwand-ctl" lib apply "\$uid" >/dev/null

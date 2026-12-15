@@ -57,6 +57,7 @@ Item {
             const found = reply.packages.filter(p => p.repo_id === entry.repo && p.id === entry.id && p.item);
             if (found.length === 0)
                 return installer.tell(App.tr("“%1” is installed.", entry.title), entry, false);
+            applicationWindow().applying = found[found.length - 1].item;
             App.act("Apply", [found[found.length - 1].item, "", "", ""], "Library1", () => installer && installer.tell(App.tr("“%1” is now your wallpaper.", entry.title), entry, true), failed => installer && installer.tell(Faults.said(failed), entry, false));
         });
     }

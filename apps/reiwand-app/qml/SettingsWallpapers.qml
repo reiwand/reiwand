@@ -13,19 +13,6 @@ FocusScope {
     readonly property string playing: plays.length === 1 ? (plays[0][1] ? plays[0][1].name : App.trc("list", "None")) : plays.map(pair => App.tr("%1: %2", App.screen(pair[0]), pair[1] ? pair[1].name : App.tr("none"))).join(" · ")
     readonly property var rows: [
         {
-            "text": adult.text,
-            "value": adult.options[adult.current]
-        },
-        {
-            "text": flashes.text,
-            "value": flashes.options[flashes.current],
-            "explain": flashes.explain
-        },
-        {
-            "text": folders.text,
-            "value": folders.value
-        },
-        {
             "text": lists.text,
             "value": lists.value
         },
@@ -35,12 +22,25 @@ FocusScope {
             "place": "lists"
         },
         {
+            "text": folders.text,
+            "value": folders.value
+        },
+        {
             "text": lock.text,
             "value": lock.value
         },
         {
             "text": more.text,
             "value": more.note
+        },
+        {
+            "text": adult.text,
+            "value": adult.options[adult.current]
+        },
+        {
+            "text": flashes.text,
+            "value": flashes.options[flashes.current],
+            "explain": flashes.explain
         },
         {
             "text": light.text,
@@ -99,6 +99,48 @@ FocusScope {
         id: column
 
         Section {
+            text: App.tr("Your library")
+        }
+
+        ListRow {
+            id: lists
+
+            text: tab.page.outputs.length > 1 ? App.tr("Lists per screen") : App.tr("List that plays")
+            kind: "page"
+            value: tab.playing
+            onOpened: tab.page.open("lists", lists)
+        }
+
+        ListRow {
+            id: folders
+
+            text: App.tr("Library folders")
+            kind: "page"
+            value: tab.page.sources.length === 1 ? App.tr("1 folder") : App.tr("%1 folders", tab.page.sources.length)
+            note: tab.lost.length > 0 ? App.tr("%1 cannot be found", tab.lost.map(source => SettingsFolder.name(source)).join(", ")) : ""
+            noteTone: "coral"
+            onOpened: tab.page.open("folders", folders)
+        }
+
+        ListRow {
+            id: lock
+
+            text: App.tr("Lock screen")
+            kind: "page"
+            value: tab.locked.length === 0 ? App.tr("Like the desktop") : tab.locked.map(own => own.name).join(" · ")
+            onOpened: tab.page.open("lock", lock)
+        }
+
+        ListRow {
+            id: more
+
+            text: App.tr("More")
+            note: App.tr("Keyboard shortcut, news, thumbnails, votes, watching folders")
+            kind: "page"
+            onOpened: tab.page.open("more", more)
+        }
+
+        Section {
             text: App.tr("What is shown")
         }
 
@@ -125,48 +167,6 @@ FocusScope {
             current: tab.options["playback.allow_flashing"] === true ? 1 : 0
             explain: current === 0 ? App.tr("Wallpapers with flashes or sudden changes of light do not play, and the library marks them with “Has flashes, disabled”.") : App.tr("Wallpapers with flashes or sudden changes of light play like any other.")
             onChosen: index => App.act("SetOption", ["playback.allow_flashing", String(index === 1)])
-        }
-
-        Section {
-            text: App.tr("Your library")
-        }
-
-        ListRow {
-            id: folders
-
-            text: App.tr("Library folders")
-            kind: "page"
-            value: tab.page.sources.length === 1 ? App.tr("1 folder") : App.tr("%1 folders", tab.page.sources.length)
-            note: tab.lost.length > 0 ? App.tr("%1 cannot be found", tab.lost.map(source => SettingsFolder.name(source)).join(", ")) : ""
-            noteTone: "coral"
-            onOpened: tab.page.open("folders", folders)
-        }
-
-        ListRow {
-            id: lists
-
-            text: tab.page.outputs.length > 1 ? App.tr("Lists per screen") : App.tr("List that plays")
-            kind: "page"
-            value: tab.playing
-            onOpened: tab.page.open("lists", lists)
-        }
-
-        ListRow {
-            id: lock
-
-            text: App.tr("Lock screen")
-            kind: "page"
-            value: tab.locked.length === 0 ? App.tr("Like the desktop") : tab.locked.map(own => own.name).join(" · ")
-            onOpened: tab.page.open("lock", lock)
-        }
-
-        ListRow {
-            id: more
-
-            text: App.tr("More")
-            note: App.tr("Keyboard shortcut, news, thumbnails, votes, watching folders")
-            kind: "page"
-            onOpened: tab.page.open("more", more)
         }
 
         Section {

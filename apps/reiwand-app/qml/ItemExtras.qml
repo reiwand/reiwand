@@ -40,7 +40,7 @@ ColumnLayout {
             delegate: QQC2.Button {
                 required property string modelData
 
-                text: modelData
+                text: Labels.tag(modelData)
                 icon.name: "x"
                 LayoutMirroring.enabled: true
                 checked: true
@@ -57,7 +57,7 @@ ColumnLayout {
         kind: "expand"
         off: extras.lists.length === 0
         text: App.tr("In hand-picked lists")
-        value: extras.lists.length === 0 ? App.tr("None") : String(extras.lists.length)
+        value: extras.lists.length === 0 ? App.trc("list", "None") : String(extras.lists.length)
         note: off ? App.tr("No list has it chosen by hand") : ""
     }
 

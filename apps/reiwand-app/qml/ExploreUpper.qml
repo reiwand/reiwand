@@ -19,6 +19,8 @@ Column {
         return first ? first.item ?? "" : "";
     }
     property string wallpaper: ""
+    property real room: 0
+    readonly property bool tight: room > 0 && room < 700
 
     function load() {
         const uid = item;
@@ -35,6 +37,8 @@ Column {
     Text {
         anchors.right: parent.right
         visible: upper.wallpaper !== ""
+        width: upper.room > 0 ? Math.min(implicitWidth, upper.room) : implicitWidth
+        elide: Text.ElideRight
         text: App.tr("Your wallpaper is still %1", upper.wallpaper)
         textFormat: Text.PlainText
         font.family: Look.textFont
@@ -93,6 +97,9 @@ Column {
             id: repositories
 
             text: App.tr("Repositories…")
+            display: upper.tight ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
+            QQC2.ToolTip.text: text
+            QQC2.ToolTip.visible: upper.tight && hovered
             icon.name: "books"
             onClicked: applicationWindow().showPage(8)
         }
@@ -101,6 +108,9 @@ Column {
             id: refresh
 
             text: App.tr("Check for news")
+            display: upper.tight ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
+            QQC2.ToolTip.text: text
+            QQC2.ToolTip.visible: upper.tight && hovered
             icon.name: "arrows-clockwise"
             enabled: upper.catalog.repos.length > 0
             onClicked: App.act("Refresh", [""], "Repos1")
@@ -110,6 +120,9 @@ Column {
             id: updateAll
 
             text: App.tr("Update my wallpapers")
+            display: upper.tight ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
+            QQC2.ToolTip.text: text
+            QQC2.ToolTip.visible: upper.tight && hovered
             icon.name: "arrow-circle-up"
             enabled: upper.catalog.plain.length > 0
             onClicked: upper.catalog.plain.forEach(p => upper.installer.update(p))

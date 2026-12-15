@@ -32,17 +32,20 @@ What it is for: seeing and setting the wallpapers you already have.
 
 ### The shelf and the card
 
-The **Shelf** is a row of covers at the bottom. Under the lit cover is its card with the name, the
-type, the size and the actions.
+The **Shelf** is a row of covers at the bottom. It opens on the wallpaper you have on the desktop.
+Under the lit cover is its card with the name, the type, the size and the actions.
 
 | Action | What it does |
 |--------|--------------|
-| **Set as wallpaper** (Enter) | Sets it right away. With several screens it says "Set as wallpaper on …". |
+| **Set as wallpaper** (Enter) | Sets it right away. With several screens it reads "Set as wallpaper ⌄" and opens a menu with each screen and "All screens"; a screen that already shows it is off there. On the wallpaper you already have everywhere the button stays in place, off, and says "On your desktop". |
 | **Options ›** | Opens the wallpaper's panel (see [Options of a wallpaper](#options-of-a-wallpaper)). |
 | **Edit a copy…** | On a scene saved as a package. The copy is a new project and the original does not change. |
 | **Right click**, or the menu key, on a cover | Opens a menu with the same actions. |
 
-When the window is too short for the lit card, the part of the library under the bar scrolls: a
+The window fits half of a full HD screen (954 × 684 at the smallest); in a low or narrow window the
+header keeps the title, the playback buttons and the permission requests, and the search box gets
+narrower so the bar stays on one line. When the window is too short for the lit card, the part of
+the library under the bar scrolls: a
 scroll bar appears and the focused button is brought into sight. The mouse wheel over the shelf or
 the bar then scrolls the library first, and turns the shelf once it reaches the end. The line of
 keys at the bottom hides while the card's buttons, or its open **Details**, would reach it.
@@ -102,6 +105,10 @@ with *Remove from the library*.
 
 ### Filters and search
 
+Ctrl+F, or simply typing a letter while the shelf or the words of the bar have the focus, goes to
+the search box. A click on **Library** while you are in it closes the panel of a wallpaper and goes
+back to the shelf.
+
 The words of the bar are All, Scenes, Images, Videos, Web, From sources and Favorites, each with
 its count. They say where you search: the search box says "Search in Scenes" (or the chosen word)
 and accepts `tag:`, `kind:`, `fav:`, `provider:`, `rating:`, `orient:`, `res:` and `sort:`.
@@ -117,7 +124,8 @@ same filters work from the terminal with `reiwand-ctl lib search`, for example
 
 **Add wallpapers…** is the one add button in the header. It opens the desktop file picker, takes one
 or many files, and asks whether to copy pictures and videos to the library or leave them where they
-are; `.wpak` packages are imported without asking.
+are, with the choice of the last time already marked; Enter adds them. `.wpak` packages are
+imported without asking.
 
 - "Write the paths…" lets you paste one path per line.
 - Dropping files on the window adds them without copying them.

@@ -27,8 +27,7 @@ search, and "Filters" adds tags, ratings, orientation and size as chips you remo
 
 ## One wallpaper per screen
 
-With several screens, "Set as wallpaper" becomes "Set as wallpaper on …" and sets it on the
-chosen screen. At the top right, a strip shows each screen; choosing one changes which one you are
+With several screens, "Set as wallpaper ⌄" opens a menu with each screen and "All screens". At the top right, a strip shows each screen; choosing one changes which one you are
 talking to. Screens are called "Laptop" or "Monitor". In Settings › Screens, "Layouts" saves which
 wallpaper goes on each screen and puts them back when you connect or remove one.
 

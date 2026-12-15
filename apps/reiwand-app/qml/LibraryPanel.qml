@@ -23,6 +23,7 @@ QQC2.ScrollView {
     ]
 
     property Item putButton: null
+    property Item putter: null
     property string was
     readonly property bool puts: !broken.hurt && (!!host.pkg ? host.pkg.kind !== "assets" : true)
     readonly property string caption: [host.item.kind ? Labels.value(host.pkg?.kind === "scene" ? "scene" : host.item.kind) : "", (host.details.about?.authors ?? []).join(", "), host.repo].filter(t => t).join(" · ")
@@ -49,23 +50,13 @@ QQC2.ScrollView {
         }
     }
     readonly property Component head: Component {
-        Row {
+        LibraryPut {
             visible: panel.puts
-            spacing: Look.e3
-
-            QQC2.Button {
-                highlighted: true
-                Keys.onReturnPressed: panel.put()
-                Keys.onEnterPressed: panel.put()
-                Component.onCompleted: panel.putButton = this
-                text: App.outputs.length > 1 ? App.tr("Set as wallpaper on %1", App.screen(panel.page.target)) : App.tr("Set as wallpaper")
-                icon.name: "image"
-                onClicked: panel.put()
-            }
-
-            PiecesKey {
-                anchors.verticalCenter: parent.verticalCenter
-                text: App.trc("key", "Enter")
+            page: panel.page
+            uid: panel.page.opened
+            Component.onCompleted: {
+                panel.putter = this;
+                panel.putButton = button;
             }
         }
     }
@@ -84,13 +75,13 @@ QQC2.ScrollView {
     }
 
     function arrive() {
-        const button = page.level === "" && putButton && putButton.visible ? putButton : null;
+        const button = page.level === "" && putButton && putButton.visible && putButton.enabled ? putButton : null;
         (button ?? reachable(body) ?? panel).forceActiveFocus(Qt.TabFocusReason);
     }
 
     function put() {
         if (puts)
-            page.tools.put(page.opened);
+            putter ? putter.go() : page.tools.put(page.opened);
         else if (broken.hurt && broken.from !== "" && !!host.details.installed)
             broken.reinstall();
     }

@@ -1,7 +1,7 @@
 import QtQuick
 import io.github.reiwand.app
 
-Rectangle {
+Item {
     id: fade
 
     required property Item seat
@@ -13,22 +13,48 @@ Rectangle {
         return item === seat ? found : null;
     }
     readonly property bool below: !!scroller && scroller.mapToItem(seat, 0, scroller.contentHeight - scroller.contentY).y > seat.height + 1
+    readonly property bool above: !!scroller && scroller.contentY > 1 && scroller.mapToItem(seat, 0, 0).y <= 1
 
     x: seat.x
+    y: seat.y
     width: seat.width
-    height: Look.e6
-    y: seat.y + seat.height - height
-    visible: below
+    height: seat.height
+    enabled: false
 
-    gradient: Gradient {
-        GradientStop {
-            position: 0
-            color: Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0)
+    Rectangle {
+        width: parent.width
+        height: Look.e6
+        visible: fade.above
+
+        gradient: Gradient {
+            GradientStop {
+                position: 0
+                color: Look.night
+            }
+
+            GradientStop {
+                position: 1
+                color: Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0)
+            }
         }
+    }
 
-        GradientStop {
-            position: 1
-            color: Look.night
+    Rectangle {
+        y: parent.height - height
+        width: parent.width
+        height: Look.e6
+        visible: fade.below
+
+        gradient: Gradient {
+            GradientStop {
+                position: 0
+                color: Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0)
+            }
+
+            GradientStop {
+                position: 1
+                color: Look.night
+            }
         }
     }
 }

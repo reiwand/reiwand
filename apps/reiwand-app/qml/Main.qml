@@ -10,6 +10,7 @@ Kirigami.ApplicationWindow {
     property int from: 0
     property int waiting: 0
     property var held: []
+    property string applying
     readonly property var names: ["library", "playlists", "profiles", "providers", "repos", "settings", "account", "scenes", "repositories"]
     readonly property alias shell: shell
     readonly property MainLeave leaving: MainLeave {
@@ -66,7 +67,8 @@ Kirigami.ApplicationWindow {
     }
 
     function reach(index) {
-        if (index === current && pageStack.currentItem) return;
+        if (index === current && pageStack.currentItem)
+            return pageStack.currentItem.home?.();
         showPage(index);
         Qt.callLater(() => shell && shell.arrive());
     }
@@ -83,7 +85,7 @@ Kirigami.ApplicationWindow {
     }
 
     title: "Reiwand"
-    minimumWidth: Kirigami.Units.gridUnit * 62
+    minimumWidth: Kirigami.Units.gridUnit * 53
     minimumHeight: Kirigami.Units.gridUnit * 38
     pageStack.globalToolBar.style: Kirigami.ApplicationHeaderStyle.None
     Component.onCompleted: {

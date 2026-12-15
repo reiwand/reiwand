@@ -55,6 +55,17 @@ QtObject {
         }];
     }
 
+    function pressed(event) {
+        if ((event.modifiers & Qt.ControlModifier) !== 0 && event.key === Qt.Key_A) {
+            page.choosing = true;
+            page.library.everything(true);
+            page.sync();
+            event.accepted = true;
+        } else if (!page.choosing) {
+            page.bar.typed(event);
+        }
+    }
+
     function viewHas(at) {
         return !!at && (at === covers.view.view || at === covers.view.view.currentItem);
     }

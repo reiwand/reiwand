@@ -84,8 +84,8 @@ fn screens_that_show_a_web_page_can_open_its_settings() {
     assert!(row.contains(
         r#"readonly property bool tunable: scene || info.kind === "web" || (info.kind === "video" && pkg.kind === "video")"#
     ));
-    let controls = files.iter().find(|(n, _)| n == "OutputControls.qml").map(|(_, t)| t.clone()).unwrap();
-    assert!(controls.contains(r#"controls.host.info?.kind === "web" ? controls.daemon.tr("Web settings")"#));
+    let tuned = files.iter().find(|(n, _)| n == "OutputTuned.qml").map(|(_, t)| t.clone()).unwrap();
+    assert!(tuned.contains(r#"controls.host.info?.kind === "web" ? daemon.tr("Web settings")"#));
 }
 
 #[test]

@@ -7,7 +7,7 @@ SmallPanel {
 
     required property var owner
     property var files: []
-    property bool copy: false
+    property bool copy: LibraryHabits.saved.copy
     property bool typing: false
     property var jobs: []
     property var ended: []
@@ -95,7 +95,7 @@ SmallPanel {
         if (failed.length > 0)
             said.push(App.tr("%1 could not be added.", failed.length));
         if (failed.length > 0 || newer.length > 0)
-            return window.showPassiveNotification(said.join(" "), "long", App.tr("Details"), () => reach(page => page.tools.dialogs.importer.details(output)));
+            return window.showPassiveNotification(said.join(" "), "long", App.tr("Details"), () => reach(page => page.tools.dialogs.importer.report.tell(output)));
         window.showPassiveNotification(said.join(" "), "long", App.tr("See"), see);
     }
 
@@ -103,16 +103,13 @@ SmallPanel {
         App.act("ImportPackages", [paths, true], "Library1", reply => add && add.follow(Number(Array.isArray(reply) ? reply[0] : reply)));
     }
 
-    function details(output) {
-        report.tell(output);
-    }
-
     title: paths.length > 1 ? App.tr("Add %1 wallpapers", paths.length) : paths.length === 1 ? App.tr("Add 1 wallpaper") : App.tr("Add wallpapers")
     text: App.tr("Copy them to your library or leave them where they are?")
     quiet: App.tr("Cancel")
     primary: App.tr("Add")
     first: copy ? copying : leaving
-    onAccepted: paths.length > 0 ? bring(paths, copy) : typing || chooser.open()
+    onAboutToShow: copy = LibraryHabits.saved.copy
+    onAccepted: paths.length > 0 ? bring(paths, LibraryHabits.saved.copy = copy) : typing || chooser.open()
     foot: [
         QQC2.Button {
             flat: true
@@ -135,6 +132,7 @@ SmallPanel {
         reason: App.tr("They stay here even if you move or delete the originals.")
         marked: add.copy
         onPicked: add.copy = true
+        onTaken: add.pressEnter()
     }
 
     LibraryAddWay {
@@ -145,6 +143,7 @@ SmallPanel {
         reason: App.tr("They take no extra space; if you move the folder, they stop showing.")
         marked: !add.copy
         onPicked: add.copy = false
+        onTaken: add.pressEnter()
     }
 
     Area {

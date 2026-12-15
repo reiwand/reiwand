@@ -64,6 +64,7 @@ Kirigami.Page {
 
         x: page.upper.x + Math.max(0, page.upper.width - width)
         y: page.upper.y
+        room: page.upper.width
         visible: !page.full && !page.catalog.fresh
         catalog: page.catalog
         installer: page.installer

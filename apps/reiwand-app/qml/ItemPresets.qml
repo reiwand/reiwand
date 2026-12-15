@@ -23,6 +23,7 @@ ColumnLayout {
 
     function use(preset) {
         const output = App.outputs.length > 1 ? page.target : "";
+        applicationWindow().applying = host.uid;
         App.act("Apply", [host.uid, output, "", preset.uid], "Library1", () => presets && applicationWindow().showPassiveNotification(App.tr("“%1” is now used on “%2”.", preset.name, Names.of(presets.host.item))));
     }
 

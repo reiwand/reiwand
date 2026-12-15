@@ -51,7 +51,7 @@ QtObject {
         shell.titleFrame.needs = ({});
         shell.titleFrame.need = 0;
         host.showPage(0);
-        if (host.minimumWidth < Kirigami.Units.gridUnit * 62 || host.minimumHeight < Kirigami.Units.gridUnit * 38)
+        if (host.minimumWidth < Kirigami.Units.gridUnit * 53 || host.minimumHeight < Kirigami.Units.gridUnit * 38)
             fail("the window may be smaller than its pages need");
     }
 

@@ -80,14 +80,7 @@ FocusScope {
         else if (covers.page.all)
             covers.page.all = false;
     }
-    Keys.onPressed: event => {
-        if (event.key === Qt.Key_A && event.modifiers & Qt.ControlModifier) {
-            covers.page.choosing = true;
-            covers.page.library.everything(true);
-            covers.page.sync();
-            event.accepted = true;
-        }
-    }
+    Keys.onPressed: event => keys.pressed(event)
 
     LibraryKeys {
         id: keys

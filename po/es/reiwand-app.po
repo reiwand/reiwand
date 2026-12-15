@@ -3583,10 +3583,6 @@ msgid "Search"
 msgstr "Búsqueda"
 
 #: apps/reiwand-app/qml/LibraryBar.qml
-msgid "Search your library"
-msgstr "Buscar en tu biblioteca"
-
-#: apps/reiwand-app/qml/LibraryBar.qml
 #: apps/reiwand-app/qml/PlaylistWallpapers.qml
 msgid "Add wallpapers…"
 msgstr "Añadir fondos…"
@@ -3599,10 +3595,6 @@ msgstr "Ver el estante"
 #: apps/reiwand-app/qml/LibraryMenu.qml apps/reiwand-app/qml/SceneBroken.qml
 msgid "Show in folder"
 msgstr "Mostrar en la carpeta"
-
-#: apps/reiwand-app/qml/LibraryCard.qml apps/reiwand-app/qml/LibraryPanel.qml
-msgid "Set as wallpaper on %1"
-msgstr "Poner de fondo en %1"
 
 #: apps/reiwand-app/qml/LibraryCard.qml
 msgid "Could not open this picture: the file is missing"
@@ -23314,12 +23306,6 @@ msgstr "Muestra todos sus fondos antes de repetir uno."
 msgid "No list has it chosen by hand"
 msgstr "Ninguna lista lo tiene elegido a mano"
 
-msgid "No wallpaper in your library is a preset of this one"
-msgstr "Ningún fondo de tu biblioteca es un preajuste de este"
-
-msgid "Presets installed as wallpapers"
-msgstr "Preajustes instalados como fondos"
-
 msgid "One source; a list holds up to %1."
 msgstr "Una fuente; una lista admite hasta %1."
 
@@ -23460,10 +23446,6 @@ msgstr "Se ve con la calidad que elegiste"
 #: apps/reiwand-app/qml/OutputAbout.qml
 msgid "Shown at a lower quality to stay smooth"
 msgstr "Se ve con menos calidad para ir fluido"
-
-#: apps/reiwand-app/qml/OutputAbout.qml
-msgid "Shown with fewer particles to stay smooth"
-msgstr "Se ve con menos partículas para ir fluido"
 
 #: apps/reiwand-app/qml/OutputAbout.qml
 msgid "Shown at the highest quality"
@@ -23731,3 +23713,70 @@ msgstr "Desenlazar"
 #: apps/reiwand-app/qml/SceneModelGizmo.qml
 msgid "Linked: drag with Shift to unlink it and set a value"
 msgstr "Enlazado: arrastra con Mayús para desenlazarlo y poner un valor"
+
+#: apps/reiwand-app/qml/OutputTuned.qml
+msgid "%1 settings changed"
+msgstr "%1 ajustes cambiados"
+
+#: apps/reiwand-app/qml/OutputTuned.qml
+msgid "1 setting changed"
+msgstr "1 ajuste cambiado"
+
+#: apps/reiwand-app/qml/OutputTuned.qml
+msgid "As the author made it"
+msgstr "Como el autor"
+
+#: apps/reiwand-app/qml/facade/FilterLooks.qml
+msgid "Adjusted"
+msgstr "Ajustado"
+
+#: apps/reiwand-app/qml/LibraryPut.qml
+msgid "All screens"
+msgstr "Todas las pantallas"
+
+#: apps/reiwand-app/qml/LibraryPut.qml
+msgid "Choose the screens"
+msgstr "Elige las pantallas"
+
+#: apps/reiwand-app/qml/LibraryPut.qml
+msgid "Set as wallpaper ⌄"
+msgstr "Poner de fondo ⌄"
+
+#: apps/reiwand-app/qml/LibrarySearch.qml
+msgctxt "action"
+msgid "Search"
+msgstr "Buscar"
+
+#: apps/reiwand-app/qml/LibrarySearch.qml
+msgctxt "key"
+msgid "Ctrl F"
+msgstr "Ctrl F"
+
+#: apps/reiwand-app/qml/ItemKin.qml
+msgctxt "variants"
+msgid "None"
+msgstr "Ninguna"
+
+#: apps/reiwand-app/qml/ItemKin.qml
+msgid "Saved variants of this wallpaper"
+msgstr "Variantes guardadas de este fondo"
+
+#: apps/reiwand-app/qml/OutputAbout.qml
+msgid "High quality; fewer particles because they move on the processor"
+msgstr "Calidad alta; menos partículas porque se mueven en el procesador"
+
+#: apps/reiwand-app/qml/facade/LabelTags.qml
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/reiwand-app/qml/facade/LabelTags.qml
+msgid "Example"
+msgstr "Ejemplo"
+
+#: apps/reiwand-app/qml/facade/LabelTags.qml
+msgid "Media"
+msgstr "Multimedia"
+
+#: apps/reiwand-app/qml/facade/LabelTags.qml
+msgid "Wall"
+msgstr "Pared"

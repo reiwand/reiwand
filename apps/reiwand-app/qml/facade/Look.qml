@@ -85,7 +85,7 @@ QtObject {
     readonly property int sourceIcon: 26
     readonly property int kindsWidth: 1020
     readonly property int fieldHeight: desk ? 26 : 34
-    readonly property int rowsWidth: compact ? 600 : roomy ? 740 : 660
+    readonly property int rowsWidth: compact ? 540 : roomy ? 740 : 660
     readonly property int explainWidth: compact ? 260 : roomy ? 340 : 300
     readonly property int shortcutsHeight: 26
     readonly property int veilBand: 190
