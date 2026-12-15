@@ -131,8 +131,7 @@ Timer {
         importer.report.close();
         host.hidePassiveNotification();
         importer.receive(["/x/a photo.jpg"]);
-        must(importer.opened && importer.paths.length === 1 && importer.paths[0] === "/x/a photo.jpg", "a picture opened with the app does not ask how to add it, as Add does");
-        importer.close();
+        must(importer.asked.length === 1 && importer.asked[0] === "/x/a photo.jpg" && !applicationWindow().shell.popped, "a picture opened with the app is not added straight away, without a question");
         const before = App.backend.lastError;
         App.backend.lastError = "refused probe\n    at fetch (main.ts:1:1)";
         must(notices.refused.text === "refused probe", "a refusal shows more than its first line: " + notices.refused.text);

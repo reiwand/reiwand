@@ -21,6 +21,12 @@ Kirigami.Dialog {
         })) || "null");
     }
 
+    function choose() {
+        file = "";
+        info = null;
+        files.open();
+    }
+
     function name() {
         return file.split("/").pop().replace(/\.glb$/i, "").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "") || "model";
     }
@@ -28,9 +34,6 @@ Kirigami.Dialog {
     title: App.tr("3D model from a file")
     standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
     onOpened: {
-        file = "";
-        info = null;
-        files.open();
         standardButton(Kirigami.Dialog.Ok).enabled = Qt.binding(() => dialog.file !== "" && !dialog.info?.error);
     }
     onAccepted: page.run("add_layer", {
@@ -72,6 +75,9 @@ Kirigami.Dialog {
         id: files
 
         nameFilters: [App.tr("Binary glTF models") + " (*.glb)"]
-        onAccepted: dialog.pick(App.path(selectedFile))
+        onAccepted: {
+            dialog.pick(App.path(selectedFile));
+            dialog.visible || dialog.open();
+        }
     }
 }

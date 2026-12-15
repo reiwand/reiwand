@@ -21,7 +21,7 @@ QQC2.Menu {
 
     function choose(chosen) {
         if (chosen === "model") {
-            importer.open();
+            importer.choose();
             return;
         }
         kind = chosen;

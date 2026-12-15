@@ -2,26 +2,16 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
-SmallPanel {
+Item {
     id: add
 
     required property var owner
-    property var files: []
-    property bool copy: LibraryHabits.saved.copy
-    property bool typing: false
     property var jobs: []
     property var ended: []
-    readonly property var typed: area.text.split("\n").map(line => line.trim()).filter(line => line !== "").map(line => line.startsWith("file://") ? App.path(line) : line)
-    readonly property var paths: typing ? typed : files
-    readonly property int inner: Look.smallPanel - 2 * Look.e4
+    property var asked: []
     readonly property alias report: report
 
     function start(from) {
-        opener = from;
-        files = [];
-        typing = false;
-        area.text = "";
-        open();
         chooser.open();
     }
 
@@ -30,19 +20,17 @@ SmallPanel {
     }
 
     function receive(given) {
-        bring(given.filter(path => path.toLowerCase().endsWith(".wpak")), false);
-        files = given.filter(path => !path.toLowerCase().endsWith(".wpak"));
-        typing = false;
-        files.length > 0 && open();
+        bring(given);
     }
 
-    function bring(paths, copy) {
+    function bring(paths) {
         const wpak = paths.filter(path => path.toLowerCase().endsWith(".wpak"));
         const rest = paths.filter(path => !wpak.includes(path));
+        asked = paths;
         if (wpak.length > 0)
             App.act("ImportPackages", [wpak, false], "Library1", reply => add && add.follow(Number(Array.isArray(reply) ? reply[0] : reply)));
         if (rest.length > 0)
-            App.act("Import", [rest, copy], "Library1", reply => add && add.follow(Number(Array.isArray(reply) ? reply[0] : reply)));
+            App.act("Import", [rest, true], "Library1", reply => add && add.follow(Number(Array.isArray(reply) ? reply[0] : reply)));
     }
 
     function follow(job) {
@@ -103,76 +91,20 @@ SmallPanel {
         App.act("ImportPackages", [paths, true], "Library1", reply => add && add.follow(Number(Array.isArray(reply) ? reply[0] : reply)));
     }
 
-    title: paths.length > 1 ? App.tr("Add %1 wallpapers", paths.length) : paths.length === 1 ? App.tr("Add 1 wallpaper") : App.tr("Add wallpapers")
-    text: App.tr("Copy them to your library or leave them where they are?")
-    quiet: App.tr("Cancel")
-    primary: App.tr("Add")
-    first: copy ? copying : leaving
-    onAboutToShow: copy = LibraryHabits.saved.copy
-    onAccepted: paths.length > 0 ? bring(paths, LibraryHabits.saved.copy = copy) : typing || chooser.open()
-    foot: [
-        QQC2.Button {
-            flat: true
-            text: add.typing ? App.tr("Choose files…") : App.tr("Write the paths…")
-            onClicked: {
-                if (add.typing)
-                    return chooser.open();
-                area.text = add.files.join("\n");
-                add.typing = true;
-                area.forceActiveFocus();
-            }
-        }
-    ]
-
-    LibraryAddWay {
-        id: copying
-
-        width: add.inner
-        text: App.tr("Copy them to your library")
-        reason: App.tr("They stay here even if you move or delete the originals.")
-        marked: add.copy
-        onPicked: add.copy = true
-        onTaken: add.pressEnter()
-    }
-
-    LibraryAddWay {
-        id: leaving
-
-        width: add.inner
-        text: App.tr("Leave them where they are")
-        reason: App.tr("They take no extra space; if you move the folder, they stop showing.")
-        marked: !add.copy
-        onPicked: add.copy = false
-        onTaken: add.pressEnter()
-    }
-
-    Area {
-        id: area
-
-        visible: add.typing
-        width: add.inner
-        height: Look.e6 * 4
-        placeholderText: App.tr("One path per line")
-        Accessible.name: App.tr("Paths to import")
-    }
-
     Chooser {
         id: packages
 
         mode: Chooser.Files
         title: App.tr("Import wallpaper")
         nameFilters: [App.tr("Wallpaper packages (*.wpak)")]
-        onAccepted: add.bring(Array.from(selectedFiles, file => App.path(file)), true)
+        onAccepted: add.bring(Array.from(selectedFiles, file => App.path(file)))
     }
 
     Chooser {
         id: chooser
 
         mode: Chooser.Files
-        onAccepted: {
-            add.receive(Array.from(selectedFiles, file => App.path(file)));
-            add.files.length > 0 || add.close();
-        }
+        onAccepted: add.bring(Array.from(selectedFiles, file => App.path(file)))
     }
 
     LibraryAddReport {

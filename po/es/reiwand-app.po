@@ -3645,11 +3645,9 @@ msgstr "Suelta para añadirlos a tu biblioteca"
 
 #: apps/reiwand-app/qml/LibraryDrop.qml
 msgid ""
-"Pictures, videos, scenes or a whole folder. Then we ask whether to copy them "
-"or leave them where they are."
+"Pictures, videos, scenes or a whole folder. They are copied into your library."
 msgstr ""
-"Imágenes, vídeos, escenas o una carpeta entera. Luego te preguntamos si "
-"copiarlos o dejarlos donde están."
+"Imágenes, vídeos, escenas o una carpeta entera. Se copian a tu biblioteca."
 
 #: apps/reiwand-app/qml/LibraryKeys.qml
 msgctxt "key"
