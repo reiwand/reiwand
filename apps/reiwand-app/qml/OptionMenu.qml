@@ -9,6 +9,7 @@ SmallPanel {
     property int rowHeight: Look.optionHeight
     property real textSize: Look.tBody
     property bool fitted: true
+    property bool choosing: false
     property TextMetrics words: TextMetrics {
         font.family: Look.textFont
         font.pixelSize: menu.textSize

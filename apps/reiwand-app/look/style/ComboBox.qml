@@ -106,7 +106,7 @@ T.ComboBox {
             let wide = 0;
             for (let i = 0; i < control.count; ++i)
                 wide = Math.max(wide, metrics.advanceWidth(control.textAt(i)));
-            widest = Math.ceil(wide) + Look.e3 * 2 + Look.e2;
+            widest = Math.ceil(wide) + Look.e3 * 3 + Look.e2 + Look.icon;
         }
 
         contentItem: ListView {

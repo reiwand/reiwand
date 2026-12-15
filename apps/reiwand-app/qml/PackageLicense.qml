@@ -26,13 +26,13 @@ ColumnLayout {
         onActivated: license.host.commit(currentText)
         onAccepted: license.host.commit(editText.trim())
 
-        delegate: QQC2.ItemDelegate {
+        delegate: ComboChoice {
             required property int index
             readonly property var option: license.known[index]
 
-            width: ListView.view ? ListView.view.width : implicitWidth
             text: option.id + " · " + option.summary
             highlighted: pick.highlightedIndex === index
+            chosen: option.id === license.current
         }
     }
 

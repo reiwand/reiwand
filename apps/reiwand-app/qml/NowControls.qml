@@ -75,6 +75,7 @@ ControlButtons {
 
         opener: fit
         title: App.tr("How it fits")
+        choosing: true
         readonly property bool owned: bar.item !== ""
         readonly property var first: owned ? [App.tr("As the screen: %1", App.value(bar.info.fit))] : []
         readonly property int applied: owned ? (bar.info.own_fit ? bar.fits.indexOf(bar.info.own_fit) + 1 : 0) : Math.max(0, bar.fits.indexOf(bar.info.fit))

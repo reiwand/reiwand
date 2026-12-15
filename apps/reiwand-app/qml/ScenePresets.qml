@@ -53,22 +53,13 @@ ColumnLayout {
             displayText: presets.daemon.tr("Presets")
             onActivated: presets.daemon.act("ApplyScenePreset", [presets.output, currentValue])
 
-            delegate: QQC2.ItemDelegate {
-                id: preset
-
+            delegate: ComboChoice {
                 required property var modelData
                 required property int index
 
-                width: ListView.view?.width ?? implicitWidth
                 text: modelData.label
                 highlighted: chooser.highlightedIndex === index
-
-                contentItem: QQC2.Label {
-                    text: preset.text
-                    color: preset.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
-                    textFormat: Text.PlainText
-                    elide: Text.ElideRight
-                }
+                chosen: chooser.currentIndex === index
             }
         }
 

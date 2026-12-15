@@ -384,7 +384,16 @@ the keyboard on it; once the pointer leaves it is at rest again, and a checkable
 entry under the pointer or the one the arrows reach is High night, and moving the pointer moves that
 same cursor, so a menu never shows two lit entries. The option in use carries a check mark at the
 right end, read from the state the control shows, and the cursor starts on it when the menu opens;
-the choice drop-down of a provider's settings uses the same entries. Other lists of `OptionItem`
+the choice drop-down of a provider's settings uses the same entries.
+
+**The In-Use Rule.** Every control that chooses one value among several (an `OptionMenu` for a value,
+the choice of a `ListRow`, any `ComboBox`, a checkable `Menu` entry, a set of chips or swatches) shows
+which option is in use, and keeps it marked while the pointer or the arrows rest on another one:
+a check mark at the right end for menus and drop-downs (`current` on an `OptionMenu` option, set
+`choosing: true` on such a menu; `chosen` on `ComboOption` and `ComboChoice`), the checked look for
+chips and swatches. A menu of actions (open, rename, remove, add to…) has no option in use and
+does not set `choosing`. The `choices` check fails when a choosing menu marks no option, or more
+than one, and when a drop-down loses its mark while pointing elsewhere. Other lists of `OptionItem`
 (not menus) keep Frost for the keyboard and High night under the pointer. On the phone use `Sheet` (handle,
 title, note, `SheetOption` with a mark when chosen) and `Question` for a question; there are no
 centred dialogs. On the server a confirmation is `.confirm` inside the lit row, with a line above.

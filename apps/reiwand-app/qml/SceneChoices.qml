@@ -1,7 +1,5 @@
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Controls as QQC2
-import org.kde.kirigami as Kirigami
 
 QQC2.ComboBox {
     id: combo
@@ -23,32 +21,13 @@ QQC2.ComboBox {
         restoreMode: Binding.RestoreNone
     }
 
-    delegate: QQC2.ItemDelegate {
-        id: choice
-
+    delegate: ComboChoice {
         required property var modelData
         required property int index
 
-        width: ListView.view?.width ?? implicitWidth
         text: modelData.label
         icon.name: modelData.icon ?? ""
         highlighted: combo.highlightedIndex === index
-
-        contentItem: RowLayout {
-            Kirigami.Icon {
-                visible: choice.icon.name !== ""
-                source: choice.icon.name
-                implicitWidth: Kirigami.Units.iconSizes.small
-                implicitHeight: implicitWidth
-            }
-
-            QQC2.Label {
-                Layout.fillWidth: true
-                text: choice.text
-                color: choice.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
-                textFormat: Text.PlainText
-                elide: Text.ElideRight
-            }
-        }
+        chosen: combo.currentIndex === index
     }
 }

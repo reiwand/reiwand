@@ -106,6 +106,10 @@ Timer {
                 Qt.createComponent("PreviewCheck.qml").createObject(host, {
                     "host": host
                 }).start();
+            if (App.backend.claim("choices"))
+                Qt.createComponent("ChoiceCheck.qml").createObject(host, {
+                    "host": host
+                }).exercise();
             if (App.backend.claim("now"))
                 Qt.createComponent("NowCheck.qml").createObject(host, {
                     "host": host
