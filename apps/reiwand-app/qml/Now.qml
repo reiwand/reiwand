@@ -9,6 +9,7 @@ Column {
     property bool none: false
     property int stocked: -1
     property bool compact: false
+    readonly property bool keeps: compact && Look.tier !== "short" && !((page?.upperHeight ?? 0) > 0)
     property real room: 0
     readonly property var screens: App.state.outputs ?? {}
     readonly property bool several: App.outputs.length > 1
@@ -146,7 +147,7 @@ Column {
 
     StatusLine {
         anchors.right: parent.right
-        visible: nowBlock.fresh && !nowBlock.none && !nowBlock.compact
+        visible: nowBlock.fresh && !nowBlock.none && (!nowBlock.compact || nowBlock.keeps)
         tone: "sprout"
         text: App.tr("Applied a moment ago")
     }

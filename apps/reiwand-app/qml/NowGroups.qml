@@ -35,7 +35,7 @@ Column {
         id: controls
 
         anchors.right: parent.right
-        visible: !groups.block.compact
+        visible: !groups.block.compact || groups.block.keeps
         screen: groups.block.screen
         info: groups.block.info
         item: groups.block.item

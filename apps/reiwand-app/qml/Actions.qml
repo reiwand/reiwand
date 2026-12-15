@@ -51,7 +51,8 @@ Item {
                 const title = Names.of(reply.item);
                 if (rotating)
                     return applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped because you set “%2”.", rotating.name, title), "long", App.tr("Resume"), () => App.act("Start", [rotating.uid, spot], "Playlists1"));
-                applicationWindow().showPassiveNotification(output !== "" && !spread ? App.tr("%1 is now the wallpaper of %2", title, App.screen(output)) : App.tr("%1 is now your wallpaper", title));
+                if (output !== "" && output !== target && !spread)
+                    applicationWindow().showPassiveNotification(App.tr("%1 is now the wallpaper of %2", title, App.screen(output)));
             });
         });
     }

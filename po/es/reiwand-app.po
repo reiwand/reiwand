@@ -315,10 +315,6 @@ msgid "%1 is now the wallpaper of %2"
 msgstr "%1 ya es el fondo de %2"
 
 #: apps/reiwand-app/qml/Actions.qml
-msgid "%1 is now your wallpaper"
-msgstr "%1 ya es tu fondo"
-
-#: apps/reiwand-app/qml/Actions.qml
 msgid "%1 now shows on the lock screen of %2"
 msgstr "%1 se muestra ahora en la pantalla de bloqueo de %2"
 
