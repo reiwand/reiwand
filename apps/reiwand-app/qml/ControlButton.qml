@@ -12,6 +12,7 @@ Item {
     property bool off: false
     property bool first: false
     property bool trailing: false
+    property bool lights: true
     property string tip: ""
     property string reason: ""
     readonly property bool hovered: hover.hovered && !off
@@ -48,7 +49,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Look.radius
-        color: tap.pressed ? Look.nightLine : control.hovered ? Look.nightHigh : "transparent"
+        color: !control.lights ? "transparent" : tap.pressed ? Look.nightLine : control.hovered ? Look.nightHigh : "transparent"
     }
 
     Rectangle {

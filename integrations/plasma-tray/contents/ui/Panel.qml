@@ -133,7 +133,7 @@ PlasmaExtras.Representation {
                     visible: panel.live
                     glyph: "swap"
                     text: i18n("Change wallpaper…")
-                    hint: panel.shortcut ? panel.keys.split("+").join(" ") : ""
+                    keys: panel.shortcut ? panel.keys.split("+") : []
                     onClicked: panel.daemon.browse(panel.single ? panel.names[0] : "")
                 }
 

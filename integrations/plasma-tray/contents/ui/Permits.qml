@@ -13,7 +13,7 @@ ColumnLayout {
     readonly property var uses: (inputs.shown ?? {})[output] ?? ({})
     readonly property string scene: uses.scene ?? ""
     readonly property var granted: uses.granted ?? []
-    readonly property var wanted: granted.concat(uses.without ?? [])
+    readonly property var wanted: granted.concat(uses.without ?? [], uses.declared ?? [])
     readonly property var listed: ["audio", "pointer", "clicks", "media", "rgb", "network", "audio_network", "media_network"].filter(input => permits.shows(input))
     readonly property bool waiting: listed.some(input => permits.pending(input))
     readonly property bool closed: listed.some(input => permits.quiet(input))

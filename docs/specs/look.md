@@ -145,7 +145,7 @@ not stored in the repository.
   there is a row per screen (thumbnail, wallpaper name, *Next* while a list runs, *Favorite*).
   There is no second view: the panel always opens on this one, scrolled to the top.
 - *Change wallpaper…* calls `Playlists1.Browse` and shows on the right the key of
-  `shortcuts.next` if `shortcuts.enabled` is on. *Open Reiwand* follows it while the app is
+  `shortcuts.next` if `shortcuts.enabled` is on, one key cap per key. *Open Reiwand* follows it while the app is
   installed.
 - The tray sets no option: sound, flashes, pause on battery, fit, filter, clicks and removing a
   wallpaper are set in the app.

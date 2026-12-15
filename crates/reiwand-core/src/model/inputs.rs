@@ -20,6 +20,7 @@ model! {
         pub granted: BTreeSet<Input>,
         pub without: BTreeSet<Input>,
         pub undecided: BTreeSet<Input>,
+        pub declared: BTreeSet<Input>,
     }
 
     pub struct InputsReply {

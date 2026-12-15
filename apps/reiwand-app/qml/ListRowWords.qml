@@ -25,6 +25,8 @@ Row {
             readonly property bool on: wordList.row.lit && wordList.row.words.length > 1 && index === wordList.row.wordAt
 
             spacing: Look.e1
+            opacity: off && !wordList.lit ? 0.5 : 1
+            layoutDirection: modelData.trailing === true ? Qt.RightToLeft : Qt.LeftToRight
             QQC2.ToolTip.visible: tip.hovered && off && !wordList.row.lit && (modelData.reason ?? "") !== ""
             QQC2.ToolTip.text: modelData.reason ?? ""
             QQC2.ToolTip.delay: 600

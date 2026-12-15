@@ -92,7 +92,7 @@ QtObject {
         page.open("layouts");
         const desk = has(page.shown.item, "Desk", "the layouts");
         same(desk.note.startsWith(App.tr("In use")), true, "the layout in use");
-        same(desk.words.map(word => word.text).join(" "), [App.tr("Rules…"), App.tr("Rename…"), App.tr("Delete…")].join(" "), "the words of the layout in use, with no Use it");
+        same(desk.words.map(word => word.text).join(" "), App.tr("Actions"), "the words of the layout in use: Actions only, with no Use it");
         const offer = Qt.createComponent("LayoutOffer.qml").createObject(check, {
             "host": page
         });

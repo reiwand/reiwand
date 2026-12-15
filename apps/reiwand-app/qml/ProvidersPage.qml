@@ -146,8 +146,8 @@ Kirigami.Page {
     SourceKindCards {
         id: picker
 
-        anchors.bottom: parent.bottom
-        width: parent.width
+        anchors.top: parent.top
+        width: Math.min(parent.width, Look.rowsWidth)
         visible: page.view === "pick"
         onPicked: kind => acts.start(kind)
         onClosed: page.routeBack()

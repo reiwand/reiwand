@@ -34,7 +34,7 @@ pub fn hdr(fields: Value) -> Value {
 pub fn inputs(fields: Value) -> SceneInputs {
     let mut shown = json!({
         "scene": "", "audio": false, "pointer": false, "clicks": false, "network": false, "rgb": false,
-        "media": false, "title": "", "key": "", "granted": [], "without": [], "undecided": []
+        "media": false, "title": "", "key": "", "granted": [], "without": [], "undecided": [], "declared": []
     });
     shown.as_object_mut().unwrap().extend(fields.as_object().unwrap().clone());
     serde_json::from_value(shown).unwrap()

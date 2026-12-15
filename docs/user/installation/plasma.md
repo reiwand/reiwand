@@ -9,6 +9,14 @@ also covers the tray icon, the filter and opening the app on a given page.
 2. Choose *Configure Desktop and Wallpaper*.
 3. Pick the wallpaper type **reiwand**.
 
+When no screen shows Reiwand, the tray offers *Use Reiwand on this desktop*, which does the same
+for every desktop of Plasma.
+
+The settings page of the wallpaper type has *Open Reiwand*, shown while the app is installed. If the
+app cannot be opened, the page says so. When the wallpaper service does not answer, the desktop
+says that it is not running and that it starts again by itself; the technical reason goes to the
+log of Plasma.
+
 ## Lock screen
 
 1. Open *System Settings* → *Screen Locking*.
@@ -41,7 +49,7 @@ The Reiwand tray icon keeps the operations used most at hand, with the look of t
 
 - the wallpaper of each screen, with its name and *Favorite* (with several screens, one row each,
   with *Previous* and *Next* for the list that runs there);
-- the permissions the wallpaper has, as switches you can turn off;
+- the permissions the wallpaper declares, as switches, also while it is still or paused;
 - *Previous*, pause or resume, *Next*, mute and the volume;
 - *Change wallpaper…*, which opens the library picker;
 - *Open Reiwand*, also from a click on the picture.

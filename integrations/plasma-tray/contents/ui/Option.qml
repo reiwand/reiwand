@@ -7,7 +7,7 @@ T.AbstractButton {
     id: option
 
     property string glyph
-    property string hint
+    property var keys: []
     property string weight: "regular"
     property bool more: false
     property bool open: false
@@ -49,12 +49,35 @@ T.AbstractButton {
             wrapMode: Text.Wrap
         }
 
-        Words {
-            visible: option.hint !== ""
-            text: option.hint
-            soft: true
-            color: option.enabled ? Look.mist : Look.mistLow
-            font.pixelSize: Look.tFoot
+        Row {
+            visible: option.keys.length > 0
+            spacing: Look.e1
+            Accessible.ignored: true
+
+            Repeater {
+                model: option.keys
+
+                delegate: Rectangle {
+                    required property string modelData
+
+                    width: Math.max(Look.keyWidth, cap.implicitWidth + Look.e2 * 2)
+                    height: Look.keyHeight
+                    radius: Look.keyRadius
+                    color: Look.nightHigh
+                    border.width: Look.line
+                    border.color: Look.nightLine
+
+                    Words {
+                        id: cap
+
+                        anchors.centerIn: parent
+                        text: parent.modelData
+                        color: option.enabled ? Look.frost : Look.mistLow
+                        font.pixelSize: Look.tKey
+                        font.weight: Font.DemiBold
+                    }
+                }
+            }
         }
 
         Glyph {

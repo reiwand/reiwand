@@ -100,6 +100,7 @@ enum Input { Audio, Pointer, Clicks, Network, Rgb, Media, MediaNetwork, AudioNet
 struct SceneInputs {
     scene: String, audio: bool, pointer: bool, clicks: bool, network: bool, rgb: bool, media: bool, title: String,
     key: String, granted: Vec<Input>, without: BTreeSet<Input>, undecided: BTreeSet<Input>,
+    declared: BTreeSet<Input>,
 }
 struct MediaStatus {
     listening: bool, players: u32, playing: bool, track: bool, cover: bool, remote_covers: bool, using: Vec<String>,

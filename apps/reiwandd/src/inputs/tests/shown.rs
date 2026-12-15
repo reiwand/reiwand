@@ -174,3 +174,19 @@ fn a_shown_scene_lists_what_it_runs_without_and_what_is_undecided() {
     assert_eq!(control.undecided(SEA, "sha256:aa"), open);
     assert!(control.undecided(SEA, "sha256:bb").is_empty());
 }
+
+#[test]
+fn a_still_scene_keeps_listing_what_it_declares_and_uses_nothing() {
+    let view = View { active: true, covered: false, unseen: false, rect: None, clicks: false };
+    let mut control = Control::default();
+    let mut still = scene(SEA, "sha256:aa", false, false);
+    still.declared = [Input::Audio, Input::Pointer].into();
+    control.shown.insert("DP-1".into(), still.clone());
+    control.views.insert("DP-1".into(), view);
+    control.grants.extend(bound("sha256:aa", &[Input::Audio]));
+    control.fill(&mut still);
+    assert_eq!(still.granted, [Input::Audio].into());
+    assert!(still.undecided.is_empty(), "a still scene asks nothing: {:?}", still.undecided);
+    assert!(control.wants(Input::Audio).is_empty() && control.wants(Input::Pointer).is_empty());
+    assert_eq!(control.package(SEA, None).map(|(key, _)| key).ok(), Some("sha256:aa".into()));
+}

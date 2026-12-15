@@ -35,8 +35,7 @@ Item {
         id: pill
 
         anchors.fill: parent
-        anchors.topMargin: Look.line * 2
-        anchors.bottomMargin: Look.line * 2
+        anchors.margins: Look.e1
         visible: light.lit
         radius: height / 2
         color: Qt.rgba(Look.frost.r, Look.frost.g, Look.frost.b, 0.1)

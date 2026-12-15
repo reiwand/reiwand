@@ -49,16 +49,10 @@ FocusScope {
             explain: detail.provider.next_sync ? App.tr("The next update comes %1.", App.time(detail.provider.next_sync)) : ""
         }
 
-        Text {
+        SourceFault {
             width: photos.width
-            leftPadding: Look.rowSide
-            rightPadding: Look.rowEnd
-            visible: !!detail.provider.last_error
-            text: detail.provider.last_error ? Faults.source(detail.kind.name, detail.provider.last_error) : ""
-            wrapMode: Text.WordWrap
-            font.family: Look.textFont
-            font.pixelSize: Look.tFoot
-            color: Tone.of("amber", false, Look.mist)
+            name: detail.kind?.name ?? ""
+            error: detail.provider.last_error ?? ""
         }
 
         ListRow {

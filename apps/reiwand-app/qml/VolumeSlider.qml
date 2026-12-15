@@ -50,6 +50,8 @@ Item {
             id: button
 
             anchors.verticalCenter: parent.verticalCenter
+            implicitWidth: Look.controlHeight
+            implicitHeight: Look.controlHeight
             visible: volume.speaker !== ""
             icon.name: volume.speaker
             text: volume.speakerText

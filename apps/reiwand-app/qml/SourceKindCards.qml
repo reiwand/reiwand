@@ -162,8 +162,11 @@ FocusScope {
 
                                 Column {
                                     anchors.verticalCenter: parent.verticalCenter
+                                    width: parent.width - Look.kindIcon - Look.e3
 
                                     Text {
+                                        width: parent.width
+                                        elide: Text.ElideRight
                                         text: kindCard.modelData.line
                                         font.family: Look.textFont
                                         font.pixelSize: Look.tBody
@@ -192,6 +195,5 @@ FocusScope {
                 }
             }
         }
-
     }
 }

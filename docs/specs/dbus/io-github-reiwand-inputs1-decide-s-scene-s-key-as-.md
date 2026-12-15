@@ -18,7 +18,11 @@ ask the user`). The app closes its question on `Unconfirmed` and says to confirm
 notification. `InvalidArgs` for an unknown input, an input in both lists or a malformed
 id; nothing is changed then. Inputs left out of both lists keep their state. The inputs in `deny`
 stay off, the scene runs without them and `shown` lists them in `without`; the ones the user has not
-answered yet are in `undecided`. A scene that asks for several inputs at once gets one notification
+answered yet are in `undecided`. `declared` lists every input the package declares (and the ones
+the scene uses now), whether it uses them at this moment or not: a scene that is still, or that
+uses an input only at some quality or after a script reads it, keeps its entry in `shown` with
+those inputs, so a client can show its switches the whole time; it captures and asks only for
+what it uses now (the booleans), and `Decide` works for it. A scene that asks for several inputs at once gets one notification
 for all of them, with *Allow* and *Not now* for each input, and its answer is applied as `Decide`
 does; the scene starts meanwhile without what is not allowed.
 

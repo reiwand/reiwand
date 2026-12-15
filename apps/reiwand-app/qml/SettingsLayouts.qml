@@ -26,10 +26,10 @@ FocusScope {
     function act(profile, row, word) {
         chosen = profile;
         opener = row;
-        if (word.panel === undefined)
-            App.act("Activate", [profile.uid], "Profiles1");
+        if (word.menu)
+            Qt.callLater(() => actions.open());
         else
-            Qt.callLater(() => [rules, renamer, confirm][word.panel].open());
+            App.act("Activate", [profile.uid], "Profiles1");
     }
 
     implicitHeight: rows.height
@@ -55,17 +55,10 @@ FocusScope {
                         }
                     ]).concat([
                     {
-                        "text": App.tr("Rules…"),
-                        "panel": 0
-                    },
-                    {
-                        "text": App.tr("Rename…"),
-                        "panel": 1
-                    },
-                    {
-                        "text": App.tr("Delete…"),
-                        "tone": "coral",
-                        "panel": 2
+                        "text": App.tr("Actions"),
+                        "icon": "caret-down",
+                        "trailing": true,
+                        "menu": true
                     }
                 ])
                 onWorded: index => part.act(modelData, layout, words[index])
@@ -107,6 +100,29 @@ FocusScope {
         profile: part.chosen
     }
 
+    OptionMenu {
+        id: actions
+
+        opener: part.opener
+        title: part.chosen?.name ?? ""
+        options: [
+            {
+                "text": App.tr("Rules…"),
+                "icon": "sliders-horizontal"
+            },
+            {
+                "text": App.tr("Rename…"),
+                "icon": "pencil-simple"
+            },
+            {
+                "text": App.tr("Remove…"),
+                "icon": "trash",
+                "tone": "coral"
+            }
+        ]
+        onChosen: index => Qt.callLater(() => [rules, renamer, confirm][index].open())
+    }
+
     SettingsLayoutSave {
         id: saver
 
@@ -117,10 +133,10 @@ FocusScope {
         id: confirm
 
         opener: part.opener
-        title: part.chosen ? App.tr("Delete the layout “%1”?", part.chosen.name) : ""
+        title: part.chosen ? App.tr("Remove the layout “%1”?", part.chosen.name) : ""
         text: App.tr("The wallpapers and the screens stay as they are now.")
         quiet: App.tr("Cancel")
-        primary: App.tr("Delete")
+        primary: App.tr("Remove")
         primaryIcon: "trash"
         destructive: true
         onAccepted: App.act("Delete", [part.chosen.uid], "Profiles1")

@@ -62,7 +62,7 @@ impl Inputs {
     fn get_inputs(&self) -> String {
         let shown = |key: &str, granted: &[&str]| {
             json!({"scene": "org.example.sea", "audio": true, "pointer": false, "clicks": true, "network": false, "rgb": false, "media": false,
-                "title": "Sea", "key": key, "granted": granted, "without": [], "undecided": []})
+                "title": "Sea", "key": key, "granted": granted, "without": [], "undecided": [], "declared": ["audio", "clicks"]})
         };
         let shown = json!({"DP-1": shown("key:signer", &["audio"]), "DP-2": shown("sha256:other", &[])});
         json!({"model": 1, "serial": 9, "capturing": true, "tracking": false,

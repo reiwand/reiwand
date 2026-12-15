@@ -1,4 +1,4 @@
-use super::{SceneInputs, hub};
+use super::{Input, SceneInputs, hub};
 use crate::compositor::lock;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -6,11 +6,12 @@ pub(crate) fn needs(
     output: &str,
     (scene, title, key): (&str, &str, &str),
     [audio, pointer, clicks, network, rgb, media]: [bool; 6],
+    declared: BTreeSet<Input>,
 ) {
     let Some(hub) = hub() else { return };
     let (scene, title, key, granted) = (scene.into(), title.into(), key.into(), BTreeSet::new());
     let (without, undecided) = (BTreeSet::new(), BTreeSet::new());
-    let need = SceneInputs {
+    let mut need = SceneInputs {
         scene,
         audio,
         pointer,
@@ -23,8 +24,10 @@ pub(crate) fn needs(
         granted,
         without,
         undecided,
+        declared,
     };
-    let wants = audio || pointer || clicks || network || rgb || media;
+    need.declared.extend(need.wanted());
+    let wants = !need.declared.is_empty();
     let (changed, left) = record(&mut lock(&hub.control).shown, output, wants.then_some(need));
     left.inspect(|scene| crate::confirm::withdraw(scene));
     if changed {

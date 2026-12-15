@@ -418,8 +418,17 @@ msgstr "Ninguna pantalla muestra Reiwand"
 
 #: integrations/plasma-tray/contents/ui/Notice.qml
 #, kde-format
-msgid "Choose Reiwand as the wallpaper type in the desktop settings."
-msgstr "Elige Reiwand como tipo de fondo en los ajustes del escritorio."
+msgid "Use Reiwand on this desktop"
+msgstr "Usar Reiwand en este escritorio"
+
+#: integrations/plasma-tray/contents/ui/Notice.qml
+#, kde-format
+msgid ""
+"Plasma did not take the change; choose Reiwand as the wallpaper type in the "
+"desktop settings."
+msgstr ""
+"Plasma no aceptó el cambio; elige Reiwand como tipo de fondo en los ajustes "
+"del escritorio."
 
 #: integrations/plasma-tray/contents/ui/Restart.qml
 #, kde-format
@@ -488,16 +497,6 @@ msgstr "En pausa"
 
 #: integrations/plasma-tray/contents/ui/Updated.qml
 #, kde-format
-msgid "A new version of Reiwand is installed"
-msgstr "Hay una versión nueva de Reiwand instalada"
-
-#: integrations/plasma-tray/contents/ui/Updated.qml
-#, kde-format
-msgid "Reiwand was updated"
-msgstr "Reiwand se actualizó"
-
-#: integrations/plasma-tray/contents/ui/Updated.qml
-#, kde-format
 msgid ""
 "Reiwand %1 is installed, but %2 is still running. Restart it to use the new "
 "one: the wallpaper plugin and this tray are refreshed, and Plasma starts "
@@ -531,13 +530,13 @@ msgstr ""
 
 #: integrations/plasma-tray/contents/ui/Updated.qml
 #, kde-format
-msgid "Restart Reiwand"
-msgstr "Reiniciar Reiwand"
+msgid "Restart to finish the update"
+msgstr "Reinicia para terminar la actualización"
 
 #: integrations/plasma-tray/contents/ui/Updated.qml
 #, kde-format
-msgid "Restart Plasma"
-msgstr "Reiniciar Plasma"
+msgid "Restart"
+msgstr "Reiniciar"
 
 #: integrations/plasma-tray/contents/ui/Updated.qml
 #, kde-format

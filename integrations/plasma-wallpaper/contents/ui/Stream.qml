@@ -99,7 +99,10 @@ Item {
         requesting = false;
         if (owned !== output)
             release();
-        error = reply?.error?.message || i18nd("plasma_wallpaper_io.github.reiwand", "the daemon (reiwandd) is not running");
+        const name = String(reply?.error?.name ?? "").split(".").pop();
+        console.info("reiwand-wallpaper: " + (reply?.error?.name ?? "no reply") + ": " + (reply?.error?.message ?? ""));
+        const gone = !reply?.error || ["ServiceUnknown", "NameHasNoOwner", "NoReply", "Timeout"].includes(name);
+        error = gone ? i18nd("plasma_wallpaper_io.github.reiwand", "Reiwand's wallpaper service is not running. It starts again by itself within a minute.") : i18nd("plasma_wallpaper_io.github.reiwand", "Reiwand cannot show a wallpaper on this screen right now.");
     }
 
     onPixelsChanged: resize.restart()

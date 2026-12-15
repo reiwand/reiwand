@@ -2,6 +2,7 @@ use super::SceneInput;
 use super::scene::SceneState;
 use super::state::State;
 use crate::inputs;
+use reiwand_core::model::Input;
 use reiwand_scene::{AudioFrame, Uses};
 use reiwand_script::Mode;
 use std::time::Instant;
@@ -14,10 +15,20 @@ pub(super) fn declare(output: &str, scene: Option<&SceneState>) {
     if !lit {
         crate::rgb::forget(output);
     }
+    let declared = pack.and_then(|p| p.inputs).map(|d| {
+        let all = [
+            (d.audio, Input::Audio),
+            (d.cursor, Input::Pointer),
+            (d.clicks, Input::Clicks),
+            (d.media, Input::Media),
+        ];
+        all.into_iter().chain([(lit, Input::Rgb)]).filter(|(on, _)| *on).map(|(_, input)| input).collect()
+    });
     inputs::needs(
         output,
         named.unwrap_or_default(),
         [uses.audio, uses.cursor, uses.clicks, false, lit, uses.media],
+        declared.unwrap_or_default(),
     );
 }
 
@@ -27,7 +38,12 @@ pub(super) fn declare_page(output: &str, page: &crate::pages::PageSpec) {
         crate::rgb::forget(output);
     }
     let named = (p.props.id.as_str(), p.props.title.as_str(), p.key.as_str());
-    inputs::needs(output, named, [audio, pointer, clicks, !p.network.is_empty(), rgb, media]);
+    inputs::needs(
+        output,
+        named,
+        [audio, pointer, clicks, !p.network.is_empty(), rgb, media],
+        Default::default(),
+    );
 }
 
 struct Live {

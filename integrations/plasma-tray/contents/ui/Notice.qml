@@ -11,6 +11,18 @@ ColumnLayout {
     readonly property bool broken: daemon.pollError !== ""
 
     visible: broken || screens === 0
+
+    function useReiwand() {
+        daemon.actionError = "";
+        daemon.send({
+            "service": "org.kde.plasmashell",
+            "path": "/PlasmaShell",
+            "iface": "org.kde.PlasmaShell",
+            "member": "evaluateScript",
+            "signature": "(s)",
+            "arguments": ["var all = desktops(); for (var i = 0; i < all.length; i++) all[i].wallpaperPlugin = \"io.github.reiwand\";"]
+        }, () => daemon.refresh("state"), reply => daemon.actionError = daemon.faults.logged(reply, i18n("Plasma did not take the change; choose Reiwand as the wallpaper type in the desktop settings.")));
+    }
     spacing: Look.e2
 
     Glyph {
@@ -28,13 +40,12 @@ ColumnLayout {
         wrapMode: Text.Wrap
     }
 
-    Words {
-        Layout.fillWidth: true
+    Command {
+        Layout.alignment: Qt.AlignHCenter
         visible: !notice.broken
-        text: i18n("Choose Reiwand as the wallpaper type in the desktop settings.")
-        soft: true
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.Wrap
+        glyph: "monitor"
+        text: i18n("Use Reiwand on this desktop")
+        onClicked: notice.useReiwand()
     }
 
     RowLayout {

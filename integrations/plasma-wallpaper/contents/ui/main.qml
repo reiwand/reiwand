@@ -31,7 +31,7 @@ WallpaperItem {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         color: "#a0a0a0"
-        text: i18nd("plasma_wallpaper_io.github.reiwand", "Reiwand: %1", stream.error)
+        text: stream.error
     }
 
     Coverage {

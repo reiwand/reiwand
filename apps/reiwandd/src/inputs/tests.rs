@@ -48,6 +48,7 @@ fn scene(scene: &str, key: &str, audio: bool, pointer: bool) -> SceneInputs {
         granted,
         without: Default::default(),
         undecided: Default::default(),
+        declared: Default::default(),
     }
 }
 

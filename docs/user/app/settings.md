@@ -45,7 +45,7 @@ on every lock screen" picks it for all of them.
 | "Less motion" | Like the system, Always, Never. |
 | "Pause" | Full screen, battery and lock. |
 | "More of …" | What belongs to that screen: wallpaper, general fit, background color and, with several screens, HDR. |
-| "Layouts" | Each layout has Use it, Rules…, Rename… and Delete… on its row. |
+| "Layouts" | Each layout has Use it on its row, and Rules…, Rename… and Remove… under Actions. |
 | "Save this layout…" | Saves what each screen shows now, under a name. |
 
 With one screen nothing says "On every screen"; with several, the rows that apply to all of them

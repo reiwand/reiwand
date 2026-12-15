@@ -14,8 +14,17 @@ msgstr ""
 
 #: integrations/plasma-wallpaper/contents/ui/Stream.qml
 #, kde-format
-msgid "the daemon (reiwandd) is not running"
-msgstr "el servicio (reiwandd) no se está ejecutando"
+msgid ""
+"Reiwand's wallpaper service is not running. It starts again by itself within "
+"a minute."
+msgstr ""
+"El servicio de fondos de Reiwand no se está ejecutando. Vuelve a arrancar "
+"solo en menos de un minuto."
+
+#: integrations/plasma-wallpaper/contents/ui/Stream.qml
+#, kde-format
+msgid "Reiwand cannot show a wallpaper on this screen right now."
+msgstr "Reiwand no puede mostrar un fondo en esta pantalla ahora."
 
 #: integrations/plasma-wallpaper/contents/ui/config.qml
 #, kde-format
@@ -31,7 +40,11 @@ msgstr ""
 msgid "Open Reiwand"
 msgstr "Abrir Reiwand"
 
-#: integrations/plasma-wallpaper/contents/ui/main.qml
+#: integrations/plasma-wallpaper/contents/ui/config.qml
 #, kde-format
-msgid "Reiwand: %1"
-msgstr "Reiwand: %1"
+msgid ""
+"Reiwand could not be opened. Open it from the application menu, or use its "
+"icon in the system tray."
+msgstr ""
+"No se pudo abrir Reiwand. Ábrelo desde el menú de aplicaciones o usa su "
+"icono en la bandeja del sistema."

@@ -117,6 +117,7 @@ pub(super) fn show(hub: &Hub, scene: &str, output: &str, key: &str) {
         granted,
         without: Default::default(),
         undecided: Default::default(),
+        declared: Default::default(),
     };
     lock(&hub.control).shown.insert(output.into(), shown);
 }

@@ -8,6 +8,7 @@ ControlButton {
     readonly property alias level: volume
 
     activeFocusOnTab: false
+    lights: false
     text: App.tr("Volume")
 
     VolumeSlider {

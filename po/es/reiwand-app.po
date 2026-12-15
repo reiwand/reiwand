@@ -16557,8 +16557,8 @@ msgid "Delete it…"
 msgstr "Eliminarla…"
 
 #: apps/reiwand-app/qml/SettingsLayouts.qml
-msgid "Delete the layout “%1”?"
-msgstr "¿Eliminar la disposición «%1»?"
+msgid "Remove the layout “%1”?"
+msgstr "¿Quitar la disposición «%1»?"
 
 #: apps/reiwand-app/qml/SettingsLayouts.qml
 msgid "The wallpapers and the screens stay as they are now."
@@ -17552,6 +17552,30 @@ msgstr "%1 respondió con el error %2"
 #: apps/reiwand-app/qml/SourceCard.qml
 msgid "It could not reach %1"
 msgstr "No se pudo llegar a %1"
+
+#: apps/reiwand-app/qml/facade/Faults.qml
+msgid "%1 does not answer"
+msgstr "%1 no responde"
+
+#: apps/reiwand-app/qml/facade/Faults.qml
+msgid "%1 sent an answer Reiwand cannot read"
+msgstr "%1 envió una respuesta que Reiwand no puede leer"
+
+#: apps/reiwand-app/qml/facade/Faults.qml
+msgid "%1 could not bring photos"
+msgstr "%1 no pudo traer fotos"
+
+#: apps/reiwand-app/qml/SourceFault.qml
+msgid "More in the system log: %1"
+msgstr "Más en el registro del sistema: %1"
+
+#: apps/reiwand-app/qml/SourceFault.qml
+msgid "Copy details"
+msgstr "Copiar detalles"
+
+#: apps/reiwand-app/qml/SourceFault.qml
+msgid "Details copied"
+msgstr "Detalles copiados"
 
 #: apps/reiwand-app/qml/SourceCard.qml
 msgid "The %1 photos it already brought stay in your library."

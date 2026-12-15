@@ -120,6 +120,7 @@ FocusScope {
             QQC2.Button {
                 id: refreshing
 
+                visible: !card.broken || card.provider.state === "needs_secret"
                 flat: true
                 enabled: !card.syncing && card.provider.state !== "needs_secret"
                 text: App.tr("Update")

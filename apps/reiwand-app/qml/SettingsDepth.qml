@@ -32,12 +32,12 @@ FocusScope {
 
         ListRow {
             text: App.tr("Smart fill")
-            note: fill.error !== "" ? fill.error : App.tr("A better fill when photos move")
+            readonly property string state: fill.busy ? [fill.fetching ? App.tr("Downloading") : App.tr("Working"), fill.percent >= 0 ? App.tr("%1 %", fill.percent) : ""].filter(t => t).join(" ") : !fill.lama ? "" : fill.installed ? App.tr("Installed") : App.tr("Not installed")
+
+            note: fill.error !== "" ? fill.error : [state, App.tr("A better fill when photos move")].filter(t => t).join(" · ")
             noteTone: fill.error !== "" ? "coral" : ""
             status: fill.error === "" && fill.verified ? App.tr("The smart fill is whole") : ""
             statusTone: "sprout"
-            value: fill.busy ? (fill.fetching ? App.tr("Downloading") : App.tr("Working")) : !fill.lama ? "" : fill.installed ? App.tr("Installed") : App.tr("Not installed")
-            number: fill.busy && fill.percent >= 0 ? App.tr("%1 %", fill.percent) : ""
             words: [
                 {
                     "text": App.tr("Download"),
