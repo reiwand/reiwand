@@ -37,7 +37,7 @@ RowLayout {
             id: word
 
             font: name.font
-            text: name.text.split(" ").reduce((long, part) => part.length > long.length ? part : long, "")
+            text: name.text.split(" ").reduce((widest, part) => part.length > widest.length ? part : widest, "")
         }
     }
 
