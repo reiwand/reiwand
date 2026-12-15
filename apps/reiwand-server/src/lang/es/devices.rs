@@ -29,10 +29,6 @@ pub const TEXTS: super::Texts = &[
         "Upload it from the desktop app or from your Account page. For someone else to install what you publish, give them an invitation from People and the repository address on this page.",
         "Súbelo desde la app de escritorio o desde tu página de cuenta. Para que otra persona instale lo que publicas, dale una invitación desde Personas y la dirección del repositorio que está en esta página.",
     ),
-    (
-        "Signed-out devices have to sign in again.",
-        "Los dispositivos desconectados tienen que volver a iniciar sesión.",
-    ),
     ("For the app", "Para la app"),
     (
         "For the devices of your network. The server makes its own certificate.",

@@ -172,7 +172,7 @@ pub fn body(p: &People) -> Markup {
         }
         section.section #accounts aria-labelledby="accounts-title" {
             h2 #accounts-title { (t("Accounts")) }
-            p.intro { (t("The role of each account is changed only here. Suspending an account closes its sessions.")) }
+            p.intro { (t("Suspending an account closes its sessions.")) }
             (account_rows(p))
         }
         @if !p.repos.is_empty() { (super::rights::section(p)) }

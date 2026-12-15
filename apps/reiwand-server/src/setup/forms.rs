@@ -10,7 +10,6 @@ pub fn account(app: &App, handle: Option<&str>, error: Option<&str>) -> Markup {
         (summary(app, 1))
         section {
             h2.section-title { (t("Administrator account")) }
-            p.intro { (t("With this account you get in to manage, review and upload.")) }
             form.form.separated method="post" action="/setup/account" {
                 (field(t("Handle"), html! {
                     input name="handle" autocomplete="username" required minlength="3" maxlength="32" value=[handle]

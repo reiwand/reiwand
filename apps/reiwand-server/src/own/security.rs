@@ -13,7 +13,6 @@ fn password() -> Markup {
             (checkbox(html! { input type="checkbox" name="devices" value="true"; }, t("Also sign out every device"), None))
             p.text { (t("A new password signs out every other session and deletes your access tokens. Your \
                 devices stay linked unless you also sign them out.")) }
-            p.text { (t("Signed-out devices have to sign in again.")) }
             (form_actions(button(Kind::Plain, t("Change password"))))
         }
     }

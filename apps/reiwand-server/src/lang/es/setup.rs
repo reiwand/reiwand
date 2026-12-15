@@ -2,11 +2,6 @@ pub const TEXTS: super::Texts = &[
     ("Your wallpaper server", "Tu servidor de fondos"),
     ("It is running", "Está en marcha"),
     ("It still needs setting up: four steps", "Falta configurarlo: cuatro pasos"),
-    ("Your server is running.", "Tu servidor está en marcha."),
-    (
-        "Four steps are left before other people install wallpapers from here. To start, write the setup token.",
-        "Faltan cuatro pasos para que otras personas instalen fondos desde aquí. Para empezar, escribe el código de arranque.",
-    ),
     (
         "The server writes it in its messages the first time it starts.",
         "El servidor lo escribe en sus mensajes la primera vez que arranca.",
@@ -94,8 +89,4 @@ pub const TEXTS: super::Texts = &[
     ),
     ("{2} {1}, {3}", "{1} de {2} de {3}"),
     ("Administrator account", "Cuenta de administrador"),
-    (
-        "With this account you get in to manage, review and upload.",
-        "Con esta cuenta entras a administrar, revisar y subir.",
-    ),
 ];

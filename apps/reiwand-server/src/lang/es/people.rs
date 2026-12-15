@@ -50,8 +50,5 @@ pub const TEXTS: super::Texts = &[
         "Create an invitation and give it to whoever you want to get in: it reaches them as a link or a QR code. Their account appears here when they use it.",
         "Crea una invitación y dásela a quien quieras que entre: le llega como enlace o como código QR. Su cuenta aparece aquí cuando la use.",
     ),
-    (
-        "The role of each account is changed only here. Suspending an account closes its sessions.",
-        "El rol de cada cuenta se cambia solo aquí. Suspender una cuenta cierra sus sesiones.",
-    ),
+    ("Suspending an account closes its sessions.", "Suspender una cuenta cierra sus sesiones."),
 ];

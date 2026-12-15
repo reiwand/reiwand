@@ -68,10 +68,6 @@ pub fn code(app: &App, wrong: Option<&str>) -> Markup {
         pre.fact { "reiwand-server setup-token" }
     };
     let body = html! {
-        div.empty {
-            b { (t("Your server is running.")) }
-            p { (t("Four steps are left before other people install wallpapers from here. To start, write the setup token.")) }
-        }
         form.form.separated method="post" action="/setup" {
             (field(t("Setup token"), input, help, error))
             details.more open[wrong.is_some()] { summary { (t("Where the code is")) } div.more-body { (where_) } }

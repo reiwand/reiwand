@@ -1,8 +1,4 @@
 pub const TEXTS: super::Texts = &[
-    (
-        "Wallpaper repositories hosted here. Copy the address into Reiwand or open it directly.",
-        "Repositorios de fondos que aloja este servidor. Copia la dirección en Reiwand o ábrela directamente.",
-    ),
     ("Open in Reiwand", "Abrir en Reiwand"),
     ("Address copied", "Dirección copiada"),
     ("Browse the catalog", "Ver el catálogo"),

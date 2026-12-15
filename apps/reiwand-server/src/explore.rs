@@ -70,7 +70,6 @@ fn card(e: &Entry) -> Markup {
 pub async fn list(State(app): St, auth: Option<Auth>) -> Res<Markup> {
     let items = entries(&app, auth.as_ref()).await?;
     let body = html! {
-        p.text { (t("Wallpaper repositories hosted here. Copy the address into Reiwand or open it directly.")) }
         @if items.is_empty() {
             (empty(t("No repositories to show"), html! { (t("This server has no public repositories. If you are a member of a private one, sign in.")) }))
         }
