@@ -15,7 +15,9 @@ and `sides`, which is the second vertex: dragging it around the shape gives the 
 `star` has `size`, `points`, the second tip, and `inner`, the depth of the points; a `line` has
 `start`, `end` and `width`, and moving an end leaves the other where it is by moving `position`;
 `stroke` sets the width of the outline of any shape but a line, and `gradient_from` and
-`gradient_to` the ends of the gradient, which are the center and the edge of a radial one. The
+`gradient_to` the ends of the gradient, which are the center and the edge of a radial one. In the inspector the group of the
+figure (`rect`, `ellipse`, `ring`, `polygon`, `star`, `line`) shows a small drawing of it beside
+its name, made from its fields as they stand, so a number is seen as the shape it gives. The
 handles that resize sit a little inside the box so that they do not cover the grips of the layer.
 `layer figure shape` (`layer`, `handle`, `to`, optional `even`, `at`, `replace`) writes what the
 handle does when it is dragged to `to`, a point of the canvas in pixels; it keeps the limits of the

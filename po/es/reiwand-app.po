@@ -23748,3 +23748,7 @@ msgstr "quitar puntos"
 #: apps/reiwand-app/qml/EditRegionPreview.qml
 msgid "Over the picture, the pointer moves it too."
 msgstr "Sobre la imagen, el puntero también la mueve."
+
+#: apps/reiwand-app/qml/SceneShapeThumb.qml
+msgid "How the shape looks"
+msgstr "Cómo se ve la forma"

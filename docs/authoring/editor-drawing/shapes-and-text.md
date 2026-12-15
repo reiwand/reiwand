@@ -9,7 +9,7 @@ On this page: shapes, their handles, gradients and texts.
 **Steps:**
 
 1. Click **Add a layer** and choose **Shape**. The layer starts as a rectangle.
-2. With the layer chosen, look at the inspector. The "Shape" field is a list of the figures: rectangle, ellipse, ring, polygon, star and line. Each has its own fields (size, radius, sides, points, thickness…).
+2. With the layer chosen, look at the inspector. The "Shape" field is a list of the figures: rectangle, ellipse, ring, polygon, star and line. Each has its own fields (size, radius, sides, points, thickness…). Beside the name of the figure a small drawing shows the result with the values of those fields, and it changes as you type them.
 3. The fill color is the "Fill" field. The outline is the "Stroke" group: click **Add** to have it.
 
 **In the terminal:** `add_layer` with `"kind":"shape"`, and `set` to change the figure or any field. See [actions](../actions.md).

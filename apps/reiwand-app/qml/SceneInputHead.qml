@@ -49,6 +49,14 @@ RowLayout {
         sourceComponent: head.editor
     }
 
+    SceneShapeThumb {
+        readonly property var found: head.field.pointer.match(/\/layers\/\d+\/shape\/(\w+)$/)
+
+        kind: found ? found[1] : ""
+        value: head.field.value
+        visible: found !== null
+    }
+
     QQC2.ToolButton {
         visible: head.field.widget === "group" && !head.field.set
         icon.name: "list-add"
