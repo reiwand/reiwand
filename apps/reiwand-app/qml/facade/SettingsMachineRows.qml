@@ -8,7 +8,12 @@ QtObject {
         return [App.tr("Wallpaper"), App.tr("Remove the wallpaper"), App.tr("General fit"), App.tr("Background color"), App.tr("List in rotation"), App.tr("HDR"), App.tr("Sound of this wallpaper"), App.tr("Volume of this wallpaper"), App.tr("Where the screens are"), App.tr("Filter"), App.tr("Effects left out")].map(text => ({
                     "place": "screen",
                     "text": text
-                }));
+                })).concat([["pause", App.tr("Pause when a full-screen window covers the wallpaper"), App.tr("When you play or watch a film in full screen, the wallpaper stops drawing and uses nothing.")], ["pause", App.tr("Pause on battery")], ["pause", App.tr("Pause with the screen locked")], ["layouts", App.tr("No layout")], ["layouts", App.tr("Save this layout…")]].map(row => Object.assign({
+                    "place": row[0],
+                    "text": row[1]
+                }, row.length > 2 ? {
+                    "explain": row[2]
+                } : {})));
     }
 
     function places() {

@@ -39,13 +39,7 @@ FocusScope {
     readonly property bool hovered: hover.hovered
     readonly property real base: Math.max(Look.rowHeight, label.implicitHeight + Look.e4)
     readonly property real labelEnd: (base + label.implicitHeight) / 2 + Look.e2
-    readonly property bool below: side.visible && room < Look.explainWidth / 2
-    readonly property real room: {
-        let box = row;
-        while (lit && box.parent && !box.clip)
-            box = box.parent;
-        return box.width - row.mapToItem(box, width + Look.explainGap, 0).x - Look.e6;
-    }
+    readonly property bool below: side.visible && side.room < Look.explainWidth / 2
     readonly property color ink: lit ? (off ? Look.frost : Look.night) : off ? Look.mistLow : Look.frost
     readonly property color soft: lit ? (off ? Look.mist : Look.night) : off ? Look.mistLow : Look.mist
 
@@ -82,7 +76,7 @@ FocusScope {
 
     function rename() {
         if (kind === "field")
-            valueBox.rename();
+            valueBox.begin(true);
     }
 
     function act() {

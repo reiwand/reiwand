@@ -69,10 +69,7 @@ FocusScope {
 
     function enter() {
         name.forceActiveFocus(Qt.TabFocusReason);
-        if (editor.page.creator.naming) {
-            editor.page.creator.naming = false;
-            name.rename();
-        }
+        editor.page.creator.claim() && name.rename();
     }
 
     onUidChanged: load()

@@ -60,14 +60,8 @@ Kirigami.Page {
     function activate() {
         if (!entry)
             return;
-        if (locking && entry.missing !== true && String(entry.broken ?? "") === "") {
-            if (locking.output !== "")
-                target = locking.output;
-            tools.lock(entry, locking.every);
-            locking = null;
-            return;
-        }
-        putter ? putter.go() : tools.put(entry.uid);
+        const sound = entry.missing !== true && String(entry.broken ?? "") === "";
+        locking && sound ? tools.locked(entry) : putter ? putter.go() : tools.put(entry.uid);
     }
 
     function open(uid) {

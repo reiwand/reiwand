@@ -61,6 +61,14 @@ Item {
         App.act("SetLockWallpaper", [entry.uid, output], "Daemon1", () => tools && applicationWindow().showPassiveNotification(output !== "" ? App.tr("%1 now shows on the lock screen of %2", title, App.screen(output)) : App.tr("%1 now shows on the lock screen", title)));
     }
 
+    function locked(entry) {
+        const asked = page.locking;
+        page.locking = null;
+        if (asked.output !== "")
+            page.target = asked.output;
+        lock(entry, asked.every);
+    }
+
     function favorite(on) {
         const marked = take();
         App.act("SetFavorite", [marked, on], "Library1", () => tools && on && applicationWindow().favorited(marked.length));

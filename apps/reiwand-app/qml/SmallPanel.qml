@@ -24,21 +24,7 @@ QQC2.Popup {
     readonly property real footWidth: width - 2 * Look.e4 - (main.visible ? main.implicitWidth + Look.e2 : 0) - (calm.visible ? calm.implicitWidth + Look.e2 : 0)
 
     property bool keepOpen: false
-    property var hints: {
-        const at = body.Window.activeFocusItem;
-        const pressed = panel.pressable(at) ? at.text : main.visible && !destructive ? primary : "";
-        const press = pressed !== "" ? [{
-                "keys": ["Intro"],
-                "text": pressed
-            }] : [];
-        return [{
-                "keys": ["Tab"],
-                "text": App.tr("Next part")
-            }].concat(press, [{
-                "keys": ["Esc"],
-                "text": App.tr("Close")
-            }]);
-    }
+    property var hints: keys.hints
 
     signal accepted
     signal rejected
@@ -48,23 +34,6 @@ QQC2.Popup {
         accepted();
         if (!keepOpen)
             close();
-    }
-
-    function pressable(item) {
-        return !!item && item.pressed !== undefined && item.checkable !== undefined && typeof item.text === "string";
-    }
-
-    function pressEnter() {
-        const at = body.Window.activeFocusItem;
-        if (at === calm) {
-            rejected();
-            close();
-        } else if (at !== main && pressable(at)) {
-            if (at.enabled)
-                at.clicked();
-        } else if (main.visible && ready && (at === main || !destructive)) {
-            accept();
-        }
     }
 
     function place() {
@@ -99,15 +68,7 @@ QQC2.Popup {
     onClosed: {
         const back = opener ?? before;
         before = null;
-        Qt.callLater(() => {
-            if (!back || typeof back.forceActiveFocus !== "function")
-                return;
-            for (let at = back.Window.activeFocusItem; at; at = at.parent)
-                if (at === QQC2.Overlay.overlay)
-                    return;
-            back.focus = false;
-            back.forceActiveFocus(Qt.TabFocusReason);
-        });
+        Qt.callLater(() => Keyboard.restore(back));
     }
 
     background: Callout {
@@ -124,6 +85,15 @@ QQC2.Popup {
         }
     }
 
+    PanelKeys {
+        id: keys
+
+        panel: panel
+        body: body
+        main: main
+        calm: calm
+    }
+
     contentItem: FocusScope {
         id: body
 
@@ -132,8 +102,8 @@ QQC2.Popup {
         implicitHeight: column.implicitHeight
         Accessible.role: Accessible.Dialog
         Accessible.name: panel.title
-        Keys.onReturnPressed: panel.pressEnter()
-        Keys.onEnterPressed: panel.pressEnter()
+        Keys.onReturnPressed: keys.pressEnter()
+        Keys.onEnterPressed: keys.pressEnter()
 
         Column {
             id: column

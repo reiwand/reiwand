@@ -13,13 +13,10 @@ RowLayout {
     readonly property alias amount: amountBox
     readonly property color dim: Qt.rgba(Look.night.r, Look.night.g, Look.night.b, 0.25)
 
-    function begin() {
+    function begin(whole) {
         row.kind === "amount" ? amountBox.begin() : row.kind === "field" ? field.forceActiveFocus(Qt.TabFocusReason) : capture.listen();
-    }
-
-    function rename() {
-        field.forceActiveFocus(Qt.TabFocusReason);
-        field.selectAll();
+        if (whole)
+            field.selectAll();
     }
 
     function back(item) {

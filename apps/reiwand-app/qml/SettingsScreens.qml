@@ -13,29 +13,7 @@ FocusScope {
     readonly property var passage: SettingsWords.transition(several, page.output, info, options)
     readonly property string fps: String(options["playback.max_fps"])
     readonly property var rates: ["display", "15", "24", "30", "60", "120"].concat(["display", "15", "24", "30", "60", "120"].includes(fps) ? [] : [fps])
-    readonly property var rows: [adjust, scenes, rate, lowest, change, general, span, calm, pause, more, layouts].map(row => SettingsWords.entry(row)).concat([
-        {
-            "text": App.tr("Pause when a full-screen window covers the wallpaper"),
-            "place": "pause",
-            "explain": App.tr("When you play or watch a film in full screen, the wallpaper stops drawing and uses nothing.")
-        },
-        {
-            "text": App.tr("Pause on battery"),
-            "place": "pause"
-        },
-        {
-            "text": App.tr("Pause with the screen locked"),
-            "place": "pause"
-        },
-        {
-            "text": App.tr("No layout"),
-            "place": "layouts"
-        },
-        {
-            "text": App.tr("Save this layout…"),
-            "place": "layouts"
-        }
-    ]).concat(SettingsMachineRows.screen())
+    readonly property var rows: [adjust, scenes, rate, lowest, change, general, span, calm, pause, more, layouts].map(row => SettingsWords.entry(row)).concat(SettingsMachineRows.screen())
 
     function arrange() {
         column.children = several ? [adjust, screenTitle, scenes, change, more, everyTitle, rate, lowest, pause, general, span, calm, qualityTitle, changeTitle, imageTitle, gap, layouts] : [adjust, qualityTitle, scenes, rate, lowest, pause, changeTitle, change, general, span, calm, imageTitle, more, screenTitle, everyTitle, gap, layouts];

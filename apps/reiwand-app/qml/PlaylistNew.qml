@@ -33,6 +33,12 @@ QtObject {
         });
     }
 
+    function claim() {
+        const was = naming;
+        naming = false;
+        return was;
+    }
+
     function close() {
     }
 }
