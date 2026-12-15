@@ -87,9 +87,16 @@ ColumnLayout {
         }
 
         MouseArea {
+            id: strip
+
             property int dragging: -1
+            property real hover: -1
+            readonly property bool onStop: hover >= 0 && bar.near(hover, Kirigami.Units.gridUnit / Math.max(1, width)) >= 0
 
             anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: dragging >= 0 ? Qt.ClosedHandCursor : onStop ? Qt.SizeHorCursor : bar.stops.length < bar.most ? Qt.CrossCursor : Qt.ArrowCursor
+            onExited: hover = -1
             onPressed: mouse => {
                 dragging = bar.near(mouse.x / width, Kirigami.Units.gridUnit / Math.max(1, width));
                 if (dragging < 0)
@@ -98,6 +105,7 @@ ColumnLayout {
                     holding.hold(true);
             }
             onPositionChanged: mouse => {
+                hover = mouse.x / width;
                 if (dragging >= 0)
                     dragging = bar.moved(dragging, mouse.x / width, true);
             }
@@ -119,6 +127,17 @@ ColumnLayout {
             target: bar
         }
 
+        Rectangle {
+            visible: strip.hover >= 0 && !strip.onStop && strip.dragging < 0 && bar.stops.length < bar.most
+            x: strip.hover * (parent.width - width)
+            y: parent.height - height
+            width: Kirigami.Units.gridUnit / 2
+            height: Kirigami.Units.gridUnit
+            color: "transparent"
+            border.color: Kirigami.Theme.textColor
+            opacity: 0.6
+        }
+
         SceneRepeater {
             id: listed2
 
@@ -134,8 +153,7 @@ ColumnLayout {
                 height: Kirigami.Units.gridUnit
                 color: modelData[1].slice(0, 7)
                 border.color: Kirigami.Theme.textColor
-                border.width: 1
-            }
+                }
         }
     }
 
@@ -176,6 +194,7 @@ ColumnLayout {
         Layout.fillWidth: true
         wrapMode: Text.Wrap
         font.pixelSize: Look.tFoot
-        text: App.tr("Click the bar to add a stop, at most %1, and drag a stop to move it", bar.most)
+        color: Kirigami.Theme.disabledTextColor
+        text: App.tr("%1 of %2 stops", bar.stops.length, bar.most)
     }
 }

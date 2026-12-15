@@ -104,6 +104,7 @@ Canvas {
 
     MouseArea {
         anchors.fill: parent
+        cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
         onPressed: mouse => {
             const p = curve.spot(curve.from[0] + curve.out[0], curve.v0 + curve.out[1]);
             const q = curve.spot(curve.to[0] - curve.back[0], curve.v1 - curve.back[1]);

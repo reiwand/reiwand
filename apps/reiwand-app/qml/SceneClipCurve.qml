@@ -51,7 +51,7 @@ Kirigami.Dialog {
         QQC2.Label {
             Layout.preferredWidth: Kirigami.Units.gridUnit * 20
             wrapMode: Text.Wrap
-            text: !curve.shaped ? App.tr("Handles bend the curve between two keys of numbers or lists of numbers; pick a key that has another after it.") : plot.scalar ? App.tr("Drag the two handles to bend how the number moves between the keys.") : App.tr("Drag the two handles to bend how fast the value goes from one key to the next: the height is the share of the way, from 0 to 1.")
+            text: !curve.shaped ? App.tr("Handles bend the curve between two keys of numbers or lists of numbers; pick a key that has another after it.") : plot.scalar ? App.tr("↑ Value · Time →") : App.tr("↑ Share of the way, 0 to 1 · Time →")
         }
 
         SceneHandlePlot {

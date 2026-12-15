@@ -1456,12 +1456,6 @@ msgid "Blue"
 msgstr "Azul"
 
 #: apps/reiwand-app/qml/EditCurves.qml
-msgid "Click to add a point, drag to move it, double-click to remove it."
-msgstr ""
-"Haz clic para añadir un punto, arrástralo para moverlo y haz doble clic para "
-"quitarlo."
-
-#: apps/reiwand-app/qml/EditCurves.qml
 msgid "Reset this curve"
 msgstr "Restablecer esta curva"
 
@@ -1741,16 +1735,6 @@ msgstr "Quitar el corte"
 msgid "Back to automatic"
 msgstr "Volver a automático"
 
-#: apps/reiwand-app/qml/EditDepthCuts.qml
-msgid ""
-"Cuts group the regions of the picture into layers by their depth. Drag a "
-"handle to move a cut, double-click it to remove it, click the strip to add "
-"one."
-msgstr ""
-"Los cortes reparten las regiones de la imagen en capas según su profundidad. "
-"Arrastra un asa para mover un corte, haz doble clic para quitarlo y clic en "
-"la franja para añadir otro."
-
 #: apps/reiwand-app/qml/EditDepthExport.qml
 msgid "Export the adjusted map…"
 msgstr "Exportar el mapa ajustado…"
@@ -2013,14 +1997,6 @@ msgstr "Dónde están las pantallas"
 #: apps/reiwand-app/qml/EditLayout.qml
 msgid "%1 × %2 mm"
 msgstr "%1 × %2 mm"
-
-#: apps/reiwand-app/qml/EditLayout.qml
-msgid ""
-"Drag a screen to where it really stands; the space between two screens is "
-"their frames."
-msgstr ""
-"Arrastra cada pantalla hasta donde está de verdad; el espacio entre dos "
-"pantallas son sus marcos."
 
 #: apps/reiwand-app/qml/EditLayout.qml apps/reiwand-app/qml/SceneSpan.qml
 msgid "The desktop has not told where its screens are yet."
@@ -8464,19 +8440,6 @@ msgstr ""
 "Las asas curvan el tramo entre dos claves de números o listas de números; "
 "elige una clave que tenga otra después."
 
-#: apps/reiwand-app/qml/SceneClipCurve.qml
-msgid "Drag the two handles to bend how the number moves between the keys."
-msgstr ""
-"Arrastra las dos asas para curvar cómo cambia el número entre las claves."
-
-#: apps/reiwand-app/qml/SceneClipCurve.qml
-msgid ""
-"Drag the two handles to bend how fast the value goes from one key to the "
-"next: the height is the share of the way, from 0 to 1."
-msgstr ""
-"Arrastra las dos asas para curvar lo rápido que va el valor de una clave a "
-"la siguiente: la altura es la parte del camino, de 0 a 1."
-
 #: apps/reiwand-app/qml/SceneClipEdit.qml
 msgid "Add a clip"
 msgstr "Añadir un clip"
@@ -8687,14 +8650,6 @@ msgstr "Carátula anterior"
 #: apps/reiwand-app/qml/SceneCoverPick.qml
 msgid "Shown while nothing plays"
 msgstr "Se ve mientras no suena nada"
-
-#: apps/reiwand-app/qml/SceneCurve.qml
-msgid ""
-"Click to add a point, drag to move it, double-click to remove it. Across is "
-"the life of a particle, up its value."
-msgstr ""
-"Haz clic para añadir un punto, arrástralo para moverlo y haz doble clic para "
-"quitarlo. A lo ancho va la vida de la partícula y hacia arriba su valor."
 
 #: apps/reiwand-app/qml/SceneDepthKnob.qml
 #: apps/reiwand-app/qml/SceneRigDepth.qml
@@ -9685,12 +9640,6 @@ msgstr "Brillo por encima del blanco"
 msgid "Remove the stop"
 msgstr "Quitar la parada"
 
-#: apps/reiwand-app/qml/SceneGradientBar.qml
-msgid "Click the bar to add a stop, at most %1, and drag a stop to move it"
-msgstr ""
-"Pulsa la barra para añadir una parada, %1 como mucho, y arrastra una parada "
-"para moverla"
-
 #: apps/reiwand-app/qml/SceneGraph.qml
 #: apps/reiwand-app/qml/SceneGraphButton.qml
 msgid "Curve editor"
@@ -9969,21 +9918,6 @@ msgid ""
 msgstr ""
 "Las asas curvan el tramo entre dos claves de números, listas de números o "
 "colores; elige una que tenga otra después."
-
-#: apps/reiwand-app/qml/SceneKeyCurve.qml
-msgid ""
-"Drag the two handles to bend how the number moves between the keyframes."
-msgstr ""
-"Arrastra los dos tiradores para curvar cómo cambia el número entre los "
-"fotogramas clave."
-
-#: apps/reiwand-app/qml/SceneKeyCurve.qml
-msgid ""
-"Drag the two handles to bend how fast the value goes from one keyframe to "
-"the next: the height is the share of the way, from 0 to 1."
-msgstr ""
-"Arrastra las dos asas para curvar lo rápido que va el valor de una clave a "
-"la siguiente: la altura es la parte del camino, de 0 a 1."
 
 #: apps/reiwand-app/qml/SceneKeyMenu.qml apps/reiwand-app/qml/SceneTimeBar.qml
 msgid "Curve and base of the keyframe"
@@ -23821,3 +23755,39 @@ msgstr "La vista previa muestra la forma a peso completo."
 #: apps/reiwand-app/qml/SceneWakeRules.qml
 msgid "The scene sleeps when no parameter asks for an input."
 msgstr "La escena duerme cuando ningún parámetro pide una entrada."
+
+#: apps/reiwand-app/qml/EditCurves.qml
+msgid "↑ Output"
+msgstr "↑ Salida"
+
+#: apps/reiwand-app/qml/EditCurves.qml
+msgid "Input →"
+msgstr "Entrada →"
+
+#: apps/reiwand-app/qml/SceneCurve.qml
+msgid "↑ Value"
+msgstr "↑ Valor"
+
+#: apps/reiwand-app/qml/SceneCurve.qml
+msgid "Life →"
+msgstr "Vida →"
+
+#: apps/reiwand-app/qml/SceneGradientBar.qml
+msgid "%1 of %2 stops"
+msgstr "%1 de %2 paradas"
+
+#: apps/reiwand-app/qml/EditLayout.qml
+msgid "The gap between two screens is their frames."
+msgstr "El hueco entre dos pantallas son sus marcos."
+
+#: apps/reiwand-app/qml/EditLayout.qml
+msgid "%1, %2 mm"
+msgstr "%1, %2 mm"
+
+#: apps/reiwand-app/qml/SceneKeyCurve.qml
+msgid "↑ Value · Time →"
+msgstr "↑ Valor · Tiempo →"
+
+#: apps/reiwand-app/qml/SceneKeyCurve.qml
+msgid "↑ Share of the way, 0 to 1 · Time →"
+msgstr "↑ Parte del camino, de 0 a 1 · Tiempo →"

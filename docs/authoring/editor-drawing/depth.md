@@ -56,7 +56,7 @@ The strip shows the depth histogram, **Far** on the left and **Near** on the rig
 3. **Remove the cut** deletes the chosen one (or the last). **Back to automatic** lets the image itself decide.
 4. **Show the layers on the picture** paints each layer's outline tinted.
 
-The window's help says: **Drag a handle to move a cut, double-click to remove it and click on the strip to add another.**
+Over the strip the pointer is a cross and a faint line shows where a click adds a cut.
 
 If the image stays still, a red line says why (see below).
 

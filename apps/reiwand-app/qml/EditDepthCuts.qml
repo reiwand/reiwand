@@ -37,8 +37,7 @@ ColumnLayout {
     function release() {
         const now = page.cutsLive;
         page.cutsLive = null;
-        if (now)
-            put(now);
+        now && put(now);
     }
 
     function add(at) {
@@ -82,8 +81,20 @@ ColumnLayout {
         }
 
         MouseArea {
+            id: strip
+
             anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: cuts.list.length < 5 ? Qt.CrossCursor : Qt.ArrowCursor
             onClicked: mouse => cuts.add(mouse.x / cuts.wide)
+        }
+
+        Rectangle {
+            visible: strip.containsMouse && cuts.list.length < 5
+            x: strip.mouseX - width / 2
+            width: 2
+            height: ruler.height
+            color: Qt.alpha(Kirigami.Theme.textColor, 0.5)
         }
 
         Repeater {
@@ -177,13 +188,6 @@ ColumnLayout {
             enabled: cuts.manual !== undefined
             onClicked: cuts.put([])
         }
-    }
-
-    QQC2.Label {
-        Layout.fillWidth: true
-        text: App.tr("Cuts group the regions of the picture into layers by their depth. Drag a handle to move a cut, double-click it to remove it, click the strip to add one.")
-        wrapMode: Text.Wrap
-        font: Kirigami.Theme.smallFont
     }
 
     QQC2.Label {

@@ -54,13 +54,13 @@ ColumnLayout {
                 width: mm[2] * layout.factor
                 height: mm[3] * layout.factor
                 color: Kirigami.Theme.alternateBackgroundColor
-                border.color: drag.pressed ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                border.color: drag.pressed || drag.containsMouse ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
                 border.width: 2
 
                 QQC2.Label {
                     anchors.fill: parent
                     anchors.margins: Kirigami.Units.smallSpacing
-                    text: shown.modelData.name + "\n" + App.tr("%1 × %2 mm", Math.round(shown.mm[2]), Math.round(shown.mm[3]))
+                    text: shown.modelData.name + "\n" + (shown.moving ? App.tr("%1, %2 mm", Math.round(shown.mm[0] - layout.bounds[0]), Math.round(shown.mm[1] - layout.bounds[1])) : App.tr("%1 × %2 mm", Math.round(shown.mm[2]), Math.round(shown.mm[3])))
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
@@ -73,9 +73,12 @@ ColumnLayout {
                     property point start
 
                     anchors.fill: parent
-                    cursorShape: Qt.SizeAllCursor
+                    hoverEnabled: true
+                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.SizeAllCursor
                     onPressed: mouse => start = mapToItem(board, mouse.x, mouse.y)
                     onPositionChanged: mouse => {
+                        if (!pressed)
+                            return;
                         const at = mapToItem(board, mouse.x, mouse.y), m = shown.modelData.mm;
                         shown.moving = [m[0] + (at.x - start.x) / layout.factor, m[1] + (at.y - start.y) / layout.factor, m[2], m[3]];
                     }
@@ -91,7 +94,7 @@ ColumnLayout {
 
     QQC2.Label {
         Layout.fillWidth: true
-        text: layout.screens.length ? App.tr("Drag a screen to where it really stands; the space between two screens is their frames.") : App.tr("The desktop has not told where its screens are yet.")
+        text: layout.screens.length ? App.tr("The gap between two screens is their frames.") : App.tr("The desktop has not told where its screens are yet.")
         wrapMode: Text.Wrap
         font: Kirigami.Theme.smallFont
     }

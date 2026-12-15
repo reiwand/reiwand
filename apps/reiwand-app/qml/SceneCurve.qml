@@ -11,6 +11,8 @@ ColumnLayout {
     readonly property var points: (held ?? (Array.isArray(input.value) ? input.value : [])).map(p => [Number(p[0]) || 0, Number(p[1]) || 0])
     readonly property var range: Array.isArray(input.field.range) ? input.field.range : [0, Math.max(1, peak)]
     property var held: null
+    property int chosen: -1
+    property var ghost: null
     property real peak: 1
 
     function at(x, y) {
@@ -38,6 +40,12 @@ ColumnLayout {
         item: curve
     }
 
+    QQC2.Label {
+        text: App.tr("↑ Value")
+        font.pixelSize: Look.tFoot
+        color: Kirigami.Theme.disabledTextColor
+    }
+
     Canvas {
         id: plot
 
@@ -58,8 +66,30 @@ ColumnLayout {
             ctx.stroke();
         }
 
-        TapHandler {
-            onTapped: point => curve.send(curve.points.concat([curve.at(point.position.x, point.position.y)]), false)
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.CrossCursor
+            onPositionChanged: mouse => curve.ghost = [mouse.x, mouse.y]
+            onExited: curve.ghost = null
+            onClicked: mouse => {
+                const added = curve.at(mouse.x, mouse.y);
+                const sorted = curve.points.concat([added]).sort((a, b) => a[0] - b[0]);
+                curve.chosen = sorted.indexOf(added);
+                curve.send(sorted, false);
+            }
+        }
+
+        Rectangle {
+            visible: curve.ghost !== null && curve.held === null
+            x: (curve.ghost?.[0] ?? 0) - width / 2
+            y: (curve.ghost?.[1] ?? 0) - height / 2
+            width: Kirigami.Units.gridUnit * 0.7
+            height: width
+            radius: width / 2
+            color: "transparent"
+            border.color: Kirigami.Theme.textColor
+            opacity: 0.6
         }
 
         Repeater {
@@ -76,16 +106,22 @@ ColumnLayout {
                 width: Kirigami.Units.gridUnit * 0.7
                 height: width
                 radius: width / 2
-                color: Kirigami.Theme.textColor
+                color: index === curve.chosen ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
 
                 MouseArea {
                     anchors.fill: parent
                     anchors.margins: -Kirigami.Units.smallSpacing
+                    hoverEnabled: true
+                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                    onEntered: curve.ghost = null
                     onPressed: {
+                        curve.chosen = knob.index;
                         curve.held = curve.points.slice();
                         holding.hold(true);
                     }
                     onPositionChanged: mouse => {
+                        if (!pressed)
+                            return;
                         const p = mapToItem(plot, mouse.x, mouse.y), points = curve.held.slice();
                         points[knob.index] = curve.at(p.x, p.y);
                         curve.held = points;
@@ -105,10 +141,27 @@ ColumnLayout {
         }
     }
 
-    QQC2.Label {
+    RowLayout {
         Layout.fillWidth: true
-        text: App.tr("Click to add a point, drag to move it, double-click to remove it. Across is the life of a particle, up its value.")
-        wrapMode: Text.Wrap
-        font.pixelSize: Look.tFoot
+
+        QQC2.Button {
+            text: App.tr("Remove the point")
+            icon.name: "list-remove"
+            enabled: curve.chosen >= 0 && curve.chosen < curve.points.length
+            onClicked: {
+                curve.send(curve.points.filter((_, i) => i !== curve.chosen), false);
+                curve.chosen = -1;
+            }
+        }
+
+        Item {
+            Layout.fillWidth: true
+        }
+
+        QQC2.Label {
+            text: App.tr("Life →")
+            font.pixelSize: Look.tFoot
+            color: Kirigami.Theme.disabledTextColor
+        }
     }
 }

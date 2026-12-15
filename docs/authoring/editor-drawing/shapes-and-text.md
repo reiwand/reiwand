@@ -63,7 +63,7 @@ reiwand-ctl scene act my-scene layer '{"figure":{"shape":{"layer":"box","handle"
 4. The checkbox of the "Radial" field changes the gradient to radial. Drag its two handles over the shape, which have another color than the others: the first is the center and the second the edge (in a linear one, the start and the end).
 5. To remove the gradient, click the **Remove** button of the "Gradient" group.
 
-The bar says: **Click the bar to add a stop, at most 4, and drag a stop to move it**.
+Over the bar the pointer is a cross where a click adds a stop, with a faint stop where it would go, and a sideways arrow over a stop, which drags; below it the count says how many stops there are of the most it takes (**2 of 4 stops**).
 
 **In the terminal:** `layer` with `figure` and `stop`: `make` creates the gradient with two stops (and `radial`), `clear` removes it, `add`, `move`, `color` and `remove` edit the stops. The stops are kept sorted.
 
