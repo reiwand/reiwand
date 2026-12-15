@@ -5,11 +5,11 @@ pub const TEXTS: super::Texts = &[
     ),
     (
         "In the desktop app, add the repository above from Explore.",
-        "En la app de escritorio, agrega el repositorio de arriba desde Explorar.",
+        "En la app de escritorio, añade el repositorio de arriba desde Explorar.",
     ),
     (
         "What you publish appears in the app of whoever adds this repository.",
-        "Lo que publiques aparece en la app de quien agregue este repositorio.",
+        "Lo que publiques aparece en la app de quien añada este repositorio.",
     ),
     (
         "If you make wallpapers, upload them from here or from the editor.",
@@ -18,7 +18,7 @@ pub const TEXTS: super::Texts = &[
     ("when it is renewed its fingerprint changes", "al renovarlo cambia su huella"),
     (
         "Paste it in Explore → Add a repository, in the app.",
-        "Pégala en la app, en Explorar → Agregar un repositorio.",
+        "Pégala en la app, en Explorar → Añadir un repositorio.",
     ),
     ("Sign in a device with its code", "Iniciar sesión en un dispositivo con su código"),
     (
@@ -44,7 +44,7 @@ pub const TEXTS: super::Texts = &[
     ),
     (
         "In the app, paste the repository address below in Explore → Add a repository.",
-        "En la app, pega la dirección del repositorio de abajo en Explorar → Agregar un repositorio.",
+        "En la app, pega la dirección del repositorio de abajo en Explorar → Añadir un repositorio.",
     ),
     (
         "Remove \"{}\"? It loses its access to your account and, to use it again, you will have to sign in again.",

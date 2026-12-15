@@ -21,7 +21,8 @@ When uploading a package you choose whether it is public or hidden: in the uploa
 
 The *Account* page of the web lets you:
 
-- list your uploads and change the visibility of each version,
+- list your uploads and change the visibility of each version (*Hide from the catalog*, *Show in
+  the catalog*),
 - see and cancel the upload sessions left half done,
 - register, change (with the signature of `pack rotate-key`) and remove online author keys.
 

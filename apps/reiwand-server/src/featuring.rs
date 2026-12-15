@@ -102,7 +102,7 @@ async fn screen(State(app): St, auth: Option<Auth>) -> Res<Response> {
         } } } }
         @for repo in app.repos.ready() {
             form method="post" action={ "/api/v1/r/" (repo.name) "/admin/featured?back=/admin/featured" } {
-                h3 { (repo.name) }
+                h2 { (repo.name) }
                 label { (t("Package id")) input name="id" required; }
                 label { (t("Note")) input name="note" maxlength="200"; }
                 button { (t("Feature")) }

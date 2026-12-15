@@ -1,4 +1,4 @@
-use crate::lang::{t, tf, word};
+use crate::lang::{t, word};
 use crate::ui::{Kind, Row, Tone, button, file_picker, fold, form_actions, rows, status, subheading};
 use crate::web::text;
 use maud::{Markup, html};
@@ -25,7 +25,7 @@ fn change(v: &Value) -> Markup {
     html! { form method="post" action={ "/api/v1/r/" (text(v, "repo")) "/me/packages/" (id) "/visibility?back=/account" } {
         input type="hidden" name="version" value=(version);
         input type="hidden" name="visibility" value=(other);
-        button.button { (tf("Make {}", &[&word(other)])) }
+        button.button { (if other == "public" { t("Show in the catalog") } else { t("Hide from the catalog") }) }
     } }
 }
 

@@ -1,8 +1,8 @@
 pub const TEXTS: super::Texts = &[
     ("Your wallpaper server", "Tu servidor de fondos"),
-    ("It is running", "Está andando"),
+    ("It is running", "Está en marcha"),
     ("It still needs setting up: four steps", "Falta configurarlo: cuatro pasos"),
-    ("Your server is running.", "Tu servidor está andando."),
+    ("Your server is running.", "Tu servidor está en marcha."),
     (
         "Four steps are left before other people install wallpapers from here. To start, write the setup token.",
         "Faltan cuatro pasos para que otras personas instalen fondos desde aquí. Para empezar, escribe el código de arranque.",
@@ -18,7 +18,7 @@ pub const TEXTS: super::Texts = &[
     ("Where the code is", "Dónde está el código"),
     (
         "On the server's computer, open its folder and look at its messages with {}: look for the line «setup token». If more than 24 hours went by or you used it already, ask for a new one in that folder:",
-        "En la computadora del servidor, abre su carpeta y mira sus mensajes con {}: busca la línea «setup token». Si pasaron más de 24 horas o ya lo usaste, pide uno nuevo en esa carpeta:",
+        "En el equipo del servidor, abre su carpeta y mira sus mensajes con {}: busca la línea «setup token». Si pasaron más de 24 horas o ya lo usaste, pide uno nuevo en esa carpeta:",
     ),
     ("Start", "Empezar"),
     ("Set up your server", "Configurar tu servidor"),

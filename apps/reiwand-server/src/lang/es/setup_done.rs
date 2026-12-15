@@ -12,9 +12,10 @@ pub const TEXTS: super::Texts = &[
         "Cada persona añade sus claves de autor desde su cuenta, sin tocar la clave raíz.",
     ),
     ("Closed", "Cerrado"),
+    ("Open sign-up", "Abierto"),
     (
-        "Nobody signs up on their own. What is uploaded is published at once.",
-        "Nadie se registra por su cuenta. Lo que se sube se publica enseguida.",
+        "Only the accounts that exist get in; nobody new signs up. What they upload is published at once.",
+        "Solo entran las cuentas que ya existen; nadie nuevo se registra. Lo que suben se publica enseguida.",
     ),
     ("By invitation", "Por invitación"),
     (

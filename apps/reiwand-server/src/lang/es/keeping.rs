@@ -29,10 +29,10 @@ pub const TEXTS: super::Texts = &[
     ("the daily task stopped running", "la tarea diaria dejó de correr"),
     ("in ./data/backups", "en ./data/backups"),
     ("How to schedule it", "Cómo programarla"),
-    ("On the computer of the server, open its folder.", "En la computadora del servidor, abre su carpeta."),
+    ("On the computer of the server, open its folder.", "En el equipo del servidor, abre su carpeta."),
     (
         "Add a daily task to your task scheduler (cron) that runs {}.",
-        "Agrega una tarea diaria a tu programador de tareas (cron) que ejecute {}.",
+        "Añade una tarea diaria a tu programador de tareas (cron) que ejecute {}.",
     ),
     (
         "The copy is left in {}; this row turns green the next day.",

@@ -57,7 +57,9 @@ pub fn access(app: &App, code: &str) -> Markup {
         Choice {
             value: "closed",
             title: t("Closed"),
-            text: t("Nobody signs up on their own. What is uploaded is published at once."),
+            text: t(
+                "Only the accounts that exist get in; nobody new signs up. What they upload is published at once.",
+            ),
         },
         Choice {
             value: "invite",
@@ -66,7 +68,7 @@ pub fn access(app: &App, code: &str) -> Markup {
         },
         Choice {
             value: "open",
-            title: t("Open"),
+            title: t("Open sign-up"),
             text: t("Anyone can sign up. What new accounts upload waits for your review."),
         },
     ];
