@@ -40,7 +40,7 @@ Column {
     Repeater {
         id: repeater
 
-        model: (App.schema.rules ?? []).filter(field => rules.keys.length > 0 ? rules.keys.includes(field.key) : !["interval", "at"].includes(field.key))
+        model: (App.schema.rules ?? []).filter(field => rules.keys.length > 0 ? rules.keys.includes(field.key) : !["interval", "at", "order"].includes(field.key))
 
         PlaylistRule {
             rules: repeater.parent

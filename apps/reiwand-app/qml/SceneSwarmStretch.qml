@@ -67,17 +67,20 @@ SceneGrid {
         model: stretch.info === null ? [] : [
             {
                 "key": "time",
-                "name": App.tr("Seconds of motion"),
+                "name": App.tr("Motion"),
+                "unit": "s",
                 "to": 1
             },
             {
                 "key": "min",
-                "name": stretch.relative ? App.tr("Shortest, in sides") : App.tr("Shortest, in pixels"),
+                "name": App.tr("Shortest"),
+                "unit": stretch.relative ? App.tr("sides") : "px",
                 "to": stretch.reach
             },
             {
                 "key": "max",
-                "name": stretch.relative ? App.tr("Longest, in sides") : App.tr("Longest, in pixels"),
+                "name": App.tr("Longest"),
+                "unit": stretch.relative ? App.tr("sides") : "px",
                 "to": stretch.reach
             }
         ]
@@ -108,6 +111,10 @@ SceneGrid {
                 onMoved: stretch.put({
                     [row.modelData.key]: Math.round(value * 100) / 100
                 }, true)
+            }
+
+            QQC2.Label {
+                text: Number((stretch.info ?? ({}))[row.modelData.key] ?? 0).toLocaleString(Qt.locale(), "f", 2) + " " + row.modelData.unit
             }
         }
     }

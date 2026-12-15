@@ -27,8 +27,6 @@ RowLayout {
                     "rate": value / 100
                 }
             })
-        QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.text: App.tr("A video plays from 0 to 4 times its speed")
     }
 
     QQC2.CheckBox {

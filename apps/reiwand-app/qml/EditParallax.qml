@@ -143,7 +143,7 @@ ColumnLayout {
     }
 
     Repeater {
-        model: [["strength", App.tr("Intensity"), 0, 0.03, 0.001, 3], ["focus", App.tr("Focus"), 0, 1, 0.01, 2], ["smoothing_ms", App.tr("Smoothing (ms)"), 0, 2000, 10, 0], ["overscan", App.tr("Zoom to hide the edges"), 1, 1.1, 0.005, 3]]
+        model: [["strength", App.tr("Intensity"), 0, 0.03, 0.001, 3], ["focus", App.tr("Focus"), 0, 1, 0.01, 2], ["smoothing_ms", App.tr("Smoothing"), 0, 2000, 10, 0, "ms"], ["overscan", App.tr("Zoom to hide the edges"), 1, 1.1, 0.005, 3]]
 
         delegate: EditSlider {
             required property var modelData
@@ -154,6 +154,7 @@ ColumnLayout {
             to: modelData[3]
             stepSize: modelData[4]
             decimals: modelData[5]
+            unit: modelData[6] ?? ""
             value: tool.parallax[modelData[0]] ?? 0
             onMoved: value => tool.send(modelData[0] === "smoothing_ms" ? "smoothing" : modelData[0], value)
         }

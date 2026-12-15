@@ -71,7 +71,7 @@ ColumnLayout {
                 "radius": tools.radius,
                 "strength": tools.strength
             })
-        rows: [["radius", App.tr("Brush size, in pixels"), 2, 80, 1], ["strength", App.tr("Combing strength"), 0, 1, 0.05]]
+        rows: [["radius", App.tr("Brush size"), 2, 80, 1, "px"], ["strength", App.tr("Combing strength"), 0, 1, 0.05]]
         onEdited: (key, value) => tools[key] = value
     }
 

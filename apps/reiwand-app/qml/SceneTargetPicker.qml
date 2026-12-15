@@ -62,9 +62,13 @@ RowLayout {
             validator: DoubleValidator {
                 locale: "C"
             }
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.text: App.tr("Coordinate %1 of the fixed point, in pixels of the system", modelData[1])
+            Accessible.name: App.tr("Coordinate %1 of the fixed point", modelData[1])
             onEditingFinished: picker.typed(modelData[0], text)
         }
+    }
+
+    QQC2.Label {
+        visible: picker.fixed
+        text: App.tr("px")
     }
 }

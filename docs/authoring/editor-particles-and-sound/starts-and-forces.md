@@ -24,7 +24,7 @@ On this page: control points, starting values, colors, noise, remaps, pulls, flo
 
 **Steps**
 
-1. Each row is a range with two handles: **Life in seconds**, **Speed**, **Direction**, **Size**, **Spin**, **Spin** (speed) and **Alpha**. Each particle takes a value between the two ends.
+1. Each row is a range with two handles: **Life** (in seconds, shown beside the range), **Speed**, **Direction**, **Size**, **Spin**, **Spin** (speed) and **Alpha**. Each particle takes a value between the two ends.
 2. **Curve**: with the slider you tilt the distribution. Below 1 values near the high end are chosen more often, above 1 near the low one.
 3. At each end you can leave **Low end set here** or **Follows SETTING**, so that end follows a user setting (see [editor-properties](../editor-properties.md)).
 

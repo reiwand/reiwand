@@ -16,11 +16,13 @@ RowLayout {
     spacing: Look.desk ? Look.e1 : Look.e2
 
     QQC2.Label {
+        id: name
+
         Layout.fillWidth: true
         Layout.maximumWidth: head.editor === null || !Look.desk ? Number.POSITIVE_INFINITY : DeskLook.label - head.indent
-        Layout.minimumWidth: head.editor === null ? 0 : Math.min(implicitWidth, Look.e7)
+        Layout.minimumWidth: head.editor === null ? 0 : Math.min(implicitWidth, Math.max(Look.e7, Math.ceil(word.advanceWidth)))
         Layout.preferredWidth: head.editor === null ? -1 : Look.desk ? DeskLook.label - head.indent : Math.min(implicitWidth, Look.e8 * 2)
-        text: (head.field.title || SceneWords.label(head.field.key, head.field.pointer)) + (head.field.unit ? " (" + head.field.unit + ")" : "")
+        text: head.field.title || SceneWords.label(head.field.key, head.field.pointer)
         color: !enabled ? Look.mistLow : head.editor === null ? Look.frost : Look.mist
         font.bold: head.field.widget === "group" || head.field.widget === "variant"
         wrapMode: Text.Wrap
@@ -29,6 +31,13 @@ RowLayout {
 
         HoverHandler {
             id: hint
+        }
+
+        TextMetrics {
+            id: word
+
+            font: name.font
+            text: name.text.split(" ").reduce((long, part) => part.length > long.length ? part : long, "")
         }
     }
 
@@ -47,6 +56,12 @@ RowLayout {
         active: head.editor !== null
         visible: active
         sourceComponent: head.editor
+    }
+
+    QQC2.Label {
+        visible: !!head.field.unit
+        text: head.field.unit ?? ""
+        color: Look.mist
     }
 
     SceneShapeThumb {

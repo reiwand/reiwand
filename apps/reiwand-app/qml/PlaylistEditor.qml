@@ -14,6 +14,8 @@ FocusScope {
     readonly property int first: sources.slice(0, Math.max(0, handAt)).reduce((sum, source) => sum + source.count, 0)
     readonly property bool manual: sources.length > 0 ? handAt >= 0 : playlist.query === null || playlist.query === undefined
     readonly property bool bare: sources.length <= 1 && sources.every(source => source.kind === "hand") && (playlist.count ?? 0) === 0
+    readonly property bool hollow: (playlist.count ?? 0) === 0 && sources.every(source => source.count === 0)
+    readonly property bool solo: sources.length === 1 && handAt === 0 && !bare
     readonly property var shownNow: (playlist.outputs ?? []).map(output => (editor.page.screens[output] ?? {}).item ?? "")
     property var items: []
     readonly property alias rows: rows
@@ -25,18 +27,11 @@ FocusScope {
     readonly property alias times: times
     readonly property alias timesRow: every.times
     readonly property alias moreRow: moreRow
+    readonly property alias name: name
+    readonly property alias spot: spot
     readonly property alias empty: empty
     readonly property bool choosing: page.level === "hand" && list.chosen.length > 0
-    readonly property var hints: [{
-            "keys": ["up", "down"],
-            "text": App.tr("Move around")
-        }, {
-            "keys": ["left", "right"],
-            "text": App.tr("Change")
-        }, {
-            "keys": ["Esc"],
-            "text": choosing ? App.tr("Stop choosing") : App.tr("Back")
-        }]
+    readonly property var hints: [{"keys": ["up", "down"], "text": App.tr("Move around")}, {"keys": ["left", "right"], "text": App.tr("Change")}, {"keys": ["Esc"], "text": choosing ? App.tr("Stop choosing") : App.tr("Back")}]
     function load() {
         if (uid !== "")
             App.query("Get", [uid, first, 500], "Playlists1", reply => editor && reply.playlist.uid === editor.uid && editor.fill(editor.list.take(reply)));
@@ -50,12 +45,6 @@ FocusScope {
             App.query("RequestThumbnails", [missing, 256], "Library1", reply => editor && (editor.items = editor.items.map(item => item.thumb || !reply[0][item.uid] ? item : Object.assign({}, item, {
                                 "thumb": reply[0][item.uid]
                             }))));
-    }
-
-    function stop() {
-        const was = playlist;
-        (was.outputs ?? []).forEach(output => App.act("Stop", [output], "Playlists1"));
-        applicationWindow().showPassiveNotification(App.tr("The rotation of “%1” stopped.", was.name), "long", App.tr("Undo"), () => was.outputs.forEach(output => App.act("Start", [was.uid, output], "Playlists1")));
     }
 
     function edit(member, args, done) {
@@ -94,19 +83,10 @@ FocusScope {
         ListRows {
             id: rows
 
-            ListRow {
+            PlaylistRotation {
                 id: rotating
 
-                text: editor.running ? App.tr("Rotating") : App.tr("Stopped")
-                note: editor.running ? editor.page.shelf.note(editor.playlist) : ""
-                words: [editor.running ? {
-                        "text": App.tr("Stop the list"),
-                        "icon": "stop-fill"
-                    } : {
-                        "text": App.trc("playlists", "Start"),
-                        "icon": "play-fill"
-                    }]
-                onWorded: editor.running ? editor.stop() : editor.page.start(editor.playlist)
+                editor: editor
             }
 
             ListRow {
@@ -143,6 +123,14 @@ FocusScope {
                 opener: editor.bare ? empty.source : section.adder
             }
 
+            Item {
+                id: spot
+
+                visible: editor.solo
+                width: parent.width
+                height: editor.list.parent === spot ? editor.list.height : 0
+            }
+
             PlaylistEmpty {
                 id: empty
 
@@ -155,10 +143,20 @@ FocusScope {
             ListRow {
                 id: moreRow
 
-                text: App.tr("More")
+                text: App.tr("Rules and history")
                 kind: "page"
-                note: App.tr("History, search, rules and removing the list")
                 onOpened: editor.page.level = "more"
+            }
+
+            ListRow {
+                text: App.tr("Remove the list")
+                note: App.tr("You can undo it right after")
+                words: [{
+                        "text": App.tr("Remove"),
+                        "icon": "trash",
+                        "tone": "coral"
+                    }]
+                onWorded: editor.page.remove(editor.playlist)
             }
         }
     }

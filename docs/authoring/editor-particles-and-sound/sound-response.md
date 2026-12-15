@@ -49,7 +49,7 @@ See the effect live with **Watch the levels of the sound…**: the progress bar 
 
 1. Choose **Smooth the changes…**. The link gets a smoothing of 0.2 s and the inspector opens it.
 2. Move the **Seconds** control (from 0 to 5) or type the value (up to 60).
-3. For the smoothing to differ going up and going down, turn on **Different speed going up and down**. **Going up (s)** and **Going down (s)** appear.
+3. For the smoothing to differ going up and going down, turn on **Different speed going up and down**. **Going up** and **Going down** appear, each with its seconds beside the box.
 4. The **Response of the smoothing to a step up and down** graph shows how the value reacts to a jump. Below you read “Settles in X s going up and Y s going down”, which are three times the constant.
 
 While the link is chosen, the **Curves** panel shows the same graph and controls on its **Smoothing** tab, with more room; a change there is the same change. With no link chosen, Curves has no such tab.

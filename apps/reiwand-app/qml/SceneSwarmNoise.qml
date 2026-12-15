@@ -63,7 +63,7 @@ ColumnLayout {
             columns: 2
 
             QQC2.Label {
-                text: App.tr("Strength")
+                text: App.tr("Strength") + "\n" + row.modelData.strength.min + " – " + row.modelData.strength.max + " px/s²"
             }
 
             SceneRangeSlider {
@@ -82,8 +82,6 @@ ColumnLayout {
                         "min": Math.round(first.value),
                         "max": Math.round(second.value)
                     }, true)
-                QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.text: App.tr("Pixels per second each second, from %1 to %2", row.modelData.strength.min, row.modelData.strength.max)
             }
 
             QQC2.Label {

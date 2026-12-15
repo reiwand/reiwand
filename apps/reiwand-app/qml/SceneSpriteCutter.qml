@@ -111,7 +111,8 @@ Kirigami.Dialog {
             SceneSpin {
                 id: gridCount
 
-                label: App.tr("Frames (0 for all)")
+                label: App.tr("Frames")
+                zero: App.tr("All")
                 from: 0
                 to: 256
             }

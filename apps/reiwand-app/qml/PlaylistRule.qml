@@ -13,7 +13,7 @@ Column {
     readonly property int screenLength: Number(App.state.options?.["transition.duration_ms"] ?? 0)
     readonly property alias row: row
     readonly property string heading: rules.keys.length > 0 ? "" : key === "days" ? App.tr("When and where") : key === "advance_while_paused" ? App.tr("Each change") : ""
-    readonly property string help: key === "resume" ? App.tr("After a restart it goes on from the last wallpaper shown") : key === "advance_while_paused" ? App.tr("It keeps changing while the wallpaper is paused") : ""
+    readonly property string help: key === "resume" ? App.tr("After a restart it goes on from the last wallpaper shown") : ""
     readonly property alias own: own
     readonly property alias days: dayRows
     readonly property alias times: timeRows

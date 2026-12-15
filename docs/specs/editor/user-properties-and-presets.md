@@ -28,7 +28,10 @@ has. A condition is a JSON object, a map of values, or an expression of the lang
 every keystroke checks it as the validator does, so unknown ids, properties without a value,
 comparisons of values of other kinds, conditions that are not true or false and conditions that
 depend on themselves through other properties show under the field, and only a condition that
-checks is recorded, with `condition`. A problem of a group or a condition points at that field of
+checks is recorded, with `condition`. Under the field a row builds it: a combo of the other
+properties, a combo of `==`, `!=`, `<` and `>` shown in words, a value (a number, true or false as
+they are, any other text in quotes) and *Set*, or *And also*, which joins the part with `&&`; there
+is no tooltip that teaches the syntax. A problem of a group or a condition points at that field of
 the property, and a problem of a preset at its id or at the value it sets.
 
 A slider, a combo or a flag shows *Values by quality level* in place of raw JSON: one row for Q0,

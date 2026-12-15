@@ -14,7 +14,7 @@ Steps and fields:
 2. **Plays:** **Once**, **Repeating** or **Back and forth**.
 3. **Blend the end into the start:** can only be checked when it repeats. It makes the jump unnoticeable when it returns to the start.
 4. **Speed:** bar and text field, from −4 to 4. A negative value plays backward. The bar leaves a single undo step per drag.
-5. **Delay in seconds:** how long the timeline waits before starting.
+5. **Delay:** (seconds, written beside the box) how long the timeline waits before starting.
 6. **Start on its own:** if checked, the timeline starts as soon as the scene loads. If not, it waits for its trigger.
 7. **Started by:** choose a trigger from the list, or **Nothing**. The list has the triggers the scene knows.
 8. **Fire it in the preview:** simulates that trigger in the preview. It starts this timeline and all the timelines and sounds with the same trigger, as the scene would. It is the way to test a timeline that does not start on its own.

@@ -92,7 +92,7 @@ The maps of 3D models' materials are painted in another window: see [editor-3d](
 
 1. Import the image with **Import…** if it is not in the scene yet.
 2. Click **Cut sprites…** in its row. The **Cut the sprites of NAME** window opens.
-3. To cut in a grid, fill in **Rows**, **Columns**, **Margin**, **Spacing** and **Frames (0 for all)**, choose the order (**Left to right, top to bottom**, **Top to bottom, left to right**, **Backwards, by rows** or **Backwards, by columns**) and click **Cut the grid**.
+3. To cut in a grid, fill in **Rows**, **Columns**, **Margin**, **Spacing** and **Frames** (its lowest value reads **All**: every frame of the grid), choose the order (**Left to right, top to bottom**, **Top to bottom, left to right**, **Backwards, by rows** or **Backwards, by columns**) and click **Cut the grid**.
 4. To draw a frame by hand, drag over the image. Drag a frame to move it and its corner to resize it. Each frame carries its number.
 5. Below there is the strip of frames. Choose one and use **Earlier** and **Later** to order it, **Remove the frame** to delete it. **Remove all frames** deletes them all.
 6. The strip's preview plays the frames: **Play** and **Pause**. **Frames per second** sets the speed and **Frames played** limits the animation to the first ones. The extra frames are seen dimmed.

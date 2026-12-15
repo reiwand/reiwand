@@ -23,7 +23,7 @@
     {"id": "length", "type": "float", "help": {}, "label": {}, "max": 256, "min": 0, "prefill": 16, "tools": [], "values": []},
     {"id": "samples", "type": "float", "help": {}, "label": {}, "max": 32, "min": 2, "prefill": 12, "tools": [], "values": []},
     {"id": "follow", "type": "bool", "help": {}, "label": {}, "prefill": false, "tools": [], "values": []},
-    {"id": "shutter", "type": "float", "help": {}, "label": {}, "max": 0.5, "min": 0, "prefill": 0.05, "tools": [], "values": []}
+    {"id": "shutter", "type": "float", "help": {}, "label": {}, "max": 0.5, "min": 0, "prefill": 0.05, "tools": [], "unit": "seconds", "values": []}
   ],
   "passes": [
     {"entry": "fs_blur_motion", "inputs": ["previous"], "output": "next", "scale": 1}

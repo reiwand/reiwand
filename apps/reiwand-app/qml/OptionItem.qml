@@ -14,20 +14,26 @@ Item {
     property bool lit: false
     property string plan
     property bool current: false
+    property bool picking: false
     property real size: Look.tBody
     property int high: Look.optionHeight
     readonly property bool hovered: hover.hovered
-    readonly property color ink: off ? Look.mistLow : lit ? Tone.of(tone, true, Look.night) : Tone.of(tone, false, Look.frost)
+    readonly property bool solid: lit && !off && !picking
+    readonly property color ink: off ? Look.mistLow : Tone.of(tone, solid, solid ? Look.night : Look.frost)
 
     signal clicked
+    signal pointed
 
     implicitHeight: high
     Accessible.role: Accessible.MenuItem
     Accessible.name: note !== "" ? text + ", " + note : text
     Accessible.focused: lit
+    Accessible.checked: current
 
     HoverHandler {
         id: hover
+
+        onHoveredChanged: hovered && !option.off && option.picking && option.pointed()
     }
 
     TapHandler {
@@ -38,7 +44,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Look.radiusSmall
-        color: option.lit && !option.off ? Look.frost : option.hovered && !option.off ? Look.nightHigh : "transparent"
+        color: option.solid ? Look.frost : option.lit && !option.off || option.hovered && !option.off && !option.picking ? Look.nightHigh : "transparent"
     }
 
     RowLayout {
@@ -59,7 +65,7 @@ Item {
             implicitWidth: DeskLook.planMenuWidth
             implicitHeight: DeskLook.planMenuHeight
             root: option.plan
-            ink: option.lit ? Look.night : option.current ? Look.frost : Look.mist
+            ink: option.solid ? Look.night : option.lit || option.current ? Look.frost : Look.mist
         }
 
         Text {
@@ -69,7 +75,7 @@ Item {
             elide: Text.ElideRight
             font.family: Look.textFont
             font.pixelSize: option.size
-            font.weight: (option.lit && !option.off) || option.current ? Font.DemiBold : Font.Normal
+            font.weight: option.lit && !option.off || option.current && !option.picking ? Font.DemiBold : Font.Normal
             color: option.ink
         }
 
@@ -80,7 +86,15 @@ Item {
             elide: Text.ElideRight
             font.family: Look.textFont
             font.pixelSize: Math.min(Look.tFoot, option.size)
-            color: option.off ? Look.mistLow : option.lit ? Look.night : Look.mist
+            color: option.off ? Look.mistLow : option.solid ? Look.night : Look.mist
+        }
+
+        IconImage {
+            visible: option.current && option.picking
+            name: "check-bold"
+            sourceSize: Qt.size(Look.icon, Look.icon)
+            color: Look.frost
+            Accessible.ignored: true
         }
     }
 }

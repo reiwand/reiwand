@@ -131,10 +131,26 @@ QtObject {
         const running = [main.text, main.icon.name, page.shelf.caption(page.shown[index]).includes(App.tr("rotating"))];
         page.shelf.covers.currentIndex = idle;
         const stopped = main.text;
+        const all = page.playlists;
+        page.playlists = all.concat([Object.assign({}, all[idle], {
+                "uid": "hollow",
+                "count": 0,
+                "outputs": []
+            })]);
+        page.shelf.covers.currentIndex = page.shown.length - 1;
+        const reason = CheckKit.find(page.shelf, item => item.text === App.tr("Add wallpapers first"));
+        const hollow = [main.enabled, main.highlighted, reason !== null && page.shelf.hollow];
+        const was = [page.opened, page.level];
+        page.shelf.covers.activated(page.shelf.covers.currentIndex);
+        const went = page.opened;
+        [page.opened, page.level] = was;
+        page.playlists = all;
         page.shelf.covers.currentIndex = 0;
         page.target = target;
         must(running.join() === [App.tr("Stop the list"), "stop-fill", "true"].join(), "a list that rotates offers Start on the shelf: " + running.join());
         must(stopped !== App.tr("Stop the list"), "a stopped list offers to stop");
+        must(hollow.join() === "false,false,true", "an empty list offers Start on the shelf, or does not say why it cannot start: " + hollow.join());
+        must(went === "hollow", "Enter on an empty list does not open its page: " + went);
         must(main.highlighted, "the shelf does not keep its accented Start");
     }
 

@@ -26,6 +26,15 @@ QtObject {
         bar.destroy();
         must(row.words[0].icon === icon, "the stop of the list has another icon than in the header: " + row.words[0].icon + " and " + icon);
         must(row.note === page.shelf.note(page.playlist) && row.note !== "", "the rotation row does not say when the list changes");
+        const kept = page.editor.playlist;
+        page.editor.playlist = Object.assign({}, kept, {
+            "count": 0,
+            "outputs": [],
+            "sources": [{"count": 0, "kind": "hand", "value": "", "weight": 1}]
+        });
+        const hollow = [row.text, row.words[0].text, row.words[0].off === true, row.note];
+        page.editor.playlist = kept;
+        must(hollow.join("|") === [App.trc("playlists", "Rotation"), App.trc("playlists", "Start"), "true", App.tr("Add wallpapers first")].join("|"), "the rotation row is named by its state, or offers Start for an empty list without saying why it cannot: " + hollow.join("|"));
     }
 
     function more() {
@@ -50,8 +59,9 @@ QtObject {
         const high = lit !== undefined && lit.mapToItem(view.rows, 0, 0).y === top;
         page.editor.playlist = kept;
         must(high, "opening More does not light its first shown row: " + (lit ? lit.text : "none"));
-        const removal = Array.from(view.rows.children).find(row => row.text === App.tr("Remove the list"));
-        must(removal.kind !== "page" && (removal.words[0] ?? {}).tone === "coral", "Remove the list looks like a way to another page instead of coral words");
+        const removal = Array.from(page.editor.rows.children).find(row => row.text === App.tr("Remove the list"));
+        must(removal !== undefined && removal.kind !== "page" && (removal.words[0] ?? {}).tone === "coral", "Remove the list is not on the page of the list as coral words");
+        must(page.editor.moreRow.text === App.tr("Rules and history") && page.editor.moreRow.note === "", "the second page of a list is called More and described with an index: " + page.editor.moreRow.text);
     }
 
     function bare() {
@@ -68,12 +78,12 @@ QtObject {
         });
         const empty = editor.empty;
         const shown = empty !== undefined && empty.visible;
-        const cards = CheckKit.find(editor.rows, item => item.adder !== undefined && item.visible) !== null;
+        const cards = CheckKit.find(editor.rows, item => item.adder !== undefined && item.actions !== undefined && item.visible) !== null;
         const main = shown && empty.words.button.visible && empty.words.button.highlighted && empty.words.action === App.tr("Add wallpapers…");
         let opened = false;
         if (shown) {
             empty.source.clicked();
-            const menu = CheckKit.find(editor.rows, item => item.adder !== undefined).menu;
+            const menu = CheckKit.find(editor.rows, item => item.adder !== undefined && item.actions !== undefined).menu;
             opened = menu.visible && menu.opener === empty.source;
             menu.close();
         }
@@ -131,9 +141,9 @@ QtObject {
         view.contentY = 0;
         const room = frame.seat.height - view.mapToItem(frame.seat, 0, 0).y;
         must(view.contentHeight > room, "More fits its panel here, so its foot cannot be checked: " + view.contentHeight + " " + room);
-        const top = fade.visible;
+        const top = fade.below;
         view.contentY = view.contentHeight - room;
-        const end = fade.visible;
+        const end = fade.below;
         view.contentY = 0;
         pad.destroy();
         must(top && !end, "the row cut at the foot of the panel does not fade, or the fade stays at the end: " + top + " " + end);

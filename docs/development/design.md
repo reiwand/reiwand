@@ -284,6 +284,7 @@ Use the piece, not a copy of its look. The properties named here are the real on
 - **Word**: `Button { flat: true }`, words only, underline on hover. Phone `WordAction`; server
   `.button.link`.
 - **Remove**: see the Coral-Confirm Rule.
+- **Units and special values**: a unit goes right after the value or field (`12 px`, `0.5 s`), never in the label in parentheses; a special value is named in the control itself (a spin box whose lowest value reads «All»), not explained in a note; a range is the control's own, not a sentence.
 - **Disabled**: always with its reason in words. In `OptionMenu` an option with `off` carries a `reason`, which takes the place of its note while it is off (`tests::vocabulary` checks the menus that have one). Hardware that was not found stays visible, grey,
   with "not detected".
 - **Focus**: keyboard focus is the Frost ring of the style, or `:focus-visible` /
@@ -366,8 +367,13 @@ Opaque Night, 1 px line, `Shadow { kind: "panel" }`. `SmallPanel` has a cover he
 `title`, `text`, `primary` and `quiet` buttons and a `foot`. Menus and drop-downs use the style's
 `Menu` and `ComboBox` (38 px options, Night line, radius 10). An `OptionMenu` is as wide as its
 longest entry, from `menuSmall` (280) to twice that; when a reason does not fit beside its option,
-the reason is cut, not the option. The style's `Menu` does the same, from 220 to twice that. A menu entry is High night under the pointer and Frost only with
-the keyboard on it; once the pointer leaves it is at rest again. On the phone use `Sheet` (handle,
+the reason is cut, not the option. The style's `Menu` does the same, from 220 to twice that. In the style's `Menu` an entry is High night under the pointer and Frost only with
+the keyboard on it; once the pointer leaves it is at rest again, and a checkable entry shows its check mark. An `OptionMenu` has one cursor: the
+entry under the pointer or the one the arrows reach is High night, and moving the pointer moves that
+same cursor, so a menu never shows two lit entries. The option in use carries a check mark at the
+right end, read from the state the control shows, and the cursor starts on it when the menu opens;
+the choice drop-down of a provider's settings uses the same entries. Other lists of `OptionItem`
+(not menus) keep Frost for the keyboard and High night under the pointer. On the phone use `Sheet` (handle,
 title, note, `SheetOption` with a mark when chosen) and `Question` for a question; there are no
 centred dialogs. On the server a confirmation is `.confirm` inside the lit row, with a line above.
 

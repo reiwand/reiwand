@@ -117,7 +117,7 @@ QtObject {
             "shape": App.tr("Shape"),
             "shapes": App.tr("Blend shapes"),
             "shift": App.tr("Color shift"),
-            "shutter": App.tr("Shutter (s)"),
+            "shutter": App.tr("Shutter"),
             "side": App.tr("Side"),
             "sides": App.tr("Sides"),
             "sign": App.tr("Sign"),

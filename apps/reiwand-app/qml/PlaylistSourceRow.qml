@@ -35,8 +35,8 @@ FocusScope {
     Keys.onDownPressed: event => shift(1, event.modifiers)
     Keys.onLeftPressed: weighable && sources.weigh(index, -1)
     Keys.onRightPressed: weighable && sources.weigh(index, 1)
-    Keys.onReturnPressed: sources.actions.ask(index, more)
-    Keys.onEnterPressed: sources.actions.ask(index, more)
+    Keys.onReturnPressed: source.kind === "hand" ? sources.openHand() : sources.actions.ask(index, more)
+    Keys.onEnterPressed: source.kind === "hand" ? sources.openHand() : sources.actions.ask(index, more)
     Keys.onMenuPressed: sources.actions.ask(index, more)
     Keys.onDeletePressed: sources.list.length > 1 && sources.drop(index, more)
     Accessible.role: Accessible.ListItem
@@ -72,7 +72,11 @@ FocusScope {
     }
 
     TapHandler {
-        onTapped: row.forceActiveFocus(Qt.MouseFocusReason)
+        onTapped: {
+            row.forceActiveFocus(Qt.MouseFocusReason);
+            if (row.source.kind === "hand")
+                row.sources.openHand();
+        }
     }
 
     HoverHandler {

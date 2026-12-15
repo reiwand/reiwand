@@ -10,7 +10,7 @@ On this page: physics, the pointer, parent rules, blend shapes, order, attached 
 
 1. Click **Pick bones that swing on the preview** and click a bone to make it swing; another click on it stops it.
 2. Each bone with physics appears in the list with its mode (**Spring**, **Rigid** or "Rope") and five sliders: "Stiffness", **Damping**, "Inertia", "Gravity" (from -10 to 10) and "Wind" (how much the wind affects it).
-3. Check **Bound its turn, in degrees** and **Bound how far its head slides, in pixels** to set limits with a two-ended slider (they start at -30 and 30).
+3. Check **Bound its turn** (degrees) and **Bound how far its head slides** (pixels; the range shows beside it with its unit) to set limits with a two-ended slider (they start at -30 and 30).
 4. On the preview each bone has a ring at its head and a gravity arrow: drag the square at the tip up or down to set it (**Drag up or down to set the gravity of NAME**). A bounded turn is an arc with a point at each end.
 5. **Draw a rope on the preview**: drag along where the rope hangs. It gets up to 9 bones that hang from the chosen bone or the nearest one.
 6. **Simulate** plays the preview with the physics, or leaves it still. **Reset** launches it again from the pose.

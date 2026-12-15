@@ -170,9 +170,8 @@ FocusScope {
         ListRow {
             id: more
 
-            text: App.tr("More of %1", App.screen(tab.page.output))
+            text: App.tr("Wallpaper of %1", App.screen(tab.page.output))
             kind: "page"
-            value: tab.several ? App.tr("Wallpaper, general fit, HDR") : App.tr("Wallpaper, general fit, background color")
             onOpened: tab.page.open("screen", more)
         }
 

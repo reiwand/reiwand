@@ -91,7 +91,7 @@ ColumnLayout {
     }
 
     Repeater {
-        model: smooth.apart ? [[App.tr("Going up (s)"), true], [App.tr("Going down (s)"), false]] : [[App.tr("Seconds"), true]]
+        model: smooth.apart ? [[App.tr("Going up"), true], [App.tr("Going down"), false]] : [[App.tr("Seconds"), true]]
 
         delegate: RowLayout {
             id: row
@@ -120,6 +120,10 @@ ColumnLayout {
                     const typed = smooth.host.parse(text, row.now);
                     smooth.put(row.modelData[1] ? typed : smooth.up, row.modelData[1] ? smooth.down : typed, false);
                 }
+            }
+
+            QQC2.Label {
+                text: App.tr("s")
             }
         }
     }

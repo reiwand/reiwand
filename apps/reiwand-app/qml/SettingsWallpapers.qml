@@ -30,10 +30,6 @@ FocusScope {
             "value": lock.value
         },
         {
-            "text": more.text,
-            "value": more.note
-        },
-        {
             "text": adult.text,
             "value": adult.options[adult.current]
         },
@@ -56,40 +52,31 @@ FocusScope {
             "place": "folders"
         },
         {
-            "text": App.tr("Change wallpaper with the keyboard"),
-            "place": "more"
+            "text": App.tr("Change wallpaper with the keyboard")
         },
         {
-            "text": App.tr("Previous wallpaper with the keyboard"),
-            "place": "more"
+            "text": App.tr("Previous wallpaper with the keyboard")
         },
         {
-            "text": App.tr("Apply the wallpaper of the switcher"),
-            "place": "more"
+            "text": App.tr("Apply the wallpaper of the switcher")
         },
         {
-            "text": App.tr("Close the switcher without changing"),
-            "place": "more"
+            "text": App.tr("Close the switcher without changing")
         },
         {
-            "text": App.tr("Keyboard shortcuts"),
-            "place": "more"
+            "text": App.tr("Keyboard shortcuts")
         },
         {
-            "text": App.tr("News from the repositories"),
-            "place": "more"
+            "text": App.tr("News from the repositories")
         },
         {
-            "text": App.tr("Thumbnail cache"),
-            "place": "more"
+            "text": App.tr("Thumbnail cache")
         },
         {
-            "text": App.tr("Show the number of votes"),
-            "place": "more"
+            "text": App.tr("Show the number of votes")
         },
         {
-            "text": App.tr("Watch the library"),
-            "place": "more"
+            "text": App.tr("Watch the library")
         }
     ]
 
@@ -131,15 +118,6 @@ FocusScope {
             onOpened: tab.page.open("lock", lock)
         }
 
-        ListRow {
-            id: more
-
-            text: App.tr("More")
-            note: App.tr("Keyboard shortcut, news, thumbnails, votes, watching folders")
-            kind: "page"
-            onOpened: tab.page.open("more", more)
-        }
-
         Section {
             text: App.tr("What is shown")
         }
@@ -151,7 +129,6 @@ FocusScope {
             kind: "choice"
             options: [App.tr("Hidden"), App.tr("Blurred"), App.tr("Visible")]
             current: tab.mature
-            explain: App.tr("Hidden leaves it out of every list. Blurred shows its cover blurred until you open it. Visible shows it as it is.")
             onChosen: index => {
                 App.act("SetOption", ["library.hide_mature", String(index === 0)]);
                 App.act("SetOption", ["library.show_mature", String(index === 2)]);
@@ -167,6 +144,13 @@ FocusScope {
             current: tab.options["playback.allow_flashing"] === true ? 1 : 0
             explain: current === 0 ? App.tr("Wallpapers with flashes or sudden changes of light do not play, and the library marks them with “Has flashes, disabled”.") : ""
             onChosen: index => App.act("SetOption", ["playback.allow_flashing", String(index === 1)])
+        }
+
+        SettingsMore {
+            id: more
+
+            width: parent.width
+            page: tab.page
         }
 
         Section {

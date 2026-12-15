@@ -12,7 +12,7 @@ ColumnLayout {
         tools.info;
         return JSON.parse(tools.page.editor.value(SceneSwarmKnobs.pointer(tools.system, "/init")) || "null") ?? {};
     }
-    readonly property var rows: [["life", App.tr("Life in seconds"), 0, 30, 0.1], ["speed", App.tr("Speed"), 0, 2000, 1], ["angle", App.tr("Direction"), -360, 360, 1], ["size", App.tr("Size"), 0, 500, 1], ["rotation", App.tr("Turn"), -360, 360, 1], ["spin", App.tr("Spin"), -1080, 1080, 1], ["alpha", App.tr("Alpha"), 0, 1, 0.01]]
+    readonly property var rows: [["life", App.tr("Life"), 0, 30, 0.1, "s"], ["speed", App.tr("Speed"), 0, 2000, 1], ["angle", App.tr("Direction"), -360, 360, 1], ["size", App.tr("Size"), 0, 500, 1], ["rotation", App.tr("Turn"), -360, 360, 1], ["spin", App.tr("Spin"), -1080, 1080, 1], ["alpha", App.tr("Alpha"), 0, 1, 0.01]]
 
     PanelHeading {
         level: 4

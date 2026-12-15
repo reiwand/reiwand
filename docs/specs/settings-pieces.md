@@ -73,6 +73,8 @@ screen undoes on `acted`. What can be undone is not confirmed.
 **`OptionMenu`** with **`OptionItem`**: the menu that a control opens.
 - `options` (list of `{text, icon, note, tone, off}` or `{separator: true}`), `current`.
 - Arrows, Enter or Space choose; it skips separators and disabled options. Signal `chosen(index)`.
+- One cursor in High night that the arrows and the pointer both move; the option marked `current`
+  shows a check mark at the right end and is where the cursor starts.
 
 **`Progress`**: progress in words with its rail. `text`, `count` ("2 of 3"), `value` (0 to 1),
 `indeterminate`.

@@ -46,6 +46,7 @@ QQC2.ScrollView {
             text: App.tr("Pick wallpapers by search")
             kind: "field"
             fieldText: more.playlist.query ?? ""
+            placeholder: App.tr("e.g. snow")
             note: more.manual ? App.tr("None: you pick them by hand") : more.matches >= 0 ? App.tr("Matches: %1", more.matches) : ""
             onEdited: text => App.act("SetQuery", [more.uid, text.trim()], "Playlists1")
         }
@@ -71,17 +72,6 @@ QQC2.ScrollView {
         PlaylistHistory {
             width: parent.width
             active: more.visible
-        }
-
-        ListRow {
-            text: App.tr("Remove the list")
-            note: App.tr("You can undo it right after")
-            words: [{
-                    "text": App.tr("Remove"),
-                    "icon": "trash",
-                    "tone": "coral"
-                }]
-            onWorded: more.page.remove(more.playlist)
         }
     }
 }

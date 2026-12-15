@@ -20,13 +20,7 @@ ColumnLayout {
     readonly property var lacking: keys.reduce((count, k) => count + k.missing.length, 0)
 
     function put(key, language, text) {
-        page.run("manifest", {
-                "text": {
-                    "key": key,
-                    "language": language,
-                    "text": text === "" ? null : text
-                }
-            });
+        page.run("manifest", {"text": {"key": key, "language": language, "text": text === "" ? null : text}});
     }
 
     function drop(key) {
@@ -39,7 +33,7 @@ ColumnLayout {
     QQC2.Label {
         Layout.fillWidth: true
         wrapMode: Text.Wrap
-        text: strings.keys.length === 0 ? App.tr("No texts by key yet. A text that starts with @ takes its words from this table, so one key can be translated once and used in many places.") : strings.lacking > 0 ? App.tr("%1 texts are missing in some language.", strings.lacking) : App.tr("Every key has a text in every language.")
+        text: strings.keys.length === 0 ? App.tr("No texts by key yet.") : strings.lacking > 0 ? App.tr("%1 texts are missing in some language.", strings.lacking) : App.tr("Every key has a text in every language.")
     }
 
     Repeater {

@@ -84,6 +84,7 @@ pub(crate) fn param(doc: &Value, p: &ParamDef, value: &Value, base: &str, depth:
         },
         help: local(&p.help),
         dial: p.kind == ParamKind::Float && p.unit == Some(reiwand_scene::Unit::Degrees),
+        unit: if p.unit == Some(reiwand_scene::Unit::Seconds) { "s".into() } else { String::new() },
         ..Field::default()
     }
 }

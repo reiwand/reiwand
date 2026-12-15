@@ -39,7 +39,7 @@ reiwand-ctl scene act my-scene set '{"pointer":"/scene/layers/0/opacity","value"
 
 ## How to set conditions: show and enable
 
-Where it is: the property's inspector, **Shown when** and **Enabled when** fields. Both are a text box; empty it shows **Always**.
+Where it is: the property's inspector, **Shown when** and **Enabled when** fields. Both are a text box (empty it shows **Always**) with a row under it to build the condition without writing it: another property, **is**, **is not**, **is less than** or **is more than**, a value, and **Set** (or **And also**, which adds the part to what is already there).
 
 - **Shown when** hides the property while the condition is not met.
 - **Enabled when** leaves the property visible but off (it cannot be touched) while the condition is not met.
@@ -53,7 +53,7 @@ Steps:
 
 Three ways to write it:
 
-- An expression: ids of other properties, numbers, texts in single quotes, `true` and `false`, with `==`, `!=`, `<`, `<=`, `>`, `>=`, `&&`, `||`, `!` and parentheses. For example `weather == 'sun'` or `mood == 2 || speed > 1.5`. The box's help (when you hover over it) reminds you of it.
+- An expression: ids of other properties, numbers, texts in single quotes, `true` and `false`, with `==`, `!=`, `<`, `<=`, `>`, `>=`, `&&`, `||`, `!` and parentheses. For example `weather == 'sun'` or `mood == 2 || speed > 1.5`. The row under the box writes the simple ones for you.
 - A map of values such as `{"weather": "sun"}`, which holds if all of them match.
 - Nothing, for it to always hold.
 

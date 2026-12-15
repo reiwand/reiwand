@@ -12,6 +12,10 @@ Repeater {
 
     signal edited(string key, string value)
 
+    function unit(key) {
+        return key.endsWith("_ms") ? " ms" : key.endsWith("_mb") ? " MB" : "";
+    }
+
     function shown(field) {
         const value = values[field.key];
         return Array.isArray(value) ? value.join(",") : String(value ?? "");
@@ -62,6 +66,8 @@ Repeater {
             stepSize: row.modelData.step ?? 1
             editable: true
             value: isNaN(shown) ? 60 : shown
+            textFromValue: (value, locale) => Number(value).toLocaleString(locale, "f", 0) + form.unit(row.modelData.key)
+            valueFromText: (text, locale) => Number.fromLocaleString(locale, text.replace(form.unit(row.modelData.key), "").trim())
             onValueModified: form.edited(row.modelData.key, String(value))
         }
 
@@ -75,6 +81,8 @@ Repeater {
         }
 
         QQC2.ComboBox {
+            id: combo
+
             visible: row.modelData.kind === "enum"
             model: row.modelData.values.map(value => ({
                             "value": value,
@@ -84,6 +92,22 @@ Repeater {
             valueRole: "value"
             currentIndex: Math.max(0, row.modelData.values.indexOf(row.text || row.modelData.default))
             onActivated: form.edited(row.modelData.key, currentValue)
+
+            delegate: OptionItem {
+                required property var modelData
+                required property int index
+
+                width: ListView.view ? ListView.view.width : combo.width
+                text: modelData.text
+                picking: true
+                current: index === combo.currentIndex
+                lit: index === combo.highlightedIndex
+                onClicked: {
+                    combo.currentIndex = index;
+                    combo.popup.close();
+                    combo.activated(index);
+                }
+            }
         }
 
         QQC2.Button {

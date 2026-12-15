@@ -1510,14 +1510,6 @@ msgstr "Nivel lejano"
 msgid "Curve"
 msgstr "Curva"
 
-#: apps/reiwand-app/qml/EditDepth.qml
-msgid "Smoothing (px)"
-msgstr "Suavizado (px)"
-
-#: apps/reiwand-app/qml/EditDepth.qml
-msgid "Grow near edges (px)"
-msgstr "Ensanchar los bordes cercanos (px)"
-
 #: apps/reiwand-app/qml/EditDepth.qml apps/reiwand-app/qml/LibraryBar.qml
 #: apps/reiwand-app/qml/PackagePresetPublish.qml
 #: apps/reiwand-app/qml/SceneImportSheet.qml
@@ -2303,10 +2295,6 @@ msgstr "Intensidad"
 #: apps/reiwand-app/qml/facade/SceneTerms.qml
 msgid "Focus"
 msgstr "Enfoque"
-
-#: apps/reiwand-app/qml/EditParallax.qml
-msgid "Smoothing (ms)"
-msgstr "Suavizado (ms)"
 
 #: apps/reiwand-app/qml/EditParallax.qml
 msgid "Zoom to hide the edges"
@@ -5082,14 +5070,6 @@ msgid "Required packages"
 msgstr "Paquetes necesarios"
 
 #: apps/reiwand-app/qml/PackageStrings.qml
-msgid ""
-"No texts by key yet. A text that starts with @ takes its words from this "
-"table, so one key can be translated once and used in many places."
-msgstr ""
-"Aún no hay textos por clave. Un texto que empieza con @ toma sus palabras de "
-"esta tabla, así una clave se traduce una vez y se usa en muchos lugares."
-
-#: apps/reiwand-app/qml/PackageStrings.qml
 msgid "%1 texts are missing in some language."
 msgstr "Faltan %1 textos en algún idioma."
 
@@ -5222,14 +5202,6 @@ msgid "Nothing is kept"
 msgstr "No guarda nada"
 
 #: apps/reiwand-app/qml/PackageWeb.qml
-msgid ""
-"The page keeps its local storage, IndexedDB and cache up to this size, from "
-"0 to 5120 KiB; 0 keeps nothing."
-msgstr ""
-"La página guarda su almacenamiento local, IndexedDB y caché hasta este "
-"tamaño, de 0 a 5120 KiB; 0 no guarda nada."
-
-#: apps/reiwand-app/qml/PackageWeb.qml
 msgid "JavaScript files"
 msgstr "Archivos JavaScript"
 
@@ -5351,10 +5323,6 @@ msgstr "Fondos"
 #: apps/reiwand-app/qml/SceneScriptRow.qml
 msgid "Drag to change the order"
 msgstr "Arrastra para cambiar el orden"
-
-#: apps/reiwand-app/qml/PlaylistEditor.qml
-msgid "History, search, rules and removing the list"
-msgstr "Historial, búsqueda, reglas y quitar la lista"
 
 #: apps/reiwand-app/qml/PlaylistEditor.qml
 #: apps/reiwand-app/qml/PlaylistMore.qml
@@ -5505,6 +5473,123 @@ msgstr "Cambia en %1 min"
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgid "Changes in %1 h"
 msgstr "Cambia en %1 h"
+
+#: apps/reiwand-app/qml/SceneColor.qml
+msgid "Not a color yet"
+msgstr "Aún no es un color"
+
+#: apps/reiwand-app/qml/SceneCondition.qml
+msgid "Condition"
+msgstr "Condición"
+
+#: apps/reiwand-app/qml/SceneCondition.qml
+msgid "Property"
+msgstr "Propiedad"
+
+#: apps/reiwand-app/qml/SceneCondition.qml
+msgid "Comparison"
+msgstr "Comparación"
+
+#: apps/reiwand-app/qml/SceneCondition.qml
+msgid "is"
+msgstr "es"
+
+#: apps/reiwand-app/qml/SceneCondition.qml
+msgid "is not"
+msgstr "no es"
+
+#: apps/reiwand-app/qml/SceneCondition.qml
+msgid "is less than"
+msgstr "es menor que"
+
+#: apps/reiwand-app/qml/SceneCondition.qml
+msgid "is more than"
+msgstr "es mayor que"
+
+#: apps/reiwand-app/qml/SceneCondition.qml
+msgid "And also"
+msgstr "Y además"
+
+#: apps/reiwand-app/qml/PackageStrings.qml
+msgid "No texts by key yet."
+msgstr "Aún no hay textos por clave."
+
+#: apps/reiwand-app/qml/SceneSmooth.qml
+msgid "Going up"
+msgstr "Al subir"
+
+#: apps/reiwand-app/qml/SceneSmooth.qml
+msgid "Going down"
+msgstr "Al bajar"
+
+#: apps/reiwand-app/qml/SceneSwarmStretch.qml
+msgid "Shortest"
+msgstr "Mínimo"
+
+#: apps/reiwand-app/qml/SceneSwarmStretch.qml
+msgid "Longest"
+msgstr "Máximo"
+
+#: apps/reiwand-app/qml/SceneSwarmStretch.qml
+msgid "sides"
+msgstr "lados"
+
+#: apps/reiwand-app/qml/ScenePoolEdit.qml
+msgid "Own size"
+msgstr "Tamaño propio"
+
+#: apps/reiwand-app/qml/SceneTimelinePanel.qml
+msgid "Delay:"
+msgstr "Retraso:"
+
+#: apps/reiwand-app/qml/ScenePhysicsBounds.qml
+msgid "Bound its turn"
+msgstr "Acotar su giro"
+
+#: apps/reiwand-app/qml/ScenePhysicsBounds.qml
+msgid "Bound how far its head slides"
+msgstr "Acotar cuánto se desliza su cabeza"
+
+#: apps/reiwand-app/qml/SceneTargetPicker.qml
+msgid "Coordinate %1 of the fixed point"
+msgstr "Coordenada %1 del punto fijo"
+
+#: apps/reiwand-app/qml/facade/Labels.qml
+msgid "Cache size"
+msgstr "Tamaño de la caché"
+
+#: apps/reiwand-app/qml/EditDepth.qml
+msgid "Grow near edges"
+msgstr "Ensanchar los bordes cercanos"
+
+#: apps/reiwand-app/qml/SettingsMore.qml
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: apps/reiwand-app/qml/SettingsMore.qml
+msgid "Wallpaper switcher"
+msgstr "Cambiador de fondos"
+
+#: apps/reiwand-app/qml/SettingsMore.qml
+msgid "Thumbnails and folders"
+msgstr "Miniaturas y carpetas"
+
+#: apps/reiwand-app/qml/PlaylistRotation.qml
+msgctxt "playlists"
+msgid "Rotation"
+msgstr "Rotación"
+
+#: apps/reiwand-app/qml/PlaylistRotation.qml apps/reiwand-app/qml/PlaylistsShelf.qml
+msgid "Add wallpapers first"
+msgstr "Añade fondos primero"
+
+#: apps/reiwand-app/qml/PlaylistEditor.qml apps/reiwand-app/qml/PlaylistsPage.qml
+msgid "Rules and history"
+msgstr "Reglas e historial"
+
+#: apps/reiwand-app/qml/PlaylistMore.qml
+msgid "e.g. snow"
+msgstr "p. ej., nieve"
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgctxt "playlists"
@@ -8389,10 +8474,6 @@ msgstr "Elegir un color"
 msgid "Color as hex digits"
 msgstr "Color en cifras hexadecimales"
 
-#: apps/reiwand-app/qml/SceneColor.qml
-msgid "Type the color as #rrggbb and press Enter"
-msgstr "Escribe el color como #rrggbb y pulsa Intro"
-
 #: apps/reiwand-app/qml/SceneCombPad.qml
 msgid "Comb"
 msgstr "Peinado"
@@ -8412,14 +8493,6 @@ msgstr "Hacia quien mira"
 #: apps/reiwand-app/qml/facade/LabelWords.qml
 msgid "Always"
 msgstr "Siempre"
-
-#: apps/reiwand-app/qml/SceneCondition.qml
-msgid ""
-"Ids of other properties, numbers, 'texts', true and false with == != < <= > "
-">= && || ! and parentheses, such as mood == 2 || speed > 1.5"
-msgstr ""
-"Ids de otras propiedades, números, 'textos', true y false con == != < <= > "
-">= && || ! y paréntesis, como mood == 2 || speed > 1.5"
 
 #: apps/reiwand-app/qml/SceneConsolePanel.qml
 msgid "Warnings"
@@ -9179,10 +9252,6 @@ msgstr "Expresiones en la vista previa"
 #: apps/reiwand-app/qml/SceneMenuCheck.qml
 msgid "Hide"
 msgstr "Ocultar"
-
-#: apps/reiwand-app/qml/SceneFilmRate.qml
-msgid "A video plays from 0 to 4 times its speed"
-msgstr "Un vídeo se reproduce de 0 a 4 veces su velocidad"
 
 #: apps/reiwand-app/qml/SceneFilmRate.qml
 msgid "Use the size of the video"
@@ -10746,10 +10815,6 @@ msgid "Clear the combing"
 msgstr "Borrar el peinado"
 
 #: apps/reiwand-app/qml/SceneMaterialBrush.qml
-msgid "Brush size, in pixels"
-msgstr "Tamaño del pincel, en píxeles"
-
-#: apps/reiwand-app/qml/SceneMaterialBrush.qml
 msgid "Combing strength"
 msgstr "Fuerza del peinado"
 
@@ -11616,14 +11681,6 @@ msgstr "Permitidos"
 msgid "Not allowed"
 msgstr "Sin permiso"
 
-#: apps/reiwand-app/qml/ScenePhysicsBounds.qml
-msgid "Bound its turn, in degrees"
-msgstr "Acotar su giro, en grados"
-
-#: apps/reiwand-app/qml/ScenePhysicsBounds.qml
-msgid "Bound how far its head slides, in pixels"
-msgstr "Acotar cuánto se desliza su cabeza, en píxeles"
-
 #: apps/reiwand-app/qml/ScenePointList.qml
 msgid "Attachment points"
 msgstr "Puntos de sujeción"
@@ -11663,10 +11720,6 @@ msgstr "Imagen:"
 #: apps/reiwand-app/qml/ScenePoolEdit.qml
 msgid "Size:"
 msgstr "Tamaño:"
-
-#: apps/reiwand-app/qml/ScenePoolEdit.qml
-msgid "Own size in pixels"
-msgstr "Tamaño propio en píxeles"
 
 #: apps/reiwand-app/qml/ScenePoolEdit.qml
 msgid "Width and height:"
@@ -12887,14 +12940,6 @@ msgstr "Se asienta en %1 s al subir y en %2 s al bajar"
 msgid "Different speed going up and down"
 msgstr "Distinta velocidad al subir y al bajar"
 
-#: apps/reiwand-app/qml/SceneSmooth.qml
-msgid "Going up (s)"
-msgstr "Al subir (s)"
-
-#: apps/reiwand-app/qml/SceneSmooth.qml
-msgid "Going down (s)"
-msgstr "Al bajar (s)"
-
 #: apps/reiwand-app/qml/SceneSoundLayer.qml
 msgid "muted"
 msgstr "silenciada"
@@ -13010,10 +13055,6 @@ msgstr "Margen"
 #: apps/reiwand-app/qml/SceneSpriteCutter.qml
 msgid "Spacing"
 msgstr "Separación"
-
-#: apps/reiwand-app/qml/SceneSpriteCutter.qml
-msgid "Frames (0 for all)"
-msgstr "Cuadros (0 para todos)"
 
 #: apps/reiwand-app/qml/SceneSpriteCutter.qml
 msgid "Cut the grid"
@@ -13935,10 +13976,6 @@ msgstr ""
 "fuerza propia, para que las partículas se junten y se separen"
 
 #: apps/reiwand-app/qml/SceneSwarmNoise.qml
-msgid "Pixels per second each second, from %1 to %2"
-msgstr "Píxeles por segundo cada segundo, de %1 a %2"
-
-#: apps/reiwand-app/qml/SceneSwarmNoise.qml
 msgid ""
 "Pixels each particle reads the noise ahead of where it is, picked with its "
 "strength"
@@ -14372,10 +14409,6 @@ msgstr ""
 "uno para bloquearlo:"
 
 #: apps/reiwand-app/qml/SceneSwarmStart.qml
-msgid "Life in seconds"
-msgstr "Vida en segundos"
-
-#: apps/reiwand-app/qml/SceneSwarmStart.qml
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Spin"
 msgstr "Velocidad de giro"
@@ -14512,26 +14545,6 @@ msgstr "Sumar píxeles al lado"
 #: apps/reiwand-app/qml/SceneSwarmStretch.qml
 msgid "Multiply the side"
 msgstr "Multiplicar el lado"
-
-#: apps/reiwand-app/qml/SceneSwarmStretch.qml
-msgid "Seconds of motion"
-msgstr "Segundos de movimiento"
-
-#: apps/reiwand-app/qml/SceneSwarmStretch.qml
-msgid "Shortest, in sides"
-msgstr "Mínimo, en lados"
-
-#: apps/reiwand-app/qml/SceneSwarmStretch.qml
-msgid "Shortest, in pixels"
-msgstr "Mínimo, en píxeles"
-
-#: apps/reiwand-app/qml/SceneSwarmStretch.qml
-msgid "Longest, in sides"
-msgstr "Máximo, en lados"
-
-#: apps/reiwand-app/qml/SceneSwarmStretch.qml
-msgid "Longest, in pixels"
-msgstr "Máximo, en píxeles"
 
 #: apps/reiwand-app/qml/SceneSwarmStretch.qml
 msgid "%1 px long at %2 px/s, side %3 px"
@@ -14785,10 +14798,6 @@ msgstr "Cerrar el panel"
 msgid "a fixed point"
 msgstr "un punto fijo"
 
-#: apps/reiwand-app/qml/SceneTargetPicker.qml
-msgid "Coordinate %1 of the fixed point, in pixels of the system"
-msgstr "Coordenada %1 del punto fijo, en píxeles del sistema"
-
 #: apps/reiwand-app/qml/SceneTemplateFollow.qml
 msgid "Follow a mesh of the scene"
 msgstr "Seguir una malla de la escena"
@@ -14987,10 +14996,6 @@ msgstr "Repitiéndose"
 #: apps/reiwand-app/qml/SceneTimelinePanel.qml
 msgid "Blend the end into the start"
 msgstr "Fundir el final con el principio"
-
-#: apps/reiwand-app/qml/SceneTimelinePanel.qml
-msgid "Delay in seconds:"
-msgstr "Retraso en segundos:"
 
 #: apps/reiwand-app/qml/SceneTimelinePanel.qml
 msgid "Start on its own"
@@ -16589,11 +16594,6 @@ msgid "Full screen, battery, lock"
 msgstr "Pantalla completa, batería, bloqueo"
 
 #: apps/reiwand-app/qml/SettingsScreens.qml
-#: apps/reiwand-app/qml/facade/SettingsPlaces.qml
-msgid "More of %1"
-msgstr "Más opciones de %1"
-
-#: apps/reiwand-app/qml/SettingsScreens.qml
 msgid "Smoothness, fill color, HDR"
 msgstr "Fluidez, color de relleno, HDR"
 
@@ -16795,14 +16795,6 @@ msgid "Visible"
 msgstr "Visible"
 
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
-msgid ""
-"Hidden leaves it out of every list. Blurred shows its cover blurred until "
-"you open it. Visible shows it as it is."
-msgstr ""
-"Oculto lo deja fuera de todas las listas. Difuminado muestra su portada "
-"borrosa hasta que lo abres. Visible lo muestra tal cual."
-
-#: apps/reiwand-app/qml/SettingsWallpapers.qml
 msgid "Disabled"
 msgstr "Deshabilitados"
 
@@ -16821,10 +16813,6 @@ msgstr "1 carpeta"
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
 msgid "%1 folders"
 msgstr "%1 carpetas"
-
-#: apps/reiwand-app/qml/SettingsWallpapers.qml
-msgid "Keyboard shortcut, news, thumbnails, votes, watching folders"
-msgstr "Atajo de teclado, novedades, miniaturas, votos, vigilar carpetas"
 
 #: apps/reiwand-app/qml/SoundPicker.qml
 msgid "Sound of this wallpaper"
@@ -18409,10 +18397,6 @@ msgid "Transition length"
 msgstr "Duración de la transición"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
-msgid "Transition length (ms)"
-msgstr "Duración de la transición (ms)"
-
-#: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Keys to browse wallpapers"
 msgstr "Teclas para recorrer fondos"
 
@@ -18447,10 +18431,6 @@ msgstr "Pausar con la pantalla bloqueada"
 #: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Watch library folders for changes"
 msgstr "Vigilar los cambios en las carpetas de la biblioteca"
-
-#: apps/reiwand-app/qml/facade/Labels.qml
-msgid "Thumbnail cache (MB)"
-msgstr "Caché de miniaturas (MB)"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Hide mature content"
@@ -18521,10 +18501,6 @@ msgstr "Prioridad"
 #: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Sync every"
 msgstr "Sincronizar cada"
-
-#: apps/reiwand-app/qml/facade/Labels.qml
-msgid "Cache size (MB)"
-msgstr "Tamaño de la caché (MB)"
 
 #: apps/reiwand-app/qml/facade/Labels.qml
 msgid "Market"
@@ -19940,8 +19916,8 @@ msgid "Color shift"
 msgstr "Desfase de color"
 
 #: apps/reiwand-app/qml/facade/SceneNames.qml
-msgid "Shutter (s)"
-msgstr "Obturación (s)"
+msgid "Shutter"
+msgstr "Obturación"
 
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Side"
@@ -22369,10 +22345,6 @@ msgstr "%1 % de los cambios"
 msgid "More about %1"
 msgstr "Más sobre %1"
 
-#: apps/reiwand-app/qml/PlaylistEditor.qml
-msgid "Rotating"
-msgstr "En rotación"
-
 #: apps/reiwand-app/qml/PlaylistEmpty.qml
 msgid "This list is empty"
 msgstr "Esta lista está vacía"
@@ -22994,7 +22966,6 @@ msgstr "Añade los ejemplos incluidos. No necesitan conexión."
 msgid "Audience"
 msgstr "Público"
 
-
 msgid "Each source shows all its wallpapers before repeating one."
 msgstr "Cada fuente muestra todos sus fondos antes de repetir uno."
 
@@ -23016,27 +22987,14 @@ msgstr "En tu biblioteca"
 msgid "Included with Reiwand"
 msgstr "Incluido con Reiwand"
 
-msgid "It shows all its wallpapers before repeating one."
-msgstr "Muestra todos sus fondos antes de repetir uno."
-
 msgid "No list has it chosen by hand"
 msgstr "Ninguna lista lo tiene elegido a mano"
-
-msgid "One source; a list holds up to %1."
-msgstr "Una fuente; una lista admite hasta %1."
 
 msgid "Or at fixed times"
 msgstr "O a horas fijas"
 
 msgid "Stop the list"
 msgstr "Detener la lista"
-
-msgid "Stopped"
-msgstr "Detenida"
-
-
-msgid "The list changes at each of these times and also at its interval, whichever comes first; each change starts the interval again."
-msgstr "La lista cambia a cada una de estas horas y también con su intervalo, lo que llegue antes; cada cambio vuelve a empezar el intervalo."
 
 msgid "Whichever comes first"
 msgstr "Lo que llegue antes"
@@ -23062,7 +23020,6 @@ msgstr "Hay una prueba en curso"
 
 msgid "After the others"
 msgstr "Después de las demás"
-
 
 msgid "Automatic lowers itself on battery, when hot or if a scene weighs too much, and goes back up when it can."
 msgstr "La automática baja sola con batería, con calor o si una escena pesa demasiado, y vuelve a subir cuando puede."
@@ -23123,12 +23080,6 @@ msgstr "Guardan qué fondo va en cada pantalla y vuelven solas"
 
 msgid "Turn on sending colors to connect"
 msgstr "Activa el envío de colores para conectar"
-
-msgid "Wallpaper, general fit, HDR"
-msgstr "Fondo, ajuste general, HDR"
-
-msgid "Wallpaper, general fit, background color"
-msgstr "Fondo, ajuste general, color de fondo"
 
 msgid "When a covered wallpaper pauses"
 msgstr "Fondo tapado en pausa"
@@ -23194,10 +23145,6 @@ msgstr "Cada cambio"
 #: apps/reiwand-app/qml/PlaylistRule.qml
 msgid "After a restart it goes on from the last wallpaper shown"
 msgstr "Al volver a arrancar, sigue por el último fondo que mostró"
-
-#: apps/reiwand-app/qml/PlaylistRule.qml
-msgid "It keeps changing while the wallpaper is paused"
-msgstr "Sigue cambiando aunque el fondo esté en pausa"
 
 #: apps/reiwand-app/qml/SettingsMachine.qml
 msgid "What each scene may use of this computer"
@@ -23485,7 +23432,6 @@ msgstr "Multimedia"
 msgid "Wall"
 msgstr "Pared"
 
-
 #: apps/reiwand-app/qml/DepthDialog.qml
 #: apps/reiwand-app/qml/OutputNotes.qml
 msgid "Turn on"
@@ -23515,7 +23461,6 @@ msgstr "Un fondo de la biblioteca…"
 msgid "Add an account"
 msgstr "Añadir una cuenta"
 
-
 #: apps/reiwand-app/qml/KeyCapture.qml
 msgid "Press the new keys…"
 msgstr "Pulsa las teclas nuevas…"
@@ -23536,7 +23481,6 @@ msgstr "WebP sin pérdida"
 msgid "Web address where it is published"
 msgstr "Dirección web donde se publica"
 
-
 #: apps/reiwand-app/qml/GpuChoices.qml
 msgid "Drawn by the processor instead of a graphics card, for tests"
 msgstr "Dibujado por el procesador en vez de una tarjeta gráfica, para pruebas"
@@ -23545,21 +23489,17 @@ msgstr "Dibujado por el procesador en vez de una tarjeta gráfica, para pruebas"
 msgid "When you play or watch a film in full screen, the wallpaper stops drawing and uses nothing."
 msgstr "Cuando juegas o ves una película a pantalla completa, el fondo deja de dibujarse y no gasta nada."
 
-
 #: apps/reiwand-app/qml/PlaylistSourceRow.qml
 msgid "Weight %1"
 msgstr "Peso %1"
-
 
 #: apps/reiwand-app/qml/KeyCapture.qml
 msgid "Remove the shortcut"
 msgstr "Quitar el atajo"
 
-
 #: apps/reiwand-app/qml/facade/Names.qml
 msgid "Reiwand team"
 msgstr "Equipo de Reiwand"
-
 
 #: apps/reiwand-app/qml/EditExport.qml
 msgid "px"

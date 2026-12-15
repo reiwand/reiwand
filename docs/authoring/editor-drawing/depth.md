@@ -11,7 +11,7 @@ On this page: the depth map, its brush, the layer cuts and fills.
 3. Click **Generate the map**. The first time it asks **Download the depth model?**: the map is computed on this computer and the image does not leave it; **Download** fetches the files only once, or **Install from a file…** uses files you already have. If downloads are turned off in the settings, only that second option is left.
 4. While it works, the progress is seen (**Downloading the model…**, **Loading the model…**, **Estimating depth…**, **Saving the map…**) and the **Cancel** button.
 5. If you already have a finished map, use **Import a map…**. **Save next to the picture** saves it as a file next to the image. **Remove the map** deletes it.
-6. Adjust the map with **Near level**, **Far level**, **Curve**, **Smoothing (px)** and **Grow near edges (px)**. The **False colour, red near and blue far** checkbox changes how the map looks in the window.
+6. Adjust the map with **Near level**, **Far level**, **Curve**, **Smoothing** and **Grow near edges** (both in pixels, shown beside the value). The **False colour, red near and blue far** checkbox changes how the map looks in the window.
 
 The following tools appear as soon as there is a map.
 

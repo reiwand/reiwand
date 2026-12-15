@@ -19,7 +19,7 @@ Kirigami.Page {
     readonly property var shown: kind === 1 ? running : playlists
     readonly property var playlist: playlists.find(p => p.uid === opened) ?? null
     readonly property string skeleton: playlist ? "options" : ""
-    readonly property var route: playlist ? [App.tr("Lists"), playlist.name].concat(level === "more" ? [App.tr("More")] : level === "times" ? [App.tr("Fixed times")] : level === "hand" ? [editor.hand.heading.text] : []) : []
+    readonly property var route: playlist ? [App.tr("Lists"), playlist.name].concat(level === "more" ? [App.tr("Rules and history")] : level === "times" ? [App.tr("Fixed times")] : level === "hand" ? [editor.hand.heading.text] : []) : []
     readonly property real bandLow: playlist ? 0 : shelf.low
     readonly property real bandHigh: bandLow
     property rect band

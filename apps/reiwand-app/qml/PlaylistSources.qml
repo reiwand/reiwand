@@ -116,13 +116,15 @@ ColumnLayout {
 
         delegate: PlaylistSourceRow {
             Layout.fillWidth: true
+            visible: !section.editor.solo
             sources: section
         }
     }
 
     Text {
+        visible: section.list.length > 1
         Layout.leftMargin: Look.rowSide
-        text: (section.list.length === 1 ? App.tr("One source; a list holds up to %1.", section.most) : App.tr("%1 sources; a list holds up to %2.", section.list.length, section.most)) + " " + (section.list.length > 1 ? App.tr("Each source shows all its wallpapers before repeating one.") : App.tr("It shows all its wallpapers before repeating one."))
+        text: App.tr("%1 sources; a list holds up to %2.", section.list.length, section.most) + " " + App.tr("Each source shows all its wallpapers before repeating one.")
         font.family: Look.textFont
         font.pixelSize: Look.tFoot
         color: Look.mist

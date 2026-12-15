@@ -70,7 +70,8 @@ SmallPanel {
     onAboutToShow: {
         if (fitted)
             width = Math.min(2 * Look.menuSmall, Math.max(Look.menuSmall, needed()));
-        usable(current) || move(1);
+        const applied = options.findIndex(option => option.current === true);
+        usable(applied) ? current = applied : usable(current) || move(1);
     }
 
     FocusScope {
@@ -148,8 +149,10 @@ SmallPanel {
                             current: entry.modelData.current ?? false
                             size: menu.textSize
                             high: menu.rowHeight
-                            lit: list.activeFocus && menu.current === entry.index
+                            picking: true
+                            lit: menu.current === entry.index
                             onClicked: menu.choose(entry.index)
+                            onPointed: menu.current = entry.index
                         }
                     }
                 }

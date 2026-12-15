@@ -147,7 +147,7 @@ ColumnLayout {
     }
 
     Repeater {
-        model: [["near", App.tr("Near level"), 0, 1, 0.01], ["far", App.tr("Far level"), 0, 1, 0.01], ["gamma", App.tr("Curve"), 0.2, 5, 0.05], ["smooth", App.tr("Smoothing (px)"), 0, 16, 1], ["dilate", App.tr("Grow near edges (px)"), 0, 16, 1]]
+        model: [["near", App.tr("Near level"), 0, 1, 0.01], ["far", App.tr("Far level"), 0, 1, 0.01], ["gamma", App.tr("Curve"), 0.2, 5, 0.05], ["smooth", App.tr("Smoothing"), 0, 16, 1, "px"], ["dilate", App.tr("Grow near edges"), 0, 16, 1, "px"]]
 
         delegate: EditSlider {
             required property var modelData
@@ -156,6 +156,7 @@ ColumnLayout {
             from: modelData[2]
             to: modelData[3]
             stepSize: modelData[4]
+            unit: modelData[5] ?? ""
             value: tool.depth[modelData[0]] ?? 0
             onMoved: value => {
                 const args = {};

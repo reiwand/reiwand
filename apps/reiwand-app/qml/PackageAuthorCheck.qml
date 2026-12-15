@@ -1,4 +1,5 @@
 import QtQuick
+import io.github.reiwand.app
 
 QtObject {
     required property var page
@@ -32,6 +33,9 @@ QtObject {
             });
         if (strings.keys.length !== 1 || (strings.info.engine ?? []).length === 0)
             throw new Error("the table of texts did not list the key and the engine texts: " + JSON.stringify(strings.info));
+        const told = CheckKit.find(strings, item => String(item.text ?? "").includes("@") && item.font !== undefined && item.wrapMode === Text.Wrap);
+        if (told !== null)
+            throw new Error("the table of texts explains how to write a key by hand: " + told.text);
         strings.destroy();
         const credits = Qt.createComponent("PackageCredits.qml").createObject(page, {
                 "host": host

@@ -80,7 +80,7 @@ Kirigami.Dialog {
             id: own
 
             Kirigami.FormData.label: App.tr("Size:")
-            text: App.tr("Own size in pixels")
+            text: App.tr("Own size")
         }
 
         RowLayout {
@@ -101,6 +101,10 @@ Kirigami.Dialog {
                 from: 1
                 to: 4096
                 editable: true
+            }
+
+            QQC2.Label {
+                text: App.tr("px")
             }
         }
     }

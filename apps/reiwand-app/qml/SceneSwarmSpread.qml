@@ -60,7 +60,7 @@ ColumnLayout {
         }
 
         QQC2.Label {
-            text: spread.ends.map(e => spread.plain(e) ? Number(e).toLocaleString(Qt.locale(), "f", spread.row[4] < 1 ? 2 : 0) : App.tr("setting")).join(" – ")
+            text: spread.ends.map(e => spread.plain(e) ? Number(e).toLocaleString(Qt.locale(), "f", spread.row[4] < 1 ? 2 : 0) : App.tr("setting")).join(" – ") + (spread.row[5] ? " " + spread.row[5] : "")
         }
     }
 

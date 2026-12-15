@@ -48,12 +48,20 @@ FocusScope {
                 }
             }
 
-            PlaylistWallpapers {
-                id: list
+            Item {
+                id: spot
 
-                editor: level.editor
                 width: parent.width
+                height: list.parent === spot ? list.height : 0
             }
         }
+    }
+
+    PlaylistWallpapers {
+        id: list
+
+        parent: level.editor.solo && level.editor.page.level === "" ? level.editor.spot : spot
+        editor: level.editor
+        width: parent ? parent.width : 0
     }
 }

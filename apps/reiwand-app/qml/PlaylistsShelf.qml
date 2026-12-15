@@ -22,24 +22,14 @@ FocusScope {
                 "picture": (page.pictures[p.uid] ?? [])[0] ?? ""
             }))
     readonly property var entry: page.shown[covers.currentIndex] ?? null
-    readonly property var hints: empty ? [] : [{
-            "keys": ["left", "right"],
-            "text": App.tr("Move around")
-        }, {
-            "keys": ["Tab"],
-            "text": App.tr("Next block")
-        }]
+    readonly property bool hollow: !!entry && entry.count === 0 && (entry.outputs ?? []).length === 0
+    readonly property var hints: empty ? [] : [{"keys": ["left", "right"], "text": App.tr("Move around")}, {"keys": ["Tab"], "text": App.tr("Next block")}]
 
     function every(text) {
         const raw = String(text ?? "").replace(/\s+/g, "");
         if (!/^(\d+[dhms])+$/.test(raw) && !/^\d+$/.test(raw))
             return String(text ?? "");
-        const factors = {
-            "d": 86400,
-            "h": 3600,
-            "m": 60,
-            "s": 1
-        };
+        const factors = {"d": 86400, "h": 3600, "m": 60, "s": 1};
         const pieces = /(\d+)([dhms]?)/g;
         let total = 0;
         for (let part = pieces.exec(raw); part; part = pieces.exec(raw))
@@ -100,7 +90,7 @@ FocusScope {
             anchors.verticalCenter: parent.verticalCenter
             icon.name: "plus"
             text: App.tr("New list…")
-            onClicked: shelf.page.creator.start(newList)
+            onClicked: shelf.page.creator.start()
         }
     }
 
@@ -114,22 +104,31 @@ FocusScope {
         label: App.tr("Your lists")
         model: shelf.entries
         iconRole: "icon"
-        onActivated: shelf.entry && shelf.page.act(shelf.entry)
+        onActivated: shelf.entry && (shelf.hollow ? shelf.page.opened = shelf.entry.uid : shelf.page.act(shelf.entry))
         actions: Row {
             spacing: Look.e3
 
             QQC2.Button {
                 readonly property bool runs: shelf.page.runs(shelf.entry)
 
-                highlighted: true
+                enabled: runs || !shelf.hollow
+                highlighted: enabled
                 icon.name: runs ? "stop-fill" : "play-fill"
                 text: runs ? App.tr("Stop the list") : App.outputs.length > 1 ? App.tr("Start on %1", App.screen(shelf.page.target)) : App.trc("playlists", "Start")
                 onClicked: shelf.page.act(shelf.entry)
             }
 
             PiecesKey {
+                visible: !shelf.hollow
                 anchors.verticalCenter: parent.verticalCenter
                 text: App.trc("key", "Enter")
+            }
+
+            QQC2.Label {
+                visible: shelf.hollow
+                anchors.verticalCenter: parent.verticalCenter
+                text: App.tr("Add wallpapers first")
+                color: Look.mist
             }
 
             QQC2.Button {

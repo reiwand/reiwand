@@ -8,7 +8,7 @@ ColumnLayout {
 
     required property var owner
     required property var body
-    readonly property var kinds: [["rotation", 180, App.tr("Bound its turn, in degrees")], ["translation", 100, App.tr("Bound how far its head slides, in pixels")]]
+    readonly property var kinds: [["rotation", 180, App.tr("Bound its turn"), "°"], ["translation", 100, App.tr("Bound how far its head slides"), "px"]]
 
     function set(kind, value, gesture) {
         const args = {};
@@ -53,6 +53,11 @@ ColumnLayout {
                 second.value: bound.held ? bound.held[1] : 30
                 first.onMoved: bounds.set(bound.kind, [range.first.value, range.second.value], true)
                 second.onMoved: bounds.set(bound.kind, [range.first.value, range.second.value], true)
+            }
+
+            QQC2.Label {
+                visible: bound.held !== null
+                text: (bound.held ?? []).map(v => Math.round(v)).join(" – ") + " " + bound.modelData[3]
             }
         }
     }

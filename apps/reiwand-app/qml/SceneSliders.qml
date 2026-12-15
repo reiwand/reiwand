@@ -58,7 +58,7 @@ GridLayout {
 
             Layout.row: index
             Layout.column: 2
-            text: Number(sliders.value[modelData[0]] ?? 0).toLocaleString(Qt.locale(), "f", modelData[4] < 1 ? 2 : 0)
+            text: Number(sliders.value[modelData[0]] ?? 0).toLocaleString(Qt.locale(), "f", modelData[4] < 1 ? 2 : 0) + (modelData[5] ? " " + modelData[5] : "")
         }
     }
 }

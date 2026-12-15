@@ -86,22 +86,26 @@ wallpapers it has, how often it changes and whether it is "stopped" or "rotating
 "… on" the chosen screen) or, for a list that already rotates there, "Stop the list" (the stop
 icon of the header; it stops it there and the notice offers "Resume"), Enter for the same, and
 "Edit ›". A list with no wallpapers has, in place of the thumbnails, the `TileGlyph` with the icon
-`images`, and the note "Empty"; while the "New list…" panel is open its "Create" is the only accented button, so the
-card's main button goes quiet. Going back from a list to the shelf lights that list's cover. Without lists it shows "You have no lists yet" with the path
+`images`, and the note "Empty"; its "Start" is off and not accented, with the words "Add wallpapers
+first" in place of the Enter key, and Enter opens the list's page instead. Going back from a list to the shelf lights that list's cover. Without lists it shows "You have no lists yet" with the path
 from the library (the only "New list…" is the button of the bar) and says that Favorites is not a
 list.
 
 Edit opens the options skeleton with the path "Lists › Evening": Name, "Changes every" (10 min, 30
-min, 1 h, Every day or "Other…", which admits seconds, minutes or hours), Screen (with several), the
-wallpapers with Remove, "Add wallpapers…" and "Add the pictures of a folder, once…", and More (history, search, rules and
-remove the list; its first shown row is lit when it opens, and "Remove the list" offers "Remove" as
-coral words, not a caret). While it runs, the first row is "Rotating" with "Changes in N min" and the word "Stop the list"
-(the same as in the header; its notice offers "Undo"); when stopped it is "Stopped" with "Start", never
-in a menu of the page. Esc from More gives the focus back to the row "More"; "Edit…" of a library source opens its panel attached to the row's "More" and gives the focus to the panel, and Esc there closes it and lights the source again. Removing a list offers
+min, 1 h, Every day or "Other…", which admits seconds, minutes or hours), Screen (with several), "Order"
+(under "Changes every"), the wallpapers with Remove, "Add wallpapers…" and "Add the pictures of a
+folder, once…" (on the page when "Chosen by hand" is the only source), "Rules and history" (search,
+the other rules and the history; its first shown row is lit when it opens) and "Remove the list",
+which offers "Remove" as coral words, not a caret. The first row is "Rotation": while the list runs
+it says "Changes in N min" and offers the word "Stop the list" (the same as in the header; its
+notice offers "Undo"); when stopped it offers "Start", never in a menu of the page, and for a list
+with no wallpapers "Start" is off and the row says "Add wallpapers first". Esc from "Rules and
+history" gives the focus back to its row; "Edit…" of a library source opens its panel attached to the row's "More" and gives the focus to the panel, and Esc there closes it and lights the source again. Removing a list offers
 Undo in the notice, which creates it again with its wallpapers and its rules.
 
-"New list…" asks only for the name (a list made from a library search takes that search); the
-sources are chosen on the list's page. While the list has no wallpapers and no source but "Chosen by
+"New list…" makes the list at once, named "New list" or "New list N" with the first number not in
+use (a list made from a library search takes that search), and opens its page with the focus in the
+name and the name chosen; the sources are chosen on the list's page. While the list has no wallpapers and no source but "Chosen by
 hand", the page shows the Empty pattern in place of "What it shows" and the wallpapers: "This list is
 empty", "Add wallpapers…" as the main button and "Add a source" as words, which opens the menu of
 "Add" attached to it. "What it shows", after Screen, lists the sources of the list

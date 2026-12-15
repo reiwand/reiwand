@@ -36,6 +36,10 @@ QtObject {
         swatch.field.editingFinished();
         same(picked.length, 2, "a malformed hex color is not applied");
         same(swatch.field.text, "#ff8800", "a malformed hex color is put back");
+        swatch.field.text = "#12";
+        const half = swatch.wrong;
+        swatch.field.text = "#123";
+        same([half, swatch.wrong].join(), "true,false", "a hex color checked while it is typed");
         swatch.destroy();
     }
 
@@ -172,7 +176,15 @@ QtObject {
             });
     }
 
+    function units() {
+        const spin = Qt.createComponent("SceneSpin.qml").createObject(page, {"label": "Frames", "zero": "All", "from": 0, "to": 9});
+        const box = CheckKit.find(spin, item => item.displayText !== undefined && item.valueFromText !== undefined);
+        const shown = [box.displayText, box.valueFromText("All", Qt.locale())];
+        spin.destroy(), same(shown.join(), "All,0", "a special value written in its label instead of named in the field");
+    }
+
     function exercise() {
+        units();
         color();
         lines();
         effects();

@@ -7,13 +7,13 @@ the fields it shows for a pointer, as JSON. Annotations in the schema guide the 
 
 | Annotation | Meaning |
 |------------|---------|
-| `x-unit` | unit shown after the label (`px`, `°`, `s`) |
+| `x-unit` | unit shown right after the field, not in the label (`px`, `°`, `s`) |
 | `x-range` | `[min, max]` of a slider |
 | `x-ref` | the value names an `image`, `video`, `sound`, `font` or `lut` asset, a `layer` (for the `layer` shape of a particle emitter only the layers that may feed its system), a particle `system`, a `control` point of the system (`p0` and the `points` it has), a `timeline`, a user `property` that holds a value or, for the `trigger` of a timeline, the triggers listed for `trigger` above, or a built-in `effect`, offered in a list; properties show their labels and effects their translated names |
 | `x-key` | a keyframe `[time, value, ease]` |
 | `x-curve` | a list of `[t, value]` points edited on a plot: a click adds a point, a drag moves it (one gesture), and *Remove the point* (or a double click) removes the point last clicked; the pointer is a cross on the plot with a faint ring where a click would add one, and a hand on a point; the axes say *Value* and *Life*; `t` goes from `0` to `1` across and the value up to its `x-range`, or a quarter above the highest point |
 
-Numbers become sliders when they have a range, colors a color picker, enumerations and tagged
+Numbers become sliders when they have a range, colors a color picker (with a box for the hex digits that takes only hex digits and turns coral while what is typed is not a color yet; it applies on Enter or on leaving it), enumerations and tagged
 variants a list with translated names, pairs two fields, `x-curve` lists a curve, color stops
 `[t, color]` rows of a time and a color picker, fixed pairs of points (a box, a line) two rows of
 coordinates, objects a group of fields and other lists a count with *Add* and *Edit…*. A number

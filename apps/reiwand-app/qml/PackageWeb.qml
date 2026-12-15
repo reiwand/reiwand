@@ -83,14 +83,6 @@ Kirigami.FormLayout {
         }
     }
 
-    QQC2.Label {
-        Layout.fillWidth: true
-        Layout.maximumWidth: Look.smallPanel * 1.4
-        wrapMode: Text.Wrap
-        color: Kirigami.Theme.disabledTextColor
-        text: App.tr("The page keeps its local storage, IndexedDB and cache up to this size, from 0 to 5120 KiB; 0 keeps nothing.")
-    }
-
     Chooser {
         id: picker
 

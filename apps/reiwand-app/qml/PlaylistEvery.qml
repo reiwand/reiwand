@@ -21,6 +21,7 @@ Column {
     }
     readonly property alias interval: interval
     readonly property alias times: times
+    readonly property alias order: order
 
     spacing: Look.e2
 
@@ -34,6 +35,14 @@ Column {
         unit: every.amount[1]
         units: [App.tr("seconds"), App.tr("minutes"), App.tr("hours"), App.tr("days")]
         onAmounted: (amount, unit) => App.act("SetRule", [every.editor.uid, "interval", amount + every.steps[unit][0]], "Playlists1")
+    }
+
+    PlaylistRules {
+        id: order
+
+        width: every.width
+        keys: ["order"]
+        playlist: every.playlist
     }
 
     ListRow {

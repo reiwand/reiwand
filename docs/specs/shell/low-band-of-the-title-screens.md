@@ -69,9 +69,9 @@ source.
   place, explain, off}`): with that the header's search box filters the rows of all three by their
   label, ignoring case and accents, and on choosing a result it opens the tab and the place of the
   row and gives it focus. Without results it says "No setting speaks of…" and proposes words to try.
-- Each row that opens something leads to a place with a path and "Esc back": More, Library folders,
-  Lists per screen, Pause, More of the screen and Layouts.
-- Screens shows the quality of scenes (Automatic, Save battery, Maximum; the seven levels under "More
+- Each row that opens something leads to a place with a path and "Esc back": Library folders,
+  Lists per screen, Pause, Wallpaper of the screen and Layouts.
+- Screens shows the quality of scenes (Automatic, Save battery, Maximum; the seven levels under "Wallpaper
   of…"), the transition of each screen with the reason for the last change, the general one, Less
   motion, Pause and Layouts. A row whose hardware is not detected (the battery) is gray with "not
   detected", and what the person set is kept.

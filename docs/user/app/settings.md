@@ -12,9 +12,12 @@ three. Rows that open something lead to a place with a path; Esc goes back.
 
 | Group | Rows |
 |-------|------|
-| "Your library" | "Lists per screen", "Library folders" (each offers to check it, rotate its photos or remove it), "Lock screen" (what the lock screen shows, see below) and "More". |
+| "Your library" | "Lists per screen", "Library folders" (each offers to check it, rotate its photos or remove it), and "Lock screen" (what the lock screen shows, see below). |
 | "What is shown" | "Mature content" (Hidden, Blurred, Visible) and "Flashes" (Disabled, Allowed). |
-| "More" | Keyboard shortcuts for changing the wallpaper, "News from the repositories" (only when you ask, look for them by itself or install them by itself), "Thumbnail cache", "Show the number of votes" and "Watch the library". |
+| "Keyboard" | "Keyboard shortcuts" (the switch), "Change wallpaper with the keyboard" and "Previous wallpaper with the keyboard". |
+| "Wallpaper switcher" | "Apply the wallpaper of the switcher" and "Close the switcher without changing". |
+| "Repositories" | "News from the repositories" (only when you ask, look for them by itself or install them by itself) and "Show the number of votes". |
+| "Thumbnails and folders" | "Thumbnail cache" and "Watch the library". |
 | "Making wallpapers" | "Light editor": the editor drawn as dark ink on light paper instead of its dark tones. Only the editor changes; the editor's View menu changes it too. |
 
 #### Lock screen
@@ -43,7 +46,7 @@ on every lock screen" picks it for all of them.
 | "Transition when the wallpaper changes" | The transition; "Length of the transition" is the next row. |
 | "Less motion" | Like the system, Always, Never. |
 | "Pause" | Full screen, battery and lock. |
-| "More of …" | What belongs to that screen: wallpaper, general fit, background color and, with several screens, HDR. "Scene settings" says closed whether they are "As the author made it" or how many you changed, and "Filter" names the filter in use or "None". |
+| "Wallpaper of …" | What belongs to that screen: wallpaper, general fit, background color and, with several screens, HDR. "Scene settings" says closed whether they are "As the author made it" or how many you changed, and "Filter" names the filter in use or "None". |
 | "Layouts" | Each layout has Use it on its row, and Rules…, Rename… and Remove… under Actions. |
 | "Save this layout…" | Saves what each screen shows now, under a name. |
 

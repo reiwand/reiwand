@@ -11,6 +11,7 @@ RowLayout {
     property string hex: "#ffffff"
     property bool alpha: true
     readonly property alias field: field
+    readonly property bool wrong: field.text !== "" && normalized(field.text) === ""
 
     signal picked(string hex)
 
@@ -54,8 +55,11 @@ RowLayout {
         text: swatch.hex
         selectByMouse: true
         Accessible.name: App.tr("Color as hex digits")
-        QQC2.ToolTip.visible: hovered && activeFocus
-        QQC2.ToolTip.text: App.tr("Type the color as #rrggbb and press Enter")
+        Accessible.description: swatch.wrong ? App.tr("Not a color yet") : ""
+        color: swatch.wrong ? Look.coral : palette.text
+        validator: RegularExpressionValidator {
+            regularExpression: /#?[0-9A-Fa-f]{0,8}/
+        }
         onEditingFinished: swatch.typed()
     }
 

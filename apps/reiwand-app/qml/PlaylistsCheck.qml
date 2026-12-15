@@ -105,12 +105,15 @@ QtObject {
         Qt.createComponent("PlaylistRowCheck.qml").createObject(check, {
             "page": page
         }).exercise();
+        Qt.createComponent("PlaylistPageCheck.qml").createObject(check, {
+            "page": page
+        }).exercise();
         must(page.height === page.parent.height && page.height < applicationWindow().height, "the options page of a list is taller than its seat: " + page.height + " against " + page.parent.height);
         page.level = "more";
         must(page.route.length === 3, "the More level of a playlist has no route");
-        const rules = (App.schema.rules ?? []).length - 2;
-        must(page.editor.more.rows.children.filter(row => row.kind !== undefined).length >= 3, "the More level does not show search and removal as rows");
-        must(rules > 0 && page.editor.more.rules.count === rules && page.editor.times.rules.count === 1, "the More level does not show every rule but the interval and the fixed times as a row: " + page.editor.more.rules.count);
+        const rules = (App.schema.rules ?? []).length - 3;
+        must(page.editor.more.rows.children.filter(row => row.kind !== undefined).length >= 2, "the rules and history level does not show the search as a row");
+        must(rules > 0 && page.editor.more.rules.count === rules && page.editor.times.rules.count === 1, "the second level does not show every rule but the interval, the order and the fixed times: " + page.editor.more.rules.count);
         actions.more();
         actions.folders();
         actions.fading();

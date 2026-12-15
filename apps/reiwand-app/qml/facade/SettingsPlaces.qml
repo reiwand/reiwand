@@ -5,7 +5,6 @@ import io.github.reiwand.app
 
 QtObject {
     readonly property var tabs: ({
-            "more": 0,
             "folders": 0,
             "lists": 0,
             "lock": 0,
@@ -46,8 +45,6 @@ QtObject {
         const own = MachineWords.place(place);
         if (own !== "")
             return own;
-        if (place === "more")
-            return App.tr("More");
         if (place === "licenses")
             return [move, pair(["Esc"], App.tr("Back"))];
         if (place === "folders")
@@ -59,7 +56,7 @@ QtObject {
         if (place === "pause")
             return App.tr("Pause");
         if (place === "screen")
-            return App.tr("More of %1", App.screen(output));
+            return App.tr("Wallpaper of %1", App.screen(output));
         return App.tr("Layouts");
     }
 

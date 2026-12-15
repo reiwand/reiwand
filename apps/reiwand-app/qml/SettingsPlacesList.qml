@@ -4,11 +4,6 @@ QtObject {
     id: list
 
     required property var page
-    readonly property Component more: Component {
-        SettingsMore {
-            page: list.page
-        }
-    }
     readonly property Component folders: Component {
         SettingsFolders {
             page: list.page

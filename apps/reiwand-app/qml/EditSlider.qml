@@ -11,6 +11,7 @@ ColumnLayout {
     property real stepSize: 0.01
     property real value
     property int decimals: stepSize < 1 ? 2 : 0
+    property string unit
 
     signal moved(real value)
 
@@ -24,7 +25,7 @@ ColumnLayout {
         }
 
         QQC2.Label {
-            text: slider.value.toFixed(row.decimals)
+            text: slider.value.toFixed(row.decimals) + (row.unit !== "" ? " " + row.unit : "")
         }
     }
 

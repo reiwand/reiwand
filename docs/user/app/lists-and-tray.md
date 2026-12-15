@@ -12,18 +12,20 @@ thumbnails.
 
 The card says how many wallpapers it has, how often it changes and whether it is stopped or
 rotating, with "Start" (or "Stop the list" for a list that is already rotating) and "Edit ›". The cover of a list with no wallpapers shows the pictures icon and
-"Empty".
+"Empty"; its "Start" is off, with "Add wallpapers first" beside it, and Enter opens its page.
 
 ### Edit
 
 | Field | What it holds |
 |-------|---------------|
+| "Rotation" | "Start" or "Stop the list"; for a list with no wallpapers "Start" is off and the row says "Add wallpapers first". |
 | Name | The name of the list. |
 | "Changes every" | 10 min, 30 min, 1 h, Every day or "Other…". |
+| "Order" | "In order" or "At random", under "Changes every". |
 | Screen | The screen it runs on. |
 | "What it shows" | Its sources, up to 8, one per row, with how many wallpapers each has and, at the right, "‹ Weight N ›" over "P % of the changes": the arrows change the weight and P is its share of the changes; with only one source there is no weight to show. A folder shows its name; hold the pointer over it to see where it is. "More" has "Edit…", "Move up", "Move down" and "Remove". Removing "Chosen by hand" with wallpapers asks, attached to "More", "Keep its wallpapers" (they come back if you add it again) or "Forget its N wallpapers". |
 | "Add" | Opens, attached to the button: "Provider…" (the photos of a provider, at random), "From my library…" (filters as chips, without writing anything), "Folder…" (and what arrives in it later) and "Chosen by hand". |
-| The wallpapers chosen by hand | Open with "More" › "Edit…" on the "Chosen by hand" row; Esc comes back. Each with Remove (it removes only that wallpaper; it shows on the wallpaper under the pointer or chosen with the keyboard, and Delete does the same) and the handle for ordering, with "Add wallpapers…" and "Add the pictures of a folder, once…" (it copies what is in the folder now; "Folder…" in "Add" is the one that follows it). Above them, at the right end, "Remove all" in coral words. |
+| The wallpapers chosen by hand | On the page itself when they are the only source; with other sources, a click or Enter on the "Chosen by hand" row opens them; Esc comes back. Each with Remove (it removes only that wallpaper; it shows on the wallpaper under the pointer or chosen with the keyboard, and Delete does the same) and the handle for ordering, with "Add wallpapers…" and "Add the pictures of a folder, once…" (it copies what is in the folder now; "Folder…" in "Add" is the one that follows it). Above them, at the right end, "Remove all" in coral words. |
 
 A source shows all its wallpapers before repeating one, and the weight decides how many of the
 changes are its own: weights 3 and 1 give three of every four changes to the first. A new list
@@ -31,17 +33,21 @@ with no wallpapers says "This list is empty", with "Add wallpapers…" as its ma
 source"; "What it shows" appears once it has wallpapers or another source. A source with
 nothing to show says so and gives its turns to the others until it has wallpapers. "New list…"
 makes the list at once with a free name ("New list", "New list 2"…) and opens its page with the
-name ready to write over; the sources are chosen there. The same is done from the
+name ready to write over; the sources are chosen there. With one source the page says nothing about
+how sources work; with several it says how many it has. The same is done from the
 terminal with `reiwand-ctl playlist source`.
 
-The first row is always there: "Rotating" says when it changes next and offers "Stop the list" (its
-notice offers "Undo"); "Stopped" offers "Start". Under "Changes every", "Or at fixed times" holds the
-times of day: the list changes at whichever comes first, and each change starts the interval again.
+The first row, "Rotation", is always there: while the list rotates it says when it changes next
+and offers "Stop the list" (its notice offers "Undo"); when stopped it offers "Start". Under
+"Changes every", "Order" and "Or at fixed times", which holds the times of day: the list changes at
+whichever comes first, and each change starts the interval again. "Rules and history" holds the
+search, the other rules and the history; "Remove the list" is the last row of the page. The search
+shows "e.g. snow" while it is empty.
 
 Ctrl+↑ and Ctrl+↓ move the chosen wallpaper.
 
 On a source, ↑ and ↓ go to the next or previous source, ← and → change its weight, Enter opens
-"More", Delete removes it and Ctrl+↑ and Ctrl+↓ move it. "Add" is reached with Tab.
+"Actions" ("Chosen by hand" opens its wallpapers), Delete removes it and Ctrl+↑ and Ctrl+↓ move it. "Add" is reached with Tab.
 
 To remove several wallpapers chosen by hand at once:
 

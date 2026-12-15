@@ -5,7 +5,7 @@ QtObject {
     id: check
 
     required property var page
-    readonly property var places: ["more", "folders", "lists", "lock", "pause", "screen", "layouts", "grants", "sound", "media", "lights", "advanced", "depth", "version", "licenses", "testing"]
+    readonly property var places: ["folders", "lists", "lock", "pause", "screen", "layouts", "grants", "sound", "media", "lights", "advanced", "depth", "version", "licenses", "testing"]
 
     function same(found, wanted, what) {
         if (found !== wanted)
@@ -31,9 +31,10 @@ QtObject {
 
     function checkWallpapers() {
         home(0);
-        for (const text of [App.tr("Mature content"), App.tr("Flashes"), App.tr("Library folders"), App.tr("Lists per screen"), App.tr("More")])
+        for (const text of [App.tr("Mature content"), App.tr("Flashes"), App.tr("Library folders"), App.tr("Lists per screen"), App.tr("Keyboard shortcuts"), App.tr("Thumbnail cache")])
             has(page.tabs[0], text, "the wallpapers tab");
         same(has(page.tabs[0], App.tr("Flashes"), "flashes").options.length, 2, "the flashes choice");
+        same(has(page.tabs[0], App.tr("Mature content"), "mature content").explain, "", "the mature content choice explaining its options");
     }
 
     function checkLock() {
@@ -53,13 +54,13 @@ QtObject {
 
     function checkMore() {
         home(0);
-        page.open("more");
-        same(page.route.length, 2, "the route of More");
-        has(page.shown.item, App.tr("Keyboard shortcuts"), "More");
-        same(page.shown.item.unanswered(true, "refused"), true, "keys the desktop refused");
-        same(page.shown.item.unanswered(true, "unavailable"), true, "keys the desktop cannot give");
-        same(page.shown.item.unanswered(true, "bound"), false, "keys the desktop gave");
-        same(page.shown.item.unanswered(false, "refused"), false, "keys nobody asked for");
+        const part = CheckKit.find(page.tabs[0], item => item.unanswered !== undefined);
+        same(part !== null, true, "the keyboard and thumbnail rows on the wallpapers tab");
+        same(SettingsReach.rows(page.tabs[0]).some(row => row.text === App.tr("More")), false, "a More page with an index on the wallpapers tab");
+        same(part.unanswered(true, "refused"), true, "keys the desktop refused");
+        same(part.unanswered(true, "unavailable"), true, "keys the desktop cannot give");
+        same(part.unanswered(true, "bound"), false, "keys the desktop gave");
+        same(part.unanswered(false, "refused"), false, "keys nobody asked for");
         same(SettingsFolder.joined(SettingsFolder.keys("LOGO+ALT+N")), "LOGO+ALT+N", "a shortcut read and written back");
         same(SettingsFolder.joined(SettingsFolder.keys("none")), "none", "a shortcut set to none read and written back");
         same(SettingsFolder.keys("LOGO+ALT+Return").concat(SettingsFolder.keys("LOGO+ALT+Escape")).join(), ["Meta", "Alt", App.trc("key", "Enter"), "Meta", "Alt", App.trc("key", "Esc")].join(), "Return and Escape shown with the names of the key line");
@@ -71,6 +72,7 @@ QtObject {
         has(page.tabs[1], App.tr("Screen you adjust"), "two screens");
         has(page.tabs[1], App.tr("Transition on every screen"), "the general transition");
         has(page.tabs[1], App.tr("Less motion"), "less motion");
+        same(has(page.tabs[1], App.tr("Wallpaper of %1", App.screen(page.output)), "the page of a screen").value, "", "the page of a screen described with an index");
         const words = SettingsWords.transition(true, "DP-1", {
             "transition": {
                 "own": "fade",

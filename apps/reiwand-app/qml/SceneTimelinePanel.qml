@@ -138,18 +138,25 @@ Kirigami.Dialog {
             }
         }
 
-        QQC2.TextField {
-            Kirigami.FormData.label: App.tr("Delay in seconds:")
-            text: panel.line?.delay ?? 0
-            validator: DoubleValidator {
-                bottom: 0
+        RowLayout {
+            Kirigami.FormData.label: App.tr("Delay:")
+
+            QQC2.TextField {
+                text: panel.line?.delay ?? 0
+                validator: DoubleValidator {
+                    bottom: 0
+                }
+                onEditingFinished: {
+                    const v = panel.number(text);
+                    if (v !== null && v !== (panel.line.delay ?? 0))
+                        panel.put({
+                                "delay": v
+                            });
+                }
             }
-            onEditingFinished: {
-                const v = panel.number(text);
-                if (v !== null && v !== (panel.line.delay ?? 0))
-                    panel.put({
-                            "delay": v
-                        });
+
+            QQC2.Label {
+                text: App.tr("s")
             }
         }
 

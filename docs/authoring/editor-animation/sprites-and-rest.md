@@ -10,7 +10,7 @@ Where it is: the assets panel, the **Cut sprites…** button (grid icon) in an i
 
 Steps:
 
-1. To cut in a grid, set **Rows**, **Columns**, **Margin**, **Spacing** and **Frames (0 for all)**; choose the reading order (for example **Left to right, top to bottom**) and click **Cut the grid**.
+1. To cut in a grid, set **Rows**, **Columns**, **Margin**, **Spacing** and **Frames** (its lowest value reads **All**: every frame of the grid); choose the reading order (for example **Left to right, top to bottom**) and click **Cut the grid**.
 2. To draw a frame by hand, drag over the image. Drag a frame to move it and its corner to resize it.
 3. In the strip below, the preview plays the frames. **Pause** / **Play** stops it. **Frames per second** sets the speed and **Frames played** how many of the strip are used.
 4. Choose a frame in the strip and use **Earlier** or **Later** to change its order, or **Remove the frame** to delete it. **Remove all frames** empties the sheet.

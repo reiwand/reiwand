@@ -29,15 +29,5 @@ QQC2.ScrollView {
             keys: ["at"]
             playlist: level.playlist
         }
-
-        Text {
-            x: Look.rowSide
-            width: parent.width - Look.rowSide * 2
-            text: App.tr("The list changes at each of these times and also at its interval, whichever comes first; each change starts the interval again.")
-            font.family: Look.textFont
-            font.pixelSize: Look.tFoot
-            color: Look.mist
-            wrapMode: Text.Wrap
-        }
     }
 }

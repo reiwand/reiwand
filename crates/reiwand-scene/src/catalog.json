@@ -13,7 +13,7 @@
     ],
     "blur_motion": [
       {"id": "follow", "type": "bool", "channels": null, "help": {}, "label": {}, "max": null, "min": null, "paint": null, "prefill": false, "tool": null, "tools": [], "unit": null, "uses": null, "values": [], "waits_for": null, "yields_to": null},
-      {"id": "shutter", "type": "float", "channels": null, "help": {}, "label": {}, "max": 0.5, "min": 0, "paint": null, "prefill": 0.05, "tool": null, "tools": [], "unit": null, "uses": null, "values": [], "waits_for": null, "yields_to": null}
+      {"id": "shutter", "type": "float", "channels": null, "help": {}, "label": {}, "max": 0.5, "min": 0, "paint": null, "prefill": 0.05, "tool": null, "tools": [], "unit": "seconds", "uses": null, "values": [], "waits_for": null, "yields_to": null}
     ],
     "chromatic_aberration": [
       {"id": "mode", "type": "enum", "channels": null, "help": {}, "label": {}, "max": null, "min": null, "paint": null, "prefill": 0, "tool": null, "tools": [], "unit": null, "uses": null, "values": [{"label": {"en": "Expansion", "es": "Expansión"}, "value": 0}, {"label": {"en": "Directional", "es": "Direccional"}, "value": 1}, {"label": {"en": "Radial", "es": "Radial"}, "value": 2}, {"label": {"en": "Barrel", "es": "Barril"}, "value": 3}], "waits_for": null, "yields_to": null},

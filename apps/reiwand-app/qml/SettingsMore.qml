@@ -45,6 +45,22 @@ FocusScope {
     ListRows {
         id: rows
 
+        width: part.width
+
+        Section {
+            text: App.tr("Keyboard")
+        }
+
+        ListRow {
+            text: App.tr("Keyboard shortcuts")
+            note: part.unmet ? App.tr("The desktop did not give the keys: bind reiwand-ctl next --preview, prev --preview, browse apply and browse cancel to your own keys") : App.tr("The desktop is asked for these four combinations")
+            noteTone: part.unmet ? "coral" : ""
+            kind: "switch"
+            checked: part.options["shortcuts.enabled"] === true
+            explain: App.tr("Where the desktop cannot give them, bind the commands of the terminal tool to your own keys.")
+            onToggled: part.flag("shortcuts.enabled", checked)
+        }
+
         ListRow {
             text: App.tr("Change wallpaper with the keyboard")
             kind: "capture"
@@ -59,6 +75,10 @@ FocusScope {
             keys: SettingsFolder.keys(part.options["shortcuts.previous"])
             explain: App.tr("Opens the wallpaper switcher on the one before.")
             onCaptured: keys => App.act("SetOption", ["shortcuts.previous", SettingsFolder.joined(keys)])
+        }
+
+        Section {
+            text: App.tr("Wallpaper switcher")
         }
 
         ListRow {
@@ -77,14 +97,8 @@ FocusScope {
             onCaptured: keys => App.act("SetOption", ["shortcuts.cancel", SettingsFolder.joined(keys)])
         }
 
-        ListRow {
-            text: App.tr("Keyboard shortcuts")
-            note: part.unmet ? App.tr("The desktop did not give the keys: bind reiwand-ctl next --preview, prev --preview, browse apply and browse cancel to your own keys") : App.tr("The desktop is asked for these four combinations")
-            noteTone: part.unmet ? "coral" : ""
-            kind: "switch"
-            checked: part.options["shortcuts.enabled"] === true
-            explain: App.tr("Where the desktop cannot give them, bind the commands of the terminal tool to your own keys.")
-            onToggled: part.flag("shortcuts.enabled", checked)
+        Section {
+            text: App.tr("Repositories")
         }
 
         ListRow {
@@ -99,19 +113,23 @@ FocusScope {
         }
 
         ListRow {
+            text: App.tr("Show the number of votes")
+            kind: "switch"
+            checked: part.options["repos.vote_counts"] === true
+            onToggled: part.flag("repos.vote_counts", checked)
+        }
+
+        Section {
+            text: App.tr("Thumbnails and folders")
+        }
+
+        ListRow {
             text: App.tr("Thumbnail cache")
             note: App.tr("They are made again when needed")
             kind: "choice"
             options: part.cached.map(size => size >= 1024 && size % 1024 === 0 ? App.tr("%1 GB", size / 1024) : App.tr("%1 MB", size))
             current: Math.max(0, part.cached.indexOf(part.cache))
             onChosen: index => App.act("SetOption", ["library.thumb_cache_mb", String(part.cached[index])])
-        }
-
-        ListRow {
-            text: App.tr("Show the number of votes")
-            kind: "switch"
-            checked: part.options["repos.vote_counts"] === true
-            onToggled: part.flag("repos.vote_counts", checked)
         }
 
         ListRow {
