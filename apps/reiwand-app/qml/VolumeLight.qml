@@ -6,7 +6,8 @@ Item {
 
     required property var slider
     property bool keys: false
-    readonly property bool lit: hover.hovered || keys
+    property bool over: false
+    readonly property bool lit: hover.hovered || over || keys
     readonly property alias pill: pill
     property real turned: 0
 

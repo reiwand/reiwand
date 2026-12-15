@@ -31,7 +31,7 @@ QtObject {
             return App.tr("There is no connection with %1. Try again later or check the network.", name);
         if (/timed out|timeout/i.test(text))
             return App.tr("%1 does not answer", name);
-        if (/json|decode|parse|expected|invalid/i.test(text))
+        if (/json|decod|pars|expected|invalid/i.test(text))
             return App.tr("%1 sent an answer Reiwand cannot read", name);
         return App.tr("%1 could not bring photos", name);
     }

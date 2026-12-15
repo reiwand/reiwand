@@ -32,11 +32,16 @@ Item {
     Accessible.role: Accessible.Grouping
     Accessible.name: name
 
+    HoverHandler {
+        id: over
+    }
+
     VolumeLight {
         id: light
 
         anchors.fill: parent
         slider: level
+        over: over.hovered
     }
 
     Row {
