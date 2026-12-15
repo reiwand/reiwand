@@ -7,7 +7,10 @@ FocusScope {
 
     property alias text: input.text
     property string placeholder
-    property real endRoom: 0
+    property real endRoom: ends.width > 0 ? ends.width + endInset - Look.searchSide + Look.e2 : 0
+    readonly property alias ends: ends
+    readonly property real endButton: height - 2 * Look.e1
+    readonly property real endInset: Math.max(Look.e1, Look.searchSide - (endButton - Look.icon) / 2)
 
     signal accepted
 
@@ -73,5 +76,14 @@ FocusScope {
 
     TapHandler {
         onTapped: search.forceActiveFocus()
+    }
+
+    Row {
+        id: ends
+
+        anchors.right: parent.right
+        anchors.rightMargin: search.endInset
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: Look.e2
     }
 }

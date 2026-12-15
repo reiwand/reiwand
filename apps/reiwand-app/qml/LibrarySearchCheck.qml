@@ -15,6 +15,9 @@ Timer {
     property int rounds: 0
     property var broken: []
     property bool finished: !App.backend.claim("library.search")
+    readonly property FieldInsetCheck inset: FieldInsetCheck {
+        property bool armed: false
+    }
 
     function must(ok, text) {
         if (!ok)
@@ -61,6 +64,7 @@ Timer {
         if (finished)
             return;
         host.showPage(0);
+        inset.armed = true;
         let all = [
             {
                 "settle": true
@@ -121,6 +125,10 @@ Timer {
             still = page.library.loading ? 0 : still + 1;
             if (still < 6)
                 return;
+            if (inset.armed) {
+                inset.armed = false;
+                inset.exercise(page);
+            }
             if (step.covers && !covered() && ++tries < 150)
                 return;
             still = 0;
