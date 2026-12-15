@@ -102,6 +102,12 @@ pub fn t(en: &'static str) -> &'static str {
     })
 }
 
+pub fn problem(en: &str) -> Option<&'static str> {
+    static MAP: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+    let map = MAP.get_or_init(|| es::PROBLEMS.iter().copied().collect());
+    if current() == Lang::En { None } else { map.get(en).copied() }
+}
+
 pub fn word(en: &str) -> &str {
     if current() == Lang::En { en } else { vocabulary().get(en).copied().unwrap_or(en) }
 }

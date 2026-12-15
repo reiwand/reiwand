@@ -27,6 +27,11 @@ The *Account* page of the web lets you:
 
 See [Author keys and package tools](author-keys.md) for the keys.
 
+Every form of the web brings you back to the page you sent it from, with a notice that says in
+words what happened: the package is published or waits for review, the repository was saved, the
+file is damaged. When a field is wrong, the reason shows under that field, in the language of the
+page. An upload that failed stays in the list with the same reason until you remove it.
+
 ## Mature packages
 
 The server accepts mature packages that declare so in their manifest.

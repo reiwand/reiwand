@@ -58,7 +58,7 @@ pub fn render(app: &App, nav: Markup, frame: Frame, body: Markup) -> Markup {
                             @if let Some(s) = &shown { p.cover-by { (credit(s)) } }
                         }
                     }
-                    main.column #content { (body) }
+                    main.column #content { (crate::said::shown()) (body) }
                     footer.foot {
                         nav aria-label=(t("Legal")) {
                             a href="/legal" { (t("Legal notice")) }

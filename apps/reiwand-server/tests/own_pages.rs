@@ -1,6 +1,6 @@
 mod common;
 
-use common::{Who, start};
+use common::{Who, said, start};
 use reqwest::{Method, StatusCode};
 use serde_json::json;
 
@@ -111,10 +111,10 @@ async fn removing_a_device_asks_inside_its_row_and_only_for_your_own() {
     assert!(!foreign.contains("class=\"confirm\"") && !foreign.contains(&other));
     let gone =
         server.form(&format!("/api/v1/me/devices/{other}?_method=DELETE&back=/account"), &ana, &[]).await;
-    assert_ne!(gone.status(), StatusCode::OK);
+    assert_eq!(said(&gone).map(|s| s.0), Some(false));
     let done =
         server.form(&format!("/api/v1/me/devices/{mine}?_method=DELETE&back=/account"), &ana, &[]).await;
-    assert_eq!(done.status(), StatusCode::OK);
+    assert_eq!(said(&done).map(|s| s.0), Some(true));
     let (_, after) = get(&server, "/account", &ana, ES).await;
     assert!(!after.contains(&mine));
     let (_, theirs) = get(&server, "/account", &leo, ES).await;

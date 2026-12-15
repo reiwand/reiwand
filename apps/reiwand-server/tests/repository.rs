@@ -1,6 +1,6 @@
 mod common;
 
-use common::{HttpFetch, Who, content_type, package, start, upload};
+use common::{HttpFetch, Who, content_type, package, said, start, upload};
 use reiwand_format::{keygen, sign_source};
 use reiwand_store::{Reason, add_repo, install, installed, update_repo};
 use reqwest::multipart::{Form, Part};
@@ -181,8 +181,9 @@ async fn signatures_blocklist_and_web_uploads() {
         .send()
         .await
         .unwrap();
-    assert_eq!((page.status(), content_type(&page).starts_with("text/html")), (StatusCode::OK, true));
-    assert!(page.text().await.unwrap().contains("published"));
+    let told = said(&page).unwrap();
+    assert_eq!((told.0, told.2.as_str()), (true, "Your wallpaper is published."));
+    assert_eq!(page.headers().get("location").unwrap(), "/account");
     let (_, item) =
         server.json(Method::GET, "/api/v1/r/main/packages/org.example.dusk", &Who::Nobody, None).await;
     assert_eq!(item["owner"], "ana");

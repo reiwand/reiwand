@@ -1,6 +1,6 @@
 mod common;
 
-use common::{Server, Who, package, start, upload};
+use common::{Server, Who, package, said, start, upload};
 use reqwest::{Method, StatusCode};
 use serde_json::{Value, json};
 use std::fs;
@@ -79,7 +79,7 @@ async fn authors_withdraw_and_administrators_delete_only_with_a_confirmation() {
     assert_eq!(cross.form(&[("confirm", "true")]).send().await.unwrap().status(), StatusCode::FORBIDDEN);
     assert!(tree("org.example.dawn").is_file());
     let done = server.form(&form, &ana, &[("confirm", "true")]).await;
-    assert_eq!(done.status(), StatusCode::OK);
+    assert_eq!(said(&done).map(|s| s.0), Some(true));
     let gone = server.call(Method::GET, "/r/main/packages/org.example.dawn/1.0.0.wpak", &Who::Nobody);
     assert_eq!(gone.send().await.unwrap().status(), StatusCode::GONE);
     let api = "/api/v1/r/main/packages/org.example.dawn";
@@ -115,22 +115,23 @@ async fn moderators_hide_and_remove_from_the_package_page() {
     let back = "?back=/r/main/packages/org.example.dawn";
     let hide = format!("/api/v1/r/main/mod/hidden{back}");
     let reason = [("id", "org.example.dawn"), ("reason", "Waiting for the licence.")];
-    assert_eq!(server.form(&hide, &ana, &reason).await.status(), StatusCode::FORBIDDEN);
-    assert_eq!(server.form(&hide, &mia, &reason).await.status(), StatusCode::OK);
+    assert_eq!(said(&server.form(&hide, &ana, &reason).await).map(|s| s.0), Some(false));
+    assert_eq!(said(&server.form(&hide, &mia, &reason).await).map(|s| s.0), Some(true));
     let html = page(&server, "/r/main/packages/org.example.dawn", &mia).await;
     assert!(html.contains("Return to the catalog") && html.contains("Waiting for the licence."), "{html}");
     let remove = "/api/v1/r/main/mod/removed?back=/r/main/";
     let short = [("id", "org.example.dawn"), ("statement", "short")];
-    assert_eq!(server.form(remove, &mia, &short).await.status(), StatusCode::UNPROCESSABLE_ENTITY);
+    let refused = said(&server.form(remove, &mia, &short).await).unwrap();
+    assert_eq!((refused.0, refused.1.as_str()), (false, "statement"));
     let statement = [("id", "org.example.dawn"), ("statement", "The licence does not allow sharing.")];
-    assert_eq!(server.form(remove, &ana, &statement).await.status(), StatusCode::FORBIDDEN);
-    assert_eq!(server.form(remove, &mia, &statement).await.status(), StatusCode::OK);
+    assert_eq!(said(&server.form(remove, &ana, &statement).await).map(|s| s.0), Some(false));
+    assert_eq!(said(&server.form(remove, &mia, &statement).await).map(|s| s.0), Some(true));
     let held = fs::read_dir(server.dir.path().join("data/held")).unwrap().count();
     assert!(held >= 1);
     let (_, works) = server.json(Method::GET, "/api/v1/me/packages", &ana, None).await;
     assert_eq!(works["items"][0]["state"], "removed", "{works}");
     assert_eq!(works["items"][0]["statement"], "The licence does not allow sharing.");
-    assert_eq!(server.form(remove, &mia, &statement).await.status(), StatusCode::NOT_FOUND);
+    assert_eq!(said(&server.form(remove, &mia, &statement).await).map(|s| s.0), Some(false));
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -164,7 +165,7 @@ async fn administrators_delete_a_repository_after_confirming_it() {
         &admin,
         &[("confirm", "true")],
     );
-    assert_eq!(done.await.status(), StatusCode::OK);
+    assert_eq!(said(&done.await).map(|s| s.0), Some(true));
     let data = server.dir.path().join("data");
     assert!(!data.join("repos/second").exists() && !data.join("keys/second.online.key").exists());
     assert!(!data.join("keys/second.root.sealed").exists());

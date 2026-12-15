@@ -1,6 +1,6 @@
 mod common;
 
-use common::{HttpFetch, Who, package, start};
+use common::{HttpFetch, Who, package, said, start};
 use reiwand_store::{add_repo, browse, install};
 use reqwest::multipart::{Form, Part};
 use reqwest::{Method, StatusCode};
@@ -26,7 +26,7 @@ async fn unlisted_uploads_stay_out_of_the_catalog_but_keep_their_link() {
     let part = Part::bytes(bytes).file_name("noon.wpak");
     let form = Form::new().text("repo", "main").text("visibility", "unlisted").part("package", part);
     let page = server.call(Method::POST, "/upload?back=/account", &ana).multipart(form).send().await.unwrap();
-    assert_eq!(page.status(), StatusCode::OK);
+    assert_eq!(said(&page).map(|s| s.0), Some(true));
     server.json(Method::POST, "/api/v1/admin/repo/publish", &admin, None).await;
     let (_, catalog) = server.json(Method::GET, "/api/v1/r/main/catalog?q=noon", &Who::Nobody, None).await;
     assert!(catalog["items"].as_array().unwrap().is_empty(), "{catalog}");

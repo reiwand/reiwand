@@ -47,9 +47,11 @@ fn upload_row(u: &Value) -> Row {
     let state = text(u, "state");
     let value = html! {
         (status(tone(state), word(state)))
-        @if !text(u, "errors").is_empty() { span { (text(u, "errors")) } }
+        @if !text(u, "errors").is_empty() { span { (crate::result::unread_text(text(u, "errors"))) } }
     };
-    Row::new(html! { (tf("Upload {}", &[&text(u, "id")])) }).value(value)
+    let name =
+        if state == "failed" { t("An upload that failed") } else { t("An upload that is still arriving") };
+    Row::new(html! { (name) }).value(value)
 }
 
 pub fn upload_form(targets: &[String], lit: bool) -> Markup {

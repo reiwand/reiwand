@@ -58,6 +58,7 @@ pub fn router(app: Arc<App>) -> Router {
     Router::new()
         .fallback_service(inner)
         .layer(middleware::from_fn(rewrite))
+        .layer(middleware::from_fn(crate::said::carry))
         .layer(middleware::from_fn(crate::lang::follow))
 }
 
@@ -73,6 +74,14 @@ async fn rewrite(mut req: Request, next: Next) -> Response {
         *req.method_mut() = method;
     }
     next.run(req).await
+}
+
+fn came_from(req: &Request) -> Option<String> {
+    let h = req.headers();
+    let host = h.get(header::HOST)?.to_str().ok()?;
+    let referer = h.get(header::REFERER)?.to_str().ok()?;
+    let rest = referer.split_once("://")?.1.strip_prefix(host)?;
+    rest.starts_with('/').then(|| rest.to_string())
 }
 
 fn csrf_ok(req: &Request) -> bool {
@@ -109,7 +118,9 @@ async fn guard(State(app): St, req: Request, next: Next) -> Response {
         .into_iter()
         .flat_map(|q| q.split('&'))
         .find_map(|p| p.strip_prefix("back="))
-        .map(String::from);
+        .map(String::from)
+        .or_else(|| form.then(|| came_from(&req)).flatten())
+        .filter(|_| csrf_ok(&req));
     let signed =
         req.headers().contains_key(header::AUTHORIZATION) || req.headers().contains_key(header::COOKIE);
     let long = path.starts_with("/api/v1/uploads/")
@@ -128,7 +139,8 @@ async fn guard(State(app): St, req: Request, next: Next) -> Response {
     };
     let api = ["/api/", "/r/", "/.well-known/"].iter().any(|p| path.starts_with(p)) && !web::is_page(&path);
     if form || !api {
-        response = crate::result::screen(&app, response, form, back.as_deref()).await;
+        let asked = crate::result::Asked { method: &method, path: &path, form, back: back.as_deref() };
+        response = crate::result::screen(&app, response, asked).await;
     }
     secure(&app, &method, &path, signed, &mut response);
     let status = response.status().as_u16();
@@ -153,7 +165,7 @@ fn secure(app: &App, method: &Method, path: &str, signed: bool, response: &mut R
     let mut set =
         |name: &'static str, value: &'static str| drop(h.insert(name, HeaderValue::from_static(value)));
     set("x-content-type-options", "nosniff");
-    set("referrer-policy", "no-referrer");
+    set("referrer-policy", "same-origin");
     set("cross-origin-opener-policy", "same-origin");
     set("cross-origin-resource-policy", if open { "cross-origin" } else { "same-site" });
     set("permissions-policy", "camera=(), microphone=(), geolocation=()");

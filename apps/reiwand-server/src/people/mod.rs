@@ -137,7 +137,7 @@ async fn change(
         None => None,
         Some(q) => Some(
             crate::units::parse_gigabytes(q)
-                .ok_or_else(|| Problem::bad("space: a number of GB, 0 or more"))?,
+                .ok_or_else(|| Problem::bad("quota_gb: a number of GB, 0 or more"))?,
         ),
     };
     change_user(&app, &auth, id, Edit { role: c.role, status: c.status, quota_mib }).await?;

@@ -380,6 +380,7 @@ form.form { display: flex; flex-direction: column; gap: var(--e-5); max-width: 3
 .help { font-size: var(--t-foot); color: var(--mist); }
 .field-error { display: flex; align-items: flex-start; gap: 0.45em; font-size: var(--t-foot); color: var(--frost); }
 .field-error .ms { color: var(--coral); margin-top: 0.1em; }
+.row.lit .field-error, .row:focus-within .field-error { color: var(--night); }
 .field.bad input:not([type=checkbox]):not([type=radio]):not([type=file]), .field.bad textarea, .field.bad select { border-color: var(--coral); }
 .checkbox, .choice { display: flex; align-items: flex-start; gap: var(--e-3); cursor: pointer; }
 .checkbox input, .choice input {
@@ -542,7 +543,7 @@ pre.fact { white-space: pre-wrap; padding: var(--e-3) var(--e-4); border-radius:
 .foot a { color: var(--mist); text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center; }
 .foot a:hover { color: var(--frost); }
 .result { padding-top: var(--e-4); }
-.result .pairs { margin-top: var(--e-4); }
+.said { margin-block-end: var(--e-6); }
 @media (max-width: 40rem) {
   .rows.compact .row-text { flex-direction: column; align-items: flex-start; gap: 0; }
   .rows.compact .row-name { flex-basis: auto; }

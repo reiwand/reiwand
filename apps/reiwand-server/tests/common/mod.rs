@@ -59,6 +59,23 @@ pub fn cookie(response: &Response) -> String {
     header.split(';').next().unwrap().split_once('=').unwrap().1.to_string()
 }
 
+pub fn said(response: &Response) -> Option<(bool, String, String)> {
+    use base64::Engine;
+    if response.status() != StatusCode::SEE_OTHER {
+        return None;
+    }
+    let header = response
+        .headers()
+        .get_all(SET_COOKIE)
+        .iter()
+        .filter_map(|v| v.to_str().ok())
+        .find(|v| v.starts_with("said="))?;
+    let value = header.split(';').next()?.strip_prefix("said=")?;
+    let bytes = base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(value).ok()?;
+    let (good, field, text): (bool, String, String) = serde_json::from_slice(&bytes).ok()?;
+    Some((good, field, text))
+}
+
 pub fn content_type(response: &Response) -> String {
     response.headers().get(CONTENT_TYPE).map(|v| v.to_str().unwrap().to_string()).unwrap_or_default()
 }

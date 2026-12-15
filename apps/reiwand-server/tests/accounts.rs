@@ -1,6 +1,6 @@
 mod common;
 
-use common::{Who, content_type, cookie, start};
+use common::{Who, content_type, cookie, said, start};
 use reqwest::{Method, StatusCode};
 use serde_json::json;
 
@@ -70,7 +70,7 @@ async fn first_admin_registration_and_tokens() {
     assert_eq!(server.json(Method::GET, "/api/v1/me", &forged, None).await.0, StatusCode::UNAUTHORIZED);
     let revoke = format!("/api/v1/me/tokens/{}?_method=DELETE&back=/account", token["id"]);
     let done = server.form(&revoke, &user, &[]).await;
-    assert_eq!((done.status(), content_type(&done).starts_with("text/html")), (StatusCode::OK, true));
+    assert_eq!(said(&done).map(|s| s.0), Some(true));
     assert_eq!(server.json(Method::GET, "/api/v1/me", &bearer, None).await.0, StatusCode::UNAUTHORIZED);
 }
 
@@ -115,7 +115,7 @@ async fn devices_get_generic_names_and_enroll_with_codes() {
     let approved = server
         .form("/api/v1/auth/device/approve?back=/account", &ana, &[("user_code", &code), ("approve", "true")])
         .await;
-    assert_eq!(approved.status(), StatusCode::OK);
+    assert_eq!(said(&approved).map(|s| s.0), Some(true));
     let (status, enrolled) = server
         .json(
             Method::POST,

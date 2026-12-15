@@ -46,7 +46,6 @@ pub const TEXTS: super::Texts = &[
         "Las versiones sin listar quedan fuera del catálogo y de la búsqueda; quien tenga el enlace del fondo todavía puede verlas e instalarlas. Sin listar no es privado: siguen en los archivos firmados del repositorio, que cualquiera puede leer; guarda los fondos privados en la sincronización o en un repositorio propio.",
     ),
     ("State", "Estado"),
-    ("Upload {}", "Subida {}"),
     ("Devices", "Dispositivos"),
     ("Access tokens", "Tokens de acceso"),
     ("Name", "Nombre"),
