@@ -121,7 +121,7 @@ FocusScope {
             QQC2.Button {
                 readonly property bool runs: shelf.page.runs(shelf.entry)
 
-                highlighted: !shelf.page.creator.opened
+                highlighted: true
                 icon.name: runs ? "stop-fill" : "play-fill"
                 text: runs ? App.tr("Stop the list") : App.outputs.length > 1 ? App.tr("Start on %1", App.screen(shelf.page.target)) : App.trc("playlists", "Start")
                 onClicked: shelf.page.act(shelf.entry)

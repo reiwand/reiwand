@@ -79,6 +79,11 @@ FocusScope {
         }
     }
 
+    function rename() {
+        if (kind === "field")
+            valueBox.rename();
+    }
+
     function act() {
         if (off)
             return;

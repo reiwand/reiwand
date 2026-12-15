@@ -131,15 +131,11 @@ QtObject {
         const running = [main.text, main.icon.name, page.shelf.caption(page.shown[index]).includes(App.tr("rotating"))];
         page.shelf.covers.currentIndex = idle;
         const stopped = main.text;
-        page.creator.open();
-        const quiet = main.highlighted;
-        page.creator.close();
-        const back = main.highlighted;
         page.shelf.covers.currentIndex = 0;
         page.target = target;
         must(running.join() === [App.tr("Stop the list"), "stop-fill", "true"].join(), "a list that rotates offers Start on the shelf: " + running.join());
         must(stopped !== App.tr("Stop the list"), "a stopped list offers to stop");
-        must(!quiet && back, "with New playlist open the shelf keeps its accented Start: " + [quiet, back].join());
+        must(main.highlighted, "the shelf does not keep its accented Start");
     }
 
     function exercise() {

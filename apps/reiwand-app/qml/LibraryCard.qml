@@ -15,6 +15,33 @@ Column {
     readonly property alias more: more
     readonly property alias put: put
     readonly property Item hints: applicationWindow()?.shell?.hints ?? null
+
+    function named(item, name) {
+        if (!item || item.objectName === name)
+            return item;
+        for (let i = 0; i < item.children.length; i++) {
+            const found = named(item.children[i], name);
+            if (found)
+                return found;
+        }
+        return null;
+    }
+
+    function inside(item) {
+        for (let at = item; at; at = at.parent)
+            if (at === card)
+                return true;
+        return false;
+    }
+
+    function leave(event) {
+        const from = card.Window.activeFocusItem;
+        const controls = !from || inside(from.nextItemInFocusChain(true)) ? null : named(card.Window.contentItem, "nowControls");
+        const first = controls?.visible ? controls.first() : null;
+        event.accepted = !!first;
+        if (first)
+            first.forceActiveFocus(Qt.TabFocusReason);
+    }
     readonly property bool crowds: {
         const seen = [card.Window.width, card.Window.height, card.x, card.y, deeds.width, more.open, more.height, hints ? hints.x + hints.y + hints.width + hints.height : 0];
         for (let up = card.parent; up; up = up.parent)
@@ -101,6 +128,7 @@ Column {
             icon.name: "caret-right"
             LayoutMirroring.enabled: true
             onClicked: card.page.open(card.entry.uid)
+            Keys.onTabPressed: event => card.leave(event)
         }
 
         QQC2.Button {
@@ -112,6 +140,7 @@ Column {
             text: App.tr("Edit a copy…")
             icon.name: "edit-copy"
             onClicked: card.page.covers.menu.copy(card.entry.uid)
+            Keys.onTabPressed: event => card.leave(event)
         }
 
         QQC2.Button {
@@ -122,6 +151,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: App.tr("Remove from the library…")
             onClicked: confirm.open()
+            Keys.onTabPressed: event => card.leave(event)
         }
 
         LibraryUnread {

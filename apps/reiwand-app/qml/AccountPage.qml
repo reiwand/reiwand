@@ -19,7 +19,7 @@ Kirigami.ScrollablePage {
             "text": App.tr("Open")
         }, {
             "keys": ["Esc"],
-            "text": App.tr("Menu")
+            "text": App.tr("Go to the menu")
         }]
 
     function load() {

@@ -72,15 +72,10 @@ QtObject {
     }
 
     function creating() {
-        page.creator.open();
-        const field = CheckKit.find(page.creator.contentItem, item => item instanceof TextInput || item.placeholderText !== undefined);
-        const create = CheckKit.find(page.creator.contentItem, item => item.text === App.tr("Create") && item.visible);
-        must(field !== null && create !== null, "the new playlist panel lacks its name field or its Create button");
-        const boxes = field.parent.children.filter(item => item.placeholderText !== undefined);
-        must(boxes.length === 1, "the new playlist panel still asks for a search: " + boxes.length + " fields");
-        must(boxes[0].width > page.creator.width * 0.8, "the name field of the new playlist panel is not as wide as the panel");
-        must(create.mapToItem(page.creator.contentItem, 0, 0).y > boxes[0].mapToItem(page.creator.contentItem, 0, 0).y + boxes[0].height, "the Create button of the new playlist panel is not below the name");
-        page.creator.close();
+        const names = page.playlists.map(list => list.name);
+        const free = page.creator.free();
+        must(!names.includes(free) && (free === App.tr("New list") || free.startsWith(App.tr("New list %1", "").trim())), "a new list is not given a free name: " + free);
+        must(page.creator.contentItem === undefined, "a new list asks for its name in a panel before its page asks again");
     }
 
     function exercise() {

@@ -21,6 +21,17 @@ SmallPanel {
 
     signal chosen(int index)
 
+    hints: [{
+            "keys": ["up", "down"],
+            "text": App.tr("Move around")
+        }, {
+            "keys": ["Intro"],
+            "text": App.tr("Choose")
+        }, {
+            "keys": ["Esc"],
+            "text": App.tr("Close")
+        }]
+
     function usable(index) {
         const option = options[index];
         return option !== undefined && !option.separator && !option.heading && !option.off;

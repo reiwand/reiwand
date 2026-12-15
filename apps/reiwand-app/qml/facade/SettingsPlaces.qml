@@ -73,7 +73,7 @@ QtObject {
     function hints(searching, place, at, tabs) {
         const move = pair(["up", "down"], App.tr("Move around"));
         if (tabs)
-            return [pair(["left", "right"], App.tr("Move around")), pair(["Intro"], App.tr("Open")), pair(["Esc"], App.tr("Menu"))];
+            return [pair(["left", "right"], App.tr("Move around")), pair(["Intro"], App.tr("Open")), pair(["Esc"], App.tr("Go to the menu"))];
         if (searching)
             return [move, pair(["Intro"], App.tr("Go to the setting")), pair(["Esc"], App.tr("Clear the search"))];
         if (place === "folders")
@@ -81,6 +81,6 @@ QtObject {
         const change = pair(["left", "right"], App.tr("Change"));
         if (place !== "")
             return [move, change, pair(["Intro"], App.tr("Open")), pair(["Esc"], App.tr("Back"))];
-        return [move, change, pair(["Intro"], at === 1 ? App.tr("More options") : App.tr("Open")), pair(["Esc"], App.tr("Menu"))];
+        return [move, change, pair(["Intro"], at === 1 ? App.tr("More options") : App.tr("Open")), pair(["Esc"], App.tr("Go to the menu"))];
     }
 }

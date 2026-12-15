@@ -33,7 +33,7 @@ Kirigami.Page {
             "text": App.tr("Choose")
         }, {
             "keys": ["Esc"],
-            "text": view === "list" ? App.tr("Menu") : App.tr("Back")
+            "text": view === "list" ? App.tr("Go to the menu") : App.tr("Back")
         }]
     readonly property Component now: SourcesNow {
         sources: page.providers.length

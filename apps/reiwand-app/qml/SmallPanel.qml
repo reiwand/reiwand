@@ -24,6 +24,21 @@ QQC2.Popup {
     readonly property real footWidth: width - 2 * Look.e4 - (main.visible ? main.implicitWidth + Look.e2 : 0) - (calm.visible ? calm.implicitWidth + Look.e2 : 0)
 
     property bool keepOpen: false
+    property var hints: {
+        const at = body.Window.activeFocusItem;
+        const pressed = panel.pressable(at) ? at.text : main.visible && !destructive ? primary : "";
+        const press = pressed !== "" ? [{
+                "keys": ["Intro"],
+                "text": pressed
+            }] : [];
+        return [{
+                "keys": ["Tab"],
+                "text": App.tr("Next part")
+            }].concat(press, [{
+                "keys": ["Esc"],
+                "text": App.tr("Close")
+            }]);
+    }
 
     signal accepted
     signal rejected
@@ -35,11 +50,19 @@ QQC2.Popup {
             close();
     }
 
+    function pressable(item) {
+        return !!item && item.pressed !== undefined && item.checkable !== undefined && typeof item.text === "string";
+    }
+
     function pressEnter() {
-        if (body.Window.activeFocusItem === calm) {
+        const at = body.Window.activeFocusItem;
+        if (at === calm) {
             rejected();
             close();
-        } else if (main.visible && !destructive && ready) {
+        } else if (at !== main && pressable(at)) {
+            if (at.enabled)
+                at.clicked();
+        } else if (main.visible && ready && (at === main || !destructive)) {
             accept();
         }
     }
@@ -79,6 +102,9 @@ QQC2.Popup {
         Qt.callLater(() => {
             if (!back || typeof back.forceActiveFocus !== "function")
                 return;
+            for (let at = back.Window.activeFocusItem; at; at = at.parent)
+                if (at === QQC2.Overlay.overlay)
+                    return;
             back.focus = false;
             back.forceActiveFocus(Qt.TabFocusReason);
         });
@@ -101,6 +127,7 @@ QQC2.Popup {
     contentItem: FocusScope {
         id: body
 
+        readonly property var keyHints: panel.hints
         implicitWidth: panel.width
         implicitHeight: column.implicitHeight
         Accessible.role: Accessible.Dialog

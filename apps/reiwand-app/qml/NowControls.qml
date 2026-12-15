@@ -14,6 +14,14 @@ ControlButtons {
     readonly property alias options: options
 
     label: App.tr("The wallpaper")
+    objectName: "nowControls"
+
+    function first() {
+        for (const child of bar.controls)
+            if (child.visible && child.enabled && child.activeFocusOnTab)
+                return child;
+        return null;
+    }
 
     function open() {
         const uid = item;

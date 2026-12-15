@@ -17,6 +17,11 @@ RowLayout {
         row.kind === "amount" ? amountBox.begin() : row.kind === "field" ? field.forceActiveFocus(Qt.TabFocusReason) : capture.listen();
     }
 
+    function rename() {
+        field.forceActiveFocus(Qt.TabFocusReason);
+        field.selectAll();
+    }
+
     function back(item) {
         item.focus = false;
         row.forceActiveFocus(Qt.TabFocusReason);

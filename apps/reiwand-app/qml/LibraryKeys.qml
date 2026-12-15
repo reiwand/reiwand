@@ -30,7 +30,7 @@ QtObject {
             "text": App.tr("Next part")
         }, {
             "keys": ["Esc"],
-            "text": page.choosing ? App.tr("Stop choosing") : page.all ? App.tr("Show shelf") : App.tr("Menu")
+            "text": page.choosing ? App.tr("Stop choosing") : page.all ? App.tr("Show shelf") : App.tr("Go to the menu")
         }] : !viewHas(at) ? undefined : page.choosing ? [choose, {
             "keys": ["Esc"],
             "text": App.tr("Stop choosing")
@@ -51,7 +51,7 @@ QtObject {
             "text": App.tr("Filters")
         }, choose, {
             "keys": ["Esc"],
-            "text": App.tr("Menu")
+            "text": App.tr("Go to the menu")
         }];
     }
 

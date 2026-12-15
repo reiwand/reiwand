@@ -27,17 +27,24 @@ FocusScope {
         }, {
             "keys": ["Intro"],
             "text": App.tr("Open")
-        }] : page?.keyHints ?? (popped ? [{
+        }] : popped ? (panelHints(Window.activeFocusItem) ?? [{
                 "keys": ["Esc"],
                 "text": App.tr("Close")
-            }] : [{
+            }]) : page?.keyHints ?? ([{
             "keys": ["Tab"],
             "text": App.tr("Next part")
         }, {
             "keys": ["Esc"],
-            "text": routed ? App.tr("Back") : App.tr("Menu")
+            "text": routed ? App.tr("Back") : App.tr("Go to the menu")
         }])
     readonly property bool popped: inPopup(Window.activeFocusItem)
+
+    function panelHints(item) {
+        for (let at = item; at && at !== QQC2.Overlay.overlay; at = at.parent)
+            if (at.keyHints !== undefined)
+                return at.keyHints;
+        return undefined;
+    }
 
     function inPopup(item) {
         for (let at = item; at; at = at.parent)
