@@ -105,5 +105,9 @@ async fn copy_script_is_plain_and_the_frame_is_complete() {
     assert!(!setup.contains("href=\"/login\""));
     let (status, _, missing) = get(&server, "/r/main/packages/none-here", &Who::Nobody).await;
     assert_eq!(status, StatusCode::NOT_FOUND);
-    assert!(missing.contains("note bad") && missing.contains("Continue") && missing.contains("status-line"));
+    assert!(missing.contains("This page does not exist") && !missing.contains("note bad"));
+    assert!(missing.contains("href=\"/\"") && missing.contains("href=\"/account\""));
+    for piece in ["class=\"skip\"", "class=\"head\"", "id=\"content\"", "class=\"foot\""] {
+        assert!(missing.contains(piece), "{piece}");
+    }
 }
