@@ -34,9 +34,10 @@ fn every_menu_word_reads_in_spanish() {
 #[test]
 fn the_library_covers_take_the_keyboard() {
     let covers = read("qml/LibraryCovers.qml");
-    for needle in ["FocusScope {", "Keys.onDownPressed", "Keys.onEscapePressed", "Qt.Key_A"] {
+    for needle in ["FocusScope {", "Keys.onDownPressed", "Keys.onEscapePressed", "keys.pressed(event)"] {
         assert!(covers.contains(needle), "{needle}");
     }
+    assert!(read("qml/LibraryKeys.qml").contains("event.key === Qt.Key_A"));
     assert!(
         read("qml/CoverShelf.qml").contains("focus: true")
             && read("qml/CoverGrid.qml").contains("focus: true")
