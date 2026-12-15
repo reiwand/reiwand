@@ -38,7 +38,8 @@ Column {
             required property var modelData
             readonly property bool failed: modelData.state === "failed"
             readonly property string what: modelData.kind === "analyze" ? App.tr("Making the thumbnails") : Labels.value(modelData.kind)
-            readonly property string said: (modelData.error && Faults.said(modelData.error)) || ""
+            readonly property bool synced: modelData.kind === "provider_sync"
+            readonly property string said: !modelData.error ? "" : synced ? Faults.source(modelData.target, modelData.error.message ?? "") : Faults.said(modelData.error)
             readonly property bool unreachable: ["account", "upload"].includes(modelData.kind) && Publishing.upload(said) === "red"
 
             anchors.right: parent ? parent.right : undefined
@@ -46,11 +47,25 @@ Column {
 
             StatusLine {
                 anchors.verticalCenter: parent.verticalCenter
-                wrap: tasks.room > 0 ? tasks.room - button.implicitWidth - task.spacing : 0
+                wrap: tasks.room > 0 ? tasks.room - button.implicitWidth - task.spacing - (again.visible ? again.implicitWidth + task.spacing : 0) : 0
                 align: Text.AlignRight
                 icon: task.failed ? "warning-circle" : "images"
                 tone: task.failed ? "coral" : ""
                 text: task.failed ? task.what + ": " + (task.unreachable ? App.tr("Could not reach the server. Check its address and that it is on, then try again.") : task.said || App.tr("The job failed without giving a reason")) : task.modelData.total > 0 ? App.tr("%1: %2 of %3", task.what, task.modelData.done, task.modelData.total) : task.what
+            }
+
+            QQC2.Button {
+                id: again
+
+                anchors.verticalCenter: parent.verticalCenter
+                visible: task.failed && task.synced
+                flat: true
+                text: App.tr("Try again")
+                icon.name: "arrows-clockwise"
+                onClicked: {
+                    tasks.dismissed = tasks.dismissed.concat([task.modelData.id]);
+                    App.act("Sync", [task.modelData.target], "Providers1");
+                }
             }
 
             QQC2.Button {
