@@ -54,6 +54,9 @@ The server accepts mature packages that declare so in their manifest.
 | Warnings | Warns on the page of a photosensitive package |
 | Words | Titles and descriptions in the reader's language when the package has them; tags and facets as words |
 
+The catalog, its wallpaper pages and *Explore* call a repository by its name, the one given when
+it was created; the short id stays in its address.
+
 Each card shows the title, its author on a line of its own, then the type and license; the votes
 show only once there are some.
 
@@ -74,7 +77,8 @@ The operator signs them in the repository with:
 
 - `reiwand-ctl repo feature REPO ID --note …`,
 - the *Static repository* tab of the desktop app (see [Static repositories](static-repositories.md)),
-- or `/admin/featured` on the server.
+- or `/admin/featured` on the server, which lists each repository by its name with its featured
+  wallpapers as rows (title, note, *Stop featuring*) and a form to feature one more.
 
 ## Votes
 
