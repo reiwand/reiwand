@@ -27,4 +27,8 @@ pub const TEXTS: super::Texts = &[
     ("Reiwand could not read that file as a wallpaper.", "Reiwand no pudo leer ese archivo como un fondo."),
     ("An upload that failed", "Una subida que falló"),
     ("An upload that is still arriving", "Una subida que aún está llegando"),
+    ("Sign in to see this page", "Entra para ver esta página"),
+    ("You may not see this page", "No puedes ver esta página"),
+    ("This page does not exist", "Esta página no existe"),
+    ("This page could not be shown", "No se pudo mostrar esta página"),
 ];

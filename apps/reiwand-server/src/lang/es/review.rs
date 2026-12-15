@@ -11,12 +11,12 @@ pub const TEXTS: super::Texts = &[
     ("{}, {} are reports", "{}, {} son denuncias"),
     ("A decision was not applied", "Una decisión no se aplicó"),
     ("Report: {}", "Denuncia por {}"),
-    ("{} · by {}", "{} · de {}"),
+    ("{} · uploaded by {}", "{} · subido por {}"),
     ("{} · version {} · {}", "{} · versión {} · {}"),
     ("Open", "Abrir"),
     ("Reports", "Denuncias"),
     ("Uploads waiting", "Subidas que esperan"),
-    ("by {} · withdrawn {} · {}", "de {} · retirado {} · {}"),
+    ("uploaded by {} · withdrawn {} · {}", "subido por {} · retirado {} · {}"),
     ("Return to the catalog", "Devolver al catálogo"),
     ("Withdrawn", "Retirados"),
     (
@@ -136,4 +136,17 @@ pub const TEXTS: super::Texts = &[
         "Pega las 64 letras y cifras del SHA-256 del archivo.",
     ),
     ("Write why the file is blocked.", "Escribe por qué se bloquea el archivo."),
+    ("Write the identifier of the wallpaper.", "Escribe el identificador del fondo."),
+    (
+        "No wallpaper has the identifier “{}” in {}. Copy it from the page of the wallpaper, under Details, and try again.",
+        "Ningún fondo tiene el identificador «{}» en {}. Cópialo de la página del fondo, en Detalles, y vuelve a probar.",
+    ),
+    (
+        "“{}” is already withdrawn: it is in the Withdrawn list above.",
+        "«{}» ya está retirado: está en la lista Retirados, más arriba.",
+    ),
+    (
+        "Write at least 10 characters: the author receives them.",
+        "Escribe al menos 10 caracteres: los recibe el autor.",
+    ),
 ];

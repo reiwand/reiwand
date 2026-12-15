@@ -46,9 +46,12 @@ async fn repo_catalog(
     auth: Option<Auth>,
     Path(name): Path<String>,
     Query(s): Query<Search>,
-) -> Res<Markup> {
+) -> Res<Response> {
     let name = crate::scope::resolve(&app, &name)?.name.clone();
-    catalog(app, auth, name, s).await
+    if let Some(closed) = crate::closed::guard(&app, auth.as_ref(), &name, &format!("/r/{name}/")).await? {
+        return Ok(closed);
+    }
+    Ok(catalog(app, auth, name, s).await?.into_response())
 }
 
 async fn repo_package(
@@ -56,9 +59,13 @@ async fn repo_package(
     auth: Option<Auth>,
     Path((name, id)): Path<(String, String)>,
     Query(a): Query<Ask>,
-) -> Res<Markup> {
+) -> Res<Response> {
     let name = crate::scope::resolve(&app, &name)?.name.clone();
-    crate::package_page::package(app, auth, name, id, a.ask).await
+    let path = format!("/r/{name}/packages/{id}");
+    if let Some(closed) = crate::closed::guard(&app, auth.as_ref(), &name, &path).await? {
+        return Ok(closed);
+    }
+    Ok(crate::package_page::package(app, auth, name, id, a.ask).await?.into_response())
 }
 
 async fn catalog(

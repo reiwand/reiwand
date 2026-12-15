@@ -29,6 +29,8 @@ pub struct Seen {
     pub blocked: Option<String>,
     #[serde(skip)]
     pub block: crate::mod_tools::Blocking,
+    #[serde(skip)]
+    pub hide: crate::mod_tools::Hiding,
 }
 
 pub fn cap(word: &str) -> String {
@@ -96,7 +98,7 @@ fn case_row(case: &Value, allowed: &[String]) -> Row {
         None => "",
     };
     let line = match is_report(case) {
-        true => tf("{} · by {}", &[&made, &who]) + mailed,
+        true => tf("{} · uploaded by {}", &[&made, &who]) + mailed,
         false if case["newer"].is_null() && first(case) => tf("{} · first upload · {}", &[&who, &made]),
         false => tf("{} · version {} · {}", &[&who, &newest(case), &made]),
     };
@@ -139,7 +141,7 @@ pub async fn screen(app: &App, auth: &Auth, lead: Lead, cases: Vec<Value>, seen:
             }
             (queue(&cases, allowed))
             (withdrawn(&items, seen.restore.as_deref()))
-            (more(&crate::scope::first(app), &blocked, seen))
+            (more(&app.repos.ready().iter().map(|r| r.name.clone()).collect::<Vec<_>>(), &blocked, seen))
         },
     };
     Ok(page_in(app, Some(auth), Frame::new(t("Review")).line(line), "/mod", body))

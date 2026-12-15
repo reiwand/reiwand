@@ -55,6 +55,9 @@ pub async fn screen(app: &App, response: Response, asked: Asked<'_>) -> Response
         response.headers_mut().insert(header::SET_COOKIE, said.cookie());
         return response;
     }
+    if problem && !asked.form && asked.method == Method::GET {
+        return crate::lost::respond(app, parts, &said, asked.path);
+    }
     let back = local(asked.back.unwrap_or("/"));
     let (title, line) = if said.good {
         (t("Done"), status_line(Tone::Good, t("It worked"), None))
@@ -73,7 +76,7 @@ fn shown(v: &Value) -> String {
     v.as_str().map_or_else(|| v.to_string(), String::from)
 }
 
-fn headline(status: StatusCode) -> &'static str {
+pub fn headline(status: StatusCode) -> &'static str {
     match status.as_u16() {
         401 => t("Sign in first"),
         403 => t("You are not allowed to do that"),

@@ -16,6 +16,11 @@ A server hosts one or several repositories, created with `reiwand-server repo in
 - A **public** repository is added without asking for anything.
 - A **private** one asks for an account when connecting. The administrator gives each person read
   or publish rights per repository (*People*).
+- On the web, opening a private repository or one of its wallpapers without being signed in leads
+  to *Sign in* and back to that page. Signed in without rights, the page says the repository is
+  private and to ask whoever runs the server for access.
+- A page that does not exist says so in one sentence, with links to *Explore repositories* and to
+  your account.
 - A repository can accept uploads from any account (for review) or only from its members.
 
 Pasting the address of a server (without `/r/<name>`) does not list repositories: it says it is a

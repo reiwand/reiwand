@@ -1,15 +1,16 @@
 use crate::auth::{Auth, Role};
-use crate::db::{audit, now, rows};
+use crate::db::{audit, now, one, rows};
 use crate::error::{Input, Problem, Res};
 use crate::lang::{t, tf};
 use crate::mod_page::{Lead, Seen, ago, screen};
 use crate::moderation::open_cases;
 use crate::review::{Decision, decide};
+use crate::said::Said;
 use crate::ui::{Row, rows as list_rows, subheading};
 use crate::web::text;
 use crate::{App, St};
 use axum::extract::State;
-use axum::http::StatusCode;
+use axum::http::{StatusCode, header};
 use axum::response::{IntoResponse, Redirect, Response};
 use axum::routing::post;
 use maud::{Markup, html};
@@ -19,7 +20,24 @@ use serde_json::Value;
 use std::sync::Arc;
 
 pub fn routes() -> crate::Router {
-    crate::Router::new().route("/mod/withdrawn", post(back)).route("/mod/blocked", post(block))
+    crate::Router::new()
+        .route("/mod/withdrawn", post(back))
+        .route("/mod/blocked", post(block))
+        .route("/mod/hide", post(hide))
+}
+
+#[derive(Default)]
+pub struct Hiding {
+    pub repo: String,
+    pub id: String,
+    pub reason: String,
+    pub wrong_id: Option<String>,
+    pub wrong_reason: Option<&'static str>,
+}
+
+fn told(to: &str, text: &str) -> Response {
+    let said = Said { good: true, field: String::new(), text: text.to_string() };
+    ([(header::SET_COOKIE, said.cookie())], Redirect::to(to)).into_response()
 }
 
 #[derive(Default)]
@@ -67,7 +85,7 @@ async fn back(State(app): St, auth: Option<Auth>, Input(b): Input<Back>) -> Res<
     }
     let (repo, id) = b.key.split_once('/').ok_or_else(|| Problem::bad("key: repository/identifier"))?;
     crate::hiding::mark(&app, &auth, repo, id, "", false).await?;
-    Ok(Redirect::to("/mod#withdrawn").into_response())
+    Ok(told("/mod#withdrawn", t("The wallpaper is back in the catalog.")))
 }
 
 #[derive(Deserialize)]
@@ -99,7 +117,46 @@ async fn block(State(app): St, auth: Option<Auth>, Input(b): Input<Block>) -> Re
             audit(c, Some(user), "block", &key, &reason)
         })
         .await?;
-    Ok(Redirect::to(&format!("/mod?blocked={sha}#blocked")).into_response())
+    Ok(told(&format!("/mod?blocked={sha}#blocked"), t("The file is blocked: it cannot be uploaded again.")))
+}
+
+#[derive(Deserialize)]
+struct Hide {
+    #[serde(default)]
+    repo: String,
+    #[serde(default)]
+    id: String,
+    #[serde(default)]
+    reason: String,
+}
+
+async fn hide(State(app): St, auth: Option<Auth>, Input(h): Input<Hide>) -> Res<Response> {
+    let Some(auth) = moderator(auth) else { return Ok(Redirect::to("/login?next=/mod").into_response()) };
+    let repo = if h.repo.is_empty() { crate::scope::first(&app) } else { h.repo };
+    let repo = crate::scope::resolve(&app, &repo)?.name.clone();
+    let (id, reason) = (h.id.trim().to_string(), h.reason.trim().to_string());
+    let sql = "SELECT hidden IS NOT NULL FROM packages WHERE repo = ?1 AND id = ?2";
+    let (named, key) = (repo.clone(), id.clone());
+    let hidden = app.db.run(move |c| one::<bool>(c, sql, params![named, key])).await?;
+    let wrong_id = match hidden {
+        _ if id.is_empty() => Some(t("Write the identifier of the wallpaper.").to_string()),
+        None => Some(tf(
+            "No wallpaper has the identifier “{}” in {}. Copy it from the page of the wallpaper, under Details, and try again.",
+            &[&id, &repo],
+        )),
+        Some(true) => Some(tf("“{}” is already withdrawn: it is in the Withdrawn list above.", &[&id])),
+        Some(false) => None,
+    };
+    let wrong_reason =
+        (reason.chars().count() < 10).then(|| t("Write at least 10 characters: the author receives them."));
+    if wrong_id.is_some() || wrong_reason.is_some() {
+        let cases = app.db.run(|c| open_cases(c)).await?;
+        let seen = Seen { hide: Hiding { repo, id, reason, wrong_id, wrong_reason }, ..Seen::default() };
+        let page = screen(&app, &auth, Lead::Nothing, cases, &seen).await?;
+        return Ok((StatusCode::UNPROCESSABLE_ENTITY, page).into_response());
+    }
+    crate::hiding::mark(&app, &auth, &repo, &id, &reason, true).await?;
+    Ok(told("/mod#withdrawn", t("The wallpaper was taken away from the catalog.")))
 }
 
 async fn refuse(app: &Arc<App>, auth: &Auth, block: Blocking) -> Res<Response> {

@@ -33,7 +33,7 @@ pub fn withdrawn(items: &[Value], asking: Option<&str>) -> Markup {
     let row = |h: &Value| {
         let name = html! { a href={ "/r/" (text(h, "repo")) "/packages/" (text(h, "id")) } { (title(h)) } };
         let line = tf(
-            "by {} · withdrawn {} · {}",
+            "uploaded by {} · withdrawn {} · {}",
             &[&text(h, "owner"), &ago(h["hidden_at"].as_i64().unwrap_or(0)), &text(h, "reason")],
         );
         let href = format!("/mod?restore={}#withdrawn", key(h));
@@ -54,9 +54,29 @@ pub fn withdrawn(items: &[Value], asking: Option<&str>) -> Markup {
     } }
 }
 
-pub fn more(repo: &str, blocked: &[Value], seen: &Seen) -> Markup {
+fn hiding(repos: &[String], seen: &Seen) -> Markup {
+    let h = &seen.hide;
+    let id = html! { input name="id" required placeholder="org.example.dawn" value=(h.id) aria-invalid=[h.wrong_id.as_ref().map(|_| "true")]; };
+    let why = html! { input name="reason" required minlength="10" value=(h.reason) aria-invalid=[h.wrong_reason.map(|_| "true")]; };
+    let pick =
+        html! { select name="repo" { @for r in repos { option value=(r) selected[*r == h.repo] { (r) } } } };
+    html! {
+        form.form method="post" action="/mod/hide" {
+            @if repos.len() > 1 { (field(t("Repository"), pick, None, None)) }
+            (field(t("Wallpaper identifier"), id, None, h.wrong_id.as_deref()))
+            (field(t("Reason sent to the author"), why, Some(t("10 characters or more.")), h.wrong_reason))
+            div { (button(Kind::Plain, t("Withdraw"))) }
+        }
+    }
+}
+
+pub fn more(repos: &[String], blocked: &[Value], seen: &Seen) -> Markup {
     let draft = &seen.block;
-    let open = seen.blocked.is_some() || draft.error.is_some();
+    let hide = &seen.hide;
+    let open = seen.blocked.is_some()
+        || draft.error.is_some()
+        || hide.wrong_id.is_some()
+        || hide.wrong_reason.is_some();
     let sha = html! { input name="sha256" required pattern="[0-9a-f]{64}" value=(draft.sha256) aria-invalid=[draft.error.map(|_| "true")]; };
     let why = html! { input name="reason" required value=(draft.reason); };
     html! { details.more.large.section #more open[open] {
@@ -64,13 +84,7 @@ pub fn more(repo: &str, blocked: &[Value], seen: &Seen) -> Markup {
         div.more-body {
             (subheading(t("Withdraw a wallpaper by its identifier")))
             p.text { (t("For a wallpaper that did not arrive as a case.")) }
-            form.form method="post" action={ "/api/v1/r/" (repo) "/mod/hidden?back=/mod" } {
-                div.field { label for="hide-id" { (t("Wallpaper identifier")) } input id="hide-id" name="id" required placeholder="org.example.dawn"; }
-                div.field { label for="hide-why" { (t("Reason sent to the author")) }
-                    input id="hide-why" name="reason" required minlength="10";
-                    span.help { (t("10 characters or more.")) } }
-                div { (button(Kind::Plain, t("Withdraw"))) }
-            }
+            (hiding(repos, seen))
             (subheading(t("Block a file")))
             p.text { (t("Stops that same file from being uploaded again, even if it is renamed.")) }
             form.form method="post" action="/mod/blocked" {

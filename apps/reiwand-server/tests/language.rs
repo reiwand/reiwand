@@ -67,13 +67,10 @@ async fn an_error_page_says_what_happened_in_the_visitor_language() {
     let server = start(&[]).await;
     let (status, _, missing) = page(&server, "/nothing-here", &Who::Nobody, Some("es")).await;
     assert_eq!(status, 404);
-    assert!(
-        missing.contains("Eso no existe")
-            && missing.contains("No existe esa página.")
-            && missing.contains("Continuar")
-    );
+    assert!(missing.contains("Esta página no existe") && missing.contains("Explorar repositorios"));
+    assert!(!missing.contains("El servidor no lo aceptó") && !missing.contains("No existe esa página."));
     let (_, _, english) = page(&server, "/nothing-here", &Who::Nobody, None).await;
-    assert!(english.contains("That does not exist") && english.contains("page not found"));
+    assert!(english.contains("This page does not exist") && english.contains("href=\"/account\""));
     let wrong = |language: &'static str| {
         let call = server.http.post(format!("{}/login", server.url)).header("accept-language", language);
         call.form(&[("handle", "nobody"), ("password", "wrong-password")]).send()

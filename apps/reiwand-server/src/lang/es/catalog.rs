@@ -91,4 +91,9 @@ pub const TEXTS: super::Texts = &[
     ),
     ("Wallpaper taken away", "Fondo retirado"),
     ("by {}", "de {}"),
+    ("This repository is private", "Este repositorio es privado"),
+    (
+        "Only the members of “{}” see it. Ask whoever runs this server to give your account access.",
+        "Solo lo ven los miembros de «{}». Pide acceso para tu cuenta a quien administra este servidor.",
+    ),
 ];

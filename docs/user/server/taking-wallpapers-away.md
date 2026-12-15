@@ -56,8 +56,14 @@ Moderators can hide a package without withdrawing it, with a reason that its aut
 - It disappears from the catalog and the search.
 - Whoever has it installed keeps it and receives its updates.
 
-It is done from *Moderation* on the web, with the API, or in the terminal with a personal token
-with the `mod` permission in `REIWAND_SERVER_TOKEN`:
+On the web it is *Withdraw a wallpaper by its identifier* under *More* in *Review*, with the
+repository when the server has more than one. An identifier the repository does not have is named
+under its field with what to do (copy it from the page of the wallpaper, under *Details*); one that
+is already withdrawn says so; a reason under 10 characters is refused under its field. What you
+typed stays. Once done, the page opens on *Withdrawn* with a *Done* notice.
+
+It is also done with the API, or in the terminal with a personal token with the `mod` permission
+in `REIWAND_SERVER_TOKEN`:
 
 ```sh
 reiwand-ctl moderate --server https://wallpapers.example.org hide org.example.wallpaper --repo main --reason "…"
@@ -73,7 +79,8 @@ reiwand-ctl moderate --server https://wallpapers.example.org hide org.example.wa
 
 *More* in *Review* has *Block a file*: the SHA-256 of a `.wpak` file and a reason. That same file
 cannot be uploaded again, even renamed. After blocking, the page opens on *Blocked files* with the
-new one on top and lit. A hash that is not 64 letters and digits is refused under its field.
+new one on top and lit, under a *Done* notice. A hash that is not 64 letters and digits is refused
+under its field.
 
 ## Deleting a repository
 
