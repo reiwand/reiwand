@@ -15,10 +15,7 @@ QtObject {
                 "keys": ["Intro"],
                 "text": pressed
             }] : [];
-        return [{
-                "keys": ["Tab"],
-                "text": App.tr("Next part")
-            }].concat(press, [{
+        return press.concat([{
                 "keys": ["Esc"],
                 "text": App.tr("Close")
             }]);

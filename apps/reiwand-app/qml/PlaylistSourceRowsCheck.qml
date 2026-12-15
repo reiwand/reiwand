@@ -68,7 +68,7 @@ QtObject {
         const said = rows.map(row => row.weighed).join("|");
         editor.playlist = kept;
         must(rows.length === 4 && cut.every(n => n === 0), "the weight and share of a source are cut: " + cut.join());
-        must(said === [App.tr("Weight %1 · %2 % of the changes", 3, 50), App.tr("Weight %1 · %2 % of the changes", 2, 33), App.tr("Weight %1 · %2 % of the changes", 1, 17), App.tr("Weight %1 · %2 % of the changes", 1, 0)].join("|"), "a source does not say its weight and its share of the changes: " + said);
+        must(said === [App.tr("Weight %1", 3) + "\n" + App.tr("%1 % of the changes", 50), App.tr("Weight %1", 2) + "\n" + App.tr("%1 % of the changes", 33), App.tr("Weight %1", 1) + "\n" + App.tr("%1 % of the changes", 17), App.tr("Weight %1", 1) + "\n" + App.tr("%1 % of the changes", 0)].join("|"), "a source does not say its weight and its share of the changes: " + said);
         must(!path, "a folder source shows its whole path in the list");
         must(ends.every(x => x === ends[0]), "the controls of the sources are not in one column: " + ends.join());
         must(bordered.length === 0, "a source is drawn as a bordered panel instead of a row");
@@ -131,11 +131,11 @@ QtObject {
         });
         editor.rows.forceLayout();
         const rows = all(editor, item => item.weighed !== undefined && item.source !== undefined);
-        const shown = rows.length === 1 ? all(rows[0], item => item.visible && (item.name === "caret-left" || item.name === "caret-right" || item.text === App.tr("Weight %1 · %2 % of the changes", 1, 100))).length : -1;
+        const shown = rows.length === 1 ? all(rows[0], item => item.visible && (item.name === "caret-left" || item.name === "caret-right" || item.text === App.tr("Weight %1", 1) + "\n" + App.tr("%1 % of the changes", 100))).length : -1;
         const said = rows.length === 1 ? rows[0].Accessible.name : "";
         editor.playlist = kept;
         must(shown === 0, "a list of one source still shows the weight of that source: " + shown);
-        must(!said.includes(App.tr("Weight %1 · %2 % of the changes", 1, 100)), "a list of one source still says the weight of that source: " + said);
+        must(!said.includes(App.tr("%1 % of the changes", 100)), "a list of one source still says the weight of that source: " + said);
     }
 
     function opening() {

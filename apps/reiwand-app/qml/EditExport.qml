@@ -53,6 +53,8 @@ SmallPanel {
         width: dialog.width - 2 * Look.e4
 
         RowLayout {
+            Layout.fillWidth: true
+
             QQC2.Label {
                 text: App.tr("Format")
             }

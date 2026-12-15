@@ -22370,8 +22370,8 @@ msgid "chosen"
 msgstr "elegido"
 
 #: apps/reiwand-app/qml/PlaylistSourceRow.qml
-msgid "Weight %1 · %2 % of the changes"
-msgstr "Peso %1 · %2 % de los cambios"
+msgid "%1 % of the changes"
+msgstr "%1 % de los cambios"
 
 #: apps/reiwand-app/qml/PlaylistSourceRow.qml
 msgid "More about %1"
@@ -23552,3 +23552,8 @@ msgstr "Dibujado por el procesador en vez de una tarjeta gráfica, para pruebas"
 #: apps/reiwand-app/qml/SettingsScreens.qml
 msgid "When you play or watch a film in full screen, the wallpaper stops drawing and uses nothing."
 msgstr "Cuando juegas o ves una película a pantalla completa, el fondo deja de dibujarse y no gasta nada."
+
+
+#: apps/reiwand-app/qml/PlaylistSourceRow.qml
+msgid "Weight %1"
+msgstr "Peso %1"
