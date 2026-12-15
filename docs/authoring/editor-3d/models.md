@@ -63,7 +63,7 @@ Steps:
 2. Drag the handle you need.
 3. Release. The position, rotation or scale is saved as a single undo step.
 
-If the value has keys, the handle puts a key at the current time (with the **Write over keyframes** switch on, it puts a fixed value over the keys and the links). If the value follows a link to a property or to a script, the handle looks dimmed and warns: “The position follows a binding; drag with Shift to replace it with a value”. With Shift while you drag, the link is replaced by the value. For scale, a link can only be changed from the inspector.
+If the value has keys, the handle puts a key at the current time (with the **Write over keyframes** switch on, it puts a fixed value over the keys and the links). If the value follows a link to a property or to a script, the handle looks dimmed and says: “Linked: drag with Shift to unlink it and set a value”. With Shift while you drag, the link is replaced by the value; the same for position, rotation and scale. In the inspector the field shows **Linked** and **Unlink**.
 
 Shortcuts: there are no keyboard shortcuts of their own for the handles. The modifiers are Shift (replace a link) and, on the handles of the camera, the lights and the paths, Ctrl (see below).
 

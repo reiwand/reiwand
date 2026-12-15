@@ -57,7 +57,10 @@ binding itself (timeline, loop, scale, offset, clamp, smoothing). Follow the med
 only the `media` values that fit the field (the texts of the track for a text, the numbers and
 `playing` for a number, `playing` for a switch, the colors of the cover for a color), each with
 what it would show now with the simulated player of the Player tab; on a text that follows the
-track, Text while nothing plays opens its `placeholder` with a row per language. An optional field that is set
+track, Text while nothing plays opens its `placeholder` with a row per language. A field that follows anything but keyframes shows, in the
+inspector and in the Depth and Wind panels alike, the badge Linked (its tooltip names the source;
+clicking it opens the binding) and Unlink, which writes the field's default as a fixed value in
+one undo step; a bound handle of a model on the canvas says the same and unlinks with Shift. An optional field that is set
 can go back to its default.
 
 The `texture` parameters that are gradients (`gradient`) show a gradient bar under the picker:

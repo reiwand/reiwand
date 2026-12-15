@@ -62,7 +62,7 @@ Item {
             ratio: gizmo.ratio
             label: ["X", "Y", "Z"][index]
             tint: gizmo.tints[index]
-            tip: gizmo.free("position") ? App.tr("Drag to move the model along this direction") : App.tr("The position follows a binding; drag with Shift to replace it with a value")
+            tip: gizmo.free("position") ? App.tr("Drag to move the model along this direction") : App.tr("Linked: drag with Shift to unlink it and set a value")
             opacity: gizmo.free("position") ? 1 : 0.4
             onMoved: (to, done) => {
                 if (done)

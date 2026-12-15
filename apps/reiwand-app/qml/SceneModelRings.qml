@@ -41,7 +41,7 @@ Item {
             ratio: rings.ratio
             label: App.tr("Turn %1", ["X", "Y", "Z"][index])
             tint: rings.gizmo.tints[index]
-            tip: rings.gizmo.free("rotation") ? App.tr("Drag along the ring to turn the model around this axis") : App.tr("The rotation follows a binding; drag with Shift to replace it with a value")
+            tip: rings.gizmo.free("rotation") ? App.tr("Drag along the ring to turn the model around this axis") : App.tr("Linked: drag with Shift to unlink it and set a value")
             opacity: rings.gizmo.free("rotation") ? 1 : 0.4
             onMoved: (to, done) => {
                 if (done)
@@ -56,7 +56,7 @@ Item {
         square: true
         label: App.tr("Depth")
         tint: Look.amber
-        tip: rings.gizmo.free("position") ? App.tr("Drag up to push the model away along the line of sight, down to bring it closer") : App.tr("The position follows a binding; drag with Shift to replace it with a value")
+        tip: rings.gizmo.free("position") ? App.tr("Drag up to push the model away along the line of sight, down to bring it closer") : App.tr("Linked: drag with Shift to unlink it and set a value")
         opacity: rings.gizmo.free("position") ? 1 : 0.4
         onMoved: (to, done) => {
             if (done)

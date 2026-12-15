@@ -94,7 +94,7 @@ A field of a number, a pair of numbers or a color can follow the sound. The edit
 2. Open **Follow the sound** and choose one of the five named levels: **Bass**, **Mids**, **Treble**, **Level** (how much sounds in total) or **Beat** (it is 1 on each beat).
 3. The field now follows that level. The link button shows “Follows Sound · LEVEL”.
 
-To go back to a fixed value, open the menu and choose **Fixed value**.
+Under the field a **Linked** badge shows that it follows something (its tooltip says what; clicking it opens the link) and **Unlink** next to it. To go back to a fixed value, click **Unlink**, or open the menu and choose **Fixed value**.
 
 **In the terminal.** The `set` action on the field, with the link as the value. See [actions](../actions.md).
 

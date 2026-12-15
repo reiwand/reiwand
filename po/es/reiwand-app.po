@@ -10094,10 +10094,6 @@ msgid "Parallax depth:"
 msgstr "Profundidad del paralaje:"
 
 #: apps/reiwand-app/qml/SceneLayerDepth.qml
-msgid "Follows a binding or keyframes; change it from its bindings"
-msgstr "Sigue un enlace o fotogramas clave; cámbialo desde sus enlaces."
-
-#: apps/reiwand-app/qml/SceneLayerDepth.qml
 msgid "Parallax range:"
 msgstr "Rango del paralaje:"
 
@@ -11219,14 +11215,6 @@ msgstr "%1 luces con sombras"
 msgid "Drag to move the model along this direction"
 msgstr "Arrastra para mover el modelo en esta dirección"
 
-#: apps/reiwand-app/qml/SceneModelGizmo.qml
-#: apps/reiwand-app/qml/SceneModelRings.qml
-msgid ""
-"The position follows a binding; drag with Shift to replace it with a value"
-msgstr ""
-"La posición sigue un enlace; arrastra con Mayús para reemplazarlo por un "
-"valor"
-
 #: apps/reiwand-app/qml/SceneModelImport.qml
 msgid "3D model from a file"
 msgstr "Modelo 3D desde un archivo"
@@ -11334,12 +11322,6 @@ msgstr ""
 
 #: apps/reiwand-app/qml/SceneModelRings.qml
 msgid ""
-"The rotation follows a binding; drag with Shift to replace it with a value"
-msgstr ""
-"El giro sigue un enlace; arrastra con Mayús para reemplazarlo por un valor"
-
-#: apps/reiwand-app/qml/SceneModelRings.qml
-msgid ""
 "Drag up to push the model away along the line of sight, down to bring it "
 "closer"
 msgstr ""
@@ -11438,16 +11420,8 @@ msgstr ""
 "Arrastra a los lados para girar el modelo, arriba y abajo para inclinarlo"
 
 #: apps/reiwand-app/qml/SceneModelTurn.qml
-msgid "The rotation follows a binding; change it in the inspector"
-msgstr "El giro sigue un enlace; cámbialo en el inspector"
-
-#: apps/reiwand-app/qml/SceneModelTurn.qml
 msgid "Drag away from the model to make it bigger"
 msgstr "Arrastra lejos del modelo para agrandarlo"
-
-#: apps/reiwand-app/qml/SceneModelTurn.qml
-msgid "The scale follows a binding; change it in the inspector"
-msgstr "La escala sigue un enlace; cámbiala en el inspector"
 
 #: apps/reiwand-app/qml/SceneMultiline.qml
 msgid "Enter applies the text; Shift+Enter starts a new line"
@@ -12423,13 +12397,6 @@ msgstr "Mostrar en la vista previa"
 #: apps/reiwand-app/qml/SceneRigWind.qml
 msgid "No wind"
 msgstr "Sin viento"
-
-#: apps/reiwand-app/qml/SceneRigWind.qml
-msgid ""
-"The wind follows a binding or keyframes; set it here to make it fixed again."
-msgstr ""
-"El viento sigue un enlace o fotogramas clave; ajústalo aquí para que vuelva "
-"a ser fijo."
 
 #: apps/reiwand-app/qml/SceneRigWind.qml
 #: apps/reiwand-app/qml/SceneSwarmScope.qml
@@ -23752,3 +23719,15 @@ msgstr "Sobre la imagen, el puntero también la mueve."
 #: apps/reiwand-app/qml/SceneShapeThumb.qml
 msgid "How the shape looks"
 msgstr "Cómo se ve la forma"
+
+#: apps/reiwand-app/qml/SceneLinked.qml
+msgid "Linked"
+msgstr "Enlazado"
+
+#: apps/reiwand-app/qml/SceneLinked.qml
+msgid "Unlink"
+msgstr "Desenlazar"
+
+#: apps/reiwand-app/qml/SceneModelGizmo.qml
+msgid "Linked: drag with Shift to unlink it and set a value"
+msgstr "Enlazado: arrastra con Mayús para desenlazarlo y poner un valor"

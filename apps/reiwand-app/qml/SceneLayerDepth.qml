@@ -30,11 +30,13 @@ Kirigami.FormLayout {
 
     visible: node !== null && !["sound", "light"].includes(node.type ?? "") && pointer.startsWith("/scene/layers/")
 
-    QQC2.Label {
+    SceneLinked {
         Kirigami.FormData.label: App.tr("Parallax depth:")
         visible: depth.bound
-        text: App.tr("Follows a binding or keyframes; change it from its bindings")
-        wrapMode: Text.Wrap
+        page: depth.page
+        pointer: depth.pointer + "/parallax"
+        source: depth.bound ? depth.stored : ({})
+        fixed: 0
     }
 
     QQC2.ComboBox {

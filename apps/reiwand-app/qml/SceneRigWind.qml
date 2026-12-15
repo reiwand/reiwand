@@ -62,11 +62,13 @@ ColumnLayout {
         }
     }
 
-    QQC2.Label {
+    SceneLinked {
         Layout.fillWidth: true
         visible: air.wind.fixed === false
-        wrapMode: Text.Wrap
-        text: App.tr("The wind follows a binding or keyframes; set it here to make it fixed again.")
+        page: air.page
+        pointer: "/scene/canvas/wind"
+        source: air.wind.fixed === false ? JSON.parse(air.page.editor.value("/scene/canvas/wind") || "{}") : ({})
+        fixed: [0, 0]
     }
 
     GridLayout {

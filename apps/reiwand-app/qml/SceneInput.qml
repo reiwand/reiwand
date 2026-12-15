@@ -82,13 +82,13 @@ ColumnLayout {
         editor: input.oneRow ? input.editor : null
     }
 
-    QQC2.Button {
-        visible: input.bound
-        text: App.tr("Follows %1", SceneWords.binding(input.field.value))
-        icon.name: "document-edit"
-        flat: true
+    SceneLinked {
         Layout.fillWidth: true
-        onClicked: input.page.editor.select(input.field.pointer)
+        visible: input.bound
+        page: input.page
+        pointer: input.field.pointer
+        source: input.field.value
+        fixed: input.field.default
     }
 
     SceneEditors {

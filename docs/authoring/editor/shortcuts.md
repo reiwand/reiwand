@@ -53,7 +53,7 @@ The keys that change how the mouse works:
 | **Shift** and wheel | Scrolls the time axis | **Curve editor** |
 | **Ctrl** when starting to drag a clip key | Copies it instead of moving it | A clip's strip ([animation](../editor-animation.md)) |
 | **Ctrl** and drag a handle | Moves along the line of sight | 3D handles of cameras, lights and models ([3D](../editor-3d.md)) |
-| **Shift** and drag a model handle | Replaces a linked value with a fixed value | A 3D model's handles |
+| **Shift** and drag a model handle | Unlinks a linked value and sets the value dragged | A 3D model's handles (position, rotation, scale) |
 | Right button and drag | Rotates the view | 3D view |
 | Middle button or **Shift** and drag | Slides the view | 3D view |
 | Wheel | Zooms in | 3D view |
