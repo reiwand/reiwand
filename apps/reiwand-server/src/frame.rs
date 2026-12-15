@@ -21,7 +21,6 @@ impl<'a> Frame<'a> {
         self
     }
 
-    /// Names the wallpaper of the band under the title; only the front page does.
     pub fn credited(mut self) -> Self {
         self.credited = true;
         self

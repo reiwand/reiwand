@@ -52,7 +52,6 @@ pub async fn login_page(State(app): St, auth: Option<Auth>, Query(n): Query<Next
     }
 }
 
-/// A signed-in account sent to a page its role does not open: it stays signed in and is told so.
 fn refused(app: &App, auth: &Auth, next: &str) -> Markup {
     let (title, why) = match next.starts_with("/mod") {
         true => (

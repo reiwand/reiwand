@@ -9,8 +9,6 @@ use maud::{Markup, PreEscaped, html};
 use reiwand_format::markup;
 use serde_json::Value;
 
-/// When the wallpaper has no published version left because the moderators or its author took it
-/// away, the moment they did.
 fn gone(c: &rusqlite::Connection, repo: &str, id: &str) -> Res<Option<i64>> {
     let sql = "SELECT (SELECT COUNT(*) FROM versions WHERE repo = ?1 AND package_id = ?2 AND state = 'published') AS live, \
                (SELECT MAX(COALESCE(c.decided_at, v.created_at)) FROM versions v LEFT JOIN cases c ON c.version_id = v.id \

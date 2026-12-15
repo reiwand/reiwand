@@ -1,6 +1,3 @@
-//! The words a reader sees for a wallpaper: its title and description in the reader's language,
-//! and its tags and facets as words instead of ids.
-
 use crate::App;
 use crate::lang::{Lang, current};
 use reiwand_format::Limits;
@@ -30,8 +27,6 @@ fn read(app: &App, item: &Value, lang: &str) -> Option<Said> {
     Some((m.title_in(&wanted), m.pick(&m.description, &wanted)))
 }
 
-/// Puts the title and description of the package in the reader's language when its manifest has
-/// them; the stored ones stay when the file cannot be read.
 pub fn localize(app: &App, item: &mut Value) {
     let Some(sha) = item["sha256"].as_str().map(str::to_owned) else { return };
     let lang = current().code();
@@ -60,12 +55,10 @@ fn listed(table: &[(&str, &str, &str)], value: &Value) -> String {
     ids.map(|id| said(table, id)).collect::<Vec<_>>().join(", ")
 }
 
-/// The tags of a package as words; a tag Reiwand has no word for stays as the author wrote it.
 pub fn tags(value: &Value) -> String {
     listed(&TAGS, value)
 }
 
-/// The facets of a package as words.
 pub fn facets(value: &Value) -> String {
     listed(&FACETS, value)
 }

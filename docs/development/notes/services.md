@@ -158,6 +158,30 @@
 
 ## apps / reiwand-server
 
+### `apps/reiwand-server/src/entry.rs`
+
+A signed-in account sent to a page its role does not open: it stays signed in and is told so.
+
+### `apps/reiwand-server/src/frame.rs`
+
+Names the wallpaper of the band under the title; only the front page does.
+
+### `apps/reiwand-server/src/invitation.rs`
+
+The state of the invitation in a sign-up link, read before the form is shown. What is wrong with the invitation of a sign-up link, said before anyone fills the form.
+
+### `apps/reiwand-server/src/naming/mod.rs`
+
+The words a reader sees for a wallpaper: its title and description in the reader's language, and its tags and facets as words instead of ids. Puts the title and description of the package in the reader's language when its manifest has them; the stored ones stay when the file cannot be read. The tags of a package as words; a tag Reiwand has no word for stays as the author wrote it. The facets of a package as words.
+
+### `apps/reiwand-server/src/naming/tables.rs`
+
+The words for the tags Reiwand knows and for the facets the server derives.
+
+### `apps/reiwand-server/src/package_page.rs`
+
+When the wallpaper has no published version left because the moderators or its author took it away, the moment they did.
+
 ### `apps/reiwand-server/src/account.rs`
 
 - `let failing = format!("{account}\n{}", client.key());`: Failures count per account and client: guessing from elsewhere cannot lock the owner out.

@@ -1,12 +1,9 @@
-//! The state of the invitation in a sign-up link, read before the form is shown.
-
 use crate::App;
 use crate::db::now;
 use crate::error::Res;
 use crate::lang::{t, tf};
 use rusqlite::OptionalExtension;
 
-/// What is wrong with the invitation of a sign-up link, said before anyone fills the form.
 pub async fn wrong(app: &App, code: &str) -> Res<Option<String>> {
     if code.trim().is_empty() {
         return Ok(None);

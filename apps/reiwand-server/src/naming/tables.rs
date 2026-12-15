@@ -1,5 +1,3 @@
-//! The words for the tags Reiwand knows and for the facets the server derives.
-
 pub const TAGS: [(&str, &str, &str); 85] = [
     ("3d", "3D", "3D"),
     ("abstract", "Abstract", "Abstracto"),
