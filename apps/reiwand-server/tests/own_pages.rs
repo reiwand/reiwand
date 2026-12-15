@@ -38,9 +38,13 @@ async fn registering_and_linking_read_in_both_languages() {
     let server = start(&[]).await;
     let admin = server.admin().await;
     let ana = server.user(&admin, "ana", "user").await;
-    let (_, es) = get(&server, "/register?invite=K4TQ", &Who::Nobody, ES).await;
+    let (_, invite) =
+        server.json(Method::POST, "/api/v1/admin/invites", &admin, Some(json!({"role": "user"}))).await;
+    let code = invite["code"].as_str().unwrap();
+    let (_, es) = get(&server, &format!("/register?invite={code}"), &Who::Nobody, ES).await;
+    let filled = format!("value=\"{code}\"");
     for word in
-        ["Crear una cuenta", "10 caracteres o más.", "value=\"K4TQ\"", "Lee también el", "Crear cuenta"]
+        ["Crear una cuenta", "10 caracteres o más.", filled.as_str(), "Lee también el", "Crear cuenta"]
     {
         assert!(es.contains(word), "{word}");
     }

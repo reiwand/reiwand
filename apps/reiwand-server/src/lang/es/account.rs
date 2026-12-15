@@ -78,4 +78,29 @@ pub const TEXTS: super::Texts = &[
     ("Also sign out every device", "También cerrar la sesión de todos los dispositivos"),
     ("Change password", "Cambiar la contraseña"),
     ("Delete my account", "Borrar mi cuenta"),
+    ("This part is for moderation", "Esta parte es de moderación"),
+    (
+        "Only moderators and administrators review uploads and reports here.",
+        "Aquí solo moderación y administración revisan subidas y denuncias.",
+    ),
+    ("This part is for administration", "Esta parte es de administración"),
+    (
+        "Only administrators manage the server, its repositories and its people here.",
+        "Aquí solo la administración gestiona el servidor, sus repositorios y su gente.",
+    ),
+    ("You are signed in as {} ({}).", "Entraste como {} ({})."),
+    (
+        "This invitation code does not exist. Check that you copied the whole link.",
+        "Este código de invitación no existe. Revisa que copiaste el enlace entero.",
+    ),
+    (
+        "This invitation was already used. Ask whoever sent it for a new one.",
+        "Esta invitación ya se usó. Pide otra a quien te la mandó.",
+    ),
+    (
+        "This invitation expired on {}. Ask whoever sent it for a new one.",
+        "Esta invitación venció el {}. Pide otra a quien te la mandó.",
+    ),
+    ("This invitation no longer works", "Esta invitación ya no sirve"),
+    ("Already have an account?", "¿Ya tienes cuenta?"),
 ];

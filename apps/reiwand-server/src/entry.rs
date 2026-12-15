@@ -4,7 +4,7 @@ use crate::auth::Auth;
 use crate::db::now;
 use crate::error::Res;
 use crate::frame::Frame;
-use crate::lang::{Lang, current, since, t, tm, word};
+use crate::lang::{Lang, current, since, t, tf, tm, word};
 use crate::net::Client;
 use crate::pages::{Next, local, start_session};
 use crate::ui::{Kind, Row, Tone, button, button_named, field, fold, form_actions, notice, quiet_line, rows};
@@ -14,6 +14,7 @@ use axum::extract::{Form, Query, State};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Redirect, Response};
 use maud::{Markup, html};
+use rusqlite::OptionalExtension;
 use serde::Deserialize;
 
 fn sign_in_form(app: &App, next: &str, handle: &str, wrong: Option<&str>) -> Markup {
@@ -42,8 +43,35 @@ fn page_in_entry(app: &App, current: &str, title: &str, body: Markup) -> Markup 
     crate::layout::page_in(app, None, frame, current, body)
 }
 
-pub async fn login_page(State(app): St, Query(n): Query<Next>) -> Markup {
-    sign_in_form(&app, wanted(&n.next), "", None)
+pub async fn login_page(State(app): St, auth: Option<Auth>, Query(n): Query<Next>) -> Response {
+    let next = wanted(&n.next);
+    match auth {
+        Some(auth) if next != "/" && !next.is_empty() => {
+            (StatusCode::FORBIDDEN, refused(&app, &auth, next)).into_response()
+        }
+        _ => sign_in_form(&app, next, "", None).into_response(),
+    }
+}
+
+/// A signed-in account sent to a page its role does not open: it stays signed in and is told so.
+fn refused(app: &App, auth: &Auth, next: &str) -> Markup {
+    let (title, why) = match next.starts_with("/mod") {
+        true => (
+            t("This part is for moderation"),
+            t("Only moderators and administrators review uploads and reports here."),
+        ),
+        false => (
+            t("This part is for administration"),
+            t("Only administrators manage the server, its repositories and its people here."),
+        ),
+    };
+    let body = html! {
+        (notice(Tone::Warn, title, html! {
+            p { (tf("You are signed in as {} ({}).", &[&auth.handle, &word(auth.role.name())])) " " (why) }
+        }, None))
+        p.text { a href="/account" { (t("Your account")) } " · " a href="/" { (t("Explore repositories")) } }
+    };
+    crate::layout::page_in(app, Some(auth), Frame::new(title), "", body)
 }
 
 #[derive(Deserialize)]
@@ -81,8 +109,47 @@ pub async fn login(State(app): St, client: Client, Form(f): Form<Credentials>) -
     }
 }
 
-pub async fn register_page(State(app): St, Query(n): Query<Next>) -> Markup {
+/// What is wrong with the invitation of a sign-up link, said before anyone fills the form.
+async fn invitation(app: &App, code: &str) -> Res<Option<String>> {
+    if code.trim().is_empty() {
+        return Ok(None);
+    }
+    let key = crate::creds::digest(code.trim());
+    let sql = "SELECT uses_left, expires_at FROM invites WHERE code_hash = ?1";
+    let found = app
+        .db
+        .run(move |c| {
+            Ok(c.query_row(sql, [key], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?))).optional()?)
+        })
+        .await?;
+    Ok(match found {
+        None => {
+            Some(t("This invitation code does not exist. Check that you copied the whole link.").to_string())
+        }
+        Some((0, _)) => {
+            Some(t("This invitation was already used. Ask whoever sent it for a new one.").to_string())
+        }
+        Some((_, until)) if until <= now() => Some(tf(
+            "This invitation expired on {}. Ask whoever sent it for a new one.",
+            &[&crate::units::date(until)],
+        )),
+        Some(_) => None,
+    })
+}
+
+pub async fn register_page(State(app): St, Query(n): Query<Next>) -> Res<Markup> {
+    let wrong = invitation(&app, &n.invite).await?;
+    let closed = app.settings().registration != crate::config::Registration::Open;
+    if let (Some(why), true) = (&wrong, closed) {
+        let body = html! {
+            (notice(Tone::Warn, t("This invitation no longer works"), html! { p { (why) } }, None))
+            p.text { (t("Already have an account?")) " " a href="/login" { (t("Sign in")) } }
+        };
+        return Ok(page_in_entry(&app, "", t("Create an account"), body));
+    }
+    let code = if wrong.is_some() { "" } else { n.invite.as_str() };
     let body = html! {
+        @if let Some(why) = &wrong { (notice(Tone::Warn, t("This invitation no longer works"), html! { p { (why) } }, None)) }
         form.form method="post" action="/register" {
             (field(t("Handle"), html! {
                 input name="handle" autocomplete="username" required minlength="3" maxlength="32"; },
@@ -90,7 +157,7 @@ pub async fn register_page(State(app): St, Query(n): Query<Next>) -> Markup {
             (field(t("Password"), html! {
                 input type="password" name="password" autocomplete="new-password" required minlength="10"; },
                 Some(t("10 characters or more.")), None))
-            (field(t("Invitation code"), html! { input name="invite" value=(n.invite) autocomplete="off"; },
+            (field(t("Invitation code"), html! { input name="invite" value=(code) autocomplete="off"; },
                 Some(t("It comes filled in if you opened the invitation link.")), None))
             p.text { (tm("By creating the account you accept the {}. Read the {} too.", &[
                 html! { a href="/legal/terms" { (t("terms")) } },
@@ -99,7 +166,7 @@ pub async fn register_page(State(app): St, Query(n): Query<Next>) -> Markup {
             (form_actions(button(Kind::Primary, t("Create account"))))
         }
     };
-    page_in_entry(&app, "", t("Create an account"), body)
+    Ok(page_in_entry(&app, "", t("Create an account"), body))
 }
 
 pub async fn register(State(app): St, client: Client, Form(r): Form<Register>) -> Res<Response> {
