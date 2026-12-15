@@ -74,13 +74,13 @@ pub async fn make(app: &Arc<App>, user: i64, c: Create) -> Res<String> {
     };
     let title = if title.is_empty() { name.clone() } else { title };
     require(title.chars().count() <= 80, "title: at most 80 characters")?;
+    if app.repos.get(&name).is_some_and(|r| r.ready()) {
+        return Err(Problem::conflict("repository", "a repository with that name already exists"));
+    }
     let same = |r: &Arc<crate::repo::Repo>| {
         r.title().is_some_and(|t| t.trim().to_lowercase() == title.to_lowercase())
     };
     require(!app.repos.ready().iter().any(same), "title: another repository already has this name")?;
-    if app.repos.get(&name).is_some_and(|r| r.ready()) {
-        return Err(Problem::conflict("repository", "a repository with that name already exists"));
-    }
     let (cfg, made_name, kept) = (app.cfg.clone(), name.clone(), title);
     tokio::task::spawn_blocking(move || {
         crate::init_repo(&cfg, &made_name, &kept, c.require_author_signature, c.online_authors)
