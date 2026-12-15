@@ -93,3 +93,15 @@ pub async fn serve(conn: zbus::Connection, daemon: Arc<Daemon>) {
         portal::close(&own, &session).await;
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use reiwand_core::shortcuts::Shortcuts;
+
+    #[test]
+    fn an_action_set_to_none_is_offered_without_keys() {
+        let wanted = Shortcuts { next: Shortcuts::NONE.into(), ..Shortcuts::default() };
+        let triggers: Vec<_> = super::proposed(&wanted).into_iter().map(|(_, _, trigger)| trigger).collect();
+        assert_eq!(triggers, [None, Some("LOGO+ALT+P"), Some("LOGO+ALT+Return"), Some("LOGO+ALT+Escape")]);
+    }
+}

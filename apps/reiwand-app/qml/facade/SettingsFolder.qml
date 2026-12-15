@@ -21,7 +21,7 @@ QtObject {
             "ALT": "Alt",
             "SHIFT": "Shift"
         };
-        return String(text ?? "").split("+").filter(part => part !== "").map(part => names[part.toUpperCase()] ?? part);
+        return String(text ?? "").split("+").filter(part => part !== "" && part !== "none").map(part => names[part.toUpperCase()] ?? part);
     }
 
     function joined(keys) {
@@ -31,6 +31,6 @@ QtObject {
             "Alt": "ALT",
             "Shift": "SHIFT"
         };
-        return keys.map(key => names[key] ?? String(key).toUpperCase()).join("+");
+        return keys.length === 0 ? "none" : keys.map(key => names[key] ?? String(key).toUpperCase()).join("+");
     }
 }

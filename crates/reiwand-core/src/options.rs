@@ -47,6 +47,12 @@ impl Config {
         }
         let unknown = || format!("unknown setting '{key}', see the list of settings");
         let current = self.options().remove(key).ok_or_else(unknown)?;
+        if key.starts_with("shortcuts.")
+            && key != "shortcuts.enabled"
+            && !crate::shortcuts::Shortcuts::accepts(value)
+        {
+            return Err(format!("invalid value for {key}: a key combination such as LOGO+ALT+N, or none"));
+        }
         let text = value.trim();
         let parsed = match current {
             toml::Value::Boolean(_) => text.parse().map(toml::Value::Boolean).map_err(|e| e.to_string()),

@@ -25,11 +25,21 @@ impl Default for Shortcuts {
 
 impl Shortcuts {
     pub const MAX_LEN: usize = 64;
+    /// The word for an action that has no key combination.
+    pub const NONE: &str = "none";
 
     pub fn trigger(text: &str) -> Option<&str> {
         let text = text.trim();
+        if text == Self::NONE {
+            return None;
+        }
         let part = |p: &str| !p.is_empty() && p.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
         (text.len() <= Self::MAX_LEN && text.split('+').all(part)).then_some(text)
+    }
+
+    /// A key combination, or the word for none.
+    pub fn accepts(text: &str) -> bool {
+        text.trim() == Self::NONE || Self::trigger(text).is_some()
     }
 }
 
@@ -43,6 +53,14 @@ mod tests {
         assert_eq!(Shortcuts::trigger(&Shortcuts::default().next), Some("LOGO+ALT+N"));
         for bad in ["", "CTRL+", "CTRL++N", "CTRL+ALT+N;rm", &"A+".repeat(40)] {
             assert_eq!(Shortcuts::trigger(bad), None, "{bad}");
+            assert!(!Shortcuts::accepts(bad), "{bad}");
         }
+    }
+
+    #[test]
+    fn none_is_an_action_without_keys() {
+        assert_eq!(Shortcuts::trigger(Shortcuts::NONE), None);
+        assert!(Shortcuts::accepts(" none "));
+        assert!(Shortcuts::accepts("LOGO+ALT+N"));
     }
 }

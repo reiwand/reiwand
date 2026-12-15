@@ -3152,8 +3152,8 @@ msgid "Its author left nothing to adjust: it looks the same for everybody."
 msgstr "Su autor no dejó nada que ajustar: se ve igual para todos."
 
 #: apps/reiwand-app/qml/KeyCapture.qml
-msgid "Press the combination…"
-msgstr "Pulsa la combinación…"
+msgid "No shortcut"
+msgstr "Sin atajo"
 
 #: apps/reiwand-app/qml/KeyProbe.qml apps/reiwand-app/qml/SettingsPage.qml
 msgid "Tabs"
@@ -23557,3 +23557,8 @@ msgstr "Cuando juegas o ves una película a pantalla completa, el fondo deja de 
 #: apps/reiwand-app/qml/PlaylistSourceRow.qml
 msgid "Weight %1"
 msgstr "Peso %1"
+
+
+#: apps/reiwand-app/qml/KeyCapture.qml
+msgid "Remove the shortcut"
+msgstr "Quitar el atajo"

@@ -51,6 +51,16 @@ The program asks the desktop for four shortcuts (`shortcuts.next`, `shortcuts.pr
 `shortcuts.apply` and `shortcuts.cancel`; they can also be changed in Settings). On Plasma, GNOME
 and Hyprland the desktop registers them and may show you its own dialog to choose other keys.
 
+Each one is a key combination or the word `none`: an action set to `none` is still offered to the
+desktop, with no keys, so you can give it keys there or leave it without them. In Settings, the
+"×" beside a combination sets it to `none` ("No shortcut").
+
+```sh
+reiwand-ctl config shortcuts.cancel none
+```
+
+Anything else (an empty value, a stray `+`) is refused.
+
 ## Where the shortcut is not registered by itself
 
 On Sway and the other wlroots compositors, and on X11, the desktop does not offer shortcuts to

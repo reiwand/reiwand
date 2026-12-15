@@ -25,7 +25,7 @@ If you touch nothing for 30 seconds, it stops browsing by itself.
 
 With `reiwand-ctl config shortcuts.enabled true` the program asks the desktop for two global
 shortcuts. It proposes `LOGO+ALT+N` and `LOGO+ALT+P`, which are changed with `shortcuts.next` and
-`shortcuts.previous`.
+`shortcuts.previous`; the word `none` leaves an action without keys.
 
 On Plasma, GNOME and Hyprland the desktop registers them and may show you its own dialog to choose
 other keys.

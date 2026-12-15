@@ -61,6 +61,7 @@ QtObject {
         same(page.shown.item.unanswered(true, "bound"), false, "keys the desktop gave");
         same(page.shown.item.unanswered(false, "refused"), false, "keys nobody asked for");
         same(SettingsFolder.joined(SettingsFolder.keys("LOGO+ALT+N")), "LOGO+ALT+N", "a shortcut read and written back");
+        same(SettingsFolder.joined(SettingsFolder.keys("none")), "none", "a shortcut set to none read and written back");
     }
 
     function checkScreens() {

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 Item {
@@ -42,7 +43,7 @@ Item {
     implicitWidth: line.implicitWidth + 2 * Look.e3
     implicitHeight: Look.controlHeight
     Accessible.role: Accessible.Button
-    Accessible.name: listening ? App.tr("Press the new keys…") : keys.length === 0 ? App.tr("Press the combination…") : keys.join("+")
+    Accessible.name: listening ? App.tr("Press the new keys…") : keys.length === 0 ? App.tr("No shortcut") : keys.join("+")
     Keys.onPressed: event => {
         event.accepted = true;
         if (event.key === Qt.Key_Escape)
@@ -85,7 +86,7 @@ Item {
         Text {
             visible: capture.listening || capture.keys.length === 0
             anchors.verticalCenter: parent.verticalCenter
-            text: capture.listening ? App.tr("Press the new keys…") : App.tr("Press the combination…")
+            text: capture.listening ? App.tr("Press the new keys…") : App.tr("No shortcut")
             font.family: Look.textFont
             font.pixelSize: Look.tBody
             color: capture.ink
@@ -130,6 +131,19 @@ Item {
                     }
                 }
             }
+        }
+
+        QQC2.Button {
+            visible: !capture.listening && capture.keys.length > 0
+            anchors.verticalCenter: parent.verticalCenter
+            flat: true
+            padding: 2
+            focusPolicy: Qt.NoFocus
+            icon.name: "x"
+            icon.color: capture.ink
+            display: QQC2.AbstractButton.IconOnly
+            Accessible.name: App.tr("Remove the shortcut")
+            onClicked: capture.captured([])
         }
     }
 }

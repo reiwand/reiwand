@@ -109,3 +109,17 @@ fn hand_edited_values_are_clamped_and_only_the_changed_key_is_validated() {
     let error = raw.set_option("transition.duration_ms", "20000").unwrap_err();
     assert!(error.contains("transition.duration_ms"), "{error}");
 }
+
+#[test]
+fn a_shortcut_is_a_key_combination_or_none() {
+    let mut c = Config::default();
+    c.set_option("shortcuts.next", "none").unwrap();
+    assert_eq!(c.shortcuts.next, "none");
+    assert_eq!(c.options().get("shortcuts.next").and_then(|v| v.as_str()), Some("none"));
+    c.set_option("shortcuts.next", "CTRL+ALT+N").unwrap();
+    assert_eq!(c.shortcuts.next, "CTRL+ALT+N");
+    for bad in ["", "CTRL+", "N;rm"] {
+        assert!(c.set_option("shortcuts.cancel", bad).is_err(), "{bad}");
+    }
+    assert_eq!(c.shortcuts.cancel, "LOGO+ALT+Escape");
+}
