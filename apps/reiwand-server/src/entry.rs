@@ -14,7 +14,6 @@ use axum::extract::{Form, Query, State};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Redirect, Response};
 use maud::{Markup, html};
-use rusqlite::OptionalExtension;
 use serde::Deserialize;
 
 fn sign_in_form(app: &App, next: &str, handle: &str, wrong: Option<&str>) -> Markup {
@@ -109,36 +108,8 @@ pub async fn login(State(app): St, client: Client, Form(f): Form<Credentials>) -
     }
 }
 
-/// What is wrong with the invitation of a sign-up link, said before anyone fills the form.
-async fn invitation(app: &App, code: &str) -> Res<Option<String>> {
-    if code.trim().is_empty() {
-        return Ok(None);
-    }
-    let key = crate::creds::digest(code.trim());
-    let sql = "SELECT uses_left, expires_at FROM invites WHERE code_hash = ?1";
-    let found = app
-        .db
-        .run(move |c| {
-            Ok(c.query_row(sql, [key], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?))).optional()?)
-        })
-        .await?;
-    Ok(match found {
-        None => {
-            Some(t("This invitation code does not exist. Check that you copied the whole link.").to_string())
-        }
-        Some((0, _)) => {
-            Some(t("This invitation was already used. Ask whoever sent it for a new one.").to_string())
-        }
-        Some((_, until)) if until <= now() => Some(tf(
-            "This invitation expired on {}. Ask whoever sent it for a new one.",
-            &[&crate::units::date(until)],
-        )),
-        Some(_) => None,
-    })
-}
-
 pub async fn register_page(State(app): St, Query(n): Query<Next>) -> Res<Markup> {
-    let wrong = invitation(&app, &n.invite).await?;
+    let wrong = crate::invitation::wrong(&app, &n.invite).await?;
     let closed = app.settings().registration != crate::config::Registration::Open;
     if let (Some(why), true) = (&wrong, closed) {
         let body = html! {

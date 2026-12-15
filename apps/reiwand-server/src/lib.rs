@@ -30,6 +30,7 @@ mod health;
 mod hiding;
 mod http;
 mod icons;
+mod invitation;
 mod invite;
 mod jobs;
 pub mod lan;
