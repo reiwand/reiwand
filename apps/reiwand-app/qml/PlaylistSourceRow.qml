@@ -17,7 +17,7 @@ FocusScope {
     readonly property color ink: lit ? Look.night : Look.frost
     readonly property color soft: lit ? Look.night : Look.mist
     readonly property bool weighable: sources.list.length > 1
-    readonly property string weighed: weighable ? App.tr("Weight %1 · %2 %", source.weight, sources.share(source)) : ""
+    readonly property string weighed: weighable ? App.tr("Weight %1 · %2 % of the changes", source.weight, sources.share(source)) : ""
     readonly property alias more: more
     readonly property var icons: ({"provider": "globe", "library": "books", "folder": "folder-simple", "hand": "images"})
 
@@ -159,7 +159,7 @@ FocusScope {
                     font.family: Look.textFont
                     font.pixelSize: Look.tValue
                     font.weight: Font.Bold
-                    text: App.tr("Weight %1 · %2 %", 10, 100)
+                    text: App.tr("Weight %1 · %2 % of the changes", 10, 100)
                 }
             }
 

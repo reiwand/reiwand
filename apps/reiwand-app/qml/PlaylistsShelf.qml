@@ -156,9 +156,11 @@ FocusScope {
             text: App.tr("A list rotates its wallpapers on your desktop. Choose some in your library, or start an empty one with “New list…”.")
         }
 
-        Note {
-            icon: "heart"
-            text: App.tr("“Favorites” is not a list: it keeps the wallpapers you mark with the heart.")
+        QQC2.Button {
+            flat: true
+            icon.name: "heart"
+            text: App.tr("Your favorites")
+            onClicked: applicationWindow().showFavorites()
         }
 
         Row {

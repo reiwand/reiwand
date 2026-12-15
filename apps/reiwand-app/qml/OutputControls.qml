@@ -47,6 +47,7 @@ ColumnLayout {
 
     PlasmaHint {
         host: controls.host
+        offered: controls.plasma && controls.name === ""
     }
 
     ListRow {

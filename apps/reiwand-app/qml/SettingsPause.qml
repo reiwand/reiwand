@@ -20,7 +20,6 @@ FocusScope {
             text: App.tr("Pause when a full-screen window covers the wallpaper")
             kind: "switch"
             checked: part.options["pause.when_covered"] !== false
-            explain: App.tr("When you play or watch a film in full screen, the wallpaper stops drawing and uses nothing.")
             onToggled: App.act("SetOption", ["pause.when_covered", String(checked)])
         }
 
@@ -28,12 +27,11 @@ FocusScope {
             id: onBattery
 
             text: App.tr("Pause on battery")
-            note: part.battery ? "" : App.tr("no battery detected")
             off: !part.battery
+            reason: App.tr("No battery detected")
             kind: "choice"
             options: part.values.map(value => value === "never" ? App.tr("Never") : value === "always" ? App.tr("Always") : App.tr("Below %1 %", value.slice(6)))
             current: Math.max(0, part.values.indexOf(part.chosen))
-            explain: App.tr("Your choice is kept even when the battery is not seen; it applies again as soon as there is one.")
             onChosen: index => App.act("SetOption", ["pause.on_battery", part.values[index]])
         }
 

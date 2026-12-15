@@ -25,7 +25,7 @@ Column {
             room: asks.room
             onAnswered: (allow, deny) => {
                 if (deny.length > 0)
-                    applicationWindow().showPassiveNotification(App.tr("“%1” plays without what you left out. You can allow it in its options, under More.", name));
+                    applicationWindow().showPassiveNotification(App.tr("“%1” plays without what you left out.", name), "long", App.tr("Allow"), () => App.act("Decide", [scene, key, allow.concat(deny), []], "Inputs1"));
             }
         }
     }

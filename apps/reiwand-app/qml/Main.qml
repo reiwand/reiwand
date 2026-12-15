@@ -45,7 +45,8 @@ Kirigami.ApplicationWindow {
     }
 
     function showPassiveNotification(message, timeout, actionText, callBack) {
-        shell.notices.show(message, timeout, actionText, callBack);
+        const fix = actionText === undefined ? Faults.fix(message) : null;
+        shell.notices.show(message, fix ? "long" : timeout, fix ? fix[0] : actionText, fix ? fix[1] : callBack);
     }
 
     function hidePassiveNotification() {
@@ -57,13 +58,15 @@ Kirigami.ApplicationWindow {
         open(pages[index], properties);
     }
 
+    function showFavorites() {
+        showPage(0);
+        pageStack.currentItem.bar.word = 6;
+        pageStack.currentItem.search();
+        Qt.callLater(() => shell && shell.arrive());
+    }
+
     function favorited(count) {
-        showPassiveNotification(count === 1 ? App.tr("Added to your favorites.") : App.tr("%1 wallpapers added to your favorites.", count), "long", App.tr("See favorites"), () => {
-            showPage(0);
-            pageStack.currentItem.bar.word = 6;
-            pageStack.currentItem.search();
-            Qt.callLater(() => shell && shell.arrive());
-        });
+        showPassiveNotification(count === 1 ? App.tr("Added to your favorites.") : App.tr("%1 wallpapers added to your favorites.", count), "long", App.tr("See favorites"), showFavorites);
     }
 
     function reach(index) {

@@ -7,7 +7,6 @@ FocusScope {
     required property var page
     readonly property var options: App.state.options ?? {}
     readonly property bool several: page.outputs.length > 1
-    readonly property string every: several ? App.tr("On every screen") : ""
     readonly property var info: (App.state.outputs ?? {})[page.output] ?? {}
     readonly property var profile: page.profiles.find(entry => entry.uid === page.active) ?? null
     readonly property var quality: SettingsWords.quality(several, page.output, info, options)
@@ -38,7 +37,13 @@ FocusScope {
         }
     ]).concat(SettingsMachineRows.screen())
 
+    function arrange() {
+        column.children = several ? [adjust, screenTitle, scenes, change, more, everyTitle, rate, lowest, pause, general, span, calm, qualityTitle, changeTitle, imageTitle, gap, layouts] : [adjust, qualityTitle, scenes, rate, lowest, pause, changeTitle, change, general, span, calm, imageTitle, more, screenTitle, everyTitle, gap, layouts];
+    }
+
     implicitHeight: column.height
+    onSeveralChanged: arrange()
+    Component.onCompleted: arrange()
 
     ListRows {
         id: column
@@ -51,11 +56,27 @@ FocusScope {
             kind: "choice"
             options: tab.page.outputs.map(name => App.screen(name))
             current: tab.page.screen
-            explain: App.tr("What says “On every screen” applies to all of them.")
             onChosen: index => tab.page.screen = index
         }
 
         Section {
+            id: screenTitle
+
+            visible: tab.several
+            text: App.screen(tab.page.output)
+        }
+
+        Section {
+            id: everyTitle
+
+            visible: tab.several
+            text: App.tr("On every screen")
+        }
+
+        Section {
+            id: qualityTitle
+
+            visible: !tab.several
             text: App.tr("Quality")
         }
 
@@ -63,11 +84,11 @@ FocusScope {
             id: scenes
 
             text: App.tr("Scene quality")
-            note: [tab.several ? App.screen(tab.page.output) : "", tab.quality.note].filter(t => t).join(" · ")
+            note: tab.quality.note
             kind: "choice"
             options: tab.quality.words
             current: tab.quality.current
-            explain: App.tr("Automatic lowers itself on battery, when hot or if a scene weighs too much, and goes back up when it can. The other levels are kept even on battery.")
+            explain: App.tr("Automatic lowers itself on battery, when hot or if a scene weighs too much, and goes back up when it can.")
             onChosen: index => App.act("SetOption", [tab.quality.key, tab.quality.values[index]])
         }
 
@@ -75,11 +96,11 @@ FocusScope {
             id: rate
 
             text: App.tr("Highest frames per second")
-            note: [tab.every, App.tr("Fewer use less battery")].filter(t => t).join(" · ")
+            note: App.tr("Fewer use less battery")
             kind: "choice"
             options: tab.rates.map(value => value === "display" ? App.tr("According to the screen") : App.tr("%1 per second", value))
             current: Math.max(0, tab.rates.indexOf(tab.fps))
-            explain: App.tr("Fewer frames per second use less battery. According to the screen follows its refresh rate.")
+            explain: App.tr("According to the screen follows its refresh rate.")
             onChosen: index => App.act("SetOption", ["playback.max_fps", tab.rates[index]])
         }
 
@@ -87,7 +108,7 @@ FocusScope {
             id: lowest
 
             text: App.tr("Lowest quality on battery")
-            note: [tab.every, App.tr("Saves battery when little is left")].filter(t => t).join(" · ")
+            note: App.tr("Saves battery when little is left")
             kind: "slider"
             from: 0
             to: 100
@@ -102,13 +123,15 @@ FocusScope {
             id: pause
 
             text: App.tr("Pause")
-            note: tab.every
             kind: "page"
             value: App.tr("Full screen, battery, lock")
             onOpened: tab.page.open("pause", pause)
         }
 
         Section {
+            id: changeTitle
+
+            visible: !tab.several
             text: App.tr("Change of wallpaper")
         }
 
@@ -116,12 +139,10 @@ FocusScope {
             id: change
 
             text: App.tr("Transition when the wallpaper changes")
-            note: tab.several ? App.screen(tab.page.output) : ""
             kind: "choice"
             options: tab.passage.words
             current: tab.passage.current
             status: tab.passage.why
-            explain: App.tr("The passage from one wallpaper to the next.")
             onChosen: index => App.act("SetOption", [tab.passage.key, tab.passage.values[index]])
         }
 
@@ -140,7 +161,6 @@ FocusScope {
             id: span
 
             text: App.tr("Length of the transition")
-            note: tab.every
             kind: "slider"
             from: 0
             to: 3000
@@ -154,15 +174,18 @@ FocusScope {
             id: calm
 
             text: App.tr("Less motion")
-            note: [tab.every, App.tr("With it, every change is a plain fade")].filter(t => t).join(" · ")
+            note: App.tr("With it, every change is a plain fade")
             kind: "choice"
             options: [App.tr("Like the system"), App.tr("Always"), App.tr("Never")]
             current: Math.max(0, ["system", "always", "never"].indexOf(String(tab.options["transition.less_motion"])))
-            explain: App.tr("With less motion, every change of wallpaper is a plain fade. “Like the system” follows the setting of your desktop.")
+            explain: App.tr("“Like the system” follows the setting of your desktop.")
             onChosen: index => App.act("SetOption", ["transition.less_motion", ["system", "always", "never"][index]])
         }
 
         Section {
+            id: imageTitle
+
+            visible: !tab.several
             text: App.tr("Image")
         }
 
@@ -176,6 +199,8 @@ FocusScope {
         }
 
         Item {
+            id: gap
+
             width: 1
             height: Look.e5
         }

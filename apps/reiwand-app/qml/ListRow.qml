@@ -15,6 +15,7 @@ FocusScope {
     property string statusTone
     property string kind: "text"
     property bool off: false
+    property string reason
     property bool checked: false
     property bool open: false
     property var options: []
@@ -112,7 +113,7 @@ FocusScope {
     activeFocusOnTab: true
     Accessible.role: kind === "switch" ? Accessible.CheckBox : kind === "slider" ? Accessible.Slider : kind === "choice" ? Accessible.ComboBox : kind === "field" || kind === "amount" ? Accessible.EditableText : kind === "text" ? Accessible.StaticText : Accessible.Button
     Accessible.name: text
-    Accessible.description: [note, kind === "choice" ? options[current] ?? "" : kind === "amount" ? amount + " " + (units[unit] ?? "") : value, number, explain, side.why].filter(part => part !== "").join(". ")
+    Accessible.description: [off ? reason : "", note, kind === "choice" ? options[current] ?? "" : kind === "amount" ? amount + " " + (units[unit] ?? "") : value, number, explain, side.why].filter(part => part !== "").join(". ")
     Accessible.checkable: kind === "switch"
     Accessible.checked: checked
     Accessible.focusable: true

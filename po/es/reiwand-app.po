@@ -215,20 +215,6 @@ msgstr ""
 msgid "Your accounts"
 msgstr "Tus cuentas"
 
-#: apps/reiwand-app/qml/AccountPage.qml
-msgid "Settings › Device"
-msgstr "Ajustes › Equipo"
-
-#: apps/reiwand-app/qml/AccountPage.qml
-msgid ""
-"Accounts are not synchronized. To take your repositories, lists and "
-"favorites to another computer, export them to a file in Settings and import "
-"it there."
-msgstr ""
-"Las cuentas no se sincronizan. Para llevar tus repositorios, listas y "
-"favoritos a otro equipo, expórtalos a un archivo en Ajustes e impórtalos "
-"allí."
-
 #: apps/reiwand-app/qml/AccountRepo.qml
 msgid "Repository · %1"
 msgstr "Repositorio · %1"
@@ -404,12 +390,6 @@ msgid ""
 msgstr ""
 "Los votos van a tu servidor con tu cuenta; guarda solo los recuentos y tu "
 "propio voto."
-
-#: apps/reiwand-app/qml/BrowseDetails.qml
-msgid "Has flashes, disabled: allow wallpapers that flash in the settings."
-msgstr ""
-"Tiene destellos, deshabilitado: permite los fondos con destellos en los "
-"ajustes."
 
 #: apps/reiwand-app/qml/BrowseDetails.qml
 msgid ""
@@ -1351,14 +1331,6 @@ msgstr ""
 msgid "%1: %2 from %3, license %4"
 msgstr "%1: %2 desde %3, licencia %4"
 
-#: apps/reiwand-app/qml/DepthDialog.qml
-msgid ""
-"Downloads are turned off in the settings. Install files fetched by other "
-"means instead."
-msgstr ""
-"Las descargas están desactivadas en los ajustes. Instala archivos obtenidos "
-"por otra vía."
-
 #: apps/reiwand-app/qml/EditActions.qml apps/reiwand-app/qml/LayoutOffer.qml
 #: apps/reiwand-app/qml/PresetMaker.qml apps/reiwand-app/qml/SceneCodePanel.qml
 #: apps/reiwand-app/qml/SceneEntry.qml apps/reiwand-app/qml/SceneLayoutName.qml
@@ -1682,12 +1654,8 @@ msgid "Compare the smart fill (LaMa) with the simple fill"
 msgstr "Comparar el relleno inteligente (LaMa) con el relleno simple"
 
 #: apps/reiwand-app/qml/EditDepthCompare.qml
-msgid ""
-"The smart fill (LaMa) is not installed, so there is nothing to compare. "
-"Download it in the settings."
-msgstr ""
-"El relleno inteligente (LaMa) no está instalado, así que no hay nada que "
-"comparar. Descárgalo en los ajustes."
+msgid "The smart fill (LaMa) is not installed, so there is nothing to compare."
+msgstr "El relleno inteligente (LaMa) no está instalado, así que no hay nada que comparar."
 
 #: apps/reiwand-app/qml/EditDepthCompare.qml
 msgid "Where the smart fill ends"
@@ -1890,14 +1858,6 @@ msgstr ""
 #: apps/reiwand-app/qml/EditExport.qml
 msgid "Export the picture"
 msgstr "Exportar la imagen"
-
-#: apps/reiwand-app/qml/EditExport.qml
-msgid ""
-"The file type chosen next sets the format. The quality is used by JPEG and "
-"AVIF; PNG and lossless WebP ignore it."
-msgstr ""
-"El tipo de archivo que elijas a continuación fija el formato. La calidad la "
-"usan JPEG y AVIF; PNG y WebP sin pérdida la ignoran."
 
 #: apps/reiwand-app/qml/EditExport.qml
 msgid "Choose the file…"
@@ -2754,10 +2714,6 @@ msgstr "Cualquier tarjeta integrada"
 msgid "Any dedicated card"
 msgstr "Cualquier tarjeta dedicada"
 
-#: apps/reiwand-app/qml/GpuChoices.qml apps/reiwand-app/qml/SettingsTesting.qml
-msgid "Drawn by the processor instead of a graphics card, for tests"
-msgstr "Dibujado por el procesador en vez de una tarjeta gráfica, para pruebas"
-
 #: apps/reiwand-app/qml/GpuChoices.qml
 msgid "%1 · on PCI bus %2"
 msgstr "%1 · en el bus PCI %2"
@@ -3192,12 +3148,8 @@ msgid "This scene has no options of its own"
 msgstr "Esta escena no tiene opciones propias"
 
 #: apps/reiwand-app/qml/ItemSettings.qml
-msgid ""
-"Its author left nothing to adjust: it looks the same for everybody. Below "
-"are your presets, which work for every scene, and the rest is under “More”."
-msgstr ""
-"Su autor no dejó nada que ajustar: se ve igual para todos. Abajo quedan tus "
-"preajustes, que valen para todas las escenas, y lo demás en «Más»."
+msgid "Its author left nothing to adjust: it looks the same for everybody."
+msgstr "Su autor no dejó nada que ajustar: se ve igual para todos."
 
 #: apps/reiwand-app/qml/KeyCapture.qml
 msgid "Press the combination…"
@@ -3798,12 +3750,8 @@ msgid "Nothing matches these filters"
 msgstr "Nada coincide con estos filtros"
 
 #: apps/reiwand-app/qml/LibraryState.qml
-msgid ""
-"Mark a wallpaper with “Favorite” on its card, in its options or on the "
-"wallpaper in use, and it shows here."
-msgstr ""
-"Marca un fondo con «Favorito» en su tarjeta, en sus opciones o en el fondo "
-"en uso, y aparecerá aquí."
+msgid "The wallpapers you mark with the heart show here."
+msgstr "Los fondos que marcas con el corazón aparecen aquí."
 
 #: apps/reiwand-app/qml/LibraryState.qml
 msgid "Try other words, or look in every kind of wallpaper."
@@ -4121,36 +4069,16 @@ msgid "The page reported an error and may not be drawing: %1"
 msgstr "La página informó de un error y puede que no se esté dibujando: %1"
 
 #: apps/reiwand-app/qml/OutputNotes.qml
-msgid ""
-"The picture stays still: building its depth layers was cancelled. Apply it "
-"again or choose Try again in its menu in the library to build them."
-msgstr ""
-"La imagen queda quieta: se canceló la creación de sus capas de profundidad. "
-"Vuelve a aplicarla o elige Volver a intentar en su menú de la biblioteca "
-"para crearlas."
+msgid "The picture stays still: building its depth layers was cancelled."
+msgstr "La imagen queda quieta: se canceló la creación de sus capas de profundidad."
 
 #: apps/reiwand-app/qml/OutputNotes.qml
-msgid ""
-"The picture stays still: this computer draws with its processor, so depth "
-"movement is off. Turn it on with Depth parallax with software rendering in "
-"the settings; it then moves in 8 steps at up to 15 frames per second."
-msgstr ""
-"La imagen queda quieta: este equipo dibuja con el procesador, así que el "
-"movimiento en profundidad está apagado. Actívalo con «Paralaje de "
-"profundidad con renderizado por software» en los ajustes; entonces se mueve "
-"en 8 pasos y a lo sumo 15 cuadros por segundo."
+msgid "The picture stays still: this computer draws with its processor, so depth movement is off. On, it moves in 8 steps at up to 15 frames per second."
+msgstr "La imagen queda quieta: este equipo dibuja con el procesador, así que el movimiento en profundidad está apagado. Activado, se mueve en 8 pasos y a hasta 15 imágenes por segundo."
 
 #: apps/reiwand-app/qml/OutputNotes.qml
-msgid ""
-"The picture stays still until its depth layers are built. They are built "
-"with the simple fill because LaMa, which fills the hidden parts better, is "
-"not installed. You can download it from the depth tool of the editor; "
-"nothing is downloaded until you ask."
-msgstr ""
-"La imagen queda quieta hasta que se construyan sus capas de profundidad. Se "
-"construyen con el relleno simple porque LaMa, que rellena mejor las partes "
-"ocultas, no está instalado. Puedes descargarlo desde la herramienta de "
-"profundidad del editor; no se descarga nada hasta que lo pidas."
+msgid "The picture stays still until its depth layers are built. They are built with the simple fill because LaMa, which fills the hidden parts better, is not installed."
+msgstr "La imagen queda quieta hasta que se crean sus capas de profundidad. Se crean con el relleno simple porque LaMa, que rellena mejor las partes ocultas, no está instalado."
 
 #: apps/reiwand-app/qml/OutputRow.qml apps/reiwand-app/qml/SceneWhere.qml
 #: apps/reiwand-app/qml/SettingsLock.qml
@@ -5328,12 +5256,8 @@ msgstr ""
 "hasta que enciendas la iluminación RGB y lo permitas para este paquete."
 
 #: apps/reiwand-app/qml/PermissionsAsk.qml
-msgid ""
-"“%1” plays without what you left out. You can allow it in its options, under "
-"More."
-msgstr ""
-"«%1» funciona sin lo que no permitiste. Puedes permitirlo en sus opciones, "
-"en «Más»."
+msgid "“%1” plays without what you left out."
+msgstr "«%1» funciona sin lo que no permitiste."
 
 #: apps/reiwand-app/qml/PermissionsQuestion.qml
 #: apps/reiwand-app/qml/SceneBindMeter.qml
@@ -5385,14 +5309,8 @@ msgstr ""
 "fondo aquí, se vuelve a usar Reiwand."
 
 #: apps/reiwand-app/qml/PlasmaHint.qml
-msgid ""
-"Plasma shows the background color here. To use another Plasma wallpaper "
-"type, press «Use Plasma's own wallpaper» or choose it in the desktop "
-"settings."
-msgstr ""
-"Plasma muestra aquí el color de fondo. Para usar otro tipo de fondo de "
-"Plasma, pulsa «Usar el fondo propio de Plasma» o elígelo en los ajustes del "
-"escritorio."
+msgid "Plasma shows the background color here."
+msgstr "Plasma muestra aquí el color de fondo."
 
 #: apps/reiwand-app/qml/PlaylistEditor.qml
 #: apps/reiwand-app/qml/PublishFacts.qml apps/reiwand-app/qml/PublishStep.qml
@@ -5645,11 +5563,8 @@ msgstr ""
 "biblioteca o empieza una vacía con «Nueva lista…»."
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
-msgid ""
-"“Favorites” is not a list: it keeps the wallpapers you mark with the "
-"heart."
-msgstr ""
-"«Favoritos» no es una lista: guarda los fondos que marcas con el corazón."
+msgid "Your favorites"
+msgstr "Tus favoritos"
 
 #: apps/reiwand-app/qml/PlaylistsShelf.qml
 msgid "Choose wallpapers in the library"
@@ -5673,12 +5588,8 @@ msgid "Keep"
 msgstr "Mantener"
 
 #: apps/reiwand-app/qml/PresetMaker.qml
-msgid ""
-"It keeps how a scene is placed and the fill color shown where the picture "
-"does not reach. It works for every scene."
-msgstr ""
-"Guarda cómo se coloca una escena y el color de relleno que se ve donde falta "
-"imagen. Vale para todas las escenas."
+msgid "It keeps how a scene is placed and the fill color shown where the picture does not reach."
+msgstr "Guarda cómo se coloca una escena y el color de relleno donde no llega la imagen."
 
 #: apps/reiwand-app/qml/PresetMaker.qml
 msgid "For example, Cinema"
@@ -5795,14 +5706,6 @@ msgstr "Publicar «%1»"
 #: apps/reiwand-app/qml/SceneUse.qml
 msgid "Back to the editor"
 msgstr "Volver al editor"
-
-#: apps/reiwand-app/qml/Publish.qml
-msgid ""
-"Three steps on this same page. At the end we tell you what to give the other "
-"person."
-msgstr ""
-"Tres pasos en esta misma página. Al final te decimos qué darle a la otra "
-"persona."
 
 #: apps/reiwand-app/qml/PublishCopy.qml
 msgid "No copy saved"
@@ -6361,8 +6264,8 @@ msgid "Check the signature"
 msgstr "Comprobar la firma"
 
 #: apps/reiwand-app/qml/PublishVerify.qml
-msgid "Not signed: build it with an author key to sign it."
-msgstr "Sin firmar: constrúyelo con una clave de autor para firmarlo."
+msgid "Not signed"
+msgstr "Sin firmar"
 
 #: apps/reiwand-app/qml/PublishVerify.qml
 msgid "Signed; give a public key to check it."
@@ -6653,14 +6556,8 @@ msgid "Checking the repository…"
 msgstr "Comprobando el repositorio…"
 
 #: apps/reiwand-app/qml/RepoAddress.qml
-msgid ""
-"Address to add this repository. Give it to whoever installs from it. If you "
-"publish the folder on the web, replace the start, up to the question mark, "
-"with its web address."
-msgstr ""
-"Dirección para añadir este repositorio. Dásela a quien vaya a instalar "
-"desde él. Si publicas la carpeta en la web, cambia el comienzo, hasta el "
-"signo de interrogación, por su dirección web."
+msgid "Address to add this repository. Give it to whoever installs from it."
+msgstr "Dirección para añadir este repositorio. Dásela a quien instale desde él."
 
 #: apps/reiwand-app/qml/RepoAddress.qml
 msgid "Repository address"
@@ -12054,18 +11951,13 @@ msgstr "Reiniciar"
 
 #: apps/reiwand-app/qml/SceneQualityCheck.qml
 #: apps/reiwand-app/qml/SceneQualityRow.qml
-msgid "Like your screen"
-msgstr "La de tu pantalla"
-
-#: apps/reiwand-app/qml/SceneQualityCheck.qml
-#: apps/reiwand-app/qml/SceneQualityRow.qml
 msgid "Automatic quality"
 msgstr "Automática"
 
 #: apps/reiwand-app/qml/SceneQualityCheck.qml
 #: apps/reiwand-app/qml/SceneQualityRow.qml
-msgid "Your screen's: %1, in Settings › Screens"
-msgstr "La de tu pantalla: %1, en Ajustes › Pantallas"
+msgid "Of %1, for every scene on it"
+msgstr "De %1, para todas sus escenas"
 
 #: apps/reiwand-app/qml/SceneQualityRow.qml
 msgid "Highest, always"
@@ -13336,12 +13228,8 @@ msgid "%1 · %2"
 msgstr "%1 · %2"
 
 #: apps/reiwand-app/qml/SceneStill.qml
-msgid ""
-"Still on its poster: it flashes, and flashing wallpapers are off in Settings "
-"› Playback."
-msgstr ""
-"Quieta en su póster: tiene destellos y los fondos con destellos están "
-"apagados en Ajustes › Reproducción."
+msgid "Still on its poster: it flashes, and flashing wallpapers are off."
+msgstr "Quieta en su póster: tiene destellos y los fondos con destellos están apagados."
 
 #: apps/reiwand-app/qml/SceneSwarm.qml
 msgid "Drag to move this control point for this layer only"
@@ -14311,24 +14199,12 @@ msgid "Only the layer %1"
 msgstr "Solo la capa %1"
 
 #: apps/reiwand-app/qml/SceneSwarmScope.qml
-msgid ""
-"This layer follows the render of the system. Your first change below gives "
-"it a render of its own, copied from the system's."
-msgstr ""
-"Esta capa sigue el dibujo del sistema. Tu primer cambio de abajo le da un "
-"dibujo propio, copiado del del sistema."
-
-#: apps/reiwand-app/qml/SceneSwarmScope.qml
-msgid "This layer has its own render. It differs from the system's in: %1"
-msgstr "Esta capa tiene su propio dibujo. Se diferencia del del sistema en: %1"
+msgid "Follows the system"
+msgstr "Sigue al sistema"
 
 #: apps/reiwand-app/qml/SceneSwarmScope.qml
 msgid "This layer has its own render, equal to the system's for now."
 msgstr "Esta capa tiene su propio dibujo, por ahora igual al del sistema."
-
-#: apps/reiwand-app/qml/SceneSwarmScope.qml
-msgid "Use the render of the system again"
-msgstr "Volver a usar el dibujo del sistema"
 
 #: apps/reiwand-app/qml/SceneSwarmSettings.qml
 msgid "Settings of this system"
@@ -15834,33 +15710,8 @@ msgstr ""
 "Un archivo para llevar tus repositorios, listas y favoritos a otro equipo"
 
 #: apps/reiwand-app/qml/SettingsCarry.qml
-msgid ""
-"You choose whether it carries your own wallpapers and your passwords and "
-"keys. A file with passwords is locked with a password you choose."
-msgstr ""
-"Tú eliges si lleva tus fondos propios y tus contraseñas y claves. Un archivo "
-"con contraseñas se protege con una contraseña que tú eliges."
-
-#: apps/reiwand-app/qml/SettingsCarry.qml
 msgid "Adds what the file brings; nothing you have is replaced"
 msgstr "Añade lo que trae el archivo; nada de lo que tienes se reemplaza"
-
-#: apps/reiwand-app/qml/SettingsCarry.qml
-msgid ""
-"You see what the file holds and tick what to bring. Lists with the same name "
-"can be joined or kept both."
-msgstr ""
-"Ves qué contiene el archivo y marcas qué traer. Las listas con el mismo "
-"nombre se pueden unir o tener las dos."
-
-#: apps/reiwand-app/qml/SettingsCheck.qml apps/reiwand-app/qml/SettingsRgb.qml
-msgid ""
-"Pausing while a window covers the screen is off, so the covered wallpaper "
-"keeps drawing and the lights keep following it whatever you choose here."
-msgstr ""
-"La pausa mientras una ventana tapa la pantalla está desactivada, así que el "
-"fondo tapado sigue dibujándose y las luces lo siguen elijas lo que elijas "
-"aquí."
 
 #: apps/reiwand-app/qml/SettingsCheck.qml apps/reiwand-app/qml/SettingsRgb.qml
 msgid ""
@@ -15995,11 +15846,8 @@ msgid "Making wallpapers"
 msgstr "Crear fondos"
 
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
-msgid ""
-"Dark ink on light paper, in the editor only. Its View menu changes it too."
-msgstr ""
-"Tinta oscura sobre papel claro, solo en el editor. Su menú Ver también lo "
-"cambia."
+msgid "Dark ink on light paper, in the editor only."
+msgstr "Tinta oscura sobre papel claro, solo en el editor."
 
 #: apps/reiwand-app/qml/SettingsFound.qml
 msgid "No setting speaks of “%1”"
@@ -16029,18 +15877,8 @@ msgid "What scenes may use"
 msgstr "Lo que pueden usar las escenas"
 
 #: apps/reiwand-app/qml/SettingsGrants.qml
-msgid ""
-"A wallpaper follows the sound that plays or the pointer, or takes clicks, "
-"only after you allow it for that wallpaper, and only while it is shown; "
-"clicks also have to be turned on for each screen in its wallpaper settings. "
-"The sound is turned into levels on this computer and never recorded, kept or "
-"sent; pointer positions and clicks are never kept."
-msgstr ""
-"Un fondo sigue el sonido que suena o el puntero, o recibe clics, solo "
-"después de que lo permitas para ese fondo y solo mientras se ve; los clics "
-"además hay que encenderlos en cada pantalla, en los ajustes de su fondo. El "
-"sonido se convierte en niveles en este equipo y nunca se graba, se guarda ni "
-"se envía; las posiciones del puntero y los clics nunca se guardan."
+msgid "A wallpaper follows the sound that plays or the pointer, or takes clicks, only after you allow it for that wallpaper, and only while it is shown. Pointer positions and clicks are never kept."
+msgstr "Un fondo sigue el sonido que suena o el puntero, o recibe clics, solo después de que lo permitas para ese fondo y solo mientras se ve. Las posiciones del puntero y los clics nunca se guardan."
 
 #: apps/reiwand-app/qml/SettingsGrants.qml
 msgid "No wallpaper has been allowed yet."
@@ -16059,12 +15897,8 @@ msgid "Stop using %1"
 msgstr "Dejar de usar %1"
 
 #: apps/reiwand-app/qml/SettingsGrants.qml
-msgid ""
-"The picture stops moving with the pointer now; turn Move with the pointer on "
-"again on the picture to bring it back."
-msgstr ""
-"La imagen deja de moverse con el puntero ahora; vuelve a activar Moverse con "
-"el puntero en la imagen para recuperarlo."
+msgid "The picture stops moving with the pointer now."
+msgstr "La imagen deja de moverse con el puntero ahora."
 
 #: apps/reiwand-app/qml/SettingsGrants.qml
 msgid "The scene stops using it now and asks again the next time it wants it."
@@ -16191,14 +16025,6 @@ msgstr "Lista en rotación"
 msgid "No list"
 msgstr "Ninguna lista"
 
-#: apps/reiwand-app/qml/SettingsLists.qml
-msgid ""
-"The wallpapers of this list take turns on this screen, as the list's rules "
-"say."
-msgstr ""
-"Los fondos de esta lista se turnan en esta pantalla, como dicen las reglas "
-"de la lista."
-
 #: apps/reiwand-app/qml/SettingsLock.qml
 #: apps/reiwand-app/qml/SettingsTabsCheck.qml
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
@@ -16212,23 +16038,10 @@ msgid "Like the desktop"
 msgstr "Como el escritorio"
 
 #: apps/reiwand-app/qml/SettingsLock.qml
-msgid ""
-"What the screen shows while the session is locked. To show one wallpaper "
-"there, choose “Show on the lock screen” in the menu of its cover."
-msgstr ""
-"Lo que muestra la pantalla mientras la sesión está bloqueada. Para mostrar "
-"ahí un fondo, elige «Mostrar en la pantalla de bloqueo» en el menú de su "
-"portada."
-
-#: apps/reiwand-app/qml/SettingsLock.qml
 #: apps/reiwand-app/qml/SettingsTabsCheck.qml
 #: apps/reiwand-app/qml/facade/SettingsWords.qml
 msgid "Like every screen"
 msgstr "Como todas las pantallas"
-
-#: apps/reiwand-app/qml/SettingsLock.qml
-msgid "The lock screen of this screen only."
-msgstr "Solo la pantalla de bloqueo de esta pantalla."
 
 #: apps/reiwand-app/qml/SettingsMachine.qml
 #: apps/reiwand-app/qml/SettingsMachineCheck.qml
@@ -16251,14 +16064,6 @@ msgstr ""
 #: apps/reiwand-app/qml/facade/MachineWords.qml
 msgid "Scene permissions"
 msgstr "Permisos de las escenas"
-
-#: apps/reiwand-app/qml/SettingsMachine.qml
-msgid ""
-"What each scene can use of this computer: the pointer, the sound, the music "
-"that plays. You take it back from here whenever you want."
-msgstr ""
-"Lo que cada escena puede usar de este equipo: el puntero, el sonido, la "
-"música que suena. Desde aquí lo retiras cuando quieras."
 
 #: apps/reiwand-app/qml/SettingsMachine.qml
 #: apps/reiwand-app/qml/SettingsMachineCheck.qml
@@ -16439,12 +16244,8 @@ msgid "Change wallpaper with the keyboard"
 msgstr "Cambiar de fondo con el teclado"
 
 #: apps/reiwand-app/qml/SettingsMore.qml
-msgid ""
-"Opens the wallpaper switcher on the next one. To change the combination, "
-"press Enter and then the new keys."
-msgstr ""
-"Abre el cambiador de fondos en el siguiente. Para cambiar la combinación, "
-"pulsa Intro y luego las teclas nuevas."
+msgid "Opens the wallpaper switcher on the next one."
+msgstr "Abre el selector de fondos en el siguiente."
 
 #: apps/reiwand-app/qml/SettingsMore.qml
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
@@ -16452,12 +16253,8 @@ msgid "Previous wallpaper with the keyboard"
 msgstr "Volver al fondo anterior con el teclado"
 
 #: apps/reiwand-app/qml/SettingsMore.qml
-msgid ""
-"Opens the wallpaper switcher on the one before. To change the combination, "
-"press Enter and then the new keys."
-msgstr ""
-"Abre el cambiador de fondos en el anterior. Para cambiar la combinación, "
-"pulsa Intro y luego las teclas nuevas."
+msgid "Opens the wallpaper switcher on the one before."
+msgstr "Abre el selector de fondos en el anterior."
 
 #: apps/reiwand-app/qml/SettingsMore.qml
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
@@ -16465,14 +16262,8 @@ msgid "Apply the wallpaper of the switcher"
 msgstr "Aplicar el fondo del cambiador"
 
 #: apps/reiwand-app/qml/SettingsMore.qml
-msgid ""
-"Keeps the wallpaper in the middle of the switcher. Enter and a click on the "
-"middle one do the same. To change the combination, press Enter and then the "
-"new keys."
-msgstr ""
-"Se queda con el fondo del centro del cambiador. Intro y un clic en el del "
-"centro hacen lo mismo. Para cambiar la combinación, pulsa Intro y luego las "
-"teclas nuevas."
+msgid "Keeps the wallpaper in the middle of the switcher. Enter and a click on the middle one do the same."
+msgstr "Se queda con el fondo del centro del selector. Intro y un clic en el del centro hacen lo mismo."
 
 #: apps/reiwand-app/qml/SettingsMore.qml
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
@@ -16480,12 +16271,8 @@ msgid "Close the switcher without changing"
 msgstr "Cerrar el cambiador sin cambiar nada"
 
 #: apps/reiwand-app/qml/SettingsMore.qml
-msgid ""
-"Closes the switcher and leaves the wallpaper as it was. Esc does the same. "
-"To change the combination, press Enter and then the new keys."
-msgstr ""
-"Cierra el cambiador y deja el fondo como estaba. Esc hace lo mismo. Para "
-"cambiar la combinación, pulsa Intro y luego las teclas nuevas."
+msgid "Closes the switcher and leaves the wallpaper as it was. Esc does the same."
+msgstr "Cierra el selector y deja el fondo como estaba. Esc hace lo mismo."
 
 #: apps/reiwand-app/qml/SettingsMore.qml
 #: apps/reiwand-app/qml/SettingsTabsCheck.qml
@@ -16531,14 +16318,6 @@ msgid "Look for them and install them"
 msgstr "Buscarlas e instalarlas solas"
 
 #: apps/reiwand-app/qml/SettingsMore.qml
-msgid ""
-"New wallpapers and new versions of the ones you have, in the repositories "
-"you added."
-msgstr ""
-"Fondos nuevos y versiones nuevas de los que tienes, en los repositorios que "
-"añadiste."
-
-#: apps/reiwand-app/qml/SettingsMore.qml
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
 msgid "Thumbnail cache"
 msgstr "Caché de miniaturas"
@@ -16551,13 +16330,6 @@ msgstr "Se vuelven a hacer cuando hacen falta"
 #: apps/reiwand-app/qml/facade/CarryWords.qml
 msgid "%1 GB"
 msgstr "%1 GB"
-
-#: apps/reiwand-app/qml/SettingsMore.qml
-msgid ""
-"The most room the small pictures of your library may take on this computer."
-msgstr ""
-"Lo más que pueden ocupar en este equipo las imágenes pequeñas de tu "
-"biblioteca."
 
 #: apps/reiwand-app/qml/SettingsMore.qml
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
@@ -16580,34 +16352,21 @@ msgstr "Pausar cuando una ventana a pantalla completa tapa el fondo"
 
 #: apps/reiwand-app/qml/SettingsPause.qml
 #: apps/reiwand-app/qml/SettingsScreens.qml
-msgid ""
-"When you play or watch a film in full screen, the wallpaper stops drawing "
-"and uses nothing."
-msgstr ""
-"Cuando juegas o ves una película a pantalla completa, el fondo deja de "
-"dibujarse y no gasta nada."
-
-#: apps/reiwand-app/qml/SettingsPause.qml
-#: apps/reiwand-app/qml/SettingsScreens.qml
 #: apps/reiwand-app/qml/SettingsTabsCheck.qml
 msgid "Pause on battery"
 msgstr "Pausar con batería"
 
 #: apps/reiwand-app/qml/SettingsPause.qml
-msgid "no battery detected"
-msgstr "batería no detectada"
+msgid "No battery detected"
+msgstr "No se detecta batería"
 
 #: apps/reiwand-app/qml/SettingsPause.qml
 msgid "Below %1 %"
 msgstr "Por debajo de %1 %"
 
 #: apps/reiwand-app/qml/SettingsPause.qml
-msgid ""
-"Your choice is kept even when the battery is not seen; it applies again as "
-"soon as there is one."
-msgstr ""
-"Lo que elegiste se guarda aunque no se vea la batería; vuelve a valer en "
-"cuanto haya una."
+msgid "Covered wallpapers do not pause"
+msgstr "Los fondos tapados no se pausan"
 
 #: apps/reiwand-app/qml/SettingsPause.qml
 #: apps/reiwand-app/qml/SettingsScreens.qml
@@ -16758,12 +16517,8 @@ msgid "%1 per second"
 msgstr "%1 por segundo"
 
 #: apps/reiwand-app/qml/SettingsScreenMore.qml
-msgid ""
-"Fewer frames per second use less battery. According to the screen follows "
-"its refresh rate."
-msgstr ""
-"Menos imágenes por segundo gastan menos batería. Según la pantalla sigue su "
-"frecuencia de refresco."
+msgid "According to the screen follows its refresh rate."
+msgstr "Según la pantalla sigue su frecuencia de refresco."
 
 #: apps/reiwand-app/qml/SettingsScreenMore.qml
 #: apps/reiwand-app/qml/SettingsScreens.qml
@@ -16807,10 +16562,6 @@ msgid "Transition on every screen"
 msgstr "Transición en todas las pantallas"
 
 #: apps/reiwand-app/qml/SettingsScreens.qml
-msgid "What says “On every screen” applies to all of them."
-msgstr "Lo que dice «En todas las pantallas» vale para todas."
-
-#: apps/reiwand-app/qml/SettingsScreens.qml
 msgid ""
 "It lowers itself on battery, when hot or if a scene weighs too much, and "
 "goes back up when it can. The other two: Save battery and Highest. Every "
@@ -16838,12 +16589,8 @@ msgid "Like the system"
 msgstr "Como el sistema"
 
 #: apps/reiwand-app/qml/SettingsScreens.qml
-msgid ""
-"With less motion, every change of wallpaper is a plain fade. “Like the "
-"system” follows the setting of your desktop."
-msgstr ""
-"Con menos movimiento, cada cambio de fondo es un fundido simple. «Como el "
-"sistema» sigue el ajuste de tu escritorio."
+msgid "“Like the system” follows the setting of your desktop."
+msgstr "«Como el sistema» sigue el ajuste de tu escritorio."
 
 #: apps/reiwand-app/qml/SettingsScreens.qml
 msgid "Full screen, battery, lock"
@@ -17074,12 +16821,6 @@ msgid ""
 msgstr ""
 "Los fondos con destellos o cambios bruscos de luz no se reproducen, y la "
 "biblioteca los marca con «Tiene destellos, deshabilitado»."
-
-#: apps/reiwand-app/qml/SettingsWallpapers.qml
-msgid "Wallpapers with flashes or sudden changes of light play like any other."
-msgstr ""
-"Los fondos con destellos o cambios bruscos de luz se reproducen como "
-"cualquier otro."
 
 #: apps/reiwand-app/qml/SettingsWallpapers.qml
 msgid "1 folder"
@@ -17371,18 +17112,8 @@ msgid "Categories"
 msgstr "Categorías"
 
 #: apps/reiwand-app/qml/SourceMoreMain.qml
-msgid "The general filter of Settings rules"
-msgstr "Manda el filtro general de Ajustes"
-
-#: apps/reiwand-app/qml/SourceMoreMain.qml
-msgid ""
-"Choose between for everyone, a bit daring and for adults; you can mark "
-"several. If adult content is hidden in Settings, those photos do not arrive "
-"even if you mark them here."
-msgstr ""
-"Elige entre para todos, algo atrevido y para adultos; puedes marcar varios. "
-"Si en Ajustes el contenido para adultos está oculto, esas fotos no llegan "
-"aunque las marques aquí."
+msgid "Choose between for everyone, a bit daring and for adults; you can mark several."
+msgstr "Elige entre para todos, algo atrevido y para adultos; puedes marcar varios."
 
 #: apps/reiwand-app/qml/SourceMoreMain.qml
 #: apps/reiwand-app/qml/facade/SourceMoreWords.qml
@@ -22119,15 +21850,6 @@ msgstr "El modo privado está activado: no se comprueba nada."
 msgid "Show on every lock screen"
 msgstr "Mostrar en todas las pantallas de bloqueo"
 
-#: apps/reiwand-app/qml/SettingsLock.qml
-msgid ""
-"What every screen shows while the session is locked. To show one wallpaper "
-"there, choose “Show on every lock screen” in the menu of its cover."
-msgstr ""
-"Lo que muestran todas las pantallas mientras la sesión está bloqueada. Para "
-"mostrar ahí un fondo, elige «Mostrar en todas las pantallas de bloqueo» en "
-"el menú de su portada."
-
 #: apps/reiwand-app/qml/SourcePlugins.qml
 msgid "It is the version already installed."
 msgstr "Es la versión que ya está instalada."
@@ -22547,12 +22269,12 @@ msgid "There is no network connection. Connect and try again."
 msgstr "No hay conexión a la red. Conéctate y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
-msgid "The account is signed out. Sign in again in Account and try again."
-msgstr "La sesión de la cuenta se cerró. Vuelve a entrar en Cuenta y prueba de nuevo."
+msgid "The account is signed out."
+msgstr "La sesión de la cuenta se cerró."
 
 #: apps/reiwand-app/src/faults.rs
-msgid "This needs an account. Add one in Account and try again."
-msgstr "Esto necesita una cuenta. Añade una en Cuenta y prueba de nuevo."
+msgid "This needs an account."
+msgstr "Esto necesita una cuenta."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "This needs its password or key. Enter it and try again."
@@ -22571,8 +22293,8 @@ msgid "This needs a newer Reiwand. Update it and try again."
 msgstr "Esto necesita un Reiwand más nuevo. Actualízalo y prueba de nuevo."
 
 #: apps/reiwand-app/src/faults.rs
-msgid "Wallpapers that flash are not allowed. Allow them in Settings to use this one."
-msgstr "Los fondos que destellan no están permitidos. Permítelos en Ajustes para usar este."
+msgid "Wallpapers that flash are not allowed."
+msgstr "Los fondos que destellan no están permitidos."
 
 #: apps/reiwand-app/src/faults.rs
 msgid "The repository could not be verified, so nothing changed. Check its address and fingerprint."
@@ -22648,8 +22370,8 @@ msgid "chosen"
 msgstr "elegido"
 
 #: apps/reiwand-app/qml/PlaylistSourceRow.qml
-msgid "Weight %1 · %2 %"
-msgstr "Peso %1 · %2 %"
+msgid "Weight %1 · %2 % of the changes"
+msgstr "Peso %1 · %2 % de los cambios"
 
 #: apps/reiwand-app/qml/PlaylistSourceRow.qml
 msgid "More about %1"
@@ -23280,8 +23002,9 @@ msgstr "Añade los ejemplos incluidos. No necesitan conexión."
 msgid "Audience"
 msgstr "Público"
 
-msgid "Each source shows all its wallpapers before repeating one; the weight is its share of the changes."
-msgstr "Cada fuente muestra todos sus fondos antes de repetir uno; el peso es su parte de los cambios."
+
+msgid "Each source shows all its wallpapers before repeating one."
+msgstr "Cada fuente muestra todos sus fondos antes de repetir uno."
 
 msgid "None: you pick them by hand"
 msgstr "Ninguna: los eliges a mano"
@@ -23319,8 +23042,9 @@ msgstr "Detener la lista"
 msgid "Stopped"
 msgstr "Detenida"
 
-msgid "The list changes at each of these times and also every interval set on its page, whichever comes first; each change starts the interval again."
-msgstr "La lista cambia a cada una de estas horas y también cada intervalo fijado en su página, lo que llegue antes; cada cambio vuelve a empezar el intervalo."
+
+msgid "The list changes at each of these times and also at its interval, whichever comes first; each change starts the interval again."
+msgstr "La lista cambia a cada una de estas horas y también con su intervalo, lo que llegue antes; cada cambio vuelve a empezar el intervalo."
 
 msgid "Whichever comes first"
 msgstr "Lo que llegue antes"
@@ -23347,8 +23071,9 @@ msgstr "Hay una prueba en curso"
 msgid "After the others"
 msgstr "Después de las demás"
 
-msgid "Automatic lowers itself on battery, when hot or if a scene weighs too much, and goes back up when it can. The other levels are kept even on battery."
-msgstr "La automática baja sola con batería, con calor o si una escena pesa demasiado, y vuelve a subir cuando puede. Los demás niveles se mantienen incluso con batería."
+
+msgid "Automatic lowers itself on battery, when hot or if a scene weighs too much, and goes back up when it can."
+msgstr "La automática baja sola con batería, con calor o si una escena pesa demasiado, y vuelve a subir cuando puede."
 
 msgid "Before the others"
 msgstr "Antes que las demás"
@@ -23377,9 +23102,6 @@ msgstr "Está en uso"
 msgid "It takes the whole picture already"
 msgstr "Ya toma toda la imagen"
 
-msgid "Keyboards, mice and other lights follow the wallpapers you allow, through an OpenRGB server."
-msgstr "Teclados, ratones y otras luces siguen los fondos que permitas, a través de un servidor de OpenRGB."
-
 msgid "Lowest quality on battery"
 msgstr "Calidad mínima con batería"
 
@@ -23403,9 +23125,6 @@ msgstr "Calidad de la escena: nivel %1 de 4"
 
 msgid "Size and license"
 msgstr "Tamaño y licencia"
-
-msgid "The passage from one wallpaper to the next."
-msgstr "El paso de un fondo al siguiente."
 
 msgid "They keep which wallpaper goes on each screen and come back by themselves"
 msgstr "Guardan qué fondo va en cada pantalla y vuelven solas"
@@ -23489,10 +23208,6 @@ msgid "It keeps changing while the wallpaper is paused"
 msgstr "Sigue cambiando aunque el fondo esté en pausa"
 
 #: apps/reiwand-app/qml/SettingsMachine.qml
-msgid "Nothing goes out to the network"
-msgstr "Nada sale a la red"
-
-#: apps/reiwand-app/qml/SettingsMachine.qml
 msgid "What each scene may use of this computer"
 msgstr "Lo que cada escena puede usar de este equipo"
 
@@ -23507,10 +23222,6 @@ msgstr "Mejor relleno al mover las fotos"
 #: apps/reiwand-app/qml/SettingsRgb.qml
 msgid "Only if the lights are connected to another computer"
 msgstr "Solo si las luces están conectadas a otro equipo"
-
-#: apps/reiwand-app/qml/SettingsRgb.qml
-msgid "What the lights do when a window covers it"
-msgstr "Qué hacen las luces si una ventana lo tapa"
 
 msgid "Several at once, separated by commas"
 msgstr "Varias a la vez, separadas por comas"
@@ -23781,3 +23492,63 @@ msgstr "Multimedia"
 #: apps/reiwand-app/qml/facade/LabelTags.qml
 msgid "Wall"
 msgstr "Pared"
+
+
+#: apps/reiwand-app/qml/DepthDialog.qml
+#: apps/reiwand-app/qml/OutputNotes.qml
+msgid "Turn on"
+msgstr "Activar"
+
+#: apps/reiwand-app/qml/OutputNotes.qml
+msgid "Download LaMa"
+msgstr "Descargar LaMa"
+
+#: apps/reiwand-app/qml/SceneQualityRow.qml
+msgid "Of the screen, for every scene"
+msgstr "De la pantalla, para todas las escenas"
+
+#: apps/reiwand-app/qml/SourceMoreMain.qml
+msgid "Hidden from every list, so adult photos do not arrive"
+msgstr "Oculto en todas las listas, así que las fotos para adultos no llegan"
+
+#: apps/reiwand-app/qml/SourceMoreMain.qml
+msgid "Blur it instead"
+msgstr "Difuminarlo en su lugar"
+
+#: apps/reiwand-app/qml/SettingsLock.qml
+msgid "A wallpaper of the library…"
+msgstr "Un fondo de la biblioteca…"
+
+#: apps/reiwand-app/qml/facade/Faults.qml
+msgid "Add an account"
+msgstr "Añadir una cuenta"
+
+
+#: apps/reiwand-app/qml/KeyCapture.qml
+msgid "Press the new keys…"
+msgstr "Pulsa las teclas nuevas…"
+
+#: apps/reiwand-app/qml/SceneSwarmScope.qml
+msgid "Its own render"
+msgstr "Dibujo propio"
+
+#: apps/reiwand-app/qml/SceneSwarmScope.qml
+msgid "Differs from the system in: %1"
+msgstr "Distinto del sistema en: %1"
+
+#: apps/reiwand-app/qml/EditExport.qml
+msgid "Lossless WebP"
+msgstr "WebP sin pérdida"
+
+#: apps/reiwand-app/qml/RepoAddress.qml
+msgid "Web address where it is published"
+msgstr "Dirección web donde se publica"
+
+
+#: apps/reiwand-app/qml/GpuChoices.qml
+msgid "Drawn by the processor instead of a graphics card, for tests"
+msgstr "Dibujado por el procesador en vez de una tarjeta gráfica, para pruebas"
+
+#: apps/reiwand-app/qml/SettingsScreens.qml
+msgid "When you play or watch a film in full screen, the wallpaper stops drawing and uses nothing."
+msgstr "Cuando juegas o ves una película a pantalla completa, el fondo deja de dibujarse y no gasta nada."

@@ -48,29 +48,40 @@ ColumnLayout {
         onActivated: index => scope.tools.renderLayer = index > 0 ? scope.layers[index - 1] : ""
     }
 
-    QQC2.Label {
-        Layout.fillWidth: true
-        visible: scope.chosen !== "" && !scope.info.own
-        wrapMode: Text.Wrap
-        font.pixelSize: Look.tFoot
-        text: App.tr("This layer follows the render of the system. Your first change below gives it a render of its own, copied from the system's.")
-    }
-
-    QQC2.Label {
-        Layout.fillWidth: true
-        visible: scope.chosen !== "" && !!scope.info.own
-        wrapMode: Text.Wrap
-        font.pixelSize: Look.tFoot
-        text: (scope.info.differs ?? []).length ? App.tr("This layer has its own render. It differs from the system's in: %1", scope.info.differs.map(k => scope.names[k] ?? k).join(", ")) : App.tr("This layer has its own render, equal to the system's for now.")
-    }
-
-    QQC2.Button {
-        visible: scope.chosen !== "" && !!scope.info.own
-        text: App.tr("Use the render of the system again")
-        icon.name: "edit-undo"
-        onClicked: scope.tools.edit("scope", {
+    QQC2.Switch {
+        visible: scope.chosen !== ""
+        text: scope.info.own ? App.tr("Its own render") : App.tr("Follows the system")
+        checked: !!scope.info.own
+        onToggled: scope.tools.edit("scope", {
                 "layer": scope.chosen,
-                "own": false
+                "own": checked
             })
+    }
+
+    RowLayout {
+        Layout.fillWidth: true
+        visible: scope.chosen !== "" && !!scope.info.own && (scope.info.differs ?? []).length > 0
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            font.pixelSize: Look.tFoot
+            text: App.tr("Differs from the system in: %1", (scope.info.differs ?? []).map(k => scope.names[k] ?? k).join(", "))
+        }
+
+        QQC2.Button {
+            text: App.tr("Reset")
+            icon.name: "edit-undo"
+            onClicked: {
+                scope.tools.edit("scope", {
+                    "layer": scope.chosen,
+                    "own": false
+                });
+                scope.tools.edit("scope", {
+                    "layer": scope.chosen,
+                    "own": true
+                });
+            }
+        }
     }
 }

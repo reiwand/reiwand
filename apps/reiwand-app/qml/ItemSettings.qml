@@ -28,7 +28,7 @@ ColumnLayout {
         visible: settings.empty
         small: true
         title: App.tr("This scene has no options of its own")
-        text: App.tr("Its author left nothing to adjust: it looks the same for everybody. Below are your presets, which work for every scene, and the rest is under “More”.")
+        text: App.tr("Its author left nothing to adjust: it looks the same for everybody.")
     }
 
     Repeater {

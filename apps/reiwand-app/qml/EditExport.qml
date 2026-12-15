@@ -7,6 +7,28 @@ SmallPanel {
     id: dialog
 
     required property var editor
+    readonly property var formats: [{
+            "name": "PNG",
+            "suffix": "png",
+            "filter": App.tr("PNG pictures") + " (*.png)",
+            "lossy": false
+        }, {
+            "name": "JPEG",
+            "suffix": "jpg",
+            "filter": App.tr("JPEG pictures") + " (*.jpg *.jpeg)",
+            "lossy": true
+        }, {
+            "name": App.tr("Lossless WebP"),
+            "suffix": "webp",
+            "filter": App.tr("Lossless WebP pictures") + " (*.webp)",
+            "lossy": false
+        }, {
+            "name": "AVIF",
+            "suffix": "avif",
+            "filter": App.tr("AVIF pictures") + " (*.avif)",
+            "lossy": true
+        }]
+    readonly property var format: formats[kind.currentIndex] ?? formats[0]
     readonly property int quality: Math.round(level.value)
     readonly property int sideAcross: resize.checked ? across.value : 0
     readonly property int sideDown: resize.checked ? down.value : 0
@@ -22,7 +44,6 @@ SmallPanel {
     }
 
     title: App.tr("Export the picture")
-    text: App.tr("The file type chosen next sets the format. The quality is used by JPEG and AVIF; PNG and lossless WebP ignore it.")
     quiet: App.tr("Cancel")
     primary: App.tr("Choose the file…")
     primaryIcon: "document-export"
@@ -31,9 +52,24 @@ SmallPanel {
     ColumnLayout {
         width: dialog.width - 2 * Look.e4
 
+        RowLayout {
+            QQC2.Label {
+                text: App.tr("Format")
+            }
+
+            QQC2.ComboBox {
+                id: kind
+
+                Layout.fillWidth: true
+                model: dialog.formats.map(format => format.name)
+                Accessible.name: App.tr("Format")
+            }
+        }
+
         EditSlider {
             id: level
 
+            visible: dialog.format.lossy
             text: App.tr("Quality")
             from: 1
             to: 100
@@ -93,8 +129,8 @@ SmallPanel {
         id: files
 
         mode: Chooser.Save
-        defaultSuffix: "png"
-        nameFilters: [App.tr("PNG pictures") + " (*.png)", App.tr("JPEG pictures") + " (*.jpg *.jpeg)", App.tr("Lossless WebP pictures") + " (*.webp)", App.tr("AVIF pictures") + " (*.avif)"]
+        defaultSuffix: dialog.format.suffix
+        nameFilters: [dialog.format.filter]
         onAccepted: dialog.editor.saveAs(selectedFile.toString(), dialog.quality, dialog.sideAcross, dialog.sideDown, dialog.original)
     }
 }

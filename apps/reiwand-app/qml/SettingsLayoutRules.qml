@@ -69,7 +69,7 @@ SmallPanel {
         options: [App.tr("Any"), App.tr("On battery"), App.tr("Plugged in")]
         current: Math.max(0, choices.indexOf(panel.power))
         off: !panel.battery && panel.power === "any"
-        note: panel.battery ? "" : App.tr("No battery")
+        reason: App.tr("No battery")
         onChosen: index => panel.set("on_battery", index === 0 ? "" : String(index === 1))
     }
 

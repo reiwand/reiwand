@@ -18,10 +18,24 @@ ColumnLayout {
     readonly property var layering: Layers.onScreen(notes.info)
     readonly property string layerNote: Layers.note(layering)
     readonly property var stills: ({
-            "cancelled": notes.daemon.tr("The picture stays still: building its depth layers was cancelled. Apply it again or choose Try again in its menu in the library to build them."),
-            "software": notes.daemon.tr("The picture stays still: this computer draws with its processor, so depth movement is off. Turn it on with Depth parallax with software rendering in the settings; it then moves in 8 steps at up to 15 frames per second."),
-            "building_simple": notes.daemon.tr("The picture stays still until its depth layers are built. They are built with the simple fill because LaMa, which fills the hidden parts better, is not installed. You can download it from the depth tool of the editor; nothing is downloaded until you ask.")
+            "cancelled": notes.daemon.tr("The picture stays still: building its depth layers was cancelled."),
+            "software": notes.daemon.tr("The picture stays still: this computer draws with its processor, so depth movement is off. On, it moves in 8 steps at up to 15 frames per second."),
+            "building_simple": notes.daemon.tr("The picture stays still until its depth layers are built. They are built with the simple fill because LaMa, which fills the hidden parts better, is not installed.")
         })
+    readonly property var deeds: ({
+            "cancelled": notes.daemon.tr("Try again"),
+            "software": notes.daemon.tr("Turn on"),
+            "building_simple": notes.daemon.tr("Download LaMa")
+        })
+
+    function act(still) {
+        if (still === "cancelled")
+            notes.daemon.act("RetryLayers", [String(notes.info.image ?? "")]);
+        else if (still === "software")
+            notes.daemon.act("SetOption", ["playback.software_parallax", "true"]);
+        else if (still === "building_simple")
+            Qt.createComponent("FillNote.qml").createObject(notes).download();
+    }
 
     spacing: Look.e2
 
@@ -41,18 +55,31 @@ ColumnLayout {
         })
     }
 
-    QQC2.Label {
+    RowLayout {
         Layout.fillWidth: true
-        visible: text !== ""
-        wrapMode: Text.Wrap
-        text: notes.stills[notes.info.still ?? ""] ?? ""
-        textFormat: Text.PlainText
-        color: Look.mist
-        lineHeight: 1.35
-        font: Qt.font({
-            "family": Look.textFont,
-            "pixelSize": Look.tFoot
-        })
+        visible: still.text !== ""
+        spacing: Look.e2
+
+        QQC2.Label {
+            id: still
+
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            text: notes.stills[notes.info.still ?? ""] ?? ""
+            textFormat: Text.PlainText
+            color: Look.mist
+            lineHeight: 1.35
+            font: Qt.font({
+                "family": Look.textFont,
+                "pixelSize": Look.tFoot
+            })
+        }
+
+        QQC2.Button {
+            flat: true
+            text: notes.deeds[notes.info.still ?? ""] ?? ""
+            onClicked: notes.act(notes.info.still ?? "")
+        }
     }
 
     QQC2.Label {

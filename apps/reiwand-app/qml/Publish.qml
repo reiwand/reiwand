@@ -154,16 +154,6 @@ Rectangle {
                     implicitHeight: Look.e5 - Look.e4
                 }
 
-                Text {
-                    Layout.fillWidth: true
-                    visible: !publish.inline && publish.at === 1 && publish.editing && !publish.sign.made && publish.sign.found.length === 0
-                    text: App.tr("Three steps on this same page. At the end we tell you what to give the other person.")
-                    wrapMode: Text.WordWrap
-                    font.family: Look.textFont
-                    font.pixelSize: Look.tExplain
-                    color: Look.mist
-                }
-
                 PublishReview {
                     id: review
 

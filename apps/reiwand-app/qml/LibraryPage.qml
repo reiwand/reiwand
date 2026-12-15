@@ -13,6 +13,7 @@ Kirigami.Page {
     readonly property bool crowded: crowder !== null
     property var chosen: []
     property var into: null
+    property var locking: null
     property string opened
     property string level
     property string target: App.outputs.length > 0 ? App.outputs[0] : ""
@@ -59,6 +60,13 @@ Kirigami.Page {
     function activate() {
         if (!entry)
             return;
+        if (locking && entry.missing !== true && String(entry.broken ?? "") === "") {
+            if (locking.output !== "")
+                target = locking.output;
+            tools.lock(entry, locking.every);
+            locking = null;
+            return;
+        }
         putter ? putter.go() : tools.put(entry.uid);
     }
 

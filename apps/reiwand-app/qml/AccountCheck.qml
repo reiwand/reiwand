@@ -16,7 +16,7 @@ QtObject {
         page.accounts = [];
         expect(page.empty.visible && page.empty.button.text === App.tr("Add a repository"), "without accounts it explains and offers to add a repository");
         expect(page.list.count === 0, "no rows without accounts");
-        expect(page.move.kind === "page" && page.move.text === App.tr("Move your configuration"), "it points to moving the configuration");
+        expect(typeof page.move.exporting === "function" && typeof page.move.importing === "function", "it exports and imports the configuration on the page itself");
         page.accounts = [{
                 "id": "a1",
                 "server": "https://repo.example.org",

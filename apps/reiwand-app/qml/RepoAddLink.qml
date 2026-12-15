@@ -7,7 +7,6 @@ SmallPanel {
 
     readonly property alias address: address
     readonly property alias reply: reply
-    readonly property alias submitButton: submitButton
     property string stage: "ask"
     property string kind: "add"
     property var job: -1
@@ -128,23 +127,15 @@ SmallPanel {
     title: App.tr("Add a repository")
     text: App.tr("Paste the address of a repository of yours or someone else's")
     quiet: App.tr("Close")
+    primary: adder.stage === "ask" || adder.stage === "working" ? App.tr("Add") : ""
+    primaryIcon: "link-simple"
+    ready: adder.stage === "ask" && address.text.trim() !== ""
     first: address
     onClosed: reset()
-
-    foot: [
-        QQC2.Button {
-            id: submitButton
-
-            visible: adder.stage === "ask" || adder.stage === "working"
-            enabled: adder.stage === "ask" && address.text.trim() !== ""
-            highlighted: true
-            text: App.tr("Add")
-            icon.name: "link-simple"
-            onClicked: adder.submit()
-            Keys.onReturnPressed: clicked()
-            Keys.onEnterPressed: clicked()
-        }
-    ]
+    onAccepted: {
+        keepOpen = true;
+        submit();
+    }
 
     QQC2.TextField {
         id: address

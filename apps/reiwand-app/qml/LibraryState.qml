@@ -35,7 +35,7 @@ Item {
 
         visible: !state.failed && state.unmatched
         title: none.hearts ? App.tr("No favorites yet") : state.bar.text !== "" ? App.tr("Nothing matches “%1”", state.bar.text) : App.tr("Nothing matches these filters")
-        text: none.hearts ? App.tr("Mark a wallpaper with “Favorite” on its card, in its options or on the wallpaper in use, and it shows here.") : App.tr("Try other words, or look in every kind of wallpaper.")
+        text: none.hearts ? App.tr("The wallpapers you mark with the heart show here.") : App.tr("Try other words, or look in every kind of wallpaper.")
         action: App.tr("Clear the filters")
         actionIcon: "x"
         onActed: state.bar.clear()

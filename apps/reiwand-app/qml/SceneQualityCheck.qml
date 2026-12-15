@@ -26,13 +26,11 @@ QtObject {
             }
         });
         must(row !== null, "the piece SceneQualityRow.qml does not load");
-        const fixed = [row.visible, row.screen, row.level, row.value];
-        row.settings = {};
-        const general = row.note;
+        const fixed = [row.visible, row.screen, row.kind, row.words.key];
         row.outputs = {};
         const shown = row.visible;
         row.destroy();
-        must(fixed.join("|") === ["true", "DP-2", "q3", App.tr("Like your screen")].join("|"), "the quality of this scene does not show the level of its screen: " + fixed.join("|"));
-        must(general === App.tr("Your screen's: %1, in Settings › Screens", App.tr("Automatic quality")) && !shown, "the quality of this scene does not fall back to the general level or shows without a screen: " + general);
+        must(fixed.join("|") === ["true", "DP-2", "choice", "playback.quality.DP-2"].join("|"), "the quality of this scene is not chosen right there for its screen: " + fixed.join("|"));
+        must(!shown, "the quality of this scene shows without a screen");
     }
 }

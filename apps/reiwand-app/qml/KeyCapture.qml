@@ -42,7 +42,7 @@ Item {
     implicitWidth: line.implicitWidth + 2 * Look.e3
     implicitHeight: Look.controlHeight
     Accessible.role: Accessible.Button
-    Accessible.name: listening || keys.length === 0 ? App.tr("Press the combination…") : keys.join("+")
+    Accessible.name: listening ? App.tr("Press the new keys…") : keys.length === 0 ? App.tr("Press the combination…") : keys.join("+")
     Keys.onPressed: event => {
         event.accepted = true;
         if (event.key === Qt.Key_Escape)
@@ -85,7 +85,7 @@ Item {
         Text {
             visible: capture.listening || capture.keys.length === 0
             anchors.verticalCenter: parent.verticalCenter
-            text: App.tr("Press the combination…")
+            text: capture.listening ? App.tr("Press the new keys…") : App.tr("Press the combination…")
             font.family: Look.textFont
             font.pixelSize: Look.tBody
             color: capture.ink

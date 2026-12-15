@@ -101,16 +101,11 @@ Kirigami.ScrollablePage {
             }
         }
 
-        ListRows {
-            ListRow {
-                id: move
+        SettingsCarry {
+            id: move
 
-                text: App.tr("Move your configuration")
-                kind: "page"
-                note: App.tr("Settings › Device")
-                explain: App.tr("Accounts are not synchronized. To take your repositories, lists and favorites to another computer, export them to a file in Settings and import it there.")
-                onOpened: applicationWindow().activate("settings")
-            }
+            width: parent.width
+            page: page
         }
     }
 }

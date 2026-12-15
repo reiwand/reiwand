@@ -76,7 +76,7 @@ ColumnLayout {
         visible: verify.verdict !== ""
         tone: verify.verdict === "valid" ? "sprout" : verify.verdict === "invalid" ? "coral" : ""
         text: ({
-                "unsigned": App.tr("Not signed: build it with an author key to sign it."),
+                "unsigned": App.tr("Not signed"),
                 "unchecked": App.tr("Signed; give a public key to check it."),
                 "valid": App.tr("Signature valid, made by %1", ((verify.signature ?? {}).signers ?? []).join(", ")),
                 "invalid": App.tr("Signature not valid: %1", (verify.signature ?? {}).error ?? "")

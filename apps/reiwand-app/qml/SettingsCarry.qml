@@ -31,7 +31,6 @@ FocusScope {
             text: App.tr("Export my configuration…")
             note: App.tr("One file to take your repositories, lists and favorites to another computer")
             kind: "page"
-            explain: App.tr("You choose whether it carries your own wallpapers and your passwords and keys. A file with passwords is locked with a password you choose.")
             onOpened: part.exporting()
         }
 
@@ -41,7 +40,6 @@ FocusScope {
             text: App.tr("Import a configuration…")
             note: App.tr("Adds what the file brings; nothing you have is replaced")
             kind: "page"
-            explain: App.tr("You see what the file holds and tick what to bring. Lists with the same name can be joined or kept both.")
             onOpened: part.importing()
         }
     }

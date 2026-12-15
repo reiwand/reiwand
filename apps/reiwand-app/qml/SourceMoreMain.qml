@@ -29,10 +29,19 @@ ListRows {
     ListRow {
         kind: "page"
         text: App.tr("Content")
-        note: App.tr("The general filter of Settings rules")
         value: main.more.words("purity")
-        explain: App.tr("Choose between for everyone, a bit daring and for adults; you can mark several. If adult content is hidden in Settings, those photos do not arrive even if you mark them here.")
+        explain: App.tr("Choose between for everyone, a bit daring and for adults; you can mark several.")
         onOpened: main.more.deeper("purity")
+    }
+
+    ListRow {
+        visible: App.state.options?.["library.hide_mature"] === true
+        text: App.tr("Adult content")
+        note: App.tr("Hidden from every list, so adult photos do not arrive")
+        words: [{
+                "text": App.tr("Blur it instead")
+            }]
+        onWorded: App.act("SetOption", ["library.hide_mature", "false"])
     }
 
     ListRow {

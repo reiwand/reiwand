@@ -9,23 +9,13 @@ ListRow {
     property var settings: App.state.options ?? {}
     property var names: App.outputs
     readonly property string screen: names.find(name => (quality.outputs[name] ?? {}).item === quality.uid) ?? ""
-    readonly property string level: String(settings["playback.quality." + screen] ?? settings["playback.quality"] ?? "auto")
-
-    function levelName(level) {
-        const all = {
-            "auto": App.tr("Automatic quality"),
-            "q3": App.tr("Highest, always"),
-            "q2": App.tr("High, always"),
-            "q1": App.tr("Reduced, always"),
-            "q0": App.tr("Lowest, always: saves battery")
-        };
-        return all[level] ?? level;
-    }
+    readonly property var words: SettingsWords.quality(names.length > 1, screen, outputs[screen] ?? {}, settings)
 
     visible: screen !== ""
-    kind: "page"
+    kind: "choice"
     text: App.tr("Quality of this scene")
-    value: App.tr("Like your screen")
-    note: App.tr("Your screen's: %1, in Settings › Screens", levelName(level))
-    onOpened: applicationWindow().activate("settings")
+    note: names.length > 1 ? App.tr("Of %1, for every scene on it", App.screen(screen, names)) : App.tr("Of the screen, for every scene")
+    options: words.words
+    current: Math.max(0, words.current)
+    onChosen: index => App.act("SetOption", [words.key, words.values[index]])
 }

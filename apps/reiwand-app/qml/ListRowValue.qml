@@ -85,7 +85,7 @@ RowLayout {
 
     Words {
         visible: valueBox.row.kind === "slider" || valueBox.row.kind === "expand" && valueBox.row.open ? false : text !== ""
-        text: valueBox.row.kind === "choice" ? valueBox.row.options[valueBox.row.current] ?? "" : valueBox.row.kind === "switch" ? (valueBox.row.checked ? App.tr("Yes") : App.tr("No")) : valueBox.row.value
+        text: valueBox.row.off && valueBox.row.reason !== "" ? valueBox.row.reason : valueBox.row.kind === "choice" ? valueBox.row.options[valueBox.row.current] ?? "" : valueBox.row.kind === "switch" ? (valueBox.row.checked ? App.tr("Yes") : App.tr("No")) : valueBox.row.value
     }
 
     ListRowWords {
@@ -196,7 +196,7 @@ RowLayout {
 
     ListRowCaret {
         box: valueBox
-        visible: valueBox.row.kind === "choice" || valueBox.row.kind === "page" || valueBox.row.kind === "expand"
+        visible: !valueBox.row.off && (valueBox.row.kind === "choice" || valueBox.row.kind === "page" || valueBox.row.kind === "expand")
         glyph: valueBox.row.kind === "expand" ? (valueBox.row.open ? "caret-up" : "caret-down") : valueBox.row.kind === "choice" ? "caret-down" : "caret-right"
     }
 }

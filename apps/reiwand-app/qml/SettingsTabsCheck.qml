@@ -43,6 +43,7 @@ QtObject {
         same(page.route.length, 2, "the route of the lock screen");
         const every = has(page.shown.item, App.tr("Every screen"), "the lock screen");
         same(every.options[every.current], "Harbour", "the wallpaper of every lock screen");
+        same(every.options[every.options.length - 1], App.tr("A wallpaper of the library…"), "the lock screen offers to pick a wallpaper of the library right there");
         const own = has(page.shown.item, App.screen("HDMI-A-1"), "the lock screen of one screen");
         same(own.options[own.current], "Sea", "the playlist of one lock screen");
         same(own.options[0], App.tr("Like every screen"), "a screen that takes the choice of every screen");

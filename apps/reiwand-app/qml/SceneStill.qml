@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls as QQC2
 import io.github.reiwand.app
 
 RowLayout {
@@ -11,7 +12,7 @@ RowLayout {
     function words(reason) {
         switch (reason) {
         case "flash":
-            return App.tr("Still on its poster: it flashes, and flashing wallpapers are off in Settings › Playback.");
+            return App.tr("Still on its poster: it flashes, and flashing wallpapers are off.");
         }
         return "";
     }
@@ -24,5 +25,12 @@ RowLayout {
         fitWidth: width
         text: still.words(still.reason)
         tone: "amber"
+    }
+
+    QQC2.Button {
+        visible: still.reason === "flash"
+        flat: true
+        text: App.tr("Allow")
+        onClicked: App.act("SetOption", ["playback.allow_flashing", "true"])
     }
 }

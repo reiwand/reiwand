@@ -28,7 +28,7 @@ SmallPanel {
     }
 
     title: App.tr("New preset")
-    text: App.tr("It keeps how a scene is placed and the fill color shown where the picture does not reach. It works for every scene.")
+    text: App.tr("It keeps how a scene is placed and the fill color shown where the picture does not reach.")
     quiet: App.tr("Cancel")
     primary: App.tr("Save")
     first: field

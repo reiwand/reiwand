@@ -73,7 +73,6 @@ FocusScope {
             text: App.tr("Send colors to RGB lighting")
             kind: "switch"
             checked: lights.on
-            explain: App.tr("Keyboards, mice and other lights follow the wallpapers you allow, through an OpenRGB server.")
             onToggled: lights.set("rgb.enabled", String(checked))
         }
 
@@ -117,12 +116,12 @@ FocusScope {
             id: coveredRow
 
             text: App.tr("When a covered wallpaper pauses")
-            note: App.tr("What the lights do when a window covers it")
             kind: "choice"
             off: !lights.pauses
+            reason: App.tr("Covered wallpapers do not pause")
             options: [App.tr("Keep following the wallpaper"), App.tr("Pause and leave the lights as they are")]
             current: lights.covered === "follow" ? 0 : 1
-            explain: !lights.pauses ? App.tr("Pausing while a window covers the screen is off, so the covered wallpaper keeps drawing and the lights keep following it whatever you choose here.") : lights.covered === "follow" ? App.tr("While the covered wallpaper pauses, the lights keep changing with the scene or page, which keeps running without being drawn, as long as the server has devices connected.") : App.tr("While the covered wallpaper pauses, nothing is sent and nothing runs for the lights until it shows again.")
+            explain: !lights.pauses ? "" : lights.covered === "follow" ? App.tr("While the covered wallpaper pauses, the lights keep changing with the scene or page, which keeps running without being drawn, as long as the server has devices connected.") : App.tr("While the covered wallpaper pauses, nothing is sent and nothing runs for the lights until it shows again.")
             onChosen: index => lights.set("rgb.when_covered", index === 0 ? "follow" : "pause")
         }
 

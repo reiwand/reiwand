@@ -13,7 +13,7 @@ FocusScope {
     }
 
     function words(own, first, desktop) {
-        return [first].concat(desktop ? [App.tr("Like the desktop")] : [], picked(own) ? [own.name] : [], page.playlists.map(list => list.name));
+        return [first].concat(desktop ? [App.tr("Like the desktop")] : [], picked(own) ? [own.name] : [], page.playlists.map(list => list.name), [App.tr("A wallpaper of the library…")]);
     }
 
     function at(own, base) {
@@ -26,6 +26,13 @@ FocusScope {
 
     function choose(own, index, output, base) {
         const picked = part.picked(own);
+        if (index === base + picked + page.playlists.length)
+            return applicationWindow().showPage(0, {
+                "locking": {
+                    "output": output,
+                    "every": output === ""
+                }
+            });
         if (index === 0)
             return App.act("FollowDesktopOnLock", [output]);
         if (base === 2 && index === 1)
@@ -47,7 +54,6 @@ FocusScope {
             kind: "choice"
             options: part.words(own, App.tr("Like the desktop"), false)
             current: part.at(own, 1)
-            explain: part.several ? App.tr("What every screen shows while the session is locked. To show one wallpaper there, choose “Show on every lock screen” in the menu of its cover.") : App.tr("What the screen shows while the session is locked. To show one wallpaper there, choose “Show on the lock screen” in the menu of its cover.")
             onChosen: index => part.choose(own, index, "", 1)
         }
 
@@ -62,11 +68,9 @@ FocusScope {
                 objectName: "dynamic"
                 width: parent.width
                 text: App.screen(modelData)
-                note: modelData
                 kind: "choice"
                 options: part.words(own, part.lock.every ? App.tr("Like every screen") : App.tr("Like the desktop"), base === 2)
                 current: part.at(own, base)
-                explain: App.tr("The lock screen of this screen only.")
                 onChosen: index => part.choose(own, index, modelData, base)
             }
         }

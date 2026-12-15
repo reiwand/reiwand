@@ -94,7 +94,7 @@ QtObject {
 
     function covered() {
         stage = Qt.createQmlObject("import QtQuick; Window { width: 640; height: 480; visible: true }", check);
-        const off = App.tr("Pausing while a window covers the screen is off, so the covered wallpaper keeps drawing and the lights keep following it whatever you choose here.");
+        const off = "";
         const follow = App.tr("While the covered wallpaper pauses, the lights keep changing with the scene or page, which keeps running without being drawn, as long as the server has devices connected.");
         const paused = App.tr("While the covered wallpaper pauses, nothing is sent and nothing runs for the lights until it shows again.");
         same(lights({

@@ -165,7 +165,7 @@ FocusScope {
             kind: "choice"
             options: [App.tr("Disabled"), App.tr("Allowed")]
             current: tab.options["playback.allow_flashing"] === true ? 1 : 0
-            explain: current === 0 ? App.tr("Wallpapers with flashes or sudden changes of light do not play, and the library marks them with “Has flashes, disabled”.") : App.tr("Wallpapers with flashes or sudden changes of light play like any other.")
+            explain: current === 0 ? App.tr("Wallpapers with flashes or sudden changes of light do not play, and the library marks them with “Has flashes, disabled”.") : ""
             onChosen: index => App.act("SetOption", ["playback.allow_flashing", String(index === 1)])
         }
 
@@ -179,7 +179,7 @@ FocusScope {
             text: App.tr("Light editor")
             kind: "switch"
             checked: EditorLight.saved.light
-            explain: App.tr("Dark ink on light paper, in the editor only. Its View menu changes it too.")
+            explain: App.tr("Dark ink on light paper, in the editor only.")
             onToggled: EditorLight.saved.light = checked
         }
     }

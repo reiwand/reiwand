@@ -125,7 +125,9 @@ Rectangle {
                 visible: more.pkg !== null && more.pkg.photosensitive === true
                 tone: "amber"
                 icon: "warning"
-                text: more.pkg && more.pkg.flash_disabled ? App.tr("Has flashes, disabled: allow wallpapers that flash in the settings.") : App.tr("Has flashes or fast patterns that can trigger seizures in people with photosensitive epilepsy.")
+                action: more.pkg && more.pkg.flash_disabled ? App.tr("Allow") : ""
+                onActed: App.act("SetOption", ["playback.allow_flashing", "true"])
+                text: more.pkg && more.pkg.flash_disabled ? App.tr("Has flashes, disabled") : App.tr("Has flashes or fast patterns that can trigger seizures in people with photosensitive epilepsy.")
             }
 
             StatusLine {

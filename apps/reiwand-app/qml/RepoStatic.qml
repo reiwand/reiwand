@@ -119,6 +119,7 @@ ColumnLayout {
     RepoAddress {
         Layout.fillWidth: true
         text: stall.shown?.root?.address ?? ""
+        key: stall.shown?.repo_id ?? ""
     }
 
     RepoAdmin {

@@ -62,12 +62,15 @@ ColumnLayout {
         }
     }
 
-    QQC2.Label {
+    StatusLine {
+        id: missing
+
         Layout.fillWidth: true
         visible: compare.survey.lama === false
-        text: App.tr("The smart fill (LaMa) is not installed, so there is nothing to compare. Download it in the settings.")
-        wrapMode: Text.Wrap
-        font: Kirigami.Theme.smallFont
+        wrap: width
+        text: App.tr("The smart fill (LaMa) is not installed, so there is nothing to compare.")
+        action: App.tr("Download")
+        onActed: Qt.createComponent("FillNote.qml").createObject(missing).download()
     }
 
     EditSlider {

@@ -13,6 +13,15 @@ QtObject {
         return mine !== undefined ? mine : told;
     }
 
+    function fix(text) {
+        const deeds = {
+            [App.tr("The account is signed out.")]: [App.tr("Sign in"), () => applicationWindow().activate("account")],
+            [App.tr("This needs an account.")]: [App.tr("Add an account"), () => applicationWindow().activate("account")],
+            [App.tr("Wallpapers that flash are not allowed.")]: [App.tr("Allow"), () => App.act("SetOption", ["playback.allow_flashing", "true"])]
+        };
+        return deeds[String(text ?? "")] ?? null;
+    }
+
     function told(name, message) {
         if (!message)
             return "";

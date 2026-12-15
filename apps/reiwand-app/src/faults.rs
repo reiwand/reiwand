@@ -9,17 +9,15 @@ fn known(name: &str) -> Option<String> {
         "NotFound" => tr("It is no longer there. Refresh the list and try again."),
         "Exists" => tr("Something with that name is already there. Choose another name."),
         "Offline" => tr("There is no network connection. Connect and try again."),
-        "SignedOut" => tr("The account is signed out. Sign in again in Account and try again."),
-        "AccountNeeded" => tr("This needs an account. Add one in Account and try again."),
+        "SignedOut" => tr("The account is signed out."),
+        "AccountNeeded" => tr("This needs an account."),
         "NeedsSecret" => tr("This needs its password or key. Enter it and try again."),
         "KeyringUnavailable" => {
             tr("The system keyring is locked or missing. Unlock or install it and try again.")
         }
         "Stale" | "Conflict" => tr("It changed in the meantime. Look at it again and repeat."),
         "Newer" => tr("This needs a newer Reiwand. Update it and try again."),
-        "FlashingDisabled" => {
-            tr("Wallpapers that flash are not allowed. Allow them in Settings to use this one.")
-        }
+        "FlashingDisabled" => tr("Wallpapers that flash are not allowed."),
         "Untrusted" | "CertificateUnknown" | "CertificateChanged" | "SignatureChanged" => {
             tr("The repository could not be verified, so nothing changed. Check its address and fingerprint.")
         }

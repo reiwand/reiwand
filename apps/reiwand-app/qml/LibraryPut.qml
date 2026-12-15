@@ -18,6 +18,8 @@ Row {
     function go() {
         if (hurt)
             return page.tools.folder(uid);
+        if (page.locking)
+            return page.activate();
         if (everywhere)
             return;
         if (several)
@@ -30,10 +32,10 @@ Row {
     QQC2.Button {
         id: button
 
-        highlighted: !put.everywhere || put.hurt
-        enabled: put.hurt || !put.everywhere
+        highlighted: !put.everywhere || put.hurt || !!put.page.locking
+        enabled: put.hurt || !put.everywhere || !!put.page.locking
         icon.name: put.hurt ? "folder-open" : put.everywhere ? "check" : "image"
-        text: put.hurt ? App.tr("Show in folder") : put.everywhere ? App.tr("On your desktop") : put.several ? App.tr("Set as wallpaper ⌄") : App.tr("Set as wallpaper")
+        text: put.hurt ? App.tr("Show in folder") : put.page.locking ? App.tr("Show on the lock screen") : put.everywhere ? App.tr("On your desktop") : put.several ? App.tr("Set as wallpaper ⌄") : App.tr("Set as wallpaper")
         Accessible.name: put.several && !put.everywhere && !put.hurt ? App.tr("Set as wallpaper") : text
         Accessible.description: put.several && !put.everywhere && !put.hurt ? App.tr("Choose the screens") : ""
         onClicked: put.go()

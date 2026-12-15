@@ -24,7 +24,6 @@ FocusScope {
                 kind: "choice"
                 options: [App.tr("No list")].concat(part.page.playlists.map(list => list.name))
                 current: playing ? 1 + part.page.playlists.findIndex(list => list.uid === playing.uid) : 0
-                explain: App.tr("The wallpapers of this list take turns on this screen, as the list's rules say.")
                 onChosen: index => index > 0 ? App.act("Start", [part.page.playlists[index - 1].uid, modelData], "Playlists1") : App.act("Stop", [modelData], "Playlists1")
             }
         }

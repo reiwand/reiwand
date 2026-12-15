@@ -45,11 +45,13 @@ SmallPanel {
             }
         }
 
-        QQC2.Label {
+        StatusLine {
             Layout.fillWidth: true
             visible: !dialog.maps.allowed
-            text: App.tr("Downloads are turned off in the settings. Install files fetched by other means instead.")
-            wrapMode: Text.Wrap
+            tone: "amber"
+            text: App.tr("Downloads are turned off")
+            action: App.tr("Turn on")
+            onActed: App.act("SetOption", ["models.allow_download", "true"])
         }
     }
 
