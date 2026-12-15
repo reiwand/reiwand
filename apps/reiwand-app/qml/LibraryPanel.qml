@@ -26,7 +26,7 @@ QQC2.ScrollView {
     property Item putter: null
     property string was
     readonly property bool puts: !broken.hurt && (!!host.pkg ? host.pkg.kind !== "assets" : true)
-    readonly property string caption: [host.item.kind ? Labels.value(host.pkg?.kind === "scene" ? "scene" : host.item.kind) : "", (host.details.about?.authors ?? []).join(", "), host.repo].filter(t => t).join(" · ")
+    readonly property string caption: [host.item.kind ? Labels.value(host.pkg?.kind === "scene" ? "scene" : host.item.kind) : "", Names.authors(host.details.about?.authors, host.bundled), host.repo].filter(t => t).join(" · ")
     readonly property Component badge: Component {
         Item {
             implicitWidth: panel.host.preview !== "" ? Math.round(Look.cover * 3 / 4) : 0

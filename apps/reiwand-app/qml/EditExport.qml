@@ -43,6 +43,7 @@ SmallPanel {
         resize.checked = false;
     }
 
+    width: Look.smallPanel * 3 / 2
     title: App.tr("Export the picture")
     quiet: App.tr("Cancel")
     primary: App.tr("Choose the file…")
@@ -114,10 +115,15 @@ SmallPanel {
             }
 
             QQC2.Label {
-                text: App.tr("px; the picture is cropped to this shape")
-                wrapMode: Text.Wrap
-                Layout.fillWidth: true
+                text: App.tr("px")
             }
+        }
+
+        QQC2.Label {
+            enabled: resize.checked
+            text: App.tr("The picture is cropped to this shape.")
+            wrapMode: Text.Wrap
+            Layout.fillWidth: true
         }
 
         QQC2.CheckBox {

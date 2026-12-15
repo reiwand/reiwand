@@ -48,7 +48,7 @@ At the top right, on every page: if the screen is rotating a list, a row of its 
 "Previous", "Pause" (it stops the wallpaper and resumes it), "Next", "Stop the list" (it stops only
 the changing) and the volume; without a list, "Previous", "Next" and "Stop the list" stay in place,
 turned off, and say why when you point at them.
-Below them are the controls of the wallpaper: "Favorite", "Fit setting", "Filter" and "Options ›". In Settings › Screens, the "Pause" row decides
+Below them are the controls of the wallpaper: "Favorite", "How it fits", "Filter" and "Options ›". In Settings › Screens, the "Pause" row decides
 whether the wallpaper stops by itself when a full-screen window covers it, on battery or with the
 screen locked.
 

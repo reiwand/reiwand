@@ -46,7 +46,7 @@ ControlButtons {
 
         first: bar.item === ""
         icon: "frame-corners"
-        text: App.tr("Fit setting")
+        text: App.tr("How it fits")
         onClicked: fitMenu.open()
     }
 
@@ -73,7 +73,7 @@ ControlButtons {
         id: fitMenu
 
         opener: fit
-        title: App.tr("Fit setting")
+        title: App.tr("How it fits")
         readonly property bool owned: bar.item !== ""
         readonly property var first: owned ? [App.tr("As the screen: %1", App.value(bar.info.fit))] : []
         options: first.concat(bar.fits.map(name => App.value(name))).map(text => ({

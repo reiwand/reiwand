@@ -62,6 +62,8 @@ QtObject {
         same(page.shown.item.unanswered(false, "refused"), false, "keys nobody asked for");
         same(SettingsFolder.joined(SettingsFolder.keys("LOGO+ALT+N")), "LOGO+ALT+N", "a shortcut read and written back");
         same(SettingsFolder.joined(SettingsFolder.keys("none")), "none", "a shortcut set to none read and written back");
+        same(SettingsFolder.keys("LOGO+ALT+Return").concat(SettingsFolder.keys("LOGO+ALT+Escape")).join(), ["Meta", "Alt", App.trc("key", "Enter"), "Meta", "Alt", App.trc("key", "Esc")].join(), "Return and Escape shown with the names of the key line");
+        same(SettingsFolder.joined(SettingsFolder.keys("LOGO+ALT+Escape")), "LOGO+ALT+Escape", "Esc written back as Escape");
     }
 
     function checkScreens() {

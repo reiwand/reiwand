@@ -57,7 +57,7 @@ ColumnLayout {
         },
         {
             "label": App.tr("Authors"),
-            "text": (about.authors ?? []).join(", ")
+            "text": Names.authors(about.authors, host.bundled)
         },
         {
             "label": App.tr("Credits"),

@@ -46,7 +46,7 @@ Item {
                     if (!host || host.uid !== uid)
                         return;
                     const found = list.repos.find(repo => repo.repo_id === reply.installed.repo_id);
-                    host.repo = found ? found.name : "";
+                    host.repo = !found ? "" : found.bundled === true ? App.tr("Examples") : found.name;
                     host.bundled = !!found && found.bundled === true;
                 });
         });

@@ -19,7 +19,10 @@ QtObject {
             "LOGO": "Meta",
             "CTRL": "Ctrl",
             "ALT": "Alt",
-            "SHIFT": "Shift"
+            "SHIFT": "Shift",
+            "RETURN": App.trc("key", "Enter"),
+            "ENTER": App.trc("key", "Enter"),
+            "ESCAPE": App.trc("key", "Esc")
         };
         return String(text ?? "").split("+").filter(part => part !== "" && part !== "none").map(part => names[part.toUpperCase()] ?? part);
     }
@@ -29,7 +32,9 @@ QtObject {
             "Meta": "LOGO",
             "Ctrl": "CTRL",
             "Alt": "ALT",
-            "Shift": "SHIFT"
+            "Shift": "SHIFT",
+            [App.trc("key", "Enter")]: "Return",
+            [App.trc("key", "Esc")]: "Escape"
         };
         return keys.length === 0 ? "none" : keys.map(key => names[key] ?? String(key).toUpperCase()).join("+");
     }

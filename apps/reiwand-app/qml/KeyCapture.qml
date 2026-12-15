@@ -21,7 +21,7 @@ Item {
         const special = {
             [Qt.Key_Space]: "Space",
             [Qt.Key_Tab]: "Tab",
-            [Qt.Key_Return]: "Enter",
+            [Qt.Key_Return]: App.trc("key", "Enter"),
             [Qt.Key_Backspace]: "Backspace",
             [Qt.Key_Delete]: "Delete",
             [Qt.Key_Home]: "Home",

@@ -53,6 +53,7 @@ QtObject {
         App.backend.press(Qt.Key_Escape, 0);
         must(!page.all, "Escape does not bring the shelf back");
         must(page.keyHints.length === 5 && page.keyHints[1].keys[0] === "down", "the shelf does not show its key hints");
+        must(Names.authors(["Reiwand contributors", "Ana"], true) === App.tr("Reiwand team") + ", Ana" && Names.authors(["Reiwand contributors"], false) === "Reiwand contributors", "the bundled examples do not name their authors in the language of the app");
         tabs();
         scrolls.exercise();
         bars.exercise();

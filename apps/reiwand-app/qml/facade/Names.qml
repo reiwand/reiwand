@@ -40,4 +40,8 @@ QtObject {
             return App.tr("Photo from %1", provider);
         return file !== "" ? file : App.tr("Untitled wallpaper");
     }
+
+    function authors(list, bundled) {
+        return (list ?? []).map(name => bundled && name === "Reiwand contributors" ? App.tr("Reiwand team") : name).join(", ");
+    }
 }
