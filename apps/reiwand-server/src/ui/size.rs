@@ -1,4 +1,11 @@
+use crate::lang::{Lang, current};
+
 pub fn size(bytes: u64) -> String {
+    let said = english(bytes);
+    if current() == Lang::Es { said.replace('.', ",") } else { said }
+}
+
+fn english(bytes: u64) -> String {
     const UNITS: [&str; 4] = ["B", "KB", "MB", "GB"];
     let (mut value, mut unit) = (bytes as f64, 0);
     while value >= 1000.0 && unit < UNITS.len() - 1 {
@@ -22,5 +29,7 @@ mod tests {
         assert_eq!(size(640_000_000), "640\u{a0}MB");
         assert_eq!(size(2_000_000_000), "2\u{a0}GB");
         assert_eq!(size(1_500_000), "1.5\u{a0}MB");
+        let spanish = crate::lang::within(crate::lang::Lang::Es, || size(2_100_000_000));
+        assert_eq!(spanish, "2,1\u{a0}GB");
     }
 }

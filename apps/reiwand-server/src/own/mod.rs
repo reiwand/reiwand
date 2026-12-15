@@ -40,7 +40,7 @@ pub async fn account(State(app): St, auth: Option<Auth>, Query(ask): Query<Ask>)
     let line = status_line(
         Tone::Good,
         &tf("You signed in as {} ({})", &[&auth.handle, &word(auth.role.name())]),
-        Some(&tf("you use {} of {} for wallpapers", &[&size(used), &size(quota)])),
+        Some(&tf("You use {} of {} for wallpapers", &[&size(used), &size(quota)])),
     );
     let names = app.repos.ready().iter().map(|r| r.name.clone()).collect();
     let targets: Vec<String> = crate::access::visible(&app, Some(&auth), names)

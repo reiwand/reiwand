@@ -36,9 +36,16 @@ fn version_row(v: &Value) -> Row {
         span { (word(text(v, "visibility"))) }
         @if !text(v, "statement").is_empty() && tone(state) == Tone::Bad { span { (text(v, "statement")) } }
     };
-    let row = Row::new(html! { (text(v, "title")) " " span.faint { (text(v, "version")) } }).value(value);
+    let name = html! {
+        @if state == "published" {
+            a href={ "/r/" (text(v, "repo")) "/packages/" (text(v, "package")) } { (text(v, "title")) }
+        } @else { (text(v, "title")) }
+        " " span.faint { (text(v, "version")) }
+    };
+    let row = Row::new(name).value(value);
     match state {
-        "rejected" | "removed" | "withdrawn" => row,
+        "rejected" => row.action(html! { a.button href="#upload" { (t("Upload a new version")) } }),
+        "removed" | "withdrawn" => row,
         _ => row.action(change(v)),
     }
 }
@@ -56,7 +63,7 @@ fn upload_row(u: &Value) -> Row {
 
 pub fn upload_form(targets: &[String], lit: bool) -> Markup {
     html! {
-        form.form method="post" action="/upload?back=/account" enctype="multipart/form-data" {
+        form.form id="upload" method="post" action="/upload?back=/account" enctype="multipart/form-data" {
             (subheading(t("Upload a wallpaper")))
             div.fields-line {
                 div.field {

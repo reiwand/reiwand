@@ -32,10 +32,11 @@ pub const TEXTS: super::Texts = &[
     ("Administer the server; lasts at most 90 days", "Administrar el servidor; dura 90 días como mucho"),
     ("Key", "Clave"),
     ("You signed in as {} ({})", "Entraste como {} ({})"),
-    ("you use {} of {} for wallpapers", "usas {} de {} para fondos"),
+    ("You use {} of {} for wallpapers", "Usas {} de {} para fondos"),
     ("Your account is ready.", "Tu cuenta está lista."),
     ("Token created.", "Token creado."),
     ("Copy it now: it is not shown again.", "Cópialo ahora: no se vuelve a mostrar."),
     ("Token", "Token"),
     ("Expires", "Vence"),
+    ("Upload a new version", "Subir una versión nueva"),
 ];
