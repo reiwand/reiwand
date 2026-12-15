@@ -54,5 +54,5 @@ async fn a_sign_up_link_says_at_once_when_its_invitation_no_longer_works() {
     let (_, html) = page(&server, &format!("/register?invite={old}"), &Who::Nobody).await;
     assert!(html.contains("Esta invitación venció el 2 de enero"), "{html}");
     let (_, html) = page(&server, "/register?invite=nothing-like-this", &Who::Nobody).await;
-    assert!(html.contains("no existe"), "{html}");
+    assert!(html.contains("Esta invitación venció o el enlace no está completo"), "{html}");
 }

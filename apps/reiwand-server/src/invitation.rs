@@ -20,9 +20,10 @@ pub async fn wrong(app: &App, code: &str) -> Res<Option<String>> {
         })
         .await?;
     Ok(match found {
-        None => {
-            Some(t("This invitation code does not exist. Check that you copied the whole link.").to_string())
-        }
+        None => Some(
+            t("This invitation expired or the link is not complete. Ask whoever sent it for a new one.")
+                .to_string(),
+        ),
         Some((0, _)) => {
             Some(t("This invitation was already used. Ask whoever sent it for a new one.").to_string())
         }

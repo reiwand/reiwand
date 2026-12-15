@@ -90,8 +90,8 @@ pub const TEXTS: super::Texts = &[
     ),
     ("You are signed in as {} ({}).", "Entraste como {} ({})."),
     (
-        "This invitation code does not exist. Check that you copied the whole link.",
-        "Este código de invitación no existe. Revisa que copiaste el enlace entero.",
+        "This invitation expired or the link is not complete. Ask whoever sent it for a new one.",
+        "Esta invitación venció o el enlace no está completo. Pide otra a quien te la mandó.",
     ),
     (
         "This invitation was already used. Ask whoever sent it for a new one.",
