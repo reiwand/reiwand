@@ -70,7 +70,8 @@ async fn catalog(
     crate::access::read(&app, &repo, auth.as_ref()).await?;
     let base = format!("/r/{repo}");
     let named = repo.clone();
-    let (found, s) = app.db.run(move |c| Ok((search(c, &named, &s)?, s))).await?;
+    let (mut found, s) = app.db.run(move |c| Ok((search(c, &named, &s)?, s))).await?;
+    found.items.iter_mut().for_each(|item| crate::naming::localize(&app, item));
     let (q, kind, rating, facet) = (&s.q, &s.kind, &s.content, &s.facet);
     let (picked, sort) = (!s.featured.is_empty(), if s.sort.is_empty() { "newest" } else { &s.sort });
     let link = |n: u32| match query(&s, n) {
@@ -102,11 +103,11 @@ async fn catalog(
         ul.grid { @for i in &found.items { li {
             (preview(text(i, "thumbnail"), "", 320, i["content"] == "mature"))
             a href={ (base) "/packages/" (text(i, "id")) } { (text(i, "title")) }
-            br;
+            @if let Some(o) = i["owner"].as_str() { span.by { (tf("by {}", &[&o])) } }
             small {
                 @if i["featured"] == true { (t("Featured")) " · " }
-                (word(text(i, "kind"))) " · " (text(i, "license")) " · ▲ " (i["votes"]["up"]) " ▼ " (i["votes"]["down"])
-                @if let Some(o) = i["owner"].as_str() { " · " (o) }
+                (word(text(i, "kind"))) " · " (text(i, "license"))
+                @if voted(i) { " · ▲\u{a0}" (i["votes"]["up"]) " ▼\u{a0}" (i["votes"]["down"]) }
             }
         } } }
         @if found.pages > 1 {
@@ -118,6 +119,10 @@ async fn catalog(
         }
     };
     Ok(page(&app, auth.as_ref(), "/", &tf("Wallpapers in {}", &[&repo]), body))
+}
+
+fn voted(item: &Value) -> bool {
+    item["votes"]["up"].as_i64().unwrap_or(0) + item["votes"]["down"].as_i64().unwrap_or(0) > 0
 }
 
 fn sorted(sort: &str) -> &'static str {

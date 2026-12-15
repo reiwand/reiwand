@@ -94,6 +94,19 @@ pub fn package_rated(dir: &Path, id: &str, version: &str, rating: Rating) -> Pat
     build(dir, manifest)
 }
 
+pub fn package_in_two(dir: &Path, id: &str, en: &str, es: &str) -> PathBuf {
+    let both = |en: &str, es: &str| {
+        reiwand_format::Text::Localized([("en".into(), en.to_string()), ("es".into(), es.to_string())].into())
+    };
+    let manifest = Manifest {
+        title: both(en, es),
+        description: both("A quiet gradient", "Un degradado tranquilo"),
+        default_locale: Some("en".into()),
+        ..manifest(id, "1.0.0")
+    };
+    build(dir, manifest)
+}
+
 fn manifest(id: &str, version: &str) -> Manifest {
     Manifest {
         schema: SCHEMA.into(),

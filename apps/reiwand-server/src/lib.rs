@@ -47,6 +47,7 @@ mod mod_page;
 mod mod_remove;
 mod mod_tools;
 mod moderation;
+mod naming;
 mod net;
 mod own;
 mod package_page;

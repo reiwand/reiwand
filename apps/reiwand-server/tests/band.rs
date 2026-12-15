@@ -75,7 +75,8 @@ async fn the_band_shows_the_newest_wallpaper_a_visitor_sees() {
     assert!(html.contains("Portada: «Dawn 1.0.0», de ana, lo último publicado"), "{html}");
     let (_, html) = front(&server, "en").await;
     assert!(html.contains("Cover: “Dawn 1.0.0” by ana, the latest published"), "{html}");
-    let sign_in = server.call(Method::GET, "/login", &Who::Nobody).send().await.unwrap().text().await.unwrap();
+    let sign_in =
+        server.call(Method::GET, "/login", &Who::Nobody).send().await.unwrap().text().await.unwrap();
     assert!(sign_in.contains("class=\"band\"") && !sign_in.contains("cover-by"), "{sign_in}");
     let sheet = server.call(Method::GET, &format!("/band/{dawn}.css"), &Who::Nobody).send().await.unwrap();
     assert_eq!(sheet.status(), StatusCode::OK);

@@ -80,4 +80,15 @@ pub const TEXTS: super::Texts = &[
         "Delete \"{}\" for good? Every version is revoked in the signed index, its files and votes are deleted and the devices that installed it stop showing it at their next refresh. The package id stays with its owner. This cannot be undone.",
         "¿Borrar «{}» para siempre? Todas sus versiones quedan revocadas en el índice firmado, sus archivos y votos se borran y los dispositivos que lo instalaron dejan de mostrarlo en su próxima actualización. El identificador del paquete sigue siendo de su dueño. No se puede deshacer.",
     ),
+    (
+        "Adds «{}» to Reiwand; this wallpaper is there to install.",
+        "Añade «{}» a Reiwand; allí tienes este fondo para instalarlo.",
+    ),
+    ("This wallpaper was taken out of the catalog", "Este fondo se retiró del catálogo"),
+    (
+        "It was taken away on {}. It cannot be seen or installed from here any more.",
+        "Se retiró el {}. Ya no se puede ver ni instalar desde aquí.",
+    ),
+    ("Wallpaper taken away", "Fondo retirado"),
+    ("by {}", "de {}"),
 ];
