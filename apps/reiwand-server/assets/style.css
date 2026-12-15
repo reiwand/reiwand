@@ -563,6 +563,8 @@ pre.fact { white-space: pre-wrap; padding: var(--e-3) var(--e-4); border-radius:
   .row-action { width: 100%; }
   .row-action .button { flex: 1 1 auto; }
   .thumbnail { width: 5.5rem; }
+  form[role=search] > label { flex: 1 1 calc(50% - var(--e-3)); }
+  form[role=search] > label:first-child { flex-basis: 100%; }
   * + .section, * + .more.large, .column * + * > .section:first-child { margin-top: var(--e-7); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -623,6 +625,8 @@ ul.grid { list-style: none; padding: 0; display: grid; gap: var(--e-5); grid-tem
 ul.grid li { display: flex; flex-direction: column; gap: var(--e-1); padding: 0; }
 ul.grid li > a { font: 600 var(--t-large) / 1.3 var(--title); text-decoration: none; margin-top: var(--e-2); }
 ul.grid li > .by { color: var(--mist); font-size: var(--t-foot); }
+ul.grid img, ul.grid .veil { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+ul.grid .veil img { height: 100%; }
 .pages { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); margin: var(--e-5) 0; }
 ul.grid img, .section img, main > img { border-radius: var(--radius); box-shadow: var(--shadow); }
 .veil { position: relative; display: block; overflow: hidden; border-radius: var(--radius); cursor: pointer; }
