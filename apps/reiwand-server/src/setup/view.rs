@@ -24,7 +24,7 @@ pub fn summary(app: &App, upto: usize) -> Markup {
     let change = |href: &str| html! { a.button.link href=(href) { (t("Change")) } };
     let mut items = vec![
         Row::new(html! { (t("Network")) })
-            .value(html! { (network_name(&settings.network)) })
+            .value(network_line(app, &settings.network))
             .action(change("/setup?step=network")),
     ];
     if upto > 1 {
@@ -40,6 +40,17 @@ pub fn summary(app: &App, upto: usize) -> Markup {
         items.push(Row::new(html! { (t("Repository")) }).value(html! { (name) }));
     }
     html! { div.summary { (rows(items, true)) } }
+}
+
+fn network_line(app: &App, n: &Network) -> Markup {
+    let front = matches!(n, Network::Own { cert, key } if cert.is_empty() && key.is_empty());
+    html! {
+        span { (network_name(n)) }
+        @if front { span { (t("the program in front of the server holds it")) } }
+        @if front && !app.cfg.secure() {
+            (status(Tone::Warn, t("the public address starts with http://: phones and the app need https://")))
+        }
+    }
 }
 
 pub fn network_name(n: &Network) -> &'static str {

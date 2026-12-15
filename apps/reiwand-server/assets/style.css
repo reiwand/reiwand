@@ -153,6 +153,8 @@ h1, h2, h3, summary, b, small, li, dd, td, .help, .row-value, .row-value span, .
   background: var(--accent);
 }
 .nav form { display: contents; }
+.nav.sub { flex-basis: 100%; margin: 0 0 0 calc(-1 * var(--e-3)); }
+.nav.sub a { min-height: 2.5rem; font-size: var(--t-foot); }
 .head {
   width: 100%;
   max-width: calc(var(--column) + 2 * var(--e-5));
@@ -554,6 +556,9 @@ pre.fact { white-space: pre-wrap; padding: var(--e-3) var(--e-4); border-radius:
   .head { padding-top: var(--e-7); }
   .bar { padding-top: var(--e-4); }
   .nav { margin-left: calc(-1 * var(--e-3)); }
+  .nav.sub { margin-left: calc(-1 * var(--e-2)); }
+  .nav.sub a { padding: 0 var(--e-2); }
+  .nav.sub .current::after { left: var(--e-2); }
   .row { min-height: 4rem; }
   .row-action { width: 100%; }
   .row-action .button { flex: 1 1 auto; }

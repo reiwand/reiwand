@@ -43,7 +43,7 @@ fn page_in_entry(app: &App, current: &str, title: &str, body: Markup) -> Markup 
 }
 
 pub async fn login_page(State(app): St, Query(n): Query<Next>) -> Markup {
-    sign_in_form(&app, local(&n.next), "", None)
+    sign_in_form(&app, wanted(&n.next), "", None)
 }
 
 #[derive(Deserialize)]
@@ -54,11 +54,27 @@ pub struct Credentials {
     next: String,
 }
 
+fn wanted(next: &str) -> &str {
+    if next.is_empty() { "" } else { local(next) }
+}
+
+async fn workplace(app: &App, user: i64) -> Res<String> {
+    let sql = "SELECT role FROM users WHERE id = ?1";
+    let role = app.db.run(move |c| crate::db::one::<String>(c, sql, [user])).await?;
+    Ok(match role.as_deref() {
+        Some("admin") => "/admin",
+        Some("moderator") => "/mod",
+        _ => "/account",
+    }
+    .to_string())
+}
+
 pub async fn login(State(app): St, client: Client, Form(f): Form<Credentials>) -> Res<Response> {
     match authenticate(&app, &client, &f.handle, f.password).await {
+        Ok(user) if f.next.is_empty() => start_session(&app, user, &workplace(&app, user).await?).await,
         Ok(user) => start_session(&app, user, &f.next).await,
         Err(problem) if problem.status == StatusCode::UNAUTHORIZED => {
-            let form = sign_in_form(&app, local(&f.next), f.handle.trim(), Some("wrong"));
+            let form = sign_in_form(&app, wanted(&f.next), f.handle.trim(), Some("wrong"));
             Ok((StatusCode::UNAUTHORIZED, form).into_response())
         }
         Err(problem) => Err(problem),

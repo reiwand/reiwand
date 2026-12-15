@@ -26,6 +26,11 @@ pub const TEXTS: super::Texts = &[
     ("Next", "Siguiente"),
     ("How do the others reach this server?", "¿Cómo llegan los demás a este servidor?"),
     ("Only at home", "Solo en casa"),
+    ("the program in front of the server holds it", "lo tiene el programa que está delante del servidor"),
+    (
+        "the public address starts with http://: phones and the app need https://",
+        "la dirección pública empieza con http://: los teléfonos y la app necesitan https://",
+    ),
     ("I have my certificate", "Tengo mi certificado"),
     (
         "If you already have a name of your own and a certificate for it.",

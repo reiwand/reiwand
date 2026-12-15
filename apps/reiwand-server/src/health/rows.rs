@@ -120,10 +120,11 @@ pub fn cases(open: i64, reports: i64, last: Option<i64>) -> Line {
         let row = name.value(html! { (t("None")) }).action(link_button(Kind::Link, "/mod", t("Review")));
         return Line { row, tone: None };
     }
+    let cases = count(open, "{} case to review", "{} cases to review");
     let text = match reports {
-        0 => open.to_string(),
-        1 => tf("{}, one is a report", &[&open]),
-        r => tf("{}, {} are reports", &[&open, &r]),
+        0 => cases,
+        1 => tf("{}, one is a report", &[&cases]),
+        r => tf("{}, {} are reports", &[&cases, &r]),
     };
     let arrived = last.map(|at| {
         let ago = since((crate::db::now() - at) / 1000);

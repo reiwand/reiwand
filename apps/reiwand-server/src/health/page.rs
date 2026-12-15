@@ -8,7 +8,7 @@ use crate::ui::{Kind, Row, Tone, copyable, empty, link_button, notice, rows as l
 use maud::{Markup, html};
 
 pub struct Extras {
-    pub repo_url: Option<String>,
+    pub repo_urls: Vec<(String, String)>,
     pub featured: i64,
     pub failed: Option<String>,
     pub advanced: bool,
@@ -16,21 +16,38 @@ pub struct Extras {
     pub tested: Option<String>,
 }
 
-pub fn lines(facts: &Facts, mail: &Found, asked: &Asked, failed: bool) -> Vec<Line> {
+pub fn lines(facts: &Facts, mail: &Found, asked: &Asked, failed: bool) -> Vec<(String, Line)> {
     let mut out = Vec::new();
-    out.extend(facts.cert.as_ref().map(rows::certificate));
-    out.extend(facts.sign.as_ref().map(|s| rows::signature(s, failed)));
-    out.push(rows::backup(facts.backup));
-    out.extend(facts.disk.as_ref().map(rows::disk));
-    out.push(mail_row::mail(mail, asked));
-    out.push(rows::cases(facts.cases, facts.reports, facts.last_report));
-    out.push(rows::invites(facts.invites, facts.first_invite));
+    let mut put = |topic: &str, line: Line| out.push((topic.to_string(), line));
+    if let Some(cert) = &facts.cert {
+        put(t("the certificate"), rows::certificate(cert));
+    }
+    if let Some(sign) = &facts.sign {
+        put(t("the signing"), rows::signature(sign, failed));
+    }
+    put(t("the backup"), rows::backup(facts.backup));
+    if let Some(disk) = &facts.disk {
+        put(t("the disk"), rows::disk(disk));
+    }
+    put(t("the mail"), mail_row::mail(mail, asked));
+    let cases = count(facts.cases, "{} case to review", "{} cases to review");
+    put(&cases, rows::cases(facts.cases, facts.reports, facts.last_report));
+    put(t("the invitations"), rows::invites(facts.invites, facts.first_invite));
     out
 }
 
-fn headline(facts: &Facts, lines: &[Line], failed: bool) -> Markup {
-    let seen = |tone| lines.iter().filter(|l| l.tone == Some(tone)).count() as i64;
-    let (bad, near) = (seen(Tone::Bad), seen(Tone::Warn));
+fn named(lines: &[(String, Line)], tone: Tone) -> Option<String> {
+    let names: Vec<&str> =
+        lines.iter().filter(|(_, l)| l.tone == Some(tone)).map(|(n, _)| n.as_str()).collect();
+    match names.as_slice() {
+        [] => None,
+        [one] => Some(one.to_string()),
+        [rest @ .., last] => Some(tf("{} and {}", &[&rest.join(", "), last])),
+    }
+}
+
+fn headline(facts: &Facts, lines: &[(String, Line)], failed: bool) -> Markup {
+    let (bad, near) = (named(lines, Tone::Bad), named(lines, Tone::Warn));
     let published = facts.published.map(|p| since((crate::db::now() - p) / 1000));
     let tail = if facts.packages == 0 {
         let signed = since((crate::db::now() - facts.signed_at) / 1000);
@@ -43,11 +60,13 @@ fn headline(facts: &Facts, lines: &[Line], failed: bool) -> Markup {
     };
     let (tone, text) = match (failed, bad, near) {
         (true, ..) => (Tone::Bad, t("The signing could not be done").to_string()),
-        (_, 0, 0) if facts.packages == 0 => (Tone::Good, t("Ready for the first wallpaper").to_string()),
-        (_, 0, 0) => (Tone::Good, t("All in order").to_string()),
-        (_, 0, n) => (Tone::Warn, tf("{} to check", &[&n])),
-        (_, b, 0) => (Tone::Bad, tf("{} to fix", &[&b])),
-        (_, b, n) => (Tone::Bad, tf("{} to fix, {} to check", &[&b, &n])),
+        (_, None, None) if facts.packages == 0 => {
+            (Tone::Good, t("Ready for the first wallpaper").to_string())
+        }
+        (_, None, None) => (Tone::Good, t("All in order").to_string()),
+        (_, None, Some(n)) => (Tone::Warn, tf("To check: {}", &[&n])),
+        (_, Some(b), None) => (Tone::Bad, tf("To fix: {}", &[&b])),
+        (_, Some(b), Some(n)) => (Tone::Bad, tf("To fix: {}; to check: {}", &[&b, &n])),
     };
     html! { p.status-line { (status(tone, &text)) span.faint { (tail) } } }
 }
@@ -64,13 +83,22 @@ fn failure(facts: &Facts, raw: &str) -> Markup {
 }
 
 fn address(extras: &Extras) -> Markup {
+    let many = extras.repo_urls.len() > 1;
+    let title = if many { t("Repository addresses") } else { t("Repository address") };
+    let help = if many {
+        t("Paste one in Explore → Add a repository, in the app.")
+    } else {
+        t("Paste it in Explore → Add a repository, in the app.")
+    };
     html! {
         section.section #address aria-labelledby="address-title" {
-            h2 #address-title { (t("Repository address")) }
-            p.text { (t("Paste it in Explore → Add a repository, in the app.")) }
-            @if let Some(url) = &extras.repo_url {
+            h2 #address-title { (title) }
+            p.text { (help) }
+            @for (name, url) in &extras.repo_urls {
+                @if many { h3.subtitle { (name) } }
                 (copyable(url, t("Copy the address"), t("Copied")))
             }
+            @if many { div.actions { (link_button(Kind::Link, "/admin/repos", t("Manage them in Repositories"))) } }
         }
     }
 }
@@ -84,7 +112,7 @@ fn advanced(extras: &Extras) -> Markup {
             .action(download),
         Row::new(html! { (t("Audit log")) })
             .value(html! { (t("Every moderation decision, with date and reason")) })
-            .action(link_button(Kind::Plain, "/api/v1/mod/audit", t("Open"))),
+            .action(link_button(Kind::Plain, "/admin/audit", t("Open"))),
         Row::new(html! { (t("Repositories")) })
             .value(html! { (t("Create and manage the repositories this server hosts")) })
             .action(link_button(Kind::Plain, "/admin/repos", t("Open"))),
@@ -96,13 +124,9 @@ fn advanced(extras: &Extras) -> Markup {
         details.more.large.section #advanced open[extras.advanced] {
             summary { (t("Advanced")) " " span.help { (t("logs and featured")) } }
             div.more-body {
-                @if extras.advanced {
-                    p.text { (tm("The space of each account is now in {}.", &[html! { a href="/admin/people#accounts" { (t("People")) } }])) }
-                    h3.subtitle { (t("Logs and featured")) }
-                    (list(items, false))
-                } @else {
-                    p.text { (t("Open it to download the logs or change the featured wallpapers.")) }
-                }
+                p.text { (tm("The space of each account is now in {}.", &[html! { a href="/admin/people#accounts" { (t("People")) } }])) }
+                h3.subtitle { (t("Logs and featured")) }
+                (list(items, false))
             }
         }
     }
@@ -115,7 +139,7 @@ pub fn render(facts: &Facts, mail: &Found, extras: &Extras) -> (Markup, Markup) 
         _ => mail.setup.as_ref().map(|s| s.to.clone()),
     };
     let line = headline(facts, &found, extras.failed.is_some());
-    let items = found.into_iter().map(|l| l.row).collect();
+    let items = found.into_iter().map(|(_, l)| l.row).collect();
     let body = html! {
         @if let Some(raw) = &extras.failed { (failure(facts, raw)) }
         @if let Some(to) = &extras.tested {
@@ -132,7 +156,7 @@ pub fn render(facts: &Facts, mail: &Found, extras: &Extras) -> (Markup, Markup) 
             (list(items, false))
             @if let Some(to) = &writes { p.intro { (tf("If a row turns red or has little time left, we write to {}.", &[to])) } }
         }
-        @if extras.repo_url.is_some() { (address(extras)) }
+        @if !extras.repo_urls.is_empty() { (address(extras)) }
         (advanced(extras))
     };
     (line, body)

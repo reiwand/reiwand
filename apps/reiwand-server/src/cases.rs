@@ -35,8 +35,16 @@ pub fn case(c: &Connection, id: i64) -> Res<Option<Value>> {
     Ok(rows(c, CASE, [id])?.into_iter().next())
 }
 
+const REMOVED: &str = "SELECT v.repo, v.package_id AS id, c.statement AS reason, c.decided_at AS hidden_at, \
+    u.handle AS owner, v.title, c.id AS \"case\" FROM versions v \
+    JOIN cases c ON c.id = (SELECT MAX(c2.id) FROM cases c2 WHERE c2.version_id = v.id) \
+    LEFT JOIN users u ON u.id = v.uploaded_by WHERE v.state = 'removed' AND c.decision = 'remove'";
+
 pub fn hidden(c: &Connection) -> Res<Vec<Value>> {
-    rows(c, HIDDEN, [])
+    let mut items = rows(c, HIDDEN, [])?;
+    items.extend(rows(c, REMOVED, [])?);
+    items.sort_by_key(|h| std::cmp::Reverse(h["hidden_at"].as_i64().unwrap_or(0)));
+    Ok(items)
 }
 
 pub fn history(c: &Connection, case: &Value) -> Res<Value> {

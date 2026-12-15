@@ -56,12 +56,19 @@ struct View {
 
 async fn render(app: &Arc<App>, auth: &Auth, view: View) -> Res<Response> {
     let facts = collect(app).await?;
-    let (info, settings) = (app.repos.first().info(&app.cfg), app.settings());
+    let settings = app.settings();
+    let repo_urls = app
+        .repos
+        .all()
+        .iter()
+        .filter(|r| r.ready())
+        .map(|r| (r.name.clone(), app.cfg.url(&format!("/r/{}/", r.name))))
+        .collect();
     let featured =
         app.db.run(|c| one::<i64>(c, "SELECT COUNT(*) FROM featured", [])).await?.unwrap_or_default();
     let failed = view.failed.or_else(|| facts.sign_failed.as_ref().map(|f| f.1.clone()));
     let extras = Extras {
-        repo_url: info.and_then(|i| i["url"].as_str().map(str::to_owned)),
+        repo_urls,
         featured,
         failed,
         advanced: view.advanced,

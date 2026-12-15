@@ -56,7 +56,7 @@ pub async fn account(State(app): St, auth: Option<Auth>, Query(ask): Query<Ask>)
         (works::works(&versions, &uploads, &targets, !fresh && !asking))
         (devices::devices(&devices, if asking { &ask.remove } else { "" }))
         (security::security())
-        (advanced::advanced(&app, auth.user, &tokens, &keys))
+        (advanced::advanced(&app, &auth, &tokens, &keys))
     };
     Ok(page_in_account(&app, &auth, Frame::new(t("Your account")).line(line), body).into_response())
 }

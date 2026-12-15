@@ -147,6 +147,12 @@ impl Repo {
         reiwand_store::drop_author_key(&self.dir, &author(user), fp)
     }
 
+    pub fn title(&self) -> Option<String> {
+        let version = reiwand_store::status(&self.dir).ok()?.version;
+        let root = fs::read(self.dir.join("root").join(format!("{version}.json"))).ok()?;
+        serde_json::from_slice::<Value>(&root).ok()?["name"].as_str().map(str::to_owned)
+    }
+
     pub fn info(&self, cfg: &Config) -> Option<Value> {
         let root = reiwand_store::status(&self.dir).ok()?;
         let latest =

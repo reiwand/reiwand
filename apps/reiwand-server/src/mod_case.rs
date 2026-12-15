@@ -170,7 +170,7 @@ async fn apply(
                 app.db.run(move |c| Ok((case(c, id)?, crate::moderation::open_cases(c)?))).await?;
             let title = found.as_ref().map_or(String::new(), |c| text(c, "title").to_string());
             let lead = Lead::Failed(refused(&title, id, &problem, found.as_ref()));
-            Ok((problem.status, screen(&app, &auth, lead, list).await?).into_response())
+            Ok((problem.status, screen(&app, &auth, lead, list, &Default::default()).await?).into_response())
         }
     }
 }

@@ -63,7 +63,12 @@ setup-token` gives another token at any time.
 
 1. Open `<REIWAND_PUBLIC_URL>/setup`.
 2. Paste the token.
-3. Choose the name and a password of 10 characters or more.
+3. Choose the name and a password of 10 characters or more. A password that is too short or
+   holds the name is refused under the password field.
+
+Each step shows what the earlier ones chose. *I have my certificate* with both paths empty means the
+program in front of the server holds it; while `REIWAND_PUBLIC_URL` starts with `http://`, that line
+also warns that phones and the app need `https://`.
 
 **Without a browser**, the same page is a form that is submitted with `curl`:
 
@@ -87,8 +92,8 @@ curl -sS -b cookies -H 'content-type: application/json' -d '{"role": "user"}' \
 `repo init` creates the repository keys. The root key is kept by the server, encrypted, in its
 data folder: it goes into the backups and is never shown.
 
-- For more repositories, *Repositories* in the administration header asks only for a name and
-  builds the address itself.
+- For more repositories, *Repositories* in the administration menu asks only for a name and
+  builds the address itself, cut at a whole word. Two repositories cannot share the same name.
 - If `repo init` answers `error: a repository already exists`, that server already has its
   repository and there is nothing to do. `reiwand-server repo status` says its state and its
   address.
@@ -97,9 +102,14 @@ data folder: it goes into the backups and is never shown.
 
 ## Where things are on the web
 
+An administrator who signs in lands on *Administration*, a moderator on *Review*. *Administration*
+in the header opens a second line with *Health*, *Review*, *People* and *Repositories*.
+
 | Page | What it does |
 |------|--------------|
-| *Administration* | Creates invitations (also possible with the API, as above) |
-| *Account* | Tokens, devices linked with a code, and uploads of `.wpak` packages of both manifest versions |
+| *Health* | What to check, named in words (for example "the backup and 2 cases to review"), the address of every repository, and under *Advanced* the transparency report, the audit log and the featured wallpapers |
+| *Audit log* | Who did what, newest first, in sentences ("marta suspended tomas"); *Download* gives the same as data |
+| *People* | Invitations, accounts and rights (also possible with the API, as above) |
+| *Account* | Tokens, with what each may do chosen in boxes, devices linked with a code, and uploads of `.wpak` packages of both manifest versions |
 
 Next: [Repositories and accounts](repositories-and-accounts.md).

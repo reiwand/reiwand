@@ -28,7 +28,7 @@ fn credit(shown: &Shown) -> String {
     }
 }
 
-pub fn render(app: &App, nav: Markup, frame: Frame, body: Markup) -> Markup {
+pub fn render(app: &App, nav: Markup, sub: Option<Markup>, frame: Frame, body: Markup) -> Markup {
     let shown = app.band();
     let band = if shown.is_some() { "band" } else { "band bare" };
     html! {
@@ -51,6 +51,7 @@ pub fn render(app: &App, nav: Markup, frame: Frame, body: Markup) -> Markup {
                         div.bar {
                             a.brand href="/" { (app.cfg.name) }
                             nav.nav aria-label=(t("Site")) { (nav) }
+                            @if let Some(sub) = &sub { nav.nav.sub aria-label=(t("Administration")) { (sub) } }
                         }
                         div.head {
                             h1 { (frame.title) }

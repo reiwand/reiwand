@@ -39,6 +39,10 @@ The same is available in two other places:
 published version is revoked and its files are kept for a counter-notice, as with the same
 decision on a case in *Moderation*.
 
+*Withdrawn* in *Review* lists every withdrawn wallpaper: the hidden ones and the ones withdrawn
+from a case, newest first, each with who uploaded it, when and the reason. *Return to the
+catalog…* on a row asks first; once confirmed the wallpaper is in the catalog again.
+
 ## Deleting as an administrator
 
 Administrators also see *Delete this wallpaper*. It asks first, then revokes every version,
@@ -63,6 +67,12 @@ reiwand-ctl moderate --server https://wallpapers.example.org hide org.example.wa
 | `hide` | Hides the package |
 | `unhide` | Shows it again |
 | `hidden` | Lists the hidden packages |
+
+## Blocking a file
+
+*More* in *Review* has *Block a file*: the SHA-256 of a `.wpak` file and a reason. That same file
+cannot be uploaded again, even renamed. After blocking, the page opens on *Blocked files* with the
+new one on top and lit. A hash that is not 64 letters and digits is refused under its field.
 
 ## Deleting a repository
 

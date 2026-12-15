@@ -31,9 +31,16 @@ async fn nobody_but_the_administrator_reaches_the_health_or_people_pages() {
         assert_eq!(response.status(), StatusCode::SEE_OTHER, "{path}");
     }
     let (_, home) = page(&server, "/", &trusted, None).await;
-    assert!(!home.contains("/admin/people"));
+    assert!(!home.contains("href=\"/admin\"") && home.contains("href=\"/mod\""));
     let (_, home) = page(&server, "/", &admin, None).await;
-    assert!(home.contains("/admin/people"));
+    assert!(home.contains("href=\"/admin\"") && !home.contains("/admin/people"));
+    let (_, people) = page(&server, "/admin/people", &admin, None).await;
+    for href in ["/admin", "/mod", "/admin/people", "/admin/repos"] {
+        assert!(
+            people.contains("class=\"nav sub\"") && people.contains(&format!("href=\"{href}\"")),
+            "{href}"
+        );
+    }
 }
 
 #[tokio::test]
@@ -58,6 +65,9 @@ async fn the_health_page_lists_its_rows_in_both_languages() {
     ] {
         assert!(spanish.contains(word), "{word}");
     }
+    assert!(
+        english.contains("To check: the backup") && spanish.contains("Para mirar: la copia de seguridad")
+    );
     let (_, open) = page(&server, "/admin?advanced=true", &admin, Some("es")).await;
     assert!(open.contains("Informe de transparencia") && open.contains("Registro de auditoría"));
     assert!(reiwand_server::missed_texts().is_empty(), "{:?}", reiwand_server::missed_texts());

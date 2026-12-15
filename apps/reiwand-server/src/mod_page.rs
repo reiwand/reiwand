@@ -22,9 +22,13 @@ pub fn routes() -> crate::Router {
     crate::Router::new().route("/mod", get(review))
 }
 
-#[derive(Deserialize)]
-struct Seen {
-    decided: Option<i64>,
+#[derive(Deserialize, Default)]
+pub struct Seen {
+    pub decided: Option<i64>,
+    pub restore: Option<String>,
+    pub blocked: Option<String>,
+    #[serde(skip)]
+    pub block: crate::mod_tools::Blocking,
 }
 
 pub fn cap(word: &str) -> String {
@@ -122,8 +126,8 @@ pub enum Lead {
     Decided(Markup),
 }
 
-pub async fn screen(app: &App, auth: &Auth, lead: Lead, cases: Vec<Value>) -> Res<Markup> {
-    let items = app.db.run(|c| hidden(c)).await?;
+pub async fn screen(app: &App, auth: &Auth, lead: Lead, cases: Vec<Value>, seen: &Seen) -> Res<Markup> {
+    let (items, blocked) = app.db.run(|c| Ok((hidden(c)?, crate::mod_tools::blocked(c)?))).await?;
     let allowed = &app.cfg.licenses;
     let line = frame_line(&cases, matches!(lead, Lead::Failed(_)));
     let body = match lead {
@@ -134,8 +138,8 @@ pub async fn screen(app: &App, auth: &Auth, lead: Lead, cases: Vec<Value>) -> Re
                 (empty(t("Nothing to review."), html! { (t("Reports of content and what new accounts upload arrive here while access is “Open”.")) }))
             }
             (queue(&cases, allowed))
-            (withdrawn(&items))
-            (more(&crate::scope::first(app)))
+            (withdrawn(&items, seen.restore.as_deref()))
+            (more(&crate::scope::first(app), &blocked, seen))
         },
     };
     Ok(page_in(app, Some(auth), Frame::new(t("Review")).line(line), "/mod", body))
@@ -183,5 +187,5 @@ async fn review(State(app): St, auth: Option<Auth>, Query(seen): Query<Seen>) ->
     let closed = closed.filter(|c| c["state"] != "open");
     let next = cases.first().and_then(|n| n["id"].as_i64());
     let lead = closed.map_or(Lead::Nothing, |c| Lead::Decided(done(&c, next)));
-    Ok(screen(&app, &auth, lead, cases).await?.into_response())
+    Ok(screen(&app, &auth, lead, cases, &seen).await?.into_response())
 }

@@ -26,6 +26,8 @@ pub fn router(app: Arc<App>) -> Router {
         crate::erase::routes,
         crate::mod_page::routes,
         crate::mod_case::routes,
+        crate::mod_tools::routes,
+        crate::audit_page::routes,
         admin::routes,
         crate::admin_repos::routes,
         crate::members::routes,

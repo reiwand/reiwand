@@ -1,6 +1,7 @@
 use crate::App;
+use crate::auth::{Auth, Role};
 use crate::lang::{t, tm};
-use crate::ui::{Kind, Row, button, field, fold, form_actions, rows, subheading};
+use crate::ui::{Kind, Row, button, checkbox, field, fold, form_actions, rows, subheading};
 use crate::web::text;
 use maud::{Markup, html};
 use serde_json::Value;
@@ -9,7 +10,29 @@ fn drop(path: String) -> Markup {
     html! { form method="post" action={ (path) "?_method=DELETE&back=/account" } { (button(Kind::Danger, t("Remove"))) } }
 }
 
-fn tokens(list: &[Value]) -> Markup {
+fn scopes(role: Role) -> Markup {
+    let mut all = vec![
+        ("catalog:read", t("Read the catalog, also of private repositories"), true),
+        ("upload", t("Upload wallpapers"), true),
+        ("account", t("Change your account"), false),
+    ];
+    if role >= Role::Moderator {
+        all.push(("mod", t("Review: decide on cases; lasts at most 90 days"), false));
+    }
+    if role >= Role::Admin {
+        all.push(("admin", t("Administer the server; lasts at most 90 days"), false));
+    }
+    html! {
+        fieldset.field {
+            legend.label { (t("What it may do")) }
+            @for (scope, said, on) in all {
+                (checkbox(html! { input type="checkbox" name={ "scope:" (scope) } value="on" checked[on]; }, said, None))
+            }
+        }
+    }
+}
+
+fn tokens(list: &[Value], role: Role) -> Markup {
     let items: Vec<Row> = list
         .iter()
         .map(|k| {
@@ -26,11 +49,8 @@ fn tokens(list: &[Value]) -> Markup {
         (rows(items, true))
         form.form method="post" action="/api/v1/me/tokens?back=/account" {
             (field(t("Name"), html! { input name="name" required maxlength="64"; }, None, None))
-            div.fields-line {
-                (field(t("Scopes"), html! { input name="scopes" value="catalog:read upload" required; },
-                    Some(t("Separated by spaces: catalog:read, upload, sync, mod, admin.")), None))
-                (field(t("Days"), html! { input type="number" name="days" min="1" max="365" value="30"; }, None, None))
-            }
+            (scopes(role))
+            (field(t("Days"), html! { input type="number" name="days" min="1" max="365" value="30"; }, None, None))
             (form_actions(button(Kind::Plain, t("Create token"))))
         }
     }
@@ -70,8 +90,9 @@ fn keys(app: &App, author: i64, list: &[Value]) -> Markup {
     }
 }
 
-pub fn advanced(app: &App, author: i64, tokens_list: &[Value], keys_list: &[Value]) -> Markup {
+pub fn advanced(app: &App, auth: &Auth, tokens_list: &[Value], keys_list: &[Value]) -> Markup {
+    let inside = html! { (tokens(tokens_list, auth.role)) (keys(app, auth.user, keys_list)) };
     html! {
-        div.section { (fold(t("Advanced"), html! { (tokens(tokens_list)) (keys(app, author, keys_list)) }, true)) }
+        div.section { (fold(t("Advanced"), inside, true)) }
     }
 }

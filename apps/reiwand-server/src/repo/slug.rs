@@ -36,9 +36,21 @@ pub fn slug(title: &str) -> String {
             false => out.push_str(&part),
         }
     }
-    let cut: String = out.trim_matches('-').chars().take(32).collect();
-    let cut = cut.trim_matches('-');
-    if cut.is_empty() { "repo".into() } else { cut.into() }
+    let cut = whole(&out, 32);
+    if cut.is_empty() { "repo".into() } else { cut }
+}
+
+fn whole(text: &str, room: usize) -> String {
+    let text = text.trim_matches('-');
+    if text.chars().count() <= room {
+        return text.to_string();
+    }
+    let head: String = text.chars().take(room).collect();
+    let broken = text.chars().nth(room) != Some('-');
+    match head.rfind('-') {
+        Some(at) if broken && at > 0 => head[..at].to_string(),
+        _ => head.trim_end_matches('-').to_string(),
+    }
 }
 
 pub fn free_name(title: &str, taken: &[String]) -> String {
@@ -49,8 +61,7 @@ pub fn free_name(title: &str, taken: &[String]) -> String {
         n += 1;
         let suffix = format!("-{n}");
         let room = 32 - suffix.len();
-        let head: String = base.chars().take(room).collect();
-        tried = format!("{}{suffix}", head.trim_end_matches('-'));
+        tried = format!("{}{suffix}", whole(&base, room));
     }
     tried
 }
@@ -71,6 +82,8 @@ mod tests {
         assert_eq!(slug(&"x".repeat(60)).len(), 32);
         assert_eq!(slug(&format!("{}-{}", "a".repeat(31), "b")), "a".repeat(31));
         assert!(crate::repo::valid_name(&slug("Ünï cödé 2")));
+        let long = "Fondos que la gente del barrio fue subiendo durante todo el invierno";
+        assert_eq!(slug(long), "fondos-que-la-gente-del-barrio");
     }
 
     #[test]

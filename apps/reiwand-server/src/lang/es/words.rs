@@ -76,6 +76,10 @@ pub const WORDS: super::Texts = &[
         "El usuario necesita de 3 a 32 letras minúsculas, números, - o _.",
     ),
     ("password: 10 to 256 characters", "La contraseña necesita de 10 a 256 caracteres."),
+    ("password: must not contain the handle", "La contraseña no puede contener el usuario."),
+    ("title: a name for the repository is required", "Escribe un nombre para el repositorio."),
+    ("title: another repository already has this name", "Otro repositorio ya tiene este nombre: elige otro."),
+    ("title: at most 80 characters", "El nombre puede tener hasta 80 caracteres."),
     (
         "the setup token is wrong, used or expired",
         "El código de puesta en marcha está mal, ya se usó o venció.",

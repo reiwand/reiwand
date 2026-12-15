@@ -54,12 +54,20 @@ async fn the_assistant_walks_every_step_in_both_languages() {
     both(
         &server,
         &visit,
-        &["Administrator account", "step 2 of 4"],
+        &[
+            "Administrator account",
+            "step 2 of 4",
+            "the program in front of the server holds it",
+            "need https://",
+        ],
         &["Cuenta de administrador", "Contraseña"],
     )
     .await;
     let short = server.form("/setup/account", &visit, &[("handle", "ana"), ("password", "short")]).await;
     assert_eq!(short.status(), StatusCode::UNPROCESSABLE_ENTITY);
+    let short = short.text().await.unwrap();
+    let (password, error) = (short.find("name=\"password\"").unwrap(), short.find("field-error").unwrap());
+    assert!(error > password && short.matches("field-error").count() == 1);
     let made = server
         .form("/setup/account", &visit, &[("handle", "ana"), ("password", "a long enough password")])
         .await;

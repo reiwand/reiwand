@@ -120,7 +120,10 @@ pub async fn account(State(app): St, headers: HeaderMap, Form(f): Form<Account>)
     inside(&app, &headers, Stage::Account).await?;
     let handle = f.handle.trim().to_owned();
     if let Err(problem) = check_handle(&handle).and_then(|()| check_password(&handle, &f.password)) {
-        let page = view::account(&app, Some(&handle), Some(word(&problem.detail)));
+        let said = word(&problem.detail);
+        let said =
+            if problem.detail.starts_with("password") { format!("password:{said}") } else { said.into() };
+        let page = view::account(&app, Some(&handle), Some(&said));
         return refused(page, StatusCode::UNPROCESSABLE_ENTITY);
     }
     let (hash, quota) = (creds::hash(&app, f.password).await?, app.cfg.user_quota);

@@ -38,7 +38,8 @@ pub async fn decide(app: &Arc<App>, actor: Option<i64>, case: i64, d: Decision) 
         Option<i64>,
         String,
     ) = row.ok_or_else(|| Problem::missing("case"))?;
-    if !open {
+    let back = choice == "restore" && matches!(state.as_str(), "removed" | "revoked");
+    if !open && !back {
         return Err(Problem::conflict("case_closed", "this case was already decided"));
     }
     if matches!(choice, "approve" | "reject") && state == "pending" {

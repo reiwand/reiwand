@@ -6,6 +6,10 @@ use crate::ui::{Choice, Kind, button, checkbox, choices, field, fold};
 use maud::{Markup, html};
 
 pub fn account(app: &App, handle: Option<&str>, error: Option<&str>) -> Markup {
+    let (wrong, error) = match error.and_then(|e| e.strip_prefix("password:")) {
+        Some(said) => (Some(said.trim()), None),
+        None => (None, error),
+    };
     let body = html! {
         (summary(app, 1))
         section {
@@ -16,8 +20,9 @@ pub fn account(app: &App, handle: Option<&str>, error: Option<&str>) -> Markup {
                         aria-invalid=[error.map(|_| "true")];
                 }, Some(t("3 to 32 characters.")), error))
                 (field(t("Password"), html! {
-                    input type="password" name="password" autocomplete="new-password" required minlength="10";
-                }, Some(t("10 characters or more.")), None))
+                    input type="password" name="password" autocomplete="new-password" required minlength="10"
+                        aria-invalid=[wrong.map(|_| "true")];
+                }, Some(t("10 characters or more.")), wrong))
                 div { (button(Kind::Primary, t("Next"))) }
             }
         }

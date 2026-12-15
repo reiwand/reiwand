@@ -78,14 +78,30 @@ async fn export(State(app): St, auth: Auth) -> Reply {
 #[derive(Deserialize)]
 struct NewToken {
     name: String,
+    #[serde(default)]
     scopes: String,
     #[serde(default)]
     days: Option<i64>,
+    #[serde(default, rename = "scope:catalog:read")]
+    read: Option<String>,
+    #[serde(default, rename = "scope:upload")]
+    upload: Option<String>,
+    #[serde(default, rename = "scope:account")]
+    account: Option<String>,
+    #[serde(default, rename = "scope:mod")]
+    moderate: Option<String>,
+    #[serde(default, rename = "scope:admin")]
+    admin: Option<String>,
 }
 
 async fn new_token(State(app): St, auth: Auth, Input(t): Input<NewToken>) -> Res<impl IntoResponse> {
     auth.browser()?;
-    let scopes: Vec<&str> = t.scopes.split([' ', ',']).filter(|s| !s.is_empty()).collect();
+    let boxes = [(&t.read, "catalog:read"), (&t.upload, "upload"), (&t.account, "account")];
+    let boxes = boxes.into_iter().chain([(&t.moderate, "mod"), (&t.admin, "admin")]);
+    let ticked = boxes.filter(|(on, _)| on.is_some()).map(|(_, scope)| scope);
+    let mut scopes: Vec<&str> = t.scopes.split([' ', ',']).filter(|s| !s.is_empty()).chain(ticked).collect();
+    scopes.sort_by_key(|s| SCOPES.iter().position(|k| k == s));
+    scopes.dedup();
     let known = !scopes.is_empty() && scopes.iter().all(|s| SCOPES.contains(s));
     require(known, format!("scopes: some of {}", SCOPES.join(" ")))?;
     require(!t.name.trim().is_empty() && t.name.chars().count() <= 64, "name: 1 to 64 characters")?;

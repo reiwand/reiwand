@@ -1,5 +1,6 @@
 mod account;
 mod admin;
+mod audit;
 mod catalog;
 mod chrome;
 mod devices;
@@ -20,7 +21,7 @@ mod words;
 
 type Texts = &'static [(&'static str, &'static str)];
 
-pub const TEXTS: [Texts; 17] = [
+pub const TEXTS: [Texts; 18] = [
     chrome::TEXTS,
     catalog::TEXTS,
     account::TEXTS,
@@ -38,6 +39,7 @@ pub const TEXTS: [Texts; 17] = [
     mail::TEXTS,
     devices::TEXTS,
     results::TEXTS,
+    audit::TEXTS,
 ];
 
 pub const WORDS: Texts = words::WORDS;

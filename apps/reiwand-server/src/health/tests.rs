@@ -158,10 +158,12 @@ fn cases_and_invitations_link_to_their_pages() {
     let some = rows::cases(4, 1, Some(crate::db::now() - 3 * 3_600_000));
     assert_eq!(tone(&some), Some(Tone::Warn));
     let html = shown(&some);
-    assert!(html.contains("4, one is a report") && html.contains("href=\"/mod\""));
+    assert!(html.contains("4 cases to review, one is a report") && html.contains("href=\"/mod\""));
     assert!(html.contains("the report arrived 3 h ago"));
     let es = within(Lang::Es, || shown(&rows::cases(4, 1, Some(crate::db::now() - 3 * 3_600_000))));
-    assert!(es.contains("la denuncia llegó hace 3 h"));
+    assert!(
+        es.contains("4 casos por revisar, uno es una denuncia") && es.contains("la denuncia llegó hace 3 h")
+    );
     let live = shown(&rows::invites(2, Some(1_800_000_000_000)));
     assert!(live.contains("2, the first expires on") && live.contains("/admin/people"));
     assert!(shown(&rows::invites(0, None)).contains("None live"));

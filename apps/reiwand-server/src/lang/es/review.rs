@@ -124,4 +124,16 @@ pub const TEXTS: super::Texts = &[
     ("If you do not publish it", "Si no lo publicas"),
     ("If it has to be acted on", "Si hay que actuar"),
     ("Reject", "Rechazar"),
+    ("Return to the catalog…", "Devolver al catálogo…"),
+    (
+        "Return “{}” to the catalog? It shows in the catalog and in search again, and {} is told.",
+        "¿Devolver «{}» al catálogo? Vuelve a salir en el catálogo y en la búsqueda, y {} lo ve en su cuenta.",
+    ),
+    ("Blocked files", "Archivos bloqueados"),
+    ("blocked {}", "bloqueado {}"),
+    (
+        "Paste the 64 letters and digits of the file’s SHA-256.",
+        "Pega las 64 letras y cifras del SHA-256 del archivo.",
+    ),
+    ("Write why the file is blocked.", "Escribe por qué se bloquea el archivo."),
 ];
