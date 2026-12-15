@@ -14,7 +14,7 @@ fn tone(state: &str) -> Tone {
 
 fn state_text(state: &str) -> &str {
     match state {
-        "pending" => t("Waiting for review"),
+        "pending" => t("waiting for review"),
         other => word(other),
     }
 }

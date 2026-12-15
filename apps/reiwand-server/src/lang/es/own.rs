@@ -9,7 +9,7 @@ pub const TEXTS: super::Texts = &[
         "For the app or phone you want to add to your account",
         "Para la app o el teléfono que quieres sumar a tu cuenta",
     ),
-    ("Waiting for review", "Espera revisión"),
+    ("waiting for review", "espera revisión"),
     ("Choose the file…", "Elegir el archivo…"),
     ("No file chosen", "Ningún archivo elegido"),
     ("What is \"unlisted\"", "Qué es «sin listar»"),

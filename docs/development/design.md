@@ -193,7 +193,8 @@ size.
 
 `--t-cover` 3.5 (2.5 on phone widths), `--t-section` 2 (1.625), `--t-row` 1.3125 (1.1875),
 `--t-large` 1.1875, `--t-text` 1.0625, `--t-foot` 0.9375, `--t-small` 0.8125. Body line height is
-1.55. Text is limited to `--measure` (68ch).
+1.55. Text is limited to `--measure` (52ch: under 80 characters a line, also in dense text). A lit
+row keeps the weight of its name and changes only its colours, so nothing moves on hover or focus.
 
 ### Rules
 
