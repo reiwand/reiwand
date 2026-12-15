@@ -1957,10 +1957,6 @@ msgid "Width of each screen frame (mm)"
 msgstr "Ancho del marco de cada pantalla (mm)"
 
 #: apps/reiwand-app/qml/EditLayout.qml
-msgid "Show a pattern on the screens to check them"
-msgstr "Mostrar un patrón en las pantallas para comprobarlas"
-
-#: apps/reiwand-app/qml/EditLayout.qml
 msgid "Place the screens automatically"
 msgstr "Colocar las pantallas automáticamente"
 
@@ -11913,7 +11909,6 @@ msgstr ""
 "paralaje"
 
 #: apps/reiwand-app/qml/SceneProbe.qml
-#: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "Tilt"
 msgstr "Inclinación"
 
@@ -19929,7 +19924,7 @@ msgstr "Boceto"
 
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Skew"
-msgstr "Inclinación"
+msgstr "Sesgo"
 
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Sky light"
@@ -23504,3 +23499,11 @@ msgstr "Equipo de Reiwand"
 #: apps/reiwand-app/qml/EditExport.qml
 msgid "px"
 msgstr "px"
+
+#: apps/reiwand-app/qml/EditLayout.qml
+msgid "Test pattern"
+msgstr "Patrón de prueba"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+msgid "3D tilt"
+msgstr "Inclinación 3D"

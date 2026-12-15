@@ -17,7 +17,7 @@ QtObject {
             "texture": App.tr("Texture"),
             "textured": App.tr("Textured"),
             "threshold": App.tr("Threshold"),
-            "tilt": App.tr("Tilt"),
+            "tilt": App.tr("3D tilt"),
             "time_scale": App.tr("Time scale"),
             "timeline": App.tr("Timeline"),
             "timelines": App.tr("Timelines"),

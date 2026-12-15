@@ -60,7 +60,7 @@ ColumnLayout {
                 QQC2.Label {
                     anchors.fill: parent
                     anchors.margins: Kirigami.Units.smallSpacing
-                    text: shown.modelData.name + "\n" + (shown.moving ? App.tr("%1, %2 mm", Math.round(shown.mm[0] - layout.bounds[0]), Math.round(shown.mm[1] - layout.bounds[1])) : App.tr("%1 × %2 mm", Math.round(shown.mm[2]), Math.round(shown.mm[3])))
+                    text: App.screen(shown.modelData.name) + "\n" + (shown.moving ? App.tr("%1, %2 mm", Math.round(shown.mm[0] - layout.bounds[0]), Math.round(shown.mm[1] - layout.bounds[1])) : App.tr("%1 × %2 mm", Math.round(shown.mm[2]), Math.round(shown.mm[3])))
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
@@ -114,7 +114,7 @@ ColumnLayout {
 
     QQC2.Switch {
         Layout.fillWidth: true
-        text: App.tr("Show a pattern on the screens to check them")
+        text: App.tr("Test pattern")
         checked: App.state.calibrating ?? false
         onToggled: App.act("ShowCalibration", [checked])
     }

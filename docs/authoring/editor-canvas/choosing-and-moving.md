@@ -102,7 +102,7 @@ Where it is: on the canvas, the handles in the middle of the sides.
 Steps:
 
 1. Hold Ctrl and drag the handle in the middle of a side. The layer skews along that edge.
-2. You can also type the two-value **Tilt** field without a unit in the **Transform** group. That is the skew. The other field called **Tilt**, in degrees, is the tilt in depth (see [How to tilt and bring a layer closer in depth](#how-to-tilt-and-bring-a-layer-closer-in-depth)).
+2. You can also type the two-value **Skew** field in the **Transform** group. The field **3D tilt**, in degrees, is the tilt in depth (see [How to tilt and bring a layer closer in depth](#how-to-tilt-and-bring-a-layer-closer-in-depth)).
 
 Shortcut: Ctrl when dragging a side's handle (`SceneGizmoKnobs.qml`).
 
@@ -129,7 +129,7 @@ Steps:
 1. Drag the end of the vertical axis toward the pivot or away from it: it tilts the layer about its width.
 2. Drag the end of the horizontal axis: it tilts the layer about its height.
 3. Drag the diamond-shaped handle along the line that comes out of the layer: it brings it closer to the viewer or moves it away. That value is the **Depth (px)**.
-4. Each handle shows the current degrees or pixels in its help. The same values are in the **Transform** group of the inspector (**Tilt** in degrees and **Depth (px)**).
+4. Each handle shows the current degrees or pixels in its help. The same values are in the **Transform** group of the inspector (**3D tilt** in degrees and **Depth (px)**).
 
 A tilted layer is drawn with its projected outline, with a dashed stroke.
 
