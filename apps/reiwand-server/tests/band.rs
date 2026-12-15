@@ -7,8 +7,8 @@ use reqwest::{Method, StatusCode};
 use serde_json::json;
 use std::fs;
 
-async fn login(server: &Server, language: &str) -> (String, String) {
-    let call = server.call(Method::GET, "/login", &Who::Nobody).header("accept-language", language);
+async fn front(server: &Server, language: &str) -> (String, String) {
+    let call = server.call(Method::GET, "/", &Who::Nobody).header("accept-language", language);
     let response = call.send().await.unwrap();
     assert_eq!(response.status(), StatusCode::OK);
     let csp = response.headers()["content-security-policy"].to_str().unwrap().to_string();
@@ -16,7 +16,7 @@ async fn login(server: &Server, language: &str) -> (String, String) {
 }
 
 async fn cover(server: &Server) -> Option<String> {
-    let (_, html) = login(server, "en").await;
+    let (_, html) = front(server, "en").await;
     let sha = html.split("href=\"/band/").nth(1).map(|rest| rest[..64].to_string());
     match &sha {
         Some(sha) => assert!(
@@ -62,19 +62,21 @@ async fn the_band_shows_the_newest_wallpaper_a_visitor_sees() {
     reiwand_server::init(&server.cfg, "Example wallpapers", false, false).unwrap();
     let admin = server.admin().await;
     let ana = server.user(&admin, "ana", "user").await;
-    let (plain_csp, _) = login(&server, "en").await;
+    let (plain_csp, _) = front(&server, "en").await;
     assert_eq!(cover(&server).await, None);
     send(&server, &ana, "org.example.dawn", Rating::General).await;
     assert_eq!(cover(&server).await, None, "a wallpaper waiting for review");
     decide(&server, &admin, "org.example.dawn", "upload", "approve").await;
     let dawn = sha_of(&server, &admin, "org.example.dawn").await;
     assert_eq!(cover(&server).await.as_deref(), Some(dawn.as_str()));
-    let (csp, html) = login(&server, "es").await;
+    let (csp, html) = front(&server, "es").await;
     assert_eq!(csp, plain_csp);
     assert!(!html.contains("style=\""), "{html}");
     assert!(html.contains("Portada: «Dawn 1.0.0», de ana, lo último publicado"), "{html}");
-    let (_, html) = login(&server, "en").await;
+    let (_, html) = front(&server, "en").await;
     assert!(html.contains("Cover: “Dawn 1.0.0” by ana, the latest published"), "{html}");
+    let sign_in = server.call(Method::GET, "/login", &Who::Nobody).send().await.unwrap().text().await.unwrap();
+    assert!(sign_in.contains("class=\"band\"") && !sign_in.contains("cover-by"), "{sign_in}");
     let sheet = server.call(Method::GET, &format!("/band/{dawn}.css"), &Who::Nobody).send().await.unwrap();
     assert_eq!(sheet.status(), StatusCode::OK);
     assert_eq!(sheet.headers()[CONTENT_TYPE], "text/css");

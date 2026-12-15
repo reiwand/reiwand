@@ -8,15 +8,22 @@ pub const NO_WALLPAPER: &str = "f-none";
 pub struct Frame<'a> {
     pub title: &'a str,
     pub line: Option<Markup>,
+    pub credited: bool,
 }
 
 impl<'a> Frame<'a> {
     pub fn new(title: &'a str) -> Self {
-        Frame { title, line: None }
+        Frame { title, line: None, credited: false }
     }
 
     pub fn line(mut self, line: Markup) -> Self {
         self.line = Some(line);
+        self
+    }
+
+    /// Names the wallpaper of the band under the title; only the front page does.
+    pub fn credited(mut self) -> Self {
+        self.credited = true;
         self
     }
 }
@@ -56,7 +63,7 @@ pub fn render(app: &App, nav: Markup, sub: Option<Markup>, frame: Frame, body: M
                         div.head {
                             h1 { (frame.title) }
                             @if let Some(line) = &frame.line { (line) }
-                            @if let Some(s) = &shown { p.cover-by { (credit(s)) } }
+                            @if let (Some(s), true) = (&shown, frame.credited) { p.cover-by { (credit(s)) } }
                         }
                     }
                     main.column #content { (crate::said::shown()) (body) }

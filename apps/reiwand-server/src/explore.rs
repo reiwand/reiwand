@@ -3,7 +3,8 @@ use crate::auth::Auth;
 use crate::db::rows;
 use crate::error::Res;
 use crate::lang::{t, tf};
-use crate::layout::page;
+use crate::frame::Frame;
+use crate::layout::page_in;
 use crate::ui::{Kind, copyable_with, empty, link_button};
 use crate::units::date;
 use crate::{App, St};
@@ -25,7 +26,7 @@ struct Entry {
     updated: Option<i64>,
 }
 
-fn open_link(address: &str) -> String {
+pub fn open_link(address: &str) -> String {
     format!("reiwand://add?url={}", utf8_percent_encode(address, NON_ALPHANUMERIC))
 }
 
@@ -75,5 +76,5 @@ pub async fn list(State(app): St, auth: Option<Auth>) -> Res<Markup> {
         }
         @for e in &items { (card(e)) }
     };
-    Ok(page(&app, auth.as_ref(), "/", t("Explore repositories"), body))
+    Ok(page_in(&app, auth.as_ref(), Frame::new(t("Explore repositories")).credited(), "/", body))
 }
