@@ -91,9 +91,9 @@ The app's image editor (opened with **Edit…** on the card of a library image) 
 **Steps:**
 
 1. In the list on the left, choose **Masks**.
-2. Type the **Name of the mask** and choose the type: **Linear gradient**, **Radial gradient**, **Brightness range**, **Depth range** or **Painted with a brush**.
+2. The **Name of the mask** comes filled with the first free name (`mask1`, `mask2`…); type another one if you like, and choose the type: **Linear gradient**, **Radial gradient**, **Brightness range**, **Depth range** or **Painted with a brush**.
 3. Adjust the type's sliders. On the linear and radial gradients you can also drag the handles over the image: “Drag the handles on the picture to place the mask.”
-4. With **Painted with a brush** name the mask and paint over the image. **Brush size** and **Hardness** control the brush; **Erase** removes what was painted. Each stroke is an **Undo** step.
+4. With **Painted with a brush** paint over the image. **Brush size** and **Hardness** control the brush; **Erase** removes what was painted. Each stroke is an **Undo** step.
 5. **Invert** flips the mask.
 6. The masks made appear as chips above the name: click them to edit them, and the chip's cross removes them.
 

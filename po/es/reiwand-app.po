@@ -1287,10 +1287,6 @@ msgstr "La hora o la fecha, con tu letra y tus colores."
 msgid "Picture"
 msgstr "Imagen"
 
-#: apps/reiwand-app/qml/CreateStarters.qml
-msgid "One still picture. To add text or effects, use “Empty scene”."
-msgstr "Una imagen fija. Para ponerle texto o efectos, usa «Escena vacía»."
-
 #: apps/reiwand-app/qml/CreateStarters.qml apps/reiwand-app/qml/Now.qml
 #: apps/reiwand-app/qml/PackageSections.qml
 #: apps/reiwand-app/qml/SceneFilmTrim.qml
@@ -2192,10 +2188,6 @@ msgstr "Pintada con pincel"
 #: apps/reiwand-app/qml/EditMasks.qml
 msgid "Drag the handles on the picture to place the mask."
 msgstr "Arrastra los tiradores sobre la imagen para colocar la máscara."
-
-#: apps/reiwand-app/qml/EditMasks.qml
-msgid "Name the mask, then paint on the picture."
-msgstr "Pon nombre a la máscara y pinta sobre la imagen."
 
 #: apps/reiwand-app/qml/EditMasks.qml
 msgid "Paint on the picture; each stroke is one step to undo."
@@ -4880,14 +4872,6 @@ msgid ""
 "package."
 msgstr ""
 "Elige una imagen (png, jpeg, webp, gif o ktx2): se copia dentro del paquete."
-
-#: apps/reiwand-app/qml/PackageMediaFile.qml
-msgid ""
-"This package shows one still picture. To animate it or add effects, make a "
-"scene and add the picture as a layer."
-msgstr ""
-"Este paquete muestra una sola imagen fija. Para animarla o añadir efectos, "
-"crea una escena y añade la imagen como capa."
 
 #: apps/reiwand-app/qml/PackageNetwork.qml
 msgid ""
@@ -23924,3 +23908,11 @@ msgstr "A dónde se conecta"
 
 msgid "How it fills a screen of another shape"
 msgstr "Cómo llena una pantalla de otra forma"
+
+#: apps/reiwand-app/qml/CreateStarters.qml
+msgid "One still picture; it can become a scene later."
+msgstr "Una imagen fija; luego puede convertirse en escena."
+
+#: apps/reiwand-app/qml/PackageToScene.qml
+msgid "Turn into a scene"
+msgstr "Convertir en escena"

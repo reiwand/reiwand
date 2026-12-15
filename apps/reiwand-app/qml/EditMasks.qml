@@ -46,6 +46,13 @@ ColumnLayout {
         } : null
     }
 
+    function fresh() {
+        let n = 1;
+        while (masks["mask" + n])
+            n++;
+        return "mask" + n;
+    }
+
     function pick(name) {
         field.text = name;
         page.mask = name;
@@ -94,7 +101,12 @@ ColumnLayout {
 
         Layout.fillWidth: true
         placeholderText: App.tr("Name of the mask")
-        onEditingFinished: tool.send(text, tool.kind, tool.numbers, tool.invert)
+        Component.onCompleted: text = tool.fresh()
+        onEditingFinished: {
+            if (text.trim() === "")
+                text = tool.fresh();
+            tool.send(text, tool.kind, tool.numbers, tool.invert);
+        }
     }
 
     QQC2.ComboBox {
@@ -136,7 +148,7 @@ ColumnLayout {
     QQC2.Label {
         Layout.fillWidth: true
         visible: tool.kind === "brush"
-        text: field.text === "" ? App.tr("Name the mask, then paint on the picture.") : App.tr("Paint on the picture; each stroke is one step to undo.")
+        text: App.tr("Paint on the picture; each stroke is one step to undo.")
         wrapMode: Text.Wrap
         font: Kirigami.Theme.smallFont
     }

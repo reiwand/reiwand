@@ -102,6 +102,10 @@ installed shows no settings and asks to install it.
 
 A picture or video package shows, in the "Package" section of its Wallpaper sheet: the file (*Choose the picture…* or *Choose the
 video…*, the `media` action, with its size and length), *Display* and, for a video, *Playback*.
+A picture package also offers *Turn into a scene*: one undo step of `set` `/manifest/entry`
+`scene.json`, `set` `/manifest/kind` `scene` and `add` `/scene` with a canvas of the size of the
+picture and the picture as the asset `picture` at its own path, then `add_layer` of an `image`
+layer from that asset; the folder is saved and opens again in the scene editor.
 *Display* sends the `display` action: the placement `fit` (fill, fit, stretch, center, tile or
 span), the mirror `flip` as three buttons, the `background` color, `span` (*Spread over every
 screen*) and, for a video, `zoom` (1 to 8) and `position` with an alignment pad: a rectangle with a

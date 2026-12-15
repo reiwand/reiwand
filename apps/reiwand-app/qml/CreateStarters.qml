@@ -36,7 +36,7 @@ QtObject {
             "id": "image",
             "icon": "image",
             "name": App.tr("Picture"),
-            "note": App.tr("One still picture. To add text or effects, use “Empty scene”.")
+            "note": App.tr("One still picture; it can become a scene later.")
         },
         {
             "id": "video",
