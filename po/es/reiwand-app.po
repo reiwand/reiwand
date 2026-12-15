@@ -2498,18 +2498,6 @@ msgstr ""
 msgid "Put the regions back"
 msgstr "Devolver las regiones"
 
-#: apps/reiwand-app/qml/EditRegions.qml
-msgid ""
-"A region is a part of the picture between depth jumps; each moves as one "
-"piece. Click regions on the picture or tick them here, then join them or "
-"move them nearer or farther. To cut a region in two, turn on Split along a "
-"stroke and draw across it."
-msgstr ""
-"Una región es una parte de la imagen entre saltos de profundidad; cada una "
-"se mueve como una pieza. Pulsa regiones sobre la imagen o márcalas aquí, y "
-"luego únelas o acércalas o aléjalas. Para cortar una región en dos, activa "
-"Dividir con un trazo y dibuja a través de ella."
-
 #: apps/reiwand-app/qml/EditScreens.qml
 msgid "A part for each screen"
 msgstr "Una parte por pantalla"
@@ -9655,21 +9643,6 @@ msgstr "Valor"
 msgid "No keys to show: add keyframes to a value first."
 msgstr "No hay claves que mostrar: primero añade fotogramas clave a un valor."
 
-#: apps/reiwand-app/qml/SceneGraphBody.qml
-msgid ""
-"Click a key to pick it, Ctrl+click to add it, drag around keys to pick "
-"several. Drag picked keys to move them in time and value (keys of several "
-"values too, when they are of one kind and unit), Alt and drag to scale their "
-"values, the grip at the right of the selection to stretch their times, and "
-"the round handles to bend the curve. Each track is drawn on its own scale."
-msgstr ""
-"Un clic elige una clave, Ctrl+clic la suma y arrastrar alrededor de varias "
-"las elige juntas. Arrastra las claves elegidas para moverlas en el tiempo y "
-"en el valor (también claves de varios valores, si son de un mismo tipo y "
-"unidad), con Alt para escalar sus valores, la manija a la derecha de la "
-"selección para estirar sus tiempos y las asas redondas para curvar la línea. "
-"Cada pista se dibuja con su propia escala."
-
 #: apps/reiwand-app/qml/SceneGraphButton.qml
 msgid ""
 "Curve editor: the curves of the values part by part, with handles, several "
@@ -12260,16 +12233,6 @@ msgstr "%1 sigue a %2"
 msgid "Attach layers on the preview"
 msgstr "Sujetar capas en la vista previa"
 
-#: apps/reiwand-app/qml/SceneRigAttach.qml
-msgid ""
-"Drag a layer onto a bone, or onto the mesh for a new point there; or pick a "
-"layer and click the preview. Drag the squares to move points and the rings "
-"to move the layers that follow."
-msgstr ""
-"Arrastra una capa sobre un hueso, o sobre la malla para un punto nuevo allí; "
-"o elige una capa y haz clic en la vista previa. Arrastra los cuadrados para "
-"mover los puntos y los anillos para mover las capas que los siguen."
-
 #: apps/reiwand-app/qml/SceneRigDepth.qml
 msgid "Depth: nearer vertices cover farther ones"
 msgstr "Profundidad: los vértices cercanos tapan a los lejanos"
@@ -13201,15 +13164,6 @@ msgid "Cut the sprites of %1"
 msgstr "Cortar los sprites de %1"
 
 #: apps/reiwand-app/qml/SceneSpriteCutter.qml
-msgid ""
-"Cut the picture in a grid, or drag over it to draw a frame. Drag a frame to "
-"move it and its corner to resize it. The picture is %1 × %2 px."
-msgstr ""
-"Corta la imagen en una cuadrícula o arrastra sobre ella para dibujar un "
-"cuadro. Arrastra un cuadro para moverlo y su esquina para cambiarle el "
-"tamaño. La imagen mide %1 × %2 px."
-
-#: apps/reiwand-app/qml/SceneSpriteCutter.qml
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Rows"
 msgstr "Filas"
@@ -13395,20 +13349,8 @@ msgid "other file"
 msgstr "otro archivo"
 
 #: apps/reiwand-app/qml/SceneStatus.qml
-msgid "copy, paste points"
-msgstr "copiar, pegar puntos"
-
-#: apps/reiwand-app/qml/SceneStatus.qml
-msgid "remove points"
-msgstr "quitar puntos"
-
-#: apps/reiwand-app/qml/SceneStatus.qml
 msgid "fit the chosen"
 msgstr "encuadrar lo elegido"
-
-#: apps/reiwand-app/qml/SceneStatus.qml
-msgid "fit all"
-msgstr "encuadrar todo"
 
 #: apps/reiwand-app/qml/SceneStatus.qml
 msgid "other panel"
@@ -23791,3 +23733,31 @@ msgstr "↑ Valor · Tiempo →"
 #: apps/reiwand-app/qml/SceneKeyCurve.qml
 msgid "↑ Share of the way, 0 to 1 · Time →"
 msgstr "↑ Parte del camino, de 0 a 1 · Tiempo →"
+
+#: apps/reiwand-app/qml/SceneStatus.qml
+msgid "Ctrl+click"
+msgstr "Ctrl+clic"
+
+#: apps/reiwand-app/qml/SceneStatus.qml
+msgid "Alt+drag"
+msgstr "Alt+arrastrar"
+
+#: apps/reiwand-app/qml/EditRegions.qml
+msgid "Each region moves as one piece."
+msgstr "Cada región se mueve como una pieza."
+
+#: apps/reiwand-app/qml/SceneSpriteCutter.qml
+msgid "The picture is %1 × %2 px."
+msgstr "La imagen mide %1 × %2 px."
+
+#: apps/reiwand-app/qml/SceneStatus.qml
+msgid "pick more"
+msgstr "elegir más"
+
+#: apps/reiwand-app/qml/SceneStatus.qml
+msgid "scale"
+msgstr "escalar"
+
+#: apps/reiwand-app/qml/SceneStatus.qml
+msgid "remove points"
+msgstr "quitar puntos"

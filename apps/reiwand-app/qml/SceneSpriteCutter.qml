@@ -67,7 +67,7 @@ Kirigami.Dialog {
         QQC2.Label {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
-            text: App.tr("Cut the picture in a grid, or drag over it to draw a frame. Drag a frame to move it and its corner to resize it. The picture is %1 × %2 px.", dialog.sheet?.size[0] ?? 0, dialog.sheet?.size[1] ?? 0)
+            text: App.tr("The picture is %1 × %2 px.", dialog.sheet?.size[0] ?? 0, dialog.sheet?.size[1] ?? 0)
         }
 
         Flow {

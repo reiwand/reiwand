@@ -79,7 +79,6 @@ Rectangle {
             now: curves.times.now
             live: curves.visible && visible
             keyed: curves.visible && visible && curves.focused
-            explained: false
         }
 
         QQC2.ScrollView {

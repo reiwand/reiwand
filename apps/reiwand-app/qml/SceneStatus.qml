@@ -22,7 +22,7 @@ Rectangle {
             "assets": [["↑ ↓", App.tr("choose an asset")], ["Home End", App.tr("first or last")]],
             "code": [["Ctrl+S", App.tr("save")], ["Ctrl+Tab", App.tr("other file")]],
             "timeline": [["Space", App.tr("play or pause")], ["Home End", App.tr("start or end")], ["← →", App.tr("step 0.1 s")], ["Shift", App.tr("by 1 s")]],
-            "curves": curvesShow !== "keys" ? null : [["Ctrl+C Ctrl+V", App.tr("copy, paste points")], ["Del", App.tr("remove points")], ["F", App.tr("fit the chosen")], ["Home", App.tr("fit all")]]
+            "curves": curvesShow !== "keys" ? null : [[App.tr("Ctrl+click"), App.tr("pick more")], [App.tr("Alt+drag"), App.tr("scale")], ["Del", App.tr("remove points")], ["F", App.tr("fit the chosen")]]
         }[unit] ?? (unit ? tab : []);
         return own.concat(unit ? [["F6", App.tr("other panel")], ["F11", App.tr("enlarge")]] : [], [["Alt", App.tr("menus")]]);
     }

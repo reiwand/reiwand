@@ -76,13 +76,6 @@ ColumnLayout {
         onToggled: pins.mesh.use(pins.layerId, checked ? "attach" : "")
     }
 
-    QQC2.Label {
-        Layout.fillWidth: true
-        visible: pins.active
-        wrapMode: Text.Wrap
-        text: App.tr("Drag a layer onto a bone, or onto the mesh for a new point there; or pick a layer and click the preview. Drag the squares to move points and the rings to move the layers that follow.")
-    }
-
     Flow {
         Layout.fillWidth: true
         visible: pins.active

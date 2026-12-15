@@ -107,15 +107,15 @@ ColumnLayout {
         wrapMode: Text.Wrap
     }
 
+    EditRegionMoves {
+        Layout.fillWidth: true
+        owner: tool
+    }
+
     EditRegionRows {
         Layout.fillWidth: true
         page: tool.page
         zones: tool.zones
-    }
-
-    EditRegionMoves {
-        Layout.fillWidth: true
-        owner: tool
     }
 
     EditRegionStraight {
@@ -164,7 +164,7 @@ ColumnLayout {
 
     QQC2.Label {
         Layout.fillWidth: true
-        text: App.tr("A region is a part of the picture between depth jumps; each moves as one piece. Click regions on the picture or tick them here, then join them or move them nearer or farther. To cut a region in two, turn on Split along a stroke and draw across it.")
+        text: App.tr("Each region moves as one piece.")
         wrapMode: Text.Wrap
         font: Kirigami.Theme.smallFont
     }
