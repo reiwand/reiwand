@@ -132,6 +132,11 @@
 - `elsewhere() {`: the next try must not go back to the mirror that trickled: with the runner's mirror list (`/etc/apt/apt-mirrors.txt`, `CI_APT_MIRRORS`) its first mirror is dropped; with plain sources a regional `*.archive.ubuntu.com` becomes `archive.ubuntu.com`. On 1 December 2026 the EC2 mirror served `libclang-18-dev` (28.8 MB) in eight minutes, and Clippy and a test shard ran out of their 20 minutes installing packages
 - `.github/actions/apt`: the *Checks* jobs install through this action, which restores the downloads master saved (`apt-<job>-<hash of the packages>`, a pull request can read the caches of master) and saves them only on master; the step stops at 14 minutes so a job names it when it gives up
 
+### `scripts/ci-cache-drop.py`
+
+- `def main(prefix):`: deletes the caches of this branch whose key starts with <prefix>. The Flatpak jobs run it on master right before saving their builder state (1.4 to 2.7 GB per architecture), so only one generation of it ever sits in the 10 GB the repository gets and master's other caches are not evicted. A failure only warns. GH_TOKEN=<token> scripts/ci-cache-drop.py <key-prefix>
+- `scripts/ci-cache-clean.sh`: besides older generations and caches idle for six days, it deletes every `flatpak-` cache of a branch other than master; branches only restore master's builder state and never save their own.
+
 ### `scripts/discard.sh`
 
 - `discard() {`: discard DIR...: removes the folders a test made for itself. A folder that still has something mounted in it stays where it is, and the removal never crosses into another file system.

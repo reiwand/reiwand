@@ -79,6 +79,17 @@ got=$(
 )
 expect "generations are judged within one branch" "$got" "2 "
 
+fs=flatpak-state-x86_64-ffffffff
+got=$(
+  {
+    cache 1 "$fs-11111111" refs/heads/change/x 2026-11-12T10:10:00Z 2026-11-12T10:10:00Z 2700
+    cache 2 "$fs-22222222" $m 2026-11-12T10:20:00Z 2026-11-12T10:20:00Z 2700
+    cache 3 "$new" refs/heads/change/x 2026-11-12T10:10:00Z 2026-11-12T10:10:00Z 600
+    cache 4 flatpak-rust-x86_64-app-ffffffff-11111111 refs/heads/change/x 2026-11-01T10:00:00Z 2026-11-01T10:00:00Z 1000
+  } | run 2026-11-12T10:00:00Z 2026-11-12T10:30:00Z
+)
+expect "Flatpak state of a branch goes, the one of master and other branch caches stay" "$got" "1 4 "
+
 printf '#!/bin/sh\nexit 1\n' > "$work/gh"
 chmod +x "$work/gh"
 status=0

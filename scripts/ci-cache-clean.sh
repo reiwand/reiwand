@@ -40,9 +40,13 @@ plan=$(jq -c --arg started "$started" --arg now "$now" --argjson age "$max_age_d
       | map(select(.id as $id | $keep | index($id) | not) | . + {reason: "older generation of the same cache"})
     ) | add // []) as $old
   | ($old | map(.id)) as $old_ids
-  | [$all[] | select(.used < $cutoff and .created < $run and (.id as $id | $old_ids | index($id) | not))
+  | [$all[] | select(.ref != "refs/heads/master" and (.key | startswith("flatpak-"))
+      and (.id as $id | $old_ids | index($id) | not))
+      | . + {reason: "Flatpak build state of a branch"}] as $branch
+  | ($old_ids + ($branch | map(.id))) as $gone
+  | [$all[] | select(.used < $cutoff and .created < $run and (.id as $id | $gone | index($id) | not))
       | . + {reason: "not read for more than \($age) days"}] as $idle
-  | {total: ($all | map(.size_in_bytes) | add // 0), count: ($all | length), delete: ($old + $idle)}
+  | {total: ($all | map(.size_in_bytes) | add // 0), count: ($all | length), delete: ($old + $branch + $idle)}
 ' <<< "$listing") || skip "the cache plan could not be computed"
 
 gb() { awk -v b="$1" 'BEGIN { printf "%.2f", b / 1e9 }'; }

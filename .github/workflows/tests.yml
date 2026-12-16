@@ -584,10 +584,7 @@ jobs:
 
       - name: Qt, Qt WebEngine and Kirigami from pinned sources
         if: steps.cache.outputs.cache-hit != 'true'
-        run: |
-          scripts/ci-apt.sh gettext libgl-dev libegl-dev libpipewire-0.3-dev libepoxy-dev libdrm-dev libgbm-dev \
-            libva-dev libavcodec-dev libavformat-dev libavfilter-dev libswscale-dev libmount-dev
-          scripts/qt-prefix.sh /opt/reiwand/qt
+        run: scripts/qt-prefix-ci.sh
 
       - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         if: steps.cache.outputs.cache-hit != 'true'
@@ -618,11 +615,15 @@ jobs:
       - name: Folder of the Qt prefix
         run: sudo install -d -o "$USER" /opt/reiwand
 
-      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+      - id: qt
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: /opt/reiwand/qt
           key: qt-prefix-${{ hashFiles('packaging/appimage/qt.lock', 'scripts/qt-prefix.sh', 'scripts/tools.sh') }}
-          fail-on-cache-miss: true
+
+      - name: Qt prefix built again, its cache is gone
+        if: steps.qt.outputs.cache-hit != 'true'
+        run: scripts/qt-prefix-ci.sh
 
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
 
@@ -683,11 +684,15 @@ jobs:
       - name: Folder of the Qt prefix
         run: sudo install -d -o "$USER" /opt/reiwand
 
-      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+      - id: qt
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: /opt/reiwand/qt
           key: qt-prefix-${{ hashFiles('packaging/appimage/qt.lock', 'scripts/qt-prefix.sh', 'scripts/tools.sh') }}
-          fail-on-cache-miss: true
+
+      - name: Qt prefix built again, its cache is gone
+        if: steps.qt.outputs.cache-hit != 'true'
+        run: scripts/qt-prefix-ci.sh
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -882,6 +887,9 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
+    permissions:
+      actions: write
+      contents: read
     env:
       REIWAND_VERSION: ${{ needs.version.outputs.informational }}
     container:
@@ -943,14 +951,25 @@ jobs:
         run: |
           python3 scripts/flatpak-times.py record .flatpak-builder/ccache/reiwand-files
           rm -rf --one-file-system .flatpak-builder/build .flatpak-builder/rofiles
+          target=.flatpak-builder/ccache/cargo-target/release
+          for bin in reiwandd reiwand-ctl reiwand-web reiwand-app; do
+            rm -f "$target/$bin" "$target/deps/$(echo "$bin" | tr - _)"-[0-9a-f]*
+          done
           {
             echo "### Flatpak builder state (${{ matrix.arch }})"
             echo '```'
-            du -sh .flatpak-builder/* .flatpak-builder/ccache/cargo-target 2>/dev/null || true
+            du -sh .flatpak-builder/* .flatpak-builder/ccache/* 2>/dev/null || true
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Older builder states of master
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci-cache-drop.py "flatpak-state-${{ matrix.arch }}-"
 
       - name: Keep the builder state for the next build
+        if: github.ref == 'refs/heads/master'
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: .flatpak-builder

@@ -152,7 +152,8 @@ appimagetool, linuxdeploy or update information. The app and the web helper carr
 `scripts/qt-prefix.sh <dir>` makes a Qt prefix from the conda-forge packages listed with their
 SHA-256 in `packaging/appimage/qt.lock` (Qt 6.12.1, Qt WebEngine, CMake and their libraries,
 installed with a pinned micromamba) and builds extra-cmake-modules, Kirigami, KCoreAddons and KI18n
-6.32 and KPipeWire 6.8.3 (the live previews of the app) from pinned commits; the CI keeps that prefix in its cache, builds `reiwand-app` and `reiwand-web` against it
+6.32 and KPipeWire 6.8.3 (the live previews of the app) from pinned commits; the CI keeps that prefix in its cache (a job that finds the cache gone builds the prefix
+again with `scripts/qt-prefix-ci.sh` instead of failing), builds `reiwand-app` and `reiwand-web` against it
 (`QMAKE=<dir>/bin/qmake6`) and `package.sh` takes it in `REIWAND_QT_PREFIX`.
 `scripts/qt-bundle.py` copies into `qt/` the plugins, the QML modules, `QtWebEngineProcess`, the
 engine's resources and the licences, then every library those files and the two programs load
