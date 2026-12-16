@@ -524,6 +524,7 @@ jobs:
           packaging/flatpak/sources.sh
           printf '%s\n' "${{ matrix.crates }}" > target/flatpak-src/PART
           tar -C target/flatpak-src -rf target/flatpak-src.tar ./PART
+          packaging/flatpak/seal.sh packaging/flatpak/rust.yml
 
       - name: Qt WebEngine base application
         run: |
@@ -535,8 +536,13 @@ jobs:
         timeout-minutes: 40
         run: |
           packaging/flatpak/clock.sh mark compile
+          set -o pipefail
           flatpak-builder --arch=${{ matrix.arch }} --ccache --build-only --disable-rofiles-fuse --install-deps-from=flathub \
-            --force-clean --state-dir=.flatpak-builder build-rust packaging/flatpak/rust.yml
+            --force-clean --state-dir=.flatpak-builder build-rust packaging/flatpak/sealed-rust.yml 2>&1 | tee build-rust.log
+          if grep -q '^Cache hit for reiwand' build-rust.log; then
+            echo "::error::the Rust module came from the builder cache although its sources carry this commit: the binaries would be stale"
+            exit 1
+          fi
           mkdir -p bins
           for bin in $(sed 's/-p //g' target/flatpak-src/PART); do cp ".flatpak-builder/ccache/cargo-target/release/$bin" bins/; done
           packaging/flatpak/clock.sh mark done
@@ -629,6 +635,8 @@ jobs:
       - name: Programs built by the Rust jobs
         run: |
           chmod 755 target/flatpak-prebuilt/*
+          tar -C target/flatpak-prebuilt -cf target/flatpak-prebuilt.tar .
+          packaging/flatpak/seal.sh packaging/flatpak/io.github.reiwand.Reiwand.yml
           packaging/flatpak/clock.sh mark base
 
       - name: Qt WebEngine base application
@@ -642,7 +650,7 @@ jobs:
       - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3
         timeout-minutes: 20
         with:
-          manifest-path: packaging/flatpak/io.github.reiwand.Reiwand.yml
+          manifest-path: packaging/flatpak/sealed-io.github.reiwand.Reiwand.yml
           arch: ${{ matrix.arch }}
           cache: true
           restore-cache: false

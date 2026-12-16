@@ -193,14 +193,24 @@ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/fl
 packaging/flatpak/sources.sh            # copies to target/flatpak-src(.tar) and generates cargo-sources.json
 echo "-p reiwandd -p reiwand-ctl -p reiwand-web -p reiwand-app" > target/flatpak-src/PART
 tar -C target/flatpak-src -rf target/flatpak-src.tar ./PART
+packaging/flatpak/seal.sh packaging/flatpak/rust.yml
 flatpak-builder --user --ccache --build-only --install-deps-from=flathub --force-clean \
-  --state-dir=target/flatpak-builder target/flatpak-rust packaging/flatpak/rust.yml
+  --state-dir=target/flatpak-builder target/flatpak-rust packaging/flatpak/sealed-rust.yml
 mkdir -p target/flatpak-prebuilt
 cp target/flatpak-builder/ccache/cargo-target/release/{reiwandd,reiwand-ctl,reiwand-web,reiwand-app} target/flatpak-prebuilt/
+tar -C target/flatpak-prebuilt -cf target/flatpak-prebuilt.tar .
+packaging/flatpak/seal.sh packaging/flatpak/io.github.reiwand.Reiwand.yml
 flatpak-builder --user --install --install-deps-from=flathub --force-clean \
   --state-dir=target/flatpak-builder target/flatpak \
-  packaging/flatpak/io.github.reiwand.Reiwand.yml
+  packaging/flatpak/sealed-io.github.reiwand.Reiwand.yml
 ```
+
+`seal.sh` writes a copy of a manifest (`sealed-*.yml`, not tracked) with the SHA-256 of each local
+tar it names. `flatpak-builder` keys its cache of a module on what the manifest says about the
+sources, and a local archive without a checksum does not key on its bytes: without the seal a
+changed source tree was taken from the cache unbuilt; with it, any changed byte builds the module
+again (Cargo then compiles only what changed). The Rust jobs of the CI also fail with that reason if
+the Rust module ever comes from the cache.
 
 The Rust programs are built apart, by `rust.yml` (the same SDK, base, flags and module name as the
 app, so the same paths end up in the binaries), with `--build-only` since that manifest makes no
