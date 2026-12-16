@@ -39,6 +39,34 @@ trickles (see `scripts/ci-apt.sh` in `notes/platforms.md`). The *Release* workfl
 with the end-to-end, compositor and Flatpak tests, is the *Tests* workflow
 (`.github/workflows/tests.yml`), which is launched by hand.
 
+Rules every CI build follows (the Flatpak build further down is the worked example):
+
+- **A long build keeps a cache between runs.** Master saves it; branches and pull requests only
+  restore master's (a branch can read the caches of the default branch) and never save their own,
+  so a trial run adds nothing to the 10 GB GitHub gives the repository. A cache that changes with
+  every commit keeps one generation per key family: the job deletes master's previous one right
+  before saving (`scripts/ci-cache-drop.py`), and the *Cache cleanup* job
+  (`scripts/ci-cache-clean.sh`) removes older generations, caches idle for six days and any
+  branch's Flatpak state. A job that finds a cache gone rebuilds what it held instead of failing.
+- **Nothing that changes every commit reaches a crate others build on.** The version, dates,
+  `SOURCE_DATE_EPOCH` and file or directory times all invalidate every crate that reads them and
+  everything above it. The version is read only by the programs (see `REIWAND_VERSION` below); the
+  Flatpak build runs Cargo without `SOURCE_DATE_EPOCH` (`env -u` in the manifest) and
+  `scripts/flatpak-times.py` gives the files and folders whose content did not change since the
+  last build an old fixed time, so Cargo and the build scripts see them as unchanged.
+- **No step makes an artifact nobody publishes or uses.** An intermediate format is replaced by the
+  one the next job reads (the Flatpak jobs hand over their OSTree repository, not a bundle that
+  was only imported again).
+- **A normal run stays under half of its job's time limit**, so a slow runner does not cancel it.
+  A long step has its own `timeout-minutes` under the job's, so a run that takes too long stops at
+  a named step and still writes its report.
+- **A long job writes its minutes per step into the job summary** (`packaging/flatpak/clock.sh
+  mark <step>` and `report`), with whether its cache was hit and, when it stopped early, at which
+  step.
+- **A local archive source of a Flatpak module carries its SHA-256**
+  (`packaging/flatpak/seal.sh`), so a changed source always builds the module again instead of
+  coming from the builder's cache.
+
 `reiwand-app --check` goes through each page with test data, opens the details of an item, the
 image editor and the scene editor, and fails on any QML warning or if it does not finish in 240 s.
 In the scene editor it opens and uses the curve dialog, the timeline menu with its panel, the
