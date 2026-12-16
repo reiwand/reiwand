@@ -32,7 +32,8 @@ pub use crate::action::{DepthMapEdit, RampEdit, RampFormat, RampStop};
 pub use crate::action::{FigureEdit, Stop};
 
 pub fn layer<'a>(doc: &'a Value, id: &str) -> Result<(String, &'a Value)> {
-    let path = find(doc, id)?;
+    let found = find(doc, id)?;
+    let path = found;
     Ok((
         path.clone(),
         doc.pointer(&path)
