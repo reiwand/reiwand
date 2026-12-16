@@ -12,6 +12,9 @@ QtObject {
     }
 
     function exercise() {
+        const boxes = Qt.createComponent("ControlBoxCheck.qml").createObject(frame);
+        boxes.exercise(frame);
+        boxes.destroy();
         const block = frame.nowBlock;
         const before = App.backend.jobs;
         const words = "the server answered with a reason that goes on and on, about a certificate that expired and no newer one offered, then a second clause, and a third one that is longer still";

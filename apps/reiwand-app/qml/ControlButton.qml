@@ -16,6 +16,13 @@ Item {
     property string tip: ""
     property string reason: ""
     readonly property bool hovered: hover.hovered && !off
+    readonly property bool last: {
+        const shown = Array.from(parent?.children ?? []).filter(item => item.visible);
+        return shown.length > 0 && shown[shown.length - 1] === control;
+    }
+    readonly property real start: first ? 0 : Look.line
+    readonly property alias fill: fill
+    readonly property alias glyph: glyph
     default property alias extra: more.data
 
     signal clicked
@@ -47,8 +54,16 @@ Item {
     }
 
     Rectangle {
+        id: fill
+
         anchors.fill: parent
-        radius: Look.radius
+        anchors.topMargin: Look.line
+        anchors.bottomMargin: Look.line
+        anchors.leftMargin: control.start
+        topLeftRadius: control.first ? Look.radius - Look.line : 0
+        bottomLeftRadius: topLeftRadius
+        topRightRadius: control.last ? Look.radius - Look.line : 0
+        bottomRightRadius: topRightRadius
         color: !control.lights ? "transparent" : tap.pressed ? Look.nightLine : control.hovered ? Look.nightHigh : "transparent"
     }
 
@@ -62,13 +77,15 @@ Item {
     Row {
         id: row
 
-        x: Look.e4 - Look.e1
+        x: control.start + Math.round((control.width - control.start - implicitWidth) / 2)
         opacity: control.off ? (control.text === "" ? 0.4 : 0.6) : 1
         anchors.verticalCenter: parent.verticalCenter
         spacing: Look.e2
         LayoutMirroring.enabled: control.trailing
 
         IconImage {
+            id: glyph
+
             visible: control.icon !== ""
             anchors.verticalCenter: parent.verticalCenter
             name: control.icon
