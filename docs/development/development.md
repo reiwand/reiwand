@@ -215,15 +215,19 @@ Every permission in the `finish-args` of the manifest has a row with its reason 
 is kept or sent unless it says so. A permission without its row fails the test
 `every_permission_of_the_flatpak_has_its_reason_on_the_flatpak_page` of `reiwand-app`.
 
-When a version is published, the *Flatpak repository on Pages* job adds both bundles to the
-Flatpak (OSTree) repository on the `gh-pages` branch with `scripts/flatpak-repo.sh`: it signs the
+The *Flatpak bundle* jobs of the release workflow hand over the builder's OSTree repository as
+one tar file per architecture (`flatpak-repo-<arch>.tar`), not a bundle: making a bundle compresses
+the whole application again and took 4 to 5 minutes of each job.
+When a version is published, the *Flatpak repository on Pages* job pulls the application commit
+of both architectures from those repositories into the Flatpak (OSTree) repository on the `gh-pages` branch with `scripts/flatpak-repo.sh`: it signs the
 commits and the summary with the key in the `FLATPAK_GPG_PRIVATE_KEY` secret (it refuses any key
 other than the one in `packaging/flatpak/repo-key.asc`), keeps only the newest commit of each
 architecture plus a static delta from the previous one, writes `reiwand.flatpakrepo` and
 `io.github.reiwand.Reiwand.flatpakref`, and rebuilds the bundles with the repository's address and
-key so they update from it. `scripts/pages-publish.sh` pushes the branch as a single commit (the
+key so they update from it, both architectures at once. `scripts/pages-publish.sh` pushes the branch as a single commit (the
 objects of older versions do not stay in its history) and leaves the rest of the site alone. The
-release then attaches those bundles; if the job fails, it attaches the bundles as built. Pages
+release then attaches those bundles; if the job fails, it attaches bundles made from the build repositories with
+`scripts/flatpak-bundles.sh`. Pages
 serves the `gh-pages` branch (repository settings, *Pages*, *Deploy from a branch*). With each published version the *Documentation on Pages* job
 also builds this documentation as a website with `scripts/docs-site.sh` (`docs-site.py` and
 pandoc; each page of `docs/` becomes an HTML page at the same path, links between pages follow and

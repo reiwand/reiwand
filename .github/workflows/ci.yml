@@ -488,15 +488,12 @@ jobs:
         include:
           - arch: x86_64
             runner: ubuntu-24.04
-            bundle: reiwand.flatpak
           - arch: aarch64
             runner: ubuntu-24.04-arm
-            bundle: reiwand-aarch64.flatpak
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     env:
       REIWAND_VERSION: ${{ needs.version.outputs.informational }}
-      BUNDLE: ${{ matrix.bundle }}
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11@sha256:b0a8a2acb9e420dd0e3e083ff552bea5a817e17e41532f1d2287ff49ef9aae0e
       options: --privileged
@@ -534,12 +531,15 @@ jobs:
       - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3
         with:
           manifest-path: packaging/flatpak/io.github.reiwand.Reiwand.yml
-          bundle: ${{ matrix.bundle }}
           arch: ${{ matrix.arch }}
           cache: true
           restore-cache: false
           save-cache: false
           upload-artifact: false
+          build-bundle: false
+
+      - name: Build repository as one file
+        run: tar -cf "flatpak-repo-${{ matrix.arch }}.tar" repo
 
       - name: Record what this build compiled
         run: |
@@ -561,9 +561,10 @@ jobs:
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
           name: flatpak-${{ matrix.arch }}
-          path: ${{ matrix.bundle }}
+          path: flatpak-repo-${{ matrix.arch }}.tar
           if-no-files-found: error
           retention-days: 7
+          compression-level: 0
 
   server:
     name: Server image build
@@ -768,6 +769,13 @@ jobs:
           pattern: flatpak-*
           path: bundles
           merge-multiple: true
+
+      - name: Bundles as built
+        if: needs.flatpak.result == 'success' && needs.flatpak-repo.result != 'success'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends flatpak ostree
+          scripts/flatpak-bundles.sh bundles
 
       - name: Bundles that update from the Flatpak repository
         if: needs.flatpak.result == 'success' && needs.flatpak-repo.result == 'success'

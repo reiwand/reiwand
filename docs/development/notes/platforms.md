@@ -142,10 +142,14 @@
 
 ### `scripts/flatpak-repo.sh`
 
-- `set -euo pipefail`: Adds the release's Flatpak bundles to the signed Flatpak repository published on GitHub Pages and writes the bundles again so that a bundle installed by hand also updates from that repository with `flatpak update`. Each architecture keeps only its newest commit plus a static delta from the previous one (a bundle is about 140 MB and Pages serves at most 1 GB); older installations pull the objects one by one. FLATPAK_GPG_PRIVATE_KEY=<armored key> PAGES_URL=https://<owner>.github.io/<repo> \ scripts/flatpak-repo.sh <bundles-dir> <pages-dir> <out-dir> The repository lands in <pages-dir>/flatpak/repo, next to reiwand.flatpakrepo and io.github.reiwand.Reiwand.flatpakref; nothing else in <pages-dir> is touched.
+- `set -euo pipefail`: Adds the application commits of the release's Flatpak build repositories (flatpak-repo-<arch>.tar, the same commits a bundle carries) to the signed Flatpak repository published on GitHub Pages and writes the bundles again so that a bundle installed by hand also updates from that repository with `flatpak update`. Each architecture keeps only its newest commit plus a static delta from the previous one (a bundle is about 140 MB and Pages serves at most 1 GB); older installations pull the objects one by one. FLATPAK_GPG_PRIVATE_KEY=<armored key> PAGES_URL=https://<owner>.github.io/<repo> \ scripts/flatpak-repo.sh <build-repos-dir> <pages-dir> <out-dir> The repository lands in <pages-dir>/flatpak/repo, next to reiwand.flatpakrepo and io.github.reiwand.Reiwand.flatpakref; nothing else in <pages-dir> is touched.
 - `MAX_SITE_MB=${MAX_SITE_MB:-900} MAX_FILE_MB=95`: Pages serves at most 1 GB and git refuses files over 100 MB.
 - `mkdir -p "$REPO"/{extensions,objects,state,tmp/cache,refs/heads,refs/m`: Git keeps no empty folders, and OSTree fails without these in a repository checked out from Pages.
 - `for pair in "${BUNDLES[@]}"; do`: The bundles keep the branch the builder gave them; existing installations follow that branch.
+
+### `scripts/flatpak-bundles.sh`
+
+- `set -euo pipefail`: Makes the plain Flatpak bundles (reiwand.flatpak, reiwand-aarch64.flatpak) from the build repositories flatpak-repo-<arch>.tar in <dir>, both at once, with the arguments the flatpak-builder action used; the release attaches them when the repository on Pages could not be updated. scripts/flatpak-bundles.sh <dir>
 
 ### `scripts/integration-library.sh`
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-IN=${1:?usage: $0 <bundles-dir> <pages-dir> <out-dir>} SITE=${2:?} OUT=${3:?}
+IN=${1:?usage: $0 <build-repos-dir> <pages-dir> <out-dir>} SITE=${2:?} OUT=${3:?}
 APP=io.github.reiwand.Reiwand
 FPR=ED7DBF97B0FDAB342EAFD71B75EB90CABD545C98
 KEY=$(dirname "$0")/../packaging/flatpak/repo-key.asc
@@ -33,9 +33,14 @@ for pair in "${BUNDLES[@]}"; do
   [ -z "${before[$arch]}" ] || before[$arch]=$(ostree rev-parse --repo="$REPO" "${before[$arch]}")
 done
 for pair in "${BUNDLES[@]}"; do
-  bundle=${pair#*:}
-  test -s "$IN/$bundle" || fail "$IN/$bundle is missing"
-  flatpak build-import-bundle --no-update-summary "${SIGN[@]}" "$REPO" "$IN/$bundle"
+  arch=${pair%%:*}
+  test -s "$IN/flatpak-repo-$arch.tar" || fail "$IN/flatpak-repo-$arch.tar is missing"
+  mkdir "$GNUPGHOME/$arch"
+  tar -C "$GNUPGHOME/$arch" -xf "$IN/flatpak-repo-$arch.tar"
+  ref=$(ostree refs --repo="$GNUPGHOME/$arch/repo" | grep "^app/$APP/$arch/") || fail "no $APP for $arch in $IN"
+  ostree pull-local --repo="$REPO" "$GNUPGHOME/$arch/repo" "$ref"
+  flatpak build-sign --arch="$arch" "${SIGN[@]}" "$REPO" "$APP" "${ref##*/}"
+  rm -rf --one-file-system "${GNUPGHOME:?}/$arch"
 done
 for pair in "${BUNDLES[@]}"; do
   arch=${pair%%:*}
@@ -72,11 +77,14 @@ GPGKey=$GPGKEY
 EOF
 touch "$SITE/.nojekyll"
 
+pids=()
 for pair in "${BUNDLES[@]}"; do
   arch=${pair%%:*} bundle=${pair#*:}
   flatpak build-bundle --arch="$arch" --repo-url="$URL/repo/" --runtime-repo="$FLATHUB" \
-    --gpg-keys="$GNUPGHOME/repo-key.gpg" "$REPO" "$OUT/$bundle" "$APP" "$BRANCH"
+    --gpg-keys="$GNUPGHOME/repo-key.gpg" "$REPO" "$OUT/$bundle" "$APP" "$BRANCH" &
+  pids+=("$!")
 done
+for pid in "${pids[@]}"; do wait "$pid"; done
 
 big=$(find "$SITE" -path "$SITE/.git" -prune -o -type f -size +"${MAX_FILE_MB}"M -print)
 [ -z "$big" ] || fail "files over $MAX_FILE_MB MB cannot go to Pages: $big"
