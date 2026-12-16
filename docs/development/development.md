@@ -191,10 +191,24 @@ come from Flathub:
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 packaging/flatpak/sources.sh            # copies to target/flatpak-src(.tar) and generates cargo-sources.json
+echo "-p reiwandd -p reiwand-ctl -p reiwand-web -p reiwand-app" > target/flatpak-src/PART
+tar -C target/flatpak-src -rf target/flatpak-src.tar ./PART
+flatpak-builder --user --ccache --build-only --install-deps-from=flathub --force-clean \
+  --state-dir=target/flatpak-builder target/flatpak-rust packaging/flatpak/rust.yml
+mkdir -p target/flatpak-prebuilt
+cp target/flatpak-builder/ccache/cargo-target/release/{reiwandd,reiwand-ctl,reiwand-web,reiwand-app} target/flatpak-prebuilt/
 flatpak-builder --user --install --install-deps-from=flathub --force-clean \
   --state-dir=target/flatpak-builder target/flatpak \
   packaging/flatpak/io.github.reiwand.Reiwand.yml
 ```
+
+The Rust programs are built apart, by `rust.yml` (the same SDK, base, flags and module name as the
+app, so the same paths end up in the binaries), with `--build-only` since that manifest makes no
+app; the Cargo target lives in the builder's ccache folder and stays between builds. The app
+manifest takes the programs from `target/flatpak-prebuilt`. The CI builds them in four jobs at once
+(each architecture in two parts: the app and web view, and the service and command line), each with
+its own builder state in the cache, and writes the minutes of each step in the summary of the job;
+a step that passes its limit stops there and the summary says which.
 
 Only the programs read `REIWAND_VERSION` at build time (`reiwand_core::built_version!()` in
 `reiwandd`, `reiwand-app`, `reiwand-ctl`, `reiwand-web`, the Android library and

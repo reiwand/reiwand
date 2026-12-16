@@ -868,9 +868,104 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  flatpak-rust:
+    name: Flatpak Rust (${{ matrix.arch }}, ${{ matrix.part }})
+    needs: version
+    if: needs.version.outputs.rust == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04, part: app, crates: -p reiwand-app -p reiwand-web }
+          - { arch: x86_64, runner: ubuntu-24.04, part: daemon, crates: -p reiwandd -p reiwand-ctl }
+          - { arch: aarch64, runner: ubuntu-24.04-arm, part: app, crates: -p reiwand-app -p reiwand-web }
+          - { arch: aarch64, runner: ubuntu-24.04-arm, part: daemon, crates: -p reiwandd -p reiwand-ctl }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    env:
+      REIWAND_VERSION: ${{ needs.version.outputs.informational }}
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11@sha256:b0a8a2acb9e420dd0e3e083ff552bea5a817e17e41532f1d2287ff49ef9aae0e
+      options: --privileged
+      volumes:
+        - flatpak-installation:/var/lib/flatpak
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: state
+        name: Restore the Rust builder state of the last build
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .flatpak-builder
+          key: flatpak-rust-${{ matrix.arch }}-${{ matrix.part }}-${{ hashFiles('packaging/flatpak/rust.yml', 'Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            flatpak-rust-${{ matrix.arch }}-${{ matrix.part }}-${{ hashFiles('packaging/flatpak/rust.yml', 'Cargo.lock') }}-
+            flatpak-rust-${{ matrix.arch }}-${{ matrix.part }}-
+
+      - name: Sources of this part
+        run: |
+          packaging/flatpak/clock.sh mark sources
+          python3 scripts/flatpak-times.py keep .flatpak-builder/ccache/reiwand-files .flatpak-builder/ccache/cargo-target
+          mkdir -p .flatpak-builder/ccache
+          printf 'max_size = 1G\n' > .flatpak-builder/ccache/ccache.conf
+          packaging/flatpak/sources.sh
+          printf '%s\n' "${{ matrix.crates }}" > target/flatpak-src/PART
+          tar -C target/flatpak-src -rf target/flatpak-src.tar ./PART
+
+      - name: Qt WebEngine base application
+        run: |
+          packaging/flatpak/clock.sh mark base
+          flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install -y --noninteractive flathub io.qt.qtwebengine.BaseApp//6.11
+
+      - name: Rust compile
+        timeout-minutes: 40
+        run: |
+          packaging/flatpak/clock.sh mark compile
+          flatpak-builder --arch=${{ matrix.arch }} --ccache --build-only --disable-rofiles-fuse --install-deps-from=flathub \
+            --force-clean --state-dir=.flatpak-builder build-rust packaging/flatpak/rust.yml
+          mkdir -p bins
+          for bin in $(sed 's/-p //g' target/flatpak-src/PART); do cp ".flatpak-builder/ccache/cargo-target/release/$bin" bins/; done
+          packaging/flatpak/clock.sh mark done
+
+      - name: Record what this build compiled
+        run: |
+          python3 scripts/flatpak-times.py record .flatpak-builder/ccache/reiwand-files
+          rm -rf --one-file-system .flatpak-builder/build .flatpak-builder/rofiles build-rust
+
+      - name: Keep the Rust builder state for the next build
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .flatpak-builder
+          key: ${{ steps.state.outputs.cache-primary-key }}
+
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: flatpak-bin-${{ matrix.arch }}-${{ matrix.part }}
+          path: bins/
+          if-no-files-found: error
+          retention-days: 1
+
+      - if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: flatpak-cargo-timings-${{ matrix.arch }}-${{ matrix.part }}
+          path: .flatpak-builder/ccache/cargo-target/cargo-timings/cargo-timing.html
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Time per step
+        if: always()
+        env:
+          CACHE_HIT: ${{ steps.state.outputs.cache-hit == 'true' && 'exact' || steps.state.outputs.cache-matched-key != '' && 'earlier commit' || 'none (cold)' }}
+        run: packaging/flatpak/clock.sh report "Rust ${{ matrix.arch }} ${{ matrix.part }}"
+
   flatpak:
     name: Flatpak bundle (${{ matrix.arch }})
-    needs: version
+    needs: [version, flatpak-rust]
     if: needs.version.outputs.rust == 'true'
     strategy:
       fail-fast: false
@@ -881,7 +976,7 @@ jobs:
           - arch: aarch64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 30
     env:
       REIWAND_VERSION: ${{ needs.version.outputs.informational }}
     container:
@@ -910,15 +1005,32 @@ jobs:
           mkdir -p .flatpak-builder/ccache
           printf 'max_size = 1G\n' > .flatpak-builder/ccache/ccache.conf
 
-      - name: Tracked sources, vendored Cargo sources and version
-        run: packaging/flatpak/sources.sh
+      - name: Tracked sources and version
+        run: |
+          packaging/flatpak/clock.sh mark sources
+          packaging/flatpak/sources.sh
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: flatpak-bin-${{ matrix.arch }}-*
+          merge-multiple: true
+          path: target/flatpak-prebuilt
+
+      - name: Programs built by the Rust jobs
+        run: |
+          chmod 755 target/flatpak-prebuilt/*
+          packaging/flatpak/clock.sh mark base
 
       - name: Qt WebEngine base application
         run: |
           flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           flatpak install -y --noninteractive flathub io.qt.qtwebengine.BaseApp//6.11
 
+      - name: Mark the bundle
+        run: packaging/flatpak/clock.sh mark bundle
+
       - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3
+        timeout-minutes: 20
         with:
           manifest-path: packaging/flatpak/io.github.reiwand.Reiwand.yml
           arch: ${{ matrix.arch }}
@@ -959,6 +1071,12 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+
+      - name: Time per step
+        if: always()
+        run: |
+          packaging/flatpak/clock.sh mark done
+          packaging/flatpak/clock.sh report "Bundle ${{ matrix.arch }}"
 
   flatpak-daemon:
     name: Flatpak daemon (${{ matrix.arch }})
