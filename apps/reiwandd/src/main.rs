@@ -128,7 +128,7 @@ use tracing_subscriber::EnvFilter;
 
 #[derive(Parser)]
 #[command(
-    version = VERSION,
+    version = reiwand_core::version(),
     about = "Renders wallpapers and shows them through PipeWire streams, layer-shell surfaces or X11 windows"
 )]
 pub(crate) struct Args {
@@ -144,10 +144,8 @@ pub(crate) struct Args {
     pub(crate) layer_namespace: Option<String>,
 }
 
-const VERSION: &str = reiwand_core::built_version!();
-
 fn main() -> anyhow::Result<()> {
-    reiwand_core::set_version(VERSION);
+    reiwand_core::set_version(reiwand_core::built_version!());
     reiwand_core::message::install(reiwand_messages::CATALOGS);
     reiwand_plugin::serve_if_asked();
     reiwand_scene::serve_check();

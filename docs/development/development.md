@@ -244,6 +244,11 @@ Only the programs read `REIWAND_VERSION` at build time (`reiwand_core::built_ver
 libraries read it with `reiwand_core::version()`, so a new version recompiles only the programs,
 not the whole workspace.
 
+The Flatpak compiles none of them with it: each program keeps a 128-byte slot that starts with
+`reiwand-version-stamp:`, and `packaging/stamp-version.py <version> <programs…>` writes the version
+there in the installed copies after the build. A stamped version wins over the built one, so a new
+version recompiles nothing and the programs print the same text.
+
 With `REIWAND_VERSION`, `sources.sh` puts that version in the copy (without it, that of
 `Cargo.toml`) and `packaging/flatpak/releases.sh` writes the `<releases>` list into the metainfo of
 the copy: that version with the date of the last commit and the news and fixes since the previous

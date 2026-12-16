@@ -6,7 +6,7 @@ use clap::{Parser, Subcommand};
 use reiwand_core::Fit;
 
 #[derive(Parser, Debug)]
-#[command(name = "reiwand-ctl", version = crate::VERSION, about = "Control the Reiwand daemon")]
+#[command(name = "reiwand-ctl", version = reiwand_core::version(), about = "Control the Reiwand daemon")]
 pub struct Cli {
     #[command(subcommand)]
     pub command: Command,

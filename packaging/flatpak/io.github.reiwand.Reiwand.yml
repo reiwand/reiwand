@@ -82,8 +82,9 @@ modules:
       - for c in rustc cargo rust-std; do rust-$c/install.sh --prefix=/run/build/reiwand/rust --disable-ldconfig; done
       - if [ -d /run/ccache ]; then mkdir -p /run/ccache/cargo-target && ln -sfn /run/ccache/cargo-target target; fi
       - find cargo/vendor -exec touch -h -d @946684800 {} +
-      - REIWAND_VERSION=$(cat VERSION 2>/dev/null) env -u SOURCE_DATE_EPOCH cargo build --release --offline --locked -p reiwandd -p reiwand-ctl -p reiwand-web -p reiwand-app
+      - env -u SOURCE_DATE_EPOCH -u REIWAND_VERSION cargo build --release --offline --locked -p reiwandd -p reiwand-ctl -p reiwand-web -p reiwand-app
       - install -Dm755 -t /app/bin target/release/reiwandd target/release/reiwand-ctl target/release/reiwand-web target/release/reiwand-app
+      - packaging/stamp-version.py "$(cat VERSION 2>/dev/null)" /app/bin/reiwandd /app/bin/reiwand-ctl /app/bin/reiwand-web /app/bin/reiwand-app
       - install -Dm755 packaging/flatpak/reiwand-plasma.sh /app/bin/reiwand-plasma
       - scripts/translations.sh build
       - install -d /app/share/plasma/wallpapers /app/share/plasma/plasmoids /app/share/dbus-1/services /app/share/applications /app/share/reiwand
@@ -99,7 +100,7 @@ modules:
       - install -Dm644 -t /app/share/metainfo packaging/flatpak/io.github.reiwand.Reiwand.metainfo.xml
       - install -Dm644 -t /app/share/reiwand/examples scenes/LICENSE
       - install -Dm644 -t /app/share/licenses/io.github.reiwand.Reiwand LICENSE packaging/THIRD-PARTY-NOTICES
-      - for scene in scenes/*/; do target/release/reiwand-ctl pack build "$scene" -o "/app/share/reiwand/examples/$(basename "$scene").wpak"; done
+      - for scene in scenes/*/; do /app/bin/reiwand-ctl pack build "$scene" -o "/app/share/reiwand/examples/$(basename "$scene").wpak"; done
     sources:
       - type: archive
         path: ../../target/flatpak-src.tar

@@ -31,6 +31,7 @@ pub mod services;
 pub mod settings;
 pub mod shortcuts;
 pub mod spread;
+mod stamp;
 pub mod stash;
 mod store;
 pub mod stored;
@@ -52,6 +53,7 @@ pub use lock::{Lock, LockShow};
 pub use parallax::{Fill, LAYERS, STANDARD_LAYERS};
 pub use quality::QualityChoice;
 pub use settings::{Library, Models, Pause, Playback, Repos, Transition, TransitionKind};
+pub use stamp::stamped;
 pub use store::{gpu_tier, quality_levels, stopped_effects};
 pub use transition::LessMotion;
 
@@ -60,10 +62,10 @@ static VERSION: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
 #[macro_export]
 macro_rules! built_version {
     () => {
-        match option_env!("REIWAND_VERSION") {
+        $crate::stamped().unwrap_or(match option_env!("REIWAND_VERSION") {
             Some(v) if !v.is_empty() => v,
             _ => concat!(env!("CARGO_PKG_VERSION"), "-local"),
-        }
+        })
     };
 }
 
