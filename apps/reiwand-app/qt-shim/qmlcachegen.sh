@@ -21,6 +21,21 @@ case "$*" in
         ;;
     *) exec "$REAL_QMLCACHEGEN" "$@" ;;
 esac
+unity() {
+    mkdir -p "$run/code"
+    xargs -0 -n 3 sh -c 'printf "%s\n" "$2"' sh < "$run/jobs" > "$run/targets"
+    n=0
+    while read -r target; do
+        mv "$target" "$run/code/$n.cpp"
+        printf '#include "%s"\n' "$run/code/$n.cpp" >> "$run/unity-$((n % 16))"
+        n=$((n + 1))
+    done < "$run/targets"
+    n=0
+    while read -r target; do
+        if [ -e "$run/unity-$n" ]; then mv "$run/unity-$n" "$target"; else : > "$target"; fi
+        n=$((n + 1))
+    done < "$run/targets"
+}
 while [ $# -gt 0 ]; do
     case "$1" in
         -i) qmldir=$2 ;;
@@ -46,6 +61,7 @@ if mkdir "$run/started" 2> /dev/null; then
     if xargs -0 -n 3 -P "$(nproc)" sh -c \
         "exec \"\$REAL_QMLCACHEGEN\" -i \"\$qmldir\" --resource \"\$qrc\" --resource-path \"\$1\" -o \"\$2\" \"\$3\"" sh \
         < "$run/jobs" 2> "$run/errors"; then
+        [ "$mode" = aot ] && unity
         : > "$run/done"
     else
         : > "$run/failed"
