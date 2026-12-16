@@ -95,6 +95,7 @@ fn config(start: &Start, nonce: &str) -> String {
 }
 
 fn main() {
+    reiwand_core::set_version(reiwand_core::built_version!());
     let mut args = std::env::args().skip(1);
     if let (Some(reiwand_web::PROBE), Some(node)) = (args.next().as_deref(), args.next()) {
         std::process::exit(if gbm::allocates(&node) { 0 } else { 3 });

@@ -50,7 +50,8 @@ pub(crate) fn store_package(db: &Connection, id: i64, reading: &Reading) -> Resu
     let pkg_type = m.map(|m| m.kind).or(h.map(|h| h.kind)).map(|k| k.to_string());
     let license = m.map(|m| &m.license).or(h.map(|h| &h.license));
     let content = m.and_then(|m| m.content.as_ref()).map(|c| c.rating.name());
-    let (flashing, read, facets) = (m.and_then(|m| m.photosensitive), reiwand_core::VERSION, &reading.facets);
+    let (flashing, read, facets) =
+        (m.and_then(|m| m.photosensitive), reiwand_core::version(), &reading.facets);
     let titles = m.and_then(|m| match m.resolve(&m.title) {
         Text::Localized(texts) if texts.len() > 1 => {
             serde_json::to_string(&Titles { default: m.default_locale.clone(), texts }).ok()
@@ -75,7 +76,7 @@ impl Library {
         let sql = "SELECT id, path, error IS NOT NULL FROM items \
             WHERE kind = 'package' AND missing = 0 AND pkg_read IS NOT ?1";
         let found: Vec<(i64, String, bool)> =
-            rows(&self.db, sql, [reiwand_core::VERSION], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?;
+            rows(&self.db, sql, [reiwand_core::version()], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?;
         let mut read = |_: &Connection, (id, path, unread): &(i64, String, bool)| {
             Ok(read_package(Kind::Package, Path::new(path))
                 .map(|reading| (*id, path.clone(), *unread, reading)))

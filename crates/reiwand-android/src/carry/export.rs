@@ -46,7 +46,7 @@ pub(super) fn export(path: &str, own: bool, secrets: bool, password: &str) -> Re
     let (owned, encrypted) = (files.len(), !password.is_empty());
     let export = Export {
         program: "reiwand".to_owned(),
-        version: reiwand_core::VERSION.to_owned(),
+        version: reiwand_core::version().to_owned(),
         created: now().to_string(),
         content,
         own: files,

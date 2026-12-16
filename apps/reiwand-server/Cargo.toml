@@ -7,6 +7,7 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+reiwand-core.workspace = true
 reiwand-format = { workspace = true, features = ["sign"] }
 reiwand-store = { workspace = true, features = ["sign"] }
 reiwand-palette.workspace = true

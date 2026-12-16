@@ -55,7 +55,22 @@ pub use settings::{Library, Models, Pause, Playback, Repos, Transition, Transiti
 pub use store::{gpu_tier, quality_levels, stopped_effects};
 pub use transition::LessMotion;
 
-pub const VERSION: &str = match option_env!("REIWAND_VERSION") {
-    Some(v) if !v.is_empty() => v,
-    _ => concat!(env!("CARGO_PKG_VERSION"), "-local"),
-};
+static VERSION: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
+
+#[macro_export]
+macro_rules! built_version {
+    () => {
+        match option_env!("REIWAND_VERSION") {
+            Some(v) if !v.is_empty() => v,
+            _ => concat!(env!("CARGO_PKG_VERSION"), "-local"),
+        }
+    };
+}
+
+pub fn version() -> &'static str {
+    VERSION.get().copied().unwrap_or(concat!(env!("CARGO_PKG_VERSION"), "-local"))
+}
+
+pub fn set_version(version: &'static str) {
+    VERSION.get_or_init(|| version);
+}

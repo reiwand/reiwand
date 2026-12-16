@@ -84,6 +84,7 @@ enum Repo {
 }
 
 fn main() -> ExitCode {
+    reiwand_core::set_version(reiwand_server::VERSION);
     reiwand_scene::serve_check();
     reiwand_scene::check_out_of_process(true);
     let cli = Cli::parse();

@@ -146,7 +146,7 @@ impl Daemon {
         let shown = st.outputs.iter().filter(|(name, _)| !crate::drafts::virtual_output(name));
         let state = State {
             model: MODEL,
-            version: reiwand_core::VERSION.into(),
+            version: reiwand_core::version().into(),
             adapter: self.adapter.clone(),
             tier: self.tier.0.into(),
             tier_measured: self.tier.1,

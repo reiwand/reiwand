@@ -104,6 +104,7 @@ use std::process::ExitCode;
 const MAIN: &str = "qrc:/qt/qml/io/github/reiwand/app/qml/Main.qml";
 
 fn main() -> ExitCode {
+    reiwand_core::set_version(reiwand_core::built_version!());
     reiwand_core::message::install(reiwand_messages::CATALOGS);
     reiwand_render::serve_script_host();
     reiwand_scene::serve_check();
@@ -131,7 +132,7 @@ fn leave(status: i32) {
 fn start() -> ExitCode {
     let args: Vec<String> = std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()).collect();
     match args.first().map(String::as_str) {
-        Some("--version" | "-V") => println!("reiwand-app {}", reiwand_core::VERSION),
+        Some("--version" | "-V") => println!("reiwand-app {}", reiwand_core::version()),
         Some("--help" | "-h") => {
             println!(
                 "usage: reiwand-app [--check | --version | --page PAGE | --browse OUTPUT] [FILE | URI]..."

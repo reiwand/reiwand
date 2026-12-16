@@ -13,6 +13,7 @@ rustix = { workspace = true, features = ["net", "pipe"] }
 serde.workspace = true
 serde_json.workspace = true
 blake3.workspace = true
+reiwand-core.workspace = true
 reiwand-format.workspace = true
 zip.workspace = true
 libc.workspace = true

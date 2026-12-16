@@ -112,6 +112,8 @@ pub use calls_carry::CARRY_CALLS;
 pub use cli::{Cli, Command};
 pub use usage::{Usage, usage};
 
+pub const VERSION: &str = reiwand_core::built_version!();
+
 use reiwand_client::{error_name, explain};
 use std::process::ExitCode;
 

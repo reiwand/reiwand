@@ -96,7 +96,7 @@ pub(crate) fn supported(engine: Option<&str>, features: &[String]) -> Result<()>
     if let Some(engine) = engine {
         let wanted = VersionReq::parse(engine);
         require(wanted.is_ok(), "requires.engine", "expected a version requirement such as >=1.0")?;
-        let mut version = Version::parse(reiwand_core::VERSION).unwrap_or(Version::new(0, 0, 0));
+        let mut version = Version::parse(reiwand_core::version()).unwrap_or(Version::new(0, 0, 0));
         version.pre = Prerelease::EMPTY;
         let ok = wanted.as_ref().is_ok_and(|w| w.matches(&version));
         ensure(ok, || Error::Newer(said("format.engine", "Reiwand %1", &[&engine]).into()))?;

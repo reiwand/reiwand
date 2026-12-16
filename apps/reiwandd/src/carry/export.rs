@@ -73,7 +73,7 @@ impl Daemon {
         let sections = content.sections();
         let owned = own.len();
         let encrypted = password.is_some();
-        let (program, version) = ("reiwand".to_owned(), reiwand_core::VERSION.to_owned());
+        let (program, version) = ("reiwand".to_owned(), reiwand_core::version().to_owned());
         let export = Export {
             program,
             version,

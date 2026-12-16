@@ -23,6 +23,7 @@ static FILES: OnceLock<PathBuf> = OnceLock::new();
 static GENERATION: AtomicU64 = AtomicU64::new(1);
 
 pub(crate) fn prepare(files: &str) -> Result<(), Error> {
+    reiwand_core::set_version(reiwand_core::built_version!());
     if FILES.set(files.into()).is_err() {
         return Ok(());
     }

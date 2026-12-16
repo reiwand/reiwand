@@ -196,6 +196,12 @@ flatpak-builder --user --install --install-deps-from=flathub --force-clean \
   packaging/flatpak/io.github.reiwand.Reiwand.yml
 ```
 
+Only the programs read `REIWAND_VERSION` at build time (`reiwand_core::built_version!()` in
+`reiwandd`, `reiwand-app`, `reiwand-ctl`, `reiwand-web`, the Android library and
+`reiwand_server::VERSION`); each hands it to `reiwand_core::set_version` when it starts and the
+libraries read it with `reiwand_core::version()`, so a new version recompiles only the programs,
+not the whole workspace.
+
 With `REIWAND_VERSION`, `sources.sh` puts that version in the copy (without it, that of
 `Cargo.toml`) and `packaging/flatpak/releases.sh` writes the `<releases>` list into the metainfo of
 the copy: that version with the date of the last commit and the news and fixes since the previous
