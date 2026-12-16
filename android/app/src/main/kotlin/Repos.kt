@@ -1,21 +1,12 @@
 package io.github.reiwand
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -57,13 +47,9 @@ fun Repos(main: Main, run: Run, add: () -> Unit) {
     if (shown.optJSONArray("repos").objects().isEmpty()) Note(stringResource(R.string.repos_none))
     WhatIs(stringResource(R.string.repos_what))
     shown.optJSONArray("repos").objects().forEach { repo ->
-        ListItem(
-            headlineContent = { Text(repoName(repo.optBoolean("bundled"), repo.getString("name"))) },
-            supportingContent = { Text(stringResource(R.string.repo_packages, repo.optInt("packages"))) },
-            trailingContent = {
-                WordAction({ act { account("remove_repo", "repo_id" to repo.getString("repo_id")) } }) { Text(stringResource(R.string.remove)) }
-            },
-        )
+        Setting(repoName(repo.optBoolean("bundled"), repo.getString("name")), sub = stringResource(R.string.repo_packages, repo.optInt("packages"))) {
+            WordAction({ act { account("remove_repo", "repo_id" to repo.getString("repo_id")) } }) { Text(stringResource(R.string.remove)) }
+        }
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e3), Arrangement.spacedBy(Measure.e3)) {
         if (shown.optJSONArray("repos").objects().isNotEmpty()) QuietAction({ exploring = true }, Modifier.fillMaxWidth().testTag("explore_repos")) {
@@ -88,56 +74,49 @@ private fun Explore(main: Main, run: Run, examples: Set<String>, close: () -> Un
     val counted by loaded(JSONObject(), found) { votes(found.objects().map { it.getString("repo_id") + "/" + it.getString("id") }) }
     val items = found.objects().sortedByDescending { it.optBoolean("featured") }
     Sheet(close, stringResource(R.string.repo_browse)) {
-            Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(Measure.e2)) {
-                Finder(query, stringResource(R.string.repo_search)) { query = it }
-                Text(stringResource(R.string.votes_note), Modifier.padding(horizontal = Measure.margin), tones.mist, style = Type.foot)
-                if (items.isEmpty()) Text(stringResource(R.string.repo_nothing), Modifier.padding(horizontal = Measure.margin), style = Type.text)
-                LazyColumn(Modifier.weight(1f, fill = false)) {
-                    itemsIndexed(items) { index, item ->
-                        val featured = item.optBoolean("featured")
-                        if (index == 0 && featured || !featured && items.getOrNull(index - 1)?.optBoolean("featured") == true) {
-                            Text(stringResource(if (featured) R.string.repo_featured_section else R.string.repo_all), style = MaterialTheme.typography.titleSmall)
+        Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(Measure.e2)) {
+            Finder(query, stringResource(R.string.repo_search)) { query = it }
+            Text(stringResource(R.string.votes_note), Modifier.padding(horizontal = Measure.margin), tones.mist, style = Type.foot)
+            if (items.isEmpty()) Text(stringResource(R.string.repo_nothing), Modifier.padding(horizontal = Measure.margin), style = Type.text)
+            LazyColumn(Modifier.weight(1f, fill = false)) {
+                itemsIndexed(items) { index, item ->
+                    val featured = item.optBoolean("featured")
+                    if (index == 0 && featured || !featured && items.getOrNull(index - 1)?.optBoolean("featured") == true) {
+                        Group(stringResource(if (featured) R.string.repo_featured_section else R.string.repo_all))
+                    }
+                    val id = item.getString("id")
+                    val spec = item.getString("repo_id") + "/" + id
+                    val mature = stringResource(R.string.mature).takeIf { item.optBoolean("mature") }
+                    val mark = stringResource(R.string.repo_featured).takeIf { featured }
+                    val line = listOfNotNull(mark, repoName(item.getString("repo_id") in examples, item.getString("repo")), item.getString("version"), size(item.optLong("size")), mature?.replaceFirstChar { it.lowercase() }).joinToString(" · ")
+                    Found(item.getString("repo_id") + "/" + id + "/" + item.getString("version"), item.optString("title").ifEmpty { id }, line, {
+                        val counts = voted.optJSONObject(spec) ?: counted.optJSONObject("items")?.optJSONObject(spec)
+                        if (item.getString("repo_id") == counted.optString("repo_id").takeIf { !counted.isNull("repo_id") }) {
+                            Votes(spec, counts, counted.optBoolean("shown"), run) { voted = JSONObject(voted.toString()).put(spec, it) }
                         }
-                        val id = item.getString("id")
-                        val spec = item.getString("repo_id") + "/" + id
-                        ListItem(
-                            leadingContent = { Cover(item.getString("repo_id") + "/" + id + "/" + item.getString("version")) },
-                            headlineContent = { Text(item.optString("title").ifEmpty { id }) },
-                            supportingContent = {
-                                val mature = stringResource(R.string.mature).takeIf { item.optBoolean("mature") }
-                                val mark = stringResource(R.string.repo_featured).takeIf { featured }
-                                Column {
-                                    Text(listOfNotNull(mark, repoName(item.getString("repo_id") in examples, item.getString("repo")), item.getString("version"), size(item.optLong("size")), mature?.replaceFirstChar { it.lowercase() }).joinToString(" · "))
-                                    val counts = voted.optJSONObject(spec) ?: counted.optJSONObject("items")?.optJSONObject(spec)
-                                    if (item.getString("repo_id") == counted.optString("repo_id").takeIf { !counted.isNull("repo_id") }) {
-                                        Votes(spec, counts, counted.optBoolean("shown"), run) { voted = JSONObject(voted.toString()).put(spec, it) }
-                                    }
+                    }) {
+                        if (item.optBoolean("installed")) Column(horizontalAlignment = Alignment.End) {
+                            Text(stringResource(R.string.repo_installed))
+                            WordAction({ asking = item }, Modifier.testTag("uninstall")) { Text(stringResource(R.string.repo_uninstall)) }
+                        }
+                        else if (spec in installing) Text(stringResource(R.string.repo_installing), Modifier.testTag("installing"))
+                        else WordAction(enabled = !Net.cut.value || item.getString("repo_id") in examples, onClick = {
+                            installing += spec
+                            run("") {
+                                try {
+                                    main.complete(account("install", "repo_id" to item.getString("repo_id"), "id" to item.getString("id")))
+                                } finally {
+                                    installing -= spec
+                                    installed++
+                                    main.changed()
                                 }
-                            },
-                            trailingContent = {
-                                if (item.optBoolean("installed")) Column(horizontalAlignment = Alignment.End) {
-                                    Text(stringResource(R.string.repo_installed))
-                                    WordAction({ asking = item }, Modifier.testTag("uninstall")) { Text(stringResource(R.string.repo_uninstall)) }
-                                }
-                                else if (spec in installing) Text(stringResource(R.string.repo_installing), Modifier.testTag("installing"))
-                                else WordAction(enabled = !Net.cut.value || item.getString("repo_id") in examples, onClick = {
-                                    installing += spec
-                                    run("") {
-                                        try {
-                                            main.complete(account("install", "repo_id" to item.getString("repo_id"), "id" to item.getString("id")))
-                                        } finally {
-                                            installing -= spec
-                                            installed++
-                                            main.changed()
-                                        }
-                                    }
-                                }, modifier = Modifier.testTag("install")) { Text(stringResource(R.string.repo_install)) }
-                            },
-                        )
+                            }
+                        }, modifier = Modifier.testTag("install")) { Text(stringResource(R.string.repo_install)) }
                     }
                 }
             }
-            QuietAction(close, Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e3)) { Text(stringResource(R.string.close)) }
+        }
+        QuietAction(close, Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e3)) { Text(stringResource(R.string.close)) }
     }
     asking?.let { item ->
         Uninstalling(item, { asking = null }) {
@@ -151,13 +130,6 @@ private fun Explore(main: Main, run: Run, examples: Set<String>, close: () -> Un
     }
 }
 
-@Composable
-private fun Cover(spec: String) {
-    val image by preview(spec)
-    val frame = Modifier.size(72.dp, 40.dp).clip(RoundedCornerShape(4.dp))
-    image?.let { Image(it, null, frame, contentScale = ContentScale.Crop) }
-        ?: Box(frame.background(MaterialTheme.colorScheme.surfaceVariant))
-}
 
 @Composable
 private fun Uninstalling(item: JSONObject, close: () -> Unit, uninstall: () -> Unit) {

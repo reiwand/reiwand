@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -178,8 +177,5 @@ internal fun ShortcutMissed() {
         "document" -> R.string.shortcut_missed_document
         else -> R.string.shortcut_missed_denied
     }
-    ListItem(
-        headlineContent = { Text(stringResource(text, shown)) },
-        trailingContent = { WordAction(Shortcuts::forget) { Text(stringResource(R.string.close)) } },
-    )
+    Setting(stringResource(text, shown)) { WordAction(Shortcuts::forget) { Text(stringResource(R.string.close)) } }
 }
