@@ -1,7 +1,8 @@
 use crate::App;
+use crate::auth::Auth;
 use crate::frame::Frame;
 use crate::lang::{t, word};
-use crate::layout::bare_page;
+use crate::layout::page_in;
 use crate::pages::local;
 use crate::result::headline;
 use crate::said::Said;
@@ -13,8 +14,17 @@ use axum::http::response::Parts;
 use axum::response::Response;
 use maud::{Markup, html};
 
-pub fn respond(app: &App, mut parts: Parts, said: &Said, path: &str) -> Response {
-    let page = bare_page(app, Frame::new(title(parts.status)), body(said, parts.status, path));
+pub async fn visitor(app: &std::sync::Arc<App>, heads: &axum::http::HeaderMap) -> Option<Auth> {
+    let (mut asked, ()) = axum::http::Request::new(()).into_parts();
+    asked.headers = heads.clone();
+    <Auth as axum::extract::OptionalFromRequestParts<_>>::from_request_parts(&mut asked, app)
+        .await
+        .ok()
+        .flatten()
+}
+
+pub fn respond(app: &App, auth: Option<&Auth>, mut parts: Parts, said: &Said, path: &str) -> Response {
+    let page = page_in(app, auth, Frame::new(title(parts.status)), "", body(said, parts.status, path));
     parts.headers.remove(header::CONTENT_LENGTH);
     parts.headers.insert(header::CONTENT_TYPE, HeaderValue::from_static("text/html; charset=utf-8"));
     Response::from_parts(parts, Body::from(page.into_string()))

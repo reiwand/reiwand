@@ -60,6 +60,7 @@ pub async fn decide(app: &Arc<App>, actor: Option<i64>, case: i64, d: Decision) 
     let blob = app.cfg.data.join("blobs").join(format!("{sha}.wpak"));
     let held = |ext: &str| app.cfg.data.join("held").join(format!("{sha}.{ext}"));
     let (id, number, path) = (package.clone(), version.clone(), blob.clone());
+    let named = (repo_name.clone(), package.clone(), version.clone());
     let hidden = "SELECT p.hidden IS NOT NULL, v.listed = 0 FROM packages p JOIN versions v ON v.repo = p.repo AND v.package_id = p.id \
                   WHERE v.id = ?1";
     let read = |r: &rusqlite::Row| Ok((r.get(0)?, r.get(1)?));
@@ -145,6 +146,8 @@ pub async fn decide(app: &Arc<App>, actor: Option<i64>, case: i64, d: Decision) 
         }
         Some("published") => drop(fs::remove_file(blob)),
         Some("rejected") => {
+            let at = crate::naming::Found { sha: &sha, repo: &named.0, id: &named.1, version: &named.2 };
+            crate::naming::remember(app, &at);
             [blob].into_iter().chain((!shown).then_some(thumb)).for_each(|f| drop(fs::remove_file(f)))
         }
         Some(_) => {

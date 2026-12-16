@@ -187,7 +187,8 @@ async fn review(State(app): St, auth: Option<Auth>, Query(seen): Query<Seen>) ->
         .db
         .run(move |c| Ok((open_cases(c)?, wanted.map(|id| case(c, id)).transpose()?.flatten())))
         .await?;
-    let closed = closed.filter(|c| c["state"] != "open");
+    let mut closed = closed.filter(|c| c["state"] != "open");
+    closed.iter_mut().for_each(|c| crate::naming::localize(&app, c));
     let next = cases.first().and_then(|n| n["id"].as_i64());
     let lead = closed.map_or(Lead::Nothing, |c| Lead::Decided(done(&c, next)));
     Ok(screen(&app, &auth, lead, cases, &seen).await?.into_response())

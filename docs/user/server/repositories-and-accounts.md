@@ -20,7 +20,7 @@ A server hosts one or several repositories, created with `reiwand-server repo in
   to *Sign in* and back to that page. Signed in without rights, the page says the repository is
   private and to ask whoever runs the server for access.
 - A page that does not exist says so in one sentence, with links to *Explore repositories* and to
-  your account.
+  your account, under the same menu as every page (*Sign in*, or your account when you are signed in).
 - A repository can accept uploads from any account (for review) or only from its members.
 
 Pasting the address of a server (without `/r/<name>`) does not list repositories: it says it is a

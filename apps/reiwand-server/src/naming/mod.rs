@@ -49,6 +49,13 @@ pub fn said(app: &App, at: &Found) -> Option<Said> {
     })
 }
 
+pub fn remember(app: &App, at: &Found) {
+    for lang in [Lang::En, Lang::Es] {
+        let found = read(app, at, lang.code());
+        seen().lock().unwrap_or_else(PoisonError::into_inner).insert((at.sha.to_owned(), lang.code()), found);
+    }
+}
+
 pub fn localize(app: &App, item: &mut Value) {
     let text = |key: &str| item[key].as_str().unwrap_or_default().to_owned();
     let id = if item["id"].is_string() { text("id") } else { text("package") };

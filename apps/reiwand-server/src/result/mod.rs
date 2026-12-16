@@ -23,9 +23,10 @@ pub struct Asked<'a> {
     pub path: &'a str,
     pub form: bool,
     pub back: Option<&'a str>,
+    pub heads: &'a axum::http::HeaderMap,
 }
 
-pub async fn screen(app: &App, response: Response, asked: Asked<'_>) -> Response {
+pub async fn screen(app: &std::sync::Arc<App>, response: Response, asked: Asked<'_>) -> Response {
     let kind = response
         .headers()
         .get(header::CONTENT_TYPE)
@@ -61,7 +62,8 @@ pub async fn screen(app: &App, response: Response, asked: Asked<'_>) -> Response
         return response;
     }
     if problem && !asked.form && asked.method == Method::GET {
-        return crate::lost::respond(app, parts, &said, asked.path);
+        let auth = crate::lost::visitor(app, asked.heads).await;
+        return crate::lost::respond(app, auth.as_ref(), parts, &said, asked.path);
     }
     let back = local(asked.back.unwrap_or("/"));
     let (title, line) = if said.good {

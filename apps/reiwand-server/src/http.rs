@@ -105,6 +105,7 @@ fn csrf_ok(req: &Request) -> bool {
 async fn guard(State(app): St, req: Request, next: Next) -> Response {
     let started = Instant::now();
     let (method, path) = (req.method().clone(), req.uri().path().to_string());
+    let heads = req.headers().clone();
     let route = req.extensions().get::<MatchedPath>().map_or("-", MatchedPath::as_str).to_string();
     let peer = req.extensions().get::<ConnectInfo<SocketAddr>>().map(|c| c.0);
     let ip = client_ip(&app.cfg, req.headers(), peer);
@@ -141,7 +142,8 @@ async fn guard(State(app): St, req: Request, next: Next) -> Response {
     };
     let api = ["/api/", "/r/", "/.well-known/"].iter().any(|p| path.starts_with(p)) && !web::is_page(&path);
     if form || !api {
-        let asked = crate::result::Asked { method: &method, path: &path, form, back: back.as_deref() };
+        let asked =
+            crate::result::Asked { method: &method, path: &path, form, back: back.as_deref(), heads: &heads };
         response = crate::result::screen(&app, response, asked).await;
     }
     secure(&app, &method, &path, signed, &mut response);
