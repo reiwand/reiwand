@@ -60,7 +60,7 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
     }
     if (moving && state.optString("still") == "no_model") {
         Note(stringResource(R.string.still_no_model, state.optString("model_size")), tones.coral)
-        WordAction(make, Modifier.padding(horizontal = Measure.e2), enabled = busy == null) { Text(stringResource(R.string.get_depth_model)) }
+        WideAction(make, enabled = busy == null) { Text(stringResource(R.string.get_depth_model)) }
     }
     val still = stringResource(R.string.parallax_off_reason)
     Level(stringResource(R.string.strength), state.optDouble("strength", 0.02).toFloat(), MIN_STRENGTH..MAX_STRENGTH, moving, still) { tune("strength" to it) }
@@ -91,7 +91,7 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
     if (moving && state.optBoolean("map")) {
         UNMOVED[state.optString("still")]?.let { Note(stringResource(it), tones.coral) }
         if (state.optJSONObject("fill")?.optString("used")?.isNotEmpty() == true) {
-            WordAction({ Depth.layers(uid) }, Modifier.padding(horizontal = Measure.e2), enabled = busy == null) {
+            WideAction({ Depth.layers(uid) }, enabled = busy == null) {
                 Text(stringResource(R.string.make_layers))
             }
         }
@@ -101,11 +101,9 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
         listOf("auto" to stringResource(R.string.depth_device_auto), "cpu" to stringResource(R.string.depth_device_cpu)),
         Depth.device.value,
     ) { Depth.device.value = it }
-    Row(Modifier.padding(horizontal = Measure.e2), Arrangement.spacedBy(Measure.e2), Alignment.CenterVertically) {
-        val again = if (state.optBoolean("map")) R.string.remake_map else R.string.make_map
-        WordAction(make, enabled = busy == null) { Text(stringResource(again)) }
-        WordAction({ open.launch(arrayOf(PNG)) }, enabled = busy == null) { Text(stringResource(R.string.import_map)) }
-    }
+    val again = if (state.optBoolean("map")) R.string.remake_map else R.string.make_map
+    WideAction(make, enabled = busy == null) { Text(stringResource(again)) }
+    WideAction({ open.launch(arrayOf(PNG)) }, enabled = busy == null) { Text(stringResource(R.string.import_map)) }
     if (state.optBoolean("map") && busy == null) Levels(main, uid, state)
     if (busy == uid) Row(Modifier.padding(horizontal = Measure.margin), Arrangement.spacedBy(Measure.e2), Alignment.CenterVertically) {
         val share = Depth.progress.floatValue
@@ -125,8 +123,8 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
 }
 
 @Composable
-fun Level(label: String, saved: Float, range: ClosedFloatingPointRange<Float>, enabled: Boolean = true, reason: String? = null, save: (Float) -> Unit) =
-    Glide(label, saved, range, enabled = enabled, reason = reason, save = save)
+fun Level(label: String, saved: Float, range: ClosedFloatingPointRange<Float>, enabled: Boolean = true, reason: String? = null, share: Boolean = true, save: (Float) -> Unit) =
+    Glide(label, saved, range, enabled = enabled, reason = reason, show = { if (share) percent(it, range) else shown(it, range.endInclusive - range.start) }, save = save)
 
 private const val PNG = "image/png"
 private const val MIN_STRENGTH = 0.002f

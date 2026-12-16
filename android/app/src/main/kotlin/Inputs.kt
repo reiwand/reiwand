@@ -39,7 +39,7 @@ internal fun Slide(field: JSONObject, modifier: Modifier, enabled: Boolean, set:
     val send = { v: Double -> set(if (places == 0) Math.round(v) else v) }
     val range = if (log) 0f..1f else low.toFloat()..high.toFloat()
     val steps = if (step > 0.0) ((high - low) / step).toInt() - 1 else 0
-    val unit = field.optString("unit").let { if (it.isEmpty()) "" else " $it" }
+    val unit = field.optString("unit").ifEmpty { if (field.optString("key") == VOLUME_KEY) "%" else "" }.let { if (it.isEmpty()) "" else " $it" }
     Rail(field.getString("label"), "${format.format(toValue(at))}$unit", at, range, steps.coerceIn(0, MAX_STEPS), enabled, change = { at = it }) { send(toValue(it)) }
     if (field.optBoolean("editable")) {
         var typed by remember(field.toString()) { mutableStateOf(format.format(current)) }
@@ -81,3 +81,5 @@ data class Typing(val multiline: Boolean = false, val max: Int? = null) {
 }
 
 private const val MAX_STEPS = 100
+
+private const val VOLUME_KEY = "volume"

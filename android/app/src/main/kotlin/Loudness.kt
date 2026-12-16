@@ -19,6 +19,7 @@ fun Loudness(saved: String?, enabled: Boolean = true, set: (String) -> Unit) = G
     0f..PERCENT,
     enabled = enabled,
     reason = stringResource(R.string.volume_off),
+    show = { "${it.roundToInt()} %" },
 ) { set(Loudness.saved(it / PERCENT)) }
 
 private const val PERCENT = 100f

@@ -15,6 +15,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.material3.LinearProgressIndicator
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,8 +52,22 @@ fun Playlists(main: Main, load: suspend () -> List<Playlist> = { playlists() }, 
     val got by loaded<Result<List<Playlist>>?>(null, main.revision.intValue, again) { runCatching { load() } }
     var naming by remember { mutableStateOf(false) }
     val lists = got?.getOrNull()
+    var slow by remember { mutableStateOf(false) }
+    LaunchedEffect(got == null) {
+        slow = false
+        if (got == null) {
+            delay(SLOW_MS)
+            slow = true
+        }
+    }
     LazyColumn(contentPadding = PaddingValues(bottom = Measure.e6)) {
         item { Header(stringResource(R.string.playlists)) }
+        if (got == null && slow) item {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e4).testTag("lists-loading"), Arrangement.spacedBy(Measure.e2)) {
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+                Text(stringResource(R.string.lists_loading), color = tones.mist, style = Type.foot)
+            }
+        }
         got?.exceptionOrNull()?.let { error ->
             item {
                 val context = LocalContext.current
@@ -145,3 +162,5 @@ object Jump {
     val to = mutableStateOf<Tab?>(null)
     val find = mutableStateOf<String?>(null)
 }
+
+private const val SLOW_MS = 300L

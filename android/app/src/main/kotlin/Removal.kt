@@ -34,7 +34,7 @@ fun Removal(main: Main) = Column {
     var changes by remember { mutableIntStateOf(0) }
     val state by loaded(JSONObject(), changes) { ask("wallpaper") as JSONObject }
     Group(stringResource(R.string.wallpaper))
-    WordAction(
+    WideAction(
         {
             main.act {
                 ask("remove_wallpaper")
@@ -43,11 +43,10 @@ fun Removal(main: Main) = Column {
                 main.toast(main.getString(R.string.wallpaper_removed))
             }
         },
-        Modifier.padding(horizontal = Measure.e2),
         enabled = !state.optBoolean("blank"),
     ) { Text(stringResource(R.string.remove_wallpaper)) }
     if (state.optBoolean("blank")) Why(stringResource(R.string.remove_wallpaper_why))
-    WordAction(
+    WideAction(
         {
             main.act {
                 ask("restore_wallpaper")
@@ -55,7 +54,6 @@ fun Removal(main: Main) = Column {
                 main.chooseAgain()
             }
         },
-        Modifier.padding(horizontal = Measure.e2),
         enabled = state.optBoolean("previous"),
     ) { Text(stringResource(R.string.bring_back_wallpaper)) }
     if (!state.optBoolean("previous")) Why(stringResource(R.string.bring_back_why))

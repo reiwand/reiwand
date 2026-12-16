@@ -35,10 +35,11 @@ fun Glide(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     reason: String? = null,
+    show: (Float) -> String = { shown(it, range.endInclusive - range.start) },
     save: (Float) -> Unit,
 ) {
     var value by remember(saved) { mutableFloatStateOf(saved.coerceIn(range)) }
-    Rail(label, shown(value, range.endInclusive - range.start), value, range, enabled = enabled, modifier = modifier, reason = reason, change = { value = it }, save = save)
+    Rail(label, show(value), value, range, enabled = enabled, modifier = modifier, reason = reason, change = { value = it }, save = save)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -78,11 +79,16 @@ fun Rail(
     }
 }
 
-private fun shown(value: Float, span: Float) = when {
+fun shown(value: Float, span: Float): String = when {
     span > WHOLE_SPAN -> Math.round(value).toString()
-    span < FINE_SPAN -> String.format(Locale.ROOT, "%.3f", value)
-    else -> String.format(Locale.ROOT, "%.2f", value)
+    span < FINE_SPAN -> String.format(Locale.getDefault(), "%.3f", value)
+    else -> String.format(Locale.getDefault(), "%.2f", value)
 }
+
+fun percent(value: Float, range: ClosedFloatingPointRange<Float>): String =
+    "${Math.round((value - range.start) / (range.endInclusive - range.start) * PERCENT_FULL)} %"
+
+private const val PERCENT_FULL = 100f
 
 private const val GLIDE_NUDGES = 20f
 private const val WHOLE_SPAN = 8f

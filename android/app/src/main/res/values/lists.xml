@@ -21,4 +21,5 @@
     <string name="list_delete_ask">Delete the playlist «%1$s»?</string>
 
     <string name="list_delete_note">Its wallpapers stay in your library.</string>
+    <string name="lists_loading">Loading your lists…</string>
 </resources>

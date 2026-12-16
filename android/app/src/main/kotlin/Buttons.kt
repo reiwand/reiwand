@@ -10,6 +10,8 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -69,6 +71,10 @@ fun Action(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean 
 @Composable
 fun QuietAction(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
     Action(onClick, modifier, enabled, Kind.Quiet, content)
+
+@Composable
+fun WideAction(onClick: () -> Unit, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
+    QuietAction(onClick, Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e1), enabled, content)
 
 @Composable
 fun WordAction(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
