@@ -181,5 +181,7 @@
     <string name="opacity">Opacity: %1$d</string>
     <string name="choose_color">Choose</string>
     <string name="hex_color">Hex code</string>
+    <string name="hex_color_bad">Write 6 hexadecimal digits, like #4A90E2</string>
+    <string name="hex_color_bad_alpha">Write 6 or 8 hexadecimal digits, like #4A90E2FF</string>
     <string name="save_text">Save</string>
 </resources>

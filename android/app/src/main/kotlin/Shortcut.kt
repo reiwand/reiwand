@@ -11,15 +11,15 @@ import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -142,31 +142,28 @@ internal fun Shortcut(field: JSONObject, modifier: Modifier, enabled: Boolean, s
         WordAction({ folder.launch(null) }, enabled = enabled) { Text(stringResource(R.string.shortcut_folder)) }
         WordAction({ set(null) }, enabled = enabled && chosen != null) { Text(stringResource(R.string.remove)) }
     }
-    if (picking) AlertDialog(
-        onDismissRequest = { picking = false },
-        confirmButton = { WordAction({ picking = false }) { Text(stringResource(R.string.cancel)) } },
-        title = { Text(stringResource(R.string.shortcut_app)) },
-        text = {
-            LazyColumn {
+    if (picking) {
+        Sheet({ picking = false }, stringResource(R.string.shortcut_app)) {
+            LazyColumn(Modifier.weight(1f, fill = false)) {
                 items(apps) { (app, label) ->
-                    val current = chosen?.optString("app") == app
-                    ListItem(headlineContent = { Text(label) }, trailingContent = { if (current) Glyph(Ph.Check, null, tint = tones.moon, size = Measure.iconSquare) }, modifier = Modifier.clickable {
+                    SheetOption(label, chosen = chosen?.optString("app") == app) {
                         picking = false
                         set(JSONObject().put("app", app))
-                    })
+                    }
                 }
             }
-        },
-    )
+        }
+    }
     typing?.let { text ->
         val web = Shortcuts.web(text)
-        AlertDialog(
-            onDismissRequest = { typing = null },
-            confirmButton = { WordAction({ typing = null; web?.let { set(JSONObject().put("uri", it)) } }, enabled = web != null) { Text(stringResource(R.string.shortcut_keep)) } },
-            dismissButton = { WordAction({ typing = null }) { Text(stringResource(R.string.cancel)) } },
-            title = { Text(stringResource(R.string.shortcut_web)) },
-            text = { OutlinedTextField(text, { typing = it }, singleLine = true, isError = web == null, supportingText = { Text(stringResource(R.string.shortcut_https)) }) },
-        )
+        Sheet({ typing = null }, stringResource(R.string.shortcut_web)) {
+            TextBox(stringResource(R.string.shortcut_web), text, { typing = it }, example = stringResource(R.string.shortcut_https).takeIf { web != null || text.isEmpty() },
+                problem = stringResource(R.string.shortcut_https).takeIf { web == null && text.isNotEmpty() })
+            Row(Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e4), Arrangement.spacedBy(Measure.e2)) {
+                QuietAction({ typing = null }, Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+                Action({ typing = null; web?.let { set(JSONObject().put("uri", it)) } }, Modifier.weight(1f), enabled = web != null) { Text(stringResource(R.string.shortcut_keep)) }
+            }
+        }
     }
 }
 

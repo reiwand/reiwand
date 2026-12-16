@@ -5,11 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -79,16 +77,8 @@ fun Saved(name: String, rename: () -> Unit, export: () -> Unit, forget: () -> Un
 }
 
 @Composable
-fun Naming(name: String, close: () -> Unit, done: (String) -> Unit) {
-    var typed by remember(name) { mutableStateOf(name) }
-    AlertDialog(
-        onDismissRequest = close,
-        confirmButton = { WordAction({ done(typed) }, enabled = typed.isNotBlank()) { Text(stringResource(R.string.save_preset)) } },
-        dismissButton = { WordAction(close) { Text(stringResource(R.string.cancel)) } },
-        title = { Text(stringResource(R.string.preset_name)) },
-        text = { OutlinedTextField(typed, { typed = it }, singleLine = true) },
-    )
-}
+fun Naming(name: String, close: () -> Unit, done: (String) -> Unit) =
+    NameSheet(stringResource(R.string.save_preset), stringResource(R.string.preset_name), name, stringResource(R.string.save_preset), close, done)
 
 private fun icon(name: String): Ph? = when (name) {
     "appointment-soon", "x-office-calendar" -> Ph.CalendarBlank

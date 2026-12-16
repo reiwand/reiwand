@@ -3,8 +3,8 @@ package io.github.reiwand
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 object Hex {
@@ -62,26 +60,23 @@ private fun Mixer(label: String, start: List<Int>, alpha: Boolean, close: () -> 
     var rgba by remember { mutableStateOf(start) }
     var typed by remember { mutableStateOf(Hex.format(start, alpha)) }
     val channels = listOf(R.string.red, R.string.green, R.string.blue, R.string.opacity).take(if (alpha) 4 else 3)
-    AlertDialog(
-        onDismissRequest = close,
-        confirmButton = { WordAction({ keep(Hex.format(rgba, alpha)) }) { Text(stringResource(R.string.choose_color)) } },
-        dismissButton = { WordAction(close) { Text(stringResource(R.string.cancel)) } },
-        title = { Text(label) },
-        text = {
-            Column {
-                Box(Modifier.fillMaxWidth().height(Measure.e10).background(color(rgba), RoundedCornerShape(Measure.e2)))
-                channels.forEachIndexed { at, name ->
-                    Text(stringResource(name, rgba[at]), Modifier.padding(top = Measure.e2), style = Type.foot)
-                    Slider(rgba[at].toFloat(), { level ->
-                        rgba = rgba.toMutableList().also { it[at] = level.toInt() }
-                        typed = Hex.format(rgba, alpha)
-                    }, valueRange = 0f..255f)
-                }
-                OutlinedTextField(typed, { text ->
-                    typed = text
-                    Hex.parse(text, alpha)?.let { rgba = it }
-                }, singleLine = true, isError = Hex.parse(typed, alpha) == null, label = { Text(stringResource(R.string.hex_color)) })
-            }
-        },
-    )
+    Sheet(close, label) {
+        Box(Modifier.fillMaxWidth().padding(horizontal = Measure.margin).height(Measure.touch).background(color(rgba), RoundedCornerShape(Measure.rControl)))
+        channels.forEachIndexed { at, name ->
+            Rail(stringResource(name, rgba[at]), "", rgba[at].toFloat(), 0f..CHANNEL, change = { level ->
+                rgba = rgba.toMutableList().also { it[at] = level.toInt() }
+                typed = Hex.format(rgba, alpha)
+            }) {}
+        }
+        TextBox(stringResource(R.string.hex_color), typed, { text ->
+            typed = text
+            Hex.parse(text, alpha)?.let { rgba = it }
+        }, problem = stringResource(if (alpha) R.string.hex_color_bad_alpha else R.string.hex_color_bad).takeIf { Hex.parse(typed, alpha) == null }, kind = KeyboardType.Ascii)
+        Row(Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e4), Arrangement.spacedBy(Measure.e2)) {
+            QuietAction(close, Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+            Action({ keep(Hex.format(rgba, alpha)) }, Modifier.weight(1f)) { Text(stringResource(R.string.choose_color)) }
+        }
+    }
 }
+
+private const val CHANNEL = 255f

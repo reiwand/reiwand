@@ -1,7 +1,6 @@
 package io.github.reiwand
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,16 +24,17 @@ internal fun SoundNetworkGrants(form: JSONObject, grant: (String, Boolean) -> Un
     }
     if (heard) Text(stringResource(R.string.audio_network_note), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
     else Why(stringResource(R.string.audio_network_why_off))
-    if (confirming) AlertDialog(
-        onDismissRequest = { confirming = false },
-        title = { Text(stringResource(R.string.audio_network_title)) },
-        text = { Text(stringResource(R.string.audio_network_why)) },
-        confirmButton = {
-            WordAction({
-                confirming = false
-                grant("audio_network", true)
-            }) { Text(stringResource(R.string.media_network_allow)) }
-        },
-        dismissButton = { WordAction({ confirming = false }) { Text(stringResource(android.R.string.cancel)) } },
-    )
+    if (confirming) {
+        Question(
+            stringResource(R.string.audio_network_title),
+            stringResource(R.string.audio_network_why),
+            stringResource(R.string.media_network_allow),
+            stringResource(R.string.cancel),
+            false,
+            { confirming = false },
+        ) {
+            confirming = false
+            grant("audio_network", true)
+        }
+    }
 }

@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -103,32 +101,27 @@ private fun Provider(main: Main, provider: JSONObject, kind: JSONObject?, run: R
 }
 
 @Composable
-private fun Credits(credits: List<JSONObject>, close: () -> Unit) = AlertDialog(
-    onDismissRequest = close,
-    confirmButton = { WordAction(close) { Text(stringResource(R.string.close)) } },
-    title = { Text(stringResource(R.string.provider_credits)) },
-    text = {
-        Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
-            credits.forEach { Text(listOfNotNull(it.optString("title"), it.takeUnless { c -> c.isNull("attribution") }?.optString("attribution")?.ifEmpty { null }, it.takeUnless { c -> c.isNull("license") }?.optString("license")?.ifEmpty { null }).joinToString(" · ")) }
+private fun Credits(credits: List<JSONObject>, close: () -> Unit) = Sheet(close, stringResource(R.string.provider_credits)) {
+    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = Measure.margin), Arrangement.spacedBy(Measure.e2)) {
+        credits.forEach { credit ->
+            val attribution = credit.takeUnless { it.isNull("attribution") }?.optString("attribution")?.ifEmpty { null }
+            val license = credit.takeUnless { it.isNull("license") }?.optString("license")?.ifEmpty { null }
+            Text(listOfNotNull(credit.optString("title"), attribution, license).joinToString(" · "), style = Type.text)
         }
-    },
-)
+    }
+    QuietAction(close, Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e4)) { Text(stringResource(R.string.close)) }
+}
 
 @Composable
 private fun Removing(id: String, run: Run, close: () -> Unit) {
     var purge by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = close,
-        confirmButton = { WordAction({ close(); run("") { account("provider_remove", "id" to id, "purge" to purge) } }) { Text(stringResource(R.string.remove)) } },
-        dismissButton = { WordAction(close) { Text(stringResource(R.string.cancel)) } },
-        text = {
-            Column {
-                Text(stringResource(R.string.provider_remove_question))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(purge, { purge = it })
-                    Text(stringResource(R.string.provider_remove_pictures))
-                }
+    Sheet(close, stringResource(R.string.provider_remove_question)) {
+        Toggle(stringResource(R.string.provider_remove_pictures), purge) { purge = it }
+        Row(Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e4), Arrangement.spacedBy(Measure.e2)) {
+            QuietAction(close, Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+            Action({ close(); run("") { account("provider_remove", "id" to id, "purge" to purge) } }, Modifier.weight(1f), kind = Kind.Remove) {
+                Text(stringResource(R.string.remove))
             }
-        },
-    )
+        }
+    }
 }

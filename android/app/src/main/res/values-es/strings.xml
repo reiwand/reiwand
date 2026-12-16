@@ -178,5 +178,7 @@
     <string name="opacity">Opacidad: %1$d</string>
     <string name="choose_color">Elegir</string>
     <string name="hex_color">Código hexadecimal</string>
+    <string name="hex_color_bad">Escribe 6 cifras hexadecimales, como #4A90E2</string>
+    <string name="hex_color_bad_alpha">Escribe 6 u 8 cifras hexadecimales, como #4A90E2FF</string>
     <string name="save_text">Guardar</string>
 </resources>

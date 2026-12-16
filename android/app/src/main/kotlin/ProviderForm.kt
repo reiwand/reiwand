@@ -2,13 +2,11 @@ package io.github.reiwand
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,8 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 
 fun sentTo(kind: JSONObject, hosts: List<String>) =
@@ -50,43 +46,40 @@ fun ProviderForm(main: Main, kind: JSONObject, current: JSONObject?, run: Run, c
             problem = main.told(e)
         }
     }
-    AlertDialog(
-        onDismissRequest = close,
-        title = { Text(kindName(name, kind)) },
-        confirmButton = { WordAction(::save) { Text(stringResource(if (current == null) R.string.provider_add else R.string.provider_save)) } },
-        dismissButton = { WordAction(close) { Text(stringResource(R.string.cancel)) } },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
-                Text(kindAbout(name, kind))
-                fields.forEach { field ->
-                    val key = field.getString("key")
-                    val label = fieldLabel(field)
-                    if (field.getString("type") == "bool") {
-                        Toggle(label, values[key] == "true") { values[key] = it.toString() }
-                    } else if (field.getString("type") == "pick") {
-                        val options = field.optJSONArray("values").strings().map { it to (valueLabel(key, it)?.let { id -> stringResource(id) } ?: it) }
-                        Choices(label, options, values[key].orEmpty()) { values[key] = it }
-                    } else {
-                        val number = if (field.getString("type") == "int") KeyboardType.Number else if (field.getString("type") == "url") KeyboardType.Uri else KeyboardType.Text
-                        OutlinedTextField(values[key].orEmpty(), { values[key] = it; problem = null }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(label) }, keyboardOptions = KeyboardOptions(keyboardType = number))
-                    }
+    val foot = Modifier.padding(horizontal = Measure.margin)
+    Sheet(close, kindName(name, kind)) {
+        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), Arrangement.spacedBy(Measure.e2)) {
+            Text(kindAbout(name, kind), foot, tones.mist, style = Type.text)
+            fields.forEach { field ->
+                val key = field.getString("key")
+                val label = fieldLabel(field)
+                if (field.getString("type") == "bool") {
+                    Toggle(label, values[key] == "true") { values[key] = it.toString() }
+                } else if (field.getString("type") == "pick") {
+                    val options = field.optJSONArray("values").strings().map { it to (valueLabel(key, it)?.let { id -> stringResource(id) } ?: it) }
+                    Choices(label, options, values[key].orEmpty()) { values[key] = it }
+                } else {
+                    val number = if (field.getString("type") == "int") KeyboardType.Number else if (field.getString("type") == "url") KeyboardType.Uri else KeyboardType.Text
+                    TextBox(label, values[key].orEmpty(), { values[key] = it; problem = null }, kind = number)
                 }
-                secret?.let {
-                    val label = if (plugged(name)) it.getString("name") else stringResource(if (it.getString("name") == "password") R.string.secret_password else R.string.secret_key)
-                    val hint = if (it.getBoolean("required")) null else stringResource(R.string.secret_optional)
-                    val held = current?.optJSONObject("secret")?.optBoolean("held") == true
-                    OutlinedTextField(
-                        typed, { typed = it; problem = null }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(listOfNotNull(label, hint).joinToString(" · ")) },
-                        visualTransformation = PasswordVisualTransformation(), supportingText = { if (held) Text(stringResource(R.string.secret_kept)) },
-                    )
-                }
-                if (fields.any { it.getString("type") == "url" && values[it.getString("key")].orEmpty().trim().startsWith("http://") }) {
-                    Text(stringResource(R.string.provider_plain), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                }
-                Text(stringResource(kindSentWords(name), sentTo(kind, hosts)), style = MaterialTheme.typography.bodySmall)
-                if (current == null) Toggle(stringResource(R.string.provider_turn_on), on) { on = it }
-                problem?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
-        },
-    )
+            secret?.let {
+                val label = if (plugged(name)) it.getString("name") else stringResource(if (it.getString("name") == "password") R.string.secret_password else R.string.secret_key)
+                val hint = if (it.getBoolean("required")) null else stringResource(R.string.secret_optional)
+                val held = current?.optJSONObject("secret")?.optBoolean("held") == true
+                val kept = stringResource(R.string.secret_kept).takeIf { held }
+                TextBox(listOfNotNull(label, hint).joinToString(" · "), typed, { typed = it; problem = null }, example = kept, hidden = true)
+            }
+            if (fields.any { it.getString("type") == "url" && values[it.getString("key")].orEmpty().trim().startsWith("http://") }) {
+                Text(stringResource(R.string.provider_plain), foot, tones.coral, style = Type.foot)
+            }
+            Text(stringResource(kindSentWords(name), sentTo(kind, hosts)), foot, tones.mist, style = Type.foot)
+            if (current == null) Toggle(stringResource(R.string.provider_turn_on), on) { on = it }
+            problem?.let { Text(it, foot, tones.coral, style = Type.foot) }
+        }
+        Row(Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e4), Arrangement.spacedBy(Measure.e2)) {
+            QuietAction(close, Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+            Action(::save, Modifier.weight(1f)) { Text(stringResource(if (current == null) R.string.provider_add else R.string.provider_save)) }
+        }
+    }
 }

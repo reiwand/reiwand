@@ -3,7 +3,6 @@ package io.github.reiwand
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,28 +52,17 @@ internal fun MediaGrants(form: JSONObject, grant: (String, Boolean) -> Unit) {
         if (on) Text(stringResource(R.string.media_network_note), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
         else Why(stringResource(R.string.media_network_why_off))
     }
-    if (confirming) AlertDialog(
-        onDismissRequest = { confirming = false },
-        title = { Text(stringResource(R.string.show_media_network)) },
-        text = { Text(stringResource(R.string.media_network_why)) },
-        confirmButton = {
-            WordAction({
-                confirming = false
-                grant("media_network", true)
-            }) { Text(stringResource(R.string.media_network_allow)) }
-        },
-        dismissButton = { WordAction({ confirming = false }) { Text(stringResource(android.R.string.cancel)) } },
-    )
-    if (asking) AlertDialog(
-        onDismissRequest = { asking = false },
-        title = { Text(stringResource(R.string.media_access_title)) },
-        text = { Text(stringResource(R.string.media_access_why)) },
-        confirmButton = {
-            WordAction({
-                asking = false
-                context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }) { Text(stringResource(R.string.media_access_open)) }
-        },
-        dismissButton = { WordAction({ asking = false }) { Text(stringResource(android.R.string.cancel)) } },
-    )
+    val cancel = stringResource(R.string.cancel)
+    if (confirming) {
+        Question(stringResource(R.string.show_media_network), stringResource(R.string.media_network_why), stringResource(R.string.media_network_allow), cancel, false, { confirming = false }) {
+            confirming = false
+            grant("media_network", true)
+        }
+    }
+    if (asking) {
+        Question(stringResource(R.string.media_access_title), stringResource(R.string.media_access_why), stringResource(R.string.media_access_open), cancel, false, { asking = false }) {
+            asking = false
+            context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+    }
 }

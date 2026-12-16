@@ -1,6 +1,5 @@
 package io.github.reiwand
 
-import android.app.TimePickerDialog
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,7 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -55,7 +53,7 @@ fun Schedule(rules: JSONObject, save: (String, Any) -> Unit) = Column(Modifier.p
     val days = rules.optJSONArray("days").strings()
     val times = rules.optJSONArray("at").strings()
     val locale = LocalLocale.current.platformLocale
-    val context = LocalContext.current
+    var clock by remember { mutableStateOf(false) }
     Text(stringResource(R.string.days), style = MaterialTheme.typography.titleSmall)
     Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
         WEEK.forEachIndexed { index, day ->
@@ -70,9 +68,13 @@ fun Schedule(rules: JSONObject, save: (String, Any) -> Unit) = Column(Modifier.p
             InputChip(true, { save("at", JSONArray(times - time)) }, { Text(time) },
                 trailingIcon = { Glyph(Ph.X, stringResource(R.string.remove_hour)) })
         }
-        AssistChip({
-            TimePickerDialog(context, R.style.Clock, { _, hour, minute -> save("at", JSONArray(timed(times, hour, minute))) }, 8, 0, true).show()
-        }, { Text(stringResource(R.string.add_hour)) }, leadingIcon = { Glyph(Ph.Plus, null) })
+        AssistChip({ clock = true }, { Text(stringResource(R.string.add_hour)) }, leadingIcon = { Glyph(Ph.Plus, null) })
+    }
+    if (clock) {
+        ClockSheet({ clock = false }) { hour, minute ->
+            clock = false
+            save("at", JSONArray(timed(times, hour, minute)))
+        }
     }
     if (times.isNotEmpty()) Text(stringResource(R.string.hours_hint), style = MaterialTheme.typography.bodySmall)
 }

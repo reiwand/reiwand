@@ -11,14 +11,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -90,16 +87,12 @@ private fun Explore(main: Main, run: Run, examples: Set<String>, close: () -> Un
     var asking by remember { mutableStateOf<JSONObject?>(null) }
     val counted by loaded(JSONObject(), found) { votes(found.objects().map { it.getString("repo_id") + "/" + it.getString("id") }) }
     val items = found.objects().sortedByDescending { it.optBoolean("featured") }
-    AlertDialog(
-        onDismissRequest = close,
-        confirmButton = { WordAction(close) { Text(stringResource(R.string.close)) } },
-        title = { Text(stringResource(R.string.repo_browse)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.repo_search)) })
-                Text(stringResource(R.string.votes_note), style = MaterialTheme.typography.bodySmall)
-                if (items.isEmpty()) Text(stringResource(R.string.repo_nothing))
-                LazyColumn(Modifier.heightIn(max = 360.dp)) {
+    Sheet(close, stringResource(R.string.repo_browse)) {
+            Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(Measure.e2)) {
+                Finder(query, stringResource(R.string.repo_search)) { query = it }
+                Text(stringResource(R.string.votes_note), Modifier.padding(horizontal = Measure.margin), tones.mist, style = Type.foot)
+                if (items.isEmpty()) Text(stringResource(R.string.repo_nothing), Modifier.padding(horizontal = Measure.margin), style = Type.text)
+                LazyColumn(Modifier.weight(1f, fill = false)) {
                     itemsIndexed(items) { index, item ->
                         val featured = item.optBoolean("featured")
                         if (index == 0 && featured || !featured && items.getOrNull(index - 1)?.optBoolean("featured") == true) {
@@ -144,8 +137,8 @@ private fun Explore(main: Main, run: Run, examples: Set<String>, close: () -> Un
                     }
                 }
             }
-        },
-    )
+            QuietAction(close, Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e3)) { Text(stringResource(R.string.close)) }
+    }
     asking?.let { item ->
         Uninstalling(item, { asking = null }) {
             asking = null

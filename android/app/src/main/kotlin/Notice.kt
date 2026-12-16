@@ -12,7 +12,6 @@ import android.content.IntentFilter
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -88,11 +87,15 @@ object Notice {
 fun NoticeAsk(main: Main) {
     val request = rememberLauncherForActivityResult(RequestPermission()) {}
     if (!main.noticing.value) return
-    AlertDialog(
-        onDismissRequest = { main.noticing.value = false },
-        confirmButton = { WordAction({ main.noticing.value = false; request.launch(POST_NOTIFICATIONS) }) { Text(stringResource(R.string.convert_notice_allow)) } },
-        dismissButton = { WordAction({ main.noticing.value = false }) { Text(stringResource(R.string.convert_notice_no)) } },
-        title = { Text(stringResource(R.string.convert_notice_title)) },
-        text = { Text(stringResource(R.string.convert_notice_why)) },
-    )
+    Question(
+        stringResource(R.string.convert_notice_title),
+        stringResource(R.string.convert_notice_why),
+        stringResource(R.string.convert_notice_allow),
+        stringResource(R.string.convert_notice_no),
+        false,
+        { main.noticing.value = false },
+    ) {
+        main.noticing.value = false
+        request.launch(POST_NOTIFICATIONS)
+    }
 }
