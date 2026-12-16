@@ -63,9 +63,10 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
         Note(stringResource(R.string.still_no_model, state.optString("model_size")), MaterialTheme.colorScheme.error)
         WordAction(make, Modifier.padding(horizontal = 8.dp), enabled = busy == null) { Text(stringResource(R.string.get_depth_model)) }
     }
-    if (moving) {
-        Level(stringResource(R.string.strength), state.optDouble("strength", 0.02).toFloat(), MIN_STRENGTH..MAX_STRENGTH) { tune("strength" to it) }
-        Level(stringResource(R.string.focus), state.optDouble("focus", 0.3).toFloat(), 0f..1f) { tune("focus" to it) }
+    val still = stringResource(R.string.parallax_off_reason)
+    Level(stringResource(R.string.strength), state.optDouble("strength", 0.02).toFloat(), MIN_STRENGTH..MAX_STRENGTH, moving, still) { tune("strength" to it) }
+    Level(stringResource(R.string.focus), state.optDouble("focus", 0.3).toFloat(), 0f..1f, moving) { tune("focus" to it) }
+    run {
         val own = state.optJSONObject("fill")
         val chosen = own?.optString("chosen") ?: "simple"
         val rebuild = { change: Pair<String, Any> ->
@@ -74,11 +75,12 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
                 if (state.optBoolean("map") && busy == null) Depth.layers(uid)
             }
         }
-        Choices(stringResource(R.string.parallax_fill), listOf("simple" to stringResource(R.string.fill_simple), "lama" to stringResource(R.string.fill_lama)), chosen) { rebuild("fill" to it) }
+        val fills = listOf("simple" to stringResource(R.string.fill_simple), "lama" to stringResource(R.string.fill_lama))
+        Choices(stringResource(R.string.parallax_fill), fills, chosen, enabled = moving) { rebuild("fill" to it) }
         Note(stringResource(R.string.fill_note))
-        LamaNote(main, chosen == "lama", 0)
-        Choices(stringResource(R.string.depth_layers), listOf(4, 5, 6).map { "$it" to "$it" }, "${own?.optInt("count", 5) ?: 5}") { rebuild("layers" to it.toInt()) }
-        STILL[state.optString("paused")]?.let { Note(stringResource(it), MaterialTheme.colorScheme.error) }
+        if (moving) LamaNote(main, chosen == "lama", 0)
+        Choices(stringResource(R.string.depth_layers), listOf(4, 5, 6).map { "$it" to "$it" }, "${own?.optInt("count", 5) ?: 5}", enabled = moving) { rebuild("layers" to it.toInt()) }
+        if (moving) STILL[state.optString("paused")]?.let { Note(stringResource(it), MaterialTheme.colorScheme.error) }
     }
     val map = when {
         busy == uid -> R.string.depth_making
@@ -124,7 +126,8 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
 }
 
 @Composable
-fun Level(label: String, saved: Float, range: ClosedFloatingPointRange<Float>, save: (Float) -> Unit) = Glide(label, saved, range, save = save)
+fun Level(label: String, saved: Float, range: ClosedFloatingPointRange<Float>, enabled: Boolean = true, reason: String? = null, save: (Float) -> Unit) =
+    Glide(label, saved, range, enabled = enabled, reason = reason, save = save)
 
 private const val PNG = "image/png"
 private const val MIN_STRENGTH = 0.002f

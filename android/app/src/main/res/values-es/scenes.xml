@@ -85,7 +85,7 @@
     <string name="shortcut_file">Archivo</string>
     <string name="shortcut_folder">Carpeta</string>
     <string name="shortcut_none">Nada elegido: un toque no abre nada</string>
-    <string name="shortcut_app">App</string>
+    <string name="shortcut_app">Aplicación</string>
     <string name="shortcut_web">Dirección web</string>
     <string name="shortcut_keep">Guardar</string>
     <string name="shortcut_https">Una dirección que empiece con https://</string>

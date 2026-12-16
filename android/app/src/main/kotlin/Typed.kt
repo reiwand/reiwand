@@ -63,7 +63,7 @@ fun Typed(
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = Measure.field).background(t.nightHigh, RoundedCornerShape(Measure.rControl))
                         .border(edge, if (focused) t.frost else t.nightLine, RoundedCornerShape(Measure.rControl))
-                        .padding(start = 14.dp - edge + Measure.line, end = Measure.e1),
+                        .padding(horizontal = Measure.fieldSide - edge + Measure.line),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(Modifier.weight(1f)) {
@@ -89,8 +89,8 @@ fun NameSheet(title: String, label: String, start: String, confirm: String, clos
     Sheet(close, title) {
         Typed(text, { text = it }, label, focus = focus, done = submit)
         Row(Modifier.fillMaxWidth().padding(start = Measure.margin, end = Measure.margin, top = Measure.e4), Arrangement.spacedBy(Measure.e2, Alignment.End)) {
-            QuietAction(close) { Text(stringResource(R.string.cancel)) }
-            Action({ submit() }, enabled = text.isNotBlank()) { Text(confirm) }
+            QuietAction(close, Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+            Action({ submit() }, Modifier.weight(1f), enabled = text.isNotBlank()) { Text(confirm) }
         }
     }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }

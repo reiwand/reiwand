@@ -28,16 +28,24 @@ import androidx.compose.ui.unit.dp
 import java.util.Locale
 
 @Composable
-fun Glide(label: String, saved: Float, range: ClosedFloatingPointRange<Float>, modifier: Modifier = Modifier, save: (Float) -> Unit) {
+fun Glide(
+    label: String,
+    saved: Float,
+    range: ClosedFloatingPointRange<Float>,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    reason: String? = null,
+    save: (Float) -> Unit,
+) {
     var value by remember(saved) { mutableFloatStateOf(saved.coerceIn(range)) }
-    Rail(label, shown(value, range.endInclusive - range.start), value, range, modifier = modifier, change = { value = it }, save = save)
+    Rail(label, shown(value, range.endInclusive - range.start), value, range, enabled = enabled, modifier = modifier, reason = reason, change = { value = it }, save = save)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Rail(
     label: String, value: String, at: Float, range: ClosedFloatingPointRange<Float>, steps: Int = 0, enabled: Boolean = true,
-    modifier: Modifier = Modifier, change: (Float) -> Unit, save: (Float) -> Unit,
+    modifier: Modifier = Modifier, reason: String? = null, change: (Float) -> Unit, save: (Float) -> Unit,
 ) {
     val t = tones
     val span = range.endInclusive - range.start
@@ -53,7 +61,7 @@ fun Rail(
             Text(value, color = lit, style = Type.row.copy(fontWeight = FontWeight.Bold))
         }
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(Measure.e2), Alignment.CenterVertically) {
-            Square({ if (enabled) nudge(-1f) }, Ph.Minus, stringResource(R.string.glide_less), boxed = false)
+            Square({ if (enabled) nudge(-1f) }, Ph.Minus, stringResource(R.string.glide_less), boxed = false, dim = !enabled)
             Slider(
                 at, change, Modifier.weight(1f), enabled = enabled, valueRange = range, steps = steps, onValueChangeFinished = { save(at) },
                 thumb = { Box(Modifier.size(GLIDE_THUMB).background(lit, CircleShape)) },
@@ -64,8 +72,9 @@ fun Rail(
                     }
                 },
             )
-            Square({ if (enabled) nudge(1f) }, Ph.Plus, stringResource(R.string.glide_more), boxed = false)
+            Square({ if (enabled) nudge(1f) }, Ph.Plus, stringResource(R.string.glide_more), boxed = false, dim = !enabled)
         }
+        if (!enabled && reason != null) Text(reason, color = t.mistLow, style = Type.foot)
     }
 }
 

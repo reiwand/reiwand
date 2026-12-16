@@ -8,6 +8,7 @@ import android.os.Build
 import android.widget.Toast
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.testTag
@@ -61,6 +62,8 @@ private fun Main.active(target: String): Boolean {
     }
 }
 
+fun Main.livePlace(): String? = listOf(BOTH, HOME, LOCK).firstOrNull { runCatching { active(it) }.getOrDefault(false) }
+
 private fun Main.useAsWallpaper(target: String) {
     val wallpaper = ComponentName(this, Wallpaper::class.java)
     val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
@@ -83,8 +86,9 @@ private fun Main.commit(target: String) = Render.post {
 
 @Composable
 fun Placing(main: Main) = Sheet({ main.placing.value = false }, stringResource(R.string.first_where)) {
+    val live = remember { main.livePlace() }
     TARGETS.forEach { (target, label, ph) ->
-        SheetOption(stringResource(label), Modifier.testTag("place_$target"), ph) { main.place(target) }
+        SheetOption(stringResource(label), Modifier.testTag("place_$target"), ph, chosen = target == live) { main.place(target) }
     }
     WordAction({ main.placing.value = false }, Modifier.padding(horizontal = Measure.e2)) { Text(stringResource(R.string.cancel)) }
 }

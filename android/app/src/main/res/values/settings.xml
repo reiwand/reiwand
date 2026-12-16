@@ -36,6 +36,7 @@
     <string name="lama_model_name">LaMa model</string>
     <string name="shortcut_missed_name">Shortcut that did not open</string>
     <string name="volume">Volume of videos, scenes and pages</string>
+    <string name="volume_off">Off while their sound is off</string>
     <string name="update_all">Update all</string>
     <string name="all_updated">Everything is up to date</string>
     <string name="updates_offline">No connection: the list is the last one seen; it is checked again when the phone is online</string>

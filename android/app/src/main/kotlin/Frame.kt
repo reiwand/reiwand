@@ -36,6 +36,7 @@ fun Framing(main: Main, uid: String, state: JSONObject) {
             Text(stringResource(R.string.reset_frame))
         }
     }
+    if (state.isNull("crop")) Why(stringResource(R.string.reset_frame_why))
 }
 
 fun Main.fit(uids: List<String>, fit: String, done: () -> Unit = {}) = act {

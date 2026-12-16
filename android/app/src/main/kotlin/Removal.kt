@@ -46,6 +46,7 @@ fun Removal(main: Main) = Column {
         Modifier.padding(horizontal = 8.dp),
         enabled = !state.optBoolean("blank"),
     ) { Text(stringResource(R.string.remove_wallpaper)) }
+    if (state.optBoolean("blank")) Why(stringResource(R.string.remove_wallpaper_why))
     WordAction(
         {
             main.act {
@@ -57,5 +58,6 @@ fun Removal(main: Main) = Column {
         Modifier.padding(horizontal = 8.dp),
         enabled = state.optBoolean("previous"),
     ) { Text(stringResource(R.string.bring_back_wallpaper)) }
+    if (!state.optBoolean("previous")) Why(stringResource(R.string.bring_back_why))
     Note(stringResource(R.string.remove_wallpaper_note))
 }

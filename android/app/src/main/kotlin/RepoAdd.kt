@@ -100,7 +100,7 @@ fun RepoAdd(main: Main, run: Run, close: (() -> Unit)? = null, start: String = "
         TextBox(stringResource(R.string.repo_url), url, { url = it; problem = null; print = null; trust = null; accounts = null }, Modifier.testTag("repo_url"), stringResource(R.string.repo_url_example), problem, done = { add(url) })
         print?.let { seen ->
             Note(stringResource(R.string.repo_trust_ask, host(url), seen))
-            Action({ trust = seen; print = null; add(url) }, Modifier.padding(horizontal = Measure.margin).testTag("repo_trust"), enabled = !cut) { Text(stringResource(R.string.repo_trust)) }
+            QuietAction({ trust = seen; print = null; add(url) }, Modifier.padding(horizontal = Measure.margin).testTag("repo_trust"), enabled = !cut) { Text(stringResource(R.string.repo_trust)) }
         }
         accounts?.let { found ->
             Note(stringResource(R.string.repo_private, host(url)))
@@ -124,7 +124,6 @@ private fun origin(url: String): String {
 @Composable
 private fun ServerRepos(repos: List<JSONObject>, close: () -> Unit, pick: (String) -> Unit) = TaskPage(foot = null) {
     Header(stringResource(R.string.repo_server_pick), close)
-    Note(stringResource(R.string.repo_server_note))
     repos.forEach { repo ->
         Setting(repo.getString("name"), Modifier.testTag("server_repo"), sub = host(repo.getString("url")), onClick = { pick(repo.getString("url")) })
     }

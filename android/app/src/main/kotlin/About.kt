@@ -37,7 +37,7 @@ fun About(main: Main, uid: String, item: Item, form: JSONObject, open: (String) 
     Labels(main, item)
     item.lacks.mapNotNull(LACKS::get).map { stringResource(it) }.takeIf { it.isNotEmpty() }?.let { Note(it.joinToString(" ")) }
     Kin(main, uid, open)
-    item.takeIf { it.video || it.scene || it.web }?.let { OwnSound(main, it) }
+    OwnSound(main, item, form)
     item.takeIf { it.scene && !it.web && !it.flashes }?.let { shown ->
         Toggle(stringResource(R.string.keep_moving), shown.moving) {
             main.act { ask(if (it) "confirm" else "unconfirm", "uid" to uid, "what" to "motion") }

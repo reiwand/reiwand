@@ -25,8 +25,8 @@
     <string name="vote_down">Vote down</string>
     <string name="votes_up">Up %1$d</string>
     <string name="votes_down">Down %1$d</string>
-    <string name="votes_note">Votes go to your server with your account; it keeps only the counts and your own vote.</string>
-    <string name="vote_counts">Show vote counts from your server</string>
+    <string name="votes_note">Votes go to the repository with your account; it keeps only the counts and your own vote.</string>
+    <string name="vote_counts">Show vote counts from your repositories</string>
     <string name="auto_refresh">Check repositories for updates every day</string>
     <string name="lacks_gpu">It needs compute shaders, which the graphics of this phone lack, so it may draw slowly or leave parts out.</string>
     <string name="lacks_picture_display">Its color around the picture and its spreading over every screen are not used on the phone.</string>
@@ -116,6 +116,9 @@
     <string name="no">no</string>
     <string name="licenses">Licenses</string>
     <string name="close">Close</string>
+    <string name="parallax_off_reason">Off while “Move with the phone” is off</string>
+    <string name="reset_frame_why">The picture keeps its own framing</string>
+    <string name="perf_copy_why">Turn on the recording first</string>
     <string name="strength">Intensity</string>
     <string name="focus">Focus</string>
     <string name="still_saver">Still while battery saver is on</string>

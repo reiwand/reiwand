@@ -56,4 +56,5 @@ fun PerfControls() {
             Toast.makeText(context, copied, Toast.LENGTH_SHORT).show()
         }
     }, Modifier.padding(8.dp, 0.dp), enabled = recording) { Text(stringResource(R.string.perf_copy)) }
+    if (!recording) Why(stringResource(R.string.perf_copy_why))
 }

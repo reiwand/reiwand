@@ -140,7 +140,7 @@ internal fun Shortcut(field: JSONObject, modifier: Modifier, enabled: Boolean, s
         WordAction({ typing = chosen?.optString("uri").orEmpty() }, enabled = enabled) { Text(stringResource(R.string.shortcut_web)) }
         WordAction({ file.launch(arrayOf("*/*")) }, enabled = enabled) { Text(stringResource(R.string.shortcut_file)) }
         WordAction({ folder.launch(null) }, enabled = enabled) { Text(stringResource(R.string.shortcut_folder)) }
-        if (chosen != null) WordAction({ set(null) }, enabled = enabled) { Text(stringResource(R.string.remove)) }
+        WordAction({ set(null) }, enabled = enabled && chosen != null) { Text(stringResource(R.string.remove)) }
     }
     if (picking) AlertDialog(
         onDismissRequest = { picking = false },
@@ -149,7 +149,8 @@ internal fun Shortcut(field: JSONObject, modifier: Modifier, enabled: Boolean, s
         text = {
             LazyColumn {
                 items(apps) { (app, label) ->
-                    ListItem(headlineContent = { Text(label) }, modifier = Modifier.clickable {
+                    val current = chosen?.optString("app") == app
+                    ListItem(headlineContent = { Text(label) }, trailingContent = { if (current) Glyph(Ph.Check, null, tint = tones.moon, size = Measure.iconSquare) }, modifier = Modifier.clickable {
                         picking = false
                         set(JSONObject().put("app", app))
                     })

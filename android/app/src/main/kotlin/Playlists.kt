@@ -98,10 +98,7 @@ private fun ListRow(main: Main, list: Playlist, open: () -> Unit) = Column(
         Column(Modifier.weight(1f)) {
             Text(list.name, style = Type.row)
             Row(Modifier.padding(top = 2.dp), Arrangement.spacedBy(Measure.e2), Alignment.CenterVertically) {
-                if (list.current) Row(horizontalArrangement = Arrangement.spacedBy(Measure.e1), verticalAlignment = Alignment.CenterVertically) {
-                    Glyph(Ph.CheckCircle, null, tint = t.moon, lit = true, size = 15.dp)
-                    Text(stringResource(R.string.in_use), color = t.frost, style = Type.foot.copy(fontWeight = FontWeight.SemiBold))
-                }
+                if (list.current) InUse()
                 Text(summary(list), color = t.mist, style = Type.foot)
             }
         }

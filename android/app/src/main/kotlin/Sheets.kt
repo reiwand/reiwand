@@ -47,15 +47,29 @@ fun Sheet(close: () -> Unit, title: String? = null, note: String? = null, conten
 }
 
 @Composable
-fun SheetOption(label: String, modifier: Modifier = Modifier, ph: Ph? = null, sub: String? = null, chosen: Boolean = false, removes: Boolean = false, onClick: () -> Unit) {
+fun SheetOption(
+    label: String,
+    modifier: Modifier = Modifier,
+    ph: Ph? = null,
+    sub: String? = null,
+    chosen: Boolean = false,
+    removes: Boolean = false,
+    acts: Boolean = false,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
     val t = tones
-    val ink = if (removes) t.coral else t.frost
+    val ink = when {
+        !enabled -> t.mistLow
+        removes -> t.coral
+        else -> t.frost
+    }
     Row(
-        modifier.fillMaxWidth().clickable(role = Role.RadioButton, onClick = onClick).heightIn(min = Measure.option).padding(horizontal = Measure.margin),
+        modifier.fillMaxWidth().clickable(enabled = enabled, role = if (acts) Role.Button else Role.RadioButton, onClick = onClick).heightIn(min = Measure.option).padding(horizontal = Measure.margin),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ph?.let { Glyph(it, null, tint = if (removes) t.coral else t.mist, size = 22.dp) }
+        ph?.let { Glyph(it, null, tint = if (removes && enabled) t.coral else t.mist, size = 22.dp) }
         Column(Modifier.weight(1f).padding(vertical = Measure.e2)) {
             Text(label, color = ink, style = Type.row.copy(fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Normal))
             sub?.let { Text(it, color = t.mist, style = Type.foot) }

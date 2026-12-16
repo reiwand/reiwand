@@ -10,7 +10,7 @@
     <string name="carry_export_note">The file brings the sections below. Your own wallpapers make it bigger.</string>
     <string name="carry_export_sub">Saves your repositories, lists and settings in a file</string>
     <string name="carry_exported">The file was saved.</string>
-    <string name="carry_favourites">Favourites</string>
+    <string name="carry_favourites">Favorites</string>
     <string name="carry_group">Configuration file</string>
     <string name="carry_import">Import a configuration</string>
     <string name="carry_import_note">Choose a file exported by Reiwand on this or another device. Only what you tick is added; what you already have stays.</string>
@@ -34,7 +34,6 @@
     <string name="carry_unreadable">This file cannot be read.</string>
     <string name="carry_working">Working…</string>
     <string name="repo_private">%1$s is private: sign in with an account to open it.</string>
-    <string name="repo_server_note">This address is a server. Pick the repository to add.</string>
     <string name="repo_server_pick">Repositories of the server</string>
     <string name="repo_trust">Trust this certificate</string>
     <string name="repo_trust_ask">The certificate of %1$s is not from a known authority. Its fingerprint is %2$s. Trust it only if you know that this is the right one.</string>

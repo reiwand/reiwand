@@ -62,7 +62,7 @@ private val SCREEN = listOf(
     Line(R.string.pause_below, Block.Screen) { k -> PausePick(stringResource(R.string.pause_below), k["pause.on_battery"]) { k.set("pause.on_battery", it) } },
     Line(R.string.video_sound, Block.Screen) { k ->
         flip(k, R.string.video_sound, "playback.muted", "false", "true")
-        if (k.on("playback.muted", "false")) Loudness(k.values[VOLUME]) { k.set(VOLUME, it) }
+        Loudness(k.values[VOLUME], k.on("playback.muted", "false")) { k.set(VOLUME, it) }
     },
     Line(R.string.duck, Block.Screen) { flip(it, R.string.duck, "playback.duck", "true", "false") },
     Line(R.string.scene_capture, Block.Screen) { flip(it, R.string.scene_capture, "playback.scene_capture", "true", "false") },

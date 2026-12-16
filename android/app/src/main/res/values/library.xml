@@ -22,8 +22,6 @@
 
     <string name="lib_nothing_with">Nothing with “%1$s”</string>
 
-    <string name="lib_nothing_with_note">Try another word or clear the search.</string>
-
     <string name="lib_no_favorites">No favorites yet</string>
 
     <string name="lib_no_favorites_note">Tap “Favorite” on a wallpaper and it will show up here.</string>

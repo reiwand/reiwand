@@ -61,18 +61,18 @@ fun ChosenBar(main: Main, chosen: SnapshotStateList<String>, playlist: String?, 
     when (sheet) {
         "add" -> AddTo(close) { list -> done { ask("add", "playlist" to list, "items" to uids) } }
         "more" -> Sheet(close) {
-            if (playlist != null) SheetOption(stringResource(R.string.take_out), ph = Ph.Minus) {
+            if (playlist != null) SheetOption(stringResource(R.string.take_out), ph = Ph.Minus, acts = true) {
                 close()
                 done { ask("take", "playlist" to playlist, "items" to uids) }
             }
-            SheetOption(stringResource(R.string.unfavorite), ph = Ph.Heart) {
+            SheetOption(stringResource(R.string.unfavorite), ph = Ph.Heart, acts = true) {
                 close()
                 done { ask("favorite", "uids" to uids, "favorite" to false) }
             }
-            SheetOption(stringResource(R.string.fit), ph = Ph.SlidersHorizontal) { sheet = "fit" }
-            if (playlist == null) SheetOption(stringResource(R.string.remove), ph = Ph.Trash, removes = true) { sheet = "remove" }
+            SheetOption(stringResource(R.string.fit), ph = Ph.SlidersHorizontal, acts = true) { sheet = "fit" }
+            if (playlist == null) SheetOption(stringResource(R.string.remove), ph = Ph.Trash, removes = true, acts = true) { sheet = "remove" }
         }
-        "fit" -> Fits(close) { fit -> main.fit(uids, fit, chosen::clear) }
+        "fit" -> Fits(uids, close) { fit -> main.fit(uids, fit, chosen::clear) }
         "remove" -> Removing(uids.size, close) { done { ask("remove", "uids" to uids) } }
     }
 }

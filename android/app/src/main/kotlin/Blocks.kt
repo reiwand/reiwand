@@ -96,7 +96,7 @@ fun Tell(text: String, modifier: Modifier = Modifier, ph: Ph? = null, action: (@
     val shape = RoundedCornerShape(Measure.rNotice)
     Row(
         modifier.fillMaxWidth().padding(horizontal = Measure.e3).heightIn(min = Measure.option)
-            .background(t.nightHigh, shape).border(Measure.line, t.nightLine, shape).padding(start = Measure.e4, end = 6.dp, top = Measure.e2, bottom = Measure.e2),
+            .background(t.nightHigh, shape).border(Measure.line, t.nightLine, shape).padding(horizontal = Measure.e4, vertical = Measure.e2),
         horizontalArrangement = Arrangement.spacedBy(Measure.e3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -105,3 +105,7 @@ fun Tell(text: String, modifier: Modifier = Modifier, ph: Ph? = null, action: (@
         action?.invoke()
     }
 }
+
+@Composable
+fun Why(reason: String, modifier: Modifier = Modifier) =
+    Text(reason, modifier.padding(horizontal = Measure.margin), tones.mistLow, style = Type.foot)

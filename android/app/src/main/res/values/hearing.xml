@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="below_percent">Below %d%%</string>
+    <string name="below_percent">Below %d %%</string>
     <string name="pause_below">Pause on battery</string>
     <string name="pause_always">Always</string>
     <string name="lowest_below">Lowest scene quality on battery when the charge is</string>
@@ -9,4 +9,8 @@
     <string name="rotation_name">Rotation</string>
     <string name="wallpaper_sound">Sound of this wallpaper</string>
     <string name="wallpaper_volume">Volume of this wallpaper</string>
+    <string name="volume_own_off">The sound of this wallpaper is off</string>
+    <string name="volume_all_off">Sound is off in Settings</string>
+    <string name="volume_none_photo">A picture has no sound</string>
+    <string name="volume_none_scene">This scene has no sound</string>
 </resources>

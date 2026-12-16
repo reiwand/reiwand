@@ -39,7 +39,14 @@ fun Header(title: String, back: (() -> Unit)? = null) = if (back == null) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Choices(label: String?, options: List<Pair<String, String>>, chosen: String, icons: Map<String, Ph> = emptyMap(), choose: (String) -> Unit) = Column {
+fun Choices(
+    label: String?,
+    options: List<Pair<String, String>>,
+    chosen: String,
+    icons: Map<String, Ph> = emptyMap(),
+    enabled: Boolean = true,
+    choose: (String) -> Unit,
+) = Column {
     label?.let { Group(it) }
     val t = tones
     FlowRow(Modifier.padding(horizontal = Measure.margin, vertical = Measure.e1), horizontalArrangement = Arrangement.spacedBy(Measure.e2)) {
@@ -49,6 +56,7 @@ fun Choices(label: String?, options: List<Pair<String, String>>, chosen: String,
                 on,
                 { choose(value) },
                 { Text(text, style = Type.text) },
+                enabled = enabled,
                 leadingIcon = icons[value]?.let { { Glyph(it, null, size = Measure.iconSmall) } },
                 shape = RoundedCornerShape(Measure.rControl),
                 colors = FilterChipDefaults.filterChipColors(

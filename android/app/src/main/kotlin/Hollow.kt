@@ -32,7 +32,7 @@ fun hollow(kind: String, searched: String): Hollow = when {
 
 @Composable
 fun Empty(main: Main, why: Hollow, searched: String = "", reset: () -> Unit = {}, sources: () -> Unit) = when (why) {
-    Hollow.SEARCH -> Blank(stringResource(why.text, searched), stringResource(R.string.lib_nothing_with_note), Modifier.padding(top = Measure.e8).testTag("empty")) {
+    Hollow.SEARCH -> Blank(stringResource(why.text, searched), null, Modifier.padding(top = Measure.e8).testTag("empty")) {
         QuietAction(reset, Modifier.fillMaxWidth()) {
             Glyph(Ph.X, null, Modifier.padding(end = Measure.e2), tones.frost, size = Measure.iconSmall)
             Text(stringResource(R.string.clear_search))

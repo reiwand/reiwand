@@ -22,8 +22,6 @@
 
     <string name="lib_nothing_with">No hay nada con «%1$s»</string>
 
-    <string name="lib_nothing_with_note">Prueba con otra palabra o quita la búsqueda.</string>
-
     <string name="lib_no_favorites">Aún no hay favoritos</string>
 
     <string name="lib_no_favorites_note">Toca «Favorito» en un fondo y aparecerá aquí.</string>

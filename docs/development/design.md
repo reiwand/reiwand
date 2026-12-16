@@ -303,7 +303,7 @@ Use the piece, not a copy of its look. The properties named here are the real on
   `.button.link`.
 - **Remove**: see the Coral-Confirm Rule.
 - **Units and special values**: a unit goes right after the value or field (`12 px`, `0.5 s`), never in the label in parentheses; a special value is named in the control itself (a spin box whose lowest value reads «All»), not explained in a note; a range is the control's own, not a sentence.
-- **Disabled**: always with its reason in words. In `OptionMenu` an option with `off` carries a `reason`, which takes the place of its note while it is off (`tests::vocabulary` checks the menus that have one). Hardware that was not found stays visible, grey,
+- **Disabled**: always with its reason in words (phone: `Why` under the control, or `reason` on `Glide`/`Rail`). In `OptionMenu` an option with `off` carries a `reason`, which takes the place of its note while it is off (`tests::vocabulary` checks the menus that have one). Hardware that was not found stays visible, grey,
   with "not detected".
 - **Focus**: keyboard focus is the Frost ring of the style, or `:focus-visible` /
   `.keyboard-focus` on the server. Never draw an outline of your own. Inside a clipped container

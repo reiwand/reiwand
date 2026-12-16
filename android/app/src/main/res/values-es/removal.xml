@@ -5,4 +5,6 @@
     <string name="bring_back_wallpaper">Recuperar el fondo anterior</string>
     <string name="wallpaper_removed">Fondo quitado</string>
     <string name="remove_wallpaper_note">El teléfono vuelve a usar su propio fondo. El que tenías se guarda aquí para que puedas recuperarlo.</string>
+    <string name="remove_wallpaper_why">El teléfono ya muestra su propio fondo</string>
+    <string name="bring_back_why">No hay ningún fondo anterior guardado</string>
 </resources>

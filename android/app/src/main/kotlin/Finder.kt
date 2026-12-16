@@ -39,7 +39,7 @@ fun Finder(query: String, hint: String, modifier: Modifier = Modifier, change: (
     val focus = LocalFocusManager.current
     Row(
         modifier.fillMaxWidth().padding(horizontal = Measure.margin).heightIn(min = Measure.touch)
-            .background(t.nightHigh, shape).border(Measure.line, t.nightLine, shape).padding(start = 14.dp),
+            .background(t.nightHigh, shape).border(Measure.line, t.nightLine, shape).padding(start = Measure.fieldSide, end = Measure.e1),
         Arrangement.spacedBy(10.dp),
         Alignment.CenterVertically,
     ) {
@@ -57,6 +57,6 @@ fun Finder(query: String, hint: String, modifier: Modifier = Modifier, change: (
                 keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
             )
         }
-        if (query.isNotEmpty()) Square({ change("") }, Ph.X, stringResource(R.string.clear_search), boxed = false)
+        if (query.isNotEmpty()) Square({ change("") }, Ph.X, stringResource(R.string.clear_search), boxed = false, side = Measure.fieldClear)
     }
 }

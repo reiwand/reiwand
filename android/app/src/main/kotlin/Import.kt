@@ -24,8 +24,8 @@ import kotlin.concurrent.thread
 fun Adding(main: Main, sources: () -> Unit, explore: () -> Unit, close: () -> Unit) {
     var animated by remember { mutableStateOf(false) }
     if (animated) return Sheet(close, stringResource(R.string.animated)) {
-        SheetOption(stringResource(R.string.repo_examples), ph = Ph.Sparkle) { close(); main.examples(explore) }
-        SheetOption(stringResource(R.string.open_package), ph = Ph.Files) { close(); main.openPackage() }
+        SheetOption(stringResource(R.string.repo_examples), ph = Ph.Sparkle, acts = true) { close(); main.examples(explore) }
+        SheetOption(stringResource(R.string.open_package), ph = Ph.Files, acts = true) { close(); main.openPackage() }
     }
     Sheet(close, stringResource(R.string.choose)) {
         listOf<Triple<Int, Ph, () -> Unit>>(
@@ -40,7 +40,7 @@ fun Adding(main: Main, sources: () -> Unit, explore: () -> Unit, close: () -> Un
                 R.string.files -> stringResource(R.string.files_sub)
                 else -> null
             }
-            SheetOption(stringResource(label), ph = ph, sub = sub) {
+            SheetOption(stringResource(label), ph = ph, sub = sub, acts = true) {
                 if (label != R.string.animated) close()
                 pick()
             }
@@ -66,9 +66,9 @@ val emptyFolder = mutableStateOf(false)
 fun EmptyFolder(main: Main) {
     if (!emptyFolder.value) return
     val close = { emptyFolder.value = false }
-    Sheet(close, stringResource(R.string.folder_empty), stringResource(R.string.folder_empty_hint)) {
+    Sheet(close, stringResource(R.string.folder_empty)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e3), Arrangement.spacedBy(Measure.e3)) {
-            QuietAction(close) { Text(stringResource(R.string.cancel)) }
+            QuietAction(close, Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
             Action({ close(); main.chooseFolder() }, Modifier.weight(1f).testTag("choose_other")) { Glyph(Ph.FolderSimple, null); Text(stringResource(R.string.choose_other)) }
         }
     }

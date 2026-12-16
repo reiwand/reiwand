@@ -34,7 +34,6 @@
     <string name="carry_unreadable">Este archivo no se puede leer.</string>
     <string name="carry_working">Trabajando…</string>
     <string name="repo_private">%1$s es privado: inicia sesión con una cuenta para abrirlo.</string>
-    <string name="repo_server_note">Esta dirección es un servidor. Elige el repositorio que quieres añadir.</string>
     <string name="repo_server_pick">Repositorios del servidor</string>
     <string name="repo_trust">Confiar en este certificado</string>
     <string name="repo_trust_ask">El certificado de %1$s no es de una autoridad conocida. Su huella es %2$s. Confía solo si sabes que es el correcto.</string>

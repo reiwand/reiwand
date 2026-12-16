@@ -129,7 +129,7 @@ fun TextBox(
     Text(label, Modifier.padding(bottom = BLOCK_GAP), t.mist, style = Type.foot.copy(fontWeight = Type.tab.fontWeight))
     Row(
         Modifier.fillMaxWidth().heightIn(min = Measure.field).background(t.nightHigh, shape).border(edge.first, edge.second, shape)
-            .padding(start = 14.dp, end = Measure.e1),
+            .padding(start = Measure.fieldSide, end = Measure.fieldSide),
         Arrangement.spacedBy(2.dp),
         Alignment.CenterVertically,
     ) {

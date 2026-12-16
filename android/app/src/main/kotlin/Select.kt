@@ -25,6 +25,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.json.JSONObject
 
 @Composable
 fun rememberSelection(): SnapshotStateList<String> =
@@ -59,17 +60,36 @@ fun Selecting(main: Main, chosen: SnapshotStateList<String>, all: List<String>, 
 @Composable
 fun AddTo(close: () -> Unit, add: (String) -> Unit) {
     val lists by loaded(emptyList<Playlist>()) { playlists() }
-    Choose(stringResource(R.string.add_to_playlist), close, lists.map { it.uid to it.name }, stringResource(R.string.no_playlists), pick = add)
+    Choose(stringResource(R.string.add_to_playlist), close, lists.map { it.uid to it.name }, stringResource(R.string.no_playlists), acts = true, pick = add)
 }
 
 @Composable
-fun Fits(close: () -> Unit, fit: (String) -> Unit) = Choose(stringResource(R.string.fit), close, fitChoices(), "", pick = fit)
+fun Fits(uids: List<String>, close: () -> Unit, fit: (String) -> Unit) {
+    val shared by loaded<String?>(null, uids) { sharedFit(uids) }
+    Choose(stringResource(R.string.fit), close, fitChoices(), "", chosen = shared, pick = fit)
+}
+
+private fun sharedFit(uids: List<String>): String? {
+    val fits = uids.map { uid ->
+        val state = runCatching { depth("item", "uid" to uid) as JSONObject }.getOrNull() ?: return null
+        state.optString("fit").takeIf { chosen -> PICTURE_FIT.any { it.first == chosen } }.orEmpty()
+    }.toSet()
+    return fits.singleOrNull()
+}
 
 @Composable
-fun Choose(title: String, close: () -> Unit, choices: List<Pair<String, String>>, empty: String, chosen: String = "", pick: (String) -> Unit) =
+fun Choose(
+    title: String,
+    close: () -> Unit,
+    choices: List<Pair<String, String>>,
+    empty: String,
+    chosen: String? = null,
+    acts: Boolean = false,
+    pick: (String) -> Unit,
+) =
     Sheet(close, title, empty.takeIf { choices.isEmpty() && it.isNotEmpty() }) {
         choices.forEach { (value, label) ->
-            SheetOption(label, chosen = value == chosen) {
+            SheetOption(label, chosen = value == chosen, acts = acts) {
                 close()
                 pick(value)
             }

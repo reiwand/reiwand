@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 
 enum class Kind { Main, Quiet, Word, Remove }
 
@@ -74,12 +75,12 @@ fun WordAction(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Bool
     Action(onClick, modifier, enabled, Kind.Word, content)
 
 @Composable
-fun Square(onClick: () -> Unit, ph: Ph, name: String, modifier: Modifier = Modifier, boxed: Boolean = true, lit: Boolean = false) {
+fun Square(onClick: () -> Unit, ph: Ph, name: String, modifier: Modifier = Modifier, boxed: Boolean = true, lit: Boolean = false, side: Dp = Measure.touch, dim: Boolean = false) {
     val t = tones
     val shape = RoundedCornerShape(Measure.rControl)
     val edge = if (boxed) Modifier.background(t.veiled(BOXED), shape).border(Measure.line, t.nightLine, shape) else Modifier
     Box(
-        modifier.size(Measure.touch).then(edge).clip(shape).clickable(role = Role.Button, onClick = onClick),
+        modifier.size(side).then(edge).clip(shape).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Glyph(ph, name, lit = lit, tint = t.frost, size = Measure.iconSquare) }
+    ) { Glyph(ph, name, lit = lit, tint = if (dim) t.mistLow else t.frost, size = Measure.iconSquare) }
 }

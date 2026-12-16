@@ -9,4 +9,8 @@
     <string name="rotation_name">Rotación</string>
     <string name="wallpaper_sound">Sonido de este fondo</string>
     <string name="wallpaper_volume">Volumen de este fondo</string>
+    <string name="volume_own_off">El sonido de este fondo está apagado</string>
+    <string name="volume_all_off">El sonido está apagado en Ajustes</string>
+    <string name="volume_none_photo">Una imagen no tiene sonido</string>
+    <string name="volume_none_scene">Esta escena no tiene sonido</string>
 </resources>

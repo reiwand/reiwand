@@ -42,7 +42,7 @@ fun Seek(text: String, change: (String) -> Unit, hint: String, modifier: Modifie
             Row(
                 Modifier.heightIn(min = Measure.touch).background(t.nightHigh, shape)
                     .border(if (focused) 2.dp else Measure.line, if (focused) t.frost else t.nightLine, shape)
-                    .padding(start = if (focused) 13.dp else 14.dp, end = 2.dp),
+                    .padding(start = Measure.fieldSide - edgeGrow(focused), end = Measure.e1 - edgeGrow(focused)),
                 Arrangement.spacedBy(10.dp),
                 Alignment.CenterVertically,
             ) {
@@ -51,8 +51,10 @@ fun Seek(text: String, change: (String) -> Unit, hint: String, modifier: Modifie
                     if (text.isEmpty()) Text(hint, color = t.mist, style = Type.text)
                     field()
                 }
-                if (text.isNotEmpty()) Square({ change("") }, Ph.X, stringResource(R.string.clear_search), boxed = false)
+                if (text.isNotEmpty()) Square({ change("") }, Ph.X, stringResource(R.string.clear_search), boxed = false, side = Measure.fieldClear)
             }
         },
     )
 }
+
+private fun edgeGrow(focused: Boolean) = if (focused) 2.dp - Measure.line else 0.dp

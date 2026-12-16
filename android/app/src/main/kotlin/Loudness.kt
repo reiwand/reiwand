@@ -13,7 +13,12 @@ object Loudness {
 }
 
 @Composable
-fun Loudness(saved: String?, set: (String) -> Unit) =
-    Glide(stringResource(R.string.volume), Loudness.parsed(saved) * PERCENT, 0f..PERCENT) { set(Loudness.saved(it / PERCENT)) }
+fun Loudness(saved: String?, enabled: Boolean = true, set: (String) -> Unit) = Glide(
+    stringResource(R.string.volume),
+    Loudness.parsed(saved) * PERCENT,
+    0f..PERCENT,
+    enabled = enabled,
+    reason = stringResource(R.string.volume_off),
+) { set(Loudness.saved(it / PERCENT)) }
 
 private const val PERCENT = 100f

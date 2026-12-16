@@ -5,7 +5,7 @@
     <string name="from_internet">Desde internet</string>
     <string name="providers">Imágenes de internet</string>
     <string name="providers_intro">Una fuente de imágenes trae imágenes nuevas por sí sola: la imagen del día, una búsqueda o tu propio servidor. Cada una está apagada hasta que la enciendas y te dice con quién se conecta. Las imágenes son de sus autores: úsalas como fondo de pantalla y no las publiques.</string>
-    <string name="provider_network_wifi">Las descargas automáticas esperan a una red Wi-Fi y a que la batería no esté baja. Puedes cambiarlo en Ajustes.</string>
+    <string name="provider_network_wifi">Las descargas automáticas esperan a una red wifi y a que la batería no esté baja. Puedes cambiarlo en Ajustes.</string>
     <string name="provider_network_any">Las descargas automáticas pueden usar datos móviles, pero esperan a que la batería no esté baja. Puedes cambiarlo en Ajustes.</string>
     <string name="provider_add_title">Añadir una fuente de imágenes</string>
     <string name="provider_downloading">Descargando imágenes…</string>

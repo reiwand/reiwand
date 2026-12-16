@@ -68,7 +68,7 @@ fun Repos(main: Main, run: Run, add: () -> Unit) {
         )
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e3), Arrangement.spacedBy(Measure.e3)) {
-        if (shown.optJSONArray("repos").objects().isNotEmpty()) Action({ exploring = true }, Modifier.fillMaxWidth().testTag("explore_repos")) {
+        if (shown.optJSONArray("repos").objects().isNotEmpty()) QuietAction({ exploring = true }, Modifier.fillMaxWidth().testTag("explore_repos")) {
             Glyph(Ph.Compass, null, Modifier.padding(end = Measure.e2), size = Measure.iconSmall)
             Text(stringResource(R.string.repo_browse))
         }
@@ -113,7 +113,7 @@ private fun Explore(main: Main, run: Run, examples: Set<String>, close: () -> Un
                                 val mature = stringResource(R.string.mature).takeIf { item.optBoolean("mature") }
                                 val mark = stringResource(R.string.repo_featured).takeIf { featured }
                                 Column {
-                                    Text(listOfNotNull(mark, repoName(item.getString("repo_id") in examples, item.getString("repo")), item.getString("version"), size(item.optLong("size")), mature).joinToString(" · "))
+                                    Text(listOfNotNull(mark, repoName(item.getString("repo_id") in examples, item.getString("repo")), item.getString("version"), size(item.optLong("size")), mature?.replaceFirstChar { it.lowercase() }).joinToString(" · "))
                                     val counts = voted.optJSONObject(spec) ?: counted.optJSONObject("items")?.optJSONObject(spec)
                                     if (item.getString("repo_id") == counted.optString("repo_id").takeIf { !counted.isNull("repo_id") }) {
                                         Votes(spec, counts, counted.optBoolean("shown"), run) { voted = JSONObject(voted.toString()).put(spec, it) }

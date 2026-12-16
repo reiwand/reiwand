@@ -63,7 +63,7 @@ fun Field(field: JSONObject, folded: Boolean, fold: () -> Unit, set: (String, An
                 Text(shown ?: stringResource(R.string.nothing_chosen), style = MaterialTheme.typography.bodySmall)
             }
             WordAction({ pick(true) }, enabled = enabled) { Text(stringResource(R.string.choose_file)) }
-            if (value is String && value.isNotEmpty()) WordAction({ pick(false) }, enabled = enabled) { Text(stringResource(R.string.remove)) }
+            WordAction({ pick(false) }, enabled = enabled && value is String && value.isNotEmpty()) { Text(stringResource(R.string.remove)) }
         }
         else -> Text(stringResource(R.string.not_on_phone, label), padded, style = MaterialTheme.typography.bodySmall)
     }

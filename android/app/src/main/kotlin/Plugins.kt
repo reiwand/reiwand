@@ -79,7 +79,7 @@ internal fun PluginRows(plugins: JSONArray, install: () -> Unit, open: (JSONObje
         val used = plugin.uses()
         val state = plugin.nullable("error")?.let { stringResource(R.string.plugin_broken) }
         val sub = if (used.isEmpty()) stringResource(R.string.plugin_unused) else stringResource(R.string.plugin_used_by, used.joinToString(", "))
-        Setting(plugin.optString("title").ifEmpty { plugin.getString("id") }, sub = listOfNotNull(state, sub).joinToString(" · "), value = plugin.optString("version").ifEmpty { null }, onClick = { open(plugin) })
+        Setting(plugin.optString("title").ifEmpty { plugin.getString("id") }, sub = dotted(listOfNotNull(state, sub)), value = plugin.optString("version").ifEmpty { null }, onClick = { open(plugin) })
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e2)) {
         QuietAction(install, Modifier.fillMaxWidth()) { Text(stringResource(R.string.plugin_install)) }
@@ -121,8 +121,8 @@ internal fun Opened(plugin: JSONObject, run: Run, close: () -> Unit) {
         stringResource(R.string.plugin_contacts, plugin.optJSONArray("hosts").strings().joinToString(", ")).takeIf { plugin.optJSONArray("hosts").strings().isNotEmpty() },
         key?.let { stringResource(R.string.plugin_asks_key, it.first) } ?: stringResource(R.string.plugin_no_key),
         plugin.nullable("error")?.let(::sentence),
-        if (used.isEmpty()) null else stringResource(R.string.plugin_remove_sources_first, title, used.joinToString(", ")),
     )
+    val blocked = if (used.isEmpty()) null else stringResource(R.string.plugin_remove_sources_first, title, used.joinToString(", "))
     var removing by remember { mutableStateOf(false) }
     if (removing) {
         Question(stringResource(R.string.plugin_remove_question), stringResource(R.string.plugin_remove_note, title), stringResource(R.string.remove), stringResource(R.string.cancel), true, close) {
@@ -137,7 +137,7 @@ internal fun Opened(plugin: JSONObject, run: Run, close: () -> Unit) {
         return
     }
     Sheet(close, title, lines.joinToString("\n")) {
-        if (used.isEmpty()) SheetOption(stringResource(R.string.plugin_remove), ph = Ph.Trash, removes = true) { removing = true }
-        SheetOption(stringResource(R.string.close)) { close() }
+        SheetOption(stringResource(R.string.plugin_remove), ph = Ph.Trash, sub = blocked, removes = true, acts = true, enabled = blocked == null) { removing = true }
+        SheetOption(stringResource(R.string.close), acts = true) { close() }
     }
 }

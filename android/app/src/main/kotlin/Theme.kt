@@ -25,6 +25,8 @@ object Measure {
     val row = 64.dp
     val option = 56.dp
     val field = 52.dp
+    val fieldSide = 14.dp
+    val fieldClear = 40.dp
     val rControl = 6.dp
     val rNotice = 10.dp
     val rSheet = 22.dp

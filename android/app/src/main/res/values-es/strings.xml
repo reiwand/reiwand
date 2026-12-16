@@ -24,8 +24,8 @@
     <string name="vote_down">Votar en contra</string>
     <string name="votes_up">A favor %1$d</string>
     <string name="votes_down">En contra %1$d</string>
-    <string name="votes_note">Los votos van a tu servidor con tu cuenta; guarda solo los recuentos y tu propio voto.</string>
-    <string name="vote_counts">Mostrar los recuentos de votos de tu servidor</string>
+    <string name="votes_note">Los votos van al repositorio con tu cuenta; guarda solo los recuentos y tu propio voto.</string>
+    <string name="vote_counts">Mostrar los recuentos de votos de tus repositorios</string>
     <string name="auto_refresh">Buscar actualizaciones en los repositorios cada día</string>
     <string name="lacks_gpu">Necesita shaders de cálculo, que la gráfica de este teléfono no tiene, así que puede dibujarse lento o con partes de menos.</string>
     <string name="lacks_picture_display">Su color alrededor de la imagen y su extensión sobre todas las pantallas no se usan en el teléfono.</string>
@@ -111,6 +111,9 @@
     <string name="no">no</string>
     <string name="licenses">Licencias</string>
     <string name="close">Cerrar</string>
+    <string name="parallax_off_reason">Sin efecto mientras «Moverse con el teléfono» esté apagado</string>
+    <string name="reset_frame_why">La imagen tiene su encuadre original</string>
+    <string name="perf_copy_why">Primero enciende la grabación</string>
     <string name="strength">Intensidad</string>
     <string name="focus">Enfoque</string>
     <string name="still_saver">Quieto mientras el ahorro de energía está activado</string>

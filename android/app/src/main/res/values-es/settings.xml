@@ -36,6 +36,7 @@
     <string name="lama_model_name">Modelo LaMa</string>
     <string name="shortcut_missed_name">Atajo que no se abrió</string>
     <string name="volume">Volumen de vídeos, escenas y páginas</string>
+    <string name="volume_off">Sin efecto mientras su sonido esté apagado</string>
     <string name="update_all">Actualizar todo</string>
     <string name="all_updated">Todo está al día</string>
     <string name="updates_offline">Sin conexión: la lista es la última que se vio; se vuelve a buscar cuando haya conexión</string>
@@ -46,7 +47,7 @@
     <string name="show_mature">Mostrar el contenido para adultos sin difuminar</string>
     <string name="block_privacy">Privacidad</string>
     <string name="private_mode">Modo privado</string>
-    <string name="private_mode_sub">Corta toda la red: no se actualizan repositorios, no se descargan carátulas, los fondos web solo cargan sus propios archivos y no se habla con tu servidor ni con tu computadora.</string>
+    <string name="private_mode_sub">Corta toda la red: no se actualizan repositorios, no se descargan carátulas, los fondos web solo cargan sus propios archivos y no se habla con tu servidor ni con tu equipo.</string>
     <string name="private_mode_line">Modo privado: la red está cortada.</string>
     <string name="private_mode_off">Desactivar</string>
 </resources>

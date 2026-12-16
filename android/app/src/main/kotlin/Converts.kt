@@ -45,8 +45,8 @@ fun ConvertVideo(main: Main, item: Item) {
     plan ?: return
     val start = { keep: Boolean -> main.act { withContext(Dispatchers.IO) { main.convert(item.uid, item.title, asked = true, keep = keep) } }.let { } }
     Note(stringResource(R.string.convert_note))
-    Row(Modifier.padding(16.dp, 4.dp), Arrangement.spacedBy(8.dp)) {
-        Action({ start(false) }) { Text(stringResource(R.string.convert_now)) }
-        QuietAction({ start(true) }) { Text(stringResource(R.string.convert_keep)) }
+    Row(Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e1), Arrangement.spacedBy(Measure.e2)) {
+        QuietAction({ start(false) }, Modifier.weight(1f)) { Text(stringResource(R.string.convert_now)) }
+        QuietAction({ start(true) }, Modifier.weight(1f)) { Text(stringResource(R.string.convert_keep)) }
     }
 }

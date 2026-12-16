@@ -84,7 +84,7 @@ fun Group(label: String, modifier: Modifier = Modifier) =
 
 @Composable
 fun Fold(label: String, open: Boolean, modifier: Modifier = Modifier, toggle: () -> Unit) = Row(
-    modifier.fillMaxWidth().clickable(role = Role.Button, onClick = toggle).heightIn(min = Measure.touch).padding(horizontal = Measure.margin),
+    modifier.fillMaxWidth().clickable(role = Role.Button, onClick = toggle).heightIn(min = Measure.row).padding(horizontal = Measure.margin),
     horizontalArrangement = Arrangement.spacedBy(Measure.e2),
     verticalAlignment = Alignment.CenterVertically,
 ) {

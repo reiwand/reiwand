@@ -35,7 +35,7 @@ fun Asks(main: Main, uid: String, undecided: List<String>, modifier: Modifier = 
     Column(modifier.fillMaxWidth().testTag("asks")) {
         Group(stringResource(R.string.asks_title))
         Text(stringResource(R.string.asks_note), Modifier.padding(horizontal = Measure.margin), tones.mist, style = Type.foot)
-        joined(undecided).forEach { Ask(it, decide) }
+        joined(undecided).forEach { Ask(it, false, decide) }
     }
 }
 
@@ -49,7 +49,7 @@ fun AsksSheet(main: Main, uid: String, close: () -> Unit) {
         return
     }
     Sheet(close, stringResource(R.string.asks_title), stringResource(R.string.asks_note)) {
-        joined(shown).forEach { Ask(it, decide) }
+        joined(shown).forEach { Ask(it, true, decide) }
     }
 }
 
@@ -69,11 +69,11 @@ private fun deciding(main: Main, uid: String, undecided: List<String>): (String,
 }
 
 @Composable
-private fun Ask(input: String, decide: (String, Boolean) -> Unit) =
+private fun Ask(input: String, lead: Boolean, decide: (String, Boolean) -> Unit) =
     Column(Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e2).testTag("ask_$input")) {
         Text(stringResource(LABELS.getValue(input)), style = Type.row)
         Row(Modifier.fillMaxWidth().padding(top = Measure.e2), Arrangement.spacedBy(Measure.e2)) {
             QuietAction({ decide(input, false) }, Modifier.weight(1f)) { Text(stringResource(R.string.asks_without)) }
-            Action({ decide(input, true) }, Modifier.weight(1f)) { Text(stringResource(R.string.asks_allow)) }
+            Action({ decide(input, true) }, Modifier.weight(1f), kind = if (lead) Kind.Main else Kind.Quiet) { Text(stringResource(R.string.asks_allow)) }
         }
     }

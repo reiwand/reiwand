@@ -29,3 +29,6 @@ fun Context.told(error: Throwable): String {
 }
 
 fun sentence(message: String): String = message.lineSequence().first().trim().replaceFirstChar { it.titlecase() }
+
+fun dotted(parts: List<String>): String =
+    parts.mapIndexed { index, part -> if (index == 0) part else part.replaceFirstChar { it.lowercase() } }.joinToString(" · ")

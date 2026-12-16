@@ -5,4 +5,6 @@
     <string name="bring_back_wallpaper">Bring back the previous wallpaper</string>
     <string name="wallpaper_removed">Wallpaper removed</string>
     <string name="remove_wallpaper_note">The phone goes back to its own wallpaper. The one you had stays here so you can bring it back.</string>
+    <string name="remove_wallpaper_why">The phone already shows its own wallpaper</string>
+    <string name="bring_back_why">No earlier wallpaper is kept</string>
 </resources>
