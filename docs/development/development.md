@@ -205,6 +205,11 @@ changed source tree could be taken from the cache unbuilt; with it, any changed 
 module again (Cargo then compiles only what changed). The CI job also checks that the programs it
 built carry the version of the commit, and fails with that reason if they do not.
 
+The CI job writes the minutes of each of its steps into the summary of the job
+(`packaging/flatpak/clock.sh`), with whether the builder state came from the cache. The build step
+has its own limit of 45 minutes, under the 60 of the job: a build that takes too long stops at that
+step, and the summary still says where the time went instead of the job being cancelled whole.
+
 Only the programs read `REIWAND_VERSION` at build time (`reiwand_core::built_version!()` in
 `reiwandd`, `reiwand-app`, `reiwand-ctl`, `reiwand-web`, the Android library and
 `reiwand_server::VERSION`); each hands it to `reiwand_core::set_version` when it starts and the

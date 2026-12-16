@@ -903,7 +903,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Restore the builder state of the last build
+      - id: state
+        name: Restore the builder state of the last build
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: .flatpak-builder
@@ -914,21 +915,26 @@ jobs:
 
       - name: Keep the file times of what the last build already compiled
         run: |
+          packaging/flatpak/clock.sh mark times
           python3 scripts/flatpak-times.py keep .flatpak-builder/ccache/reiwand-files .flatpak-builder/ccache/cargo-target
           mkdir -p .flatpak-builder/ccache
           printf 'max_size = 1G\n' > .flatpak-builder/ccache/ccache.conf
 
       - name: Tracked sources, vendored Cargo sources and version
         run: |
+          packaging/flatpak/clock.sh mark sources
           packaging/flatpak/sources.sh
           packaging/flatpak/seal.sh packaging/flatpak/io.github.reiwand.Reiwand.yml
 
       - name: Qt WebEngine base application
         run: |
+          packaging/flatpak/clock.sh mark base
           flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           flatpak install -y --noninteractive flathub io.qt.qtwebengine.BaseApp//6.11
+          packaging/flatpak/clock.sh mark build
 
       - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3
+        timeout-minutes: 45
         with:
           manifest-path: packaging/flatpak/sealed-io.github.reiwand.Reiwand.yml
           arch: ${{ matrix.arch }}
@@ -940,6 +946,7 @@ jobs:
 
       - name: The programs carry this commit
         run: |
+          packaging/flatpak/clock.sh mark after-build
           for bin in reiwandd reiwand-ctl reiwand-web reiwand-app; do
             if ! grep -qaF "$REIWAND_VERSION" "flatpak_app/files/bin/$bin"; then
               echo "::error::$bin does not carry $REIWAND_VERSION: the reiwand module came from the builder cache, the binaries would be stale"
@@ -977,7 +984,9 @@ jobs:
 
       - name: Install and run the build
         timeout-minutes: 20
-        run: packaging/flatpak/check.sh repo
+        run: |
+          packaging/flatpak/clock.sh mark check
+          packaging/flatpak/check.sh repo
 
       - name: Build repository as one file
         run: tar -cf "flatpak-repo-${{ matrix.arch }}.tar" repo
@@ -989,6 +998,14 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+
+      - name: Time per step
+        if: always()
+        env:
+          CACHE_HIT: ${{ steps.state.outputs.cache-hit == 'true' && 'exact' || steps.state.outputs.cache-matched-key != '' && 'from an earlier build' || 'none (cold)' }}
+        run: |
+          packaging/flatpak/clock.sh mark done
+          packaging/flatpak/clock.sh report "Flatpak ${{ matrix.arch }}"
 
   flatpak-daemon:
     name: Flatpak daemon (${{ matrix.arch }})
