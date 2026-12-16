@@ -100,6 +100,8 @@ echo "===== the tray rows show the wallpaper and its actions, and the app blurs 
 ln -sfn "${ui%/contents/ui}" "$WORK/plasmoid"
 QT_QPA_PLATFORM=offscreen timeout 60 /usr/lib/qt6/bin/qmltestrunner -input "$WORK/tray-row.qml" >"$OUT/tray-row.log" 2>&1 ||
   fail "the screen thumbnails: $(grep -A 3 FAIL "$OUT/tray-row.log")"
+QT_QPA_PLATFORM=offscreen timeout 60 /usr/lib/qt6/bin/qmltestrunner -input "$WORK/tray-steady.qml" >"$OUT/tray-steady.log" 2>&1 ||
+  fail "the tray controls moved or lost the volume when the wallpaper changed: $(grep -A 3 FAIL "$OUT/tray-steady.log")"
 QT_QPA_PLATFORM=offscreen timeout 60 /usr/lib/qt6/bin/qmltestrunner -input "$WORK/tray-left-out.qml" >"$OUT/tray-left-out.log" 2>&1 ||
   fail "the cost notes of the tray: $(grep -A 3 FAIL "$OUT/tray-left-out.log")"
 QT_QPA_PLATFORM=offscreen timeout 60 /usr/lib/qt6/bin/qmltestrunner -input "$WORK/tray-consent.qml" >"$OUT/tray-consent.log" 2>&1 ||

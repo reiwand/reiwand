@@ -22634,6 +22634,10 @@ msgstr "días"
 msgid "No list on this screen"
 msgstr "Ninguna lista en esta pantalla"
 
+#: apps/reiwand-app/qml/NowPlayback.qml
+msgid "This wallpaper has no sound"
+msgstr "Este fondo no tiene sonido"
+
 #: apps/reiwand-app/qml/NowControls.qml
 msgid "As the screen: %1"
 msgstr "Como la pantalla: %1"

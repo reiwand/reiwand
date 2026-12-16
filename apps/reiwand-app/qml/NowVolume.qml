@@ -14,6 +14,7 @@ ControlButton {
     VolumeSlider {
         id: volume
 
+        enabled: !control.off
         railWidth: Look.e8 + Look.e7
         muted: control.muted
         speaker: control.muted ? "speaker-slash" : "speaker-high"

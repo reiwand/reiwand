@@ -137,6 +137,7 @@ ColumnLayout {
 
             Words {
                 Layout.fillWidth: true
+                Layout.minimumHeight: reserved
                 text: row.title
                 title: row.single
                 lines: row.single ? 2 : 1
@@ -153,9 +154,10 @@ ColumnLayout {
 
             Words {
                 Layout.fillWidth: true
+                Layout.minimumHeight: reserved
                 text: row.where
                 soft: true
-                lines: 2
+                lines: row.single ? 1 : 2
                 font.pixelSize: Look.tFoot
             }
         }
@@ -190,10 +192,4 @@ ColumnLayout {
         }
     }
 
-    Notes {
-        Layout.fillWidth: true
-        Layout.leftMargin: row.single ? Look.e4 : Look.e1
-        Layout.rightMargin: row.single ? Look.e4 : 0
-        host: row
-    }
 }

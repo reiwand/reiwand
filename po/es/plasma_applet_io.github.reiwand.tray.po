@@ -719,11 +719,6 @@ msgstr "Volver a iniciarlo"
 
 #: integrations/plasma-tray/contents/ui/Panel.qml
 #, kde-format
-msgid "Change wallpaper…"
-msgstr "Cambiar fondo…"
-
-#: integrations/plasma-tray/contents/ui/Panel.qml
-#, kde-format
 msgid "Other settings: reiwand-ctl"
 msgstr "Los demás ajustes: reiwand-ctl"
 
@@ -756,3 +751,8 @@ msgstr "Todas las pantallas"
 
 msgid "List “%1” · %2 of %3"
 msgstr "Lista «%1» · %2 de %3"
+
+#: integrations/plasma-tray/contents/ui/Head.qml
+#, kde-format
+msgid "This wallpaper has no sound"
+msgstr "Este fondo no tiene sonido"

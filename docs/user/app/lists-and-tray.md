@@ -97,12 +97,14 @@ More in [changing the wallpaper with the keyboard](../keyboard-switching.md).
 
 On Plasma, the tray icon opens a panel with:
 
-- what is playing now ("“…”, 2 of 5");
-- Pause or Resume;
-- Next;
-- "Master volume";
-- "Mute all";
-- per screen, "Choose…" and "Change with preview…".
+- what is playing now ("“…”, 2 of 5"), with room for two lines of title so nothing below it moves
+  when the wallpaper changes;
+- Previous, Pause or Resume, Next;
+- "Master volume" and "Mute all", always in the same place; with one screen and a wallpaper without
+  sound they stay there turned off, and say "This wallpaper has no sound".
+
+Notes about the wallpaper (flashes, left-out effects, what it may use) come below these controls.
+To change the wallpaper use the keyboard shortcut or the app.
 
 "More" brings favorite, adjust, filter and remove. The Reiwand icon in the header of the panel and the right-click menu of the tray icon ("Open Reiwand" and "Settings…") open the app.
 

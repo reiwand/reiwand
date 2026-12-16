@@ -129,5 +129,24 @@ QtObject {
         const loud = now?.level.speakerText;
         now?.destroy();
         must(muted === App.tr("Unmute everything") && loud === App.tr("Mute everything"), "the speaker of the header does not say what a click does: " + muted + " / " + loud);
+        const bar = Qt.createComponent("NowPlayback.qml").createObject(frame, {
+            "screen": "probe",
+            "playlist": null,
+            "info": {
+                "kind": "image"
+            }
+        });
+        const quiet = Array.from(bar.controls).find(child => child.level !== undefined);
+        const where = quiet.x;
+        bar.info = {
+            "kind": "video",
+            "sound": "on"
+        };
+        must(quiet.visible && !quiet.off && quiet.x === where, "the volume moves or hides when the wallpaper has sound");
+        bar.info = {
+            "kind": "image"
+        };
+        must(quiet.visible && quiet.off && quiet.reason === App.tr("This wallpaper has no sound"), "the volume is not kept, off, for a wallpaper without sound");
+        bar.destroy();
     }
 }

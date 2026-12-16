@@ -11,8 +11,6 @@ PlasmaExtras.Representation {
     readonly property var names: Object.keys(current.outputs ?? {})
     readonly property bool single: names.length === 1
     readonly property bool live: daemon.pollError === "" && names.length > 0
-    readonly property bool shortcut: (current.options ?? {})["shortcuts.enabled"] === true
-    readonly property string keys: String((current.options ?? {})["shortcuts.next"])
     readonly property var screen: (current.outputs ?? {})[names.length > 0 ? names[0] : ""] ?? ({})
     property var fixed: ({})
 
@@ -110,32 +108,25 @@ PlasmaExtras.Representation {
                 visible: panel.live
                 daemon: panel.daemon
                 names: panel.names
-            }
 
-            Head {
-                id: head
+                Head {
+                    id: head
 
-                Layout.fillWidth: true
-                Layout.leftMargin: Look.e4
-                Layout.rightMargin: Look.e4
-                visible: panel.live
-                daemon: panel.daemon
-                next: panel.single ? panel.names[0] : ""
+                    Layout.fillWidth: true
+                    Layout.topMargin: Look.e3
+                    Layout.bottomMargin: Look.e3
+                    Layout.leftMargin: panel.single ? Look.e4 : 0
+                    Layout.rightMargin: panel.single ? Look.e4 : 0
+                    visible: panel.live
+                    daemon: panel.daemon
+                    next: panel.single ? panel.names[0] : ""
+                }
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.bottomMargin: Look.e2
                 spacing: 0
-
-                Option {
-                    Layout.fillWidth: true
-                    visible: panel.live
-                    glyph: "swap"
-                    text: i18n("Change wallpaper…")
-                    keys: panel.shortcut ? panel.keys.split("+") : []
-                    onClicked: panel.daemon.browse(panel.single ? panel.names[0] : "")
-                }
 
                 Option {
                     Layout.fillWidth: true

@@ -7,11 +7,13 @@ Item {
     id: volume
 
     property bool muted: false
+    property bool off: false
+    property string reason: ""
     property alias value: level.value
     property alias pressed: level.pressed
     property alias level: level
     property alias speaker: speaker
-    readonly property bool lit: hover.hovered
+    readonly property bool lit: hover.hovered && !off
     readonly property alias pill: pill
     property real turned: 0
 
@@ -28,12 +30,18 @@ Item {
     implicitWidth: row.implicitWidth + pill.pad * 2
     implicitHeight: Look.controlHeight
 
+    QQC2.ToolTip.visible: hover.hovered && off && reason !== ""
+    QQC2.ToolTip.delay: 600
+    QQC2.ToolTip.text: reason
+    Accessible.description: off ? reason : ""
+
     HoverHandler {
         id: hover
     }
 
     WheelHandler {
         target: null
+        enabled: !volume.off
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onWheel: event => {
             const delta = event.angleDelta.y !== 0 ? event.angleDelta.y : -event.angleDelta.x;
@@ -60,6 +68,8 @@ Item {
         id: row
 
         x: pill.pad
+        opacity: volume.off ? 0.4 : 1
+        enabled: !volume.off
         height: parent.height
         spacing: 0
 

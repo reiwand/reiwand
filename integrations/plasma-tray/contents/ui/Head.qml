@@ -11,6 +11,7 @@ ColumnLayout {
     readonly property var current: daemon.current
     readonly property bool paused: current.paused === true
     readonly property bool muted: current.muted === true
+    readonly property bool silent: next !== "" && (((current.outputs ?? {})[next] ?? {}).sound ?? "") === ""
     property alias pause: pausing
 
     enabled: daemon.pollError === ""
@@ -78,6 +79,8 @@ ColumnLayout {
                     id: volume
 
                     Layout.fillHeight: true
+                    off: head.silent
+                    reason: i18n("This wallpaper has no sound")
                     muted: head.muted
                     onSpeakerClicked: head.daemon.act("SetMuted", [!head.muted])
                     onMoved: owner.set(volume.value)

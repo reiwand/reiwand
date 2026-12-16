@@ -55,6 +55,7 @@ ControlButtons {
     }
 
     NowVolume {
-        visible: (bar.info.sound ?? "") !== ""
+        off: (bar.info.sound ?? "") === ""
+        reason: App.tr("This wallpaper has no sound")
     }
 }

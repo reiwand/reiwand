@@ -50,11 +50,12 @@ The Reiwand tray icon keeps the operations used most at hand, with the look of t
 - the wallpaper of each screen, with its name and *Favorite* (with several screens, one row each,
   with *Previous* and *Next* for the list that runs there);
 - the permissions the wallpaper declares, as switches, also while it is still or paused;
-- *Previous*, pause or resume, *Next*, mute and the volume;
-- *Change wallpaper…*, which opens the library picker;
+- *Previous*, pause or resume, *Next*, mute and the volume (turned off in place for a wallpaper
+  without sound);
 - *Open Reiwand*, also from a click on the picture.
 
-If the wallpaper flashes or is still, the row says so. The tray also asks what to allow to a scene
+If the wallpaper flashes or is still, the row says so, below the controls. The title keeps room for
+two lines, so the buttons never move while you skip through a list. The tray also asks what to allow to a scene
 that asks for something.
 
 Everything else is in the app: the fit mode, the filter, clicks and taps, removing the wallpaper of

@@ -66,10 +66,6 @@ QtObject {
         }, () => {}, reply => daemon.actionError = faults.logged(reply, i18n("Plasma could not be restarted; log out and in again")));
     }
 
-    function browse(output) {
-        act("Browse", [output, "", 1], "Playlists1");
-    }
-
     function send(message, onReply, onError) {
         DBus.SessionBus.asyncCall(message, onReply, onError);
     }

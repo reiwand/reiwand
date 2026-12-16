@@ -386,6 +386,14 @@ same cursor, so a menu never shows two lit entries. The option in use carries a 
 right end, read from the state the control shows, and the cursor starts on it when the menu opens;
 the choice drop-down of a provider's settings uses the same entries.
 
+**The Steady-Controls Rule.** Controls never move, appear or disappear when the shown wallpaper
+changes. Text whose length depends on the wallpaper (title, list line, credit) has a fixed height:
+the lines it may take are reserved and what does not fit is cut with an ellipsis. A control that
+does not apply to this wallpaper stays in its place, turned off, and says why when pointed at (the
+volume of a wallpaper without sound, Previous and Next without a list). Notes that come and go
+(a fresh change, layers, flashes, left-out effects, permissions) sit below the controls, never
+above them. The tray test `tray-steady.qml` and the app check `now` (volume) guard this.
+
 **The In-Use Rule.** Every control that chooses one value among several (an `OptionMenu` for a value,
 the choice of a `ListRow`, any `ComboBox`, a checkable `Menu` entry, a set of chips or swatches) shows
 which option is in use, and keeps it marked while the pointer or the arrows rest on another one:

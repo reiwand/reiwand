@@ -129,27 +129,10 @@ Column {
         color: Look.frost
     }
 
-    NowLayers {
-        anchors.right: parent.right
-        info: nowBlock.none ? ({}) : nowBlock.info
-    }
-
     NowEmpty {
         anchors.right: parent.right
         visible: nowBlock.none
         stocked: nowBlock.stocked
-    }
-
-    Item {
-        width: 1
-        height: Look.e1
-    }
-
-    StatusLine {
-        anchors.right: parent.right
-        visible: nowBlock.fresh && !nowBlock.none && (!nowBlock.compact || nowBlock.keeps)
-        tone: "sprout"
-        text: App.tr("Applied a moment ago")
     }
 
     Item {
@@ -163,6 +146,19 @@ Column {
 
         anchors.right: parent.right
         block: nowBlock
+    }
+
+    NowLayers {
+        anchors.right: parent.right
+        info: nowBlock.none ? ({}) : nowBlock.info
+    }
+
+    StatusLine {
+        anchors.right: parent.right
+        topPadding: Look.e2
+        visible: nowBlock.fresh && !nowBlock.none && (!nowBlock.compact || nowBlock.keeps)
+        tone: "sprout"
+        text: App.tr("Applied a moment ago")
     }
 
     NowAsk {
