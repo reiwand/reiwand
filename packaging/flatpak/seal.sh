@@ -4,7 +4,7 @@ manifest=${1:?usage: $0 <manifest>}
 dir=$(dirname "$manifest")
 sealed=$dir/sealed-$(basename "$manifest")
 cp "$manifest" "$sealed"
-for tar in $(sed -n 's|^ *path: \(\.\./\.\./target/[^ ]*\.tar\)$|\1|p' "$manifest"); do
+sed -n 's|^ *path: \(\.\./\.\./target/[^ ]*\.tar\)$|\1|p' "$manifest" | while IFS= read -r tar; do
   file=$dir/$tar
   test -f "$file" || { echo "$file is missing: run packaging/flatpak/sources.sh first" >&2; exit 1; }
   sum=$(sha256sum "$file" | cut -d' ' -f1)

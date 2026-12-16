@@ -1004,7 +1004,7 @@ jobs:
         env:
           CACHE_HIT: ${{ steps.state.outputs.cache-hit == 'true' && 'exact' || steps.state.outputs.cache-matched-key != '' && 'from an earlier build' || 'none (cold)' }}
         run: |
-          packaging/flatpak/clock.sh mark done
+          packaging/flatpak/clock.sh mark 'done'
           packaging/flatpak/clock.sh report "Flatpak ${{ matrix.arch }}"
 
   flatpak-daemon:
