@@ -233,6 +233,12 @@ On the server the same holds for anything drawn inside a field.
 picker alone; what follows (a form, a check of the file) appears after the file is chosen, never at
 the same time.
 
+**The Centred-Box Rule.** In a group of buttons (`ControlButtons`), each icon sits at the centre
+of its own box, both ways, and a hover or pressed fill stays inside its button and inside the
+group's border: it never covers the border, it is square where buttons meet and rounded only at
+the two ends of the group. `ControlButton` does this itself; the check `now` fails when an icon is
+more than 1 px off its box's centre or a fill leaves its box.
+
 **The Size-From-Tokens Rule.** Use the tokens for tone, size and space: `Look`, `Measure` and
 `Type`, or the `--` variables. A loose hex or pixel value in a page is a bug. If a value has no
 token and will be used twice, add the token. The only singletons beside `Look` are `PreviewLook`
