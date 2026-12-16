@@ -1,9 +1,14 @@
 #!/bin/sh
 set -eu
-bundle=${1:?usage: REIWAND_VERSION=<version> $0 <bundle>}
+build=${1:?usage: REIWAND_VERSION=<version> $0 <bundle or build repository>}
 version=${REIWAND_VERSION:?}
 app=io.github.reiwand.Reiwand
-flatpak install -y --noninteractive --bundle "$bundle"
+if [ -d "$build" ]; then
+  flatpak remote-add --if-not-exists --no-gpg-verify reiwand-build "file://$(cd "$build" && pwd)"
+  flatpak install -y --noninteractive reiwand-build $app
+else
+  flatpak install -y --noninteractive --bundle "$build"
+fi
 run() { cmd=$1 && shift && flatpak run --env=QT_QPA_PLATFORM=offscreen --env=REIWAND_APP_CHECK_SHARDS="${SHARDS:-3}" --command="$cmd" "$@"; }
 test "$(run reiwand-ctl $app --version)" = "reiwand-ctl $version"
 test "$(run reiwandd $app --version)" = "reiwandd $version"

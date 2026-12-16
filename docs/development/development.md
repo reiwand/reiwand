@@ -202,7 +202,8 @@ the copy: that version with the date of the last commit and the news and fixes s
 tag, and the ten versions published before, so `appstreamcli` does not warn of
 `releases-info-missing`. The CI builds the Flatpak for x86_64 and for aarch64, the latter on a
 GitHub ARM runner (free on public repositories), and `packaging/flatpak/check.sh` installs each
-package and checks the versions, `reiwand-app --check` without a screen, the exported files
+package (from a bundle, or from the builder's repository as the test workflow does, which skips
+making a bundle) and checks the versions, `reiwand-app --check` without a screen, the exported files
 (launcher, icon, metainfo and D-Bus services), the `reiwand-plasma` commands and that an edit made
 inside the Flatpak reaches `~/.local/share/reiwand/edits/`. It installs on the system and touches
 that folder, so outside the CI it is best to use it in a disposable container. The daemon inside
