@@ -60,7 +60,9 @@ fun ProviderForm(main: Main, kind: JSONObject, current: JSONObject?, run: Run, c
                     Choices(label, options, values[key].orEmpty()) { values[key] = it }
                 } else {
                     val number = if (field.getString("type") == "int") KeyboardType.Number else if (field.getString("type") == "url") KeyboardType.Uri else KeyboardType.Text
-                    TextBox(label, values[key].orEmpty(), { values[key] = it; problem = null }, kind = number)
+                    val range = fieldRange(field)?.let { (low, high) -> stringResource(R.string.option_range, low, high) }
+                        ?: stringResource(R.string.option_market_example).takeIf { key == "market" }
+                    TextBox(label, values[key].orEmpty(), { values[key] = it; problem = null }, example = range, kind = number)
                 }
             }
             secret?.let {

@@ -56,6 +56,8 @@ fun kindSent(kind: String) = when (kind) {
     else -> R.string.sent_dav
 }
 
+fun fieldRange(field: JSONObject): Pair<Int, Int>? = (field.optInt("min") to field.optInt("max")).takeIf { field.optInt("max") > 0 }
+
 @StringRes
 fun optionLabel(key: String) = when (key) {
     "market" -> R.string.option_market
