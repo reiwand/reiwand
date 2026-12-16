@@ -508,6 +508,21 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Restore the builder state of the last build
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .flatpak-builder
+          key: flatpak-state-${{ matrix.arch }}-${{ hashFiles('packaging/flatpak/io.github.reiwand.Reiwand.yml', 'Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            flatpak-state-${{ matrix.arch }}-${{ hashFiles('packaging/flatpak/io.github.reiwand.Reiwand.yml', 'Cargo.lock') }}-
+            flatpak-state-${{ matrix.arch }}-
+
+      - name: Keep the file times of what the last build already compiled
+        run: |
+          python3 scripts/flatpak-times.py keep .flatpak-builder/ccache/reiwand-files .flatpak-builder/ccache/cargo-target
+          mkdir -p .flatpak-builder/ccache
+          printf 'max_size = 1G\n' > .flatpak-builder/ccache/ccache.conf
+
       - name: Tracked sources, vendored Cargo sources and version
         run: packaging/flatpak/sources.sh
 
@@ -521,8 +536,27 @@ jobs:
           manifest-path: packaging/flatpak/io.github.reiwand.Reiwand.yml
           bundle: ${{ matrix.bundle }}
           arch: ${{ matrix.arch }}
-          cache: false
+          cache: true
+          restore-cache: false
+          save-cache: false
           upload-artifact: false
+
+      - name: Record what this build compiled
+        run: |
+          python3 scripts/flatpak-times.py record .flatpak-builder/ccache/reiwand-files
+          rm -rf --one-file-system .flatpak-builder/build .flatpak-builder/rofiles
+          {
+            echo "### Flatpak builder state (${{ matrix.arch }})"
+            echo '```'
+            du -sh .flatpak-builder/* .flatpak-builder/ccache/cargo-target 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the builder state for the next build
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .flatpak-builder
+          key: flatpak-state-${{ matrix.arch }}-${{ hashFiles('packaging/flatpak/io.github.reiwand.Reiwand.yml', 'Cargo.lock') }}-${{ github.sha }}
 
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
