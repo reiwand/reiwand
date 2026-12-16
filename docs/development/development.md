@@ -190,7 +190,7 @@ come from Flathub:
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-packaging/flatpak/sources.sh            # copies to target/flatpak-src and generates cargo-sources.json
+packaging/flatpak/sources.sh            # copies to target/flatpak-src(.tar) and generates cargo-sources.json
 flatpak-builder --user --install --install-deps-from=flathub --force-clean \
   --state-dir=target/flatpak-builder target/flatpak \
   packaging/flatpak/io.github.reiwand.Reiwand.yml

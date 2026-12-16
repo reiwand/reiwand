@@ -94,8 +94,9 @@ modules:
       - install -Dm644 -t /app/share/licenses/io.github.reiwand.Reiwand LICENSE packaging/THIRD-PARTY-NOTICES
       - for scene in scenes/*/; do target/release/reiwand-ctl pack build "$scene" -o "/app/share/reiwand/examples/$(basename "$scene").wpak"; done
     sources:
-      - type: dir
-        path: ../../target/flatpak-src
+      - type: archive
+        path: ../../target/flatpak-src.tar
+        strip-components: 0
       - type: archive
         only-arches:
           - x86_64

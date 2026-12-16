@@ -15,4 +15,5 @@ fi
 version=${REIWAND_VERSION:-$(sed -n 's/^version = "\(.*\)"$/\1/p' "$root/Cargo.toml" | head -n 1)}
 "$root/packaging/flatpak/releases.sh" "$out/packaging/flatpak/io.github.reiwand.Reiwand.metainfo.xml" "$version" "$root"
 "$root/packaging/flatpak/cargo-sources.py"
+tar -C "$out" -cf "$out.tar" .
 echo "$out"
