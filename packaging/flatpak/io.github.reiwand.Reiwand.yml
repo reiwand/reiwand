@@ -75,7 +75,7 @@ modules:
       - pkg-config --atleast-version=1.24 gstreamer-1.0
       - rust-dist/install.sh --prefix=/run/build/reiwand/rust --components=rustc,cargo,rust-std-$FLATPAK_ARCH-unknown-linux-gnu --disable-ldconfig
       - if [ -d /run/ccache ]; then mkdir -p /run/ccache/cargo-target && ln -sfn /run/ccache/cargo-target target; fi
-      - REIWAND_VERSION=$(cat VERSION 2>/dev/null) cargo build --release --offline --locked -p reiwandd -p reiwand-ctl -p reiwand-web -p reiwand-app
+      - REIWAND_VERSION=$(cat VERSION 2>/dev/null) env -u SOURCE_DATE_EPOCH cargo build --release --offline --locked -p reiwandd -p reiwand-ctl -p reiwand-web -p reiwand-app
       - install -Dm755 -t /app/bin target/release/reiwandd target/release/reiwand-ctl target/release/reiwand-web target/release/reiwand-app
       - install -Dm755 packaging/flatpak/reiwand-plasma.sh /app/bin/reiwand-plasma
       - scripts/translations.sh build

@@ -31,6 +31,15 @@ def kept(listing):
     return files
 
 
+def children(files):
+    found = {}
+    for path in files:
+        parts = path.split(b"/")
+        for i in range(1, len(parts)):
+            found.setdefault(b"/".join(parts[:i]), set()).add(parts[i])
+    return found
+
+
 def keep(root, listing, target):
     now = tracked(root)
     if not os.path.isfile(listing):
@@ -46,6 +55,11 @@ def keep(root, listing, target):
             same += 1
         else:
             changed += 1
+    now_dirs, before_dirs = children(now), children(before)
+    for folder, names in now_dirs.items():
+        full = os.path.join(root.encode(), folder)
+        if before_dirs.get(folder) == names and os.path.isdir(full) and not os.path.islink(full):
+            os.utime(full, (OLD, OLD))
     kept_build = "since the kept build" if os.path.isfile(listing) else "with no kept build"
     print(f"{same} files unchanged {kept_build}, {changed} new or changed")
 
