@@ -521,7 +521,9 @@ jobs:
           printf 'max_size = 1G\n' > .flatpak-builder/ccache/ccache.conf
 
       - name: Tracked sources, vendored Cargo sources and version
-        run: packaging/flatpak/sources.sh
+        run: |
+          packaging/flatpak/sources.sh
+          packaging/flatpak/seal.sh packaging/flatpak/io.github.reiwand.Reiwand.yml
 
       - name: Qt WebEngine base application
         run: |
@@ -530,13 +532,22 @@ jobs:
 
       - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3
         with:
-          manifest-path: packaging/flatpak/io.github.reiwand.Reiwand.yml
+          manifest-path: packaging/flatpak/sealed-io.github.reiwand.Reiwand.yml
           arch: ${{ matrix.arch }}
           cache: true
           restore-cache: false
           save-cache: false
           upload-artifact: false
           build-bundle: false
+
+      - name: The programs carry this commit
+        run: |
+          for bin in reiwandd reiwand-ctl reiwand-web reiwand-app; do
+            if ! grep -qaF "$REIWAND_VERSION" "flatpak_app/files/bin/$bin"; then
+              echo "::error::$bin does not carry $REIWAND_VERSION: the reiwand module came from the builder cache, the binaries would be stale"
+              exit 1
+            fi
+          done
 
       - name: Build repository as one file
         run: tar -cf "flatpak-repo-${{ matrix.arch }}.tar" repo

@@ -191,10 +191,18 @@ come from Flathub:
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 packaging/flatpak/sources.sh            # copies to target/flatpak-src(.tar) and generates cargo-sources.json
+packaging/flatpak/seal.sh packaging/flatpak/io.github.reiwand.Reiwand.yml
 flatpak-builder --user --install --install-deps-from=flathub --force-clean \
   --state-dir=target/flatpak-builder target/flatpak \
-  packaging/flatpak/io.github.reiwand.Reiwand.yml
+  packaging/flatpak/sealed-io.github.reiwand.Reiwand.yml
 ```
+
+`seal.sh` writes a copy of a manifest (`sealed-*.yml`, not tracked) with the SHA-256 of each local
+tar it names. `flatpak-builder` keys its cache of a module on what the manifest says about the
+sources, and a local archive without a checksum does not key on its bytes: without the seal a
+changed source tree could be taken from the cache unbuilt; with it, any changed byte builds the
+module again (Cargo then compiles only what changed). The CI job also checks that the programs it
+built carry the version of the commit, and fails with that reason if they do not.
 
 Only the programs read `REIWAND_VERSION` at build time (`reiwand_core::built_version!()` in
 `reiwandd`, `reiwand-app`, `reiwand-ctl`, `reiwand-web`, the Android library and
