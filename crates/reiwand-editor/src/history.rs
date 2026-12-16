@@ -60,7 +60,8 @@ impl History {
         gesture: bool,
     ) -> Result<Vec<Op>> {
         let ops = crate::completing::complete_all(doc, ops);
-        let undo = apply(doc, &ops)?;
+        let applied = apply(doc, &ops)?;
+        let undo = applied;
         let (open, begun) = (self.open, self.begun);
         self.open = open && gesture;
         self.begun = self.open;
