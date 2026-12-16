@@ -59,12 +59,18 @@ modules:
       arch:
         x86_64:
           prepend-pkg-config-path: /app/lib/x86_64-linux-gnu/pkgconfig
+          cflags: -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer
+          cxxflags: -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer
         aarch64:
           prepend-pkg-config-path: /app/lib/aarch64-linux-gnu/pkgconfig
+          cflags: -fasynchronous-unwind-tables -fstack-clash-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -mbranch-protection=bti+pac-ret
+          cxxflags: -fasynchronous-unwind-tables -fstack-clash-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -mbranch-protection=bti+pac-ret
       append-path: /run/build/reiwand/rust/bin:/usr/lib/sdk/llvm22/bin
       prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
-      cflags: -ffile-prefix-map=/run/build/reiwand=/src
-      cxxflags: -ffile-prefix-map=/run/build/reiwand=/src
+      cflags-override: true
+      cxxflags-override: true
+      cflags: -O2 -pipe -Wp,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -fexceptions -fstack-protector-strong -ffile-prefix-map=/run/build/reiwand=/src
+      cxxflags: -O2 -pipe -Wp,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -fexceptions -fstack-protector-strong -ffile-prefix-map=/run/build/reiwand=/src
       env:
         CARGO_HOME: /run/build/reiwand/cargo
         REIWAND_WEB_REQUIRE_ENGINE: "1"
@@ -73,7 +79,7 @@ modules:
         RUSTFLAGS: --remap-path-prefix=/run/build/reiwand=/src --remap-path-prefix=/run/build/reiwand/cargo=/cargo
     build-commands:
       - pkg-config --atleast-version=1.24 gstreamer-1.0
-      - rust-dist/install.sh --prefix=/run/build/reiwand/rust --components=rustc,cargo,rust-std-$FLATPAK_ARCH-unknown-linux-gnu --disable-ldconfig
+      - for c in rustc cargo rust-std; do rust-$c/install.sh --prefix=/run/build/reiwand/rust --disable-ldconfig; done
       - if [ -d /run/ccache ]; then mkdir -p /run/ccache/cargo-target && ln -sfn /run/ccache/cargo-target target; fi
       - REIWAND_VERSION=$(cat VERSION 2>/dev/null) env -u SOURCE_DATE_EPOCH cargo build --release --offline --locked -p reiwandd -p reiwand-ctl -p reiwand-web -p reiwand-app
       - install -Dm755 -t /app/bin target/release/reiwandd target/release/reiwand-ctl target/release/reiwand-web target/release/reiwand-app
@@ -100,13 +106,37 @@ modules:
       - type: archive
         only-arches:
           - x86_64
-        url: https://static.rust-lang.org/dist/rust-1.99.1-x86_64-unknown-linux-gnu.tar.xz
-        sha256: 231fcae47ee950621374725b5fc3b5441d2fbda2955ac45dd7dc816d8876cfe7
-        dest: rust-dist
+        url: https://static.rust-lang.org/dist/rustc-1.99.1-x86_64-unknown-linux-gnu.tar.xz
+        sha256: 2ff05ff9c08a90861e7f6e4065b40a8b87463b4576186fd613871c3e37f2091f
+        dest: rust-rustc
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://static.rust-lang.org/dist/cargo-1.99.1-x86_64-unknown-linux-gnu.tar.xz
+        sha256: 53f3521949404d595efb06a55c12c5658d4ed1c75566f33d3d514eaebe70bd8a
+        dest: rust-cargo
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://static.rust-lang.org/dist/rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz
+        sha256: 109b074225bf5b9ea3820890876bfdf4ed161adbfaf94b2b4b5984c85ee5d958
+        dest: rust-rust-std
       - type: archive
         only-arches:
           - aarch64
-        url: https://static.rust-lang.org/dist/rust-1.99.1-aarch64-unknown-linux-gnu.tar.xz
-        sha256: a48fb1e853be56ce9b8e2751f5464dbd5e16440cd81e237920f3a5e7e806333e
-        dest: rust-dist
+        url: https://static.rust-lang.org/dist/rustc-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+        sha256: acdcdfe09ae1f103aa9a2b7f88903a9588bc2e99288af10e6fbf5514e2e49f25
+        dest: rust-rustc
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://static.rust-lang.org/dist/cargo-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+        sha256: 5156832e0c1254e9b49a79edabdc6d4c35f32f8fc1cf3ca700f268ff96087ab0
+        dest: rust-cargo
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://static.rust-lang.org/dist/rust-std-1.99.1-aarch64-unknown-linux-gnu.tar.xz
+        sha256: e25668477083d6a9ddb87b9beb9c00742225f38233ccb4bfba3afa7a07427f52
+        dest: rust-rust-std
       - cargo-sources.json
