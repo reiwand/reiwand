@@ -162,7 +162,8 @@ tells the page engine; the page decides what it does with it, and `0` mutes it).
 
 Sets the own fit of wallpapers: `fill`, `fit`, `stretch`, `center`, `tile` or `span`, or `none` to follow the
 fit of the screen again. Like the own sound it belongs to the wallpaper, not to a screen: wherever the wallpaper
-is shown (any screen, a playlist, the lock) it is placed with it. It is a setting of this computer: it lives in
+is shown (any screen, a playlist, a rotating folder, a provider, the lock) it is placed with it: the daemon
+finds the wallpaper shown by its file in the library, also when no screen names it. A web page has no fit. It is a setting of this computer: it lives in
 the library database (table `item_fits`, one row per wallpaper that has one), is not part of the package and is
 not synced. A wallpaper without one is placed with the fit of its screen (`fit` of the output), as before. Every
 uid is checked first. In the state, `own_fit` of an output is the own fit of the wallpaper it shows (`null`
