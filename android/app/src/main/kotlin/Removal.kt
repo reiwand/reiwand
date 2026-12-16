@@ -43,7 +43,7 @@ fun Removal(main: Main) = Column {
                 main.toast(main.getString(R.string.wallpaper_removed))
             }
         },
-        Modifier.padding(horizontal = 8.dp),
+        Modifier.padding(horizontal = Measure.e2),
         enabled = !state.optBoolean("blank"),
     ) { Text(stringResource(R.string.remove_wallpaper)) }
     if (state.optBoolean("blank")) Why(stringResource(R.string.remove_wallpaper_why))
@@ -55,7 +55,7 @@ fun Removal(main: Main) = Column {
                 main.chooseAgain()
             }
         },
-        Modifier.padding(horizontal = 8.dp),
+        Modifier.padding(horizontal = Measure.e2),
         enabled = state.optBoolean("previous"),
     ) { Text(stringResource(R.string.bring_back_wallpaper)) }
     if (!state.optBoolean("previous")) Why(stringResource(R.string.bring_back_why))

@@ -29,11 +29,11 @@ fun Main.convert(uid: String, name: String, asked: Boolean, keep: Boolean = Conv
 @Composable
 fun Conversions(only: String? = null) {
     Converting.progress.toList().filter { only == null || it.first == only }.forEach { (uid, done) ->
-        Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(Measure.margin, Measure.e1), Arrangement.spacedBy(Measure.e2), Alignment.CenterVertically) {
             Text(stringResource(R.string.converting, Converting.names[uid].orEmpty(), (done * 100).toInt()), Modifier.weight(1f))
             WordAction({ Converting.stop(uid) }) { Text(stringResource(R.string.convert_stop)) }
         }
-        LinearProgressIndicator({ done }, Modifier.fillMaxWidth().padding(16.dp, 0.dp))
+        LinearProgressIndicator({ done }, Modifier.fillMaxWidth().padding(Measure.margin, 0.dp))
     }
 }
 

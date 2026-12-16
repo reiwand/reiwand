@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -80,7 +81,7 @@ fun ChosenBar(main: Main, chosen: SnapshotStateList<String>, playlist: String?, 
 @Composable
 private fun Deed(ph: Ph, label: String, onClick: () -> Unit) = Column(
     Modifier.clip(RoundedCornerShape(Measure.rControl)).clickable(role = Role.Button, onClick = onClick)
-        .defaultMinSize(minWidth = 58.dp, minHeight = 52.dp).padding(horizontal = 6.dp, vertical = 2.dp),
+        .height(Measure.touch).defaultMinSize(minWidth = Measure.touch).padding(horizontal = 6.dp),
     Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
     Alignment.CenterHorizontally,
 ) {

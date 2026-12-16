@@ -1,11 +1,8 @@
 package io.github.reiwand
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -13,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 
 @Composable
@@ -25,10 +21,10 @@ fun Kin(main: Main, uid: String, open: (String) -> Unit) {
     kin?.optJSONObject("base")?.let { base ->
         val found = base.optJSONObject("item")
         Note(stringResource(R.string.preset_note))
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = Measure.margin), verticalAlignment = Alignment.CenterVertically) {
             val about = found?.let { stringResource(R.string.preset_of, it.getString("title")) }
                 ?: stringResource(R.string.preset_of_missing, base.getString("id"))
-            Text(about, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            Text(about, Modifier.weight(1f), style = Type.text)
             if (found != null) WordAction({ open(found.getString("uid")) }) { Text(stringResource(R.string.preset_show)) }
             else if (!base.isNull("repo")) QuietAction({ main.act { main.complete(account("install_base", "uid" to uid)) } }) {
                 Text(stringResource(R.string.preset_install))
@@ -37,8 +33,8 @@ fun Kin(main: Main, uid: String, open: (String) -> Unit) {
     }
     val presets = kin?.optJSONArray("presets") ?: return
     if (presets.length() == 0) return
-    Text(stringResource(R.string.presets_of), Modifier.padding(16.dp, 8.dp, 16.dp, 0.dp), style = MaterialTheme.typography.titleSmall)
+    Group(stringResource(R.string.presets_of))
     (0 until presets.length()).map(presets::getJSONObject).forEach { preset ->
-        ListItem(headlineContent = { Text(preset.getString("title")) }, modifier = Modifier.clickable { open(preset.getString("uid")) })
+        Setting(preset.getString("title"), onClick = { open(preset.getString("uid")) })
     }
 }

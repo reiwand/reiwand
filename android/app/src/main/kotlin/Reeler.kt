@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,14 +44,14 @@ private fun JSONObject.number(key: String) = optJSONArray("fields")?.let { all -
 @Composable
 fun Trim(length: Float, start: Float, end: Float, done: (Float, Float) -> Unit) {
     var range by remember(start, end, length) { mutableStateOf(start..(if (end <= 0f) length else end).coerceAtMost(length)) }
-    Column(Modifier.fillMaxWidth().padding(16.dp, 4.dp)) {
-        Text(stringResource(R.string.video_trim), style = MaterialTheme.typography.titleSmall)
+    Column(Modifier.fillMaxWidth().padding(Measure.margin, Measure.e1)) {
+        Text(stringResource(R.string.video_trim), style = Type.group)
         RangeSlider(range, { range = it }, valueRange = 0f..length, onValueChangeFinished = {
             done(range.start, if (range.endInclusive >= length - 0.05f) 0f else range.endInclusive)
         })
         Row {
-            Text(clock(range.start), style = MaterialTheme.typography.bodySmall)
-            Text(" – " + clock(range.endInclusive), style = MaterialTheme.typography.bodySmall)
+            Text(clock(range.start), style = Type.foot)
+            Text(" – " + clock(range.endInclusive), style = Type.foot)
         }
     }
 }
@@ -66,9 +65,9 @@ fun Framing(uid: String, zoom: Float, x: Float, y: Float, done: (Float, Float) -
     val px = remember(x, y) { mutableFloatStateOf(x) }
     val py = remember(x, y) { mutableFloatStateOf(y) }
     val scale = zoom.coerceAtLeast(1f)
-    val edge = MaterialTheme.colorScheme.primary
-    Column(Modifier.fillMaxWidth().padding(16.dp, 4.dp)) {
-        Text(stringResource(R.string.video_frame), style = MaterialTheme.typography.titleSmall)
+    val edge = tones.moon
+    Column(Modifier.fillMaxWidth().padding(Measure.margin, Measure.e1)) {
+        Text(stringResource(R.string.video_frame), style = Type.group)
         Box(Modifier.fillMaxWidth().aspectRatio(picture.width.toFloat() / picture.height)) {
             Image(picture.asImageBitmap(), null, Modifier.fillMaxWidth(), contentScale = ContentScale.FillBounds)
             Canvas(
@@ -82,10 +81,10 @@ fun Framing(uid: String, zoom: Float, x: Float, y: Float, done: (Float, Float) -
             ) {
                 val window = Size(size.width / scale, size.height / scale)
                 val corner = Offset((size.width - window.width) * (px.floatValue + 1) / 2, (size.height - window.height) * (py.floatValue + 1) / 2)
-                drawRect(edge, corner, window, style = Stroke(4.dp.toPx()))
+                drawRect(edge, corner, window, style = Stroke(Measure.e1.toPx()))
             }
         }
-        Text(stringResource(R.string.video_frame_help), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.video_frame_help), style = Type.foot)
     }
 }
 

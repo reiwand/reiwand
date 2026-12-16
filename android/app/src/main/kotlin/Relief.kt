@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -60,8 +59,8 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
         }
     }
     if (moving && state.optString("still") == "no_model") {
-        Note(stringResource(R.string.still_no_model, state.optString("model_size")), MaterialTheme.colorScheme.error)
-        WordAction(make, Modifier.padding(horizontal = 8.dp), enabled = busy == null) { Text(stringResource(R.string.get_depth_model)) }
+        Note(stringResource(R.string.still_no_model, state.optString("model_size")), tones.coral)
+        WordAction(make, Modifier.padding(horizontal = Measure.e2), enabled = busy == null) { Text(stringResource(R.string.get_depth_model)) }
     }
     val still = stringResource(R.string.parallax_off_reason)
     Level(stringResource(R.string.strength), state.optDouble("strength", 0.02).toFloat(), MIN_STRENGTH..MAX_STRENGTH, moving, still) { tune("strength" to it) }
@@ -80,7 +79,7 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
         Note(stringResource(R.string.fill_note))
         if (moving) LamaNote(main, chosen == "lama", 0)
         Choices(stringResource(R.string.depth_layers), listOf(4, 5, 6).map { "$it" to "$it" }, "${own?.optInt("count", 5) ?: 5}", enabled = moving) { rebuild("layers" to it.toInt()) }
-        if (moving) STILL[state.optString("paused")]?.let { Note(stringResource(it), MaterialTheme.colorScheme.error) }
+        if (moving) STILL[state.optString("paused")]?.let { Note(stringResource(it), tones.coral) }
     }
     val map = when {
         busy == uid -> R.string.depth_making
@@ -90,9 +89,9 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
     Note(stringResource(map))
     if (moving && state.optBoolean("map")) {
         Note(stringResource(if (state.optBoolean("layers")) R.string.layers_ready else R.string.layers_none))
-        UNMOVED[state.optString("still")]?.let { Note(stringResource(it), MaterialTheme.colorScheme.error) }
+        UNMOVED[state.optString("still")]?.let { Note(stringResource(it), tones.coral) }
         if (state.optJSONObject("fill")?.optString("used")?.isNotEmpty() == true) {
-            WordAction({ Depth.layers(uid) }, Modifier.padding(horizontal = 8.dp), enabled = busy == null) {
+            WordAction({ Depth.layers(uid) }, Modifier.padding(horizontal = Measure.e2), enabled = busy == null) {
                 Text(stringResource(R.string.make_layers))
             }
         }
@@ -102,19 +101,19 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
         listOf("auto" to stringResource(R.string.depth_device_auto), "cpu" to stringResource(R.string.depth_device_cpu)),
         Depth.device.value,
     ) { Depth.device.value = it }
-    Row(Modifier.padding(horizontal = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+    Row(Modifier.padding(horizontal = Measure.e2), Arrangement.spacedBy(Measure.e2), Alignment.CenterVertically) {
         val again = if (state.optBoolean("map")) R.string.remake_map else R.string.make_map
         WordAction(make, enabled = busy == null) { Text(stringResource(again)) }
         WordAction({ open.launch(arrayOf(PNG)) }, enabled = busy == null) { Text(stringResource(R.string.import_map)) }
     }
     if (state.optBoolean("map") && busy == null) Levels(main, uid, state)
-    if (busy == uid) Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+    if (busy == uid) Row(Modifier.padding(horizontal = Measure.margin), Arrangement.spacedBy(Measure.e2), Alignment.CenterVertically) {
         val share = Depth.progress.floatValue
         val bar = Modifier.weight(1f)
         if (share < 0f) LinearProgressIndicator(bar) else LinearProgressIndicator({ share }, bar)
         WordAction(Depth::cancel) { Text(stringResource(R.string.cancel)) }
     }
-    Depth.failure.value?.takeIf { it.first == uid && busy == null }?.let { (_, error) -> Note(LocalContext.current.told(error).ifBlank { error.javaClass.simpleName }, MaterialTheme.colorScheme.error) }
+    Depth.failure.value?.takeIf { it.first == uid && busy == null }?.let { (_, error) -> Note(LocalContext.current.told(error).ifBlank { error.javaClass.simpleName }, tones.coral) }
     consent?.let { model ->
         val terms = listOf("title", "size", "hosts", "license", "license_url").map(model::getString)
         val close = { consent = null }

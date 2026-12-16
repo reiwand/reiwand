@@ -9,7 +9,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +26,7 @@ import org.json.JSONObject
 fun Field(field: JSONObject, folded: Boolean, fold: () -> Unit, set: (String, Any?) -> Unit, press: () -> Unit, pick: (Boolean) -> Unit, secret: (String) -> Unit) {
     val (key, label) = field.getString("key") to field.getString("label")
     val (value, enabled) = field.opt("value") to field.optBoolean("enabled", true)
-    val padded = Modifier.fillMaxWidth().padding(16.dp, 4.dp)
+    val padded = Modifier.fillMaxWidth().padding(Measure.margin, Measure.e1)
     when (field.getString("kind")) {
         "slider" -> Slide(field, Modifier.fillMaxWidth(), enabled) { set(key, it) }
         "bool" -> Toggle(label, value == true, enabled) { set(key, it) }
@@ -42,37 +41,37 @@ fun Field(field: JSONObject, folded: Boolean, fold: () -> Unit, set: (String, An
         "text" -> Entry(label, value as? String ?: "", padded, enabled, field.optBoolean("secret"), field.optBoolean("filled"), Typing.of(field)) {
             if (field.optBoolean("secret")) secret(it) else set(key, it)
         }
-        "group" -> Row(Modifier.fillMaxWidth().clickable(onClick = fold).padding(16.dp, 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        "group" -> Row(Modifier.fillMaxWidth().clickable(onClick = fold).padding(Measure.margin, Measure.e2), verticalAlignment = Alignment.CenterVertically) {
             Glyph(if (folded) Ph.CaretRight else Ph.CaretDown, null)
-            Text(label, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleSmall)
+            Text(label, Modifier.padding(start = Measure.e2), style = Type.group)
         }
-        "label" -> Text(label, padded, style = MaterialTheme.typography.bodyMedium)
+        "label" -> Text(label, padded, style = Type.text)
         "divider" -> Column(padded) {
             HorizontalDivider()
-            if (label.isNotEmpty()) Text(label, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelMedium)
+            if (label.isNotEmpty()) Text(label, Modifier.padding(top = Measure.e1), style = Type.tab)
         }
         "shortcut" -> Shortcut(field, padded, enabled) { set(key, it) }
-        "button" -> QuietAction(press, Modifier.padding(16.dp, 4.dp), enabled = enabled) {
-            icon(field.optString("icon"))?.let { Glyph(it, null, Modifier.padding(end = 8.dp)) }
+        "button" -> QuietAction(press, Modifier.padding(Measure.margin, Measure.e1), enabled = enabled) {
+            icon(field.optString("icon"))?.let { Glyph(it, null, Modifier.padding(end = Measure.e2)) }
             Text(label)
         }
         "file", "folder" -> Row(padded, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(label, style = MaterialTheme.typography.titleSmall)
+                Text(label, style = Type.group)
                 val shown = (value as? String)?.takeIf { it.isNotEmpty() }?.let { if (field.getString("kind") == "folder") stringResource(R.string.folder_chosen) else stringResource(R.string.file_chosen) }
-                Text(shown ?: stringResource(R.string.nothing_chosen), style = MaterialTheme.typography.bodySmall)
+                Text(shown ?: stringResource(R.string.nothing_chosen), style = Type.foot)
             }
             WordAction({ pick(true) }, enabled = enabled) { Text(stringResource(R.string.choose_file)) }
             WordAction({ pick(false) }, enabled = enabled && value is String && value.isNotEmpty()) { Text(stringResource(R.string.remove)) }
         }
-        else -> Text(stringResource(R.string.not_on_phone, label), padded, style = MaterialTheme.typography.bodySmall)
+        else -> Text(stringResource(R.string.not_on_phone, label), padded, style = Type.foot)
     }
-    field.optString("help").takeIf { it.isNotEmpty() }?.let { Text(it, Modifier.padding(16.dp, 0.dp), style = MaterialTheme.typography.bodySmall) }
+    field.optString("help").takeIf { it.isNotEmpty() }?.let { Text(it, Modifier.padding(Measure.margin, 0.dp), style = Type.foot) }
 }
 
 @Composable
-fun Saved(name: String, rename: () -> Unit, export: () -> Unit, forget: () -> Unit) = Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-    Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+fun Saved(name: String, rename: () -> Unit, export: () -> Unit, forget: () -> Unit) = Row(Modifier.fillMaxWidth().padding(horizontal = Measure.margin), verticalAlignment = Alignment.CenterVertically) {
+    Text(name, Modifier.weight(1f), style = Type.text)
     IconButton(rename) { Glyph(Ph.PencilSimple, stringResource(R.string.rename_preset)) }
     IconButton(export) { Glyph(Ph.ShareNetwork, stringResource(R.string.export_preset)) }
     IconButton(forget) { Glyph(Ph.Trash, stringResource(R.string.delete_preset)) }

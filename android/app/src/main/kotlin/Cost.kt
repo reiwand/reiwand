@@ -1,7 +1,6 @@
 package io.github.reiwand
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -49,6 +48,6 @@ fun costNote(report: JSONObject): String? {
 @Composable
 fun CostWarning(report: JSONObject) {
     costNote(report)?.let {
-        Text(it, Modifier.padding(16.dp, 4.dp), MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+        Text(it, Modifier.padding(Measure.margin, Measure.e1), tones.coral, style = Type.text)
     }
 }

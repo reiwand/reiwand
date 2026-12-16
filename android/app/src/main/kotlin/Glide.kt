@@ -88,4 +88,4 @@ private const val GLIDE_NUDGES = 20f
 private const val WHOLE_SPAN = 8f
 private const val FINE_SPAN = 0.1f
 private val GLIDE_THUMB = 22.dp
-private val GLIDE_RAIL = 4.dp
+private val GLIDE_RAIL = Measure.e1

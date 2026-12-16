@@ -40,14 +40,14 @@ fun Tone.color() = when (this) {
 fun StateLine(text: String, tone: Tone, modifier: Modifier = Modifier, single: Boolean = false) =
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         val ink = tone.color()
-        Glyph(tone.ph, null, Modifier.padding(top = 1.dp), tint = ink, size = 16.dp)
+        Glyph(tone.ph, null, Modifier.padding(top = 1.dp), tint = ink, size = Measure.e4)
         Text(text, color = ink, style = Type.foot.copy(fontWeight = Type.row.fontWeight), maxLines = if (single) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis)
     }
 
 @Composable
 fun Reason(text: String, modifier: Modifier = Modifier) =
     Row(modifier.padding(top = Measure.e2), horizontalArrangement = Arrangement.spacedBy(Measure.e2)) {
-        Glyph(Ph.Info, null, Modifier.padding(top = 1.dp), tint = tones.mist, size = 16.dp)
+        Glyph(Ph.Info, null, Modifier.padding(top = 1.dp), tint = tones.mist, size = Measure.e4)
         Text(text, color = tones.mist, style = Type.foot)
     }
 

@@ -1,6 +1,5 @@
 package io.github.reiwand
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,7 +24,7 @@ fun LamaNote(main: Main, wanted: Boolean, changes: Int) {
             }
         })
     } else if (wanted && lama.has("files")) {
-        Note(stringResource(R.string.lama_missing), MaterialTheme.colorScheme.error)
+        Note(stringResource(R.string.lama_missing), tones.coral)
         WordAction({ if (lama.optBoolean("allowed")) consent = lama else main.toast(off) }, enabled = !busy) {
             Text(stringResource(R.string.download_lama))
         }

@@ -37,7 +37,7 @@ fun CutLine(modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(Measure.e2),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Glyph(Ph.WifiSlash, null, tint = tones.mist, size = 16.dp)
+        Glyph(Ph.WifiSlash, null, tint = tones.mist, size = Measure.e4)
         Text(stringResource(R.string.private_mode_line), Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, tones.mist, style = Type.foot)
         WordAction({
             scope.launch {

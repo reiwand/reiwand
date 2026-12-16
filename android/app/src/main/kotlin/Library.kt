@@ -97,8 +97,8 @@ fun Library(main: Main, sources: () -> Unit, explore: () -> Unit, back: () -> Un
             state = grid,
             columns = GridCells.Adaptive(112.dp),
             contentPadding = PaddingValues(Measure.margin, 0.dp, Measure.margin, 96.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(Measure.e3),
+            verticalArrangement = Arrangement.spacedBy(Measure.e4),
         ) {
             item(key = "head", span = { GridItemSpan(maxLineSpan) }) {
                 Column(Modifier.bleed(Measure.margin)) {

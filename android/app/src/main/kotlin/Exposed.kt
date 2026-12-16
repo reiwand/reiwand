@@ -2,7 +2,6 @@ package io.github.reiwand
 
 import android.content.Context
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -38,7 +37,7 @@ fun Context.notice(exposes: List<String>): String? {
 
 @Composable
 fun Exposes(exposes: List<String>) {
-    LocalContext.current.notice(exposes)?.let { Note(it, MaterialTheme.colorScheme.tertiary) }
+    LocalContext.current.notice(exposes)?.let { Note(it, tones.sprout) }
 }
 
 @Composable
@@ -46,9 +45,9 @@ fun WebPrivacy(main: Main, uid: String, web: JSONObject?) {
     web ?: return
     val hidden = web.optJSONObject("hidden") ?: JSONObject()
     val cleared = stringResource(R.string.web_cleared)
-    Text(stringResource(R.string.web_privacy), Modifier.padding(16.dp, 8.dp), style = MaterialTheme.typography.titleSmall)
+    Text(stringResource(R.string.web_privacy), Modifier.padding(Measure.margin, Measure.e2), style = Type.group)
     Exposes(strings(web.optJSONArray("exposes")))
-    if (web.optBoolean("full")) Note(stringResource(R.string.web_full), MaterialTheme.colorScheme.error)
+    if (web.optBoolean("full")) Note(stringResource(R.string.web_full), tones.coral)
     SHOWN.filter { (what, _) -> what != "storage" || web.optBoolean("storage") }.forEach { (what, label) ->
         Toggle(stringResource(label), !hidden.optBoolean(what)) { on ->
             main.act { ask(if (on) "unconfirm" else "confirm", "uid" to uid, "what" to "hide_$what") }
@@ -62,5 +61,5 @@ fun WebPrivacy(main: Main, uid: String, web: JSONObject?) {
             ask("clear_data", "uid" to uid)
             main.toast(cleared)
         }
-    }, Modifier.padding(horizontal = 8.dp)) { Text(stringResource(R.string.web_clear)) }
+    }, Modifier.padding(horizontal = Measure.e2)) { Text(stringResource(R.string.web_clear)) }
 }

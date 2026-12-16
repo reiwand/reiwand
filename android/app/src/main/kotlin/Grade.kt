@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -47,16 +46,16 @@ private val SLIDERS = mapOf(
 private fun Looks(label: String, names: List<Pair<String, String>>, swatches: JSONObject?, chosen: String, choose: (String) -> Unit) =
     Column(Modifier.padding(horizontal = Measure.margin, vertical = Measure.e1)) {
         Text(label, style = Type.row)
-        Row(Modifier.padding(top = Measure.e2).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.padding(top = Measure.e2).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(Measure.e2)) {
             names.forEach { (value, text) ->
                 val colors = swatches?.optJSONArray(value)?.let { all -> (0 until all.length()).map { Color(all.getLong(it).toInt()) } }.orEmpty()
-                val border = if (value == chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                val border = if (value == chosen) tones.moon else tones.nightLine
                 Column(
-                    Modifier.clickable { choose(value) }.border(if (value == chosen) 3.dp else 1.dp, border, RoundedCornerShape(8.dp)).padding(4.dp),
+                    Modifier.clickable { choose(value) }.border(if (value == chosen) 3.dp else 1.dp, border, RoundedCornerShape(Measure.e2)).padding(Measure.e1),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Row(Modifier.size(72.dp, 40.dp).clip(RoundedCornerShape(4.dp))) { colors.forEach { Box(Modifier.weight(1f).fillMaxHeight().background(it)) } }
-                    Text(text, style = MaterialTheme.typography.labelSmall)
+                    Row(Modifier.size(72.dp, Measure.e10).clip(RoundedCornerShape(Measure.e1))) { colors.forEach { Box(Modifier.weight(1f).fillMaxHeight().background(it)) } }
+                    Text(text, style = Type.foot)
                 }
             }
         }
@@ -91,6 +90,6 @@ fun Grade(main: Main) = Column {
         val labelled = JSONObject(field.toString()).put("label", stringResource(SLIDERS[key] ?: R.string.filter))
         Slide(labelled, Modifier.fillMaxWidth(), true) { change(key, it) }
     }
-    WordAction({ send(JSONObject()) }, Modifier.padding(horizontal = 8.dp)) { Text(stringResource(R.string.show_as_it_is)) }
+    WordAction({ send(JSONObject()) }, Modifier.padding(horizontal = Measure.e2)) { Text(stringResource(R.string.show_as_it_is)) }
     Note(stringResource(R.string.filter_note))
 }

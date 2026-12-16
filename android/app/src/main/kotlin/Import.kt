@@ -53,7 +53,7 @@ fun Importing(main: Main) {
     val (left, total) = main.importing.intValue to main.imports.intValue
     Conversions()
     if (left <= 0) return
-    val bar = Modifier.fillMaxWidth().padding(16.dp, 8.dp)
+    val bar = Modifier.fillMaxWidth().padding(Measure.margin, Measure.e2)
     if (total <= 0) LinearProgressIndicator(bar) else {
         LinearProgressIndicator({ (total - left).toFloat() / total }, bar)
         Note(stringResource(R.string.imported, total - left, total))

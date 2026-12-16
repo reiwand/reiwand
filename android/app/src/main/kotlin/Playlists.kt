@@ -41,7 +41,7 @@ val INTERVALS = listOf(
 )
 
 val Measure.mini: Dp get() = 72.dp
-val Measure.rMini: Dp get() = 4.dp
+val Measure.rMini: Dp get() = Measure.e1
 
 @Composable
 fun Playlists(main: Main, load: suspend () -> List<Playlist> = { playlists() }, open: (String) -> Unit) = Box(Modifier.fillMaxSize()) {

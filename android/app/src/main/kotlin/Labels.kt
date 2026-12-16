@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,7 +46,7 @@ fun tagWord(tag: String) = TAG_WORDS[tag.lowercase()]?.let { stringResource(it) 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Labels(main: Main, item: Item) = Column(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(4.dp)) {
+fun Labels(main: Main, item: Item) = Column(Modifier.padding(horizontal = Measure.margin), Arrangement.spacedBy(Measure.e1)) {
     var tagging by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }
     val uids = listOf(item.uid)
@@ -55,12 +54,12 @@ fun Labels(main: Main, item: Item) = Column(Modifier.padding(horizontal = 16.dp)
         (1..STARS).forEach { star ->
             val lit = star <= item.rating
             IconButton({ main.act { ask("rate", "uids" to uids, "rating" to if (item.rating == star) 0 else star) } }) {
-                val tint = if (lit) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                val tint = if (lit) tones.moon else tones.nightLine
                 Glyph(Ph.Star, stringResource(R.string.rate_stars, star), lit = lit, tint = tint)
             }
         }
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Measure.e2)) {
         item.tags.forEach { tag ->
             val word = tagWord(tag)
             InputChip(

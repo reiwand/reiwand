@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -49,8 +48,8 @@ internal fun Tint(label: String, value: String, alpha: Boolean, modifier: Modifi
     var open by remember { mutableStateOf(false) }
     val rgba = Hex.parse(value, alpha) ?: listOf(0, 0, 0, 255)
     Row(modifier.clickable(enabled) { open = true }, verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(32.dp).background(color(rgba), CircleShape).border(1.dp, MaterialTheme.colorScheme.outline, CircleShape))
-        Text(label, Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleSmall)
+        Box(Modifier.size(Measure.e8).background(color(rgba), CircleShape).border(1.dp, tones.nightLine, CircleShape))
+        Text(label, Modifier.padding(start = Measure.e3), style = Type.group)
     }
     if (open) Mixer(label, rgba, alpha, { open = false }) {
         open = false
@@ -70,9 +69,9 @@ private fun Mixer(label: String, start: List<Int>, alpha: Boolean, close: () -> 
         title = { Text(label) },
         text = {
             Column {
-                Box(Modifier.fillMaxWidth().height(40.dp).background(color(rgba), RoundedCornerShape(8.dp)))
+                Box(Modifier.fillMaxWidth().height(Measure.e10).background(color(rgba), RoundedCornerShape(Measure.e2)))
                 channels.forEachIndexed { at, name ->
-                    Text(stringResource(name, rgba[at]), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(name, rgba[at]), Modifier.padding(top = Measure.e2), style = Type.foot)
                     Slider(rgba[at].toFloat(), { level ->
                         rgba = rgba.toMutableList().also { it[at] = level.toInt() }
                         typed = Hex.format(rgba, alpha)

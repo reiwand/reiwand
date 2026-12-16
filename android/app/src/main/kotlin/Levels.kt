@@ -30,14 +30,14 @@ fun level(key: String, value: Float): Any = if (key == "smooth" || key == "dilat
 fun Levels(main: Main, uid: String, state: JSONObject) {
     var colour by remember(uid) { mutableStateOf(false) }
     val look by loaded<String?>(null, uid, colour, state.toString()) { depth("look", "uid" to uid, "colour" to colour) as? String }
-    look?.let { Animated(it, Modifier.fillMaxWidth().heightIn(max = 240.dp).padding(horizontal = 16.dp)) }
+    look?.let { Animated(it, Modifier.fillMaxWidth().heightIn(max = 240.dp).padding(horizontal = Measure.margin)) }
     Toggle(stringResource(R.string.false_colour), colour) { colour = it }
     LEVELS.forEach { (key, label, range) ->
         Level(stringResource(label), state.optDouble(key, 0.0).toFloat(), range) {
             main.act { withContext(Dispatchers.IO) { depth("levels", "uid" to uid, key to level(key, it)) } }
         }
     }
-    WordAction({ main.act { withContext(Dispatchers.IO) { depth("unmap", "uid" to uid) } } }, Modifier.padding(horizontal = 8.dp)) {
+    WordAction({ main.act { withContext(Dispatchers.IO) { depth("unmap", "uid" to uid) } } }, Modifier.padding(horizontal = Measure.e2)) {
         Text(stringResource(R.string.depth_remove))
     }
 }

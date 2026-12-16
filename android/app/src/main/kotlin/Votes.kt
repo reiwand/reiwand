@@ -20,7 +20,7 @@ fun Votes(id: String, counts: JSONObject?, shown: Boolean, run: Run, voted: (JSO
         val found = account("vote", "id" to id, "vote" to if (mine == vote) "none" else vote) as? JSONObject
         found?.let(voted)
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Measure.e2)) {
         listOf(
             Triple("up", R.string.vote_up, R.string.votes_up),
             Triple("down", R.string.vote_down, R.string.votes_down),

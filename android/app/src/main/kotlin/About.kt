@@ -2,7 +2,6 @@ package io.github.reiwand
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -25,7 +24,7 @@ private val LACKS = mapOf(
 
 @Composable
 fun Own(main: Main, uid: String, item: Item?, picture: Boolean, state: JSONObject, form: JSONObject, undecided: List<String>) = Column {
-    if (picture && state.optBoolean("changed")) Note(stringResource(R.string.picture_changed), MaterialTheme.colorScheme.error)
+    if (picture && state.optBoolean("changed")) Note(stringResource(R.string.picture_changed), tones.coral)
     if (picture) Relief(main, uid, state)
     item?.takeIf { it.video && !it.reel }?.let { ConvertVideo(main, it) }
     if (item?.scene == true || item?.reel == true) SceneControls(main, uid, form, undecided)
