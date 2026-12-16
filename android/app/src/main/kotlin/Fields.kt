@@ -75,7 +75,7 @@ fun Saved(name: String, rename: () -> Unit, export: () -> Unit, forget: () -> Un
 
 @Composable
 fun Naming(name: String, close: () -> Unit, done: (String) -> Unit) =
-    NameSheet(stringResource(R.string.save_preset), stringResource(R.string.preset_name), name, stringResource(R.string.save_preset), close, done)
+    NameSheet(stringResource(R.string.save_preset), stringResource(R.string.preset_name), name, stringResource(R.string.save), close, done)
 
 private fun icon(name: String): Ph? = when (name) {
     "appointment-soon", "x-office-calendar" -> Ph.CalendarBlank
