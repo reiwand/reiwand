@@ -48,10 +48,10 @@ fun Settings(main: Main, account: () -> Unit = {}) {
     }
     val set = { key: String, value: String -> change { stored(main, key, value) } }
     val knobs = Knobs(main, values, report, changes, set, change)
-    val labels = SETTING_LINES.map { stringResource(it.label) }
+    val labels = SETTING_LINES.map { line -> (listOf(line.label) + line.inside).map { stringResource(it) } }
     val accountLabel = stringResource(R.string.account)
     val searching = query.isNotBlank()
-    val found = SETTING_LINES.filterIndexed { i, _ -> finds(query, labels[i]) }
+    val found = SETTING_LINES.filterIndexed { i, _ -> labels[i].any { finds(query, it) } }
     val more = stringResource(R.string.more_options)
     LazyColumn(Modifier.testTag("settings")) {
         item { Header(stringResource(R.string.settings)) }

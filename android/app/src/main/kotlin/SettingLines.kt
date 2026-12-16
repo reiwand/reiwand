@@ -19,7 +19,14 @@ class Knobs(
     operator fun get(key: String) = values[key].orEmpty()
 }
 
-class Line(val label: Int, val block: Block, val more: Boolean = false, val always: Boolean = true, val draw: @Composable (Knobs) -> Unit)
+class Line(
+    val label: Int,
+    val block: Block,
+    val more: Boolean = false,
+    val always: Boolean = true,
+    val inside: List<Int> = emptyList(),
+    val draw: @Composable (Knobs) -> Unit,
+)
 
 @Composable
 private fun flip(k: Knobs, label: Int, key: String, on: String, off: String, sub: String? = null) =
@@ -60,7 +67,7 @@ private val SCREEN = listOf(
         Pick(stringResource(R.string.battery_fps), animationWords(), k["playback.max_fps"]) { k.set("playback.max_fps", it) }
     },
     Line(R.string.pause_below, Block.Screen) { k -> PausePick(stringResource(R.string.pause_below), k["pause.on_battery"]) { k.set("pause.on_battery", it) } },
-    Line(R.string.video_sound, Block.Screen) { k ->
+    Line(R.string.video_sound, Block.Screen, inside = listOf(R.string.volume)) { k ->
         flip(k, R.string.video_sound, "playback.muted", "false", "true")
         Loudness(k.values[VOLUME], k.on("playback.muted", "false")) { k.set(VOLUME, it) }
     },
@@ -69,7 +76,12 @@ private val SCREEN = listOf(
     Line(R.string.convert_videos, Block.Screen) { k ->
         Pick(stringResource(R.string.convert_videos), convertWords(), k[Convert.SETTING]) { k.set(Convert.SETTING, it) }
     },
-    Line(R.string.filter, Block.Screen, more = true) { Grade(it.main) },
+    Line(
+        R.string.filter,
+        Block.Screen,
+        more = true,
+        inside = listOf(R.string.home_screen, R.string.lock_screen, R.string.filter_follows_home, R.string.filter_look, R.string.show_as_it_is),
+    ) { Grade(it.main) },
     Line(R.string.lowest_below, Block.Screen, more = true) { k ->
         Pick(stringResource(R.string.lowest_below), lowestWords(), k["playback.lowest_below_percent"]) { k.set("playback.lowest_below_percent", it) }
     },

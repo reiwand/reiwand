@@ -29,11 +29,11 @@ val PHONE = listOf(
             k.set("models.allow_download", if (it) "true" else "false")
         }
     },
-    Line(R.string.depth_model_name, Block.Phone, always = false) { DepthModel(it) },
+    Line(R.string.depth_model_name, Block.Phone, always = false, inside = listOf(R.string.delete_model)) { DepthModel(it) },
     Line(R.string.lama_model_name, Block.Phone, always = false) { LamaNote(it.main, false, it.changes) },
-    Line(R.string.remove_wallpaper, Block.Phone) { Removal(it.main) },
+    Line(R.string.remove_wallpaper, Block.Phone, inside = listOf(R.string.wallpaper, R.string.bring_back_wallpaper)) { Removal(it.main) },
     Line(R.string.shortcut_missed_name, Block.Phone, always = false) { ShortcutMissed() },
-    Line(R.string.diagnostics, Block.Phone) { Diagnostics(it) },
+    Line(R.string.diagnostics, Block.Phone, inside = listOf(R.string.retry_effects)) { Diagnostics(it) },
     Line(R.string.licenses, Block.Phone) { Licenses() },
 )
 

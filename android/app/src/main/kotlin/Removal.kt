@@ -33,7 +33,7 @@ private fun Main.chooseAgain() {
 fun Removal(main: Main) = Column {
     var changes by remember { mutableIntStateOf(0) }
     val state by loaded(JSONObject(), changes) { ask("wallpaper") as JSONObject }
-    Header(stringResource(R.string.wallpaper))
+    Group(stringResource(R.string.wallpaper))
     WordAction(
         {
             main.act {
