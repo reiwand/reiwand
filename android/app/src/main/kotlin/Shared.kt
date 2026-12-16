@@ -17,6 +17,10 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -80,6 +84,13 @@ fun Toggle(label: String, checked: Boolean, enabled: Boolean = true, change: (Bo
     enabled = enabled,
     trailing = { Flip(checked) },
 )
+
+@Composable
+fun WhatIs(vararg texts: String) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Fold(stringResource(R.string.what_is), open) { open = !open }
+    if (open) texts.forEach { Note(it) }
+}
 
 @Composable
 fun Note(text: String, color: Color = Color.Unspecified) =

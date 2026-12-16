@@ -130,7 +130,6 @@
     <string name="depth_kept">Depth map ready</string>
     <string name="depth_missing">No depth map yet</string>
     <string name="like_settings">As in Settings</string>
-    <string name="frame_hint">Drag and pinch the preview to frame the picture</string>
     <string name="reset_frame">Reset framing</string>
     <string name="photos">Photos and videos</string>
     <string name="files">Choose files</string>
@@ -174,7 +173,6 @@
     <string name="depth_device_cpu">The processor</string>
     <string name="picture_changed">This picture changed after it was edited, so the edit may no longer fit it.</string>
     <string name="perf_record">Record performance of the shown wallpaper</string>
-    <string name="perf_hint">Turn it on, look at the wallpaper for 30 seconds, then come back and copy the report.</string>
     <string name="perf_copy">Copy performance report</string>
     <string name="perf_copied">Performance report copied</string>
     <string name="red">Red: %1$d</string>

@@ -17,12 +17,14 @@ import org.json.JSONObject
 @Composable
 internal fun SoundNetworkGrants(form: JSONObject, grant: (String, Boolean) -> Unit) {
     val (uses, granted) = form.optJSONObject("uses") to form.optJSONObject("granted")
-    if (uses?.optBoolean("audio") != true || !uses.optBoolean("network") || granted?.optBoolean("audio") != true) return
+    if (uses?.optBoolean("audio") != true || !uses.optBoolean("network")) return
+    val heard = granted?.optBoolean("audio") == true
     var confirming by remember { mutableStateOf(false) }
-    Toggle(stringResource(R.string.audio_network_title), granted.optBoolean("audio_network")) { wanted ->
+    Toggle(stringResource(R.string.audio_network_title), heard && granted.optBoolean("audio_network"), enabled = heard) { wanted ->
         if (MediaConsent.asks("audio_network", wanted)) confirming = true else grant("audio_network", wanted)
     }
-    Text(stringResource(R.string.audio_network_note), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
+    if (heard) Text(stringResource(R.string.audio_network_note), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
+    else Why(stringResource(R.string.audio_network_why_off))
     if (confirming) AlertDialog(
         onDismissRequest = { confirming = false },
         title = { Text(stringResource(R.string.audio_network_title)) },

@@ -35,22 +35,23 @@ internal fun MediaGrants(form: JSONObject, grant: (String, Boolean) -> Unit) {
     }
     val note = if (access) R.string.media_note else R.string.media_access_off
     Text(stringResource(note), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
-    if (on && access) {
+    if (access) {
         val shown = Players.status
         val yesWord = stringResource(R.string.media_yes)
         val noWord = stringResource(R.string.media_no)
         val word = { yes: Boolean -> if (yes) yesWord else noWord }
-        val line = if (!shown.listening) stringResource(R.string.media_status_off)
+        val line = if (!on || !shown.listening) stringResource(R.string.media_status_off)
         else stringResource(R.string.media_status, shown.players, word(shown.track), word(shown.playing), word(shown.cover))
         Text(line, Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
     }
-    if (on && !access) WordAction({ asking = true }, Modifier.padding(horizontal = 8.dp)) { Text(stringResource(R.string.media_access_open)) }
+    if (!access) WordAction({ asking = true }, Modifier.padding(horizontal = 8.dp), enabled = on) { Text(stringResource(R.string.media_access_open)) }
     var confirming by remember { mutableStateOf(false) }
-    if (on && uses.optBoolean("network")) {
-        Toggle(stringResource(R.string.show_media_network), granted.optBoolean("media_network")) { wanted ->
+    if (uses.optBoolean("network")) {
+        Toggle(stringResource(R.string.show_media_network), on && granted.optBoolean("media_network"), enabled = on) { wanted ->
             if (MediaConsent.asks("media_network", wanted)) confirming = true else grant("media_network", wanted)
         }
-        Text(stringResource(R.string.media_network_note), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
+        if (on) Text(stringResource(R.string.media_network_note), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
+        else Why(stringResource(R.string.media_network_why_off))
     }
     if (confirming) AlertDialog(
         onDismissRequest = { confirming = false },

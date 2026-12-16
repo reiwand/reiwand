@@ -49,5 +49,5 @@
     <string name="private_mode">Private mode</string>
     <string name="private_mode_sub">Cuts all network: repositories are not refreshed, covers are not downloaded, web wallpapers load only their own files and nothing talks to your server or your computer.</string>
     <string name="private_mode_line">Private mode: the network is cut.</string>
-    <string name="private_mode_off">Turn off</string>
+    <string name="private_mode_off">Reconnect</string>
 </resources>

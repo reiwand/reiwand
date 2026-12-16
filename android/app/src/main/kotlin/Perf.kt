@@ -7,7 +7,9 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -17,18 +19,27 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+const val PERF_SECONDS = 30
 
 object Perf {
     @Volatile
     var on = false
         private set
 
+    @Volatile
+    private var since = 0L
+
     fun record(start: Boolean) {
         Native.perf(start)
         on = start
+        since = if (start) System.currentTimeMillis() else 0L
     }
+
+    fun seconds(): Int = if (on) ((System.currentTimeMillis() - since) / 1000).toInt() else 0
 
     fun report(): String = buildString {
         append(Native.performance())
@@ -48,7 +59,17 @@ fun PerfControls() {
         Perf.record(it)
         recording = it
     }
-    Note(stringResource(R.string.perf_hint))
+    if (recording) {
+        var seconds by remember { mutableIntStateOf(Perf.seconds()) }
+        LaunchedEffect(Unit) {
+            while (seconds < PERF_SECONDS) {
+                delay(1000)
+                seconds = Perf.seconds()
+            }
+        }
+        val words = if (seconds < PERF_SECONDS) stringResource(R.string.perf_watching, seconds, PERF_SECONDS) else stringResource(R.string.perf_ready)
+        Progress(words, (seconds.toFloat() / PERF_SECONDS).coerceAtMost(1f))
+    }
     WordAction({
         scope.launch {
             val text = withContext(Dispatchers.IO) { Perf.report() }

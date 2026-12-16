@@ -69,7 +69,7 @@
     <string name="sort_favorites">Most favorited</string>
     <string name="sort_toplist">Top rated</string>
     <string name="sort_hot">Trending</string>
-    <string name="repos_none">You have not added any repository yet. A repository is a catalog of wallpaper packages kept by someone you trust.</string>
+    <string name="repos_none">You have not added any repository yet.</string>
     <string name="repo_nothing">Nothing to show. Try other search words, or refresh the repositories.</string>
     <string name="repo_checking">Checking the repository…</string>
     <string name="repo_add_title">Add a repository</string>

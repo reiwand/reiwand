@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what_is">Qué es</string>
+    <string name="repos_what">Un repositorio es un catálogo de paquetes de fondos que mantiene alguien de tu confianza.</string>
+    <string name="private_no_connect">Con el modo privado no se conecta</string>
+    <string name="provider_sync_why">Enciende la fuente para descargar</string>
+    <string name="provider_see_why">Aún no trajo imágenes</string>
+    <string name="provider_options_why">Su complemento no está instalado</string>
+    <string name="provider_credits_why">Aún no hay créditos</string>
+    <string name="perf_watching">Mirando el fondo: %1$d s de %2$d</string>
+    <string name="perf_ready">Listo: copia el informe</string>
+    <string name="matches_none">Escribe una búsqueda para ver cuántos coinciden</string>
+    <string name="save_search_why">La búsqueda ya está guardada</string>
+    <string name="make_manual_why">La lista ya se elige a mano</string>
+    <string name="audio_network_why_off">Primero deja que la escena oiga el sonido</string>
+    <string name="media_network_why_off">Primero enciende «Mostrar lo que suena»</string>
+    <string name="carry_cut_why">Con el modo privado no se exporta ni se trae nada</string>
+    <string name="field_off_why">Depende de otro ajuste de esta escena</string>
+</resources>

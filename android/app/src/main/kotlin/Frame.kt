@@ -10,11 +10,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -29,8 +31,7 @@ fun fitChoices(): List<Pair<String, String>> =
 fun Framing(main: Main, uid: String, state: JSONObject) {
     val fit = state.optString("fit").takeIf { chosen -> PICTURE_FIT.any { it.first == chosen } }.orEmpty()
     Choices(stringResource(R.string.fit), fitChoices(), fit) { chosen -> main.fit(listOf(uid), chosen) }
-    Row(Modifier.padding(start = Measure.margin, end = Measure.e2), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.frame_hint), Modifier.weight(1f), style = Type.foot)
+    Row(Modifier.padding(horizontal = Measure.margin), verticalAlignment = Alignment.CenterVertically) {
         WordAction({ main.act { withContext(Dispatchers.IO) { depth("unframe", "uid" to uid) } } }, enabled = !state.isNull("crop")) {
             Text(stringResource(R.string.reset_frame))
         }
@@ -44,7 +45,16 @@ fun Main.fit(uids: List<String>, fit: String, done: () -> Unit = {}) = act {
     done()
 }
 
-fun Modifier.framing(main: Main, uid: String, screen: IntSize): Modifier = pointerInput(uid, screen) {
+fun Modifier.framing(main: Main, uid: String, screen: IntSize, edge: Color): Modifier = drawWithContent {
+    drawContent()
+    val (arm, width, inset) = Triple(Measure.e5.toPx(), Measure.e1.toPx(), Measure.e3.toPx())
+    val ink = edge.copy(alpha = 0.85f)
+    listOf(Offset(inset, inset) to Offset(1f, 1f), Offset(size.width - inset, inset) to Offset(-1f, 1f), Offset(inset, size.height - inset) to Offset(1f, -1f), Offset(size.width - inset, size.height - inset) to Offset(-1f, -1f))
+        .forEach { (at, way) ->
+            drawLine(ink, at, at + Offset(arm * way.x, 0f), width, StrokeCap.Round)
+            drawLine(ink, at, at + Offset(0f, arm * way.y), width, StrokeCap.Round)
+        }
+}.pointerInput(uid, screen) {
     awaitEachGesture {
         awaitFirstDown(requireUnconsumed = false)
         var moved = false

@@ -125,7 +125,6 @@
     <string name="depth_kept">Mapa de profundidad listo</string>
     <string name="depth_missing">Aún sin mapa de profundidad</string>
     <string name="like_settings">Como en Ajustes</string>
-    <string name="frame_hint">Arrastra y pellizca la vista previa para encuadrar la imagen</string>
     <string name="reset_frame">Restablecer el encuadre</string>
     <string name="photos">Fotos y vídeos</string>
     <string name="files">Elegir archivos</string>
@@ -171,7 +170,6 @@
     <string name="depth_device_cpu">El procesador</string>
     <string name="picture_changed">Esta imagen cambió después de editarla, así que puede que la edición ya no le encaje.</string>
     <string name="perf_record">Medir el rendimiento del fondo que se muestra</string>
-    <string name="perf_hint">Actívalo, mira el fondo durante 30 segundos, vuelve y copia el informe.</string>
     <string name="perf_copy">Copiar informe de rendimiento</string>
     <string name="perf_copied">Informe de rendimiento copiado</string>
     <string name="red">Rojo: %1$d</string>

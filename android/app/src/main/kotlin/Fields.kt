@@ -66,6 +66,7 @@ fun Field(field: JSONObject, folded: Boolean, fold: () -> Unit, set: (String, An
         }
         else -> Text(stringResource(R.string.not_on_phone, label), padded, style = Type.foot)
     }
+    if (!enabled && field.getString("kind") !in listOf("group", "label", "divider")) Why(stringResource(R.string.field_off_why))
     field.optString("help").takeIf { it.isNotEmpty() }?.let { Text(it, Modifier.padding(Measure.margin, 0.dp), style = Type.foot) }
 }
 

@@ -76,7 +76,7 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
         }
         val fills = listOf("simple" to stringResource(R.string.fill_simple), "lama" to stringResource(R.string.fill_lama))
         Choices(stringResource(R.string.parallax_fill), fills, chosen, enabled = moving) { rebuild("fill" to it) }
-        Note(stringResource(R.string.fill_note))
+        WhatIs(stringResource(R.string.fill_note))
         if (moving) LamaNote(main, chosen == "lama", 0)
         Choices(stringResource(R.string.depth_layers), listOf(4, 5, 6).map { "$it" to "$it" }, "${own?.optInt("count", 5) ?: 5}", enabled = moving) { rebuild("layers" to it.toInt()) }
         if (moving) STILL[state.optString("paused")]?.let { Note(stringResource(it), tones.coral) }
@@ -86,9 +86,9 @@ fun Relief(main: Main, uid: String, state: JSONObject) {
         state.optBoolean("map") -> if (moving) R.string.depth_ready else R.string.depth_kept
         else -> if (moving) R.string.depth_none else R.string.depth_missing
     }
-    Note(stringResource(map))
+    val layered = if (moving && state.optBoolean("map") && busy != uid) stringResource(if (state.optBoolean("layers")) R.string.layers_ready else R.string.layers_none) else null
+    Note(listOfNotNull(stringResource(map), layered?.replaceFirstChar(Char::lowercase)).joinToString(" · "))
     if (moving && state.optBoolean("map")) {
-        Note(stringResource(if (state.optBoolean("layers")) R.string.layers_ready else R.string.layers_none))
         UNMOVED[state.optString("still")]?.let { Note(stringResource(it), tones.coral) }
         if (state.optJSONObject("fill")?.optString("used")?.isNotEmpty() == true) {
             WordAction({ Depth.layers(uid) }, Modifier.padding(horizontal = Measure.e2), enabled = busy == null) {

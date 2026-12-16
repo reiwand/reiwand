@@ -58,6 +58,7 @@ fun Repos(main: Main, run: Run, add: () -> Unit) {
     Group(stringResource(R.string.repos))
     CutLine()
     if (shown.optJSONArray("repos").objects().isEmpty()) Note(stringResource(R.string.repos_none))
+    WhatIs(stringResource(R.string.repos_what))
     shown.optJSONArray("repos").objects().forEach { repo ->
         ListItem(
             headlineContent = { Text(repoName(repo.optBoolean("bundled"), repo.getString("name"))) },

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what_is">What is this</string>
+    <string name="repos_what">A repository is a catalog of wallpaper packages kept by someone you trust.</string>
+    <string name="private_no_connect">Private mode does not connect</string>
+    <string name="provider_sync_why">Turn the source on to download</string>
+    <string name="provider_see_why">It has brought no pictures yet</string>
+    <string name="provider_options_why">Its plugin is not installed</string>
+    <string name="provider_credits_why">No credits yet</string>
+    <string name="perf_watching">Looking at the wallpaper: %1$d s of %2$d</string>
+    <string name="perf_ready">Ready: copy the report</string>
+    <string name="matches_none">Write a search to see how many match</string>
+    <string name="save_search_why">The search is already saved</string>
+    <string name="make_manual_why">The list is already chosen by hand</string>
+    <string name="audio_network_why_off">Let the scene hear the sound first</string>
+    <string name="media_network_why_off">Turn on «Show what plays» first</string>
+    <string name="carry_cut_why">Private mode is on: nothing is exported or brought in</string>
+    <string name="field_off_why">It depends on another setting of this scene</string>
+</resources>

@@ -70,7 +70,7 @@ fun Detail(main: Main, uid: String, open: (String) -> Unit, close: () -> Unit) {
             val shape = if (picture) Modifier.aspectRatio(screen.width.coerceAtLeast(1) / screen.height.coerceAtLeast(1).toFloat(), true) else Modifier.fillMaxSize()
             when {
                 ready && (item?.refused != true || item?.animated == null) ->
-                    Live(main, main.revision.intValue, Depth.working.value, modifier = if (picture) shape.framing(main, uid, screen) else shape, still = still)
+                    Live(main, main.revision.intValue, Depth.working.value, modifier = if (picture) shape.framing(main, uid, screen, tones.frost) else shape, still = still)
                 item?.animated != null -> item?.animated?.let { Animated(it, Modifier.fillMaxSize()) }
                 else -> still?.let { Image(it, null, shape.testTag("still"), contentScale = ContentScale.Crop) }
             }

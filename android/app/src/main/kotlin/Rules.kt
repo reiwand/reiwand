@@ -4,6 +4,7 @@ import android.app.TimePickerDialog
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -100,11 +101,17 @@ fun Smart(list: Playlist, save: (JSONObject) -> Unit) {
         Typed(text, { text = it }, stringResource(R.string.smart_query), hint = stringResource(R.string.manual_playlist)) {
             save(list.edited("query", text.ifBlank { null }))
         }
-        Row(Modifier.padding(horizontal = Measure.margin), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (matches >= 0) Text(stringResource(R.string.matches, matches), Modifier.padding(vertical = 12.dp), style = MaterialTheme.typography.bodySmall)
-            if (text != saved.orEmpty()) WordAction({ save(list.edited("query", text.ifBlank { null })) }) { Text(stringResource(R.string.save_search)) }
-            if (saved != null) WordAction({ save(list.edited("query", null)) }) { Text(stringResource(R.string.make_manual)) }
+        val counted = if (matches >= 0) stringResource(R.string.matches, matches) else stringResource(R.string.matches_none)
+        Text(counted, Modifier.padding(horizontal = Measure.margin, vertical = 12.dp), style = MaterialTheme.typography.bodySmall)
+        FlowRow(Modifier.padding(horizontal = Measure.margin), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            WordAction({ save(list.edited("query", text.ifBlank { null })) }, enabled = text != saved.orEmpty()) { Text(stringResource(R.string.save_search)) }
+            WordAction({ save(list.edited("query", null)) }, enabled = saved != null) { Text(stringResource(R.string.make_manual)) }
         }
+        val reasons = listOfNotNull(
+            stringResource(R.string.save_search_why).takeIf { text == saved.orEmpty() },
+            stringResource(R.string.make_manual_why).takeIf { saved == null },
+        )
+        if (reasons.isNotEmpty()) Why(reasons.joinToString(" · ") { it.replaceFirstChar(Char::lowercase) }.replaceFirstChar(Char::uppercase))
     }
 }
 

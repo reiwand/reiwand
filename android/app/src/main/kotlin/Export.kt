@@ -45,6 +45,7 @@ fun Export(main: Main, close: () -> Unit) {
     }) {
         Header(stringResource(R.string.carry_export), close)
         Note(stringResource(R.string.carry_export_note))
+        if (cut) Why(stringResource(R.string.carry_cut_why))
         CARRY_SECTIONS.filter { it != "own" && it != "secrets" }.forEach { Setting(carrySection(it), sub = null) }
         Toggle(carrySection("own"), own) { own = it }
         Toggle(carrySection("secrets"), secrets) { secrets = it; done = false }

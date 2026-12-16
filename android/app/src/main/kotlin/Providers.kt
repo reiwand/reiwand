@@ -37,15 +37,19 @@ fun Providers(main: Main, shown: JSONObject, run: Run, library: (String) -> Unit
     var adding by remember { mutableStateOf<JSONObject?>(null) }
     val kinds = shown.optJSONArray("kinds").objects()
     Group(stringResource(R.string.providers))
-    Note(stringResource(R.string.providers_intro))
-    Note(stringResource(if (shown.optString("network") == "any") R.string.provider_network_any else R.string.provider_network_wifi))
+    WhatIs(
+        stringResource(R.string.providers_intro),
+        stringResource(if (shown.optString("network") == "any") R.string.provider_network_any else R.string.provider_network_wifi),
+    )
     shown.optJSONArray("providers").objects().forEach { provider ->
         Provider(main, provider, kinds.firstOrNull { it.getString("kind") == provider.getString("kind") }, run, library)
     }
     Group(stringResource(R.string.provider_add_title))
+    val cut = cut()
     Column(Modifier.fillMaxWidth().padding(horizontal = Measure.margin, vertical = Measure.e2), Arrangement.spacedBy(Measure.e3)) {
-        kinds.forEach { kind -> QuietAction({ adding = kind }, Modifier.fillMaxWidth()) { Text(kindName(kind.getString("kind"), kind)) } }
+        kinds.forEach { kind -> QuietAction({ adding = kind }, Modifier.fillMaxWidth(), enabled = !cut) { Text(kindName(kind.getString("kind"), kind)) } }
     }
+    if (cut) Why(stringResource(R.string.private_no_connect))
     adding?.let { ProviderForm(main, it, null, run) { adding = null } }
 }
 
@@ -73,15 +77,25 @@ private fun Provider(main: Main, provider: JSONObject, kind: JSONObject?, run: R
         }
         if (provider.optBoolean("plain")) Note(stringResource(R.string.provider_plain), MaterialTheme.colorScheme.error)
         kind?.let { Note(stringResource(kindSentWords(name), sentTo(it, provider.optJSONArray("hosts").strings())), Color.Unspecified) }
+        val credited = provider.optJSONArray("credits").objects().isNotEmpty()
+        val cut = Net.cut.value
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (on) WordAction({ run(downloading) { main.report(account("provider_sync", "id" to id, "force" to true)) } }, enabled = !Net.cut.value) { Text(stringResource(R.string.provider_sync)) }
-            if (count > 0) WordAction({ library("tag:from-$id") }) { Text(stringResource(R.string.provider_see, count)) }
+            WordAction({ run(downloading) { main.report(account("provider_sync", "id" to id, "force" to true)) } }, enabled = on && !cut) { Text(stringResource(R.string.provider_sync)) }
+            WordAction({ library("tag:from-$id") }, enabled = count > 0) { Text(stringResource(R.string.provider_see, count)) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (kind != null) WordAction({ editing = true }) { Text(stringResource(R.string.provider_options)) }
-            if (provider.optJSONArray("credits").objects().isNotEmpty()) WordAction({ crediting = true }) { Text(stringResource(R.string.provider_credits)) }
+            WordAction({ editing = true }, enabled = kind != null) { Text(stringResource(R.string.provider_options)) }
+            WordAction({ crediting = true }, enabled = credited) { Text(stringResource(R.string.provider_credits)) }
             WordAction({ removing = true }) { Text(stringResource(R.string.remove)) }
         }
+        val reasons = listOfNotNull(
+            stringResource(R.string.private_no_connect).takeIf { on && cut },
+            stringResource(R.string.provider_sync_why).takeIf { !on },
+            stringResource(R.string.provider_see_why).takeIf { count == 0 },
+            stringResource(R.string.provider_options_why).takeIf { kind == null },
+            stringResource(R.string.provider_credits_why).takeIf { !credited },
+        )
+        if (reasons.isNotEmpty()) Why(reasons.joinToString(" · ") { it.replaceFirstChar(Char::lowercase) }.replaceFirstChar(Char::uppercase), Modifier.padding(start = 0.dp))
     }
     if (editing && kind != null) ProviderForm(main, kind, provider, run) { editing = false }
     if (crediting) Credits(provider.optJSONArray("credits").objects()) { crediting = false }

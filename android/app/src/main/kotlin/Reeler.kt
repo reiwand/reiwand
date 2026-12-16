@@ -82,9 +82,11 @@ fun Framing(uid: String, zoom: Float, x: Float, y: Float, done: (Float, Float) -
                 val window = Size(size.width / scale, size.height / scale)
                 val corner = Offset((size.width - window.width) * (px.floatValue + 1) / 2, (size.height - window.height) * (py.floatValue + 1) / 2)
                 drawRect(edge, corner, window, style = Stroke(Measure.e1.toPx()))
+                val grip = (Measure.e3 / 2).toPx()
+                listOf(corner, corner + Offset(window.width, 0f), corner + Offset(0f, window.height), corner + Offset(window.width, window.height))
+                    .forEach { drawCircle(edge, grip, it) }
             }
         }
-        Text(stringResource(R.string.video_frame_help), style = Type.foot)
     }
 }
 

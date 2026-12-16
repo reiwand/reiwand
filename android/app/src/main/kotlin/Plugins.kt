@@ -74,7 +74,7 @@ fun Plugins(main: Main, changes: Int, run: Run) {
 @Composable
 internal fun PluginRows(plugins: JSONArray, install: () -> Unit, open: (JSONObject) -> Unit) {
     Group(stringResource(R.string.plugins))
-    Note(stringResource(R.string.plugins_intro))
+    WhatIs(stringResource(R.string.plugins_intro))
     plugins.objects().forEach { plugin ->
         val used = plugin.uses()
         val state = plugin.nullable("error")?.let { stringResource(R.string.plugin_broken) }

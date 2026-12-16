@@ -83,6 +83,7 @@ fun Import(main: Main, close: () -> Unit) {
     }) {
         Header(stringResource(R.string.carry_import), close)
         Note(stringResource(R.string.carry_import_note))
+        if (cut) Why(stringResource(R.string.carry_cut_why))
         if (asked) TextBox(stringResource(R.string.carry_password), password, { password = it }, Modifier.testTag("carry_password"), hidden = true, problem = problem)
         else problem?.let { Note(it, tones.coral) }
         if (task) Progress(stringResource(R.string.carry_working), null)

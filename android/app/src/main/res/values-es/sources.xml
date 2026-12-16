@@ -69,7 +69,7 @@
     <string name="sort_favorites">Las más marcadas como favoritas</string>
     <string name="sort_toplist">Las mejor valoradas</string>
     <string name="sort_hot">En tendencia</string>
-    <string name="repos_none">Aún no has añadido ningún repositorio. Un repositorio es un catálogo de paquetes de fondos que mantiene alguien de tu confianza.</string>
+    <string name="repos_none">Aún no has añadido ningún repositorio.</string>
     <string name="repo_nothing">No hay nada que mostrar. Prueba otras palabras de búsqueda o actualiza los repositorios.</string>
     <string name="repo_checking">Comprobando el repositorio…</string>
     <string name="repo_add_title">Añadir un repositorio</string>

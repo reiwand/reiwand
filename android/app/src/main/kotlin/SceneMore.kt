@@ -48,7 +48,6 @@ fun SceneMore(main: Main, uid: String, form: JSONObject, modifier: Modifier = Mo
     val reading = rememberLauncherForActivityResult(OpenDocument()) { source -> source?.let { main.act { bring(read(it), "") } } }
     val keeping = rememberLauncherForActivityResult(OpenDocument()) { source -> source?.let { main.act { imported = read(it) } } }
     Column(modifier) {
-        if (form.optBoolean("sounds") && form.optBoolean("muted")) Text(stringResource(R.string.sounds_muted), Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall)
         val saved = options(form.optJSONArray("saved"))
         val presets = options(form.optJSONArray("presets")) + saved
         if (presets.isNotEmpty()) Choices(stringResource(R.string.presets), presets, "") { preset ->
