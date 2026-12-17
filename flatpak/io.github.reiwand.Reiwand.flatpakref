@@ -1,0 +1,9 @@
+[Flatpak Ref]
+Name=io.github.reiwand.Reiwand
+Branch=master
+Title=Reiwand
+Url=https://reiwand.github.io/reiwand/flatpak/repo/
+SuggestRemoteName=reiwand
+RuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo
+IsRuntime=false
+GPGKey=mDMEax8RmRYJKwYBBAHaRw8BAQdAlJ6a+rd0pz8rGU1PEycb7XR07q79lbklFwTOubduy6W0D1JlaXdhbmQgRmxhdHBha4iQBBMWCAA4FiEE7X2/l7D9qzQur9cbdeuQyr1UXJgFAmsfEZkCGwMFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AACgkQdeuQyr1UXJgqxwEArsu2JLGxGgEGc0rHKEoGOfk0Jpl3r+TYNdgZKVtMU5IBAIMluMd8cm9xv7xRnagcpHtK0CizCiG4ldV0wWyNQZUC
