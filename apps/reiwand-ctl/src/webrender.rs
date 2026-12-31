@@ -83,10 +83,9 @@ fn start(wpak: &Path, asked: &Asked) -> Result<Start> {
     })
 }
 
-const UNUSED: &str =
-    "--media --audio --scene-sound --battery --calm --against --without-bloom --particle-trace --stages";
+const UNUSED: &str = "--media --audio --scene-sound --battery --calm --against --without-bloom --stages";
 
-pub fn run(dir: &Path, wpak: &Path, asked: &Asked, unused: [bool; 9]) -> Result<()> {
+pub fn run(dir: &Path, wpak: &Path, asked: &Asked, unused: [bool; 8]) -> Result<()> {
     let refused = unused.iter().zip(UNUSED.split(' ')).find(|(given, _)| **given);
     let most = reiwand_render::Rehearsal::MAX_SIMULATE;
     let written = match refused {

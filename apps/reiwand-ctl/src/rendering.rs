@@ -67,8 +67,6 @@ pub enum Rendering {
         without_bloom: bool,
         #[arg(long, default_value_t = 0.5, value_parser = fraction, help = "Where the left part ends, from 0 to 1, with --against or --without-bloom")]
         split: f32,
-        #[arg(long, value_name = "FILE", help = crate::particle_trace::HELP)]
-        particle_trace: Option<PathBuf>,
         #[arg(long, value_name = "LAYER", help = crate::stages::STAGES)]
         stages: Option<String>,
         #[arg(long, value_name = "FRAME", default_value_t = 1, requires = "stages", value_parser = clap::value_parser!(u32).range(1..=600), help = crate::stages::FRAME)]
@@ -103,7 +101,6 @@ pub fn run(command: Rendering) -> Result<()> {
         against,
         without_bloom,
         split,
-        particle_trace,
         stages,
         stages_frame,
     } = command;
@@ -116,7 +113,7 @@ pub fn run(command: Rendering) -> Result<()> {
     );
     heard::fits(scene_sound, simulate, time)?;
     if let Some(wpak) = crate::webrender::package(&dir)? {
-        let (trace, staged) = (particle_trace.is_some(), stages.is_some());
+        let staged = stages.is_some();
         let unused = [
             media.is_some(),
             audio.is_some(),
@@ -125,7 +122,6 @@ pub fn run(command: Rendering) -> Result<()> {
             calm,
             against.is_some(),
             without_bloom,
-            trace,
             staged,
         ];
         let asked = crate::webrender::Asked {
@@ -172,7 +168,7 @@ pub fn run(command: Rendering) -> Result<()> {
     let beside = Beside { versus, stages: staged };
     let ahead = |n: usize| eprintln!("{}", fill(told("playing %1 frames before the first one"), &[&n]));
     let draw = || reiwand_editor::rehearsal::render_beside(&inputs, &beside, ahead);
-    let reel = crate::particle_trace::traced(particle_trace.as_deref(), draw)?;
+    let reel = draw()?;
     let written = reel.write(&out).with_context(|| fill(told("cannot write %1"), &[&out.display()]))?;
     let staged =
         stages.map(|l| crate::stages::write(&out, &l, &reel.stages)).transpose()?.unwrap_or_default();

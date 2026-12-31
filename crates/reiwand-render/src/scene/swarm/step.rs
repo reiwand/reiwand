@@ -31,7 +31,6 @@ impl Swarms {
         (stamp, ahead): (Option<&wgpu::QuerySet>, &mut super::super::pool::Pool),
     ) -> Result<bool, RenderError> {
         let start = Instant::now();
-        super::trace::frame();
         let heard = |herd: usize, part: usize, e: usize| {
             runtime.swarm(herd).filter(|s| s.count() > 0).map(|s| s.sim(0, part).emitters[4 * e + 1][0])
         };
@@ -79,7 +78,6 @@ impl Swarms {
                     }
                     (0..parts).for_each(|p| flight.sims[p] = bake.apply(p, swarm.sim(j, p)));
                     self.births.brood(herd, flight);
-                    super::trace::step(i, swarm.warming, &flight.sims, &flight.clouds, &bake.hosts);
                 }
                 for (cloud, (sim, store)) in
                     flight.clouds.iter_mut().zip(flight.sims.iter().zip(&flight.stores))

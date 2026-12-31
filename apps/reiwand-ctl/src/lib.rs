@@ -55,7 +55,6 @@ pub mod models;
 pub mod moderate;
 pub mod network;
 pub mod pack;
-mod particle_trace;
 mod passing;
 mod paths;
 pub mod pkg;

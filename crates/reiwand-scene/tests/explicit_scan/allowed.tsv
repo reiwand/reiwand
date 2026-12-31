@@ -267,7 +267,6 @@ render/scene/swarm/paint.rs	1	renderer: runtime state, GPU resources, caches and
 render/scene/swarm/stage.rs	1	text of an error message
 render/scene/swarm/staging.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/swarm/step.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
-render/scene/swarm/trace.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/tap.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/uploads.rs	5	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/view.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated

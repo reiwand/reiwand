@@ -39,7 +39,6 @@ mod subpixel;
 mod swings;
 mod tilts;
 mod timed;
-mod traced;
 mod volume;
 mod warmed;
 

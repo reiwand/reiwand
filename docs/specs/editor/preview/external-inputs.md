@@ -24,7 +24,7 @@ render takes them: the service, the app and the phone have no such entry.
 The engine asks `birth(&BirthAsked) -> BirthGiven` for each birth: prewarm births, bursts, the steady rate and the
 births of child systems. `BirthAsked` names the particle `system` (its id in the scene), the `emitter` (its index in the
 system), the `count` of that birth within the emitter since the scene started (0 first, back to 0 when the scene
-restarts) and, for a child system, the number of the `parent` particle (the `id` of the particle trace). The order is
+restarts) and, for a child system, the number of the `parent` particle. The order is
 fixed for the same scene, seed and step: systems in scene order, a child after its parent, emitters in order, births in
 count order. A birth is asked before the engine checks for room, so a birth dropped because the system is full was
 still asked.
