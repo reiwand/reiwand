@@ -40,6 +40,16 @@ enum Held {
     Copy(usize),
 }
 
+impl Taps {
+    pub(crate) fn moved(&mut self, from: Src, to: Src) {
+        if let Some((src, _)) = &mut self.last
+            && *src == from
+        {
+            *src = to;
+        }
+    }
+}
+
 impl super::SceneView {
     pub(crate) fn tap(&mut self, layer: Option<&str>) {
         self.taps = Taps { layer: layer.map(str::to_owned), ..Taps::default() };

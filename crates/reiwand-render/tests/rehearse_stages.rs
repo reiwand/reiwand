@@ -52,3 +52,31 @@ fn the_stages_of_a_layer_are_its_stored_picture_each_effect_pass_and_the_canvas_
     let none = r.rehearse(&scene, &assets, &Default::default(), &staged("nowhere")).unwrap();
     assert!(none.stages.is_empty());
 }
+
+#[test]
+fn writing_the_stages_of_a_layer_with_effects_leaves_its_picture_as_it_was() {
+    let Some(r) = renderer() else { return };
+    let veil = json!({ "id": "veil", "type": "solid", "color": "#4dcc8c", "size": [120, 60], "opacity": 0.2,
+        "transform": { "position": [80, 45] }, "effects": [{ "effect": "color_adjust", "params": {} }] });
+    let canvas = json!({ "size": [160, 90], "background": "#991a8c", "blend_space": "srgb", "hdr": false });
+    let doc = json!({ "schema": reiwand_scene::SCHEMA, "canvas": canvas, "layers": [veil], "timelines": [] });
+    let scene =
+        reiwand_scene::Scene::load(&crate::gpu::whole(&doc.to_string()), &Default::default()).unwrap();
+    let plain = Rehearsal { edge: 160, wall: 0.0, ..Rehearsal::default() };
+    let staged = Rehearsal { stages: Some(Stages { layer: "veil".into(), frame: 1 }), ..plain.clone() };
+    let without = r.rehearse(&scene, &Default::default(), &Default::default(), &plain).unwrap();
+    let with = r.rehearse(&scene, &Default::default(), &Default::default(), &staged).unwrap();
+    if r.blends_effect_results_once() {
+        assert_eq!(without.frames[0].get_pixel(80, 45).0, [138, 62, 140, 255], "one rounding");
+    }
+    assert_eq!(with.frames, without.frames, "writing the stages changed the picture");
+    let pass = with.stages.iter().find(|s| s.name.starts_with("effect color_adjust")).expect("the pass");
+    let deep = r.blends_effect_results_once();
+    assert_eq!(
+        pass.format.contains("16"),
+        deep,
+        "the stage shows the texture the draw uses: {}",
+        pass.format
+    );
+    assert!(pass.picture.is_some(), "the stage stored as {} has its picture", pass.format);
+}

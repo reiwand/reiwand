@@ -30,7 +30,7 @@ impl Renderer {
     fn read_texture(&self, texture: &wgpu::Texture) -> Result<Option<DynamicImage>, RenderError> {
         let bytes = match texture.format() {
             F::Rgba8Unorm | F::Rgba8UnormSrgb | F::Bgra8Unorm | F::Bgra8UnormSrgb => 4,
-            F::Rgba16Float => 8,
+            F::Rgba16Float | F::Rgba16Unorm => 8,
             _ => return Ok(None),
         };
         if !texture.usage().contains(wgpu::TextureUsages::COPY_SRC) {
@@ -71,6 +71,10 @@ fn picture(format: F, (w, h): (u32, u32), mut rows: Vec<u8>) -> Option<DynamicIm
                 rows.as_chunks::<2>().0.iter().map(|c| (half(c).clamp(0.0, 1.0) * 65535.0).round() as u16);
             ImageBuffer::<Rgba<u16>, _>::from_raw(w, h, wide.collect()).map(DynamicImage::ImageRgba16)
         }
+        F::Rgba16Unorm => {
+            let wide = rows.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c));
+            ImageBuffer::<Rgba<u16>, _>::from_raw(w, h, wide.collect()).map(DynamicImage::ImageRgba16)
+        }
         F::Bgra8Unorm | F::Bgra8UnormSrgb => {
             rows.as_chunks_mut::<4>().0.iter_mut().for_each(|p| p.swap(0, 2));
             image::RgbaImage::from_raw(w, h, rows).map(DynamicImage::ImageRgba8)
@@ -95,5 +99,7 @@ mod tests {
         let texel = [one, over, zero, quarter].concat();
         let wide = picture(F::Rgba16Float, (1, 1), texel).unwrap();
         assert_eq!(wide.to_rgba16().into_raw(), [65535, 65535, 0, 16384]);
+        let whole = picture(F::Rgba16Unorm, (1, 1), vec![1, 0, 0, 1, 255, 255, 2, 3]).unwrap();
+        assert_eq!(whole.to_rgba16().into_raw(), [1, 256, 65535, 770]);
     }
 }

@@ -2,7 +2,7 @@ use super::super::chains::lock;
 use super::super::item::{Item, Rect};
 use super::super::paint::{Painter, Target};
 use super::super::pipes::{Mode, Shader};
-use super::super::{Op, Src};
+use super::super::{Cached, Op, Src};
 use crate::Renderer;
 use reiwand_scene::{Blend, BlendSpace};
 use wgpu::{Features, TextureFormat, TextureFormatFeatureFlags, TextureUsages};
@@ -21,7 +21,9 @@ impl Painter<'_, '_, '_> {
         if !self.ends_direct(i) || self.format_of(src) == DEEP {
             return src;
         }
-        let Some(Op::Effect(f)) = self.ops.last() else { return src };
+        let tapped = |op: &Op| matches!(op, Op::Copy { from, to: Src::Cache(_), .. } if *from == src);
+        let last = self.ops.len() - self.ops.iter().rev().take_while(|op| tapped(op)).count();
+        let Some(Op::Effect(f)) = last.checked_sub(1).map(|at| &self.ops[at]) else { return src };
         if f.target != src || f.load || f.mode != Mode::Replace || f.scissor.is_some() {
             return src;
         }
@@ -29,10 +31,20 @@ impl Painter<'_, '_, '_> {
         if matches!(f.shader, Shader::Own(..)) && !lock(&self.r.pipes().shelf).cache.contains_key(&key) {
             return src;
         }
-        let Some(deep) = self.borrow(self.size_of(src), DEEP).map(Src::Pool) else { return src };
-        if let Some(Op::Effect(f)) = self.ops.last_mut() {
+        let size = self.size_of(src);
+        let Some(deep) = self.borrow(size, DEEP).map(Src::Pool) else { return src };
+        if let Op::Effect(f) = &mut self.ops[last - 1] {
             f.target = deep;
         }
+        for at in last..self.ops.len() {
+            let Op::Copy { from, to: Src::Cache(id), .. } = &mut self.ops[at] else { continue };
+            *from = deep;
+            let tex = self.pool.take(&self.r.device, size, DEEP);
+            if let Some(old) = self.caches.insert(*id, Cached { key: 0, tex }) {
+                self.pool.give(old.tex);
+            }
+        }
+        self.taps.moved(src, deep);
         self.release(src);
         deep
     }

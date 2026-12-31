@@ -53,7 +53,8 @@ straight colour is kept apart from alpha; premultiplied colour is already multip
 passes are premultiplied. The values are the
 stored ones, not converted: a texture whose format ends in `Srgb` holds colour with the sRGB curve,
 any other holds it as the scene computed it. A `Rgba16Float` texture is written as a 16-bit PNG
-clipped to 0–1. A stage stored in a packed format cannot be read back: its row in the index has no
+clipped to 0–1, and a `Rgba16Unorm` one, as the result of the last effect of a layer drawn with one
+rounding, as a 16-bit PNG with its values as they are. A stage stored in a packed format cannot be read back: its row in the index has no
 file and the error output says so. A layer that draws nothing in that frame is an error.
 
 ```
