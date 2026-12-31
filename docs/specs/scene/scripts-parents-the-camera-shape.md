@@ -11,13 +11,13 @@ more than 8 parents deep: the call throws and the engine drops such a parent too
 of `reiwand/math` gives the angle in degrees that turns a layer at `from` towards `to`.
 
 With `camera`, `scene.camera` (`{ center, zoom, rotation, shake: { enabled, amplitude, roughness,
-speed } }`), `scene.camera3d` (`{ fov, eye, center, up }`), `scene.parallax` (`{ amount, delay, pointer, offset, follow, rate }`; `follow` is `"spring"` or `"steady"`), `scene.bloom` (`{ threshold, strength, radius,
+speed } }`), `scene.camera3d` (`{ fov, eye, center, up }`), `scene.parallax` (`{ amount, delay, pointer, offset }`), `scene.bloom` (`{ threshold, strength, radius,
 tint }`), `scene.background`, `scene.ambient` and `scene.sky` (colors) read what the scene sets in
 `canvas` and what the script wrote; writing an object changes only the fields it names, within the ranges of `canvas`, and `null`
 gives the field back to the scene. The camera is the same transformation as `canvas.camera`, without
 passes, and its shake stays still with *reduce motion* and at Q0. Bloom also reaches a scene whose
 `canvas` sets no `bloom`: writing it adds the glow of `canvas.bloom` with the defaults of that object
-for the fields it does not name (threshold 0.8, strength 1, radius 16, `canvas` unit, white, knee 0.5, saturation 1, no limit), kept only while the
+for the fields it does not name (threshold 0.8, strength 1, radius 16, white, knee 0.5, saturation 1), kept only while the
 script keeps it (`null` takes it away again), dropped at Q0 and given its plain set on battery like
 the glow a scene declares; until a script writes it nothing is added and nothing costs more.
 
