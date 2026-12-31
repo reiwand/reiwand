@@ -18,8 +18,9 @@ impl Manifest {
         let options = !self.properties.values().any(|p| combo(&p.control));
         let sounds = if self.kind == Kind::Web { 3 } else { 2 };
         let accept = |c: &Control| match c {
-            Control::File { accept, .. } => accept.iter().all(|a| ACCEPTED[..sounds].contains(&a.as_str())),
-            Control::Folder { accept, .. } => accept.iter().all(|a| ACCEPTED[..2].contains(&a.as_str())),
+            Control::File { accept, .. } | Control::Folder { accept, .. } => {
+                accept.iter().all(|a| ACCEPTED[..sounds].contains(&a.as_str()))
+            }
             _ => true,
         };
         let accepted = self.properties.values().all(|p| accept(&p.control));
@@ -55,7 +56,7 @@ impl Manifest {
                 "expected https:// addresses of 512 characters at most",
             ),
             ("properties", limits, "at most 512 properties and 64 presets"),
-            ("properties", accepted, "files and folders accept image or video, and the files of a web page also audio"),
+            ("properties", accepted, "files and folders accept image or video, and those of a web page also audio"),
             (
                 "playback",
                 self.playback.as_ref().is_none_or(Playback::valid),

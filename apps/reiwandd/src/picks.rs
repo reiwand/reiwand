@@ -64,9 +64,11 @@ pub fn files(dir: &Path, prop: &Property) -> Vec<PathBuf> {
     let image = |p: &Path| {
         p.extension().is_some_and(|e| IMAGES.contains(&e.to_string_lossy().to_lowercase().as_str()))
     };
-    let (images, videos) = (prop.accepts("image"), prop.accepts("video"));
-    let fits = |p: &Path| (images && image(p)) || (videos && reiwand_video::is_video(p));
-    let key = (dir.to_owned(), format!("{max_files} {recursive} {images} {videos}"));
+    let (images, videos, sounds) = (prop.accepts("image"), prop.accepts("video"), prop.accepts("audio"));
+    let sound = |p: &Path| reiwand_scene::playable(&p.to_string_lossy());
+    let fits =
+        |p: &Path| (images && image(p)) || (videos && reiwand_video::is_video(p)) || (sounds && sound(p));
+    let key = (dir.to_owned(), format!("{max_files} {recursive} {images} {videos} {sounds}"));
     let mut listed = LISTED.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     let fresh = |(stamps, _): &&Listing| stamps.iter().all(|(d, at)| stamp(d) == *at);
     if let Some((_, files)) = listed.get(&key).filter(fresh) {

@@ -102,3 +102,18 @@ fn a_chosen_sound_goes_only_to_a_setting_that_accepts_audio() {
     assert!(chosen(&file("image"), &song).is_err());
     assert!(chosen(&file("video"), &song).is_err());
 }
+
+#[test]
+fn a_folder_lists_its_sounds_for_the_property_that_accepts_them() {
+    let dir = tempfile::tempdir().unwrap();
+    for name in ["a.wav", "b.ogg", "b.mp3", "b.flac", "b.opus", "c.png", "d.webm", "e.txt"] {
+        fs::write(dir.path().join(name), b"x").unwrap();
+    }
+    let listed = |accept: serde_json::Value| {
+        let found = files(dir.path(), &folder(json!({ "accept": accept, "mode": "all" })));
+        found.iter().map(|p| p.file_name().unwrap().to_string_lossy().into_owned()).collect::<Vec<_>>()
+    };
+    assert_eq!(listed(json!(["image", "video"])), ["c.png", "d.webm"]);
+    assert_eq!(listed(json!(["audio"])), ["a.wav", "b.flac", "b.mp3", "b.ogg", "b.opus"]);
+    assert_eq!(listed(json!(["image", "video", "audio"])).len(), 7);
+}

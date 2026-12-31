@@ -83,7 +83,7 @@ The conditions of a group apply to all its members.
 | `combo` | `options`, `default` | One of the values of the options. |
 | `text` | `default`, `max_len` (1 to 1024), `multiline`, `secret` | A text. |
 | `file` | `accept` (`image`, `video`), `default_asset` | The path of a file the user chooses, or `null`. |
-| `folder` | `accept`, `pick`, `every`, `mode`, `max_files`, `recursive` | The path of a folder the user chooses, or `null`. |
+| `folder` | `accept` (`image`, `video`; `audio` too in a web package), `pick`, `every`, `mode`, `max_files`, `recursive` | The path of a folder the user chooses, or `null`. |
 | `shortcut` | | What the user chose to open, or `null`. |
 | `button` | | Nothing: pressing it is an event. |
 | `group` | `collapsed` | Nothing: lists below it the properties that name it. |

@@ -61,6 +61,7 @@ object Mirrors {
         val shared = listOfNotNull(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI.takeIf { "image" in kinds },
             MediaStore.Video.Media.EXTERNAL_CONTENT_URI.takeIf { "video" in kinds },
+            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI.takeIf { "audio" in kinds },
         )
         return trees.map { DocumentsContract.buildChildDocumentsUriUsingTree(it, DocumentsContract.getTreeDocumentId(it)) } + shared
     }

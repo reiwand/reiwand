@@ -4,7 +4,9 @@ On this page: chosen folders, what the page sees, the isolation and the network.
 
 ## Chosen folders
 
-A `folder` property lets the user choose a folder of photos or videos. The page never sees paths,
+A `folder` property lets the user choose a folder of photos, videos or sounds: `accept` names
+which of `image`, `video` and `audio` are listed (`audio` only in a web package; sounds are the
+`.ogg`, `.opus`, `.flac`, `.wav` and `.mp3` files). The page never sees paths,
 but `wpak-user://` addresses that only work inside it:
 
 ```js

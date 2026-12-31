@@ -104,7 +104,8 @@ pub(crate) fn file(pack: &Pack, key: &str, fd: i32, name: &str) -> Result<Value,
 pub(crate) fn folder(pack: &Pack, key: &str, tree: &str) -> Result<Value, Error> {
     let prop = property(pack, key, true)?;
     let Control::Folder { max_files, recursive, .. } = prop.control else { return Ok(Value::Null) };
-    let accept = ["image", "video"].into_iter().filter(|a| prop.accepts(a)).map(String::from).collect();
+    let accept =
+        ["image", "video", "audio"].into_iter().filter(|a| prop.accepts(a)).map(String::from).collect();
     let plan =
         Tree { tree: tree.to_owned(), dir: place(pack, key)?, accept, max: max_files, depth: recursive };
     let mut all = trees();

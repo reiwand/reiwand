@@ -60,7 +60,8 @@ fn the_files_of_a_web_page_also_accept_sounds() {
     assert!(facts.features.contains("user_sounds"));
     assert!(features::lacks("android", &facts.features).is_empty(), "the phone plays chosen sounds");
     assert_eq!(field(song(Kind::Scene, "file").check()), "properties");
-    assert_eq!(field(song(Kind::Web, "folder").check()), "properties");
+    song(Kind::Web, "folder").check().unwrap();
+    assert_eq!(field(song(Kind::Scene, "folder").check()), "properties", "a scene has no use for them");
 }
 
 #[test]

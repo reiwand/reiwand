@@ -29,7 +29,7 @@ the folder changed, and the stored value is the path of that copy.
 | `folder_lists` | lets its page list a chosen folder (`mode: all` in a `web` package) | runs | runs |
 | `script_folders` | lets its scene scripts list a chosen folder (`mode: all` in other kinds) | runs | runs |
 | `user_videos` | lets the user choose videos for its files or folders | runs | runs |
-| `user_sounds` | lets the user choose a sound for the files of its page (`accept: ["audio"]` in a `web` package) | runs | runs |
+| `user_sounds` | lets the user choose a sound for the files of its page, or a folder of sounds (`accept: ["audio"]` in a `web` package) | runs | runs |
 | `shortcut` | has a `shortcut` property | runs | runs |
 | `quality_settings` | has properties with `quality` values | runs | runs |
 | `video_properties` | sets `playback` or `display` of a video, or `playback` of a web page or a scene | runs | runs |

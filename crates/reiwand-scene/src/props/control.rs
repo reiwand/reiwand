@@ -40,7 +40,7 @@ pub enum Control {
         default_asset: Option<String>,
     },
     Folder {
-        #[schemars(extend("items" = {"type": "string", "enum": ["image", "video"]}))]
+        #[schemars(extend("items" = {"type": "string", "enum": ["image", "video", "audio"]}))]
         accept: Vec<String>,
         pick: Pick,
         #[schemars(extend("x-unit" = "s", "x-range" = [10, 86400]))]

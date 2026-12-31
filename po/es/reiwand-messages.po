@@ -4781,11 +4781,10 @@ msgstr "como mucho 512 propiedades y 64 ajustes predefinidos"
 
 #: crates/reiwand-format/src/check/v2.rs
 msgid ""
-"files and folders accept image or video, and the files of a web page also "
-"audio"
+"files and folders accept image or video, and those of a web page also audio"
 msgstr ""
-"los archivos y carpetas aceptan image o video, y los archivos de una página "
-"web también audio"
+"los archivos y carpetas aceptan image o video, y los de una página web "
+"también audio"
 
 #: crates/reiwand-format/src/contents.rs
 msgid "expected a picture, a video or a sound of the package"

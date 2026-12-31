@@ -49,7 +49,8 @@ The helper injects `window.reiwand` before the page's own scripts (and before `w
 | `onMedia(cb)` | what the media player plays, once the user allows `media` for a package that declares it (and `media_network` as well when it declares network origins): `{enabled, state, title, artist, album, cover, colors, position, duration, rate}`, with `state` `playing`, `paused` or `stopped`, `cover` a `blob:` address of a PNG of at most 256 pixels a side made on the page (or `null`), `colors` the `primary`, `secondary`, `tertiary`, `text` and `contrast` colors of the cover as `{hex, r, g, b, a}`, and `position` and `duration` in seconds at the moment of the call (the page runs the position on at `rate`); `{enabled: false}` otherwise. The first callback subscribes and gets the last state at once; then every callback gets each change of the track, the cover, the playback or a jump. Never a path, an address of the cover or the name of the player |
 
 Audio and video files of the package and of the files and folders the user chose play straight from their `wpak:` or
-`wpak-user:` address, which Chromium reads with range requests. The helper serves the files of the
+`wpak-user:` address (a folder lists its sounds, the `.ogg`, `.opus`, `.flac`, `.wav` and `.mp3`
+files, when the property has `audio` in `accept`), which Chromium reads with range requests. The helper serves the files of the
 package from sealed `memfd`s and keeps at most 64 MiB of them in a cache of its own (the oldest leave
 first; a file larger than 64 MiB is not kept and is read from the package again on each request,
 so a large video costs one read per seek). Files the user chose are opened on each request and never

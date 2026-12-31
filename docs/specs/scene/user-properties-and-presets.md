@@ -12,7 +12,7 @@ scenes refer to them by id. Each has a `type` and may set `label`, `help`, `grou
 | `combo` | `options` (values or `{ "value", "label", "icon" }`, at most 64), `default` | one of the option values: texts, numbers or `true` and `false`, all of one kind |
 | `text` | `default`, `max_len` (≤ 1024), `multiline`, `secret` | text |
 | `file` | `accept` (`image`, `video`; in a web page also `audio`), `default_asset` | absolute path of a file chosen by the user, or `null` |
-| `folder` | `accept`, `pick` (`random`, `sequence`), `every` (10 to 86400 s), `mode` (`one`, `all`), `max_files` (1 to 1000, prefilled 1000), `recursive` (0 to 2 levels of subfolders, prefilled 0) | absolute path of a folder chosen by the user, or `null` |
+| `folder` | `accept` (`image`, `video`; in a web package also `audio`, which lists the `.ogg`, `.opus`, `.flac`, `.wav` and `.mp3` files of the folder for the page), `pick` (`random`, `sequence`), `every` (10 to 86400 s), `mode` (`one`, `all`), `max_files` (1 to 1000, prefilled 1000), `recursive` (0 to 2 levels of subfolders, prefilled 0) | absolute path of a folder chosen by the user, or `null` |
 | `shortcut` | | what the user chose to open: `{"uri": "https://…"}`, `{"file": "/…"}`, `{"folder": "/…"}` or `{"app": "<desktop id>"}`, or `null` |
 | `button` | | none; pressing it is an event |
 | `group` | `collapsed` | none; the properties that name it are listed under it |

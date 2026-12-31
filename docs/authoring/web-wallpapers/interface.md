@@ -41,7 +41,8 @@ reiwand.onSettings(({ fps, locale, volume }) => adjust(fps, locale, volume));
   and its error says so.
 - `reiwand.volume` is the wallpaper volume for the sound of your page: it can sound without anyone
   touching anything, `<audio>`, `<video>` and `AudioContext` sound at that volume (times the one
-  you set) and at 0 it is muted. The audios and videos of the package or of the chosen folder play
+  you set) and at 0 it is muted. The audios and videos of the package or of the chosen folder (its sounds are listed
+  when the `folder` property has `audio` in `accept`) play
   from the engine's memory, which keeps up to 64 MiB in total; a larger file is not kept and is
   read again from the package on every request, so a large video costs one read per seek.
 - `web.preload` is a `.js` or `.mjs` of the package that runs before the scripts of the page, and
