@@ -55,6 +55,8 @@ Without sound, or without the user allowing it, everything is 0.
 `input.cursor` has `x` and `y` (fractions of the screen, from 0 to 1), `inside` (the pointer is on
 the screen), `buttons` and `left` (the left button is pressed), `scene` (`[x, y]` in canvas pixels)
 and `screen` (`[x, y]` in screen pixels). `buttons` and `left` are 0 without the `clicks` input.
+While the pointer is on the screen this is the position as it is reported, not the eased one that
+`{ "cursor" }` bindings, particles and effects read, so a script that wants it soft eases it itself.
 When the pointer leaves, it goes smoothly back to the center in about 0.15 s.
 
 ## `scene`: the layers and the stage
