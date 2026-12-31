@@ -4800,11 +4800,11 @@ msgstr ""
 
 #: apps/reiwand-ctl/src/rendering.rs
 msgid ""
-"Make-believe pointer at these fractions of the canvas, moving to the second "
+"Make-believe pointer at these fractions of the screen, moving to the second "
 "pair over the clip"
 msgstr ""
-"Puntero simulado en estas fracciones del lienzo, que se mueve al segundo par "
-"a lo largo del clip"
+"Puntero simulado en estas fracciones de la pantalla, que se mueve al segundo "
+"par a lo largo del clip"
 
 #: apps/reiwand-ctl/src/rendering.rs
 msgid "Press the pointer over the middle of the clip"

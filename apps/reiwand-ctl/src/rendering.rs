@@ -51,7 +51,7 @@ pub enum Rendering {
         size: u32,
         #[arg(long, value_name = "WIDTHxHEIGHT", value_parser = screen_size, conflicts_with = "size", help = "Draw as the daemon would on a screen of this size in pixels, with the fit of the canvas; the picture has exactly this size and --size does not apply")]
         screen: Option<(u32, u32)>,
-        #[arg(long, value_name = "X,Y[:X,Y]", value_parser = pointer, help = "Make-believe pointer at these fractions of the canvas, moving to the second pair over the clip")]
+        #[arg(long, value_name = "X,Y[:X,Y]", value_parser = pointer, help = "Make-believe pointer at these fractions of the screen, moving to the second pair over the clip")]
         pointer: Option<([f32; 2], [f32; 2])>,
         #[arg(long, requires = "pointer", help = "Press the pointer over the middle of the clip")]
         click: bool,

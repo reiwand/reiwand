@@ -28,7 +28,7 @@ out the same in every file of the same run) and with the lights muted or soloed.
 | `--size PX` | The longer side of the image (1280 by default). It never draws larger than the canvas. |
 | `--screen WIDTHxHEIGHT` | Draws what the daemon would show on a screen of that size (16 to 8192 per side), for example `--screen 1920x1080`: the image is exactly that size, with the canvas `fit` (`fill` crops; `fit` and `center` leave bars of the canvas background color, where no layer is drawn) and each layer drawn at the screen's resolution, also when it is larger than the canvas. It cannot be combined with `--size`. |
 | `--frames N`, `--fps F` | With more than one frame, a clip: `.gif`, or a sequence `NAME-0001.EXT` (up to 600 frames). |
-| `--pointer X,Y[:X,Y]`, `--click` | A made-up pointer at those fractions of the canvas, which moves to the second pair and clicks about halfway through the clip. |
+| `--pointer X,Y[:X,Y]`, `--click` | A made-up pointer at those fractions of the screen (of the whole picture drawn, bars included), which moves to the second pair and clicks about halfway through the clip. |
 | `--against q0`, `--without-bloom`, `--split F` | The right part is shown at another level or without glow, to compare. |
 | `--particle-trace FILE` | Also writes every step the particles take, prewarm and shown, to FILE as JSON lines (see below). |
 | `--stages LAYER`, `--stages-frame N` | Also writes the pictures of the layer with that id at each stage of frame `N` of the clip (1 by default), in a folder named after `-o` with `-stages` (for `-o shot.png`, `shot-stages/`). See below. |

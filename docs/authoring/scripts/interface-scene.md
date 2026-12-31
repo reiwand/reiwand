@@ -52,7 +52,7 @@ Without sound, or without the user allowing it, everything is 0.
 
 ## `input`: the pointer
 
-`input.cursor` has `x` and `y` (fractions of the screen, from 0 to 1), `inside` (the pointer is on
+`input.cursor` has `x` and `y` (fractions of the screen, from 0 to 1; where the canvas leaves bars, fractions of the canvas, below 0 or above 1 over a bar), `inside` (the pointer is on
 the screen), `buttons` and `left` (the left button is pressed), `scene` (`[x, y]` in canvas pixels)
 and `screen` (`[x, y]` in screen pixels). `buttons` and `left` are 0 without the `clicks` input.
 While the pointer is on the screen this is the position as it is reported, not the eased one that
