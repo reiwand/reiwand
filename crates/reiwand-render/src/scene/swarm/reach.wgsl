@@ -59,17 +59,21 @@ fn cover(size: f32, sides: vec2<f32>, tail: f32, upright: bool, squash: vec2<f32
 fn frame_mix(b: vec4<f32>, c: vec4<f32>, t: f32) -> vec3<f32> {
     let n = max(look.atlas.x * look.atlas.y, 1.0);
     var f = c.y;
+    var last = false;
     switch u32(look.atlas.z) {
         case 1u: {
             f = c.y + b.x * look.atlas.w;
         }
         case 2u: {
-            f = select(min(c.y + t * n, n - 0.001), c.y + fract(t * look.shade.y) * n, look.shade.y > 1.0);
+            let again = look.shade.y > 1.0;
+            f = select(min(c.y + t * n, n - 0.001), c.y + fract(t * look.shade.y) * n, again);
+            let end = select(n, floor(c.y) + n, again);
+            last = floor(f) + 1.0 >= end && t * look.shade.y >= look.shade.y - 1.0;
         }
         case 3u: {
             f = floor(c.z * n);
         }
         default: {}
     }
-    return vec3<f32>(floor(f) % n, (floor(f) + 1.0) % n, fract(f) * look.trail.w);
+    return vec3<f32>(floor(f) % n, select(floor(f) + 1.0, floor(f), last) % n, fract(f) * look.trail.w);
 }

@@ -27,6 +27,7 @@ mod pixels;
 mod repeat;
 mod seen_strokes;
 mod segments;
+mod sheets;
 mod shone;
 mod sources;
 mod steered;
