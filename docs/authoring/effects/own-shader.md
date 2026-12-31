@@ -73,7 +73,9 @@ Coordinates go from (0, 0) at the top left to (1, 1) at the bottom right. What t
 | `straight(c)` | Removes the alpha premultiplication. |
 | `to_linear`, `from_linear` | Convert between the effect's values and linear light according to `canvas.blend_space`. |
 | `frame.time`, `frame.dt` | The time and what has passed since the last frame: all of it, even for a long frame, up to 600 s. |
-| `frame.cursor`, `frame.inside`, `frame.buttons` | The pointer. |
+| `frame.cursor`, `frame.inside`, `frame.buttons` | The pointer, as a fraction of the output from its top left corner (x to the right, y downwards), whether it is on the output, and its pressed buttons. |
+| `cursor_uv()`, `cursor_last()` | The pointer in the coordinates of `in.uv`, and where it was one frame earlier, as `frame.cursor`. |
+| `frame.cursor_delta`, `frame.glide` | The speed of the pointer in fractions of the output per second (`cursor_delta * dt` is one frame's move), and the pointer as the parallax eases it, from −1 to 1 with 0 in the middle. Both are positive to the right and downwards. |
 | `frame.bass`, `mid`, `treble`, `level`, `beat`, `band(i)` | The sound. |
 | `layer_uv(uv)`, `layer_extent()` | Where the point falls inside the layer, and its size. |
 | `oklab`, `from_oklab`, `gauss`, `hash`, `hash2`, `noise1`, `value_noise`, `gradient_noise`, `fbm(p, octaves)`, `bayer(pixel)` | Color and noise helpers. |

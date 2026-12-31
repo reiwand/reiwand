@@ -54,7 +54,7 @@ and its fragment and vertex programs entry points of one `.wgsl` file. The rules
 | a combo or `#define` chosen before compiling | an `override` named by `options` |
 | the time and the time since the last frame | `frame.time`, `frame.dt` |
 | the time of day from 0 to 1 | `daytime()` |
-| the pointer and its previous position | `frame.cursor`, `cursor_last()`, or `cursor_uv()` on the layer |
+| the pointer and its previous position | `frame.cursor`, `cursor_last()` (fractions of the output from its top left corner, y downwards), or `cursor_uv()` in the coordinates of `in.uv` |
 | the size of the screen and of a texture | `frame.resolution`, `tex_size(i)` and `fx.texel` |
 | 16, 32 or 64 bands of sound, per channel | `band_of(i, 16u)`, `band_left_of(i, 16u)`, `band_right_of(i, 32u)`, `band_left(i)`, `band_right(i)` |
 | the parallax shift | `parallax()` |

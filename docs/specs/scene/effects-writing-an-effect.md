@@ -72,15 +72,15 @@ each level draws in the cost of an effect (the query `effect_cost` gives `form`:
 `lighter`, `frozen` or `out`, per level). A package effect with a lighter variant names the feature
 `lighter_effects`.
 
-Every shader starts from one prelude. `frame` holds `time`, `dt`, `resolution`, `cursor` and
-`cursor_delta` (fractions of the output), `buttons` (the pressed pointer buttons as a bit mask),
+Every shader starts from one prelude. `frame` holds `time`, `dt`, `resolution`, `cursor` (the pointer as a fraction of the output: (0, 0) is its top left corner, x grows to the right and y downwards) and
+`cursor_delta` (the speed of the pointer in fractions of the output per second, positive to the right and downwards, so `cursor_delta * dt` is what it moved in the frame), `buttons` (the pressed pointer buttons as a bit mask),
 `inside` (1 while the pointer is on the output), `presence` (`inside` eased over a quarter second),
 `bass`, `mid`, `treble`, `level`, `beat`,
 `since_beat` (seconds since the last beat), `seed`,
-`quality`, 64 audio bands (`band(i)`) and `glide` (the pointer as `canvas.parallax` eases it with its `delay`, from −1 to 1 on each axis, 0 in the middle; reading it needs the pointer). The samplers are `samp` (clamped) and `wrap` (repeating);
+`quality`, 64 audio bands (`band(i)`) and `glide` (the pointer as `canvas.parallax` eases it with its `delay`, from −1 to 1 on each axis, 0 in the middle, positive to the right and downwards; reading it needs the pointer). The samplers are `samp` (clamped) and `wrap` (repeating);
 `lut_tex` is the 3D texture of the first `lut` parameter, read with `lut(rgb)`. Helpers: `tap(uv)`,
 `sample(t, uv)`, `px(pixels)`, `mask_at(uv)`, `layer_uv(uv)` and its inverse `from_layer(uv)`,
-`asset_at(t, uv)` (an asset placed on the layer, such as a depth map), `cursor_uv()`,
+`asset_at(t, uv)` (an asset placed on the layer, such as a depth map), `cursor_uv()` (the pointer in the coordinates of `in.uv`, with the same origin and directions, so a point where `in.uv` equals it is under the pointer),
 `screen_uv(uv)`, `to_linear` and `from_linear` (they convert between the values the effect reads and linear light according to `canvas.blend_space`: with `linear`, the values already are linear and both return their input unchanged; with `srgb` they decode and encode the sRGB curve), `straight`, `oklab`, `from_oklab`, `gauss` (one direction of a Gaussian of two fifths of the radius that weighs every pixel within the radius, two pixels per fetch, at most 129 fetches: a reach above 128 pixels, as a glow in screen pixels on a canvas over twice the screen, is cut there), `hash`,
 `hash2`, `noise1`, `value_noise`, `gradient_noise`, `fbm(p, octaves)`, `bayer(pixel)`,
 `layer_extent()` (the size of the layer in output pixels), `time_phase(t, uv)` (the brightness of a

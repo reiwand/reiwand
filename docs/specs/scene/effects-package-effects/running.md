@@ -95,7 +95,7 @@ The contract is the prelude above plus `aux4` to `aux7` (eight auxiliary texture
 channel of `aux<i>` placed on the layer, for `mask` parameters, which the scene editor paints one channel at a time), `PI`,
 `tex_size(i)` (size in pixels of `aux<i>`), `table_at(i, k)` (number `k` of the `table` parameter read through `aux<i>`, exactly as written; past the end it gives the last one), `daytime()` (0 at midnight to 1, in steps of a
 minute), `parallax()` (the current parallax shift, before each layer's own depth), `cursor_last()`
-(the pointer one frame earlier, in fractions of the output), `grid_uv(i)` (the corner of the grid
+(the pointer one frame earlier, in fractions of the output from its top left corner, y downwards, as `frame.cursor`), `grid_uv(i)` (the corner of the grid
 that vertex `i` of a pass with `grid` draws, six vertices a cell), `grid_position(uv)` (that point
 of the box the effect draws into as a clip-space position: the layer only when nothing grows it, see below), `layer_color()` (the tint of the layer times its
 brightness, linear) and `layer_alpha()` (its opacity),
