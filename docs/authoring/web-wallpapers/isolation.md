@@ -42,8 +42,12 @@ Each layer applies to every page:
 1. It only reads its own package, through `wpak://<package id>/<path>` addresses, and never
    `manifest.json` or its signature. Files the user chooses arrive only through `wpak-user://`.
 2. A content policy that the page cannot remove limits loads to `wpak:`, `wpak-user:`, `data:` and
-   `blob:` (plus the declared origins when the network is allowed); there are no objects, forms or
-   `<base>`.
+   `blob:`; there are no objects, forms or `<base>`. When the network is allowed, a declared origin
+   serves only pictures, sound, video and `fetch` data. A `<script src>`, a style sheet link, a font
+   `url()`, a worker or a frame that points at it is refused, and so is a WebSocket: put fixed files
+   (a library, a font) inside the package, and ask for data that changes with `fetch`, from a server
+   that lets other origins read it. What the page fetched it can use itself, as a script, a style, a
+   font or an `srcdoc` frame.
 3. Everything else is blocked, `fetch` and WebSockets included.
 4. There is no navigation outside the package, new windows, downloads, dialogs, file picker,
    notifications or full screen. Every permission (camera, microphone, location, clipboard…) is

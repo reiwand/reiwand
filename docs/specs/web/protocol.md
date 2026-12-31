@@ -68,8 +68,13 @@ Every layer applies to every page:
    else resolves: `file:`, other packages, other schemes.
 2. A content security policy that the page cannot remove (the scheme handler adds it to every
    response of `wpak:` and `wpak-user:`, as a header) limits every load to `wpak:`, `wpak-user:`,
-   `data:` and `blob:`, plus the declared origins once the network is allowed; no objects, forms or
-   `<base>`.
+   `data:` and `blob:`; no objects, forms or `<base>`. Once the network is allowed the declared
+   origins are added to `img-src`, `media-src` and `connect-src` only: a picture, a sound, a video
+   and a `fetch` reach them. `script-src`, `style-src`, `font-src`, `worker-src` and `frame-src` do
+   not take them, so a script, a style sheet, a font, a worker or a frame whose address is a declared
+   origin is refused, and so is a WebSocket (`wss:` is not covered by an `https:` origin). The policy
+   has `'unsafe-inline'` and `'unsafe-eval'` for scripts and `'unsafe-inline'` for styles: what a
+   page fetched, from a server that lets other origins read it, it can still run or apply itself.
 3. A request interceptor of the profile cuts every request but those schemes and origins, including
    `fetch` and WebSockets (a request refused by the interceptor fails as a blocked request).
 4. Navigation outside the package, new windows, downloads, dialogs, the file chooser,
