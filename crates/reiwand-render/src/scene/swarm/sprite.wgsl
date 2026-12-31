@@ -134,8 +134,8 @@ fn vs_particle(
     out.color = vec4<f32>(s.color.rgb, s.color.a * grow.z);
     out.scale = k;
     out.span = vec2<f32>(s.age, s.life);
-    let spun = radians(s.rotation) + look.turn.z + select(0.0, 1.5707964, upright);
-    out.turn = vec4<f32>(cos(spun), sin(spun), s.size * look.light.w, 0.0);
+    let spun = look.turn.z + look.bend.w * (radians(s.rotation) + select(0.0, 1.5707964, upright));
+    out.turn = vec4<f32>(cos(spun), sin(spun), s.size * look.light.w, look.bend.w);
     out.frames = frame_mix(b, c, t);
     return out;
 }

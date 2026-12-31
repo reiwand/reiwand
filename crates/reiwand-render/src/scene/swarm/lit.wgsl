@@ -7,7 +7,7 @@
 @group(2) @binding(6) var cast_d: texture_2d<f32>;
 
 fn turned(t: vec2<f32>, turn: vec4<f32>) -> vec2<f32> {
-    return t.x * turn.xy - t.y * vec2<f32>(-turn.y, turn.x);
+    return t.x * turn.xy - t.y * turn.w * vec2<f32>(-turn.y, turn.x);
 }
 
 fn tilted_normal(t: vec3<f32>, a: vec4<f32>) -> vec3<f32> {

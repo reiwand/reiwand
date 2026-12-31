@@ -29,25 +29,27 @@ fn shown(
     mode: (bool, bool),
     quality: Quality,
 ) -> Option<image::RgbaImage> {
-    shown_on(render, 40, layers, mode, (quality, super::SIZE))
+    shown_on(render, (40, [255, 128, 128, 255]), layers, mode, (quality, super::SIZE))
 }
 
 pub(super) fn shown_on(
     render: Value,
-    side: u32,
+    (side, bump): (u32, [u8; 4]),
     mut layers: Vec<Value>,
     (gpu, shift): (bool, bool),
     (quality, screen): (Quality, (u32, u32)),
 ) -> Option<image::RgbaImage> {
     let r = renderer()?;
-    layers.push(json!({ "id": "p", "type": "particles", "system": "s" }));
+    if layers.iter().all(|l| l["id"] != "p") {
+        layers.push(json!({ "id": "p", "type": "particles", "system": "s" }));
+    }
     let canvas = json!({ "size": [160, 90], "background": "#000000" });
     let assets = json!({ "wall": { "path": "wall.png" }, "bump": { "path": "bump.png", "linear": true },
         "mask": { "path": "mask.png", "linear": true } });
     let text = json!({ "schema": SCHEMA, "canvas": canvas, "assets": assets, "layers": layers,
         "particles": { "s": sized(render, side) } });
     let scene = Scene::load(&crate::gpu::whole(&text.to_string()), &Default::default()).unwrap();
-    let view = r.scene_view(&scene, &files([255, 128, 128, 255]), &Values::new()).unwrap();
+    let view = r.scene_view(&scene, &files(bump), &Values::new()).unwrap();
     let mut shot = Shot { runtime: Runtime::new(Arc::new(scene), Values::new()), view };
     if !shot.view.set_gpu_particles(r, gpu) {
         return None;

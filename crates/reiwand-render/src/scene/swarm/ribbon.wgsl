@@ -9,7 +9,8 @@ struct Ribbon {
 fn across(n: vec2<f32>, width: f32) -> vec3<f32> {
     let c = cos(look.turn.z);
     let s = sin(look.turn.z);
-    return vec3<f32>(c * n.x - s * n.y, s * n.x + c * n.y, width * look.light.w);
+    let y = n.y * look.bend.w;
+    return vec3<f32>(c * n.x - s * y, s * n.x + c * y, width * look.light.w);
 }
 
 @vertex

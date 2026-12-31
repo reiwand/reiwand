@@ -76,6 +76,7 @@ impl Painter<'_, '_, '_> {
             }
             (look.m0, look.m1) = ndc(target.rect, m);
             look.turn[2] = m.0[1].atan2(m.0[0]);
+            look.bend[3] = (m.0[0] * m.0[3] - m.0[1] * m.0[2]).signum();
             (look.light[0], look.light[3]) = (look.light[0].max(lit), crate::scene::item::scale_of(m));
             look.place = [target.rect.x, target.rect.y, strength, glow];
             look.bend[2] = crate::scene::item::scale_of(screen);
