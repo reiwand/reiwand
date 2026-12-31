@@ -64,7 +64,7 @@ impl Judge {
         };
         let (mine, theirs) = (sum(&self.units, true), sum(&self.units, false));
         let total = whole.unwrap_or(mine + theirs);
-        let overlap = (mine + theirs > total).then(|| total / (mine + theirs));
+        let overlap = (mine + theirs > total).then_some(total / (mine + theirs));
         if let Some(k) = overlap {
             self.units.iter_mut().for_each(|u| u.2 *= k);
         } else if wide && mine > 0.0 {

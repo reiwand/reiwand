@@ -54,7 +54,7 @@ pub fn along(eye: &Eye, size: Px, p: V3, axis: V3, from: Px, to: Px) -> f32 {
         let w = sub(p, eye.at);
         let (b, dd, e) = (dot(a, d), dot(a, w), dot(d, w));
         let den = 1.0 - b * b;
-        (den > 1e-3).then(|| (b * e - dd) / den)
+        (den > 1e-3).then_some((b * e - dd) / den)
     };
     match (on(from), on(to)) {
         (Some(s0), Some(s1)) => s1 - s0,

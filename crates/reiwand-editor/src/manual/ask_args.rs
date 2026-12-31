@@ -39,7 +39,7 @@ fn property(field: &Field) -> Value {
 
 pub fn schema(query: &str) -> Value {
     let all = fields(query);
-    if let [bare] = all.as_slice().iter().filter(|f| f.name.is_empty()).collect::<Vec<_>>()[..] {
+    if let [bare] = all.iter().filter(|f| f.name.is_empty()).collect::<Vec<_>>()[..] {
         return json!({ "title": query, "oneOf": [property(bare), { "type": "object", "maxProperties": 0 }] });
     }
     let mut properties = serde_json::Map::new();
@@ -78,7 +78,7 @@ pub fn check(query: &str, args: &Value, layer: &str) -> Result<(), Message> {
     let wrong = |name: &str, kind: &str| {
         said("editor.ask_kind", "the argument %1 of the query %2 must be a JSON %3", &[&name, &query, &kind])
     };
-    if let [bare] = all.as_slice().iter().filter(|f| f.name.is_empty()).collect::<Vec<_>>()[..] {
+    if let [bare] = all.iter().filter(|f| f.name.is_empty()).collect::<Vec<_>>()[..] {
         let empty = args.as_object().is_some_and(|o| o.is_empty());
         return if args.is_string() || (empty && !bare.required) {
             Ok(())

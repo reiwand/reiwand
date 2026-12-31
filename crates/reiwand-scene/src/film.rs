@@ -17,7 +17,7 @@ fn mvhd(b: &[u8]) -> Option<f32> {
         true => (be(b.get(at + 20..at + 24)?), be(b.get(at + 24..at + 32)?)),
         false => (be(b.get(at + 12..at + 16)?), be(b.get(at + 16..at + 20)?)),
     };
-    (scale > 0).then(|| (duration as f64 / scale as f64) as f32)
+    (scale > 0).then_some((duration as f64 / scale as f64) as f32)
 }
 
 fn vint(b: &[u8], at: usize, keep: bool) -> Option<(u64, usize)> {

@@ -16,7 +16,7 @@ fn centre(px: &[u8]) -> Option<[f32; 2]> {
             }
         }
     }
-    (n > 0.0).then(|| [sx / n + 0.5, sy / n + 0.5])
+    (n > 0.0).then_some([sx / n + 0.5, sy / n + 0.5])
 }
 
 #[test]
