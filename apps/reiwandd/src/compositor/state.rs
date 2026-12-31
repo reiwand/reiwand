@@ -44,6 +44,7 @@ pub(super) struct State {
     scripts: super::scripts::Scripts,
     beat: Beat,
     waiting: HashMap<String, arrive::Waiting>,
+    pub(super) timed: HashMap<String, crate::timed::Pending>,
 }
 
 impl State {
@@ -82,6 +83,7 @@ impl State {
             scripts: Default::default(),
             beat: Beat::new(),
             waiting: HashMap::new(),
+            timed: HashMap::new(),
         }
     }
 

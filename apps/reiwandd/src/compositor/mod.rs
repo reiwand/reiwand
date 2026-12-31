@@ -47,7 +47,7 @@ use std::sync::{Arc, Mutex, MutexGuard, mpsc};
 use std::thread::JoinHandle;
 
 enum Command {
-    Configure(String, (u32, u32), Spec),
+    Configure(String, (u32, u32), Box<Spec>),
     Remove(String),
     Attach(String, Window),
     Frame(String),
@@ -109,7 +109,7 @@ impl Compositor {
 
     pub fn configure(&self, output: &str, size: (u32, u32), spec: Spec) {
         match self.check_target(size.0, size.1) {
-            Ok(()) => self.send(Command::Configure(output.into(), size, spec)),
+            Ok(()) => self.send(Command::Configure(output.into(), size, Box::new(spec))),
             Err(e) => tracing::warn!(output, "cannot render this output: {e}"),
         }
     }

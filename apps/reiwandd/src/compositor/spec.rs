@@ -169,6 +169,7 @@ pub struct Spec {
     pub kind: reiwand_core::TransitionKind,
     pub refresh: u32,
     pub tone: super::Tone,
+    pub timed: Option<Box<crate::timed::Change>>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]

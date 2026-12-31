@@ -41,12 +41,14 @@ impl Daemon {
         let cached =
             self.state().images.get(path).filter(|(m, _)| *m == modified).and_then(|(_, w)| w.upgrade());
         if let Some(image) = cached.filter(|i| edge.is_none_or(|e| i.width().max(i.height()) + 2 >= e)) {
+            crate::timed::reused();
             return Ok(image);
         }
-        let max_edge = self.compositor.max_edge();
+        let (max_edge, start) = (self.compositor.max_edge(), std::time::Instant::now());
         let image = reiwand_render::decode_image(path, edge.map_or(max_edge, |e| e.min(max_edge)))
             .with_context(|| format!("cannot decode {}", path.display()))?;
         tracing::debug!("decoded a picture");
+        crate::timed::pictures(start.elapsed(), 0, 1);
         let image = Arc::new(image);
         let mut st = self.state();
         st.images.retain(|_, (_, weak)| weak.strong_count() > 0);

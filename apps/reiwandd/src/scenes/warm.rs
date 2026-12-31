@@ -4,24 +4,33 @@ use crate::ready::{Ready, key};
 use image::RgbaImage;
 use reiwand_scene::Scene;
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex, mpsc};
 
 type Pictures = Arc<Mutex<HashMap<String, RgbaImage>>>;
 type Work = (Arc<Vec<u8>>, bool);
+type Store<'a> = (&'a Ready, u32, &'a [AtomicU32; 2]);
 
 pub(super) struct Warmed {
     files: HashMap<String, Arc<Vec<u8>>>,
     pictures: Pictures,
     ready: Arc<Ready>,
     limit_mb: u32,
+    counts: Arc<[AtomicU32; 2]>,
 }
 
-fn fresh(ready: &Ready, bytes: &[u8], linear: bool, limit_mb: u32) -> anyhow::Result<(String, RgbaImage)> {
+fn fresh(
+    (ready, limit_mb, counts): Store<'_>,
+    bytes: &[u8],
+    linear: bool,
+) -> anyhow::Result<(String, RgbaImage)> {
     let name = key(bytes, linear);
     if let Some(image) = ready.read(&name) {
+        counts[0].fetch_add(1, Ordering::Relaxed);
         return Ok((name, image));
     }
     let image = image(bytes, linear)?;
+    counts[1].fetch_add(1, Ordering::Relaxed);
     if let Err(e) = ready.write(&name, &image, limit_mb) {
         tracing::debug!("a decoded picture was not kept: {e}");
     }
@@ -35,7 +44,7 @@ fn stills(scene: &Scene) -> Vec<(&str, bool)> {
 }
 
 fn work(
-    (ready, limit_mb): (&Ready, u32),
+    store: Store<'_>,
     queue: &Mutex<mpsc::Receiver<Work>>,
     pictures: &Pictures,
     wanted: &(dyn Fn() -> bool + Sync),
@@ -44,7 +53,7 @@ fn work(
         let next = lock(queue).recv();
         let Ok((bytes, linear)) = next else { return };
         if wanted()
-            && let Ok((name, image)) = fresh(ready, &bytes, linear, limit_mb)
+            && let Ok((name, image)) = fresh(store, &bytes, linear)
         {
             lock(pictures).insert(name, image);
         }
@@ -58,14 +67,14 @@ impl Warmed {
         wanted: &(dyn Fn() -> bool + Sync),
         mut read: impl FnMut(&str) -> Result<Vec<u8>, E>,
     ) -> Result<Option<Warmed>, E> {
-        let (stills, pictures) = (stills(scene), Pictures::default());
+        let (stills, pictures, counts) = (stills(scene), Pictures::default(), Arc::default());
         let (mut files, mut room) = (HashMap::new(), DECODED);
         let (send, queue) = mpsc::channel::<Work>();
         let (queue, limits) = (Mutex::new(queue), reiwand_render::picture_limits());
         let workers = std::thread::available_parallelism().map_or(1, usize::from).min(stills.len());
         let read_all = std::thread::scope(|scope| {
             for _ in 0..workers {
-                scope.spawn(|| work((ready, limit_mb), &queue, &pictures, wanted));
+                scope.spawn(|| work((ready, limit_mb, &counts), &queue, &pictures, wanted));
             }
             let send = send;
             for (path, linear) in stills {
@@ -83,7 +92,7 @@ impl Warmed {
             }
             Ok(true)
         });
-        let warmed = Warmed { files, pictures, ready: ready.clone(), limit_mb };
+        let warmed = Warmed { files, pictures, ready: ready.clone(), limit_mb, counts };
         read_all.map(|whole| whole.then_some(warmed))
     }
 
@@ -95,13 +104,18 @@ impl Warmed {
         &self,
     ) -> impl Fn(Vec<u8>, bool) -> anyhow::Result<RgbaImage> + Clone + Send + Sync + use<> {
         let (ready, pictures, limit_mb) = (self.ready.clone(), self.pictures.clone(), self.limit_mb);
+        let counts = self.counts.clone();
         move |bytes, linear| {
             let warm = lock(&pictures).remove(&key(&bytes, linear));
-            warm.map_or_else(|| fresh(&ready, &bytes, linear, limit_mb).map(|(_, image)| image), Ok)
+            warm.map_or_else(
+                || fresh((&ready, limit_mb, &counts), &bytes, linear).map(|(_, image)| image),
+                Ok,
+            )
         }
     }
 
-    pub(super) fn settle(self) {
+    pub(super) fn settle(self) -> [u32; 2] {
         lock(&self.pictures).clear();
+        [0, 1].map(|i| self.counts[i].load(Ordering::Relaxed))
     }
 }

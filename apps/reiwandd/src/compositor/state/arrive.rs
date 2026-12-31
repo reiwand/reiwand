@@ -73,6 +73,7 @@ impl State {
     pub(super) fn arrive(&mut self, name: String, arrival: Arrival) {
         let Arrival { mut shown, size, kind, refresh } = arrival;
         tracing::debug!(output = name, "content arrives");
+        self.timed.get_mut(&name).into_iter().for_each(|timed| timed.arrive(std::time::Instant::now()));
         if let Some(scene) = shown.scene.as_mut() {
             scene.link(&mut self.scripts, &name);
         }

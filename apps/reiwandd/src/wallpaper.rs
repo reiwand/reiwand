@@ -122,7 +122,9 @@ impl Daemon {
         let tones = self.tones(output, image.as_deref(), pixels.as_deref());
         let tone = crate::look::tone(&display, &content, (filter, self.state().config.hdr(output)));
         let kind = self.state().config.transition(output);
-        let spec = Spec { content, fit, background: resolved.background, transition, kind, refresh, tone };
+        let timed = crate::timed::sent(named(&content), || self.shown_item(output));
+        let background = resolved.background;
+        let spec = Spec { content, fit, background, transition, kind, refresh, tone, timed };
         self.compositor.configure(output, size, spec);
         let mut st = self.state();
         if let Some(info) = st.outputs.get_mut(output) {
@@ -154,7 +156,7 @@ impl Daemon {
         if reiwand_library::Kind::detect(&path) == Some(reiwand_library::Kind::Package) {
             return Err(InvalidArgs("import the package and use Library1.Apply".into()).into());
         }
-        let ask = self.turns.asked.ask(output);
+        let (_asking, ask) = (crate::timed::ask(), self.turns.asked.ask(output));
         let _decoded = match self.check_media_while(&path, &|| !ask.passed()) {
             Err(_) if ask.passed() => return Ok(()),
             checked => checked?,
@@ -167,6 +169,16 @@ impl Daemon {
             })
         };
         ask.settle(shown).unwrap_or(Ok(()))
+    }
+}
+
+fn named(content: &Content) -> &'static str {
+    match content {
+        Content::Color => "color",
+        Content::Image(_) => "picture",
+        Content::Video(_) => "video",
+        Content::Scene(_) => "scene",
+        Content::Web(_) => "web",
     }
 }
 

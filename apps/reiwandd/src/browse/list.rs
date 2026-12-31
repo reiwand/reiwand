@@ -54,7 +54,7 @@ impl Daemon {
         Ok(items.into_iter().filter(browsable).map(|i| i.uid).collect())
     }
 
-    pub(super) fn shown_item(&self, output: &str) -> Option<String> {
+    pub(crate) fn shown_item(&self, output: &str) -> Option<String> {
         let (playing, image) = {
             let st = self.state();
             let name = match output {

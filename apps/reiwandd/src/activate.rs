@@ -13,6 +13,7 @@ const HELD: &str = "the profile left out a wallpaper that flashes or shows fast 
 
 impl Daemon {
     pub fn activate(&self, key: &str) -> Result<()> {
+        let _asking = crate::timed::ask();
         if key.trim().is_empty() {
             self.update_config(|c| {
                 c.profile = None;

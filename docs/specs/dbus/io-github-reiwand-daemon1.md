@@ -143,6 +143,29 @@ loads: a scene is built and its first frame drawn apart from the drawing thread,
 starts when it is ready. The `state` topic of `Changed` is emitted for an output once its new
 wallpaper, accent and tones are all in `GetState`, so a client reads the three together.
 
+Every change of wallpaper asked with `SetWallpaper`, `Library1.Apply`, a playlist (its timer, start,
+next, previous, the browse session) or `Profiles1.Activate` is timed. When the first frame that holds
+the new wallpaper has been handed to the output (the surface or the stream), the daemon logs one line
+at `INFO` per output:
+
+```
+wallpaper changed: output=<name> item=<uid or -> kind=<scene|video|picture|web|color> total_ms=<n> prepare_ms=<n> read_ms=<n> pictures_ms=<n> kept=<n> decoded=<n> queue_ms=<n> build_ms=<n> transition_ms=<n or none> frame_ms=<n>
+```
+
+The fields keep this order and these names; new ones are only added at the end. Times are
+milliseconds of a monotonic clock, each cut to a whole number. `total_ms` runs from the start of the request in the daemon (for
+a playlist, from the moment its turn is handled) and is the sum of the five steps: `prepare_ms` (up
+to the moment the content is sent to the drawing thread; `read_ms`, the package read, and
+`pictures_ms`, the pictures taken from the kept ones (`kept`) or decoded (`decoded`), are parts of it
+and, for a scene, `pictures_ms` holds the read of its pictures), `queue_ms` (until the drawing thread
+takes it), `build_ms` (until the content arrives on the output: the scene built and its first frame
+drawn, the picture uploaded), `transition_ms` (until the transition starts, which waits for the
+first frame of a video or a page and for a transition of the scene; `none` without a transition, and
+then it counts as 0) and `frame_ms` (until the frame is drawn and handed over). With a transition
+the reported frame is the first one of the transition. A request that is replaced before it is
+shown, one that changes nothing on the output and a change not asked through those calls (a reload,
+a new output, an edit) log no line. It is an output for measuring: nothing reads it back.
+
 The decoded pictures of scenes are kept in `~/.cache/reiwand/pictures`, named by the hash of the
 encoded file, so that a scene shown before is not decoded again. `library.picture_cache_mb` bounds
 the folder (see [Jobs](jobs.md)).

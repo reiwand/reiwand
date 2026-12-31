@@ -8,6 +8,7 @@ use std::io::Write;
 use std::os::unix::fs::MetadataExt;
 use std::path::Path;
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 impl Daemon {
     pub fn scene_pack(&self, wpak: &Path) -> anyhow::Result<Arc<ScenePack>> {
@@ -26,6 +27,7 @@ impl Daemon {
         if let Some(pack) = cached {
             return Ok(pack);
         }
+        let (start, mut drawn) = (Instant::now(), Duration::ZERO);
         let mut package = crate::decode::open(wpak)?;
         anyhow::ensure!(
             package.manifest.kind == reiwand_format::Kind::Scene,
@@ -37,7 +39,9 @@ impl Daemon {
         let (mut assets, mut videos, mut sounds) = (SceneAssets::default(), Vec::new(), Vec::new());
         let mut decoded = reiwand_render::Pictures::new(DECODED, reiwand_render::picture_limits());
         let kept = (&self.store.pictures, self.state().config.library.picture_cache_mb);
+        let warming = Instant::now();
         let warmed = super::warm::Warmed::of(kept, &scene, wanted, |file| package.read_file(file))?;
+        drawn += warming.elapsed();
         let passed = || anyhow::anyhow!("{} is no longer the wallpaper to show", wpak.display());
         let mut warmed = warmed.ok_or_else(passed)?;
         let still = warmed.still();
@@ -46,7 +50,9 @@ impl Daemon {
             let ext = kind(&asset.path);
             if IMAGES.contains(&ext.as_str()) {
                 let read = |file: &str| warmed.file(file).map_or_else(|| Ok(package.read_file(file)?), Ok);
+                let adding = Instant::now();
                 decoded.add::<anyhow::Error>((&mut assets, id, asset), read, still.clone())?;
+                drawn += adding.elapsed();
             } else if FONTS.contains(&ext.as_str()) {
                 assets.fonts.insert(id.clone(), Arc::new(package.read_asset(&asset.path)?));
             } else if VIDEOS.contains(&ext.as_str()) || scene.sounds().any(|s| s.clips().any(|c| c == id)) {
@@ -65,7 +71,7 @@ impl Daemon {
                 }
             }
         }
-        warmed.settle();
+        let [kept, fresh] = warmed.settle();
         anyhow::ensure!(
             !assets.overfull(&scene),
             "the images of {} are too large once decoded",
@@ -142,6 +148,8 @@ impl Daemon {
         let mut st = self.state();
         st.scenes.retain(|_, (_, weak)| weak.strong_count() > 0);
         st.scenes.insert(wpak.to_owned(), (stamp, Arc::downgrade(&pack)));
+        drop(st);
+        crate::timed::scene(start.elapsed().saturating_sub(drawn), drawn, [kept, fresh]);
         Ok(pack)
     }
 }

@@ -10,6 +10,7 @@ use std::sync::atomic::AtomicU64;
 use std::time::{Duration, Instant};
 
 mod draw;
+mod timed;
 mod unseen;
 
 use draw::draw;
@@ -113,8 +114,13 @@ impl State {
             if !output.watched(streaming) {
                 output.fade = None;
             }
+            let fading = output.fade.as_ref().and_then(|(_, start)| *start);
             match draw(name, output, shared, transition, now) {
-                Ok(true) => lock(&self.status).get_mut(name).into_iter().for_each(|s| s.frames += 1),
+                Ok(true) => {
+                    lock(&self.status).get_mut(name).into_iter().for_each(|s| s.frames += 1);
+                    let line = timed::presented(&mut self.timed, name, output, fading);
+                    line.into_iter().for_each(|line| tracing::info!("{line}"));
+                }
                 Ok(false) => {}
                 Err(e) => {
                     static FAILURES: AtomicU64 = AtomicU64::new(0);

@@ -86,12 +86,12 @@ impl Daemon {
         anyhow::ensure!(!revoked, "the package is revoked");
         match reiwand_format::peek(&path)?.kind {
             reiwand_format::Kind::Scene => return self.scene_pack_while(&path, wanted).map(Media::Scene),
-            reiwand_format::Kind::Web => return self.web_pack(&path).map(Media::Web),
+            reiwand_format::Kind::Web => return crate::timed::read(|| self.web_pack(&path)).map(Media::Web),
             _ => {}
         }
         let meta = std::fs::metadata(&path)?;
         let blob = self.blob(&path, meta.mtime(), meta.len());
-        Ok(match materialize(&path, &blob)? {
+        Ok(match crate::timed::read(|| materialize(&path, &blob))? {
             true => Media::Video(blob, self.video_props(&path).ok()),
             false => Media::Picture(blob),
         })
@@ -131,7 +131,7 @@ impl Daemon {
 
     pub fn apply(&self, uid: &str, output: &str, fit: &str, preset: &str) -> Result<()> {
         let (output, fit) = (target_output(output)?, parse_fit(fit)?);
-        let ask = self.turns.asked.ask(&output);
+        let (_asking, ask) = (crate::timed::ask(), self.turns.asked.ask(&output));
         let _packages = crate::compositor::lock(&crate::packages::PACKAGES);
         if ask.passed() {
             return Ok(());

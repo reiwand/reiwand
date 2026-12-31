@@ -82,6 +82,7 @@ impl Daemon {
             kind: reiwand_core::TransitionKind::None,
             refresh,
             tone: Default::default(),
+            timed: None,
         };
         self.compositor.configure(output, size, spec);
         if let Some(info) = self.state().outputs.get_mut(output) {

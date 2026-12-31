@@ -5,7 +5,7 @@ use super::State;
 impl State {
     pub(super) fn handle(&mut self, command: Command) -> bool {
         match command {
-            Command::Configure(output, size, spec) => self.configure(output, size, spec),
+            Command::Configure(output, size, spec) => self.configure(output, size, *spec),
             Command::Remove(output) => {
                 super::super::feed::declare(&output, None);
                 crate::rgb::cover(&output, false);

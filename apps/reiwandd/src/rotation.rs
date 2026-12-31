@@ -132,6 +132,7 @@ impl Daemon {
     }
 
     pub fn show_after(&self, act: Act<'_>, before: impl FnOnce() -> Result<()>) -> Result<Option<i64>> {
+        let _asking = crate::timed::ask();
         let (changed, due) = {
             let mut lists = lock(&self.rotations.lists);
             before()?;

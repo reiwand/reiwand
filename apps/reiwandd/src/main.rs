@@ -110,6 +110,7 @@ mod surfaces;
 mod sync;
 mod thumbs;
 mod tidy;
+mod timed;
 mod timing;
 mod tones;
 mod updating;

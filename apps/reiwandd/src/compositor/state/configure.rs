@@ -24,6 +24,7 @@ impl State {
         });
         let clock = super::super::scene::clock::clock_for(&self.outputs, &name, &spec.content);
         let waited = self.waiting.remove(&name);
+        let timed = spec.timed.take().map(|change| crate::timed::Pending::taken(*change, Instant::now()));
         let mut current = self.outputs.get_mut(&name).filter(|o| o.size == size);
         if let Some(o) = current.as_deref_mut().filter(|o| o.shown.matches(&spec)) {
             return toned(o, spec.tone);
@@ -51,9 +52,12 @@ impl State {
             return toned(o, spec.tone);
         }
         if let Some(waiting) = waited.and_then(|waiting| waiting.again(size, &spec)) {
+            self.timed.extend(timed.map(|timed| (name.clone(), timed)));
             self.waiting.insert(name, waiting);
             return;
         }
+        self.timed.remove(&name);
+        self.timed.extend(timed.map(|timed| (name.clone(), timed)));
         let same = |o: &&mut Output| o.shown.fit == spec.fit && o.shown.content.same_look(&spec.content);
         let kept = current
             .filter(same)
