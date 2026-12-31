@@ -30,7 +30,7 @@
 | `line_height` | | 0.5 to 4 times the size | The line height. |
 | `letter_spacing` | 0 | -100 to 1000 px | Space between letters. |
 | `grid` | `free` | `free`, `screen` | Always written. `screen` lays the letters on the pixel grid of the screen: the pen moves after each letter by its advance cut down to whole pixels (kerning cut toward zero), so each letter starts on a whole pixel and small text stays crisp. `free` follows the font. In the editor: **Crisp on the pixel grid**. |
-| `background` | no box | `color`, `padding` `[x, y]`, `radius` | A box behind the text. |
+| `background` | no box | `color`, `padding` `[x, y]`, `radius` | A box behind the text. Box and letters blend as one layer with what is below. |
 | `padding` | 0 | 0 to 1024 px | Margin around, for effects and for letters that stick out of the line. |
 | `outline` | no outline | `color`, `width` 0 to 64 px | An outline. |
 | `shadow` | no shadow | `color`, `offset` `[x, y]`, `blur` 0 to 64 px | A shadow. |

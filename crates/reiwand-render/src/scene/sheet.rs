@@ -2,9 +2,15 @@ use super::item::{Item, Rect, ndc};
 use super::paint::Painter;
 use super::pipes::Mode;
 use super::{Op, Src};
-use reiwand_scene::{Affine, Content, Within};
+use reiwand_scene::{Affine, Blend, Content, Layout, Within};
 
 impl Painter<'_, '_, '_> {
+    pub(crate) fn plated(&self, i: usize) -> bool {
+        let d = &self.frame.draws[i];
+        let plate = matches!(&d.content, Content::Text { layout: Layout { backing: Some(_), .. }, .. });
+        plate && (d.blend != Blend::Normal || d.opacity < 1.0)
+    }
+
     pub(crate) fn boxed(&self, i: usize) -> bool {
         let d = &self.frame.draws[i];
         if d.effects.is_empty() {

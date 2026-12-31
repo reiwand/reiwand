@@ -3,6 +3,7 @@ mod edges;
 mod eight;
 mod fonts;
 mod hinting;
+mod plate;
 mod styles;
 mod text;
 mod time;

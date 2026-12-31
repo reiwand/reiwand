@@ -84,6 +84,7 @@ impl<'a> Painter<'a, '_, '_> {
                 Content::Adjustment => self.adjust(i, target),
                 Content::Group { .. } => self.apart(i, target, atop),
                 _ if self.boxed(i) || d.layer.cache || self.baking(i) => self.apart(i, target, atop),
+                _ if self.plated(i) => self.apart(i, target, atop),
                 _ => self.direct(i, target, (d.opacity, d.blend, d.mask), atop),
             }
             self.tap(i, || "composited".to_owned(), target.src, false);
