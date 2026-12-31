@@ -26,12 +26,12 @@ ColumnLayout {
 
     function edit(what, args, gesture) {
         page.run("particles", {
-                [what]: Object.assign({
-                        "system": system
-                    }, renderLayer && layered.includes(what) ? {
-                        "layer": renderLayer
-                    } : {}, args)
-            }, gesture === true);
+            [what]: Object.assign({
+                "system": system
+            }, renderLayer && layered.includes(what) ? {
+                "layer": renderLayer
+            } : {}, args)
+        }, gesture === true);
     }
 
     visible: info !== null
@@ -48,6 +48,10 @@ ColumnLayout {
         }
 
         target: tools.page.editor
+    }
+
+    SceneColumnFit {
+        target: tools
     }
 
     SceneSwarmSystems {
@@ -88,11 +92,11 @@ ColumnLayout {
         text: App.tr("Add an emitter")
         enabled: (tools.info?.emitters?.length ?? 0) < 64
         onClicked: tools.edit("shape", {
-                "emitter": tools.info?.emitters?.length ?? 0,
-                "shape": {
-                    "point": [960, 540]
-                }
-            })
+            "emitter": tools.info?.emitters?.length ?? 0,
+            "shape": {
+                "point": [960, 540]
+            }
+        })
     }
 
     SceneSwarmPoints {

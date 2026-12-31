@@ -9,16 +9,58 @@ QtObject {
     }
 
     function exercise() {
+        fitsItsDock();
         emitterAdd();
         hullLabel();
         overLife();
     }
 
+    function fitsItsDock() {
+        const dock = Qt.createQmlObject("import QtQuick; Item { width: 296; height: 4000 }", page);
+        const tools = Qt.createComponent("SceneSwarmTools.qml").createObject(dock, {
+            "page": page,
+            "system": "flakes",
+            "width": 296
+        });
+        tools.edit("strand", {
+            "what": "trail",
+            "settings": {
+                "length": 32
+            }
+        });
+        tools.load();
+        const past = [];
+        const settle = item => {
+            item.ensurePolished();
+            for (const kid of item.children ?? [])
+                settle(kid);
+        };
+        settle(tools);
+        settle(tools);
+        const walk = item => {
+            const kids = item.contentItem ? [...(item.children ?? []), item.contentItem] : (item.children ?? []);
+            for (const kid of kids) {
+                if (kid.visible === false || kid.width === undefined || kid.width < Look.e7)
+                    continue;
+                const right = kid.mapToItem(dock, kid.width, 0).x;
+                if (right > dock.width + 0.5)
+                    past.push(Math.round(right) + " " + (kid.objectName || kid.text || kid.displayText || kid));
+                walk(kid);
+            }
+        };
+        walk(tools);
+        page.run("undo");
+        tools.destroy();
+        dock.destroy();
+        if (past.length > 0)
+            throw new Error("the particle panel is wider than its dock of 296: " + past.slice(0, 12).join(" | "));
+    }
+
     function emitterAdd() {
         const tools = Qt.createComponent("SceneSwarmTools.qml").createObject(page, {
-                "page": page,
-                "system": "flakes"
-            });
+            "page": page,
+            "system": "flakes"
+        });
         const count = () => tools.info.emitters.length;
         const before = count();
         const add = CheckKit.find(tools, item => item.objectName === "addEmitter");
@@ -61,8 +103,8 @@ QtObject {
             }
         };
         const hulls = Qt.createComponent("SceneModelColliders.qml").createObject(page, {
-                "motion": motion
-            });
+            "motion": motion
+        });
         const slider = CheckKit.find(hulls, item => item.objectName === "hullRadius");
         if (!slider || slider.Accessible.name !== App.tr("Radius"))
             throw new Error("hulls: the collider radius slider has no name");
@@ -71,9 +113,9 @@ QtObject {
 
     function overLife() {
         const tools = Qt.createComponent("SceneSwarmTools.qml").createObject(page, {
-                "page": page,
-                "system": "flakes"
-            });
+            "page": page,
+            "system": "flakes"
+        });
         const sizes = () => tools.info.render.size_over_life ?? [];
         const colors = () => tools.info.render.color_over_life ?? [];
         const steps = page.view.history.done.length;
