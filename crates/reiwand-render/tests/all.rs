@@ -10,6 +10,7 @@ mod depth;
 mod develop;
 mod dmabuf;
 mod effect_area;
+mod effect_plane;
 mod held;
 mod lights;
 mod loader;

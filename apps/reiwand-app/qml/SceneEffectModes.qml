@@ -14,9 +14,9 @@ ColumnLayout {
         {
             "key": "effect_plane",
             "arg": "plane",
-            "words": ["screen", "layer"],
+            "words": ["screen", "layer", "layer_sharp"],
             "name": App.tr("Where the effects of a turned layer run"),
-            "texts": [App.tr("With the screen"), App.tr("In the layer's plane")],
+            "texts": [App.tr("With the screen"), App.tr("In the layer's plane"), App.tr("In the layer's plane, sharp")],
             "tip": "",
             "kinds": []
         }

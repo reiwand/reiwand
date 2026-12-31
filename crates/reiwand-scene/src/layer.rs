@@ -25,6 +25,7 @@ pub enum Grid {
 pub enum EffectPlane {
     Screen,
     Layer,
+    LayerSharp,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]

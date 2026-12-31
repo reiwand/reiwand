@@ -96,10 +96,7 @@ impl<'a> Painter<'a, '_, '_> {
         if self.reads_below(i) {
             return self.beneath(i, target, atop);
         }
-        if let Some((src, rect)) = self.isolate(i) {
-            self.composite(i, src, rect, target, atop);
-            self.release(src);
-        }
+        self.shown_apart(i, target, atop);
     }
 
     pub(crate) fn isolate(&mut self, i: usize) -> Option<(Src, Rect)> {
@@ -113,15 +110,16 @@ impl<'a> Painter<'a, '_, '_> {
     fn isolated(&mut self, i: usize) -> Option<(Src, Rect)> {
         let frame = self.frame;
         let d = &frame.draws[i];
+        let may = self.flat.turn.take().0 && self.own_plane(i);
         let ((rect, [dense, high], size), far) = self.fit_layer(i, self.extent(i)?)?;
-        let close = self.closes(i, [dense, high]);
-        let snap = self.snapped(rect, dense.max(high).max(close.map_or(0.0, |_| 2.0)));
+        let close = if may { Some(-1.0) } else { self.closes(i, [dense, high]) };
+        let snap = self.snapped(rect, dense.max(high).max(close.map_or(0.0, |_| 2.0))).filter(|_| !may);
         let shown =
             |p: &Self, out: Src| snap.filter(|(_, r)| p.size_of(out) == r.size()).map_or(rect, |s| s.1);
         let id = d.layer as *const Layer as usize;
         let (fed, moving) = self.feeding(i..d.end);
         let still = !d.dynamic && self.backdrop.is_none() && !moving && !self.shifting(i..d.end);
-        let still = still && !self.holds_air(i..d.end) && !self.taps_in(i..d.end);
+        let still = still && !may && !self.holds_air(i..d.end) && !self.taps_in(i..d.end);
         let key = still
             .then(|| self.digest(i..d.end, (rect, self.srgb, fed, [dense, high].map(f32::to_bits), size)));
         if key.is_some() && self.caches.get(&id).map(|c| c.key) == key {
@@ -129,7 +127,7 @@ impl<'a> Painter<'a, '_, '_> {
             self.kept.push(id);
             return Some((Src::Cache(id), shown(self, Src::Cache(id))));
         }
-        let read = close.and_then(|_| self.read_as(i, [dense, high]));
+        let read = close.filter(|_| !may).and_then(|_| self.read_as(i, [dense, high]));
         let outer = self.swapped((dense, high / dense, close, snap, read));
         self.wide.set(far);
         let layer = self.geometry(i).map_or(rect.affine(), |(size, _)| self.local(i, size));
@@ -139,7 +137,8 @@ impl<'a> Painter<'a, '_, '_> {
         self.wide.set(None);
         let out = self.deepen(i, out?);
         let room = self.caches.values().map(|c| c.tex.bytes()).sum::<u64>() < BUDGET;
-        let rect = shown(self, out);
+        let turned = self.flat.turn.get().1.filter(|_| may);
+        let rect = turned.map_or_else(|| shown(self, out), |t| t.0);
         let Some(key) = key.filter(|_| room) else { return Some((out, rect)) };
         let size = self.size_of(out);
         self.cache_as(id, key, size, self.format_of(out));

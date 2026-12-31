@@ -57,7 +57,7 @@ impl Painter<'_, '_, '_> {
             more.sizes[k / 2][(k % 2) * 2..][..2].copy_from_slice(&[w as f32, h as f32]);
         }
         more.grid = grid.map_or([1.0; 2], |g| g.map(|v| v as f32));
-        let vertices = grid.map_or(3, |[x, y]| x * y * 6);
+        let vertices = grid.map_or(self.sides(slot), |[x, y]| x * y * 6);
         let more = pass.copy.is_none().then(|| self.pool.push(&*more));
         let tex = self.set(tex);
         self.ops.push(Op::Effect(Fill {

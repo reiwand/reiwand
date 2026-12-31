@@ -41,7 +41,7 @@ impl Painter<'_, '_, '_> {
         let d = &self.frame.draws[i];
         let flat = |l: reiwand_scene::Lean| l.0[6] == 0.0 && l.0[7] == 0.0 && l.0[8] == 1.0;
         let own = self.flat.get().is_some_and(|(l, _)| Some(l) == d.lean && flat(l));
-        own && d.layer.effect_plane == Some(EffectPlane::Layer)
+        own && matches!(d.layer.effect_plane, Some(EffectPlane::Layer | EffectPlane::LayerSharp))
     }
 
     pub(crate) fn fitted(&self, i: usize, rect: Rect) -> (Rect, [f32; 2], (u32, u32)) {
@@ -123,7 +123,9 @@ impl Painter<'_, '_, '_> {
 
     pub(crate) fn closing<T>(&mut self, last: bool, draw: impl FnOnce(&mut Self) -> T) -> T {
         let Some(screen) = self.close.0.filter(|_| last && self.close.1) else { return draw(self) };
-        let texels = (std::mem::replace(&mut self.density, screen), std::mem::replace(&mut self.tall, 1.0));
+        let texels = if screen < 0.0 { (self.density, self.tall) } else { (screen, 1.0) };
+        let texels =
+            (std::mem::replace(&mut self.density, texels.0), std::mem::replace(&mut self.tall, texels.1));
         self.snap.1 = true;
         let done = draw(self);
         (self.density, self.tall, self.snap.1) = (texels.0, texels.1, false);

@@ -110,8 +110,13 @@ A layer with effects writes `effect_plane`, which says in which plane the effect
   bilinear sample per pixel of the screen. A turned image runs
   its effects on its own texels, as an image that is not turned does. An effect that shifts or
   lights the picture towards one side of the screen turns with the layer.
+- `layer_sharp`: as `layer`, and the last pass of the last effect is drawn through the turn, once
+  per pixel of the screen. Nothing reads the result again, so a turned picture with fine detail
+  and a wave or a shake is as sharp as the same layer upright. With a tilt or a camera with
+  perspective, a last pass with a vertex stage or a grid of its own, or a last effect that mixes
+  through a mask, it draws as `layer`.
 
-A layer that is not turned draws the same with both. The first effect writes `screen`.
+A layer that is not turned draws the same with the three. The first effect writes `screen`.
 
 The effects of a layer larger than the canvas see the whole layer, also what lies past the
 canvas: a wave, shake or shift on a background drawn a little larger than the canvas (scale 1.02

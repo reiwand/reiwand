@@ -9,7 +9,8 @@ impl Painter<'_, '_, '_> {
     pub(crate) fn composite(&mut self, i: usize, src: Src, rect: Rect, target: Target, atop: bool) {
         let frame = self.frame;
         let d = &frame.draws[i];
-        let quad = self.map(i, rect.affine());
+        let turned = self.flat.turn.get().1.is_some();
+        let quad = if turned { Map::Flat(rect.affine()) } else { self.map(i, rect.affine()) };
         let bounds = match quad {
             Map::Flat(_) => rect.pixels(target.rect),
             leaned => leaned.bounds([0.0, 0.0, 1.0, 1.0]).and_then(|r| r.pixels(target.rect)),

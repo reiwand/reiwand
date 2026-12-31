@@ -104,6 +104,7 @@ Ease=out_sine
 EffectEmitter.angle
 EffectEmitter.to
 EffectPlane=layer
+EffectPlane=layer_sharp
 EmitShape:between
 EmitShape:circle
 EmitShape:circle.circle.at

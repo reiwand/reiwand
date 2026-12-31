@@ -101,7 +101,13 @@ passes of a turned image then run on its own texels, so each pixel
 of the screen is one bilinear sample of the turned result. Every pass, the last one included,
 runs on the texels: the last pass of a turned layer is not drawn per pixel of the screen, as that of a
 layer that is not turned is, so the turn filters the result once more. An effect that moves or lights the
-picture in one direction of the screen turns with the layer under `layer`. A skew stays in the
+picture in one direction of the screen turns with the layer under `layer`.
+`layer_sharp` is `layer` with the last pass of the last effect drawn through the turn: that pass runs
+once per pixel of the screen, each pixel at its own place in the layer's plane, and the passes before it
+stay on the texels, so a turned image is drawn as one that is not turned, with no read after the last
+pass. It draws as `layer` when the turn is not a flat one (a tilt, a camera with perspective), when the
+last pass has a vertex stage or a grid of its own, or when the last effect mixes its result through a
+mask. A skew stays in the
 plane, and a layer with `tilt` or `z` keeps its projection and runs its passes at the density of
 the screen. A layer that is not turned draws the same with both words. `screen` is
 refused as missing on a layer with effects.

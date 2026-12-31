@@ -1,6 +1,26 @@
 use super::item::{Item, Rect, invert, ndc, rows};
 use super::paint::Painter;
 use reiwand_scene::{Affine, Lean};
+use std::cell::Cell;
+
+pub(crate) struct Plane {
+    own: Cell<Option<(Lean, Lean)>>,
+    pub(crate) turn: Cell<(bool, Option<(Rect, u32)>)>,
+}
+
+impl Plane {
+    pub(crate) fn new() -> Self {
+        Self { own: Cell::new(None), turn: Cell::new((false, None)) }
+    }
+}
+
+impl std::ops::Deref for Plane {
+    type Target = Cell<Option<(Lean, Lean)>>;
+
+    fn deref(&self) -> &Self::Target {
+        &self.own
+    }
+}
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum Map {

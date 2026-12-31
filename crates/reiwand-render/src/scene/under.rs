@@ -52,10 +52,7 @@ impl Painter<'_, '_, '_> {
                 [out, mixed].into_iter().for_each(|s| self.release(s));
             }
             None => {
-                if let Some((src, rect)) = self.isolate(i) {
-                    self.composite(i, src, rect, target, atop);
-                    self.release(src);
-                }
+                self.shown_apart(i, target, atop);
             }
         }
         self.backdrop = outer;

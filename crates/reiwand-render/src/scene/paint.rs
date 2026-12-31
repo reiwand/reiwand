@@ -16,6 +16,7 @@ mod far;
 mod geometry;
 mod kept;
 mod passes;
+mod turned;
 
 pub(crate) struct Painter<'a, 'p, 'f> {
     pub(crate) r: &'a Renderer,
@@ -58,7 +59,7 @@ pub(crate) struct Painter<'a, 'p, 'f> {
     pub(crate) shut: bool,
     pub(crate) swarms: Option<&'p mut super::swarm::Swarms>,
     pub(crate) flocks: &'a [u64],
-    pub(crate) flat: std::cell::Cell<Option<(reiwand_scene::Lean, reiwand_scene::Lean)>>,
+    pub(crate) flat: super::map::Plane,
     pub(crate) wide: std::cell::Cell<Option<Rect>>,
     pub(crate) aired: usize,
     pub(crate) density: f32,

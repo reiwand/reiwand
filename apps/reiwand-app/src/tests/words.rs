@@ -174,7 +174,7 @@ fn every_value_and_label_the_scene_editor_shows_is_translated() {
 #[test]
 fn a_value_with_a_word_of_its_own_field_shows_that_word() {
     let words = Words(tables());
-    let own = [("effect_plane", "screen"), ("effect_plane", "layer")];
+    let own = [("effect_plane", "screen"), ("effect_plane", "layer"), ("effect_plane", "layer_sharp")];
     for (field, value) in own {
         let word = words.get("S.words", &format!("{field}.{value}"));
         assert!(word.is_some(), "{field} shows {value} with another field's word");

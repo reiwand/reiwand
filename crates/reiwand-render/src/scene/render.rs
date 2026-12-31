@@ -85,7 +85,7 @@ impl Renderer {
             more: super::stops::frame(runtime),
             backdrop: None,
             flocks: &scratch.flocks,
-            flat: Default::default(),
+            flat: super::map::Plane::new(),
             wide: Default::default(),
             aired: 0,
             density: 1.0,

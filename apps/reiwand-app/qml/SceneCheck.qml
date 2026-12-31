@@ -119,6 +119,9 @@ QtObject {
             page.run("layer", { "effect_plane": { "layer": first, "plane": "layer" } });
             if (last("effect_plane") !== "layer")
                 throw new Error(kind + ": the effects did not move to the plane of the layer");
+            page.run("layer", { "effect_plane": { "layer": first, "plane": "layer_sharp" } });
+            if (last("effect_plane") !== "layer_sharp")
+                throw new Error(kind + ": the effects did not move to the sharp plane of the layer");
             page.editor.select("/scene/layers/0/opacity");
             if (!page.fields.some(field => field.key === "timeline" && field.value === "intro"))
                 throw new Error(kind + ": the keyframes do not show their timeline");

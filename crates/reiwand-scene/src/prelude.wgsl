@@ -38,6 +38,11 @@ const LUMA: vec3<f32> = vec3<f32>(0.2126, 0.7152, 0.0722);
 
 @vertex
 fn vs_main(@builtin(vertex_index) i: u32) -> VertexOut {
+    if fx.view[0].w > 2.5 {
+        let c = vec3<f32>(f32(i == 1u || i == 3u || i == 4u), f32(i == 2u || i >= 4u), 1.0);
+        let at = vec2<f32>(dot(fx.view[0].xyz, c), dot(fx.view[1].xyz, c));
+        return VertexOut(vec4<f32>(at.x * 2.0 - 1.0, 1.0 - at.y * 2.0, 0.0, 1.0), c.xy);
+    }
     let p = vec2<f32>(f32((i << 1u) & 2u), f32(i & 2u));
     let uv = fx.span.xy + p * (1.0 + fx.span.zw);
     return VertexOut(vec4<f32>(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0), uv);

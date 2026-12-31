@@ -154,14 +154,14 @@ reiwand-ctl scene act my-scene effects '{"mask":{"layer":"image","index":0,"off"
 
 ### `layer` with `effect_plane`
 
-Choose the plane the effects of a turned layer run in. In the app it is the menu under **Effects**: **With the screen** or **In the layer's plane**.
+Choose the plane the effects of a turned layer run in. In the app it is the menu under **Effects**: **With the screen**, **In the layer's plane** or **In the layer's plane, sharp**.
 
 | Argument | Type | What it means |
 |---|---|---|
 | `layer` | text | (required) Layer id. |
-| `plane` | text | (`effect_plane`, required) `screen` runs the effects after the turn, in the plane of the screen; `layer` runs them before it, in the layer's own plane, and turns the result with one bilinear sample per pixel of the screen. |
+| `plane` | text | (`effect_plane`, required) `screen` runs the effects after the turn, in the plane of the screen; `layer` runs them before it, in the layer's own plane, and turns the result with one bilinear sample per pixel of the screen; `layer_sharp` does as `layer` and draws the last pass of the last effect through the turn, once per pixel of the screen, so nothing reads the result again. |
 
-Any other word is rejected. A layer that is not turned draws the same with both.
+Any other word is rejected. A layer that is not turned draws the same with the three.
 
 ```sh
 reiwand-ctl scene act my-scene add_layer '{"kind":"text","id":"title"}'

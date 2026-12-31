@@ -17,7 +17,7 @@ impl Painter<'_, '_, '_> {
         let Some((target, slot)) = self.place(rect, out, scale, tex[0], fx) else { return tex[0] };
         let mut all = [Src::Clear; 11];
         all[..7].copy_from_slice(&tex);
-        let (more, mode, load, vertices, tex) = (None, Mode::Replace, false, 3, self.set(all));
+        let (more, mode, load, vertices, tex) = (None, Mode::Replace, false, self.sides(slot), self.set(all));
         self.ops.push(Op::Effect(Fill {
             target,
             shader,
@@ -51,6 +51,9 @@ impl Painter<'_, '_, '_> {
         first: Src,
         fx: Fx,
     ) -> Option<(Src, u32)> {
+        if let Some(turned) = out.is_none().then(|| self.through(rect, scale, first, fx)).flatten() {
+            return Some(turned);
+        }
         let snap = self.snap.0.filter(|(fit, _)| self.snap.1 && *fit == rect && scale == 1.0);
         let size = snap.map_or(self.across((rect.w, rect.h), scale), |(_, r)| r.size());
         let out = out.or_else(|| self.acquire(size))?;

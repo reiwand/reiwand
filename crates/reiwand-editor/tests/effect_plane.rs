@@ -22,6 +22,9 @@ fn a_layer_runs_its_effects_in_the_plane_of_the_screen_until_an_action_moves_the
     run(&mut p, json!({"layer": {"effect_plane": {"layer": "smoke", "plane": "layer"}}})).unwrap();
     run(&mut p, json!({"effects": {"add": {"layer": "smoke", "effect": "film_grain"}}})).unwrap();
     assert_eq!(field(&p), Some(json!("layer")), "a second effect keeps the word");
+    run(&mut p, json!({"layer": {"effect_plane": {"layer": "smoke", "plane": "layer_sharp"}}})).unwrap();
+    assert_eq!(field(&p), Some(json!("layer_sharp")), "the sharp plane is a word of its own");
+    run(&mut p, json!({"layer": {"effect_plane": {"layer": "smoke", "plane": "layer"}}})).unwrap();
     assert!(run(&mut p, json!({"layer": {"effect_plane": {"layer": "smoke", "plane": "picture"}}})).is_err());
     assert!(run(&mut p, json!({"layer": {"effect_plane": {"layer": "nope", "plane": "screen"}}})).is_err());
     assert_eq!(field(&p), Some(json!("layer")), "a refused word changes nothing");

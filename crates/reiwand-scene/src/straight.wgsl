@@ -1,5 +1,5 @@
 fn tap(uv: vec2<f32>) -> vec4<f32> {
-    if fx.view[0].w < 0.5 {
+    if fx.view[0].w < 0.5 || fx.view[0].w > 2.5 {
         return sample(input_tex, uv);
     }
     let p = vec3<f32>(clamp(uv, fx.clip.xy, fx.clip.zw), 1.0);
