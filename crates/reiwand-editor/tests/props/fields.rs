@@ -66,7 +66,10 @@ fn the_inspector_knows_every_field_of_every_kind() {
         field(&doc, "/manifest/properties/shots", "pick").options,
         [json!("random"), json!("sequence")]
     );
-    assert_eq!(field(&doc, "/manifest/properties/shots", "accept").options, [json!("image"), json!("video")]);
+    assert_eq!(
+        field(&doc, "/manifest/properties/shots", "accept").options,
+        [json!("image"), json!("video"), json!("audio")]
+    );
     let every = field(&doc, "/manifest/properties/shots", "every");
     assert_eq!((every.unit.as_str(), every.range.clone()), ("s", json!([10, 86400])));
     assert_eq!(field(&doc, "/manifest/properties/secret", "secret").widget, "bool");
