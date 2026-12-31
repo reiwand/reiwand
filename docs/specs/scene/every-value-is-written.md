@@ -18,14 +18,29 @@ completed silently and the engine keeps no hidden value for a field of the forma
 - The file classes of every field (block or value) are `crates/reiwand-scene/src/classes.tsv`, and the prefilled
   value of each, `crates/reiwand-scene/src/prefill.json`. The whole examples are the ones in
   `docs/authoring/examples`; the snippets of this page show the fields that matter for each point and are fragments.
-- `schema` is `reiwand.scene/1`. Any other schema is refused (`unsupported schema "…", expected "reiwand.scene/1"`) by
+- `schema` is `reiwand.scene/2`. Any other schema is refused (`unsupported schema "…", expected "reiwand.scene/2"`) by
   every reader and by the editor's checks; the editor does not save such a scene.
+- A scene in `reiwand.scene/1` is converted by a step kept apart from the readers
+  (`reiwand_scene::upgrade`), which knows only the previous format. It is a table (`LINES`), one line
+  per field the new format adds or renames: each line receives the whole scene as JSON and writes
+  the field with the word that keeps what the scene did before, then the step sets `schema`. A change
+  of format adds its line there and its case to
+  `a_scene_of_the_previous_format_is_converted_and_any_other_is_left`.
+  `reiwand_format::upgrade` applies it to what is stored: `package` rewrites the scene inside a
+  `.wpak` (every other entry is copied as it is), checks that the result opens and only then
+  replaces the file, keeping the earlier one beside it as `NAME.wpak.format-1`; `folder` does the
+  same for a working folder and keeps `FOLDER.ENTRY.format-1` beside the folder, so nothing is added
+  to what is packed. The daemon runs it at start over its packages and the library folders, the
+  phone over its own, and the editor when it opens a folder. A file that is not in the previous
+  format is not touched, so a second start converts nothing; a scene whose converted copy does not
+  open is left as it was and reported. `original(path)` gives the file that signature and
+  repository checks compare: the kept one when it exists.
 
 Fragment of a scene (a whole one has every field of its blocks; see `docs/authoring/examples`):
 
 ```json
 {
-  "schema": "reiwand.scene/1",
+  "schema": "reiwand.scene/2",
   "canvas": { "size": [1920, 1080], "fit": "fill", "background": "#0b1020", "blend_space": "linear" },
   "clock": { "max_fps": 60, "poster_time": 3.0, "seed": 42 },
   "assets": { "sky": { "path": "assets/sky.png" }, "mono": { "path": "assets/mono.ttf" } },

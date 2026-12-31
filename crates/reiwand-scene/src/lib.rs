@@ -130,6 +130,7 @@ mod tokens;
 mod trials;
 mod typeset;
 mod unposed;
+pub mod upgrade;
 mod uses;
 mod validate;
 mod value;
@@ -142,7 +143,7 @@ mod words;
 
 pub use exports::*;
 
-pub const SCHEMA: &str = "reiwand.scene/1";
+pub const SCHEMA: &str = "reiwand.scene/2";
 pub const MAX_SIZE: u32 = 16_384;
 pub const MAX_LAYERS: usize = 512;
 pub const MAX_TEMPLATE_LAYERS: usize = 256;

@@ -7,6 +7,7 @@ pub(crate) fn first_load(
     store: &crate::store::Store,
 ) -> anyhow::Result<Result<Config, reiwand_core::ConfigError>> {
     use anyhow::Context;
+    convert_scenes(store);
     if !path.exists() {
         Config::first_start(path).context("cannot write the first configuration")?;
     }
@@ -19,6 +20,30 @@ pub(crate) fn first_load(
         anyhow::bail!("{e}");
     }
     Ok(loaded)
+}
+
+fn convert_scenes(store: &crate::store::Store) {
+    let sources = store.read(|library| library.sources()).unwrap_or_default();
+    let own = ["packages", "files", "scenes"].map(|dir| store.data.join(dir));
+    let (mut done, limits) = (Vec::new(), reiwand_format::Limits::default());
+    for root in own.iter().chain(sources.iter().map(|source| &source.path)) {
+        reiwand_format::upgrade::packages(root, &limits, &mut done);
+    }
+    let converted = done.iter().filter(|(_, result)| result.is_ok()).count();
+    if converted > 0 {
+        tracing::info!(
+            converted,
+            "the scenes of the earlier version were converted to this one; each earlier file is kept beside it"
+        );
+    }
+    for (path, result) in &done {
+        if let Err(e) = result {
+            tracing::warn!(
+                "a scene of the earlier version could not be converted; its file is left as it was"
+            );
+            tracing::debug!(path = %path.display(), "{e}");
+        }
+    }
 }
 
 pub(crate) fn settings(config: &Config) -> Settings {

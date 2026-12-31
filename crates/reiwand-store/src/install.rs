@@ -71,6 +71,7 @@ pub fn install<F: Fetch>(
         require(!foreign(&list), "id", "is installed from another repository")?;
         still(data, &done)?;
         let anchors = trusted(data, &done, &list, online.as_ref(), &snap, listing.author.as_deref())?;
+        drop(fs::remove_file(reiwand_format::upgrade::kept(&done.path)));
         tmp.keep(&done.path)?;
         match at {
             Some(i) => list[i] = done.clone(),
@@ -159,8 +160,9 @@ fn still(data: &Path, item: &Installed) -> Result<()> {
 }
 
 fn whole(item: &Installed) -> bool {
-    let sized = fs::metadata(&item.path).is_ok_and(|m| m.is_file() && m.len() == item.size);
-    sized && crate::sha256_file(&item.path).is_ok_and(|h| h == item.sha256)
+    let path = reiwand_format::upgrade::original(&item.path);
+    let sized = item.path.is_file() && fs::metadata(&path).is_ok_and(|m| m.is_file() && m.len() == item.size);
+    sized && crate::sha256_file(&path).is_ok_and(|h| h == item.sha256)
 }
 
 pub fn installed(data: &Path) -> Result<Vec<Installed>> {

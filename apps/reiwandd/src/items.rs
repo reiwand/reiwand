@@ -178,7 +178,8 @@ impl Daemon {
         }
         self.forget_files(&removed);
         self.forget_data(&removed);
-        removed.iter().filter(|_| delete_files).for_each(|item| drop(std::fs::remove_file(&item.path)));
+        let gone = removed.iter().filter(|_| delete_files);
+        gone.for_each(|item| drop(reiwand_format::upgrade::remove(&item.path)));
         self.library_changed(uids.to_vec());
         Ok(())
     }

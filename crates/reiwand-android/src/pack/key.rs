@@ -10,7 +10,7 @@ fn sha256(path: &Path, stamp: &Stamp) -> Result<String, Error> {
     if let Some((_, sha256)) = hashed.iter().find(|(s, _)| s == stamp) {
         return Ok(sha256.clone());
     }
-    let sha256 = reiwand_format::sha256_file(path)?;
+    let sha256 = reiwand_format::sha256_file(reiwand_format::upgrade::original(path))?;
     hashed.retain(|(s, _)| s.0 != stamp.0);
     hashed.push((stamp.clone(), sha256.clone()));
     Ok(sha256)

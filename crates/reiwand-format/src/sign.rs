@@ -23,7 +23,7 @@ pub fn manifest_comment(id: &str, version: &str, files: &str) -> String {
     format!("wpak manifest {id} {version} files:{files}")
 }
 
-fn digest(mut files: Vec<(String, String)>) -> Result<String> {
+pub(crate) fn digest(mut files: Vec<(String, String)>) -> Result<String> {
     files.sort();
     let listed = files.iter().map(|(path, sha)| format!("{sha} {path}\n")).collect::<String>();
     sha256(listed.as_bytes())

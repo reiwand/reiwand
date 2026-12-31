@@ -152,6 +152,10 @@ fn check(file: &Path, keys: &[(&str, &str)]) -> Result<(Manifest, Option<String>
         return folder(file, keys);
     }
     let mut package = open(file, &Limits::default())?;
-    let signer = (!keys.is_empty()).then(|| verify_package(&mut package, keys)).transpose()?;
-    Ok((package.manifest, signer))
+    let first = reiwand_format::upgrade::original(file);
+    let signer = (!keys.is_empty()).then(|| match first == file {
+        true => verify_package(&mut package, keys),
+        false => reiwand_format::upgrade::signer(&first, keys),
+    });
+    Ok((package.manifest, signer.transpose()?))
 }

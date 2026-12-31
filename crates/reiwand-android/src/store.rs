@@ -32,8 +32,8 @@ pub(crate) fn prepare(files: &str) -> Result<(), Error> {
     [MEDIA, THUMBS].iter().try_for_each(|name| fs::create_dir_all(dir.join(name)))?;
     [dir.to_path_buf(), dir.join(MEDIA)].iter().for_each(|folder| unfinished(folder));
     reiwand_scene::keep_strikes(&dir.join("stopped-effects"));
-    settings::prepare()?;
-    Ok(())
+    reiwand_format::upgrade::packages(&dir.join(MEDIA), &reiwand_format::Limits::default(), &mut Vec::new());
+    settings::prepare()
 }
 
 fn unfinished(folder: &Path) {
@@ -145,8 +145,7 @@ pub(crate) fn forget(item: &Item) -> Result<(), Error> {
     let files = [thumb_file(&item.uid, "jpg")?, thumb_file(&item.uid, "colors")?]
         .into_iter()
         .chain(animated.into_iter().flatten());
-    for path in files.chain(owned) {
-        drop(fs::remove_file(path));
-    }
+    files.for_each(|path| drop(fs::remove_file(path)));
+    owned.iter().for_each(|path| drop(reiwand_format::upgrade::remove(path)));
     Ok(())
 }

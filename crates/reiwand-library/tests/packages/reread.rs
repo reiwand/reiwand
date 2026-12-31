@@ -144,7 +144,7 @@ fn a_package_no_longer_read_keeps_its_id_version_and_kind_also_when_read_again()
     let mut zip = zip::ZipWriter::new(fs::File::create(root.join("dusk.wpak")).unwrap());
     for (name, text) in [
         ("manifest.json", manifest.to_json().unwrap()),
-        ("scene.json", r#"{"schema": "reiwand.scene/2"}"#.into()),
+        ("scene.json", r#"{"schema": "reiwand.scene/3"}"#.into()),
     ] {
         zip.start_file(name, zip::write::SimpleFileOptions::default()).unwrap();
         std::io::Write::write_all(&mut zip, text.as_bytes()).unwrap();
@@ -156,7 +156,7 @@ fn a_package_no_longer_read_keeps_its_id_version_and_kind_also_when_read_again()
     let kept = |library: &Library| {
         let item = library.search("", NOW, 0, 1).unwrap().remove(0);
         let package = item.package.map(|p| (p.id, p.version, p.kind));
-        (item.meta.error.is_some_and(|e| e.contains("reiwand.scene/2")), package)
+        (item.meta.error.is_some_and(|e| e.contains("reiwand.scene/3")), package)
     };
     let dusk = (true, Some(("org.example.dusk".into(), "1.22.0".into(), "scene".into())));
     assert_eq!(kept(&library), dusk);

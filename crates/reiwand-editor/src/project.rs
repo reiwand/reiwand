@@ -52,9 +52,12 @@ pub fn read(dir: &Path) -> Result<Value> {
 
 impl Project {
     pub fn open(dir: &Path) -> Result<Project> {
+        let kept = reiwand_format::upgrade::folder(dir).ok().flatten();
         let doc = read(dir)?;
         let base = stamp(&doc);
-        let (history, pending) = match crate::session::saved(dir).filter(|s| s.files == base) {
+        let carried = kept.and_then(|kept| crate::session::carried(dir, &kept, &doc, &base));
+        let saved = carried.or_else(|| crate::session::saved(dir));
+        let (history, pending) = match saved.filter(|s| s.files == base) {
             Some(s) if crate::plain::doc(&s.doc) == doc => (s.history, None),
             Some(s) => (History::default(), Some((s.doc, s.history))),
             None => (History::default(), None),

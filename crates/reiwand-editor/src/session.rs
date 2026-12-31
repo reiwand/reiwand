@@ -64,6 +64,15 @@ pub(crate) fn saved(dir: &Path) -> Option<Saved> {
     serde_json::from_slice(&fs::read(state(dir).ok()?).ok()?).ok()
 }
 
+pub(crate) fn carried(dir: &Path, kept: &Path, doc: &Value, base: &str) -> Option<Saved> {
+    let old: Value = serde_json::from_slice(&fs::read(kept).ok()?).ok()?;
+    let before = crate::project::stamp(&serde_json::json!({"manifest": doc["manifest"], "scene": old}));
+    let mut saved = saved(dir).filter(|s| s.files == before)?;
+    reiwand_scene::upgrade::upgrade(&mut saved.doc["scene"]);
+    saved.files = base.to_owned();
+    Some(saved)
+}
+
 impl Project {
     pub fn persist(&self) -> Result<()> {
         let path = state(&self.dir)?;

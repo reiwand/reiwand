@@ -52,6 +52,23 @@ permissions, accounts, library, repository records, exported files, scenes and p
 A settings file in the previous format is converted by itself the first time the new
 version starts, and the earlier file is kept beside it (`config.toml.format-1`).
 
+Scenes in the previous format (`reiwand.scene/1`) are converted by themselves too:
+
+- **Packages of the library** (installed from a repository, imported, applied from the editor, and
+  the `.wpak` files of your folders): the first time the new version starts. The earlier file stays
+  beside the new one with `.format-1` added to its name (`dusk.wpak.format-1`) and leaves when the
+  wallpaper is removed.
+- **A scene folder you are working on**: the first time the editor or a `scene` command opens it.
+  The earlier scene file is kept beside the folder (`dusk.scene.json.format-1`), and unsaved work of
+  the earlier version is still offered.
+- **The phone**: the first time the new version of the app starts.
+
+A signed package keeps the signature of its author: the converted copy is no longer what the author
+signed, so `reiwand-ctl pack verify` and the check of an installed package against its repository
+use the earlier file kept beside it. A converted folder that was signed is signed again before it is
+packed. A scene that cannot be converted is left as it was, shows «Cannot read» in the library with
+its reason, and the log of the daemon names it.
+
 If a program finds data from any other version it refuses to start or to open it, says so and
 overwrites nothing:
 
@@ -61,7 +78,7 @@ overwrites nothing:
 | Daemon: library | «the database was made by another version of the program (schema N) and is not read; it was left untouched» |
 | Repository records | «the stored repositories in FOLDER were made by another version, which this version does not read; nothing was changed» |
 | Any reader of scenes, packages and edits | «"FIELD" is missing. Reiwand does not fill in values: write it.» |
-| Scene reader (editor, `scene` commands, daemon) | «unsupported schema "X", expected "reiwand.scene/1"». The editor opens it but does not save it («This scene is not saved: it is written in a format this version of Reiwand cannot read…») |
+| Scene reader (editor, `scene` commands, daemon) | «unsupported schema "X", expected "reiwand.scene/2"». The editor opens it but does not save it («This scene is not saved: it is written in a format this version of Reiwand cannot read…») |
 | Package reader (`pack build`, library) | «schema: expected reiwand.wpak/1» |
 | Exported file (terminal and app) | «the file has format N, newer than the format 1 this program reads; update the program» |
 | Server | see "Data from another version" in [Backups and data from another version](../server/backups-and-versions.md#data-from-another-version) |

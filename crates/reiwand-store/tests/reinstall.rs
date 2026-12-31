@@ -38,3 +38,24 @@ fn reinstalling_a_damaged_version_fetches_it_again_and_a_whole_one_does_not() {
     assert!(fetch.0.get() == 3 && whole(), "a missing file is repaired");
     assert_eq!(installed(&repo.data).unwrap(), [first]);
 }
+
+#[test]
+fn a_converted_package_is_whole_while_its_original_is_kept_beside() {
+    let repo = Repo::new();
+    repo.add(DAWN, "1.0.0");
+    repo.publish(NOW);
+    let repo_id = add_repo(&repo.data, &FileFetch, &repo.url(), NOW).unwrap().repo_id;
+    let spec = format!("{repo_id}/{DAWN}@1.0.0");
+    let fetch = Count(Cell::new(0));
+    let first = install(&repo.data, &fetch, &spec, NOW, false, false).unwrap();
+    let kept = reiwand_format::upgrade::kept(&first.path);
+    fs::rename(&first.path, &kept).unwrap();
+    fs::write(&first.path, b"the converted copy").unwrap();
+    assert_eq!(install(&repo.data, &fetch, &spec, NOW, false, false).unwrap(), first);
+    assert_eq!(fetch.0.get(), 1, "the original beside still matches what was listed");
+    fs::write(&kept, b"damaged").unwrap();
+    assert_eq!(install(&repo.data, &fetch, &spec, NOW, false, false).unwrap(), first);
+    assert_eq!(fetch.0.get(), 2, "a damaged original is fetched again");
+    reiwand_store::remove(&repo.data, DAWN, None).unwrap();
+    assert!(!kept.exists() && !first.path.exists(), "the original leaves with its package");
+}

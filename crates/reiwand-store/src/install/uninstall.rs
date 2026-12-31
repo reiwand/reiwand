@@ -18,7 +18,7 @@ fn withdraw(data: &Path, id: &str, wanted: impl Fn(&Installed) -> bool) -> Resul
             records(data)?.into_iter().partition(|i| i.id == id && wanted(i));
         ensure(!gone.is_empty(), || Error::NotFound(id.into()))?;
         for item in &gone {
-            match fs::remove_file(&item.path) {
+            match reiwand_format::upgrade::remove(&item.path) {
                 Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(e.into()),
                 _ => {}
             }

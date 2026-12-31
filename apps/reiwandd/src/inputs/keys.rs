@@ -12,7 +12,9 @@ fn named(sha256: &str, signer: Option<&str>) -> String {
 }
 
 fn known(keys: &Keys, installed: &[Installed], wpak: &Path, stamp: Stamp) -> Option<String> {
-    let record = installed.iter().find(|i| i.path == wpak && i.size == stamp.2);
+    let first = reiwand_format::upgrade::original(wpak);
+    let size = if first == wpak { stamp.2 } else { std::fs::metadata(&first).map_or(stamp.2, |m| m.len()) };
+    let record = installed.iter().find(|i| i.path == wpak && i.size == size);
     let cached = || keys.get(wpak).filter(|(s, _)| *s == stamp).map(|(_, key)| key.clone());
     record.map(|i| named(&i.sha256, i.signer.as_deref())).or_else(cached)
 }
@@ -39,7 +41,7 @@ impl Daemon {
         if let Some(key) = found {
             return Ok(key);
         }
-        let sha256 = reiwand_format::sha256_file(wpak)?;
+        let sha256 = reiwand_format::sha256_file(reiwand_format::upgrade::original(wpak))?;
         let mut st = self.state();
         let signer = st.installed.iter().find(|i| i.sha256 == sha256).and_then(|i| i.signer.clone());
         let key = named(&sha256, signer.as_deref());

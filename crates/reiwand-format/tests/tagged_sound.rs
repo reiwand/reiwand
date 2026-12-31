@@ -3,7 +3,7 @@ mod common;
 use reiwand_format::{Kind, Limits, build, open};
 use std::fs;
 
-const SCENE: &str = r#"{"schema": "reiwand.scene/1", "canvas": {"size": [64, 32]},
+const SCENE: &str = r#"{"schema": "reiwand.scene/2", "canvas": {"size": [64, 32]},
     "assets": {"song": {"path": "assets/song.mp3"}},
     "layers": [{ "id": "song", "type": "sound", "sound": "song", "stream": true}]}"#;
 

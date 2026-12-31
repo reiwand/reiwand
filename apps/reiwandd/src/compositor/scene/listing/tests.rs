@@ -6,7 +6,7 @@ use reiwand_scene::{Scene, Tier};
 use serde_json::json;
 
 pub(super) fn state(folder: Option<&std::path::Path>) -> SceneState {
-    let scene = json!({ "schema": "reiwand.scene/1", "canvas": { "size": [16, 9] },
+    let scene = json!({ "schema": "reiwand.scene/2", "canvas": { "size": [16, 9] },
         "scripts": [{ "path": "main.js", "uses": ["folders"] }],
         "layers": [{ "id": "photo", "type": "solid", "color": "#ffffff" }] });
     let scene = Scene::from_json(&crate::whole::scene(&scene.to_string())).unwrap();
