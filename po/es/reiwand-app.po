@@ -14535,12 +14535,12 @@ msgid "Color and size along the trail"
 msgstr "Color y tamaño a lo largo de la estela"
 
 #: apps/reiwand-app/qml/SceneSwarmStrands.qml
-msgid "As the particle had them at each point"
-msgstr "Como los tenía la partícula en cada punto"
+msgid "As they were at each point"
+msgstr "Como eran en cada punto"
 
 #: apps/reiwand-app/qml/SceneSwarmStrands.qml
-msgid "As the particle has them now"
-msgstr "Como los tiene la partícula ahora"
+msgid "As they are now"
+msgstr "Como son ahora"
 
 #: apps/reiwand-app/qml/SceneSwarmStrands.qml
 #: apps/reiwand-app/qml/facade/SceneLabels.qml

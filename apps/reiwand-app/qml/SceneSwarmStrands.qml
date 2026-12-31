@@ -74,11 +74,15 @@ ColumnLayout {
         toggles: [["smooth", App.tr("Smooth curve"), true]]
     }
 
-    SceneRowFit {
+    ColumnLayout {
+        Layout.fillWidth: true
         visible: !!strands.info.rope
+        spacing: 2
 
         QQC2.Label {
+            Layout.fillWidth: true
             text: App.tr("Texture along the rope")
+            wrapMode: Text.Wrap
         }
 
         QQC2.ComboBox {
@@ -113,11 +117,15 @@ ColumnLayout {
         toggles: [["textured", App.tr("Show the texture along the trail"), false]]
     }
 
-    SceneRowFit {
+    ColumnLayout {
+        Layout.fillWidth: true
         visible: !!strands.info.trail
+        spacing: 2
 
         QQC2.Label {
+            Layout.fillWidth: true
             text: App.tr("Color and size along the trail")
+            wrapMode: Text.Wrap
         }
 
         QQC2.ComboBox {
@@ -125,7 +133,7 @@ ColumnLayout {
 
             objectName: "trailLook"
             Layout.fillWidth: true
-            model: [App.tr("As the particle had them at each point"), App.tr("As the particle has them now")]
+            model: [App.tr("As they were at each point"), App.tr("As they are now")]
             currentIndex: Math.max(0, looks.indexOf(strands.info.trail?.look ?? "kept"))
             onActivated: index => strands.set("trail", {
                     "look": looks[index]

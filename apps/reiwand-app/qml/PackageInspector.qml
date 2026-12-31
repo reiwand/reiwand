@@ -53,15 +53,17 @@ ColumnLayout {
         ColumnLayout {
             width: parent.width
 
-            Repeater {
-                model: inspector.page.fields
+            SceneRepeater {
+                id: listed
+
+                rows: inspector.page.fields
 
                 delegate: SceneInput {
-                    required property var modelData
+                    required property int index
 
                     Layout.fillWidth: true
                     page: inspector.page
-                    field: modelData
+                    field: listed.rows[index]
                 }
             }
         }

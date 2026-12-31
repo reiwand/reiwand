@@ -84,6 +84,23 @@ QtObject {
         listed.add("folder");
         expect(page.manifest.properties?.folder_1?.type === "folder", "a folder property was not added to the page");
         expect(listed.properties.some(p => p.id === "folder_1"), "the property is not listed");
+        const shown = Qt.createComponent("PackageInspector.qml").createObject(page, {
+            "page": page
+        });
+        const boxes = (item, out) => {
+            for (const child of item?.children ?? []) {
+                if (child.checkable === true)
+                    out.push(child);
+                boxes(child, out);
+            }
+            return out;
+        };
+        const box = word => boxes(shown, []).find(b => b.text === SceneWords.value(word));
+        expect(box("image")?.checked === true && box("audio")?.checked === false, "the boxes of the accepted files do not show what the folder accepts");
+        box("audio").toggle();
+        box("audio").toggled();
+        expect(page.manifest.properties.folder_1.accept.join() === "image,audio", "ticking sounds did not add them to what the folder accepts");
+        shown.destroy();
         page.run("remove", {
             "pointer": "/manifest/properties/folder_1"
         });
