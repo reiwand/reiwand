@@ -323,6 +323,7 @@ Render.shader
 Render.stretch
 Rope.smooth
 Rope.subdivide
+Rope.uv_by
 Rope.uv_scale
 Rope.uv_scroll
 Rope.width
@@ -394,6 +395,7 @@ Text:string
 Tilt.angle_exponent
 Tonemap=aces
 Tonemap=none
+Trail.look
 Trail.segments
 Trail.textured
 Tunable=alpha

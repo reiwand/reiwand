@@ -31,7 +31,7 @@ fn strung_after(system: Json, frames: usize, quality: Quality) -> (Cloud, Sim) {
 #[test]
 fn ropes_join_particles_newest_first_through_their_subdivisions() {
     let (cloud, sim) = strung_after(
-        roped(json!({ "rope": { "subdivide": 3, "width": 6, "smooth": true } }), 30.0),
+        roped(json!({ "rope": { "subdivide": 3, "width": 6, "smooth": true, "uv_by": "order" } }), 30.0),
         20,
         Quality::Q3,
     );
@@ -44,7 +44,7 @@ fn ropes_join_particles_newest_first_through_their_subdivisions() {
     assert!(drawn.iter().all(|s| (s[2].hypot(s[3]) - 1.0).abs() < 1e-3));
     assert_eq!(sim.rope[2], 3 | 1 << 8);
     let (_, low) = strung_after(
-        roped(json!({ "rope": { "subdivide": 3, "width": 6, "smooth": true } }), 30.0),
+        roped(json!({ "rope": { "subdivide": 3, "width": 6, "smooth": true, "uv_by": "order" } }), 30.0),
         4,
         Quality::Q1,
     );
@@ -84,15 +84,22 @@ fn long_trails_keep_spaced_points_within_the_caps() {
         uv_scale: 1.0,
         uv_scroll: 0.0,
         textured: false,
+        look: reiwand_scene::TrailLook::Kept,
     };
-    assert_eq!(long.kept(), Kept { length: 64, kept: 16, stride: 5, long: true });
+    assert_eq!(long.kept(), Kept { length: 64, kept: 16, stride: 5, long: true, present: false });
     assert_eq!(long.kept().capped(Tier::T3, u32::MAX).kept, 16);
     let plain = Trail { length: 64, segments: None, subdivide: 0, ..long.clone() };
-    assert_eq!(plain.kept().capped(Tier::T3, u32::MAX), Kept { length: 64, kept: 64, stride: 1, long: true });
-    assert_eq!(plain.kept().capped(Tier::T1, u32::MAX), Kept { length: 64, kept: 16, stride: 5, long: true });
+    assert_eq!(
+        plain.kept().capped(Tier::T3, u32::MAX),
+        Kept { length: 64, kept: 64, stride: 1, long: true, present: false }
+    );
+    assert_eq!(
+        plain.kept().capped(Tier::T1, u32::MAX),
+        Kept { length: 64, kept: 16, stride: 5, long: true, present: false }
+    );
     assert_eq!(plain.kept().capped(Tier::T0, u32::MAX).kept, 0);
     let short = Trail { length: 12, ..plain.clone() };
-    assert_eq!(short.kept(), Kept { length: 12, kept: 12, stride: 1, long: false });
+    assert_eq!(short.kept(), Kept { length: 12, kept: 12, stride: 1, long: false, present: false });
     assert_eq!(
         [Quality::Q0, Quality::Q1, Quality::Q2, Quality::Q3].map(|q| q.long_trail(64)),
         [0, 16, 32, 64]

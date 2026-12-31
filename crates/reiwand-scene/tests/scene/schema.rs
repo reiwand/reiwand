@@ -20,7 +20,18 @@ fn a_scene_of_the_previous_format_is_converted_and_any_other_is_left() {
     let (mut before, after): (serde_json::Value, serde_json::Value) =
         (serde_json::from_str(&old).unwrap(), serde_json::from_str(&fresh).unwrap());
     before["schema"] = "reiwand.scene/2".into();
-    assert_eq!(before, after, "nothing but the format word changes");
+    assert_eq!(before, after, "a scene that already writes every word changes its format word only");
+    let mut bare: serde_json::Value = serde_json::from_str(&old).unwrap();
+    let render = |v: &mut serde_json::Value| v["particles"]["sparks"]["render"].take();
+    let mut drawn = render(&mut bare);
+    drawn["trail"].as_object_mut().unwrap().remove("look");
+    drawn["rope"] = serde_json::json!({ "width": 4 });
+    bare["particles"]["sparks"]["render"] = drawn;
+    let mut turned: serde_json::Value =
+        serde_json::from_str(&reiwand_scene::upgrade::upgraded(&bare.to_string()).unwrap()).unwrap();
+    let drawn = render(&mut turned);
+    assert_eq!((&drawn["trail"]["look"], &drawn["rope"]["uv_by"]), (&"kept".into(), &"order".into()));
+    assert_eq!(drawn["rope"]["width"], 4);
     Scene::from_json(&reiwand_fill::whole(&fresh)).unwrap();
     assert_eq!(reiwand_scene::upgrade::upgraded(&fresh), None, "a second pass converts nothing");
     for other in ["reiwand.scene/0", "reiwand.scene/3", "other/1"] {

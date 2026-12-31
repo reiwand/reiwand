@@ -1639,7 +1639,8 @@
           "subdivide": 3,
           "uv_scale": 1.0,
           "uv_scroll": 0.0,
-          "width": 6
+          "width": 6,
+          "uv_by": "order"
         },
         "shader": "sparkle",
         "size_over_life": [],
@@ -1655,6 +1656,7 @@
           "segments": 16,
           "subdivide": 0,
           "textured": true,
+          "look": "kept",
           "uv_scale": 1,
           "uv_scroll": 0,
           "width": 0.5

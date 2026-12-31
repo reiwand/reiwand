@@ -14526,6 +14526,30 @@ msgstr "Puntos entre los puntos guardados"
 msgid "Show the texture along the trail"
 msgstr "Mostrar la textura a lo largo de la estela"
 
+#: apps/reiwand-app/qml/SceneSwarmStrands.qml
+msgid "Color and size along the trail"
+msgstr "Color y tamaño a lo largo de la estela"
+
+#: apps/reiwand-app/qml/SceneSwarmStrands.qml
+msgid "As the particle had them at each point"
+msgstr "Como los tenía la partícula en cada punto"
+
+#: apps/reiwand-app/qml/SceneSwarmStrands.qml
+msgid "As the particle has them now"
+msgstr "Como los tiene la partícula ahora"
+
+#: apps/reiwand-app/qml/SceneSwarmStrands.qml
+msgid "Texture along the rope"
+msgstr "Textura a lo largo de la cuerda"
+
+#: apps/reiwand-app/qml/SceneSwarmStrands.qml
+msgid "By the order of the particles"
+msgstr "Según el orden de las partículas"
+
+#: apps/reiwand-app/qml/SceneSwarmStrands.qml
+msgid "By the age of the particles"
+msgstr "Según la edad de las partículas"
+
 #: apps/reiwand-app/qml/SceneSwarmStretch.qml
 #: apps/reiwand-app/qml/facade/SceneNames.qml
 msgid "Stretch by speed"

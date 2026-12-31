@@ -25,7 +25,10 @@ completed silently and the engine keeps no hidden value for a field of the forma
   per field the new format adds or renames: each line receives the whole scene as JSON and writes
   the field with the word that keeps what the scene did before, then the step sets `schema`. A change
   of format adds its line there and its case to
-  `a_scene_of_the_previous_format_is_converted_and_any_other_is_left`.
+  `a_scene_of_the_previous_format_is_converted_and_any_other_is_left`. Format 2 has two lines:
+  every trail gets `"look": "kept"` and every rope gets `"uv_by": "order"`. The editor carries the
+  unsaved changes of a converted folder over, without their undo steps: a step of the earlier
+  format could bring back a block that lacks the new words.
   `reiwand_format::upgrade` applies it to what is stored: `package` rewrites the scene inside a
   `.wpak` (every other entry is copied as it is), checks that the result opens and only then
   replaces the file, keeping the earlier one beside it as `NAME.wpak.format-1`; `folder` does the

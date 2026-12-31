@@ -69,6 +69,7 @@ pub(crate) fn carried(dir: &Path, kept: &Path, doc: &Value, base: &str) -> Optio
     let before = crate::project::stamp(&serde_json::json!({"manifest": doc["manifest"], "scene": old}));
     let mut saved = saved(dir).filter(|s| s.files == before)?;
     reiwand_scene::upgrade::upgrade(&mut saved.doc["scene"]);
+    saved.history = History::default();
     saved.files = base.to_owned();
     Some(saved)
 }

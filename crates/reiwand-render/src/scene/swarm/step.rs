@@ -92,6 +92,8 @@ impl Swarms {
                     r.queue.write_buffer(&store.particles, 0, bytemuck::cast_slice(&cloud.particles));
                     if let Some(trail) = store.trail.as_ref().filter(|_| !cloud.trail.is_empty()) {
                         r.queue.write_buffer(trail, 20, bytemuck::cast_slice(&cloud.trail));
+                        let at = 60 + cloud.trail.len() as u64 * 20;
+                        r.queue.write_buffer(trail, at, bytemuck::cast_slice(&cloud.heads));
                     }
                 }
                 super::sort::stack(r, self.canvas[1], &mut flight.stores, &flight.clouds);

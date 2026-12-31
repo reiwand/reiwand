@@ -20,7 +20,12 @@ impl Bake {
         out.mode[2] = sim.mode[2].min(out.ids[3]);
         out.links = self.links[part];
         out.mode[3] = self.hosts[part].map_or(0, |h| self.allocs[h]);
-        out.trail = [self.marks[part], self.trails[part], self.strides[part], u32::from(self.longs[part])];
+        out.trail = [
+            self.marks[part],
+            self.trails[part],
+            self.strides[part],
+            u32::from(self.longs[part]) | u32::from(self.presents[part]) << 1,
+        ];
         for k in 0..MAX_COLLIDERS {
             match out.colliders[4 * k][0] as u32 {
                 4 => out.colliders[4 * k] = self.fields[part][k],
@@ -36,7 +41,8 @@ impl Bake {
         };
         out.rope = match self.ropes[part].filter(|_| sim.mode[0] == 0) {
             Some(r) => {
-                let shape = q.subdivide(r.subdivide.min(7)) | u32::from(r.smooth) << 8;
+                let aged = u32::from(r.uv_by == super::RopeUv::Life) << 9;
+                let shape = q.subdivide(r.subdivide.min(7)) | u32::from(r.smooth) << 8 | aged;
                 [alloc.min(MAX_ROPE), self.chains[part], shape, tier.rope()]
             }
             None => [0; 4],

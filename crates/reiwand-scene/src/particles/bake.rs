@@ -19,6 +19,7 @@ pub struct Bake {
     pub trails: Vec<u32>,
     pub strides: Vec<u32>,
     pub longs: Vec<bool>,
+    pub presents: Vec<bool>,
     pub marks: Vec<u32>,
     pub layers: Vec<[[u32; 2]; MAX_EMITTERS]>,
     pub walls: Vec<[Wall; super::MAX_COLLIDERS]>,
@@ -38,6 +39,7 @@ struct Room {
     alloc: u32,
     makes: u32,
     trail: u32,
+    heads: bool,
     rope: u32,
     cells: u32,
 }
@@ -47,7 +49,8 @@ fn layout(r: &Room) -> ([u32; 4], [u32; 4], u32) {
     let mirror = if r.makes & 4 != 0 { r.alloc * EVENT as u32 } else { 0 };
     let marks = r.alloc + events + mirror;
     let pad = if r.trail > 0 { 10 } else { 0 };
-    let chain = marks + r.alloc * r.trail * 5 + pad;
+    let heads = if r.heads { r.alloc * r.trail * 2 } else { 0 };
+    let chain = marks + r.alloc * r.trail * 5 + pad + heads;
     let grid = chain + r.rope;
     let more = if r.cells > 0 { 3 * r.cells + 3 * r.alloc } else { 0 };
     let links = [r.alloc, r.alloc + PARTICLE_EVENTS * EVENT as u32, r.alloc + events, marks];
@@ -117,10 +120,12 @@ impl Bake {
         self.trails = kept.iter().map(|k| k.kept).collect();
         self.strides = kept.iter().map(|k| k.stride).collect();
         self.longs = kept.iter().map(|k| k.long).collect();
+        self.presents = kept.iter().map(|k| k.present && k.kept > 0).collect();
         let rooms = (0..n).map(|k| Room {
             alloc: self.allocs[k],
             makes: self.makes[k],
             trail: self.trails[k],
+            heads: self.presents[k],
             rope: if self.ropes[k].is_some() { self.allocs[k].min(MAX_ROPE) } else { 0 },
             cells: self.grids[k][1],
         });

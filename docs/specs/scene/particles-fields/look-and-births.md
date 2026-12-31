@@ -18,8 +18,12 @@ On this page: how particles look and where they are born.
   first or last color outside them.
 - **Trails.** `render.trail` keeps the last `length` positions of each particle, one per 1/60 s
   step, and draws a ribbon through them that is `width` times as wide as the particle was there and
-  fades to nothing at its end, with the color and size the particle had there. It holds 16 bytes
-  per particle and kept position, at most 16 steps for trails that are not long (4, 8 or 16 by device class, none with software rendering
+  fades to nothing at its end. `look` is always written with the trail: with `"kept"` each kept
+  position is drawn with the color and size the particle had there (`color_over_life` and
+  `size_over_life` at the age it had), as every trail did before; with `"present"` the whole ribbon
+  takes the color and size the particle has now, so it changes color and width as one piece (the
+  depth of each kept position still scales its width). It holds 16 bytes
+  per particle and kept position, 8 more in a system where a trail is `present`, at most 16 steps for trails that are not long (4, 8 or 16 by device class, none with software rendering
   or on the CPU of the weakest devices, half of them or none at lower quality levels) and at most
   1 048 576 points per system. A layer with a `render` of its own draws as many of the kept
 positions as its own `trail` asks for, or none.

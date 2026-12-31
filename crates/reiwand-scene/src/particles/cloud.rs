@@ -36,6 +36,7 @@ pub struct Cloud {
     pub(super) mirror: Vec<Event>,
     pub(super) hatched: u32,
     pub trail: Vec<[u32; 5]>,
+    pub heads: Vec<[u32; 2]>,
     pub rope: Vec<super::Strand>,
     school: super::school::School,
     order: Vec<(u32, u32)>,
@@ -98,6 +99,8 @@ impl Cloud {
         if self.trail.len() != n * k {
             self.trail = vec![[0; 5]; n * k];
         }
+        let held = if s.trail[3] & 2 != 0 { n * k } else { 0 };
+        self.heads.resize(held, [0; 2]);
         self.school.steer(&self.particles, s);
         let span = stride as f32 / 60.0;
         for (i, p) in self.particles.iter_mut().enumerate().filter(|(_, p)| p.age < p.life) {
@@ -111,6 +114,9 @@ impl Cloud {
                 h[0] = mark(p, s.depth[2]);
                 if p.age >= p.life {
                     h.iter_mut().for_each(|e| e[2] = 0);
+                }
+                if let Some(now) = self.heads.get_mut(i * k..(i + 1) * k) {
+                    now.fill(super::census::head(p));
                 }
             }
             if makes & 4 != 0 {

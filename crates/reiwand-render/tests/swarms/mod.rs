@@ -6,6 +6,7 @@ use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+mod aged;
 mod anchors;
 mod aspects;
 mod axis;
@@ -24,6 +25,7 @@ mod nearplane;
 mod noised;
 mod outside;
 mod pixels;
+mod present;
 mod repeat;
 mod seen_strokes;
 mod segments;

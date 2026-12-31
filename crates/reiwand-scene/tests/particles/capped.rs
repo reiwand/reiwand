@@ -78,7 +78,10 @@ fn each_new_particle_field_names_its_feature() {
             json!({ "collide": [{ "bounds": { "circle": { "center": [5, 5], "radius": 9, "inside": true } } }] }),
             "particle_collisions",
         ),
-        (json!({ "render": { "trail": { "length": 8, "width": 1, "textured": true } } }), "particle_ropes"),
+        (
+            json!({ "render": { "trail": { "length": 8, "width": 1, "textured": true, "look": "kept" } } }),
+            "particle_ropes",
+        ),
         (json!({ "render": { "rope": {} } }), "particle_ropes"),
     ];
     for (more, feature) in uses {

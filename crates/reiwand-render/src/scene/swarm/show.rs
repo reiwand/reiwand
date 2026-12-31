@@ -77,12 +77,14 @@ impl Swarms {
             let cords = self.cords.get(&mode);
             if let Some((buffer, at)) = trail.filter(|_| look >= 2.0) {
                 let size = alloc * k * 20 - 20;
+                let heads = if herd.bake.presents[p] { at + size + 60 } else { at };
                 match cords.filter(|_| kit.long).and_then(|[_, long]| self.chosen(how, LONG, long)) {
                     Some(long) => {
                         pass.set_pipeline(long);
                         [at - 20, at, at + 20, at + 40].iter().enumerate().for_each(|(i, from)| {
                             pass.set_vertex_buffer(i as u32, buffer.slice(*from..*from + size))
                         });
+                        pass.set_vertex_buffer(4, buffer.slice(heads..heads + alloc * k * 8));
                         let pieces = self.looks.get(first + p).map_or(0, |l| l.strand[0] as u32) + 2;
                         pass.draw(0..2 * pieces, 0..(alloc * k - 1) as u32);
                     }
@@ -91,6 +93,7 @@ impl Swarms {
                             pass.set_pipeline(ribbon);
                             pass.set_vertex_buffer(0, buffer.slice(at..at + size));
                             pass.set_vertex_buffer(1, buffer.slice(at + 20..at + 20 + size));
+                            pass.set_vertex_buffer(2, buffer.slice(heads..heads + alloc * k * 8));
                             pass.draw(0..4, 0..(alloc * k - 1) as u32);
                         }
                     }

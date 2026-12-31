@@ -97,7 +97,8 @@ pub(super) fn kit(
         cut: render.cutout.map_or([0.0, 1.0, 1.0, 0.0], |[a, b, o]| [a, b, o, 1.0]),
         turn: {
             let [mode, angle, z, _] = turn(render);
-            [mode, angle, z, 0.0]
+            let present = render.trail.as_ref().is_some_and(|t| t.look == reiwand_scene::TrailLook::Present);
+            [mode, angle, z, flag(present)]
         },
         deep: own.map_or([0.0; 4], |s| {
             s.perspective.map_or([0.0; 4], |p| [p.focal.max(1.0), 0.0, 0.0, p.near.max(1.0)])

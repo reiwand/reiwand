@@ -24,6 +24,8 @@ fn vs_trail(
     @location(5) cb: vec4<f32>,
     @location(6) ka: f32,
     @location(7) kb: f32,
+    @location(8) sn: vec2<f32>,
+    @location(9) cn: vec4<f32>,
 ) -> Ribbon {
     var out: Ribbon;
     out.position = vec4<f32>(2.0, 2.0, 2.0, 1.0);
@@ -36,8 +38,9 @@ fn vs_trail(
     }
     let corner = vec2<f32>(f32(v & 1u), f32(v >> 1u));
     let far = corner.x > 0.5;
-    let s = select(sa, sb, far);
-    let c = select(ca, cb, far);
+    let now = look.turn.w > 0.5;
+    let s = select(select(sa, sb, far), vec2<f32>(sn.x * select(ka, kb, far), sn.y), now);
+    let c = select(select(ca, cb, far), cn, now);
     let width = s.x * curve(s.y) * look.tint.z * look.extra.w;
     let p = vec3<f32>(select(a, b, far) + vec2<f32>(-d.y, d.x) / l * (corner.y - 0.5) * width, 1.0);
     out.position = vec4<f32>(dot(look.m0.xyz, p), dot(look.m1.xyz, p), 0.0, 1.0);

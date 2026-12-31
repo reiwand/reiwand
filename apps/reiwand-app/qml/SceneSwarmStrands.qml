@@ -74,6 +74,26 @@ ColumnLayout {
         toggles: [["smooth", App.tr("Smooth curve"), true]]
     }
 
+    SceneRowFit {
+        visible: !!strands.info.rope
+
+        QQC2.Label {
+            text: App.tr("Texture along the rope")
+        }
+
+        QQC2.ComboBox {
+            readonly property var ways: ["order", "life"]
+
+            objectName: "ropeUvBy"
+            Layout.fillWidth: true
+            model: [App.tr("By the order of the particles"), App.tr("By the age of the particles")]
+            currentIndex: Math.max(0, ways.indexOf(strands.info.rope?.uv_by ?? "order"))
+            onActivated: index => strands.set("rope", {
+                    "uv_by": ways[index]
+                })
+        }
+    }
+
     QQC2.CheckBox {
         text: App.tr("Leave a trail")
         checked: !!strands.info.trail
@@ -91,5 +111,25 @@ ColumnLayout {
         value: strands.info.trail ?? ({})
         fields: [["length", App.tr("Steps"), 1, 64, 8, 1], ["width", App.tr("Width"), 0, 1, 0.5, 0.05], ["segments", App.tr("Kept points"), 1, 64, 8, 1], ["subdivide", App.tr("Points between kept points"), 0, 7, 0, 1], ["uv_scale", App.tr("Texture repeats"), 0, 10, 1, 0.1], ["uv_scroll", App.tr("Texture scroll"), -5, 5, 0, 0.1]]
         toggles: [["textured", App.tr("Show the texture along the trail"), false]]
+    }
+
+    SceneRowFit {
+        visible: !!strands.info.trail
+
+        QQC2.Label {
+            text: App.tr("Color and size along the trail")
+        }
+
+        QQC2.ComboBox {
+            readonly property var looks: ["kept", "present"]
+
+            objectName: "trailLook"
+            Layout.fillWidth: true
+            model: [App.tr("As the particle had them at each point"), App.tr("As the particle has them now")]
+            currentIndex: Math.max(0, looks.indexOf(strands.info.trail?.look ?? "kept"))
+            onActivated: index => strands.set("trail", {
+                    "look": looks[index]
+                })
+        }
     }
 }

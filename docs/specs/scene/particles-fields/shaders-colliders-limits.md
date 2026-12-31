@@ -70,7 +70,15 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   on a Catmull-Rom curve (`smooth`, prefilled) or a straight line. It is `width` pixels wide, times
   `size_over_life` and the size an `oscillate` force gives, and takes the color of the particles
   with `color_over_life`. With a `texture`, the strip shows it along its length: `uv_scale` times per
-  particle, moving `uv_scroll` times a second. The strip is built by a compute shader after the last
+  particle, moving `uv_scroll` times a second. `uv_by` is always written with the rope: with
+  `"order"` the place along the texture is the place of each particle in the order, as every rope
+  did before, so the picture steps back by one particle at each birth; with `"life"` it is the age
+  of each particle divided by one life for the whole rope (the middle of `init.life`, times the
+  `life` of the instance), so `uv_scale` 1 lays the texture once from birth to that life, the
+  picture stays in place while the particles flow through it and nothing steps at a birth or a
+  death. A system builds one strip: when layers with a `render` of their own also set a rope, the
+  strip takes `subdivide`, `smooth` and `uv_by` from the first rope among the render of the system
+  and those of its layers. The strip is built by a compute shader after the last
   step of a frame (and the same way on the CPU), with at most 4 096 segments (1 024 and 2 048 on the
   two lower device tiers) and fewer points between particles at quality 1 (half) and 0 (none). Ropes
   are not drawn for systems born from other particles. One particle emitted per step

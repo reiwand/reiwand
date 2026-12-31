@@ -395,7 +395,7 @@ Joins the particles into a rope (in the order they are born) or leaves a trail b
 | `system` | text | (required) Id of the system. |
 | `strand` | text | (required) `rope` or `trail`. |
 | `layer` | text | Particle layer it applies to. |
-| `settings` | object | Fields for the rope: `subdivide` (from 0 to 7), `width`, `uv_scale`, `uv_scroll`, `smooth`; for the trail: `length` (steps, 32 at the start), `width` (from 0 to 1, 0.5 at the start), `segments`, `subdivide`, `uv_scale`, `uv_scroll`, `textured`. |
+| `settings` | object | Fields for the rope: `subdivide` (from 0 to 7), `width`, `uv_scale`, `uv_scroll`, `smooth`, `uv_by` (`order`, at the start, or `life`: the texture follows the age of the particles and stays in place); for the trail: `length` (steps, 32 at the start), `width` (from 0 to 1, 0.5 at the start), `segments`, `subdivide`, `uv_scale`, `uv_scroll`, `textured`, `look` (`kept`, at the start, or `present`: the whole trail with the color and size the particle has now). |
 | `off` | yes/no | If `true`, removes it. Default `false`. |
 
 ```sh

@@ -58,7 +58,7 @@ With `perspective`, each particle keeps a depth `z` and is drawn smaller the far
       "forces": [{ "gravity": { "plane": [0, 500], "depth": 0 }, "window": [0, 0, 1, 1] }],
       "render": {
         "trail": {
-          "length": 12, "width": 0.6, "segments": null, "subdivide": 0, "textured": false,
+          "length": 12, "width": 0.6, "segments": null, "subdivide": 0, "textured": false, "look": "kept",
           "uv_scale": 1, "uv_scroll": 0
         },
         "angle": null, "aspect": 1, "blend": "layer", "color_over_life": [], "cycles": null, "fps": 12.0, "lit": false,

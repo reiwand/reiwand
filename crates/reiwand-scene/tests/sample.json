@@ -804,6 +804,7 @@
           "segments": null,
           "subdivide": 0,
           "textured": false,
+          "look": "kept",
           "uv_scale": 1,
           "uv_scroll": 0,
           "width": 0.5

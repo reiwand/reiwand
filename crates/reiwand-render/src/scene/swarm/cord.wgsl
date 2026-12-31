@@ -72,6 +72,8 @@ fn vs_long(
     @location(10) sq: vec2<f32>,
     @location(11) ka: f32,
     @location(12) kb: f32,
+    @location(13) sn: vec2<f32>,
+    @location(14) cn: vec4<f32>,
 ) -> Cord {
     var out: Cord;
     out.position = vec4<f32>(2.0, 2.0, 2.0, 1.0);
@@ -89,11 +91,12 @@ fn vs_long(
         return out;
     }
     let side = f32(v & 1u) - 0.5;
-    let s = mix(sa, sb, t);
+    let now = look.turn.w > 0.5;
+    let s = select(mix(sa, sb, t), vec2<f32>(sn.x * mix(ka, kb, t), sn.y), now);
     let width = s.x * curve(s.y) * look.tint.z * look.extra.w;
     out.position = placed(c[0] + vec2<f32>(-c[1].y, c[1].x) / l * side * width);
     let fade = 1.0 - (f32(j) + t) / max(look.extra.y - 1.0, 1.0);
-    out.color = toned(s.y, mix(ca, cb, t)) * vec4<f32>(1.0, 1.0, 1.0, fade);
+    out.color = toned(s.y, select(mix(ca, cb, t), cn, now)) * vec4<f32>(1.0, 1.0, 1.0, fade);
     out.uv = vec2<f32>((f32(j) + t) / max(look.extra.y - 1.0, 1.0) * look.strand.y + look.strand.z, side + 0.5);
     out.textured = look.strand.w;
     out.bend = across(vec2<f32>(-c[1].y, c[1].x) / l, width);

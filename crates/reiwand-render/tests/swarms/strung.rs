@@ -41,12 +41,12 @@ fn ropes_and_textured_long_trails_draw_along_the_path() {
         ("rope", json!({ "rope": { "width": 6, "subdivide": 2 } }), true),
         (
             "trail",
-            json!({ "trail": { "length": 48, "width": 1, "segments": 8, "subdivide": 3, "textured": true } }),
+            json!({ "trail": { "length": 48, "width": 1, "segments": 8, "subdivide": 3, "textured": true, "look": "kept" } }),
             false,
         ),
         (
             "trail",
-            json!({ "trail": { "length": 48, "width": 1, "segments": 8, "subdivide": 3, "textured": true } }),
+            json!({ "trail": { "length": 48, "width": 1, "segments": 8, "subdivide": 3, "textured": true, "look": "kept" } }),
             true,
         ),
     ] {

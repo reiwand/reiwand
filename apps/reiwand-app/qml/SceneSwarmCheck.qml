@@ -65,12 +65,26 @@ QtObject {
         edit("strand", {
             "strand": "rope",
             "settings": {
-                "width": 5
+                "width": 5,
+                "uv_by": "life"
             }
         });
         const shown = ask();
-        if (shown.colliders[0]?.response !== "stick" || shown.keeps.length !== 1 || shown.boids?.radius !== 50 || shown.strands.rope?.width !== 5 || shown.operators.length !== 1)
+        if (shown.colliders[0]?.response !== "stick" || shown.keeps.length !== 1 || shown.boids?.radius !== 50 || shown.strands.rope?.width !== 5 || shown.strands.rope.uv_by !== "life" || shown.operators.length !== 1)
             throw new Error("particles: the handles do not show colliders, kept distances, flocks, operators and ropes");
+        edit("strand", {
+            "strand": "trail",
+            "settings": {
+                "look": "present"
+            }
+        });
+        const trail = ask().strands.trail;
+        if (trail?.look !== "present" || trail.length !== 32)
+            throw new Error("particles: a trail does not take the present look: " + JSON.stringify(trail));
+        edit("strand", {
+            "strand": "trail",
+            "off": true
+        });
         SceneSwarmCensus.measure(page, "flakes", null);
         if (!(SceneSwarmCensus.census?.alive > 0) || SceneSwarmCensus.census.levels.length !== 4)
             throw new Error("particles: the budget does not count the particles");

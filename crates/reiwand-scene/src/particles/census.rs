@@ -46,6 +46,11 @@ pub fn seen(p: &Particle, deep: [f32; 4]) -> ([f32; 2], f32) {
     ([deep[1] + (p.pos[0] - deep[1]) * k, deep[2] + (p.pos[1] - deep[2]) * k], k)
 }
 
+pub fn head(p: &Particle) -> [u32; 2] {
+    let [.., own, color, _] = mark(p, [0.0; 4]);
+    [own, color]
+}
+
 pub fn mark(p: &Particle, deep: [f32; 4]) -> [u32; 5] {
     let half = |v: f32| u32::from(half::f16::from_f32(v).to_bits());
     let (pos, k) = seen(p, deep);

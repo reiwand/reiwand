@@ -37,6 +37,14 @@ fn mark(i: u32, p: Particle, before: f32) {
     state.data[o + 2u] = pack2x16float(vec2<f32>(p.size * p.look.y * near, min(p.age / p.life, 1.0)));
     state.data[o + 3u] = pack4x8unorm(vec4<f32>(p.color.rgb, p.color.a * p.look.x));
     state.data[o + 4u] = bitcast<u32>(near);
+    if (sim.trail.w & 2u) != 0u {
+        let h = sim.trail.x + sim.counts.x * k * 5u + 10u + i * k * 2u;
+        let own = pack2x16float(vec2<f32>(p.size * p.look.y, min(p.age / p.life, 1.0)));
+        for (var j = 0u; j < k; j++) {
+            state.data[h + j * 2u] = own;
+            state.data[h + j * 2u + 1u] = state.data[o + 3u];
+        }
+    }
     if p.age >= p.life {
         for (var j = 0u; j < k; j++) {
             state.data[o + j * 5u + 2u] = 0u;

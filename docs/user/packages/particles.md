@@ -113,6 +113,9 @@ Long trails keep up to 64 positions spread over `length` steps (`segments`), wit
 width, texture and its scale and offset. They keep 16 or 32 positions on intermediate computers and
 none on the most modest.
 
+A trail is drawn with the color and size the particle had at each point, or, when its author chose
+so, with the color and size the particle has now along the whole trail.
+
 ## Ropes
 
 Ropes (`render.rope`) join the particles in the order they were born with a Catmull-Rom strip built

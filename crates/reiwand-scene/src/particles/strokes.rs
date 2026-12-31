@@ -2,6 +2,13 @@ use reiwand_core::explicit::null;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum TrailLook {
+    Kept,
+    Present,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Trail {
@@ -15,6 +22,7 @@ pub struct Trail {
     pub uv_scale: f32,
     pub uv_scroll: f32,
     pub textured: bool,
+    pub look: TrailLook,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -33,6 +41,13 @@ pub struct Stretch {
     pub max: f32,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum RopeUv {
+    Order,
+    Life,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Rope {
@@ -43,6 +58,7 @@ pub struct Rope {
     pub uv_scale: f32,
     pub uv_scroll: f32,
     pub smooth: bool,
+    pub uv_by: RopeUv,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

@@ -1,6 +1,6 @@
 use super::Force;
 use super::budget::MAX_LONG;
-use super::{Render, Rope, System, Trail};
+use super::{Render, Rope, System, Trail, TrailLook};
 use crate::{Kind, Scene, Tier};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -9,6 +9,7 @@ pub struct Kept {
     pub kept: u32,
     pub stride: u32,
     pub long: bool,
+    pub present: bool,
 }
 
 impl Trail {
@@ -19,12 +20,13 @@ impl Trail {
 
     pub fn kept(&self) -> Kept {
         let length = self.length.clamp(1, MAX_LONG);
+        let present = self.look == TrailLook::Present;
         if !self.long() {
-            return Kept { length, kept: length.min(16), stride: 1, long: false };
+            return Kept { length, kept: length.min(16), stride: 1, long: false, present };
         }
         let kept = self.segments.map_or(length, |g| g + 1).clamp(1, MAX_LONG);
         let stride = if kept > 1 { (length - 1).div_ceil(kept - 1).max(1) } else { 1 };
-        Kept { length, kept, stride, long: true }
+        Kept { length, kept, stride, long: true, present }
     }
 }
 
@@ -51,8 +53,10 @@ fn renders<'a>(scene: &'a Scene, id: &'a str, s: &'a System) -> impl Iterator<It
 pub(super) fn asked(scene: &Scene, id: &str, s: &System) -> Kept {
     let all = renders(scene, id, s).filter_map(|r| r.trail.as_ref()).map(Trail::kept);
     let long = renders(scene, id, s).filter_map(|r| r.trail.as_ref()).any(Trail::long);
+    let present =
+        renders(scene, id, s).filter_map(|r| r.trail.as_ref()).any(|t| t.look == TrailLook::Present);
     let most = all.max_by_key(|k| (k.kept, k.length)).unwrap_or_default();
-    Kept { long: long || most.long, ..most }
+    Kept { long: long || most.long, present, ..most }
 }
 
 pub(super) fn roped(scene: &Scene, id: &str, s: &System) -> Option<Rope> {
