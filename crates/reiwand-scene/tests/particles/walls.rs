@@ -79,7 +79,13 @@ fn colliders_that_kill_start_death_children() {
     }
     let puffs: Vec<&Particle> = clouds[1].particles.iter().filter(|p| p.age < p.life).collect();
     assert!(puffs.len() > 20, "{}", puffs.len());
-    assert!(puffs.iter().all(|p| (-3.0..203.0).contains(&p.pos[0]) && (-3.0..103.0).contains(&p.pos[1])));
+    let at_the_wall = |p: &&Particle| {
+        let (x, y) = (p.pos[0], p.pos[1]);
+        let inside = (-0.01..200.01).contains(&x) && (-0.01..100.01).contains(&y);
+        inside && (x.abs().min((x - 200.0).abs()) < 0.01 || y.abs().min((y - 100.0).abs()) < 0.01)
+    };
+    let past: Vec<[f32; 2]> = puffs.iter().filter(|p| !at_the_wall(p)).map(|p| p.pos).collect();
+    assert!(past.is_empty(), "children born off the wall: {past:?}");
 }
 
 #[test]

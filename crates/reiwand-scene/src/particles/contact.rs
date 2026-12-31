@@ -71,11 +71,11 @@ pub(super) fn hit(p: &mut Particle, n: [f32; 2], depth: f32, r: [f32; 4]) {
     if depth <= 0.0 {
         return;
     }
+    p.pos = [p.pos[0] + n[0] * depth, p.pos[1] + n[1] * depth];
     if r[2] > 0.5 {
         p.age = p.life;
         return;
     }
-    p.pos = [p.pos[0] + n[0] * depth, p.pos[1] + n[1] * depth];
     if r[3] > 0.5 {
         (p.vel, p.spin, p.spare[0]) = ([0.0; 2], 0.0, 1.0);
         return;

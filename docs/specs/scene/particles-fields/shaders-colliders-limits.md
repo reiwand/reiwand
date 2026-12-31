@@ -60,7 +60,7 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   128 × 128 distances, rebuilt only when the drawing of the layer changes (at most four times a
   second), and the field follows the position, turn and scale of the layer between readings; while it
   was never drawn nothing collides. `stick` stops a particle where it touches and keeps it there
-  until it dies, without forces or other colliders. `kill` ends the particle where it touches, which
+  until it dies, without forces or other colliders. `kill` ends the particle where it touches (it is first brought back to the wall, as with `stick`), which
   starts the `death` children of the system like any other death.
 
 ## Ropes, long trails and limits

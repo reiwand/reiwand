@@ -22,11 +22,11 @@ fn hit(p: ptr<function, Particle>, n: vec2<f32>, depth: f32, r: vec4<f32>) {
     if depth <= 0.0 {
         return;
     }
+    (*p).pos += n * depth;
     if r.z > 0.5 {
         (*p).age = (*p).life;
         return;
     }
-    (*p).pos += n * depth;
     if r.w > 0.5 {
         (*p).vel = vec2<f32>(0.0);
         (*p).spin = 0.0;
