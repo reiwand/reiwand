@@ -1,3 +1,5 @@
+#[cfg(test)]
+mod asked;
 pub(super) mod clock;
 #[cfg(test)]
 mod covered;

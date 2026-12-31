@@ -110,8 +110,9 @@ impl State {
                 false if self.locked => Mode::Lockscreen,
                 false => Mode::Wallpaper,
             };
-            let scene = self.outputs.get_mut(&live.name).and_then(|o| o.shown.scene.as_mut());
-            if let Some(outputs) = scene.filter(|_| live.due).and_then(|s| s.script(&live.name, mode)) {
+            let scene = self.outputs.get_mut(&live.name).filter(|_| live.due);
+            let scene = scene.and_then(|o| Some((o.shown.scene.as_mut()?, (o.size, o.active))));
+            if let Some(outputs) = scene.and_then(|(s, shown)| s.ask((&live.name, mode), shown, now)) {
                 self.feed(SceneInput::Script(live.name.clone(), Box::new(outputs)));
             }
             if let Some(o) = self.outputs.get_mut(&live.name) {

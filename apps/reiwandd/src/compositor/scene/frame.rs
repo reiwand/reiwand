@@ -19,25 +19,7 @@ impl SceneState {
     ) -> Result<bool, RenderError> {
         self.due = None;
         self.runtime.set_battery(power.on_battery || self.spec.pack.battery);
-        let dt = self.step(active, now);
-        let p = self.pointer;
-        let placed = self.view.as_ref().and_then(|v| v.placed(size)).map(|(uv, _)| uv);
-        let pos = p.pos.map(|q| placed.map_or(q, |u| u.at(q)));
-        let pointer = match self.spec.pack.probe {
-            Some((pos, tilt)) => {
-                self.runtime.set_tilt(tilt);
-                PointerState {
-                    pos: Some(pos),
-                    smooth: pos,
-                    inside: true,
-                    presence: 1.0,
-                    ..Default::default()
-                }
-            }
-            None => self.runtime.pointer().follow(pos, p.buttons, dt as f32),
-        };
-        self.runtime.set_pointer(pointer);
-        self.runtime.set_wall(crate::zone::wall() + self.spec.pack.wall_shift.unwrap_or(0.0));
+        self.arrive(size, active, now);
         let uses = self.uses;
         let quality = self.level(power);
         if quality != self.quality {
@@ -124,6 +106,28 @@ impl SceneState {
         self.judge(timed, power, refresh, now);
         self.listen(interval, now);
         Ok(uses != self.uses)
+    }
+
+    pub(in crate::compositor) fn arrive(&mut self, size: (u32, u32), active: bool, now: Instant) {
+        let dt = self.step(active, now);
+        let p = self.pointer;
+        let placed = self.view.as_ref().and_then(|v| v.placed(size)).map(|(uv, _)| uv);
+        let pos = p.pos.map(|q| placed.map_or(q, |u| u.at(q)));
+        let pointer = match self.spec.pack.probe {
+            Some((pos, tilt)) => {
+                self.runtime.set_tilt(tilt);
+                PointerState {
+                    pos: Some(pos),
+                    smooth: pos,
+                    inside: true,
+                    presence: 1.0,
+                    ..Default::default()
+                }
+            }
+            None => self.runtime.pointer().follow(pos, p.buttons, dt as f32),
+        };
+        self.runtime.set_pointer(pointer);
+        self.runtime.set_wall(crate::zone::wall() + self.spec.pack.wall_shift.unwrap_or(0.0));
     }
 
     fn step(&mut self, active: bool, now: Instant) -> f64 {

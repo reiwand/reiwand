@@ -44,7 +44,17 @@ impl SceneState {
         self.host = Some(link);
     }
 
-    pub(in super::super) fn script(&mut self, output: &str, mode: Mode) -> Option<ScriptOutputs> {
+    pub(in super::super) fn ask(
+        &mut self,
+        (output, mode): (&str, Mode),
+        (size, active): ((u32, u32), bool),
+        now: Instant,
+    ) -> Option<ScriptOutputs> {
+        self.arrive(size, active, now);
+        self.script(output, mode)
+    }
+
+    fn script(&mut self, output: &str, mode: Mode) -> Option<ScriptOutputs> {
         let ended = self.runtime.take_ended();
         let room = MAX_FIRED.saturating_sub(self.ended.len());
         self.ended.extend(ended.into_iter().take(room));
