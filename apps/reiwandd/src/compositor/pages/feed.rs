@@ -48,6 +48,7 @@ impl State {
                 out.push(ToWeb::Audio {
                     left: frame.left[..BANDS].to_vec(),
                     right: frame.right[..BANDS].to_vec(),
+                    absolute: frame.sides()[2].map(|side| side[..BANDS].to_vec()),
                 });
             }
             out.extend(slot.hear(&live));

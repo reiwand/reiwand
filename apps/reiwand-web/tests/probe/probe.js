@@ -21,7 +21,10 @@ report("webgl", gl ? String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL 
 reiwand.onProperties((changed) => report("properties", changed));
 reiwand.onSettings((settings) => report("settings", settings));
 reiwand.onPause((paused) => report("paused", paused));
-reiwand.onAudio((bands) => report("audio", bands.left.length));
+reiwand.onAudio((bands) => {
+  const loud = bands.absolute;
+  report("audio", [bands.left.length, bands.left[3], loud.left.length, loud.left[3], loud.right[5]]);
+});
 reiwand.onMedia((m) => {
   report("media", m.enabled ? [m.state, m.title, m.colors && m.colors.primary.hex, Boolean(m.cover)] : false);
   if (m.cover) fetch(m.cover).then((r) => r.blob()).then((b) => report("cover", [m.cover.slice(0, 5), b.type, b.size > 0]));

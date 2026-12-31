@@ -63,3 +63,30 @@ fn the_pointer_reaches_a_page_that_loaded_again_after_its_renderer_crashed() {
     moved(&mut page, (61.0, 71.0));
     assert!(page.child.try_wait().unwrap().is_none(), "the helper stopped");
 }
+
+#[test]
+fn a_page_hears_its_bands_and_their_absolute_level() {
+    if !available() {
+        return eprintln!("skipped: no Qt WebEngine 6.8 or newer");
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let mut page =
+        Page::open(start(dir.path(), 9), Isolation { network: true, devices: false, limits: false });
+    assert_eq!(page.wait("visits", 20), "1");
+    let heard = || ToWeb::Audio {
+        left: vec![1.0; 64],
+        right: vec![1.0; 64],
+        absolute: [vec![0.25; 64], vec![0.5; 64]],
+    };
+    let end = Instant::now() + Duration::from_secs(10);
+    while Instant::now() < end && !page.said.contains_key("audio") {
+        page.link.send(&heard(), &[]).unwrap();
+        page.pump(Instant::now() + Duration::from_millis(50));
+    }
+    let said = page.said.get("audio").and_then(|a| a.last());
+    assert_eq!(
+        said,
+        Some(&json!([64, 1, 64, 0.25, 0.5])),
+        "the quiet side reads a quarter, the loud one a half"
+    );
+}

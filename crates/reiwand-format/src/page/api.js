@@ -105,8 +105,8 @@
       call(handlers.settings, Object.assign({}, settings));
     }
     if (message.audio) {
-      const [left, right] = message.audio.map((bands) => Float32Array.from(bands));
-      call(handlers.audio, { left, right });
+      const [left, right, loudLeft, loudRight] = message.audio.map((bands) => Float32Array.from(bands));
+      call(handlers.audio, { left, right, absolute: { left: loudLeft, right: loudRight } });
     }
     if (message.media) {
       const m = message.media;

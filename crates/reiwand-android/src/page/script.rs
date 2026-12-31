@@ -146,7 +146,8 @@ pub(crate) fn listen(handle: i64) -> Option<String> {
         views().get_mut(&handle).filter(|v| v.heard.is_some()).and_then(|v| super::heard::told(v, false));
     let audio = super::hearing(handle).then(|| {
         let frame = crate::hearing::frame();
-        json!({"audio": [frame.left[..BANDS].to_vec(), frame.right[..BANDS].to_vec()]})
+        let [loud_left, loud_right] = frame.sides()[2].map(|side| side[..BANDS].to_vec());
+        json!({"audio": [frame.left[..BANDS].to_vec(), frame.right[..BANDS].to_vec(), loud_left, loud_right]})
     });
     call(&audio.into_iter().chain(media).collect::<Vec<_>>())
 }

@@ -32,9 +32,9 @@ pub fn handle(message: ToWeb) {
             live(|l| if on { l.lights.insert(view) } else { l.lights.remove(&view) });
             crate::script::tell_view(view, &json!({"lights": on}));
         }
-        ToWeb::Audio { left, right } => {
+        ToWeb::Audio { left, right, absolute: [loud_left, loud_right] } => {
             if live(|l| l.audio && l.allowed.audio) {
-                tell(&json!({"audio": [left, right]}));
+                tell(&json!({"audio": [left, right, loud_left, loud_right]}));
             }
         }
         ToWeb::Media(heard) => crate::script::heard(heard),
