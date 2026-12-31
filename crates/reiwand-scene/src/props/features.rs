@@ -21,6 +21,7 @@ impl Property {
             (featured, "properties"),
             (folder, "folder"),
             (self.accepts("video"), "user_videos"),
+            (self.accepts("audio"), "user_sounds"),
             (lists, "folder_lists"),
             (matches!(self.control, Control::Shortcut {}), "shortcut"),
             (!self.quality.is_empty(), "quality_settings"),

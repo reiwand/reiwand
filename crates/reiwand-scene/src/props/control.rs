@@ -32,7 +32,7 @@ pub enum Control {
         secret: bool,
     },
     File {
-        #[schemars(extend("items" = {"type": "string", "enum": ["image", "video"]}))]
+        #[schemars(extend("items" = {"type": "string", "enum": ["image", "video", "audio"]}))]
         accept: Vec<String>,
         #[schemars(extend("x-ref" = "media"))]
         #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "block")]

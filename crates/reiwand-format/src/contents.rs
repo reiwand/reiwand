@@ -14,8 +14,16 @@ pub(crate) fn size(entries: &[FileEntry], path: &str) -> u64 {
 pub(crate) fn preset_files(preset: &PresetFile, entries: &[FileEntry]) -> Result<()> {
     for (id, path) in &preset.files {
         ensure(entries.iter().any(|e| e.path == *path), || Error::Missing(path.clone()))?;
-        let media = extension(path).is_some_and(|e| media::shown(&e));
-        require(media, &format!("preset.files.{id}"), "expected a picture or a video of the package")?;
+        let sound = reiwand_scene::playable(path);
+        let media = sound || extension(path).is_some_and(|e| media::shown(&e));
+        require(
+            media,
+            &format!("preset.files.{id}"),
+            "expected a picture, a video or a sound of the package",
+        )?;
+        if sound {
+            within("sound size", size(entries, path), MAX_STREAM_BYTES)?;
+        }
     }
     Ok(())
 }

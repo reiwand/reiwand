@@ -26,6 +26,7 @@ pub const REGISTRY: &[(&str, &str, [Support; 2])] = &[
     ("properties", "has settings with buttons, folders, icons, secret texts or conditions", [Yes, Yes]),
     ("folder", "shows pictures from a folder the user chooses", [Yes, Yes]),
     ("user_videos", "plays videos the user chooses", [Yes, Yes]),
+    ("user_sounds", "plays sounds the user chooses", [Yes, Yes]),
     ("video_properties", "sets how it plays", [Yes, Yes]),
     ("web", "is a web page", [Yes, Yes]),
     ("preset", "sets the values of another package", [Yes, Yes]),

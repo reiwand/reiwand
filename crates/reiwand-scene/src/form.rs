@@ -80,8 +80,11 @@ pub fn form(
                 }
             }
             Control::File { .. } | Control::Folder { .. } => {
-                f.accept =
-                    ["image", "video"].into_iter().filter(|a| p.accepts(a)).map(String::from).collect();
+                f.accept = ["image", "video", "audio"]
+                    .into_iter()
+                    .filter(|a| p.accepts(a))
+                    .map(String::from)
+                    .collect();
                 f.value = chosen(f.value);
             }
             Control::Group { collapsed } => f.collapsed = *collapsed,

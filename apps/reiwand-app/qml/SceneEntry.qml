@@ -15,6 +15,7 @@ ColumnLayout {
     readonly property var accept: modelData.accept ?? []
     readonly property string images: "*.png *.jpg *.jpeg *.webp *.gif *.bmp"
     readonly property string videos: "*.mp4 *.m4v *.webm *.mkv *.mov *.avi *.ogv *.mpg *.mpeg"
+    readonly property string sounds: "*.ogg *.opus *.flac *.wav *.mp3"
     property string notice: ""
 
     signal edited(string key, var value)
@@ -122,7 +123,8 @@ ColumnLayout {
             const images = entry.accept.includes("image");
             const videos = entry.accept.includes("video");
             const both = images && videos ? entry.daemon.tr("Images and videos") + " (" + entry.images + " " + entry.videos + ")" : "";
-            return [both, images ? entry.daemon.tr("Images") + " (" + entry.images + ")" : "", videos ? entry.daemon.tr("Videos") + " (" + entry.videos + ")" : ""].filter(f => f !== "");
+            const sounds = entry.accept.includes("audio") ? entry.daemon.tr("Sounds") + " (" + entry.sounds + ")" : "";
+            return [both, images ? entry.daemon.tr("Images") + " (" + entry.images + ")" : "", videos ? entry.daemon.tr("Videos") + " (" + entry.videos + ")" : "", sounds].filter(f => f !== "");
         }
         onAccepted: entry.edited(entry.modelData.key, entry.daemon.path(selectedFile))
     }

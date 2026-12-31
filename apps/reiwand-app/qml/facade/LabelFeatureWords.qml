@@ -13,6 +13,7 @@ QtObject {
             "properties": App.tr("has settings with buttons, folders, icons, secret texts or conditions"),
             "folder": App.tr("shows pictures from a folder the user chooses"),
             "user_videos": App.tr("plays videos the user chooses"),
+            "user_sounds": App.tr("plays sounds the user chooses"),
             "video_properties": App.tr("sets how it plays"),
             "web": App.tr("is a web page"),
             "preset": App.tr("sets the values of another package"),

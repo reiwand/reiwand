@@ -42,6 +42,10 @@ pub(crate) fn extension(path: &Path) -> Option<&'static str> {
         [_, _, _, _, b'f', b't', b'y', b'p', b'a', b'v', b'i', b'f' | b's', ..] => Some("avif"),
         header @ [_, _, _, _, b'f', b't', b'y', b'p', ..] if !video(&header) => Some("heic"),
         header if video(&header) => Some("mp4"),
+        [b'O', b'g', b'g', b'S', ..] => Some("ogg"),
+        [b'f', b'L', b'a', b'C', ..] => Some("flac"),
+        [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'A', b'V', b'E'] => Some("wav"),
+        [b'I', b'D', b'3', ..] | [0xff, 0xe0..=0xff, ..] => Some("mp3"),
         header => image::guess_format(&header).ok()?.extensions_str().first().copied(),
     }
 }

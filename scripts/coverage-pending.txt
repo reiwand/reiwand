@@ -488,6 +488,7 @@ feature:script_shortcuts
 feature:script_sounds
 feature:script_storage
 feature:text_hinting
+feature:user_sounds
 feature:video_textures
 format:bmp
 format:exr

@@ -95,8 +95,8 @@ pub(crate) fn edit(
         let file = Path::new(source.as_str().unwrap_or_default());
         let kind = crate::layers::asset_kind(&file.to_string_lossy());
         ensure!(
-            ["image", "video"].contains(&kind),
-            said("editor.preset_file_media", "%1 is not a picture or a video", &[&file.display()])
+            ["image", "video", "sound"].contains(&kind),
+            said("editor.preset_file_media", "%1 is not a picture, a video or a sound", &[&file.display()])
         );
         now.remove(id);
         copies.insert(id.clone(), json!(crate::pages::copy_in(dir, file, Some("assets"))?));

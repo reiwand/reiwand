@@ -31,7 +31,7 @@ File and folder properties are chosen with Android's document picker.
 
 | Property | What is copied to the app's files |
 | --- | --- |
-| File | The chosen file: an image or, if the property accepts them, a video. |
+| File | The chosen file: an image or, if the property accepts them, a video or a sound. |
 | Folder | The images and videos it accepts, with its subfolders to the depth it asks for and at most the files it asks for. |
 
 The app keeps the folder's read permission and copies again what changed in it:

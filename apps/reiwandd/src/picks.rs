@@ -10,6 +10,19 @@ const IMAGES: [&str; 6] = ["png", "jpg", "jpeg", "webp", "gif", "bmp"];
 const SCAN: usize = 10_000;
 const KEPT: usize = 16;
 
+pub(crate) fn chosen(prop: &Property, path: &Path) -> anyhow::Result<&'static str> {
+    let kind = match path {
+        p if reiwand_video::is_video(p) => "video",
+        p if reiwand_scene::playable(&p.to_string_lossy()) => "audio",
+        _ => "image",
+    };
+    anyhow::ensure!(prop.accepts(kind), "this property takes no such file");
+    if kind == "audio" {
+        reiwand_scene::Clip::file(path).map_err(anyhow::Error::msg)?;
+    }
+    Ok(kind)
+}
+
 fn now() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }

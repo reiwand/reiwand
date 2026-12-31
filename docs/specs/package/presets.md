@@ -4,8 +4,8 @@ On this page: presets, shared resources, languages, markup.
 
 ## Presets
 
-A `preset` package carries values for another package, its base, and the pictures or videos those
-values name; it is published, versioned and credited on its own:
+A `preset` package carries values for another package, its base, and the pictures, videos or sounds
+those values name; it is published, versioned and credited on its own:
 
 ```json
 { "kind": "preset", "entry": "preset.json",
@@ -19,7 +19,8 @@ values name; it is published, versioned and credited on its own:
 
 `preset.json` (at most 256 KiB) names the base, which `requires.packages` lists with the same
 version requirement, at most 512 `values` and `files` by property id (an id is in one of them only),
-and the files are pictures or videos of the package. A preset package has no properties, presets
+and the files are pictures, videos or sounds of the package (`ogg`, `opus`, `flac`, `mp3` or `wav`,
+at most 192 MiB each; a sound goes to a `file` property of the base that accepts `audio`). A preset package has no properties, presets
 or inputs of its own; values that the installed base does not know, of another type or out of range
 are left out with a warning, like the values of a preset of the base. Repositories copy the id of
 the base into the release (`base`), so that clients can list the presets of a package. The library

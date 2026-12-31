@@ -9,6 +9,7 @@
  "properties": {"manifest": {"properties": {"go": {"type": "button", "label": "Go"}}}},
  "folder": {"manifest": {"properties": {"photos": {"type": "folder", "label": "Photos", "accept": ["image"]}}}},
  "user_videos": {"manifest": {"properties": {"clip": {"type": "file", "label": "Clip", "accept": ["image", "video"]}}}},
+ "user_sounds": {"kind": "web", "entry": "index.html", "manifest": {"inputs": [], "properties": {"song": {"type": "file", "label": "Song", "accept": ["audio"]}}}, "files": {"index.html": "<!doctype html><title>Page</title>"}},
  "video_properties": {"kind": "video", "entry": "clip.webm", "manifest": {"playback": {"speed": 0.5}}, "files": {"clip.webm": "fixture:magenta-64x32.webm"}},
  "web": {"kind": "web", "entry": "index.html", "manifest": {"inputs": ["pointer"]}, "files": {"index.html": "<!doctype html><title>Page</title>"}},
  "preset": {"kind": "preset", "entry": "preset.json", "manifest": {"requires": {"packages": [{"id": "org.example.base", "version": "^1"}]}}, "files": {"preset.json": "{\"base\": {\"id\": \"org.example.base\", \"version\": \"^1\"}, \"values\": {\"speed\": 0.5}, \"files\": {}}"}},

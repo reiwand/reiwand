@@ -22,7 +22,7 @@ order, icon and conditions first, guided by more annotations:
 Labels written as `"@key"` show the text of `strings` in the language of the desktop, else in the
 default language, as the settings form does. The default of a slider is a slider from `min` to `max`
 with its unit, in whole numbers when `integer` is set; `decimals` go from 0 to 6, `max_len` from 1
-to 1024, `every` from 10 to 86400 seconds and `accept` offers `image` and `video` as check boxes.
+to 1024, `every` from 10 to 86400 seconds and `accept` offers `image`, `video` and, for a file, `audio` as check boxes (the package check takes `audio` only in a web page).
 *Add* under the options of a combo appends an option with an empty label and a value no other option
 has. A condition is a JSON object, a map of values, or an expression of the language of `scene.md`;
 every keystroke checks it as the validator does, so unknown ids, properties without a value,
@@ -57,4 +57,4 @@ with the widget of the value itself, such as the list of images: the variants of
 the map lacks is empty, and the engine then reads the value of the property itself.
 
 Adding, changing or removing properties recomputes `requires.features` like any other step:
-`properties` follows the kinds and fields of `scene.md` that name it, `folder` a folder and `user_videos` a file or folder that accepts videos.
+`properties` follows the kinds and fields of `scene.md` that name it, `folder` a folder, `user_videos` a file or folder that accepts videos and `user_sounds` a file that accepts sounds.

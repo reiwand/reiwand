@@ -110,3 +110,29 @@ fn a_preset_sets_as_many_values_as_a_package_has_properties() {
         "preset.values"
     );
 }
+
+#[test]
+fn a_preset_gives_a_sound_to_a_setting_that_accepts_audio() {
+    let file = json!({ "base": { "id": "org.example.dusk", "version": "^1.2" }, "values": {},
+        "files": { "song": "song.ogg", "photo": "tune.mp3" } })
+    .to_string();
+    let files: [(&str, &[u8]); 3] =
+        [("preset.json", file.as_bytes()), ("song.ogg", b"x"), ("tune.mp3", b"x")];
+    let mut package = load(&preset(Value::Null), &files).unwrap();
+    let props = serde_json::from_value(common::properties(json!({
+        "song": { "type": "file", "accept": ["audio"] }, "photo": { "type": "file", "accept": ["image"] }
+    })))
+    .unwrap();
+    let chosen = reiwand_format::values::chosen(&package.preset().unwrap(), &props);
+    assert_eq!(chosen.files, [("song".to_string(), "song.ogg".to_string())]);
+    assert_eq!(chosen.warnings, ["photo takes no audio"]);
+    for name in ["song.wav", "song.flac", "song.opus"] {
+        let file = file.replace("song.ogg", name);
+        load(&preset(Value::Null), &[("preset.json", file.as_bytes()), (name, b"x"), ("tune.mp3", b"x")])
+            .unwrap();
+    }
+    let text = file.replace("song.ogg", "song.txt");
+    let notes: [(&str, &[u8]); 3] =
+        [("preset.json", text.as_bytes()), ("song.txt", b"x"), ("tune.mp3", b"x")];
+    assert_eq!(field(load(&preset(Value::Null), &notes).map(drop)), "preset.files.song");
+}

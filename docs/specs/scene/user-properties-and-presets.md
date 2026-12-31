@@ -11,7 +11,7 @@ scenes refer to them by id. Each has a `type` and may set `label`, `help`, `grou
 | `bool` | `default` | `true` or `false` |
 | `combo` | `options` (values or `{ "value", "label", "icon" }`, at most 64), `default` | one of the option values: texts, numbers or `true` and `false`, all of one kind |
 | `text` | `default`, `max_len` (≤ 1024), `multiline`, `secret` | text |
-| `file` | `accept` (`image`, `video`), `default_asset` | absolute path of a file chosen by the user, or `null` |
+| `file` | `accept` (`image`, `video`; in a web page also `audio`), `default_asset` | absolute path of a file chosen by the user, or `null` |
 | `folder` | `accept`, `pick` (`random`, `sequence`), `every` (10 to 86400 s), `mode` (`one`, `all`), `max_files` (1 to 1000, prefilled 1000), `recursive` (0 to 2 levels of subfolders, prefilled 0) | absolute path of a folder chosen by the user, or `null` |
 | `shortcut` | | what the user chose to open: `{"uri": "https://…"}`, `{"file": "/…"}`, `{"folder": "/…"}` or `{"app": "<desktop id>"}`, or `null` |
 | `button` | | none; pressing it is an event |
@@ -67,7 +67,10 @@ the `render.texture` of particles take `{ "prop", "map" }`, so that a combo or a
 between assets of the package (variants), and `{ "prop": "<id>" }` of a `file`; `reiwand-ctl pack
 check` warns when the images of the variants of one place do not share one proportion. A new
 choice replaces only the textures it touches: the clock, the timelines, the particles (unless
-their own texture changed) and the scripts of the scene go on. A `folder` shows one of its
+their own texture changed) and the scripts of the scene go on. In a web page a `file` may
+also accept `audio` (`ogg`, `opus`, `flac`, `mp3` or `wav`, read as the sounds of a scene are): the
+page gets the chosen sound as any chosen file, a `wpak-user://` address for its own audio element;
+scenes, videos and folders do not take the word. A `folder` shows one of its
 images (or videos, with `accept`) in an image layer bound to it with `{ "prop": "<id>" }`, picked
 at random or in order and changed every `every` seconds while the scene is shown; only the folder
 itself is read (and `recursive` levels of its subfolders), without following links out of it or
@@ -120,7 +123,7 @@ package is ignored and the property uses its own `default`, with a warning in th
 (`warnings`) and in `reiwand-ctl prop ls`. Labels, help, option labels and preset labels are text or
 `{ "<language>": text }` or `"@key"` of the manifest's `strings`; the kinds and fields above
 need the feature `properties` (`folder` and `user_videos` for folders and
-videos chosen by the user, `folder_lists` for
+videos chosen by the user, `user_sounds` for sounds chosen by the user, `folder_lists` for
 `mode: all` in web pages and `script_folders` in scenes, `shortcut` and `quality_settings`; `package.md` says which platforms run each). The app shows these forms under *Scene settings* for each screen on its
 Settings page, and the Android app on the page of the scene. The scenes in the `scenes/` folder of
 the repository are examples of this format, dedicated to the public domain.

@@ -2,9 +2,11 @@ use super::broken;
 use crate::meta::{Content, Credit, Links};
 use crate::names::safe;
 use crate::origin::Origin;
-use crate::{Display, Error, Manifest, Playback};
+use crate::{Display, Error, Kind, Manifest, Playback};
 use reiwand_scene::Control;
 use std::collections::HashSet;
+
+const ACCEPTED: [&str; 3] = ["image", "video", "audio"];
 
 impl Manifest {
     pub(super) fn detail_faults(&self) -> Vec<Error> {
@@ -14,10 +16,10 @@ impl Manifest {
         let unique = self.properties.keys().all(|id| lower.insert(id.to_lowercase()));
         let combo = |c: &Control| matches!(c, Control::Combo { options, .. } if options.len() > 64);
         let options = !self.properties.values().any(|p| combo(&p.control));
+        let sounds = if self.kind == Kind::Web { 3 } else { 2 };
         let accept = |c: &Control| match c {
-            Control::File { accept, .. } | Control::Folder { accept, .. } => {
-                accept.iter().all(|a| ["image", "video"].contains(&a.as_str()))
-            }
+            Control::File { accept, .. } => accept.iter().all(|a| ACCEPTED[..sounds].contains(&a.as_str())),
+            Control::Folder { accept, .. } => accept.iter().all(|a| ACCEPTED[..2].contains(&a.as_str())),
             _ => true,
         };
         let accepted = self.properties.values().all(|p| accept(&p.control));
@@ -53,7 +55,7 @@ impl Manifest {
                 "expected https:// addresses of 512 characters at most",
             ),
             ("properties", limits, "at most 512 properties and 64 presets"),
-            ("properties", accepted, "files and folders accept image, video or both"),
+            ("properties", accepted, "files and folders accept image or video, and the files of a web page also audio"),
             (
                 "playback",
                 self.playback.as_ref().is_none_or(Playback::valid),

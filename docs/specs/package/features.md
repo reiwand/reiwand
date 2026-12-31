@@ -14,7 +14,7 @@ it, play the package without it (and its page on the phone says so), or refuse t
 before drawing anything, so that nothing is drawn wrongly or silently left out. The library still
 lists a refused package with its thumbnail, title and that reason, and reads it again after an
 update of Reiwand. `reiwand-ctl pack check` prints what each platform does. The Android app reads a chosen
-file or folder (`folder`, `user_videos`) through the system document picker: it copies
+file or folder (`folder`, `user_videos`, `user_sounds`) through the system document picker: it copies
 the file, or the accepted files of the folder up to `max_files` and `recursive` levels deep, into
 its own storage, keeps the read permission of the folder and copies it again when the app opens and
 the folder changed, and the stored value is the path of that copy.
@@ -29,6 +29,7 @@ the folder changed, and the stored value is the path of that copy.
 | `folder_lists` | lets its page list a chosen folder (`mode: all` in a `web` package) | runs | runs |
 | `script_folders` | lets its scene scripts list a chosen folder (`mode: all` in other kinds) | runs | runs |
 | `user_videos` | lets the user choose videos for its files or folders | runs | runs |
+| `user_sounds` | lets the user choose a sound for the files of its page (`accept: ["audio"]` in a `web` package) | runs | runs |
 | `shortcut` | has a `shortcut` property | runs | runs |
 | `quality_settings` | has properties with `quality` values | runs | runs |
 | `video_properties` | sets `playback` or `display` of a video, or `playback` of a web page or a scene | runs | runs |

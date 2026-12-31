@@ -143,7 +143,7 @@ ColumnLayout {
             }
 
             QQC2.Button {
-                text: App.tr("Picture or video…")
+                text: App.tr("Picture, video or sound…")
                 icon.name: "document-open"
                 onClicked: chooser.open()
             }
@@ -161,7 +161,7 @@ ColumnLayout {
             Chooser {
                 id: chooser
 
-                nameFilters: [App.tr("Pictures and videos (*.png *.jpg *.jpeg *.webp *.gif *.webm *.mp4 *.mkv)")]
+                nameFilters: [App.tr("Pictures, videos and sounds (*.png *.jpg *.jpeg *.webp *.gif *.webm *.mp4 *.mkv *.ogg *.opus *.flac *.wav *.mp3)")]
                 onAccepted: {
                     const files = {};
                     files[media.modelData.id] = App.path(selectedFile);

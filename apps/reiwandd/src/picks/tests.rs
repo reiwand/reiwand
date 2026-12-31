@@ -80,3 +80,25 @@ fn folders_read_their_subfolders_only_when_asked_and_cap_their_files() {
     assert_eq!(names(&folder(json!({ "recursive": 1, "max_files": 2 }))), ["a.png", "b.jpg"]);
     assert!(pick(dir.path(), &folder(json!({ "pick": "sequence" }))).is_some());
 }
+
+#[test]
+fn a_chosen_sound_goes_only_to_a_setting_that_accepts_audio() {
+    let file = |accept: &str| -> Property {
+        let prop = json!({ "p": { "type": "file", "accept": [accept] } });
+        serde_json::from_value(crate::whole::properties(prop).get("p").unwrap().clone()).unwrap()
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let mut wav =
+        b"RIFF\x34\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x10\0\0\0"
+            .to_vec();
+    wav.extend([0x80; 16]);
+    let (song, noise, photo) =
+        (dir.path().join("song.wav"), dir.path().join("noise.ogg"), dir.path().join("p.png"));
+    fs::write(&song, wav).unwrap();
+    fs::write(&noise, b"not a sound").unwrap();
+    assert_eq!(chosen(&file("audio"), &song).unwrap(), "audio");
+    assert!(chosen(&file("audio"), &noise).is_err());
+    assert!(chosen(&file("audio"), &photo).is_err());
+    assert!(chosen(&file("image"), &song).is_err());
+    assert!(chosen(&file("video"), &song).is_err());
+}

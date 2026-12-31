@@ -46,6 +46,11 @@ fn properties_name_the_features_their_controls_need() {
         (used("speed"), used("photos"), used("photo")),
         (vec!["properties"], vec!["properties", "folder"], vec!["properties", "user_videos"])
     );
+    let song: Property =
+        serde_json::from_value(json!({ "type": "file", "accept": ["audio"], "enabled_if": {},
+        "visible_if": {}, "label": "Song", "order": 0, "quality": {} }))
+        .unwrap();
+    assert_eq!(song.features(), ["user_sounds"]);
     let plain =
         reiwand_scene::prefill::properties(serde_json::from_str(include_str!("../props.json")).unwrap());
     assert!(plain.values().all(|p| p.features().is_empty()));

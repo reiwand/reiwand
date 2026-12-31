@@ -46,14 +46,10 @@ impl Daemon {
             anyhow::ensure!(path.is_dir(), "it is not a folder");
             return Ok(());
         }
-        let video = reiwand_video::is_video(path);
-        anyhow::ensure!(
-            prop.accepts(if video { "video" } else { "image" }),
-            "this property takes no such file"
-        );
-        match video {
-            true => reiwand_video::probe(path).map(drop).map_err(Into::into),
-            false => self.scene_file(&path.to_string_lossy()).map(drop),
+        match crate::picks::chosen(prop, path)? {
+            "video" => reiwand_video::probe(path).map(drop).map_err(Into::into),
+            "audio" => Ok(()),
+            _ => self.scene_file(&path.to_string_lossy()).map(drop),
         }
     }
 

@@ -146,8 +146,8 @@ output without its own values) to `value_json`, a JSON value of the setting's ty
 the value of one of the options for `combo`, a string for `text`, and an absolute path or `null` for
 `file` and `folder`. Numbers out of range are clamped, aligned to the step and rounded to the
 decimals; anything else that does not fit, an unknown `id`, a `button`, `group`, `label` or
-`divider`, a file of a kind the setting does not accept or that cannot be read as an image or a
-video, and a folder that is not one return `InvalidArgs`. Values are stored per package id in the
+`divider`, a file of a kind the setting does not accept or that cannot be read as an image, a
+video or a sound, and a folder that is not one return `InvalidArgs`. Values are stored per package id in the
 configuration file (see "Configuration file"), never inside the package: in the section of `output`
 when that screen has its own values for the package, otherwise in the `[default]` section that the
 screens without their own values share. They apply at once without reloading the scene. A `secret`

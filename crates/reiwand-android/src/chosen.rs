@@ -61,9 +61,18 @@ fn place(pack: &Pack, key: &str) -> Result<PathBuf, Error> {
 pub(crate) fn kind(path: &Path) -> Option<&'static str> {
     match media::extension(path)? {
         _ if media::is_video(path) => Some("video"),
+        sound @ ("ogg" | "flac" | "wav" | "mp3") => heard(path, sound).then_some("audio"),
         "wpak" => None,
         _ => reiwand_render::image_size(path).is_ok().then_some("image"),
     }
+}
+
+fn heard(path: &Path, extension: &str) -> bool {
+    let edges = File::open(path).and_then(|mut file| reiwand_scene::sound_edges(&mut file, 1 << 20));
+    let size = fs::metadata(path).map_or(0, |m| m.len());
+    edges.is_ok_and(|(head, tail, skip)| {
+        reiwand_scene::Clip::sample(&format!("sound.{extension}"), &head, &tail, size - skip).is_ok()
+    })
 }
 
 fn set(pack: &Pack, key: &str, value: Option<&Path>) -> Result<(), Error> {

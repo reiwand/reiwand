@@ -95,3 +95,17 @@ fn mature_packages_in_repositories_are_labelled_and_hidden_when_asked() {
     assert_eq!(shown(false), all);
     assert_eq!(shown(true), [all[0].clone(), all[2].clone()]);
 }
+
+#[test]
+fn a_chosen_sound_is_known_by_its_first_bytes() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut wav =
+        b"RIFF\x34\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x10\0\0\0"
+            .to_vec();
+    wav.extend([0x80; 16]);
+    let (tone, noise) = (dir.path().join("tone"), dir.path().join("noise"));
+    fs::write(&tone, wav).unwrap();
+    fs::write(&noise, b"OggS and nothing else").unwrap();
+    assert_eq!(crate::chosen::kind(&tone), Some("audio"));
+    assert_eq!(crate::chosen::kind(&noise), None);
+}

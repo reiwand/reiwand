@@ -96,7 +96,11 @@ pub fn chosen(preset: &crate::PresetFile, props: &BTreeMap<String, Property>) ->
         }
     }
     for (id, path) in &preset.files {
-        let what = if crate::media::is_video_path(path) { "video" } else { "image" };
+        let what = match path {
+            p if crate::media::is_video_path(p) => "video",
+            p if reiwand_scene::playable(p) => "audio",
+            _ => "image",
+        };
         match props.get(id).filter(|p| matches!(p.control, reiwand_scene::Control::File { .. })) {
             Some(p) if p.accepts(what) => files.push((id.clone(), path.clone())),
             Some(_) => warnings.push(format!("{id} takes no {what}")),

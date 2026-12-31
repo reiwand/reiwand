@@ -50,6 +50,20 @@ fn a_combo_and_a_button_need_their_feature() {
 }
 
 #[test]
+fn the_files_of_a_web_page_also_accept_sounds() {
+    let song = |kind: Kind, control: &str| {
+        with(previewed(kind), json!({ "song": { "type": control, "accept": ["audio"] } }))
+    };
+    let page = song(Kind::Web, "file");
+    page.check().unwrap();
+    let facts = features::facts(&page, None, None);
+    assert!(facts.features.contains("user_sounds"));
+    assert!(features::lacks("android", &facts.features).is_empty(), "the phone plays chosen sounds");
+    assert_eq!(field(song(Kind::Scene, "file").check()), "properties");
+    assert_eq!(field(song(Kind::Web, "folder").check()), "properties");
+}
+
+#[test]
 fn files_and_folders_accept_images_and_videos_only() {
     let file = |accept: serde_json::Value| {
         with(previewed(Kind::Scene), json!({ "photo": { "type": "file", "accept": accept } }))

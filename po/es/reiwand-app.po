@@ -5681,13 +5681,16 @@ msgid "No file"
 msgstr "Ningún archivo"
 
 #: apps/reiwand-app/qml/PresetSettings.qml
-msgid "Picture or video…"
-msgstr "Imagen o vídeo…"
+msgid "Picture, video or sound…"
+msgstr "Imagen, vídeo o sonido…"
 
 #: apps/reiwand-app/qml/PresetSettings.qml
 msgid ""
-"Pictures and videos (*.png *.jpg *.jpeg *.webp *.gif *.webm *.mp4 *.mkv)"
-msgstr "Imágenes y vídeos (*.png *.jpg *.jpeg *.webp *.gif *.webm *.mp4 *.mkv)"
+"Pictures, videos and sounds (*.png *.jpg *.jpeg *.webp *.gif *.webm *.mp4 *."
+"mkv *.ogg *.opus *.flac *.wav *.mp3)"
+msgstr ""
+"Imágenes, vídeos y sonidos (*.png *.jpg *.jpeg *.webp *.gif *.webm *.mp4 *."
+"mkv *.ogg *.opus *.flac *.wav *.mp3)"
 
 #: apps/reiwand-app/qml/Preview.qml
 msgid "Change wallpaper · %1"
@@ -17415,6 +17418,10 @@ msgstr "muestra las imágenes de una carpeta que elige el usuario"
 #: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
 msgid "plays videos the user chooses"
 msgstr "reproduce vídeos que elige el usuario"
+
+#: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
+msgid "plays sounds the user chooses"
+msgstr "reproduce sonidos que elige el usuario"
 
 #: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
 msgid "sets how it plays"

@@ -50,6 +50,11 @@ fn a_preset_package_names_its_base_values_and_files() {
     let text = root.path().join("notes.txt");
     std::fs::write(&text, "x").unwrap();
     assert!(act(&mut project, json!({"manifest": {"preset": {"files": {"photo": text}}}})).is_err());
+    let song = root.path().join("song.ogg");
+    std::fs::write(&song, "x").unwrap();
+    act(&mut project, json!({"manifest": {"preset": {"files": {"song": song}}}})).unwrap();
+    assert_eq!(project.doc["preset"]["files"]["song"], json!("assets/song.ogg"));
+    act(&mut project, json!({"manifest": {"preset": {"clear": ["song"]}}})).unwrap();
     assert!(act(&mut project, json!({"manifest": {"preset": {"values": {"2fast": 1}}}})).is_err());
     let itself = json!({"base": {"id": "org.example.dusk_calm"}});
     assert!(act(&mut project, json!({"manifest": {"preset": itself}})).is_err());
