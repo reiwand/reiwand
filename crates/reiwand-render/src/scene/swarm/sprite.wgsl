@@ -98,6 +98,8 @@ fn vs_particle(
     axis = select(axis, heading, driven);
     let sides = select(vec2<f32>(1.0), look.tilt[2].yz, look.tilt[2].y > 0.0);
     let upright = driven && sides.y > sides.x;
+    let stood = relative && !driven && sides.y > sides.x;
+    let tall = upright || stood;
     if look.turn.x == 2.0 {
         axis = vec2<f32>(cos(look.turn.y - look.turn.z), sin(look.turn.y - look.turn.z));
     }
@@ -110,7 +112,7 @@ fn vs_particle(
     let turn = vec2<f32>(cos(radians(s.rotation)), sin(radians(s.rotation)));
     tail = select(tail, s.size * (reach - 1.0), relative);
     let wide = vec2<f32>(mix(-0.5 * s.size * sides.x - tail, 0.5 * s.size * sides.x, s.corner.x), (s.corner.y - 0.5) * s.size * sides.y);
-    var q = select(wide, vec2<f32>((s.corner.x - 0.5) * s.size * sides.x, mix(-0.5 * s.size, 0.5 * s.size + tail, s.corner.y)), upright);
+    var q = select(wide, vec2<f32>((s.corner.x - 0.5) * s.size * sides.x, mix(-0.5 * s.size, 0.5 * s.size + tail, s.corner.y)), tall);
     var squash = vec2<f32>(1.0);
     if look.tilt[2].x > 0.5 {
         let a = tilt_of(bitcast<u32>(c.z), rows, b.x);
@@ -120,14 +122,14 @@ fn vs_particle(
         squash = vec2<f32>(a.z, a.x);
         out.tilt = a;
     }
-    let grow = cover(s.size, sides, tail, upright, squash);
+    let grow = cover(s.size, sides, tail, tall, squash);
     if grow.z < 0.001 {
         return out;
     }
-    let mid = select(vec2<f32>(-0.5 * tail, 0.0), vec2<f32>(0.0, 0.5 * tail), upright) * squash;
+    let mid = select(vec2<f32>(-0.5 * tail, 0.0), vec2<f32>(0.0, 0.5 * tail), tall) * squash;
     q = mid + (q - mid) * grow.xy;
-    let off = select(q, vec2<f32>(-q.y, q.x), upright);
-    let lead = select(0.0, 0.5 * tail, spanned);
+    let off = select(select(q, q - mid, stood), vec2<f32>(-q.y, q.x), upright);
+    let lead = select(0.0, 0.5 * tail, spanned && !stood);
     let p = vec3<f32>(s.position + turn * (off.x + lead) + vec2<f32>(-turn.y, turn.x) * off.y, 1.0);
     out.position = vec4<f32>(dot(look.m0.xyz, p), dot(look.m1.xyz, p), 0.0, 1.0);
     out.uv = select(s.uv, vec2<f32>(0.5), grow.xy > vec2<f32>(1.0));

@@ -109,3 +109,28 @@ fn the_top_of_a_tall_texture_leads_when_it_follows_its_motion_and_stays_up_other
         assert!(red(&p, 40, 31) && white(&p, 40, 49), "gpu {gpu}: upright");
     }
 }
+
+#[test]
+fn a_tall_sprite_at_rest_has_the_length_its_relative_stretch_gives() {
+    let resting = |render: Value| {
+        let mut system = lamp([40.0, 40.0], [0.0, 0.0], render);
+        system["init"]["size"] = json!([12, 12]);
+        shot(system, [40, 40], 1.0 / 30.0_f64)
+    };
+    let stretched = |min: f32| {
+        resting(
+            json!({ "aspect": 0.5, "stretch": { "mode": "relative", "time": 0.05, "min": min, "max": 10 } }),
+        )
+    };
+    let plain = resting(json!({ "aspect": 0.5 }));
+    let (none, whole, twice) = (stretched(0.0), stretched(1.0), stretched(2.0));
+    for k in 0..2 {
+        if plain[k] == [0, 0] {
+            continue;
+        }
+        assert_eq!(none[k], [0, 0], "no length, nothing drawn");
+        assert_eq!(whole[k], plain[k], "once its long side is the sprite as it is");
+        assert!(twice[k][0].abs_diff(plain[k][0]) <= 1, "{:?} {:?}", twice[k], plain[k]);
+        assert!(twice[k][1].abs_diff(plain[k][1] * 2) <= 2, "{:?} {:?}", twice[k], plain[k]);
+    }
+}
