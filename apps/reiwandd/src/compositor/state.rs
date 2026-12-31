@@ -13,6 +13,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, mpsc};
 use std::time::Instant;
 
+mod arrive;
 mod configure;
 mod handle;
 mod levels;
@@ -42,6 +43,7 @@ pub(super) struct State {
     settling: Vec<mpsc::Sender<()>>,
     scripts: super::scripts::Scripts,
     beat: Beat,
+    waiting: HashMap<String, arrive::Waiting>,
 }
 
 impl State {
@@ -79,6 +81,7 @@ impl State {
             settling: Vec::new(),
             scripts: Default::default(),
             beat: Beat::new(),
+            waiting: HashMap::new(),
         }
     }
 
@@ -141,9 +144,11 @@ impl State {
             self.beat.at(Step::Sounds);
             self.sync_sounds();
             self.publish_status();
-            self.settling.drain(..).for_each(|done| {
-                done.send(()).ok();
-            });
+            if self.waiting.is_empty() {
+                self.settling.drain(..).for_each(|done| {
+                    done.send(()).ok();
+                });
+            }
         }
     }
 }

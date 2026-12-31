@@ -37,6 +37,7 @@ mod store;
 pub mod stored;
 mod template;
 mod transition;
+pub mod upgrade;
 pub use edit::travel;
 
 pub use battery::BatteryPause;

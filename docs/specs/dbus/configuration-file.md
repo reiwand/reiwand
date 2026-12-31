@@ -2,7 +2,7 @@
 
 `~/.config/reiwand/config.toml` is written atomically with mode `0600`; the directory is
 created with mode `0700`. If the file is a symbolic link, the link is kept and its target is
-replaced. The file carries `format = 1` and every setting: at the first start the daemon writes it whole
+replaced. The file carries `format = 2` and every setting: at the first start the daemon writes it whole
 from the template (`Config::template()`), and a file without `format`, with an older one or that lacks a
 key is refused (see below). TOML has no `null`, so a setting that is not chosen is written as a word:
 `""` for an image, list, preset or profile, `"general"` for the fit, background, clicks, filter, quality, HDR and
@@ -14,7 +14,10 @@ values are rewritten (keeping their trailing comments), removed keys go with the
 them and new tables are added at the end. A file that does not parse, or whose merged form would
 not read back as the same configuration, is written fresh.
 
-A file without `format` or with a lower one is not read: the daemon says another version made it and does not start,
+A file in format 1 is converted by itself when the daemon
+starts: it gains `library.picture_cache_mb = 5120`, keeps its comments and order, and the earlier
+file stays beside it as `config.toml.format-1` (mode `0600`). The phone converts its own file the
+same way. A file without `format` or with any other lower one is not read: the daemon says another version made it and does not start,
 and it overwrites nothing; one with a higher `format` asks to update Reiwand. If the file cannot be parsed at startup, the daemon starts with the template configuration and
 reports the error in `GetState().config_error` (`null` when the file is fine), as
 `invalid configuration at line L, column C: <message>`. Before the first save, the broken file
@@ -27,7 +30,7 @@ features stay off, so nothing is reset without the person seeing it.
 The first keys of the file, with an excerpt of the sections (the whole file has every key; the written file is the reference):
 
 ```toml
-format = 1
+format = 2
 profile = "01J…"          # active profile uid, "" when none
 
 [default]                 # and each [outputs.<name>]
@@ -43,6 +46,7 @@ tint = "#ff8800"          # values of the settings of a scene or video package
 [library]
 watch = true
 thumb_cache_mb = 512
+picture_cache_mb = 5120
 
 [repos]
 auto_refresh = true

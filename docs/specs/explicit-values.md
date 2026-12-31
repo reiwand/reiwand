@@ -37,9 +37,11 @@ It is used by the loaders of all formats; no format writes its own path-aware re
   bytes).
 - Sample type and tests: `crates/reiwand-core/tests/explicit.rs`.
 
-## Settings (`config.toml`, format 1)
+## Settings (`config.toml`, format 2)
 
-- The file carries `format = 1` and all fields. On first start the daemon writes the complete file
+- The file carries `format = 2` and all fields. A file in format 1 is converted by itself
+  when the daemon starts (`reiwand_core::upgrade`, apart from the reader): it gains `library.picture_cache_mb` and the earlier file stays beside it as
+  `config.toml.format-1`. On first start the daemon writes the complete file
   from the template (`Config::template()`, the same as `Config::default()`); nothing is omitted.
 - TOML has no `null`: each option is written as a word. `""` for image, list, preset and profile not
   chosen; `"general"` for fit, wallpaper, clicks, filter, quality, HDR and transition of a screen

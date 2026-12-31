@@ -49,6 +49,9 @@ The RPM is updated by its package manager and the Flatpak with `flatpak update`.
 Each version knows only the current format of each piece of data it stores: settings, image edits,
 permissions, accounts, library, repository records, exported files, scenes and packages.
 
+A settings file in the previous format is converted by itself the first time the new
+version starts, and the earlier file is kept beside it (`config.toml.format-1`).
+
 If a program finds data from any other version it refuses to start or to open it, says so and
 overwrites nothing:
 

@@ -135,6 +135,18 @@ to paths themselves, as the other methods reject URIs. A `.wpak` package returns
 (`import the package and use Library1.Apply`). Images are decoded before the configuration is
 saved. A new wallpaper replaces the old one with the configured transition.
 
+The latest request wins. A request for an output (`SetWallpaper`, `Library1.Apply`, a playlist
+change) that arrives while an earlier one for the same output, or for every output, is still
+loading makes the earlier one stop between two pictures: it changes nothing, returns without an
+error, and its wallpaper is never shown. The wallpaper on screen keeps playing while the new one
+loads: a scene is built and its first frame drawn apart from the drawing thread, and the transition
+starts when it is ready. The `state` topic of `Changed` is emitted for an output once its new
+wallpaper, accent and tones are all in `GetState`, so a client reads the three together.
+
+The decoded pictures of scenes are kept in `~/.cache/reiwand/pictures`, named by the hash of the
+encoded file, so that a scene shown before is not decoded again. `library.picture_cache_mb` bounds
+the folder (see [Jobs](jobs.md)).
+
 A non-empty `path` also stops the playlist of `output` (of every output when `output` is
 empty) and clears the `playlist` and `preset` of the affected configuration sections. If `path`
 is a library item, `GetState().outputs[x].item` reports its uid. No history is recorded.

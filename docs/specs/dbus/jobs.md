@@ -62,5 +62,8 @@ again (or the file changes), and `Thumbnail` keeps trying it when asked. Request
 
 Every returned path has its modification time refreshed. When the cache grows beyond
 `library.thumb_cache_mb`, the oldest files are deleted until it is below 90 % of the limit.
+The decoded scene pictures have their own cache, bounded the same way by
+`library.picture_cache_mb`: a picture read from it has its modification time refreshed, and
+beyond the limit the oldest are deleted until it is below 90 % of it.
 Removing items deletes their thumbnails of every size, also those a worker finishes after the item
 was removed or its file changed.

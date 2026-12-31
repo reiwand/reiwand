@@ -89,6 +89,12 @@ fn library_and_repository_options() {
     assert_eq!((c.library.watch, c.library.thumb_cache_mb, c.repos.auto_refresh), (true, 1024, false));
     let c = Config::parse(&Config::complete("[library]\nthumb_cache_mb = 1")).unwrap();
     assert_eq!(c.clone().normalize(), ["library.thumb_cache_mb"]);
+    assert_eq!(Config::default().library.picture_cache_mb, 5120);
+    let mut c = Config::default();
+    c.set_option("library.picture_cache_mb", "20480").unwrap();
+    assert!(c.set_option("library.picture_cache_mb", "100").is_err());
+    assert!(c.set_option("library.picture_cache_mb", "70000").is_err());
+    assert_eq!(c.library.picture_cache_mb, 20480);
 }
 
 #[test]

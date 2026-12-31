@@ -16,11 +16,12 @@ const PARTS: [&str; 7] = ["geometry", "ops", "masks", "span", "depth", "parallax
 const EDIT_BYTES: usize = 64 << 10;
 pub const GPU: &str = "render.gpu";
 pub const QUALITY: &str = "playback.quality";
-pub const DEVICE_KEYS: [&str; 11] = [
+pub const DEVICE_KEYS: [&str; 12] = [
     "playback.volume",
     "playback.muted",
     "playback.software_parallax",
     "library.thumb_cache_mb",
+    "library.picture_cache_mb",
     DOWNLOADS,
     GPU,
     QUALITY,

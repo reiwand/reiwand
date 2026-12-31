@@ -10,6 +10,10 @@ pub(crate) fn first_load(
     if !path.exists() {
         Config::first_start(path).context("cannot write the first configuration")?;
     }
+    if let Some(kept) = reiwand_core::upgrade::upgrade(path).context("cannot convert the configuration")? {
+        tracing::info!("the configuration was converted to this version; the earlier file is kept beside it");
+        tracing::debug!(kept = %kept.display(), "earlier configuration");
+    }
     let loaded = crate::controls::load(path, store, true);
     if let Err(e @ reiwand_core::ConfigError::Format { .. }) = &loaded {
         anyhow::bail!("{e}");

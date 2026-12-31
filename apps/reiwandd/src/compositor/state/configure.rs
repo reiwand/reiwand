@@ -1,9 +1,9 @@
-use super::super::output::{Output, Shown, Sink};
+use super::super::output::{Output, Shown, Tone};
 use super::super::pictures::{self, Developed, Made};
 use super::super::scene::SceneState;
-use super::super::surface::Screen;
 use super::super::{Content, Picture, Settings, Spec};
 use super::State;
+use super::arrive::Arrival;
 use image::RgbaImage;
 use reiwand_core::Fit;
 use std::sync::Arc;
@@ -23,12 +23,10 @@ impl State {
             _ => None,
         });
         let clock = super::super::scene::clock::clock_for(&self.outputs, &name, &spec.content);
+        let waited = self.waiting.remove(&name);
         let mut current = self.outputs.get_mut(&name).filter(|o| o.size == size);
-        if let Some(o) = current.as_deref_mut().filter(|o| o.shown.tone != spec.tone) {
-            (o.shown.tone, o.dirty, o.stale, o.composed) = (spec.tone, true, true, None);
-        }
-        if current.as_ref().is_some_and(|o| o.shown.matches(&spec)) {
-            return;
+        if let Some(o) = current.as_deref_mut().filter(|o| o.shown.matches(&spec)) {
+            return toned(o, spec.tone);
         }
         if let Some(o) = current.as_deref_mut()
             && let (Content::Scene(old), Content::Scene(new)) = (&o.shown.content, &spec.content)
@@ -41,7 +39,7 @@ impl State {
             scene.link(&mut self.scripts, &name);
             super::super::feed::declare(&name, Some(scene));
             o.shown.content = spec.content;
-            return;
+            return toned(o, spec.tone);
         }
         if let Some(o) = current.as_deref_mut()
             && let (Some(old), Some(new)) = (o.shown.content.page(), spec.content.page())
@@ -50,6 +48,10 @@ impl State {
         {
             super::super::feed::declare_page(&name, new);
             o.shown.content = spec.content;
+            return toned(o, spec.tone);
+        }
+        if let Some(waiting) = waited.and_then(|waiting| waiting.again(size, &spec)) {
+            self.waiting.insert(name, waiting);
             return;
         }
         let same = |o: &&mut Output| o.shown.fit == spec.fit && o.shown.content.same_look(&spec.content);
@@ -71,7 +73,6 @@ impl State {
             Content::Scene(s) => {
                 let mut scene = SceneState::new(s.clone(), self.power);
                 scene.remember(self.levels.kept(&scene), self.power);
-                scene.link(&mut self.scripts, &name);
                 scene.calm(self.motion.calm);
                 scene.guard(self.settings.flash_guard);
                 resume.into_iter().for_each(|time| scene.resume(time));
@@ -80,32 +81,8 @@ impl State {
             }
             _ => None,
         };
-        match content.page() {
-            Some(page) => super::super::feed::declare_page(&name, page),
-            None => super::super::feed::declare(&name, scene.as_ref()),
-        }
         let shown = Shown { content, fit, background, image, uv, transition, relief, scene, tone };
-        let cut = kind == reiwand_core::TransitionKind::None;
-        let transition = !cut && !transition.unwrap_or(self.settings.transition).is_zero();
-        let reduced = self.settings.less_motion.reduces(self.motion.calm);
-        match self.outputs.get_mut(&name) {
-            Some(output) => {
-                let (passing, told) = super::super::crossing::choose(&output.shown, &shown, kind, reduced);
-                output.show(shown, size, transition, self.exporter.is_streaming(&name));
-                output.begin(passing, told, transition, (self.renderer, &self.tx));
-            }
-            None => {
-                let sink =
-                    self.windows.remove(&name).map_or(Sink::Stream(None), |w| Sink::Surface(Screen::new(w)));
-                let nothing = name.starts_with(reiwand_core::config::PRIVATE_PREFIX)
-                    && matches!(shown.content, Content::Color);
-                let mut output = Output::new(size, shown, sink, refresh);
-                output.blank = nothing;
-                self.outputs.insert(name.clone(), output);
-            }
-        }
-        self.pictures.prune(&self.outputs);
-        self.follow(&name);
+        self.receive(name, Arrival { shown, size, kind, refresh });
     }
 
     fn upload(
@@ -147,5 +124,11 @@ impl State {
     pub(in crate::compositor) fn hush(&self) {
         let heard = (self.settings, self.locked);
         self.players.values().for_each(|slot| slot.hush(heard));
+    }
+}
+
+fn toned(output: &mut Output, tone: Tone) {
+    if output.shown.tone != tone {
+        (output.shown.tone, output.dirty, output.stale, output.composed) = (tone, true, true, None);
     }
 }

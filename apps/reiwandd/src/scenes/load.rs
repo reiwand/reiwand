@@ -1,4 +1,4 @@
-use super::{DECODED, FONTS, IMAGES, ScenePack, VIDEOS, bank, image, kind, listens};
+use super::{DECODED, FONTS, IMAGES, ScenePack, VIDEOS, bank, kind, listens};
 use crate::compositor::Reel;
 use crate::daemon::Daemon;
 use crate::sceneprops::Props;
@@ -11,6 +11,14 @@ use std::sync::Arc;
 
 impl Daemon {
     pub fn scene_pack(&self, wpak: &Path) -> anyhow::Result<Arc<ScenePack>> {
+        self.scene_pack_while(wpak, &|| true)
+    }
+
+    pub fn scene_pack_while(
+        &self,
+        wpak: &Path,
+        wanted: &(dyn Fn() -> bool + Sync),
+    ) -> anyhow::Result<Arc<ScenePack>> {
         let meta = std::fs::metadata(wpak)?;
         let stamp = (meta.mtime(), meta.len());
         let cached =
@@ -28,11 +36,17 @@ impl Daemon {
         package.manifest.pace(&mut scene);
         let (mut assets, mut videos, mut sounds) = (SceneAssets::default(), Vec::new(), Vec::new());
         let mut decoded = reiwand_render::Pictures::new(DECODED, reiwand_render::picture_limits());
+        let kept = (&self.store.pictures, self.state().config.library.picture_cache_mb);
+        let warmed = super::warm::Warmed::of(kept, &scene, wanted, |file| package.read_file(file))?;
+        let passed = || anyhow::anyhow!("{} is no longer the wallpaper to show", wpak.display());
+        let mut warmed = warmed.ok_or_else(passed)?;
+        let still = warmed.still();
         for (id, asset) in &scene.assets {
+            anyhow::ensure!(wanted(), passed());
             let ext = kind(&asset.path);
             if IMAGES.contains(&ext.as_str()) {
-                let read = |file: &str| Ok(package.read_file(file)?);
-                decoded.add::<anyhow::Error>((&mut assets, id, asset), read, image)?;
+                let read = |file: &str| warmed.file(file).map_or_else(|| Ok(package.read_file(file)?), Ok);
+                decoded.add::<anyhow::Error>((&mut assets, id, asset), read, still.clone())?;
             } else if FONTS.contains(&ext.as_str()) {
                 assets.fonts.insert(id.clone(), Arc::new(package.read_asset(&asset.path)?));
             } else if VIDEOS.contains(&ext.as_str()) || scene.sounds().any(|s| s.clips().any(|c| c == id)) {
@@ -51,6 +65,7 @@ impl Daemon {
                 }
             }
         }
+        warmed.settle();
         anyhow::ensure!(
             !assets.overfull(&scene),
             "the images of {} are too large once decoded",

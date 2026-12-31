@@ -1,7 +1,7 @@
 use serde_json::Value;
 use std::collections::BTreeMap;
 
-pub const DEVICE_KEYS: [&str; 19] = [
+pub const DEVICE_KEYS: [&str; 20] = [
     "playback.hdr",
     "layout.bezel_mm",
     "playback.volume",
@@ -9,6 +9,7 @@ pub const DEVICE_KEYS: [&str; 19] = [
     "playback.software_parallax",
     "playback.max_fps",
     "library.thumb_cache_mb",
+    "library.picture_cache_mb",
     "models.allow_download",
     "render.gpu",
     "playback.quality",

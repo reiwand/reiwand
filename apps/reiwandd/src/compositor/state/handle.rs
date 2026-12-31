@@ -13,6 +13,7 @@ impl State {
                 crate::rgb::want(&output, false);
                 crate::rgb::note(&output, None);
                 drop((self.outputs.remove(&output), self.windows.remove(&output)));
+                self.waiting.remove(&output);
                 self.pictures.prune(&self.outputs);
                 self.follow(&output);
             }
@@ -104,7 +105,7 @@ impl State {
                 let now = std::time::Instant::now();
                 done.send(crate::compositor::pages::snap::take(self.pages.values_mut(), &output, now)).ok();
             }
-            Command::Wake => {}
+            Command::Wake => self.arrive_built(),
             Command::Settle(done) => self.settling.push(done),
             Command::Clear(dir, done) => self.clear_page(dir, done),
             Command::Quit => return false,

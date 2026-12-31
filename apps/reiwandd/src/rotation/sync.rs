@@ -128,8 +128,8 @@ impl Daemon {
         };
         let changed: Vec<String> = playing.keys().filter(|o| moved(o)).cloned().collect();
         let outputs: HashSet<&String> = before.keys().chain(playing.keys()).collect();
-        let touched: Vec<String> =
-            outputs.into_iter().filter(|o| before.get(*o) != playing.get(*o)).cloned().collect();
+        let touched = outputs.into_iter().filter(|o| before.get(*o) != playing.get(*o));
+        let touched: Vec<String> = touched.filter(|o| !changed.contains(*o)).cloned().collect();
         self.state().playing = playing;
         if !touched.is_empty() {
             self.changes.changed("state", touched);

@@ -55,7 +55,7 @@ pub struct Resolved {
 pub const PRIVATE_PREFIX: &str = "preview:";
 
 impl Config {
-    pub const FORMAT: u32 = 1;
+    pub const FORMAT: u32 = 2;
 
     pub fn normalize(&mut self) -> Vec<String> {
         let before = self.options();
@@ -63,6 +63,8 @@ impl Config {
         self.rgb = std::mem::take(&mut self.rgb).sanitized();
         self.transition.duration_ms = self.transition.duration_ms.min(Transition::MAX_MS);
         self.library.thumb_cache_mb = self.library.thumb_cache_mb.clamp(Library::MIN_MB, Library::MAX_MB);
+        self.library.picture_cache_mb =
+            self.library.picture_cache_mb.clamp(Library::MIN_PICTURES_MB, Library::MAX_PICTURES_MB);
         self.layout.bezel_mm = self.layout.bezel_mm.clamp(0.0, Layout::MAX_BEZEL_MM).max(0.0);
         self.layout.tidy();
         let changed = |(key, value): (String, toml::Value)| (before.get(&key) != Some(&value)).then_some(key);

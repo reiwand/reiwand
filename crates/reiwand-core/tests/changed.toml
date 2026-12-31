@@ -27,6 +27,7 @@ when_locked = true
 [library]
 watch = true
 thumb_cache_mb = 512
+picture_cache_mb = 5120
 hide_mature = false
 show_mature = false
 

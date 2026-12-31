@@ -9,6 +9,9 @@ FocusScope {
     readonly property var sizes: [128, 256, 512, 1024, 2048, 4096, 8192]
     readonly property int cache: Number(options["library.thumb_cache_mb"])
     readonly property var cached: sizes.includes(cache) ? sizes : sizes.concat([cache]).sort((a, b) => a - b)
+    readonly property var rooms: [1024, 2048, 5120, 10240, 20480, 40960]
+    readonly property int room: Number(options["library.picture_cache_mb"])
+    readonly property var roomed: rooms.includes(room) ? rooms : rooms.concat([room]).sort((a, b) => a - b)
 
     readonly property bool wanted: options["shortcuts.enabled"] === true
     property string desk: ""
@@ -130,6 +133,15 @@ FocusScope {
             options: part.cached.map(size => size >= 1024 && size % 1024 === 0 ? App.tr("%1 GB", size / 1024) : App.tr("%1 MB", size))
             current: Math.max(0, part.cached.indexOf(part.cache))
             onChosen: index => App.act("SetOption", ["library.thumb_cache_mb", String(part.cached[index])])
+        }
+
+        ListRow {
+            text: App.tr("Scene picture cache")
+            note: App.tr("Scenes shown before appear sooner")
+            kind: "choice"
+            options: part.roomed.map(size => size % 1024 === 0 ? App.tr("%1 GB", size / 1024) : App.tr("%1 MB", size))
+            current: Math.max(0, part.roomed.indexOf(part.room))
+            onChosen: index => App.act("SetOption", ["library.picture_cache_mb", String(part.roomed[index])])
         }
 
         ListRow {

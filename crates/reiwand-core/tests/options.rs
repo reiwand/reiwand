@@ -24,7 +24,7 @@ fn settings_sections() {
 #[test]
 fn options_are_listed_and_validated() {
     let mut c = Config::default();
-    assert_eq!(c.options().len(), 39);
+    assert_eq!(c.options().len(), 40);
     assert!(!c.media.remote_covers && c.repos.vote_counts && !c.repos.auto_update);
     c.set_option("repos.auto_update", "true").unwrap();
     assert!(c.repos.auto_update && c.set_option("repos.auto_update", "soon").is_err());
@@ -69,6 +69,7 @@ fn options_are_listed_and_validated() {
         ("playback.max_fps", "241"),
         ("playback.max_fps", "fast"),
         ("library.thumb_cache_mb", "big"),
+        ("library.picture_cache_mb", "big"),
         ("playback.volume", "3"),
         ("layout.bezel_mm", "-1"),
         ("layout.bezel_mm", "nan"),

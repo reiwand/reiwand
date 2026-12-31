@@ -16,6 +16,7 @@ impl Daemon {
             self.library_changed(Vec::new());
         }
         self.thumbs.prune(u64::from(self.state().config.library.thumb_cache_mb) << 20);
+        self.store.pictures.prune(u64::from(self.state().config.library.picture_cache_mb) << 20);
         let packages = self.store.read(|lib| lib.search("kind:package", now(), 0, u32::MAX));
         let Ok(packages) = packages else { return };
         let kept: HashSet<PathBuf> = packages.iter().map(|i| self.blob(&i.path, i.mtime, i.size)).collect();
@@ -30,6 +31,12 @@ impl Daemon {
     }
 
     pub fn refresh_items(&self) {
+        if self.items_found() {
+            self.changes.changed("state", Vec::new());
+        }
+    }
+
+    pub(crate) fn items_found(&self) -> bool {
         let paths: Vec<PathBuf> = {
             let st = self.state();
             let sections = std::iter::once(&st.config.default).chain(st.config.outputs.values());
@@ -40,12 +47,7 @@ impl Daemon {
             Ok(paths.iter().filter_map(uid).collect())
         };
         let found = self.store.read(find).unwrap_or_default();
-        let changed = {
-            let mut st = self.state();
-            std::mem::replace(&mut st.items, found) != st.items
-        };
-        if changed {
-            self.changes.changed("state", Vec::new());
-        }
+        let mut st = self.state();
+        std::mem::replace(&mut st.items, found) != st.items
     }
 }

@@ -12,6 +12,7 @@ pub struct Store {
     pub error: Option<String>,
     writer: Mutex<Option<Library>>,
     reader: Mutex<Option<Library>>,
+    pub pictures: std::sync::Arc<crate::ready::Ready>,
 }
 
 pub fn private_dir(path: &Path) -> std::io::Result<()> {
@@ -42,7 +43,8 @@ impl Store {
             }
         };
         let (writer, reader) = connections.unzip();
-        Store { data, cache, error, writer: Mutex::new(writer), reader: Mutex::new(reader) }
+        let pictures = crate::ready::Ready::new(&cache).into();
+        Store { data, cache, error, writer: Mutex::new(writer), reader: Mutex::new(reader), pictures }
     }
 
     pub fn files(&self) -> PathBuf {

@@ -155,17 +155,26 @@ impl Default for Pause {
 pub struct Library {
     pub watch: bool,
     pub thumb_cache_mb: u32,
+    pub picture_cache_mb: u32,
     pub hide_mature: bool,
     pub show_mature: bool,
 }
 
 impl Default for Library {
     fn default() -> Self {
-        Self { watch: true, thumb_cache_mb: 512, hide_mature: false, show_mature: false }
+        Self {
+            watch: true,
+            thumb_cache_mb: 512,
+            picture_cache_mb: 5120,
+            hide_mature: false,
+            show_mature: false,
+        }
     }
 }
 
 impl Library {
     pub const MIN_MB: u32 = 64;
     pub const MAX_MB: u32 = 8192;
+    pub const MIN_PICTURES_MB: u32 = 256;
+    pub const MAX_PICTURES_MB: u32 = 65536;
 }

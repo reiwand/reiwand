@@ -11,6 +11,12 @@ impl Daemon {
         &self,
         change: impl FnOnce(&mut Config) -> Result<(), String>,
     ) -> anyhow::Result<()> {
+        self.keep_config(change)?;
+        self.publish();
+        Ok(())
+    }
+
+    fn keep_config(&self, change: impl FnOnce(&mut Config) -> Result<(), String>) -> anyhow::Result<()> {
         let settings = {
             let mut st = self.state();
             let mut config = st.config.clone();
@@ -30,8 +36,7 @@ impl Daemon {
         };
         self.compositor.set_settings(settings);
         self.apply_activity();
-        self.refresh_items();
-        self.publish();
+        self.items_found();
         Ok(())
     }
 
@@ -122,7 +127,7 @@ impl Daemon {
         output: &str,
         change: impl FnOnce(&mut Config) -> Result<(), String>,
     ) -> anyhow::Result<()> {
-        self.update_config(change)?;
+        self.keep_config(change)?;
         self.state().held.retain(|name, _| !output.is_empty() && name != output);
         self.take_back_from_plasma();
         let all = output.is_empty() || crate::edits::spans(&self.state());

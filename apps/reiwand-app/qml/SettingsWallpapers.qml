@@ -73,6 +73,9 @@ FocusScope {
             "text": App.tr("Thumbnail cache")
         },
         {
+            "text": App.tr("Scene picture cache")
+        },
+        {
             "text": App.tr("Show the number of votes")
         },
         {

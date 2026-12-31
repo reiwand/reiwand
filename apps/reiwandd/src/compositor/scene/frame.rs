@@ -53,16 +53,7 @@ impl SceneState {
             renderer.refresh_scene(view, (&self.spec.pack.scene, self.runtime.props()), &assets)?;
         }
         if self.view.is_none() {
-            let mut view = renderer.scene_view(
-                &self.spec.pack.scene,
-                &assets(&self.spec, &self.media.covers),
-                self.runtime.props(),
-            )?;
-            view.decode_aside(true);
-            if view.gpu_particles() == Some(false) {
-                tracing::debug!("particles run on the CPU with a smaller budget");
-            }
-            self.view = Some(view);
+            self.build(renderer)?;
         }
         let (listing, fps) = (self.listing_wake(now), self.fps(power, refresh));
         let view = self.view.as_mut().expect("created above");

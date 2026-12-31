@@ -79,6 +79,7 @@ pub struct Daemon {
     pub(crate) accounts: crate::accounts::Book,
     pub(crate) turned: Notify,
     pub(crate) gpus: crate::gpus::Gpus,
+    pub(crate) turns: crate::asks::Turns,
 }
 
 impl Daemon {
@@ -147,6 +148,7 @@ impl Daemon {
             accounts: Default::default(),
             turned: Notify::new(),
             gpus,
+            turns: Default::default(),
         };
         daemon.refresh_items();
         Ok(daemon)

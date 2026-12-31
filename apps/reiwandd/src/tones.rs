@@ -1,4 +1,5 @@
 use crate::daemon::Daemon;
+use image::RgbaImage;
 use image::imageops::FilterType;
 use reiwand_core::model::Tones;
 use reiwand_palette::{Palette, derive};
@@ -8,10 +9,19 @@ const WIDTH: u32 = 96;
 const HEIGHT: u32 = 54;
 const POSTER: u32 = 256;
 
-fn tones_of(poster: &Path) -> Option<Tones> {
-    let small = image::open(poster).ok()?.resize_exact(WIDTH, HEIGHT, FilterType::Triangle).to_rgb8();
+fn tones_in(image: &image::DynamicImage) -> Option<Tones> {
+    let small = image.resize_exact(WIDTH, HEIGHT, FilterType::Triangle).to_rgb8();
     let set = derive(small.as_raw(), 3, WIDTH as usize, HEIGHT as usize)?;
     Some(published(&set))
+}
+
+fn tones_of(poster: &Path) -> Option<Tones> {
+    tones_in(&image::open(poster).ok()?)
+}
+
+fn tones_shown(pixels: &RgbaImage) -> Option<Tones> {
+    let small = image::imageops::resize(pixels, WIDTH, HEIGHT, FilterType::Triangle);
+    tones_in(&image::DynamicImage::ImageRgba8(small))
 }
 
 fn published(p: &Palette) -> Tones {
@@ -36,11 +46,19 @@ impl Daemon {
         self.thumbs.cached(&item, POSTER)
     }
 
-    pub(crate) fn retone(&self, output: &str, shown: Option<&Path>) {
-        let tones = shown.and_then(|path| self.poster(path)).and_then(|poster| tones_of(&poster));
-        if let Some(info) = self.state().outputs.get_mut(output) {
-            (info.tones, info.shown) = (tones, shown.map(Path::to_path_buf));
-        }
+    pub(crate) fn tones(
+        &self,
+        output: &str,
+        shown: Option<&Path>,
+        pixels: Option<&RgbaImage>,
+    ) -> Option<Tones> {
+        let kept = || {
+            let st = self.state();
+            let info = st.outputs.get(output).filter(|info| info.shown.as_deref() == shown)?;
+            info.tones.clone()
+        };
+        let read = || shown.and_then(|path| self.poster(path)).and_then(|poster| tones_of(&poster));
+        pixels.and_then(tones_shown).or_else(kept).or_else(read)
     }
 
     pub(crate) fn retone_waiting(&self) {
@@ -82,5 +100,10 @@ mod tests {
             ["mist", "mist_low", "moon", "moon_deep", "night", "night_high", "night_line", "veil"]
         );
         assert!(tones_of(&dir.path().join("none.png")).is_none());
+        let decoded = image::open(&path).unwrap().to_rgba8();
+        assert_eq!(
+            serde_json::to_value(tones_shown(&decoded)).unwrap(),
+            serde_json::to_value(&tones).unwrap()
+        );
     }
 }

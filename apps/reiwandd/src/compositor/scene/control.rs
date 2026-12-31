@@ -1,11 +1,41 @@
+use super::super::power::Power;
 #[cfg(test)]
 use super::super::scripts::Link;
 use super::SceneState;
-use reiwand_render::{Renderer, SceneView};
+use reiwand_render::{RenderError, Renderer, SceneView};
 use reiwand_scene::Uses;
 use std::time::Instant;
 
+type Size = (u32, u32);
+
 impl SceneState {
+    pub(in crate::compositor) fn prepare(
+        &mut self,
+        renderer: &Renderer,
+        (frame, power): ((Size, u32), Power),
+    ) {
+        let drawn = self.render(renderer, frame, power, &Default::default(), true, Instant::now());
+        if let Err(e) = drawn {
+            tracing::debug!("the scene was not drawn ahead: {e}");
+        }
+        self.hold();
+    }
+
+    pub(super) fn build(&mut self, renderer: &Renderer) -> Result<(), RenderError> {
+        let assets = super::assets(&self.spec, &self.media.covers);
+        let view = renderer.scene_view(&self.spec.pack.scene, &assets, self.runtime.props())?;
+        self.install(view);
+        Ok(())
+    }
+
+    fn install(&mut self, mut view: SceneView) {
+        view.decode_aside(true);
+        if view.gpu_particles() == Some(false) {
+            tracing::debug!("particles run on the CPU with a smaller budget");
+        }
+        self.view = Some(view);
+    }
+
     pub(in crate::compositor) fn retry(&mut self) {
         if self.view.as_mut().is_some_and(SceneView::retry) {
             self.view = None;

@@ -17,7 +17,7 @@ three. Rows that open something lead to a place with a path; Esc goes back.
 | "Keyboard" | "Keyboard shortcuts" (the switch), "Change wallpaper with the keyboard" and "Previous wallpaper with the keyboard". |
 | "Wallpaper switcher" | "Apply the wallpaper of the switcher" and "Close the switcher without changing". |
 | "Repositories" | "News from the repositories" (only when you ask, look for them by itself or install them by itself) and "Show the number of votes". |
-| "Thumbnails and folders" | "Thumbnail cache" and "Watch the library". |
+| "Thumbnails and folders" | "Thumbnail cache", "Scene picture cache" and "Watch the library". |
 | "Making wallpapers" | "Light editor": the editor drawn as dark ink on light paper instead of its dark tones. Only the editor changes; the editor's View menu changes it too. |
 
 #### Lock screen

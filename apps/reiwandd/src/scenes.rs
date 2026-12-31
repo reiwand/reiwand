@@ -15,6 +15,7 @@ pub(crate) mod films;
 mod load;
 #[cfg(test)]
 mod tests;
+mod warm;
 
 const IMAGES: [&str; 9] = ["png", "jpg", "jpeg", "webp", "gif", "bmp", "ktx2", "hdr", "exr"];
 const FONTS: [&str; 5] = ["ttf", "otf", "ttc", "otc", "woff2"];
@@ -124,7 +125,7 @@ fn kind(path: &str) -> String {
     Path::new(path).extension().and_then(|e| e.to_str()).unwrap_or_default().to_ascii_lowercase()
 }
 
-pub fn image(bytes: Vec<u8>, linear: bool) -> anyhow::Result<RgbaImage> {
+pub fn image(bytes: impl AsRef<[u8]>, linear: bool) -> anyhow::Result<RgbaImage> {
     let reader = ImageReader::new(Cursor::new(bytes));
     Ok(reiwand_render::decode_asset(reader, reiwand_render::picture_limits(), linear)?)
 }

@@ -3,9 +3,6 @@ use crate::error::{Error, Result, failed, invalid, not_found};
 use crate::jobs::now;
 use crate::look::display;
 use crate::store::private_dir;
-use crate::wallpaper::modified;
-use anyhow::Context;
-use image::RgbaImage;
 use reiwand_core::Fit;
 use reiwand_core::dbus::error::FLASHING;
 use reiwand_core::model::PresetValue;
@@ -14,6 +11,8 @@ use std::io::Write;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+
+mod checked;
 
 pub fn target_output(output: &str) -> Result<String> {
     let output = output.trim();
@@ -75,7 +74,7 @@ impl Daemon {
         self.store.cache.join("blobs").join(name)
     }
 
-    pub fn media(&self, path: PathBuf) -> anyhow::Result<Media> {
+    pub fn media_while(&self, path: PathBuf, wanted: &(dyn Fn() -> bool + Sync)) -> anyhow::Result<Media> {
         if Kind::detect(&path) != Some(Kind::Package) {
             return Ok(if reiwand_video::is_video(&path) {
                 Media::Video(path, None)
@@ -86,7 +85,7 @@ impl Daemon {
         let revoked = self.state().installed.iter().any(|i| i.path == path && i.revoked.is_some());
         anyhow::ensure!(!revoked, "the package is revoked");
         match reiwand_format::peek(&path)?.kind {
-            reiwand_format::Kind::Scene => return self.scene_pack(&path).map(Media::Scene),
+            reiwand_format::Kind::Scene => return self.scene_pack_while(&path, wanted).map(Media::Scene),
             reiwand_format::Kind::Web => return self.web_pack(&path).map(Media::Web),
             _ => {}
         }
@@ -132,7 +131,11 @@ impl Daemon {
 
     pub fn apply(&self, uid: &str, output: &str, fit: &str, preset: &str) -> Result<()> {
         let (output, fit) = (target_output(output)?, parse_fit(fit)?);
+        let ask = self.turns.asked.ask(&output);
         let _packages = crate::compositor::lock(&crate::packages::PACKAGES);
+        if ask.passed() {
+            return Ok(());
+        }
         let (item, preset) =
             self.store.read(|lib| Ok::<_, Error>((lib.item(uid)?, find_preset(lib, uid, preset)?)))?;
         self.showable(&item)?;
@@ -150,17 +153,25 @@ impl Daemon {
         let spans = crate::look::author(&shown).0 == Some(Fit::Span);
         let own = || (scene && !spans).then(|| crate::decode::open(&item.path).ok()?.scene().ok()).flatten();
         let fit = fit.or(shown.fit).or_else(|| own().map(|s| s.canvas.fit));
-        let _decoded = self.check_media(&item.path)?;
-        self.state().decks.again(&item.path);
-        self.change_output(&output, |c| {
-            c.set_image(&output, item.path.clone(), fit);
-            background.as_deref().map_or(Ok(()), |color| c.set_background(&output, color))?;
-            match output.as_str() {
-                "" => c.default.preset = preset,
-                name => c.outputs.entry(name.into()).or_default().preset = preset,
-            }
-            Ok(())
-        })?;
+        let _decoded = match self.check_media_while(&item.path, &|| !ask.passed()) {
+            Err(_) if ask.passed() => return Ok(()),
+            checked => checked?,
+        };
+        let shown = || {
+            self.state().decks.again(&item.path);
+            self.change_output(&output, |c| {
+                c.set_image(&output, item.path.clone(), fit);
+                background.as_deref().map_or(Ok(()), |color| c.set_background(&output, color))?;
+                match output.as_str() {
+                    "" => c.default.preset = preset,
+                    name => c.outputs.entry(name.into()).or_default().preset = preset,
+                }
+                Ok(())
+            })
+        };
+        if ask.settle(shown).transpose()?.is_none() {
+            return Ok(());
+        }
         let shown: Vec<String> = self
             .state()
             .outputs
@@ -177,18 +188,5 @@ impl Daemon {
             Err(e) => tracing::warn!("the wallpaper is shown, but its use was not recorded: {e}"),
         }
         Ok(())
-    }
-
-    pub fn check_media(&self, path: &Path) -> anyhow::Result<Option<Arc<RgbaImage>>> {
-        anyhow::ensure!(path.is_file(), "{} is not a file", path.display());
-        let file = match self.media(path.to_owned())? {
-            Media::Picture(file) => return Ok(Some(self.load_image(&file, modified(&file)?, None)?)),
-            Media::Scene(_) => return Ok(None),
-            Media::Web(_) => return crate::pages::available().map(|_| None).map_err(|e| anyhow::anyhow!(e)),
-            Media::Video(file, _) => file,
-        };
-        let size = reiwand_video::probe(&file).with_context(|| format!("cannot play {}", path.display()))?;
-        tracing::debug!(path = %path.display(), ?size, "video accepted");
-        Ok(None)
     }
 }

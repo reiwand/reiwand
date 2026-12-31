@@ -78,6 +78,7 @@ fn options() -> Vec<Field> {
         flag("library.hide_mature"),
         flag("library.show_mature"),
         range(option("library.thumb_cache_mb", FieldKind::Int), 64.0, 8192.0, Some(1.0)),
+        range(option("library.picture_cache_mb", FieldKind::Int), 256.0, 65536.0, Some(1.0)),
         flag("repos.auto_refresh"),
         flag("repos.auto_update"),
         flag("repos.vote_counts"),

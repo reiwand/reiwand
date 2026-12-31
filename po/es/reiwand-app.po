@@ -16313,6 +16313,15 @@ msgid "Thumbnail cache"
 msgstr "Caché de miniaturas"
 
 #: apps/reiwand-app/qml/SettingsMore.qml
+#: apps/reiwand-app/qml/SettingsWallpapers.qml
+msgid "Scene picture cache"
+msgstr "Caché de imágenes de escenas"
+
+#: apps/reiwand-app/qml/SettingsMore.qml
+msgid "Scenes shown before appear sooner"
+msgstr "Las escenas ya mostradas aparecen antes"
+
+#: apps/reiwand-app/qml/SettingsMore.qml
 msgid "They are made again when needed"
 msgstr "Se vuelven a hacer cuando hacen falta"
 
