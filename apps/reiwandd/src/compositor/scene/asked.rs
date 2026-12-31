@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 #[test]
 fn a_script_is_asked_with_the_clock_and_the_pointer_of_the_frame_to_draw() {
-    let text = r##"{ "schema": "reiwand.scene/1", "canvas": { "size": [160, 90] },
+    let text = r##"{ "schema": "reiwand.scene/2", "canvas": { "size": [160, 90] },
       "layers": [{ "id": "back", "type": "solid", "color": "#203040", "size": [160, 90] }] }"##;
     let scene = Scene::from_json(&crate::whole::scene(text)).unwrap();
     let pack = Arc::new(ScenePack::bare(scene, Default::default(), Vec::new()));
