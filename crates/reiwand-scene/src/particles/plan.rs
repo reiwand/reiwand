@@ -119,6 +119,7 @@ impl Swarm {
         (self.warming, self.clock) = (warming, Some(now));
         if n > 0 {
             self.steps.clear();
+            self.overs.clear();
             self.stamp += 1;
             (0..n).for_each(|_| self.step(systems, flock, dt));
         }

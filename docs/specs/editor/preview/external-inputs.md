@@ -27,7 +27,12 @@ system), the `count` of that birth within the emitter since the scene started (0
 restarts) and, for a child system, the number of the `parent` particle. The order is
 fixed for the same scene, seed and step: systems in scene order, a child after its parent, emitters in order, births in
 count order. A birth is asked before the engine checks for room, so a birth dropped because the system is full was
-still asked.
+still asked: the births of a burst or of the steady rate above the `capacity`, the ones `max_per_step` held back and
+the capacity then drops, and the births of a child system that is full or past the `max` of its link. They are asked
+after the births of their emitter that the step keeps, take the next counts and draw nothing, so the `count` of a
+later birth does not depend on the room there was. What the engine never makes is not a birth and is not asked: the
+children of a parent whose `probability` draw fails, and what goes beyond the limits of the engine itself (1000 births
+of an emitter for one parent in a step, 1024 parents of a step).
 
 Every value of `BirthGiven` is optional, and an absent one is drawn by the engine as usual. Each value of a birth has a
 draw of its own, so giving one never moves another, and a source that answers nothing draws the same bytes as no

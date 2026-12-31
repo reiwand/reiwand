@@ -13,6 +13,7 @@ mod depths;
 mod drives;
 mod each;
 mod exact;
+mod full;
 mod given;
 mod kin;
 mod looks;
@@ -82,7 +83,14 @@ impl Fly {
                 let names: Vec<&str> = self.rt.scene.particles.keys().map(String::as_str).collect();
                 let births =
                     self.inputs.as_mut().map(|i| (names.as_slice(), &mut **i as &mut dyn BirthInputs));
-                Cloud::brood_given(&mut self.clouds, &sims, &self.bake.hosts, &self.bake.points, births);
+                Cloud::brood_given(
+                    &mut self.clouds,
+                    &sims,
+                    &self.bake.hosts,
+                    &self.bake.points,
+                    swarm.over(j),
+                    births,
+                );
             }
         }
         wake

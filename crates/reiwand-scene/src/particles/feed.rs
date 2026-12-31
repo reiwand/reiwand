@@ -16,15 +16,17 @@ impl Swarm {
             self.bases[k].ids[2] = count.wrapping_add(1);
             if sim.mode[0] == 0 {
                 let cap = sim.ids[3];
-                let mut total = 0u32;
+                let (mut total, mut over) = (0u32, [0u32; MAX_EMITTERS]);
                 for (e, em) in s.emitters.iter().take(MAX_EMITTERS).enumerate() {
                     self.timing(k, e, em);
                     let sim_t = self.sim;
                     let f = &mut self.feeds[k][e];
-                    let mut n = 0u32;
+                    let (mut n, mut lost) = (0u32, 0u32);
                     if f.on {
-                        f.owed = (f.owed + f.rate * dt).min(cap as f32);
+                        let due = f.owed + f.rate * dt;
+                        f.owed = due.min(cap as f32);
                         n = f.owed as u32;
+                        lost = (due as u32).saturating_sub(n);
                         f.owed -= n as f32;
                         n = n.saturating_add(std::mem::take(&mut f.pending));
                         for (i, b) in em.bursts.iter().enumerate().take(MAX_BURSTS) {
@@ -49,11 +51,14 @@ impl Swarm {
                     }
                     if let Some(most) = em.max_per_step {
                         let f = &mut self.feeds[k][e];
-                        f.pending = f.pending.saturating_add(n.saturating_sub(most)).min(cap);
+                        let held = f.pending.saturating_add(n.saturating_sub(most));
+                        f.pending = held.min(cap);
+                        lost = lost.saturating_add(held - f.pending);
                         n = n.min(most);
                     }
                     let before = total;
                     total = total.saturating_add(n).min(cap);
+                    over[e] = lost.saturating_add(n - (total - before));
                     sim.births[e] = total;
                     let f = &mut self.feeds[k][e];
                     sim.orders[e] = f.sequence;
@@ -61,6 +66,9 @@ impl Swarm {
                 }
                 sim.births[s.emitters.len().min(MAX_EMITTERS)..].fill(total);
                 self.bases[k].ids[1] = first.wrapping_add(total);
+                self.overs.push(over);
+            } else {
+                self.overs.push([0; MAX_EMITTERS]);
             }
             self.outlive(k, &sim, sim.total() > 0);
             self.steps.push(sim);

@@ -32,6 +32,7 @@ pub struct Swarm {
     pub stamp: u64,
     pub parts: usize,
     pub steps: Vec<Sim>,
+    pub(super) overs: Vec<[u32; MAX_EMITTERS]>,
     pub play: Play,
     pub warming: bool,
     pub(super) bases: Vec<Sim>,
@@ -106,5 +107,9 @@ impl Swarm {
 
     pub fn sim(&self, step: usize, part: usize) -> &Sim {
         &self.steps[step * self.parts + part]
+    }
+
+    pub fn over(&self, step: usize) -> &[[u32; MAX_EMITTERS]] {
+        &self.overs[step * self.parts..(step + 1) * self.parts]
     }
 }

@@ -47,4 +47,11 @@ impl super::Cloud {
             a.inputs.birth(&BirthAsked { system: a.system, emitter: e, count, parent })
         })
     }
+
+    pub(super) fn unplaced(&mut self, e: usize, parent: Option<u32>, n: u32, asker: &mut Option<Asker<'_>>) {
+        match asker {
+            Some(_) => (0..n).for_each(|_| _ = self.given(e, parent, asker)),
+            None => self.born[e.min(super::MAX_EMITTERS - 1)] += u64::from(n),
+        }
+    }
 }

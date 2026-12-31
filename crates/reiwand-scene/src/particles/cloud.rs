@@ -41,6 +41,7 @@ pub struct Cloud {
     school: super::school::School,
     order: Vec<(u32, u32)>,
     pub(super) born: [u64; super::MAX_EMITTERS],
+    pub(super) over: [u32; super::MAX_EMITTERS],
 }
 
 impl Cloud {
@@ -66,7 +67,7 @@ impl Cloud {
     }
 
     pub fn brood(clouds: &mut [Cloud], sims: &[Sim], hosts: &[Option<usize>], points: &[[f32; 2]]) {
-        Cloud::brood_given(clouds, sims, hosts, points, None);
+        Cloud::brood_given(clouds, sims, hosts, points, &vec![[0; super::MAX_EMITTERS]; sims.len()], None);
     }
 
     pub fn brood_given(
@@ -74,6 +75,7 @@ impl Cloud {
         sims: &[Sim],
         hosts: &[Option<usize>],
         points: &[[f32; 2]],
+        over: &[[u32; super::MAX_EMITTERS]],
         mut births: Option<(&[&str], &mut dyn BirthInputs)>,
     ) {
         for (p, sim) in sims.iter().enumerate().take(clouds.len()) {
@@ -82,6 +84,7 @@ impl Cloud {
             let asker = births.as_mut().and_then(|(names, inputs)| {
                 names.get(p).map(|system| Asker { system, inputs: &mut **inputs })
             });
+            rest[0].over = over[p];
             rest[0].advance(sim, host, points, asker);
         }
         clouds.iter_mut().for_each(|c| c.died.clear());

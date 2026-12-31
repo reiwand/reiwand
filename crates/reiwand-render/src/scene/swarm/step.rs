@@ -77,7 +77,7 @@ impl Swarms {
                         break;
                     }
                     (0..parts).for_each(|p| flight.sims[p] = bake.apply(p, swarm.sim(j, p)));
-                    self.births.brood(herd, flight);
+                    self.births.brood(herd, flight, swarm.over(j));
                 }
                 for (cloud, (sim, store)) in
                     flight.clouds.iter_mut().zip(flight.sims.iter().zip(&flight.stores))

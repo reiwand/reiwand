@@ -10,11 +10,23 @@ impl BirthsInput {
         BirthsInput(Some(Arc::new(Mutex::new(inputs))))
     }
 
-    pub(super) fn brood(&self, herd: &Herd, flight: &mut Flight) {
+    pub(super) fn brood(
+        &self,
+        herd: &Herd,
+        flight: &mut Flight,
+        over: &[[u32; reiwand_scene::MAX_EMITTERS]],
+    ) {
         let names: Vec<&str> = herd.names.iter().map(String::as_str).collect();
         let mut held = self.0.as_ref().map(|i| i.lock().unwrap_or_else(PoisonError::into_inner));
         let births = held.as_mut().map(|i| (names.as_slice(), &mut **i as &mut dyn BirthInputs));
-        Cloud::brood_given(&mut flight.clouds, &flight.sims, &herd.bake.hosts, &herd.bake.points, births);
+        Cloud::brood_given(
+            &mut flight.clouds,
+            &flight.sims,
+            &herd.bake.hosts,
+            &herd.bake.points,
+            over,
+            births,
+        );
     }
 }
 

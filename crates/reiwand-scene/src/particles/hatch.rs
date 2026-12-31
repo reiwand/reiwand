@@ -42,12 +42,15 @@ impl Cloud {
     ) {
         let asker = &mut asker;
         match (s.mode[0], host) {
-            (0, _) => (0..s.total()).for_each(|k| {
-                let e = (0..7).find(|e| k < s.births[*e]).unwrap_or(7);
-                let order = s.orders[e].wrapping_add(k - if e == 0 { 0 } else { s.births[e - 1] });
-                let given = self.given(e, None, asker);
-                let p = spawn(s, e, s.ids[1].wrapping_add(k), points, None, order, &given);
-                self.place(s, p);
+            (0, _) => self.over.into_iter().enumerate().for_each(|(e, lost)| {
+                let first = if e == 0 { 0 } else { s.births[e - 1] };
+                (first..s.births[e]).for_each(|k| {
+                    let given = self.given(e, None, asker);
+                    let order = s.orders[e].wrapping_add(k - first);
+                    let p = spawn(s, e, s.ids[1].wrapping_add(k), points, None, order, &given);
+                    self.place(s, p);
+                });
+                self.unplaced(e, None, lost, asker);
             }),
             (1, Some(h)) => h.spawned.iter().for_each(|ev| hatch(self, s, ev, points, asker)),
             (2, Some(h)) => h.died.iter().for_each(|ev| hatch(self, s, ev, points, asker)),
@@ -73,7 +76,8 @@ fn hatch(c: &mut Cloud, s: &Sim, ev: &Event, points: &[[f32; 2]], asker: &mut Op
         let steady = if s.mode[0] == 3 { first_steady(s, e, ev) } else { 0 };
         for b in 0..n.min(MAX_HATCH) {
             if c.hatched >= s.mode[2] || c.full(s) {
-                return;
+                c.unplaced(e, Some(ev.id), n.min(MAX_HATCH) - b, asker);
+                break;
             }
             c.hatched += 1;
             let id = pcg(ev.id ^ pcg(j ^ pcg(s.ids[2])));

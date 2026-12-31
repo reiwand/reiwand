@@ -102,7 +102,7 @@ particles/drive.rs	1	internal computation over runtime values
 particles/field.rs	1	lookup or text computation over runtime values
 particles/fit.rs	1	lookup or text computation over runtime values
 particles/flock.rs	4	field of runtime type Part, not part of a saved format (and 2 more kinds)
-particles/hatch.rs	3	runtime type, not serialized as a format (and 1 more kinds)
+particles/hatch.rs	2	runtime type, not serialized as a format (and 1 more kinds)
 particles/kept.rs	2	runtime type, not serialized as a format (and 1 more kinds)
 particles/lend.rs	1	internal computation over runtime values
 particles/pack.rs	3	runtime type, not serialized as a format (and 1 more kinds); an absent sphere `push` is the documented no push
