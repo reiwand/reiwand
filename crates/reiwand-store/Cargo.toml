@@ -64,3 +64,7 @@ required-features = ["sign"]
 [[test]]
 name = "bundled"
 required-features = ["sign"]
+
+[[test]]
+name = "earlier"
+required-features = ["sign"]

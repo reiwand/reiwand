@@ -1,6 +1,5 @@
 use crate::App;
 use crate::lang::{Lang, current};
-use reiwand_format::Limits;
 use serde_json::Value;
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock, PoisonError};
@@ -30,7 +29,7 @@ fn read(app: &App, at: &Found, lang: &str) -> Option<Said> {
         .map(|r| r.dir.join("packages").join(at.id).join(format!("{}.wpak", at.version)));
     let kept = ["held", "blobs"].map(|place| app.cfg.data.join(place).join(format!("{}.wpak", at.sha)));
     let path = published.into_iter().chain(kept).find(|p| p.is_file())?;
-    let m = reiwand_format::open(&path, &Limits::default()).ok()?.manifest;
+    let m = reiwand_format::peek(&path).ok()?;
     let wanted = [lang.to_owned()];
     Some((m.title_in(&wanted), m.pick(&m.description, &wanted))).filter(|(title, _)| !title.is_empty())
 }

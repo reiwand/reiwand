@@ -46,10 +46,15 @@ pub fn add(dir: &Path, wpak: &Path, author: Option<&str>, now: i64) -> Result<Ad
     let (root, mut catalog) = (load(dir, latest(dir)?.1)?, Catalog::load(dir)?);
     let size = fs::metadata(wpak)?.len();
     within("package size", size, root.policy.max_package_size)?;
-    let mut package = open(wpak, &Limits::default())?;
+    let mut staged = reiwand_format::Temp::new(&dir.join("packages").join("staged"), true)?;
+    let old = reiwand_format::upgrade::fresh(File::open(wpak)?, &mut staged.file, &Limits::default())?;
+    let mut package = match old {
+        true => reiwand_format::read(BufReader::new(staged.file.try_clone()?), &Limits::default())?,
+        false => open(wpak, &Limits::default())?,
+    };
     package.manifest.publishable()?;
     package.look_closer()?;
-    let author = signer(&mut package, &root, author, &catalog)?;
+    let author = signer(&mut package, old.then_some(wpak), &root, author, &catalog)?;
     let (id, version) = (package.manifest.id.clone(), package.manifest.version.clone());
     let added = Added { id: id.clone(), author, release: release(&mut package, dir, wpak, size, now)? };
     let index = catalog.packages.iter().position(|l| l.id == id).unwrap_or_else(|| {
@@ -115,6 +120,7 @@ type Opened = Package<BufReader<File>>;
 
 fn signer(
     package: &mut Opened,
+    first: Option<&Path>,
     root: &Root,
     author: Option<&str>,
     catalog: &Catalog,
@@ -134,7 +140,10 @@ fn signer(
         ensure(optional, || Error::Signature("the package must carry an author signature".into()))?;
         return Ok(None);
     }
-    let found = candidates.into_iter().find(|(_, keys)| verify_package(package, keys).is_ok());
+    let found = candidates.into_iter().find(|(_, keys)| match first {
+        Some(first) => reiwand_format::upgrade::signer(first, keys).is_ok(),
+        None => verify_package(package, keys).is_ok(),
+    });
     let found = found.ok_or_else(|| Error::Signature("no author key of this repository signed it".into()))?;
     Ok(Some(found.0))
 }

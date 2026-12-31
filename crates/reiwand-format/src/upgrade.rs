@@ -2,7 +2,7 @@ use crate::archive::{MAX_MANIFEST, raw};
 use crate::{Limits, MANIFEST, Result, check_path, place};
 use reiwand_scene::upgrade::upgraded;
 use std::fs::{self, File};
-use std::io::{BufReader, Seek, Write};
+use std::io::{BufReader, Read, Seek, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use zip::write::SimpleFileOptions;
@@ -40,35 +40,47 @@ fn keep(path: &Path, kept: &Path) -> Result<()> {
     Ok(())
 }
 
+type Found<R> = (ZipArchive<R>, String, String);
+
+fn found<R: Read + Seek>(reader: R) -> Option<Found<R>> {
+    let mut archive = ZipArchive::new(reader).ok()?;
+    let entry = raw(&mut archive, MANIFEST, MAX_MANIFEST).ok().and_then(|m| entry(&m))?;
+    let old = raw(&mut archive, &entry, MAX_SCENE).ok().and_then(|bytes| String::from_utf8(bytes).ok())?;
+    Some((archive, entry, upgraded(&old)?))
+}
+
+fn write<R: Read + Seek>(found: Found<R>, file: &mut File, limits: &Limits) -> Result<()> {
+    let (mut archive, entry, fresh) = found;
+    let mut zip = ZipWriter::new(&mut *file);
+    for index in 0..archive.len() {
+        let part = archive.by_index_raw(index)?;
+        if part.name()? != entry.as_str() {
+            zip.raw_copy_file(part)?;
+            continue;
+        }
+        let options = SimpleFileOptions::default()
+            .compression_method(CompressionMethod::Deflated)
+            .last_modified_time(DateTime::default())
+            .unix_permissions(0o644);
+        zip.start_file(entry.as_str(), options)?;
+        zip.write_all(fresh.as_bytes())?;
+    }
+    zip.finish()?.flush()?;
+    file.rewind()?;
+    crate::read(BufReader::new(file.try_clone()?), limits)?;
+    Ok(file.rewind()?)
+}
+
+pub fn fresh<R: Read + Seek>(old: R, file: &mut File, limits: &Limits) -> Result<bool> {
+    let Some(found) = found(old) else { return Ok(false) };
+    write(found, file, limits).map(|()| true)
+}
+
 pub fn package(path: &Path, limits: &Limits) -> Result<Option<PathBuf>> {
-    let Some(mut archive) = File::open(path).ok().and_then(|f| ZipArchive::new(BufReader::new(f)).ok())
-    else {
-        return Ok(None);
-    };
-    let Some(entry) = raw(&mut archive, MANIFEST, MAX_MANIFEST).ok().and_then(|m| entry(&m)) else {
-        return Ok(None);
-    };
-    let old = raw(&mut archive, &entry, MAX_SCENE).ok().and_then(|bytes| String::from_utf8(bytes).ok());
-    let Some(fresh) = old.and_then(|text| upgraded(&text)) else { return Ok(None) };
+    let Some(found) = File::open(path).ok().and_then(|f| found(BufReader::new(f))) else { return Ok(None) };
     let (kept, mode) = (kept(path), fs::metadata(path)?.permissions().mode());
     place(path, mode & 0o077 == 0, |file| {
-        let mut zip = ZipWriter::new(&mut *file);
-        for index in 0..archive.len() {
-            let part = archive.by_index_raw(index)?;
-            if part.name()? != entry.as_str() {
-                zip.raw_copy_file(part)?;
-                continue;
-            }
-            let options = SimpleFileOptions::default()
-                .compression_method(CompressionMethod::Deflated)
-                .last_modified_time(DateTime::default())
-                .unix_permissions(0o644);
-            zip.start_file(entry.as_str(), options)?;
-            zip.write_all(fresh.as_bytes())?;
-        }
-        zip.finish()?.flush()?;
-        file.rewind()?;
-        crate::read(BufReader::new(file.try_clone()?), limits)?;
+        write(found, file, limits)?;
         keep(path, &kept)
     })?;
     fs::set_permissions(path, fs::Permissions::from_mode(mode))?;
@@ -105,8 +117,12 @@ pub fn packages(root: &Path, limits: &Limits, done: &mut Vec<Converted>) {
 }
 
 pub fn signer(path: &Path, keys: &[(&str, &str)]) -> Result<String> {
+    signed(BufReader::new(File::open(path)?), keys)
+}
+
+pub fn signed<R: Read + Seek>(old: R, keys: &[(&str, &str)]) -> Result<String> {
     use crate::sign::{digest, hashed, manifest_comment, threshold};
-    let mut archive = ZipArchive::new(BufReader::new(File::open(path)?))?;
+    let mut archive = ZipArchive::new(old)?;
     let manifest = raw(&mut archive, MANIFEST, MAX_MANIFEST)?;
     let header: crate::Header = serde_json::from_slice(&manifest)?;
     let sig = String::from_utf8_lossy(&raw(&mut archive, crate::SIGNATURE, MAX_MANIFEST)?).into_owned();

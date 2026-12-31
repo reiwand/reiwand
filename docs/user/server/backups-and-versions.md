@@ -56,3 +56,9 @@ A change that breaks the format is a major version.
 Published packages are stored as their authors uploaded them; their signatures belong to each
 author. A client that downloads one with a manifest of another version rejects it. The author
 makes it again in the current format, signs it and uploads a new version.
+
+A scene of the previous scene format (`reiwand.scene/1`) is the exception: the server keeps and
+serves it as it was uploaded, pending and withdrawn ones can still be approved and restored, and
+the client converts it when it installs it. Nothing the server stores is rewritten, so backups made
+before and after the update hold the same package files. New uploads are accepted in the current
+format only.

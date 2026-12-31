@@ -74,14 +74,18 @@ pub(crate) fn package(
     listing: &Listing,
     release: &Release,
     path: &Path,
-) -> Result<(Temp, Option<String>, Option<OnlineAuthor>)> {
+) -> Result<(Temp, Option<Temp>, Signed)> {
     let most = Limits::default().max_total_size.saturating_add(64 << 20);
     within("package size", release.size, snap.root.value.policy.max_package_size.min(most))?;
     let mut tmp = Temp::new(path, true)?;
     let remote = format!("packages/{}/{}.wpak", listing.id, release.version);
     verified(fetch, snap, &remote, release.size, &release.sha256, &mut tmp.file)?;
-    let (signer, online) = checked(&tmp.file, snap, listing, release)?;
-    Ok((tmp, signer, online))
+    let mut fresh = Temp::new(path, true)?;
+    let old = reiwand_format::upgrade::fresh(BufReader::new(&tmp.file), &mut fresh.file, &Limits::default())?;
+    tmp.file.rewind()?;
+    let (tmp, first) = if old { (fresh, Some(tmp)) } else { (tmp, None) };
+    let signed = checked(&tmp.file, first.as_ref().map(|t| &t.file), snap, listing, release)?;
+    Ok((tmp, first, signed))
 }
 
 fn verified(
@@ -108,9 +112,20 @@ fn verified(
 
 type Signed = (Option<String>, Option<OnlineAuthor>);
 
-fn checked(file: &File, snap: &Snapshot, listing: &Listing, release: &Release) -> Result<Signed> {
+fn checked(
+    file: &File,
+    first: Option<&File>,
+    snap: &Snapshot,
+    listing: &Listing,
+    release: &Release,
+) -> Result<Signed> {
     let (root, id) = (&snap.root.value, &listing.id);
     let mut package = read(BufReader::new(file), &Limits::default())?;
+    let verify = |package: &mut reiwand_format::Package<BufReader<&File>>, keys: &[(&str, &str)]| match first
+    {
+        Some(first) => reiwand_format::upgrade::signed(BufReader::new(first), keys),
+        None => verify_package(package, keys),
+    };
     let digest = sha256(&package.read_file(MANIFEST)?[..])?;
     let m = &package.manifest;
     let same =
@@ -121,9 +136,9 @@ fn checked(file: &File, snap: &Snapshot, listing: &Listing, release: &Release) -
     }
     let (name, revoked) = (listing.author.as_deref(), &snap.revoked.keys);
     if let Some(author) = name.and_then(|a| root.authors.iter().find(|x| x.id == a)) {
-        return Ok((Some(verify_package(&mut package, &root.author_keys(author, revoked))?), None));
+        return Ok((Some(verify(&mut package, &root.author_keys(author, revoked))?), None));
     }
     let online = name.filter(|_| root.policy.online()).and_then(|a| snap.authors.as_ref()?.find(a));
     let author = online.ok_or_else(|| Error::Signature(format!("{id} has no author bound in the root")))?;
-    Ok((Some(verify_package(&mut package, &author.material(revoked))?), Some(author.clone())))
+    Ok((Some(verify(&mut package, &author.material(revoked))?), Some(author.clone())))
 }

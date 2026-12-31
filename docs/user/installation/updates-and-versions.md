@@ -62,6 +62,9 @@ Scenes in the previous format (`reiwand.scene/1`) are converted by themselves to
   The earlier scene file is kept beside the folder (`dusk.scene.json.format-1`), and unsaved work of
   the earlier version is still offered.
 - **The phone**: the first time the new version of the app starts.
+- **A package of the previous format that a repository still lists**: when you install it. The
+  download is checked against the listing and the signature of its author as it arrived, then
+  converted, and the file as it arrived is kept beside it like the others.
 
 A signed package keeps the signature of its author: the converted copy is no longer what the author
 signed, so `reiwand-ctl pack verify` and the check of an installed package against its repository

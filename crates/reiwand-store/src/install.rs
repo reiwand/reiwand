@@ -57,7 +57,7 @@ pub fn install<F: Fetch>(
         return Ok(done.clone());
     }
     let path = data.join("packages").join(id).join(format!("{}.wpak", release.version));
-    let (tmp, signer, online) = package(fetch, &snap, listing, release, &path)?;
+    let (tmp, first, (signer, online)) = package(fetch, &snap, listing, release, &path)?;
     let (version, sha256, size) = (release.version.clone(), release.sha256.clone(), release.size);
     let (repo_id, id) = (repo_id.clone(), id.to_string());
     let author = signer.as_deref().and_then(|fp| signed_by(&snap, online.as_ref(), fp));
@@ -71,7 +71,9 @@ pub fn install<F: Fetch>(
         require(!foreign(&list), "id", "is installed from another repository")?;
         still(data, &done)?;
         let anchors = trusted(data, &done, &list, online.as_ref(), &snap, listing.author.as_deref())?;
-        drop(fs::remove_file(reiwand_format::upgrade::kept(&done.path)));
+        let kept = reiwand_format::upgrade::kept(&done.path);
+        drop(fs::remove_file(&kept));
+        first.map_or(Ok(()), |first| first.keep(&kept))?;
         tmp.keep(&done.path)?;
         match at {
             Some(i) => list[i] = done.clone(),

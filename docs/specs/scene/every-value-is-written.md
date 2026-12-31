@@ -36,7 +36,10 @@ completed silently and the engine keeps no hidden value for a field of the forma
   to what is packed. The daemon runs it at start over its packages and the library folders, the
   phone over its own, and the editor when it opens a folder. A file that is not in the previous
   format is not touched, so a second start converts nothing; a scene whose converted copy does not
-  open is left as it was and reported. `original(path)` gives the file that signature and
+  open is left as it was and reported. A repository holds only what authors signed: `add` reads a
+  package of the previous format through a converted temporary copy (`fresh`), and lists, verifies
+  and stores the file as it was given; `install` checks the download as it arrived, then places the
+  converted copy and the original beside it. `original(path)` gives the file that signature and
   repository checks compare: the kept one when it exists.
 
 Fragment of a scene (a whole one has every field of its blocks; see `docs/authoring/examples`):
