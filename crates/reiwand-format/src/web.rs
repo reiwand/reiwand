@@ -9,7 +9,8 @@ use std::collections::{BTreeMap, HashSet};
 
 pub const MAX_STORAGE_KIB: u32 = 5120;
 const KEPT_SLACK: u64 = 1 << 20;
-pub const MAX_PRESET_VALUES: usize = 256;
+pub const MAX_PROPERTIES: usize = 512;
+pub const MAX_PRESET_VALUES: usize = MAX_PROPERTIES;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -143,7 +144,7 @@ impl PresetFile {
         )?;
         let ids = file.values.keys().chain(file.files.keys()).all(|id| valid_property(id));
         let count = file.values.len() + file.files.len() <= MAX_PRESET_VALUES;
-        require(ids && count, "preset.values", "at most 256 values named like properties")?;
+        require(ids && count, "preset.values", "at most 512 values named like properties")?;
         file.files.values().try_for_each(|p| check_path(p))?;
         match file.files.keys().find(|id| file.values.contains_key(*id)) {
             Some(id) => Err(invalid(&format!("preset.files.{id}"), "is also in values")),

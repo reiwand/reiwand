@@ -57,7 +57,7 @@ that id replaces it in place.
 | `web` | `{preload, background, storage_kib}`, `web` only, see "Web pages" |
 | `playback` | `video`, `web` and `scene`: how the content plays when the user has not chosen, see "Display and playback" |
 | `display` | how a picture or video is placed and the accent it suggests, see "Display and playback" |
-| `properties`, `presets` | user properties (`scene.md`): at most 256 with ids `[A-Za-z][A-Za-z0-9_]{0,63}` that differ in more than case, combos of at most 64 options, files and folders that accept `image`, `video` or both; at most 64 presets for scenes and videos; `{}` and `[]` when there are none |
+| `properties`, `presets` | user properties (`scene.md`): at most 512 with ids `[A-Za-z][A-Za-z0-9_]{0,63}` that differ in more than case, combos of at most 64 options, files and folders that accept `image`, `video` or both; at most 64 presets for scenes and videos; `{}` and `[]` when there are none |
 
 The whole manifest of a small scene (`docs/authoring/examples/first-scene`, written by `reiwand-ctl scene new` and the editor; every unused block is `null` here and may also be left out):
 

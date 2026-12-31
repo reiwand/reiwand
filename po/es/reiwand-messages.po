@@ -4776,8 +4776,8 @@ msgid "authors and tags have no < or >"
 msgstr "los autores y las etiquetas no llevan < ni >"
 
 #: crates/reiwand-format/src/check/v2.rs
-msgid "at most 256 properties and 64 presets"
-msgstr "como mucho 256 propiedades y 64 ajustes predefinidos"
+msgid "at most 512 properties and 64 presets"
+msgstr "como mucho 512 propiedades y 64 ajustes predefinidos"
 
 #: crates/reiwand-format/src/check/v2.rs
 msgid "files and folders accept image, video or both"
@@ -5933,8 +5933,8 @@ msgid "lists the base of the preset with the same version requirement"
 msgstr "incluye la base del ajuste con el mismo requisito de versión"
 
 #: crates/reiwand-format/src/web.rs
-msgid "at most 256 values named like properties"
-msgstr "como mucho 256 valores con nombres como los de las propiedades"
+msgid "at most 512 values named like properties"
+msgstr "como mucho 512 valores con nombres como los de las propiedades"
 
 #: crates/reiwand-format/src/web.rs
 msgid "your time zone"

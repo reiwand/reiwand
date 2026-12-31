@@ -113,9 +113,9 @@ fn property_ids_grow_in_version_two() {
     with(|m| _ = m.properties.insert("audioVolume".into(), bool())).unwrap();
     let twins = with(|m| m.properties.extend([("glow".into(), bool()), ("Glow".into(), bool())]));
     assert_eq!(field(twins), "properties");
-    with(|m| m.properties.extend((0..256).map(|i| (format!("p{i}"), bool())))).unwrap();
+    with(|m| m.properties.extend((0..512).map(|i| (format!("p{i}"), bool())))).unwrap();
     assert_eq!(
-        field(with(|m| m.properties.extend((0..257).map(|i| (format!("p{i}"), bool()))))),
+        field(with(|m| m.properties.extend((0..513).map(|i| (format!("p{i}"), bool()))))),
         "properties"
     );
     for bad in ["1st", "with-dash", "dot.ted", "_x"] {

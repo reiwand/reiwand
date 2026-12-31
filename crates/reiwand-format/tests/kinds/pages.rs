@@ -94,3 +94,19 @@ fn folder_notices_tell_added_removed_and_changed_files() {
     assert_eq!(notice, Some(want));
     assert_eq!(reiwand_format::page::files("photos", &list(&["b"]), &list(&["b"]), path), None);
 }
+
+#[test]
+fn a_preset_sets_as_many_values_as_a_package_has_properties() {
+    let with = |n: usize| {
+        let values: serde_json::Map<String, Value> = (0..n).map(|i| (format!("p{i}"), json!(i))).collect();
+        json!({ "base": { "id": "org.example.dusk", "version": "^1.2" }, "values": values, "files": {} })
+            .to_string()
+    };
+    let most = with(512);
+    load(&preset(Value::Null), &[("preset.json", most.as_bytes())]).unwrap();
+    let over = with(513);
+    assert_eq!(
+        field(load(&preset(Value::Null), &[("preset.json", over.as_bytes())]).map(drop)),
+        "preset.values"
+    );
+}

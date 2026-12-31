@@ -21,7 +21,7 @@ impl Manifest {
             _ => true,
         };
         let accepted = self.properties.values().all(|p| accept(&p.control));
-        let limits = self.properties.len() <= 256 && self.presets.len() <= 64;
+        let limits = self.properties.len() <= crate::web::MAX_PROPERTIES && self.presets.len() <= 64;
         let plain = self.authors.iter().chain(&self.tags).all(|t| safe(t));
         let mut out = self.missing();
         out.extend(broken(&[
@@ -52,7 +52,7 @@ impl Manifest {
                 self.links.as_ref().is_none_or(Links::valid),
                 "expected https:// addresses of 512 characters at most",
             ),
-            ("properties", limits, "at most 256 properties and 64 presets"),
+            ("properties", limits, "at most 512 properties and 64 presets"),
             ("properties", accepted, "files and folders accept image, video or both"),
             (
                 "playback",

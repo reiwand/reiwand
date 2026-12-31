@@ -18,7 +18,7 @@ values name; it is published, versioned and credited on its own:
 ```
 
 `preset.json` (at most 256 KiB) names the base, which `requires.packages` lists with the same
-version requirement, at most 256 `values` and `files` by property id (an id is in one of them only),
+version requirement, at most 512 `values` and `files` by property id (an id is in one of them only),
 and the files are pictures or videos of the package. A preset package has no properties, presets
 or inputs of its own; values that the installed base does not know, of another type or out of range
 are left out with a warning, like the values of a preset of the base. Repositories copy the id of
