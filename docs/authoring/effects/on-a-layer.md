@@ -97,11 +97,17 @@ blocks) and the layer ends where it ends without effects. A mesh and the layers 
 on the pixels of the screen; on a mesh, the effects with `"over": "sheet"` run every pass on its
 picture and the posed mesh reads the result once.
 
-On a canvas with `hdr` false, the result of a layer drawn in the normal blend mode, with no mask,
-is kept at 16 bits per channel and mixed over what lies below in
+On a canvas with `hdr` false and `blend_space` `srgb`, the result of a layer with effects drawn in
+the normal blend mode, with no mask, is kept at 16 bits per channel and mixed over what lies below in
 one step, so each pixel is rounded once: `round(colour + below × (1 − alpha))`, halves up. The
 rounding is done before the graphics card stores the pixel, so every card gives the same level. A
 graphics card that cannot draw into 16-bit textures keeps the 8-bit result, one level away at most.
+
+A layer without effects, and any layer on a `linear` canvas, is mixed by the graphics card on the
+8-bit canvas with the rounding of that card. One such layer is a level away at most, but many very
+faint layers one over another (a fog made of 60 layers at `opacity` 0.02) drift in tint by tens of
+levels, differently from card to card, and the tint changes again when an effect is added to them.
+`hdr` true keeps their colour: the canvas then holds 16 bits per channel and takes more memory.
 
 A layer with effects writes `effect_plane`, which says in which plane the effects of a turned layer run:
 
