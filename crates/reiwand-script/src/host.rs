@@ -1,7 +1,7 @@
-use crate::running::Running;
 use crate::wire::{receive, send};
 use crate::{Encoder, Error, Frame, MAX_FAILURES, Setup, patched};
 use reiwand_scene::ScriptOutputs;
+use running::Running;
 use std::io::BufReader;
 use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
@@ -9,6 +9,7 @@ use std::process::{Command, Stdio};
 use std::sync::mpsc::{self, TryRecvError};
 use std::time::{Duration, Instant};
 
+mod running;
 mod serve;
 
 pub use serve::serve;
