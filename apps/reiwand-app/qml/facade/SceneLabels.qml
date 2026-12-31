@@ -3,6 +3,7 @@ import QtQuick
 
 QtObject {
     readonly property var words: ({
+            "look": App.tr("Color and size along the trail"),
             "t": App.tr("Time"),
             "taper": App.tr("Taper"),
             "transition": App.tr("Transition"),
@@ -43,6 +44,7 @@ QtObject {
             "units": App.tr("Units"),
             "up": App.tr("Rising"),
             "uses": App.tr("Uses"),
+            "uv_by": App.tr("Texture along the rope"),
             "uv_scale": App.tr("Texture scale"),
             "uv_scroll": App.tr("Texture scroll"),
             "val": App.tr("Brightness range"),

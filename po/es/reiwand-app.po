@@ -14527,6 +14527,7 @@ msgid "Show the texture along the trail"
 msgstr "Mostrar la textura a lo largo de la estela"
 
 #: apps/reiwand-app/qml/SceneSwarmStrands.qml
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "Color and size along the trail"
 msgstr "Color y tamaño a lo largo de la estela"
 
@@ -14539,6 +14540,7 @@ msgid "As the particle has them now"
 msgstr "Como los tiene la partícula ahora"
 
 #: apps/reiwand-app/qml/SceneSwarmStrands.qml
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "Texture along the rope"
 msgstr "Textura a lo largo de la cuerda"
 
@@ -23542,3 +23544,11 @@ msgstr "Patrón de prueba"
 #: apps/reiwand-app/qml/facade/SceneLabels.qml
 msgid "3D tilt"
 msgstr "Inclinación 3D"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "As it was at each point"
+msgstr "Como era en cada punto"
+
+#: apps/reiwand-app/qml/facade/SceneValues.qml
+msgid "As it is now"
+msgstr "Como es ahora"
