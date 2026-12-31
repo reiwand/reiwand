@@ -109,3 +109,27 @@ fn a_chosen_sound_is_known_by_its_first_bytes() {
     assert_eq!(crate::chosen::kind(&tone), Some("audio"));
     assert_eq!(crate::chosen::kind(&noise), None);
 }
+
+#[test]
+fn an_opus_sound_is_a_sound_whatever_its_name() {
+    let page = |flags: u8, granule: u64, packet: &[u8]| {
+        let fixed = [&b"OggS\0"[..], &[flags], &granule.to_le_bytes(), &7u32.to_le_bytes(), &[0; 8]].concat();
+        let mut page = [fixed, vec![1, packet.len() as u8], packet.to_vec()].concat();
+        let crc = page.iter().fold(0u32, |crc, &b| {
+            (0..8).fold(
+                crc ^ u32::from(b) << 24,
+                |c, _| if c >> 31 == 1 { c << 1 ^ 0x04c1_1db7 } else { c << 1 },
+            )
+        });
+        page[22..26].copy_from_slice(&crc.to_le_bytes());
+        page
+    };
+    let head = [&b"OpusHead\x01\x02"[..], &312u16.to_le_bytes(), &48_000u32.to_le_bytes(), &[0; 3]].concat();
+    let opus = [page(2, 0, &head), page(4, 48_000 * 3 + 312, b"x")].concat();
+    let dir = tempfile::tempdir().unwrap();
+    for name in ["song.opus", "song.ogg", "chosen"] {
+        let file = dir.path().join(name);
+        fs::write(&file, &opus).unwrap();
+        assert_eq!(crate::chosen::kind(&file), Some("audio"), "{name}");
+    }
+}
