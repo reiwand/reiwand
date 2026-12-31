@@ -75,11 +75,10 @@ Item {
                     width: list.width - 2 * Look.ringRoom
                     spacing: 0
 
-                    QQC2.ToolButton {
+                    AddButton {
                         id: addProperty
 
                         text: App.tr("Add property")
-                        icon.name: "list-add"
                         onClicked: kinds.popup(addProperty, 0, addProperty.height)
 
                         QQC2.Menu {
@@ -142,9 +141,8 @@ Item {
                         }
                     }
 
-                    QQC2.ToolButton {
+                    AddButton {
                         text: App.tr("Add preset")
-                        icon.name: "list-add"
                         onClicked: panel.addPreset()
                     }
 

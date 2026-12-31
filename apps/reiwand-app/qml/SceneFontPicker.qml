@@ -131,10 +131,9 @@ ColumnLayout {
         }
     }
 
-    QQC2.Button {
+    AddButton {
         visible: picker.chain
         enabled: picker.names.length < (picker.listing.most ?? 8)
-        icon.name: "list-add"
         text: App.tr("Add a fallback font")
         onClicked: choices.open()
     }

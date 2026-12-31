@@ -154,9 +154,8 @@ Kirigami.Dialog {
             }
         }
 
-        QQC2.Button {
+        AddButton {
             visible: (form.source.stage ?? "layer") === "layer"
-            icon.name: "list-add"
             text: App.tr("Add a pass")
             onClicked: form.pass(null, {})
         }

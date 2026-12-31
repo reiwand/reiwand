@@ -305,6 +305,11 @@ Use the piece, not a copy of its look. The properties named here are the real on
   or bring back the wallpaper, make or load a depth map) are Quiet buttons across the width, one
   under another, on the 20 dp margin (`WideAction`). Word buttons never sit side by side where
   their words would wrap.
+- **Adding to a list** (editor docks): an action that adds an item to a list, at the end of that
+  list in a dock, is a Quiet button across the width of the list, icon and words centred
+  (`AddButton`, the desktop twin of the phone's `WideAction`). Not a Main button (one per view),
+  not a Word, and not one more row of the list. An "add" that opens a menu keeps its menu. An icon
+  in a toolbar or beside a heading is not this.
 - **Remove**: see the Coral-Confirm Rule.
 - **Units and special values**: a unit goes right after the value or field (`12 px`, `0.5 s`), never in the label in parentheses; a special value is named in the control itself (a spin box whose lowest value reads «All»), not explained in a note; a range is the control's own, not a sentence. A slider value with no unit of its own (a strength, a focus, a near or far point) reads as a percent of its range (`64 %`); a volume reads `100 %`; decimals follow the language (`1,25` in Spanish).
 - **Disabled**: always with its reason in words (phone: `Why` under the control, or `reason` on `Glide`/`Rail`). In `OptionMenu` an option with `off` carries a `reason`, which takes the place of its note while it is off (`tests::vocabulary` checks the menus that have one). Hardware that was not found stays visible, grey,

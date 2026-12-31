@@ -76,9 +76,8 @@ ColumnLayout {
         }
     }
 
-    QQC2.ToolButton {
+    AddButton {
         text: App.tr("Add a pool…")
-        icon.name: "list-add"
         onClicked: editing.show(null)
     }
 

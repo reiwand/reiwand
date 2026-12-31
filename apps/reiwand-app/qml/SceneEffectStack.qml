@@ -78,8 +78,7 @@ ColumnLayout {
         listed: stack.list.length
     }
 
-    QQC2.ToolButton {
-        Layout.fillWidth: true
+    AddButton {
         icon.name: "plus"
         text: App.tr("Add an effect")
         onClicked: catalog.open()

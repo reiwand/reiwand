@@ -66,9 +66,8 @@ QQC2.ScrollView {
             }
         }
 
-        QQC2.ToolButton {
+        AddButton {
             text: App.tr("Add preset")
-            icon.name: "list-add"
             onClicked: presets.add()
         }
     }

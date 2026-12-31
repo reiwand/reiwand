@@ -77,9 +77,8 @@ ColumnLayout {
         }
     }
 
-    QQC2.Button {
+    AddButton {
         text: App.tr("Add a point")
-        icon.name: "list-add"
         enabled: marks.host.editable
         onClicked: {
             const name = marks.fresh();

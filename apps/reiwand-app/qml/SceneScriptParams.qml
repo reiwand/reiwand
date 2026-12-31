@@ -60,8 +60,7 @@ ColumnLayout {
         }
     }
 
-    QQC2.Button {
-        icon.name: "list-add"
+    AddButton {
         text: App.tr("Add a setting")
         onClicked: table.add()
     }

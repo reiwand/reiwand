@@ -144,8 +144,7 @@ ColumnLayout {
         onDone: systems.renamed = null
     }
 
-    QQC2.Button {
-        icon.name: "list-add"
+    AddButton {
         text: App.tr("Add a system without a layer")
         onClicked: systems.create({
                 "system": systems.fresh("system")

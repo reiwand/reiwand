@@ -74,9 +74,8 @@ ColumnLayout {
         }
     }
 
-    QQC2.Button {
+    AddButton {
         visible: pairs.stops
-        icon.name: "list-add"
         text: App.tr("Add")
         onClicked: pairs.host.commit(pairs.rows.concat([[1, (pairs.rows[pairs.rows.length - 1] ?? [1, "#ffffff"])[1]]]))
     }

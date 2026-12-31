@@ -83,9 +83,8 @@ ColumnLayout {
         }
     }
 
-    QQC2.Button {
+    AddButton {
         objectName: "addEmitter"
-        icon.name: "list-add"
         text: App.tr("Add an emitter")
         enabled: (tools.info?.emitters?.length ?? 0) < 64
         onClicked: tools.edit("shape", {

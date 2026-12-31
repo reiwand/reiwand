@@ -69,8 +69,7 @@ ColumnLayout {
         }
     }
 
-    QQC2.ToolButton {
-        icon.name: "list-add"
+    AddButton {
         text: App.tr("Add an audio input")
         enabled: panel.listens.length < 4
         onClicked: {
