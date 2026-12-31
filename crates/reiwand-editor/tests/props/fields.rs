@@ -57,7 +57,7 @@ fn the_inspector_knows_every_field_of_every_kind() {
     let accept = field(&doc, "/manifest/properties/photo", "accept");
     assert_eq!(
         (accept.widget.as_str(), accept.options.clone()),
-        ("flags", vec![json!("image"), json!("video")])
+        ("flags", vec![json!("image"), json!("video"), json!("audio")])
     );
     let asset = field(&doc, "/manifest/properties/photo", "default_asset");
     assert_eq!((asset.widget.as_str(), asset.options.len()), ("ref:media", 2));
@@ -66,6 +66,7 @@ fn the_inspector_knows_every_field_of_every_kind() {
         field(&doc, "/manifest/properties/shots", "pick").options,
         [json!("random"), json!("sequence")]
     );
+    assert_eq!(field(&doc, "/manifest/properties/shots", "accept").options, [json!("image"), json!("video")]);
     let every = field(&doc, "/manifest/properties/shots", "every");
     assert_eq!((every.unit.as_str(), every.range.clone()), ("s", json!([10, 86400])));
     assert_eq!(field(&doc, "/manifest/properties/secret", "secret").widget, "bool");
