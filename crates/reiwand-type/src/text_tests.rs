@@ -40,6 +40,29 @@ fn whole_advances_place_each_glyph_at_the_sum_of_the_advances_cut_to_whole_layer
 }
 
 #[test]
+fn hinted_advances_are_the_exact_advance_cut_to_whole_pixels() {
+    let fonts = [FontArc::try_from_slice(FONT).unwrap()];
+    let (font, layout) = (&fonts[0], Layout { hinted: true, ..Layout::default() });
+    let upem = font.units_per_em().unwrap() as i64;
+    let mut whole = 0;
+    for px in [132.3, 66.15, 33.075, 99.225, 133.6, 48.0] {
+        let per_em = (super::ppem(font, ab_glyph::PxScale::from(px)).unwrap() * 64.0) as i64;
+        for c in "HhnoO0158.-".chars() {
+            let id = font.glyph_id(c);
+            if font.kern_unscaled(id, id) != 0.0 {
+                continue;
+            }
+            let units = font.h_advance_unscaled(id) as i64;
+            let plan = plan(&fonts, &format!("{c}{c}"), px, 1.0, &layout).unwrap();
+            let step = plan.lines[0].glyphs[1].x - plan.lines[0].glyphs[0].x;
+            assert_eq!(step, (units * per_em).div_euclid(upem * 64) as f32, "{c} at {px}");
+            whole += usize::from((units * per_em) % (upem * 64) == 0);
+        }
+    }
+    assert!(whole > 8, "only {whole} advances were whole pixels");
+}
+
+#[test]
 fn without_whole_advances_the_pen_follows_the_font_as_before() {
     let text = "12:34:56 Today, AVA";
     let (got, want) = (pens(text, 60.0, 2.452, false), expected(text, 60.0, |v| v, |v| v));

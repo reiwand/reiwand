@@ -42,8 +42,11 @@ impl Typesetter<'_> {
 
     fn width(&self, font: usize, id: GlyphId) -> f32 {
         let f = &self.fonts[font];
-        match self.fixed.then(|| fixed(f, self.scale)).flatten() {
-            Some(x) => ((f.h_advance_unscaled(id) as i64 * x + 32).div_euclid(64) >> 16) as f32,
+        match self.fixed.then(|| ppem(f, self.scale).zip(f.units_per_em())).flatten() {
+            Some((per_em, upem)) => {
+                let (units, per_em) = (f.h_advance_unscaled(id) as i64, (per_em * 64.0) as i64);
+                (units * per_em).div_euclid(upem as i64 * 64) as f32
+            }
             None => self.cut(f.as_scaled(self.scale).h_advance(id), f32::floor),
         }
     }
