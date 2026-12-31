@@ -8,6 +8,7 @@ use std::sync::Arc;
 mod air;
 mod baked;
 mod beams;
+mod bent;
 mod cached;
 mod cropped;
 mod gobos;

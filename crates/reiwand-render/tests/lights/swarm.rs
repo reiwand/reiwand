@@ -29,15 +29,15 @@ fn shown(
     mode: (bool, bool),
     quality: Quality,
 ) -> Option<image::RgbaImage> {
-    shown_sized(render, 40, layers, mode, quality)
+    shown_on(render, 40, layers, mode, (quality, super::SIZE))
 }
 
-fn shown_sized(
+pub(super) fn shown_on(
     render: Value,
     side: u32,
     mut layers: Vec<Value>,
     (gpu, shift): (bool, bool),
-    quality: Quality,
+    (quality, screen): (Quality, (u32, u32)),
 ) -> Option<image::RgbaImage> {
     let r = renderer()?;
     layers.push(json!({ "id": "p", "type": "particles", "system": "s" }));
@@ -53,12 +53,12 @@ fn shown_sized(
         return None;
     }
     shot.view.show_shift(shift);
-    shot.pixels(r, quality);
+    shot.sized(r, quality, screen);
     shot.runtime.advance(1.0 / 30.0);
-    Some(shot.pixels(r, quality))
+    Some(shot.sized(r, quality, screen))
 }
 
-fn close(a: &image::RgbaImage, b: &image::RgbaImage) -> bool {
+pub(super) fn close(a: &image::RgbaImage, b: &image::RgbaImage) -> bool {
     a.pixels().zip(b.pixels()).all(|(p, q)| (0..4).all(|k| p.0[k].abs_diff(q.0[k]) <= 8))
 }
 
@@ -123,26 +123,6 @@ fn refracting_particles_bend_what_is_behind_them_above_the_low_levels() {
         return;
     };
     assert!(close(&cpu, &gpu), "the CPU and GPU paths bend differently");
-}
-
-#[test]
-fn refraction_in_pixels_ignores_the_sprite_size() {
-    let back = json!({ "id": "back", "type": "image", "image": "mask", "size": [160, 90],
-        "transform": { "position": [80, 45] } });
-    let size = json!({ "refract": { "normal": "bump", "units": "size", "amount": 1 } });
-    let pixels = |shift: u32| json!({ "refract": { "normal": "bump", "units": "pixels", "shift": shift } });
-    for gpu in [false, true] {
-        let take = |render: Value, side: u32| {
-            shown_sized(render, side, vec![back.clone()], (gpu, false), Quality::Q3)
-        };
-        let Some(full) = take(size.clone(), 40) else { continue };
-        let Some(same) = take(pixels(20), 40) else { continue };
-        assert!(close(&full, &same), "gpu {gpu}: a 40 px sprite at amount 1 shifts 20 px");
-        let (Some(thin), Some(far)) = (take(size.clone(), 8), take(pixels(20), 8)) else { continue };
-        assert!(!close(&thin, &far), "gpu {gpu}: an 8 px sprite shifts 20 px by pixels, 4 px by size");
-        let Some(wide) = take(pixels(40), 40) else { continue };
-        assert!(!close(&same, &wide), "gpu {gpu}: the shift grows with its value");
-    }
 }
 
 #[test]

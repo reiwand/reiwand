@@ -78,6 +78,7 @@ impl Painter<'_, '_, '_> {
             look.turn[2] = m.0[1].atan2(m.0[0]);
             (look.light[0], look.light[3]) = (look.light[0].max(lit), crate::scene::item::scale_of(m));
             look.place = [target.rect.x, target.rect.y, strength, glow];
+            look.bend[2] = crate::scene::item::scale_of(screen);
             bent = [bent[0] || (kit.bend.is_some() && !kit.light), bent[1] || kit.light];
             (tints[0], tints[1]) =
                 (tints[0] || kit.tint == Some(Mode::Multiply), tints[1] || kit.tint == Some(Mode::Add));
