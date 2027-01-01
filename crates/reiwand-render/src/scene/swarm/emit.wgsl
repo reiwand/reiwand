@@ -1,3 +1,5 @@
+const NEWBORN: u32 = 2u;
+
 fn take(p: Particle) {
     let old = atomicSub(&state.head[0], 1);
     if old <= i32(sim.counts.x - sim.ids.w) {
@@ -15,34 +17,31 @@ fn take(p: Particle) {
             record(sim.links.x, n, p, slot, p.pos);
         }
     }
+    if (sim.mode.y & 4u) != 0u {
+        record(sim.links.z, slot, p, slot, p.pos);
+        state.data[sim.links.z + slot * EVENT_WORDS + 14u] = select(0u, NEWBORN, p.age < p.life);
+    }
 }
 
 fn followers(ev: Event, e: u32, immediate: u32) -> u32 {
+    if ev.alive == NEWBORN {
+        return first_steady(ev, e) + immediate;
+    }
     let rate = sim.rates[e / 4u][e % 4u];
     let dt = sim.clock.x;
-    var steady: u32;
-    let each = bitcast<f32>(sim.exact.y);
-    if ((sim.exact.x >> e) & 1u) != 0u && each > 0.0 {
-        let first = ev.age - dt < dt * 0.5;
-        let before = max(ev.age - dt, 0.0);
-        let lo = select(before + each, 0.0, first);
-        let owed = floor(rate * (ev.age + each) + 0.001) - floor(rate * lo + 0.001);
-        steady = min(u32(max(owed, 0.0)), select(u32(ceil(rate * dt + 0.001)), MAX_HATCH, first));
-    } else if ((sim.exact.x >> e) & 1u) != 0u {
-        let before = max(ev.age - dt, 0.0);
-        let owed = floor(rate * ev.age + 0.001) - floor(rate * before + 0.001);
-        steady = min(u32(max(owed, 0.0)), u32(ceil(rate * dt + 0.001)));
-    } else {
-        steady = u32(rate * dt + rand(ev.id ^ pcg(sim.ids.z), KEY + 32u + e));
+    if ((sim.exact.x >> e) & 1u) == 0u {
+        return u32(rate * dt + rand(ev.id ^ pcg(sim.ids.z), KEY + 32u + e));
     }
-    return steady + select(0u, immediate, ev.age - dt < dt * 0.5);
+    let each = bitcast<f32>(sim.exact.y);
+    let before = max(ev.age - dt, 0.0);
+    let owed = floor(rate * (ev.age + each) + 0.001) - floor(rate * (before + each) + 0.001);
+    return min(u32(max(owed, 0.0)), u32(ceil(rate * dt + 0.001)));
 }
 
 fn first_steady(ev: Event, e: u32) -> u32 {
     let each = bitcast<f32>(sim.exact.y);
     let rate = sim.rates[e / 4u][e % 4u];
-    let dt = sim.clock.x;
-    if each <= 0.0 || ((sim.exact.x >> e) & 1u) == 0u || ev.age - dt >= dt * 0.5 {
+    if each <= 0.0 || ((sim.exact.x >> e) & 1u) == 0u || ev.alive != NEWBORN {
         return 0u;
     }
     return min(u32(max(floor(rate * (ev.age + each) + 0.001), 0.0)), MAX_HATCH);

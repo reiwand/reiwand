@@ -6,6 +6,8 @@ use super::pack::MAX_HATCH;
 use super::spawn::{KEY, spawn};
 use bytemuck::{Pod, Zeroable};
 
+const NEWBORN: u32 = 2;
+
 #[repr(C)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Pod, Zeroable)]
 pub struct Event {
@@ -29,6 +31,11 @@ impl Event {
             (p.pos, p.vel, p.color, p.size, p.rot, p.id, p.depth);
         let (slot, alive) = (slot as u32, u32::from(p.age < p.life));
         Event { pos, vel, color, size, rot, id, slot, prev, alive, depth, vz, age: p.age }
+    }
+
+    pub(super) fn born(p: &Particle, slot: usize) -> Event {
+        let ev = Event::of(p, slot, p.pos);
+        Event { alive: ev.alive * NEWBORN, ..ev }
     }
 }
 
@@ -100,28 +107,22 @@ fn hatch(c: &mut Cloud, s: &Sim, ev: &Event, points: &[[f32; 2]], asker: &mut Op
 const SLACK: f32 = 1e-3;
 
 fn followers(s: &Sim, e: usize, ev: &Event, seed: u32) -> u32 {
+    if ev.alive == NEWBORN {
+        return first_steady(s, e, ev) + s.births[e] - if e == 0 { 0 } else { s.births[e - 1] };
+    }
     let (rate, dt) = (s.rates[e], s.clock[0]);
-    let before = (ev.age - dt).max(0.0);
+    if s.exact[0] >> e & 1 == 0 {
+        return (rate * dt + rand(seed, ev.id ^ pcg(s.ids[2]), KEY + 32 + e as u32)) as u32;
+    }
     let each = f32::from_bits(s.exact[1]);
-    let steady = if s.exact[0] >> e & 1 == 1 && each > 0.0 {
-        let first = ev.age - dt < dt * 0.5;
-        let from = if first { 0.0 } else { before + each };
-        let owed = (rate * (ev.age + each) + SLACK).floor() - (rate * from + SLACK).floor();
-        let most = if first { MAX_HATCH } else { (rate * dt + SLACK).ceil() as u32 };
-        (owed.max(0.0) as u32).min(most)
-    } else if s.exact[0] >> e & 1 == 1 {
-        let owed = (rate * ev.age + SLACK).floor() - (rate * before + SLACK).floor();
-        (owed.max(0.0) as u32).min((rate * dt + SLACK).ceil() as u32)
-    } else {
-        (rate * dt + rand(seed, ev.id ^ pcg(s.ids[2]), KEY + 32 + e as u32)) as u32
-    };
-    let first = if e == 0 { 0 } else { s.births[e - 1] };
-    steady + if ev.age - dt < dt * 0.5 { s.births[e] - first } else { 0 }
+    let before = (ev.age - dt).max(0.0);
+    let owed = (rate * (ev.age + each) + SLACK).floor() - (rate * (before + each) + SLACK).floor();
+    (owed.max(0.0) as u32).min((rate * dt + SLACK).ceil() as u32)
 }
 
 fn first_steady(s: &Sim, e: usize, ev: &Event) -> u32 {
-    let (rate, dt, each) = (s.rates[e], s.clock[0], f32::from_bits(s.exact[1]));
-    if each <= 0.0 || s.exact[0] >> e & 1 == 0 || ev.age - dt >= dt * 0.5 {
+    let (rate, each) = (s.rates[e], f32::from_bits(s.exact[1]));
+    if each <= 0.0 || s.exact[0] >> e & 1 == 0 || ev.alive != NEWBORN {
         return 0;
     }
     (((rate * (ev.age + each) + SLACK).floor()).max(0.0) as u32).min(MAX_HATCH)

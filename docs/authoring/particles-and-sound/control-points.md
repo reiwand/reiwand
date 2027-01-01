@@ -11,8 +11,8 @@ the center when the pointer leaves.
 particle of the parent is born or dies) or `follow` (born at their own rate on each live particle
 and go with it: with a `rate` that is a plain number the first one is born 1/`rate` seconds after the
 particle and the rest at that pace, on the same frames with any seed; a `rate` that follows a value
-or the sound is drawn step by step; a burst of the child's emitter fires when the particle
-is born). `inherit` copies `color`, `size`, `alpha` or `velocity`. They can nest two levels
+or the sound is drawn step by step; a burst of the child's emitter fires in the step the
+particle is born). `inherit` copies `color`, `size`, `alpha` or `velocity`. They can nest two levels
 and never loop back to themselves.
 
 `points_from` makes the child use the points of its parent, where the parent has them, instead of its own.

@@ -32,7 +32,7 @@ fn counts(frames: usize) -> (Vec<usize>, Vec<Particle>) {
 fn a_follow_child_is_born_with_its_trail_already_formed() {
     let (seen, group) = counts(120);
     let first = seen.iter().position(|n| *n > 0).expect("the children are born");
-    assert_eq!(first, 1, "in the step after their parent particle, with no step without them: {seen:?}");
+    assert_eq!(first, 0, "in the step of their parent particle: {seen:?}");
     assert_eq!(seen[first], 4, "four of the 4.55 seconds at one a second: {seen:?}");
     let mut x: Vec<f32> = group.iter().map(|p| p.pos[0]).collect();
     x.sort_by(f32::total_cmp);

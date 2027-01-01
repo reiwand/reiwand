@@ -21,6 +21,7 @@ mod ramps;
 mod slowed;
 mod spaces;
 mod timing;
+mod together;
 mod warmed;
 
 const VIEW: [f32; 4] = [0.0, 0.0, 200.0, 100.0];

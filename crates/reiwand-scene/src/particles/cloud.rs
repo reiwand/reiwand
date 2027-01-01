@@ -152,6 +152,9 @@ impl Cloud {
         if s.mode[1] & 1 != 0 && self.spawned.len() < PARTICLE_EVENTS as usize {
             self.spawned.push(Event::of(&p, slot, p.pos));
         }
+        if s.mode[1] & 4 != 0 {
+            self.mirror[slot] = Event::born(&p, slot);
+        }
         true
     }
 }
