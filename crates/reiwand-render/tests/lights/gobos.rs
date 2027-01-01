@@ -45,3 +45,22 @@ fn a_still_projected_picture_keeps_the_lit_layer_cached() {
     shot.pixels(r, Quality::Q3);
     assert!(shot.view.stats().damage < 10, "{:?}", shot.view.stats());
 }
+
+#[test]
+fn a_projected_layer_fills_the_cone_whatever_its_size() {
+    let edges = |w: u32, h: u32| {
+        let half = |id: &str, x: u32, fill: &str| {
+            json!({ "id": id, "type": "shape", "shape": { "rect": { "size": [w / 2, h] } }, "fill": fill,
+                "transform": { "position": [x, h / 2] } })
+        };
+        let pattern = json!({ "id": "pattern", "type": "group", "visible": false,
+            "layers": [half("left", w / 4, "#ff0000"), half("right", w * 3 / 4, "#0000ff")] });
+        lit(json!([wall(json!({})), pattern, spot(json!({ "layer": "pattern" }))]))
+    };
+    let Some(exact) = edges(128, 64) else { return };
+    let odd = edges(72, 36).unwrap();
+    for x in [70, 76, 84, 90] {
+        let (a, b) = (at(&exact, x, 45), at(&odd, x, 45));
+        assert!(a.iter().zip(b).all(|(a, b)| a.abs_diff(b) < 30), "at {x}: {a:?} {b:?}");
+    }
+}

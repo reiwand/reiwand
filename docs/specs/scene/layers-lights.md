@@ -74,7 +74,7 @@ layers below it stay still, and drawn again only in the box of its radius when o
 A spot light with a `texture` multiplies its color by the picture, which fills the outer cone as a
 projector does, upright and seen from behind the light. A video plays on and asks for frames while it
 plays; a `{ "layer": id }` projects that layer as it is drawn, with its effects, even when it is
-hidden (`layer_textures`). The projected layer must not take light itself, hold or read a layer that
+hidden (`layer_textures`); the box of the layer fills the cone, at every size of the screen. The projected layer must not take light itself, hold or read a layer that
 does, or the scene is refused as a loop. Lit layers and the glowing air take the projected picture,
 while lit particles and models take only the color of the spot; layers lit by a still picture stay kept, a video or a moving layer redraws them in
 the box of the light.
