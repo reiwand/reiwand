@@ -75,6 +75,22 @@ fn foliage_sways_with_the_wind_and_sleeps_without_it() {
 }
 
 #[test]
+fn foliage_sways_in_every_frame_after_days() {
+    let Some(r) = renderer() else { return };
+    let models = || BTreeMap::from([("card", plane(unlit("skin", [0.2, 0.9, 0.2, 1.0])))]);
+    let leaf = json!({ "shader": "foliage", "params": { "strength": 10, "speed": 8 } });
+    let windy = json!({ "canvas": { "size": [SIDE, SIDE], "background": "#000000", "wind": [400, 0] } });
+    let mut blown = shoot(r, scene(windy, shaded("card", leaf), models()), &[]);
+    let mut still = |start: f64| {
+        blown.runtime.seek(start);
+        let shots = (0..24).map(|_| blown.frame(r, 1.0 / 240.0, Quality::Q3)).collect::<Vec<_>>();
+        shots.windows(2).filter(|w| w[0] == w[1]).count()
+    };
+    let (first, late) = (still(1.0), still(86_401.0));
+    assert!(late <= first + 2, "{late} of 23 frames stand still after a day, {first} at first");
+}
+
+#[test]
 fn chroma_keys_out_its_color_and_keeps_the_rest() {
     let Some(r) = renderer() else { return };
     let models = || BTreeMap::from([("card", plane(unlit("skin", [0.0, 1.0, 0.0, 1.0])))]);

@@ -51,7 +51,7 @@ fn fs_god_rays_march(in: VertexOut) -> @location(0) vec4<f32> {
 fn fs_god_rays_mix(in: VertexOut) -> @location(0) vec4<f32> {
     let c = tap(in.uv);
     let l = layer_uv(in.uv);
-    let shimmer = mix(1.0, value_noise(l * 6.0 + vec2<f32>(frame.time * 1.7, frame.time * 1.3)) * 1.6, param(10u).x);
+    let shimmer = mix(1.0, drift_value(l * 6.0, param(12u), DRIFT_NEAR) * 1.6, param(10u).x);
     let rays = sample(aux0, in.uv).rgb * from_linear(param(5u).rgb) * param(5u).a * param(4u).x * shimmer;
     return vec4<f32>(c.rgb + rays, min(max(c.a, max(rays.r, max(rays.g, rays.b))), 1.0));
 }

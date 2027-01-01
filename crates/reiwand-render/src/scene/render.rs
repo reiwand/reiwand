@@ -65,7 +65,7 @@ impl Renderer {
             full,
             shut: false,
             clip: None,
-            moment: data.moment(),
+            moment: data.moment(frame.time),
             srgb,
             format,
             state_format,

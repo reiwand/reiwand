@@ -72,7 +72,7 @@ Coordinates go from (0, 0) at the top left to (1, 1) at the bottom right. What t
 | `px(pixels)` | Pixels converted to coordinate space. |
 | `straight(c)` | Removes the alpha premultiplication. |
 | `to_linear`, `from_linear` | Convert between the effect's values and linear light according to `canvas.blend_space`. |
-| `frame.time`, `frame.dt` | The time and what has passed since the last frame: all of it, even for a long frame, up to 600 s. |
+| `frame.time`, `frame.dt` | The seconds of the scene clock and what has passed since the last frame: all of it, even for a long frame, up to 600 s. `frame.time` has 32 bits, so it gets coarse after days on screen: its step is 1/128 s after one day and 1/16 s after six. Motion that must stay smooth takes a parameter instead: see [Motion that stays smooth for days](#motion-that-stays-smooth-for-days). |
 | `frame.cursor`, `frame.inside`, `frame.buttons` | The pointer, as a fraction of the output from its top left corner (x to the right, y downwards), whether it is on the output, and its pressed buttons. |
 | `cursor_uv()`, `cursor_last()` | The pointer in the coordinates of `in.uv`, and where it was one frame earlier, as `frame.cursor`. |
 | `frame.cursor_delta`, `frame.glide` | The speed of the pointer in fractions of the output per second (`cursor_delta * dt` is one frame's move), and the pointer as the parallax eases it, from −1 to 1 with 0 in the middle. Both are positive to the right and downwards. |
@@ -100,6 +100,21 @@ Shader rules: each loop has to count with an integer variable from a literal to 
 a constant (`for (var i = 0u; i < 16u; i++)`), and at most 1,024 iterations; `while` is not
 allowed. The work it can do is checked before it reaches the graphics driver. If something fails,
 the program says what: `/effects/duotone: ...` with the line and column of the error.
+
+## Motion that stays smooth for days
+
+`frame.time` is a 32-bit number: the longer the scene has been on screen, the larger the step
+between two of its values. A wallpaper left on for a week would move in jumps. Motion that repeats
+can take its place from a parameter, which the engine works out with full precision:
+
+- **With keys.** Declare a parameter (here `turn`, in degrees) and bind it in the scene to keys that
+  repeat: `"turn": { "keys": [[0, 0], [24, 360]], "loop": "repeat", "invert": false }` gives one
+  turn every 24 seconds. The shader reads `param(n).x` in place of `frame.time * 15.0`.
+- **With a script.** Bind it to a script that returns
+  `(engine.time * 15) % 360`, for a motion that keys cannot write. `engine.time` has 64 bits. Fold
+  the value into what repeats, as `% 360` does here, before you return it.
+
+The built-in effects already do this.
 
 ## Values computed at the vertices
 

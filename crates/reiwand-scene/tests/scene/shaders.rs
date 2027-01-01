@@ -23,8 +23,11 @@ fn every_built_in_effect_matches_its_shader() {
             assert!(entries.contains(&pass.entry.as_str()), "{} has no entry {}", d.id, pass.entry);
         }
         assert_eq!(bindings(&module), bindings(&base), "{} declares its own bindings", d.id);
+        assert!(!d.wgsl.contains("frame.time"), "{} reads the 32-bit time, see fx/turns.rs", d.id);
     }
     let fused: Vec<&Descriptor> = builtin().iter().filter(|d| d.fuse.is_some()).collect();
+    let wide = fused.iter().find(|d| d.class() == Class::Light && d.width() > d.params.len());
+    assert!(wide.is_none(), "{} would cut the chains it is fused in", wide.unwrap().id);
     let chain = compile(&effect_source(&fused)).unwrap_or_else(|e| panic!("fused effects clash: {e}"));
     let entries: Vec<&str> =
         base.entry_points.iter().chain(&chain.entry_points).map(|e| e.name.as_str()).collect();

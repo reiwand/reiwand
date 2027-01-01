@@ -17,7 +17,7 @@ fn fs_water_ripple_step(in: VertexOut) -> @location(0) vec4<f32> {
     let pressed = f32(frame.buttons > 0.0 && frame.inside > 0.0);
     let swipe = min(length(frame.cursor_delta), 1.0) * frame.inside * min(frame.dt * 60.0, 4.0) * 0.1 * first;
     let poke = (param(3u).x * swipe + param(4u).x * max(pressed - s.a, 0.0)) * 0.5;
-    let drop = from_layer(hash2(vec2<f32>(frame.time, frame.seed) * 7.31));
+    let drop = from_layer(hash2(vec2<f32>(param(12u).x, frame.seed) * 7.31));
     let c2 = min(speed, 1.0) * min(speed, 1.0);
     var h = (2.0 * s.r - s.g + c2 * (around * 0.5 - 2.0 * s.r)) * param(1u).x * param(1u).x;
     h += water_ripple_drop(in.uv, cursor_uv(), poke);

@@ -111,9 +111,8 @@ impl Renderer {
                 );
             }
             let swaying = stage.wind != [0.0; 2];
-            [stage.wind[0], stage.wind[1], if swaying { stage.time } else { 0.0 }]
-                .iter()
-                .for_each(|x| h.write_u32(x.to_bits()));
+            stage.wind.iter().for_each(|x| h.write_u32(x.to_bits()));
+            h.write_u64(if swaying { stage.time.to_bits() } else { 0 });
             let key = h.finish();
             if !staged.maps[s].as_ref().is_some_and(|m| m.side == p.side && m.layers == p.layers) {
                 let texture =

@@ -25,7 +25,7 @@ fn color_shine(color: vec4<f32>, uv: vec2<f32>) -> vec4<f32> {
         along = length(p - 0.5) * 1.41421356;
     }
     let cycle = 1.0 + param(6u).x;
-    let at = frame.time * param(5u).x + param(7u).x;
+    let at = param(5u).y;
     let w = param(1u).x;
     let center = mix(-w, 1.0 + w, at - cycle * floor(at / cycle));
     var band = shine_band(abs(along - center), w);

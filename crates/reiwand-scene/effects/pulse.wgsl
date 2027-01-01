@@ -1,11 +1,11 @@
 fn color_pulse(color: vec4<f32>, uv: vec2<f32>) -> vec4<f32> {
     let shift = time_phase(aux0, uv);
-    var v = 0.5 + 0.5 * cos(TAU * (frame.time * param(1u).x + shift));
+    var v = 0.5 + 0.5 * cos(TAU * (param(1u).y + shift));
     let heard = u32(param(8u).x + 0.5);
     if heard > 0u {
         v = clamp(band(heard - 1u), 0.0, 1.0);
     }
-    let wobble = noise1(frame.time * param(6u).x + shift * 17.0 + frame.seed);
+    let wobble = drift_line(shift * 17.0 + frame.seed, param(1u).zw, DRIFT_SEEDED);
     v = clamp(mix(v, wobble, param(5u).x), 0.0, 1.0);
     let m = mask_at(uv);
     let k = mix(1.0, mix(param(2u).x, param(2u).y, v), m);

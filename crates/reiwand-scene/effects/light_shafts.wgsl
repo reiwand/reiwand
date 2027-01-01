@@ -17,8 +17,9 @@ fn shaft_place(p: vec2<f32>) -> vec3<f32> {
 fn fs_light_shafts(in: VertexOut) -> @location(0) vec4<f32> {
     let c = tap(in.uv);
     let place = shaft_place(layer_uv(in.uv));
-    let t = frame.time * param(9u).x;
-    let n = 0.65 * value_noise(place.xy + vec2<f32>(0.0, t)) + 0.35 * value_noise(place.xy * 2.3 + vec2<f32>(t * 1.7, 5.0));
+    let t = param(10u);
+    let n = 0.65 * drift_value(place.xy, vec4<f32>(0.0, t.x, 0.0, t.y), DRIFT_NEAR)
+        + 0.35 * drift_value(place.xy * 2.3 + vec2<f32>(0.0, 5.0), vec4<f32>(t.z, 0.0, t.w, 0.0), DRIFT_NEAR);
     let shaped = pow(clamp(n, 0.0, 1.0), param(5u).x);
     let beam = mix(smoothstep(0.42, 0.58, shaped), shaped, param(8u).x);
     let f = max(param(7u).x, 1e-3);

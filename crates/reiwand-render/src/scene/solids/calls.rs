@@ -89,6 +89,10 @@ pub(super) fn plan(s: &mut Staged, frame: &Frame, stage: &Stage3d, debug: &reiwa
             let opacity = if stage.layer == p.layer.id { 1.0 } else { p.opacity };
             let shape = (opacity, flipped, p.model.radius(), super::looks::grow(p));
             let (mut uniform, key, shells) = super::looks::finish(f, look, shape, (s.hdr, skinned));
+            if look.is_some_and(|l| l.shade == reiwand_scene::Shade::Foliage) {
+                let turns = stage.time * f64::from(uniform.more[2]) * 2.0;
+                uniform.more[2] = turns.rem_euclid(std::f64::consts::TAU) as f32;
+            }
             uniform.more[3] = f32::from(debug.debug_of(&p.layer.id, &f.name));
             put(&mut finishes, u64::from(slot + m as u32) * FINISH_SLOT, &uniform);
             let cast = look.and_then(|l| l.cast).unwrap_or(true) && key.blend == 0;

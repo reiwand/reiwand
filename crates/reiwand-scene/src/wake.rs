@@ -1,4 +1,5 @@
 use crate::fx::slots::live;
+use crate::fx::turns::step;
 use crate::resolve::Context;
 use crate::{Descriptor, MAX_PARAMS, Pace, Quality, Use};
 
@@ -38,14 +39,12 @@ pub(crate) fn wakes(d: &Descriptor, slots: &[[f32; 4]; MAX_PARAMS], cx: &Context
 
 fn pace(d: &Descriptor, slots: &[[f32; 4]; MAX_PARAMS], cx: &Context, q: Quality) -> Wake {
     let at = |id: &String| f64::from(d.param(id).map_or(0.0, |i| slots[i][0]));
-    let t = f64::from(cx.t as f32);
+    let t = cx.t;
+    let next = |hz: f64| Wake::At((step(t * hz) + 1.0) / hz - t);
     match &d.pace {
         Some(Pace::Outside) if cx.pointer.inside => Wake::Idle,
-        Some(Pace::Rate(id)) if at(id) > 0.0 => Wake::At(((t * at(id)).floor() + 1.0) / at(id) - t),
-        Some(Pace::Steps([high, low])) => {
-            let hz = f64::from(if q == Quality::Q0 { *low } else { *high }.max(1));
-            Wake::At(((t * hz).floor() + 1.0) / hz - t)
-        }
+        Some(Pace::Rate(id)) if at(id) > 0.0 => next(at(id)),
+        Some(Pace::Steps([high, low])) => next(f64::from(if q == Quality::Q0 { *low } else { *high }.max(1))),
         Some(Pace::Sweep([speed, gap, phase])) => {
             let (v, cycle) = (at(speed), 1.0 + at(gap));
             match (t * v + at(phase)).rem_euclid(cycle) {

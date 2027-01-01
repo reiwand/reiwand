@@ -74,6 +74,7 @@ pub struct EffectDraw<'a> {
     pub descriptor: &'a Descriptor,
     pub effect: &'a EffectUse,
     pub slots: [[f32; 4]; MAX_PARAMS],
+    pub turned: [[f32; 4]; MAX_PARAMS],
     pub mask: Option<&'a Mask>,
     pub mask_texture: Option<Cow<'a, str>>,
     pub mask_strength: f32,

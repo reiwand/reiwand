@@ -35,6 +35,7 @@ pub const PRELUDE: &str = concat!(
 );
 pub const SLOTS: usize = 16;
 pub const FX_SLOTS: usize = 48;
+pub(crate) const DRIFT: &str = include_str!("drift.wgsl");
 pub const MASK_SLOTS: usize = 2;
 pub const GENERIC_PICTURES: [&str; 4] = ["white", "black", "normal_flat", "noise"];
 const FILES: &[(&str, &str, &str)] = &include!(concat!(env!("OUT_DIR"), "/effects.rs"));

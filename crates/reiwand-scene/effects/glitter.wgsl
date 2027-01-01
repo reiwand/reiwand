@@ -3,7 +3,7 @@ fn color_glitter(color: vec4<f32>, uv: vec2<f32>) -> vec4<f32> {
     let cell = px(size * 6.0);
     let p = (uv - from_layer(vec2<f32>(0.0))) / cell;
     let id = floor(p);
-    let shot = floor(frame.time * param(2u).x) % 512.0;
+    let shot = param(2u).y;
     let seed = id + shot * vec2<f32>(13.1, 71.7) + frame.seed;
     let on = step(hash(seed), param(0u).x);
     let at = (fract(p) - 0.2 - 0.6 * hash2(seed + 5.3)) * 6.0;

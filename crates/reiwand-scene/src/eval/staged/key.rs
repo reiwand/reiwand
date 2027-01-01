@@ -63,7 +63,8 @@ pub fn seal<'a>(cx: &Context<'a>, frame: &mut Frame<'a>) {
         }
         if sways && wind != [0.0; 2] && frame.quality > crate::Quality::Q0 {
             s.wind = wind;
-            floats(&mut h, &[wind[0], wind[1], s.time]);
+            floats(&mut h, &wind);
+            h.write_u64(s.time.to_bits());
             cx.note(crate::Wake::Frame);
         }
         s.still = h.finish();

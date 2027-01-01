@@ -135,5 +135,5 @@ fn wind(stage: &Stage3d, eye: &Eye) -> [f32; 4] {
     let [x, y] = stage.wind;
     let (r, u, _) = eye.basis();
     let k = 0.01;
-    [r[0] * x * k - u[0] * y * k, r[1] * x * k - u[1] * y * k, r[2] * x * k - u[2] * y * k, stage.time]
+    [r[0] * x * k - u[0] * y * k, r[1] * x * k - u[1] * y * k, r[2] * x * k - u[2] * y * k, stage.time as f32]
 }

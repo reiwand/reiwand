@@ -104,7 +104,7 @@ fn place(p: vec3<f32>, n: vec3<f32>, t: vec3<f32>, paint: f32, shell: u32, uv: v
     }
     if kind > 2.5 && kind < 3.5 {
         let phase = dot(o.p, vec3<f32>(0.7, 0.3, 0.5)) * 3.0;
-        let wave = sin(scene.wind.w * finish.more.z * 2.0 + phase) * 0.5 + 0.6;
+        let wave = sin(finish.more.z + phase) * 0.5 + 0.6;
         o.p = o.p + scene.wind.xyz * finish.comb.w * clamp(paint, 0.0, 1.0) * wave;
     }
     return o;

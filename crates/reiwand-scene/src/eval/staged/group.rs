@@ -165,7 +165,7 @@ pub(super) fn gather<'a>(
         still: 0,
         cross,
         wind: [0.0; 2],
-        time: cx.t as f32,
+        time: cx.t,
         seen,
     });
 }

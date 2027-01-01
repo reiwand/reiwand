@@ -51,7 +51,9 @@ impl Painter<'_, '_, '_> {
             return Some(e.reach * scale_of(self.screen) * self.density);
         }
         let units = e.effect.params.values().all(|v| v.binding().is_none_or(|b| b.layer.is_none()));
-        let fx = self.placed(rect, size, uniforms(e, uv));
+        let mut fx = uniforms(e, uv);
+        d.turns(&mut fx.slots, f64::NAN, self.frame.quality);
+        let fx = self.placed(rect, size, fx);
         let [x, y] = d.spread(bytemuck::cast_slice(std::slice::from_ref(&fx)), units)?;
         Some((x * size.0 as f32).max(y * size.1 as f32))
     }

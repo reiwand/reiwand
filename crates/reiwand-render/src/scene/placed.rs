@@ -113,7 +113,7 @@ pub(crate) fn uniforms(e: &EffectDraw<'_>, layer_uv: Affine) -> Fx {
     let (mut mask_m0, mask_m1) = rows(layer_uv);
     mask_m0[3] = 1.0 - e.mask_strength;
     let mut slots = [[0.0; 4]; reiwand_scene::FX_SLOTS];
-    slots[..e.slots.len()].copy_from_slice(&e.slots);
+    slots[..e.turned.len()].copy_from_slice(&e.turned);
     Fx {
         slots,
         texel: [0.0; 4],

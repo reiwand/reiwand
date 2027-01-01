@@ -19,8 +19,8 @@ impl Painter<'_, '_, '_> {
         let (mut tex, mut fed, mut base, mut first) = (EMPTY, [Src::Void; MASK_SLOTS], 0, None);
         tex[0] = input;
         for e in list {
-            let n = e.descriptor.params.len();
-            fx.slots[base..base + n].copy_from_slice(&e.slots[..n]);
+            let n = e.descriptor.width();
+            fx.slots[base..base + n].copy_from_slice(&e.turned[..n]);
             let mut pick = [0.0, 1.0, 0.0, 0.0];
             if let Some(m) = e.mask {
                 let (src, crop) = match m.layer {

@@ -1,4 +1,4 @@
-use crate::effects::{Descriptor, FX_SLOTS, Fuse, MASK_SLOTS, MaskMode, PRELUDE, descriptor};
+use crate::effects::{DRIFT, Descriptor, FX_SLOTS, Fuse, MASK_SLOTS, MaskMode, PRELUDE, descriptor};
 use crate::{Class, EffectUse, Value};
 use std::fmt::Write;
 use std::ops::Range;
@@ -7,6 +7,9 @@ pub const CHAIN_ENTRY: &str = "fs_chain";
 
 pub fn effect_source(chain: &[&Descriptor]) -> String {
     let mut s = String::from(PRELUDE);
+    if chain.iter().any(|d| d.key == 0 && d.wgsl.contains("drift_")) {
+        s.push_str(DRIFT);
+    }
     for (k, d) in chain.iter().enumerate() {
         if chain[..k].iter().all(|o| o.id != d.id) {
             s.push('\n');
@@ -26,10 +29,10 @@ pub fn effect_source(chain: &[&Descriptor]) -> String {
     let mut bases = Vec::with_capacity(n);
     chain.iter().fold(0, |base, d| {
         bases.push(base);
-        base + d.params.len() + masks
+        base + d.width() + masks
     });
     let at = |k: usize| {
-        let mask = if masks > 0 { bases[k] + chain[k].params.len() } else { 0 };
+        let mask = if masks > 0 { bases[k] + chain[k].width() } else { 0 };
         format!("    fx_base = {}u;\n    fx_mask = {mask}u;", bases[k])
     };
     for (k, d) in chain.iter().enumerate().rev() {
@@ -106,7 +109,7 @@ pub fn runs_by<'a>(
                     continue;
                 }
                 let Some((d, mask)) = fusable(&effects[at]) else { break };
-                slots += d.params.len() + MASK_SLOTS;
+                slots += d.width() + MASK_SLOTS;
                 let fresh = mask.filter(|m| !seen.contains(&Some(*m)));
                 let room = seen.iter().position(Option::is_none);
                 if slots > FX_SLOTS || fresh.is_some() && room.is_none() {

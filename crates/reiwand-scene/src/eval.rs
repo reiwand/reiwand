@@ -112,6 +112,8 @@ fn emit<'a>(
             cx.note(Wake::Frame);
         }
         let variant = d.variant(effect, value);
+        let mut turned = slots;
+        d.turns(&mut turned, cx.t, quality);
         let draw = EffectDraw {
             variant,
             frozen,
@@ -119,6 +121,7 @@ fn emit<'a>(
             descriptor: d,
             effect,
             slots,
+            turned,
             mask,
             mask_texture,
             mask_strength,

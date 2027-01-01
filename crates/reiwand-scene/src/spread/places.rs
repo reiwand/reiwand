@@ -79,8 +79,8 @@ impl Walk<'_> {
             }
             Place::Rows(first, count, comp) if first + count <= self.fx.len() => {
                 let rows = &self.fx[first..first + count];
-                let at =
-                    |k: usize| rows.iter().map(|r| Iv::at(f64::from(r[k]))).reduce(Iv::join).unwrap_or(FULL);
+                let one = |v: f32| if v.is_nan() { FULL } else { Iv::at(f64::from(v)) };
+                let at = |k: usize| rows.iter().map(|r| one(r[k])).reduce(Iv::join).unwrap_or(FULL);
                 match comp {
                     Some(k) if k < 4 => V::of(&[at(k)]),
                     _ => V::of(&[at(0), at(1), at(2), at(3)]),

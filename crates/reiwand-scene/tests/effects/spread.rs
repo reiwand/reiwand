@@ -3,7 +3,8 @@ use super::*;
 fn rows(params: &[f32]) -> Vec<[f32; 4]> {
     let mut fx = vec![[0.0; 4]; 64];
     params.iter().enumerate().for_each(|(k, v)| fx[k] = [*v; 4]);
-    (fx[48], fx[50], fx[51], fx[52]) = (
+    let [texel, m0, m1, info] = [0, 2, 3, 4].map(|k| FX_SLOTS + k);
+    (fx[texel], fx[m0], fx[m1], fx[info]) = (
         [1.0 / 64.0, 1.0 / 32.0, 64.0, 32.0],
         [2.0, 0.0, 0.0, 0.0],
         [0.0, 1.0, 0.0, 0.0],

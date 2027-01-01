@@ -40,6 +40,25 @@ fn uv_nudge(uv: vec2<f32>) -> vec2<f32> {
 | `quality` | overrides per level, `{ "q1": { "params": { "taps": 8 }, "scale": 0.5 } }`, applied at that level and below; a number is an upper limit for the value the scene sets, other values replace it, `scale` shrinks the inner passes and the state, and `"freeze": true` keeps an effect that would be dropped at that level: its state stops and it shows its last picture without asking for frames |
 | `lighter` | a cheaper variant of the effect for low quality levels, `{ "passes": [...], "cost": {...}, "up_to": "q1" }`, see "Lighter variants" below |
 
+## Time in a built-in effect
+
+`frame.time` has 32 bits and moves in steps after days on screen, so no built-in shader reads it (a
+test checks it). `crates/reiwand-scene/src/fx/turns.rs` works out each frame, in 64 bits, where the
+effect is, and leaves it in the free components of a scalar parameter (`param(nu).y` to `.w`) or in
+the slots after the parameters, which `room` counts (an effect that is fused keeps to the free
+components, so that the same effects still fit in one pass):
+
+- What repeats (a wave, a turn, a texture that wraps) gets the fraction of its turn.
+- What changes by steps (grain, glitter) gets the number of the step, started again after a few
+  hundred.
+- Noise that moves gets the whole cell and the fraction of it, and samples with `drift_line`,
+  `drift_value`, `drift_gradient` or `drift_fbm` (`drift.wgsl`), which match `noise1`,
+  `value_noise`, `gradient_noise` and `fbm` and whose lattice repeats far outside the first minutes,
+  with no seam. They exist only for built-in effects.
+
+`reach` and the box of the lit texels are worked out with those values as unknown, so they do not
+change from frame to frame.
+
 ## Lighter variants
 
 ```json

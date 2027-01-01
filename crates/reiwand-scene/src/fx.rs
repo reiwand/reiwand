@@ -5,6 +5,7 @@ use slots::live;
 mod homography;
 pub(crate) mod slots;
 mod tune;
+pub(crate) mod turns;
 
 const READS: f32 = 4.0;
 const OPS: f32 = 512.0;

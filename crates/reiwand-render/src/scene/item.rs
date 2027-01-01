@@ -85,10 +85,10 @@ pub(crate) struct FrameData {
 }
 
 impl FrameData {
-    pub(crate) fn moment(&self) -> u64 {
+    pub(crate) fn moment(&self, time: f64) -> u64 {
         use std::hash::{Hash, Hasher};
         let mut h = std::hash::DefaultHasher::new();
-        bytemuck::bytes_of(&FrameData { dt: 0.0, ..*self }).hash(&mut h);
+        (time.to_bits(), bytemuck::bytes_of(&FrameData { dt: 0.0, ..*self })).hash(&mut h);
         h.finish()
     }
 }

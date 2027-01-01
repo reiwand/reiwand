@@ -8,7 +8,7 @@ fn fs_reflection(in: VertexOut) -> @location(0) vec4<f32> {
     let pivot = vec2<f32>(0.5, param(0u).x);
     let r = reflection_turn(layer_uv(in.uv) - pivot, -param(6u).x);
     let below = r.y;
-    let wave = sin(TAU * (below * param(4u).x - frame.time * param(5u).x)) * min(below * 16.0, 1.0);
+    let wave = sin(TAU * (below * param(4u).x - param(7u).x)) * min(below * 16.0, 1.0);
     let back = pivot + reflection_turn(vec2<f32>(r.x, -below), param(6u).x);
     let mirror = from_layer(back) + px(param(3u).x) * reflection_turn(vec2<f32>(wave, 0.0), param(6u).x);
     let span = max(1.0 - param(0u).x, 1e-3);
