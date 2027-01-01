@@ -32,7 +32,8 @@ struct Corner {
     @location(3) @interpolate(flat) turn: vec4<f32>,
     @location(4) @interpolate(flat) scale: f32,
     @location(5) @interpolate(flat) tilt: vec4<f32>,
-    @location(6) @interpolate(flat) span: vec2<f32>,
+    @location(6) @interpolate(flat) span: vec3<f32>,
+    @location(7) across: vec2<f32>,
 };
 
 @group(0) @binding(0) var<uniform> look: Look;
@@ -111,14 +112,13 @@ fn vs_particle(
     let s = particle(Sprite(middle, a.zw, corner, corner, shade, size, degrees(atan2(axis.y, axis.x)), b.x, b.y));
     let turn = vec2<f32>(cos(radians(s.rotation)), sin(radians(s.rotation)));
     tail = select(tail, s.size * (reach - 1.0), relative);
-    let wide = vec2<f32>(mix(-0.5 * s.size * sides.x - tail, 0.5 * s.size * sides.x, s.corner.x), (s.corner.y - 0.5) * s.size * sides.y);
-    var q = select(wide, vec2<f32>((s.corner.x - 0.5) * s.size * sides.x, mix(-0.5 * s.size, 0.5 * s.size + tail, s.corner.y)), tall);
     var squash = vec2<f32>(1.0);
+    var f = 1.0;
     if look.tilt[2].x > 0.5 {
         let a = tilt_of(bitcast<u32>(c.z), rows, b.x);
+        let q = wide(s.corner, s.size, sides, tail, tall);
         let reach_z = -q.x * a.w + q.y * a.y;
-        let f = select(1.0, 1.0 / max(1.0 + reach_z / look.deep.x, 0.1), look.deep.w > 0.5);
-        q = vec2<f32>(q.x * a.z, q.y * a.x) * f;
+        f = select(1.0, 1.0 / max(1.0 + reach_z / look.deep.x, 0.1), look.deep.w > 0.5);
         squash = vec2<f32>(a.z, a.x);
         out.tilt = a;
     }
@@ -127,15 +127,21 @@ fn vs_particle(
         return out;
     }
     let mid = select(vec2<f32>(-0.5 * tail, 0.0), vec2<f32>(0.0, 0.5 * tail), tall) * squash;
-    q = mid + (q - mid) * grow.xy;
-    let off = select(select(q, q - mid, stood), vec2<f32>(-q.y, q.x), upright);
     let lead = select(0.0, 0.5 * tail, spanned && !stood);
-    let p = vec3<f32>(s.position + turn * (off.x + lead) + vec2<f32>(-turn.y, turn.x) * off.y, 1.0);
+    let laid = Laid(s.position, turn, s.size, tail, lead, sides, squash, grow.xy, mid, tall, stood, upright);
+    let p = vec3<f32>(lay(laid, s.corner, f), 1.0);
     out.position = vec4<f32>(dot(look.m0.xyz, p), dot(look.m1.xyz, p), 0.0, 1.0);
-    out.uv = select(s.uv, vec2<f32>(0.5), grow.xy > vec2<f32>(1.0));
+    let lost = missed(laid);
+    let least = select(grow.xy > vec2<f32>(1.0), vec2<bool>(true), lost);
+    out.uv = select(s.uv, vec2<f32>(0.5), least);
+    out.across = s.uv;
+    if lost {
+        out.across = square(v);
+        out.position = one_pixel(lay(laid, vec2<f32>(0.5), 1.0), out.across);
+    }
     out.color = vec4<f32>(s.color.rgb, s.color.a * grow.z);
     out.scale = k;
-    out.span = vec2<f32>(s.age, s.life);
+    out.span = vec3<f32>(s.age, s.life, select(0.0, 1.0, any(least)));
     let spun = look.turn.z + look.bend.w * (radians(s.rotation) + select(0.0, 1.5707964, upright));
     out.turn = vec4<f32>(cos(spun), sin(spun), s.size * look.light.w, look.bend.w);
     out.frames = frame_mix(b, c, t);
@@ -174,6 +180,11 @@ fn painted(in: Corner) -> vec4<f32> {
         discard;
     }
     var s = mix(cell(in.frames.x, in.uv), cell(in.frames.y, in.uv), in.frames.z);
+    let dx = dpdx(in.across);
+    let dy = dpdy(in.across);
+    if in.span.z > 0.5 {
+        s = mix(smallest(in.frames.x, in.uv, dx, dy), smallest(in.frames.y, in.uv, dx, dy), in.frames.z);
+    }
     s = select(s, vec4<f32>(encode(s.rgb), s.a), look.tint.y > 0.5);
     var c = select(vec4<f32>(1.0, 1.0, 1.0, 1.0 - smoothstep(0.5, 1.0, length(in.uv * 2.0 - 1.0))), s, look.tint.w > 0.5);
     if look.cut.w > 0.5 {

@@ -77,3 +77,80 @@ fn frame_mix(b: vec4<f32>, c: vec4<f32>, t: f32) -> vec3<f32> {
     }
     return vec3<f32>(floor(f) % n, select(floor(f) + 1.0, floor(f), last) % n, fract(f) * look.trail.w);
 }
+
+struct Laid {
+    at: vec2<f32>,
+    turn: vec2<f32>,
+    size: f32,
+    tail: f32,
+    lead: f32,
+    sides: vec2<f32>,
+    squash: vec2<f32>,
+    grow: vec2<f32>,
+    mid: vec2<f32>,
+    tall: bool,
+    stood: bool,
+    upright: bool,
+};
+
+fn wide(corner: vec2<f32>, size: f32, sides: vec2<f32>, tail: f32, tall: bool) -> vec2<f32> {
+    let long = vec2<f32>(mix(-0.5 * size * sides.x - tail, 0.5 * size * sides.x, corner.x), (corner.y - 0.5) * size * sides.y);
+    return select(long, vec2<f32>((corner.x - 0.5) * size * sides.x, mix(-0.5 * size, 0.5 * size + tail, corner.y)), tall);
+}
+
+fn lay(l: Laid, corner: vec2<f32>, f: f32) -> vec2<f32> {
+    var q = wide(corner, l.size, l.sides, l.tail, l.tall) * l.squash * f;
+    q = l.mid + (q - l.mid) * l.grow;
+    let off = select(select(q, q - l.mid, l.stood), vec2<f32>(-q.y, q.x), l.upright);
+    return l.at + l.turn * (off.x + l.lead) + vec2<f32>(-l.turn.y, l.turn.x) * off.y;
+}
+
+fn in_pixels(at: vec2<f32>) -> vec2<f32> {
+    let p = vec3<f32>(at, 1.0);
+    return vec2<f32>(0.5 + 0.5 * dot(look.m0.xyz, p), 0.5 - 0.5 * dot(look.m1.xyz, p)) * vec2<f32>(look.m0.w, look.m1.w);
+}
+
+fn square(v: u32) -> vec2<f32> {
+    let at = select(v, (0xacc5u >> (2u * v)) & 3u, look.hull[1].x > 0.0);
+    return vec2<f32>(f32(at & 1u), f32(at >> 1u));
+}
+
+fn one_pixel(middle: vec2<f32>, corner: vec2<f32>) -> vec4<f32> {
+    let at = (in_pixels(middle) + corner - 0.5) / vec2<f32>(look.m0.w, look.m1.w);
+    return vec4<f32>(2.0 * at.x - 1.0, 1.0 - 2.0 * at.y, 0.0, 1.0);
+}
+
+fn missed(l: Laid) -> bool {
+    let cut = look.hull[1].x > 0.0;
+    let lo = select(vec4<f32>(0.0, 0.0, 0.0, -1.0), look.hull[0], cut);
+    let hi = select(vec4<f32>(1.0, 1.0, 2.0, 1.0), look.hull[1], cut);
+    let at = in_pixels(lay(l, vec2<f32>(0.0), 1.0));
+    let x = in_pixels(lay(l, vec2<f32>(1.0, 0.0), 1.0)) - at;
+    let y = in_pixels(lay(l, vec2<f32>(0.0, 1.0), 1.0)) - at;
+    let reach = 0.5 * (abs(x) * (hi.x - lo.x) + abs(y) * (hi.y - lo.y));
+    let area = x.x * y.y - x.y * y.x;
+    if min(reach.x, reach.y) >= 1.0 || abs(area) < 1e-9 {
+        return false;
+    }
+    let first = floor(at + 0.5 * (x * (lo.x + hi.x) + y * (lo.y + hi.y)) - 0.5) - 0.5 - at;
+    for (var k = 0u; k < 16u; k++) {
+        let c = first + vec2<f32>(f32(k & 3u), f32(k >> 2u));
+        let uv = vec2<f32>(c.x * y.y - c.y * y.x, x.x * c.y - x.y * c.x) / area;
+        let in = vec4<f32>(uv, uv.x + uv.y, uv.x - uv.y);
+        if all(in >= lo) && all(in <= hi) {
+            return false;
+        }
+    }
+    return true;
+}
+
+fn smallest(f: f32, uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>) -> vec4<f32> {
+    if look.extra.x > 0.5 {
+        let r = rects[min(u32(f), 255u)];
+        let edge = min(0.5 / vec2<f32>(textureDimensions(sprite)), r.zw * 0.5);
+        return textureSampleGrad(sprite, samp, r.xy + clamp(uv * r.zw, edge, r.zw - edge), dx * r.zw, dy * r.zw);
+    }
+    let cells = vec2<f32>(max(look.atlas.x, 1.0), max(look.atlas.y, 1.0));
+    let at = vec2<f32>(f % cells.x, floor(f / cells.x));
+    return textureSampleGrad(sprite, samp, (at + uv) / cells, dx / cells, dy / cells);
+}

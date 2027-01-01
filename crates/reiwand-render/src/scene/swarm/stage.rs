@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 const ENTRIES: [&str; 3] = ["reiwand_fs_particle", "reiwand_fs_lit_particle", "reiwand_fs_bend_particle"];
 
-const OWN: [&str; 37] = [
+const OWN: [&str; 46] = [
     "Look",
     "PIXELED",
     "look",
@@ -48,6 +48,15 @@ const OWN: [&str; 37] = [
     "segment_end",
     "cover",
     "frame_mix",
+    "Laid",
+    "wide",
+    "lay",
+    "laid",
+    "in_pixels",
+    "square",
+    "one_pixel",
+    "missed",
+    "smallest",
 ];
 
 fn source(pixeled: bool) -> String {

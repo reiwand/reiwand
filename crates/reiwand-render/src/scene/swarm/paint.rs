@@ -75,6 +75,7 @@ impl Painter<'_, '_, '_> {
                 look.shade[0] = d.brightness;
             }
             (look.m0, look.m1) = ndc(target.rect, m);
+            (look.m0[3], look.m1[3]) = (target.rect.w, target.rect.h);
             look.turn[2] = m.0[1].atan2(m.0[0]);
             look.bend[3] = (m.0[0] * m.0[3] - m.0[1] * m.0[2]).signum();
             (look.light[0], look.light[3]) = (look.light[0].max(lit), crate::scene::item::scale_of(m));
