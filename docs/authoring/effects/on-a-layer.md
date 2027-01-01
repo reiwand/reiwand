@@ -83,13 +83,16 @@ In the editor this is done from the layer's effects list, with *Add an effect*.
 
 ### Where the effects run
 
-An image, a video or a text with `hinting: auto` that the screen shows smaller than its size
+An image or a video that the screen shows smaller than its size
 runs every pass of its effects on its own texels, except the last pass of the last effect, which
 runs once per pixel of the screen, lined up with its pixels at any ratio. Waves, shake or a mask
 then move the fine picture, not a smaller copy of it. It costs more, as many texels as the picture
 shows; the quality levels still lower it (0.75 at Q2, 0.6 at Q1, 0.5 at Q0). A picture the screen
 shrinks more than 2.5 times, such as a large picture in the small live preview of the library,
-runs its effects on the pixels of the screen, from its smaller levels, so it shows no moiré. An
+runs its effects on the pixels of the screen, from its smaller levels, so it shows no moiré. A
+text with `hinting: auto` has no such limit: every pass, the last one too, runs on the pixels of the
+text however small the screen shows it, and the result is then read once per pixel of the screen. A
+clock written large, shrunk and given a soft effect keeps even letters. An
 image or a video the screen enlarges follows the same rule at full quality: every pass on its own
 texels and the last pass of the last effect once per pixel of the screen, so fine detail drawn by
 that pass stays sharp. That pass reads the picture with its own filter (`nearest` keeps its

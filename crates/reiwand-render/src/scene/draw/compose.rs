@@ -68,7 +68,7 @@ impl Painter<'_, '_, '_> {
             return whole;
         }
         let Some(own) = self.extent(i).and_then(|e| e.pixels(self.room())) else { return whole };
-        let at = |v: f32, from: f32, span: f32| ((v - from) / span.max(1.0)).clamp(0.0, 1.0);
+        let at = |v: f32, from: f32, span: f32| ((v - from) / span.max(1e-6)).clamp(0.0, 1.0);
         [
             at(own.x, rect.x, rect.w),
             at(own.y, rect.y, rect.h),

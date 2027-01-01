@@ -46,7 +46,8 @@ up to 2.5 texels per pixel) runs every pass of its effects on its own texels exc
 last pass of its last effect, which runs once per pixel of the screen (its mask mix too) and reads
 its input with one bilinear sample; that pass covers the whole pixels whose centres fall on the
 picture, also at a ratio that is not exact (3841 texels on 1920 pixels) or that differs between its width
-and its height, and is drawn 1:1, and every such target keeps at least 4 texels on each side. A mesh
+and its height, and is drawn 1:1, and every such target keeps at least 4 texels on each side. A text with `hinting: auto` runs every
+pass on the pixels of its own picture at any ratio, up to 4,194,304 of them past 2.5 times. A mesh
 whose effects run `over` its `sheet` runs them on a sheet the size of its picture at every level,
 and the posed mesh reads it once, bilinear, from its one level. The canvas itself renders at full size at Q3 and half size
 at Q0; at Q2 it renders at one pixel per canvas unit, between three quarters and full size, and at Q1

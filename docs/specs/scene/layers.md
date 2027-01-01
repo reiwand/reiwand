@@ -74,13 +74,15 @@ layer `opacity`.
 | `solid` | `true` or `{ "alpha" (0 to 1) }`: the layer takes the pointer for `click:`, `enter:` and `leave:` triggers and script pointer events, over its box or, with `alpha`, only where it is at least that opaque (pictures by the alpha of their pixels, the other kinds by their color and opacity); a solid group takes the pointer over the boxes of its layers; layers are tested from the top down, as they were drawn in the last frame, with their transforms, parents and parallax, and hidden layers never take it | `layer_events` with `alpha` |
 | `depth_test` | inside a group with `space: 3d`, a flat layer hides behind the models in front of it instead of covering them | `model3d` |
 
-The effects of an image, a video or a text with `hinting: auto` run on the texels of its
+The effects of an image or a video run on the texels of its
 picture when the screen shrinks it: every pass on those texels and the last pass once per pixel
 of the screen (on whole pixels, also when the picture does not shrink by an exact ratio, so each
 pixel is one bilinear sample of the result), up to a picture shrunk 2.5 times (2.5 texels across
 each pixel on its denser axis, before the quality level); a picture shrunk more runs them at the
 density of the screen, reading its smaller levels, so a small preview of a large picture shows no
-moiré. A picture shown at its size runs them on the pixels of the screen. An image or a video the
+moiré. A text with `hinting: auto` runs every pass, the last one too, on the pixels of its picture at
+any ratio, and the result is read once per pixel of the screen, with one bilinear sample (see
+`hinting` in [layers-text.md](layers-text.md)). A picture shown at its size runs them on the pixels of the screen. An image or a video the
 screen enlarges, by any ratio above its size, follows the same rule as a shrunk one at full
 quality: every pass on its texels and the last pass of the last effect once per pixel of the
 screen. In that last pass each read of the picture and of the pass before uses the filter of the

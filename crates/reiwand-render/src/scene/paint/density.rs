@@ -7,12 +7,23 @@ const LOOSE: f32 = 1.5;
 const WHOLE: f32 = 0.995;
 pub(crate) const FEWEST: f32 = 4.0;
 const SHRUNK: f32 = 2.5;
+const FAINT: f32 = 0.25;
+const MOST: f32 = 4_194_304.0;
+const MOST_EDGE: f32 = 7168.0;
 const WITHIN: f32 = 1.0;
 const NEAREST: f32 = 2.0;
 const SHRINKS: f32 = 3.0;
 
 type Read = Option<(Rect, f32)>;
 type Kept = (f32, f32, Option<f32>, Option<(Rect, Rect)>, Read);
+
+fn finely(rect: Rect, [x, y]: [f32; 2]) -> (Rect, [f32; 2], (u32, u32)) {
+    let k = (MOST / (rect.w * x * rect.h * y).max(1.0)).sqrt().min(1.0);
+    let side = |v: f32, d: f32| (d * k).min(MOST_EDGE / v);
+    let (x, y) = (side(rect.w, x), side(rect.h, y));
+    let grid = Rect { w: rect.w * x, h: rect.h * y, ..rect }.bucket();
+    (Rect { w: grid.w / x, h: grid.h / y, ..grid }, [x, y], grid.size())
+}
 
 impl Painter<'_, '_, '_> {
     fn texels(&self, i: usize) -> Option<[f32; 2]> {
@@ -30,6 +41,20 @@ impl Painter<'_, '_, '_> {
             Content::Text { layout, .. } if layout.hinted => self.geometry(i).map(|(size, _)| size),
             _ => None,
         }
+    }
+
+    fn hinted(&self, i: usize) -> bool {
+        matches!(&self.frame.draws[i].content, Content::Text { layout, .. } if layout.hinted)
+    }
+
+    fn tight(&self, i: usize, rect: Rect, [sx, sy]: [f32; 2]) -> Rect {
+        let Some(own) = self.extent(i) else { return rect };
+        let (x0, y0) = (rect.x.max(own.x - 2.0 * sx), rect.y.max(own.y - 2.0 * sy));
+        let (x1, y1) = (
+            (rect.x + rect.w).min(own.x + own.w + 2.0 * sx),
+            (rect.y + rect.h).min(own.y + own.h + 2.0 * sy),
+        );
+        if x1 > x0 && y1 > y0 { Rect { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } } else { rect }
     }
 
     fn textured(&self, i: usize) -> bool {
@@ -57,7 +82,8 @@ impl Painter<'_, '_, '_> {
         let ratio = (tw / shown[0].max(1e-6)).max(th / shown[1].max(1e-6));
         let dense = ratio * self.frame.quality.density();
         let image = self.textured(i);
-        let picture = image && dense >= WHOLE && ratio <= SHRUNK;
+        let fine = ratio > SHRUNK && self.hinted(i) && shown[0].min(shown[1]) > FAINT;
+        let picture = image && dense >= WHOLE && (ratio <= SHRUNK || fine);
         let full = self.frame.quality.density() >= 1.0;
         let larger = self.photo(i) && full && dense < WHOLE;
         if (dense >= WHOLE && !picture) || (picture && (dense - 1.0).abs() < 1e-4) {
@@ -66,7 +92,14 @@ impl Painter<'_, '_, '_> {
         let dense = if picture { dense } else { dense.max(LEAST) };
         let step = [shown[0] / tw, shown[1] / th];
         let even = picture || larger || (step[0] / step[1] - 1.0).abs() < 1e-3;
-        let square = m[1].abs() < 1e-4 && m[2].abs() < 1e-4 && even;
+        let rect = if fine { self.tight(i, rect, step) } else { rect };
+        let level = m[1].abs() < 1e-4 && m[2].abs() < 1e-4;
+        let square = level && even;
+        let own = square && full && tw.min(th) >= FEWEST && rect.w / step[0] * rect.h / step[1] <= MOST;
+        if fine && !own {
+            let each = step.map(|s| self.frame.quality.density() / s);
+            return finely(rect, if level { each } else { [dense; 2] });
+        }
         if !image || !square || !full || (picture && tw.min(th) < FEWEST) {
             let dense = if full && dense < 1.0 && !picture { (dense * LOOSE).min(1.0) } else { dense };
             let (w, h) = self.dense_at(plain.size(), dense);
@@ -84,11 +117,9 @@ impl Painter<'_, '_, '_> {
     }
 
     pub(crate) fn closes(&self, i: usize, [dense, high]: [f32; 2]) -> Option<f32> {
-        let d = &self.frame.draws[i];
-        let hinted = matches!(&d.content, Content::Text { layout, .. } if layout.hinted);
         let full = self.frame.quality.density() >= 1.0;
         let larger = self.photo(i) && full && dense.max(high) < 1.0 - 1e-4;
-        ((dense.max(high) > 1.0 || larger) && !self.own_plane(i) && !hinted).then_some(1.0)
+        ((dense.max(high) > 1.0 || larger) && !self.own_plane(i) && !self.hinted(i)).then_some(1.0)
     }
 
     pub(crate) fn read_as(&self, i: usize, [dense, high]: [f32; 2]) -> Read {
