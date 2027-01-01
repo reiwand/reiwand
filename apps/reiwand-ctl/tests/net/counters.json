@@ -8,6 +8,30 @@
     "allocations": 54.0,
     "ms": 0.36
   },
+  "scene-campfire": {
+    "allocations": 237.0,
+    "compiled": 0.0,
+    "created": 0.0,
+    "draws": 8.0,
+    "ms": 360.91,
+    "needed": 70.0,
+    "particles": 1998.0,
+    "passes": 3.0,
+    "steps": 177.0,
+    "textures": 1.0
+  },
+  "scene-cover": {
+    "allocations": 6.0,
+    "compiled": 0.0,
+    "created": 0.0,
+    "draws": 0.0,
+    "ms": 0.23,
+    "needed": 1.0,
+    "particles": 0.0,
+    "passes": 0.0,
+    "steps": 0.0,
+    "textures": 0.0
+  },
   "scene-dusk": {
     "allocations": 169.0,
     "compiled": 0.0,
@@ -19,6 +43,18 @@
     "passes": 6.0,
     "steps": 0.0,
     "textures": 6.0
+  },
+  "scene-kabe": {
+    "allocations": 216.0,
+    "compiled": 0.0,
+    "created": 0.0,
+    "draws": 18.0,
+    "ms": 7.27,
+    "needed": 70.0,
+    "particles": 260.0,
+    "passes": 8.0,
+    "steps": 59.0,
+    "textures": 5.0
   },
   "scene-orbits": {
     "allocations": 7.0,
