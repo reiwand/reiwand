@@ -14,7 +14,7 @@ fn flock(child: Json, layer: Json) -> Runtime {
 fn shines(rt: &mut Runtime) -> (Vec<f32>, f32) {
     let frame = rt.frame(VIEW, Quality::Q3);
     let Content::Particles { shine, .. } = &frame.draws[0].content else { panic!("no particles") };
-    (shine.clone(), frame.draws[0].brightness)
+    (frame.shine[shine.clone()].to_vec(), frame.draws[0].brightness)
 }
 
 #[test]

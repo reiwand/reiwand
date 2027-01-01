@@ -1,4 +1,5 @@
 mod deep;
+mod flocks;
 use super::{Op, SceneAssets, SceneView, encode, pipes};
 use crate::allocations::allocations;
 use crate::{Pixels, Renderer};
@@ -172,7 +173,6 @@ fn steady_scene_frames_allocate_nothing_beyond_their_gpu_calls() {
 #[test]
 fn steady_package_effect_frames_allocate_nothing_beyond_their_gpu_calls() {
     let Ok(own) = Renderer::new() else { return };
-    let r = &own;
     let mut scene = Scene::load(&crate::whole::whole(OWN), &Default::default()).unwrap();
     let files = |path: &str, _: usize| match path {
         "fx/smear.json" => Ok(reiwand_fill::descriptors::completed(TRAIL).into_bytes()),
@@ -180,7 +180,7 @@ fn steady_package_effect_frames_allocate_nothing_beyond_their_gpu_calls() {
         _ => Err("missing"),
     };
     scene.adopt(&Default::default(), files).unwrap();
-    let (view, _, [extra, evaluated], passes) = measure(r, scene);
+    let (view, _, [extra, evaluated], passes) = measure(&own, scene);
     assert!(view.left_out().is_empty(), "{:?}", view.left_out());
     assert!(passes >= 4 && view.stats().created == 0, "{passes} {:?}", view.stats());
     assert_eq!(evaluated, 0, "evaluating a steady frame allocated");

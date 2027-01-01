@@ -4,7 +4,7 @@ use super::sampling::Sampling;
 use super::state::Sim;
 use super::{Cached, Image, Op, Src};
 use crate::{GpuImage, Renderer};
-use reiwand_scene::{Affine, Frame};
+use reiwand_scene::{Affine, Content, Frame};
 use std::collections::HashMap;
 use std::fmt::Write;
 use std::hash::{DefaultHasher, Hasher};
@@ -165,6 +165,9 @@ impl<'a> Painter<'a, '_, '_> {
             let looks = (d.tint, d.brightness, d.mask_strength, d.isolate, d.lean, d.lit);
             let _ = write!(h, "{:p}{fields:?}{looks:?}{:?}", d.layer, d.mask_texture);
             h.0.write_u64(self.cast_of(d));
+            if let Content::Particles { shine, .. } = &d.content {
+                h.0.write(bytemuck::cast_slice(&self.frame.shine[shine.clone()]));
+            }
             for e in effects {
                 let (id, slots, scale, mask) =
                     (&e.descriptor.id, e.slots, e.scale, (e.mask, &e.mask_texture));

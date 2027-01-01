@@ -84,7 +84,7 @@ impl Runtime {
         let cx = Context { view, ..self.context() };
         let cx = Context { camera: cx.lens(quality), ..cx };
         let canvas = self.scene.canvas.size.map(|v| v as f32);
-        let (mut draws, mut effects, mut lamps, stages, placed, looks) = spare.lists();
+        let (mut draws, mut effects, mut lamps, stages, placed, looks, shine) = spare.lists();
         draws.reserve(self.sizes.get().0);
         effects.reserve(self.sizes.get().1);
         let set = self.script.stage.and_then(|s| s.background).map(crate::Color);
@@ -114,6 +114,7 @@ impl Runtime {
             stages,
             placed,
             looks,
+            shine,
         };
         let root = (camera, None);
         let top = self.arranged();

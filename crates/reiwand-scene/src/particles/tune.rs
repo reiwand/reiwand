@@ -48,15 +48,23 @@ pub(crate) fn bounded(cx: &Context, v: Option<&Value<f32>>) -> f32 {
     v.map_or(1.0, |b| b.get(cx).clamp(0.0, 16.0))
 }
 
-pub(crate) fn shine(cx: &Context, layer: &Layer, flock: usize) -> Vec<f32> {
-    let Kind::Particles { system, render, .. } = &layer.kind else { return Vec::new() };
-    let Some(root) = cx.scene.particles.get(system) else { return Vec::new() };
-    let whole = bounded(cx, layer.brightness.as_ref()) * tuned(cx, Some(layer), root).brightness;
+pub(crate) fn shine(
+    cx: &Context,
+    layer: &Layer,
+    flock: usize,
+    (at, all): (&mut std::ops::Range<usize>, &mut Vec<f32>),
+) -> f32 {
+    let (whole, start) = (bounded(cx, layer.brightness.as_ref()), all.len());
+    let Kind::Particles { system, render, .. } = &layer.kind else { return whole };
+    let Some(root) = cx.scene.particles.get(system) else { return whole };
+    let whole = whole * tuned(cx, Some(layer), root).brightness;
     let own = render.as_deref().unwrap_or(&root.render);
     let parts = cx.flocks.get(flock).map_or(&[][..], |f| &f.parts);
     let born = parts.iter().skip(1).filter_map(|p| cx.scene.particles.values().nth(p.system));
     let looks = std::iter::once(own).chain(born.map(|s| &s.render));
-    looks.map(|r| whole * bounded(cx, r.brightness.as_ref())).collect()
+    all.extend(looks.map(|r| whole * bounded(cx, r.brightness.as_ref())));
+    *at = start..all.len();
+    all[start]
 }
 
 pub(crate) fn moved(cx: &Context, layer: Option<&Layer>, s: &System, k: usize) -> Option<[f32; 2]> {

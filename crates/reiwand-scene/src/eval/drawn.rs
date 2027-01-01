@@ -47,7 +47,7 @@ pub enum Content<'a> {
         system: &'a str,
         flock: usize,
         size: f32,
-        shine: Vec<f32>,
+        shine: Range<usize>,
         script: Option<&'a crate::ParticleControl>,
         seen: Option<(usize, f32)>,
     },
@@ -145,6 +145,7 @@ pub struct Frame<'a> {
     pub stages: Vec<super::Stage3d<'a>>,
     pub placed: Vec<super::Placed<'a>>,
     pub looks: Vec<super::Look<'a>>,
+    pub shine: Vec<f32>,
 }
 
 type Lists<'a> = (Vec<(&'a str, Vec<crate::EffectEmitter>)>, Vec<(&'a str, Vec<f32>)>);

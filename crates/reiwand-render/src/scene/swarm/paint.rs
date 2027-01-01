@@ -43,7 +43,9 @@ impl Painter<'_, '_, '_> {
             [r, g, b, ca]
         };
         let slot = (swarms.looks.len() as u64 * super::LOOK) as u32;
-        let (mut timed, mut bent, mut tints, mut lamps) = (0, [false; 2], [false; 2], Vec::new());
+        let shine = &frame.shine[shine.clone()];
+        swarms.lamps.clear();
+        let (mut timed, mut bent, mut tints) = (0, [false; 2], [false; 2]);
         let (strength, glow) = d.lit.map_or((1.0, 0.0), |l| (l.strength, l.emissive));
         let lit = f32::from(u8::from(d.lit.is_some()));
         for (p, system) in herd.bake.systems.iter().enumerate() {
@@ -100,12 +102,12 @@ impl Painter<'_, '_, '_> {
                 let shrink = swarms.kits[k].bend.as_ref().and(frame.quality.bend()).unwrap_or(1.0);
                 (look.seen, look.window) = (*rows, [window[0], window[1], window[2], 1.0 / shrink]);
             }
-            lamps.extend(kit.light.then_some((swarms.looks.len(), bright)));
+            swarms.lamps.extend(kit.light.then_some((swarms.looks.len(), bright)));
             swarms.seen.push(seen.as_ref().map(|s| s.0.clone()));
             swarms.looks.push(look);
             swarms.kitted.push(k);
         }
-        let brightest = swarms.share(&lamps);
+        let brightest = swarms.share();
         let lights = [tints[0], tints[1] || bent[1]];
         TINTS.iter().zip(lights).filter(|(_, on)| *on).for_each(|(m, _)| swarms.pipeline(r, *m));
         let tinted = match (lights.contains(&true), seen.is_some()) {

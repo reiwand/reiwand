@@ -176,3 +176,18 @@ fn two_systems_that_refract_as_light_keep_a_brightness_each() {
         }
     }
 }
+
+#[test]
+fn a_still_flock_inside_a_kept_group_follows_the_brightness_of_its_child() {
+    let Some(r) = renderer() else { return };
+    let keys = json!({ "keys": [[0, 0], [1, 4]] });
+    let systems = json!({ "s": disc([40.0, 40.0], json!(1), kid("static")),
+        "kid": disc([40.0, 40.0], keys, json!({})) });
+    let still = json!({ "id": "p", "type": "particles", "system": "s", "instance": { "time_scale": 0 } });
+    for cache in [false, true] {
+        let layers = json!([{ "id": "g", "type": "group", "cache": cache, "layers": [still.clone()] }]);
+        let Some(mut run) = Run::new(r, systems.clone(), layers, false) else { return };
+        let found = (0..8).map(|_| at(&run.frame(r, 0.125), 85, 40)[0]).collect::<Vec<_>>();
+        assert!(found.windows(2).skip(1).all(|w| w[1] > w[0]), "cache {cache}: {found:?}");
+    }
+}

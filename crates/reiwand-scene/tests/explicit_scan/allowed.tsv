@@ -24,7 +24,7 @@ effects.rs	3	poisoned lock recovery (and 1 more kinds)
 effects/defs.rs	4	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields
 effects/handles.rs	2	field of runtime type Hold, not part of a saved format (and 1 more kinds)
 effects/parts.rs	3	Default builds the value in code (templates, editor prefill, tests); the loader refuses omitted fields
-eval.rs	5	lookup or text computation over runtime values (and 3 more kinds)
+eval.rs	4	lookup or text computation over runtime values (and 3 more kinds)
 eval/drawn.rs	26	field of runtime type Content, not part of a saved format (and 5 more kinds)
 eval/lamp3d.rs	1	internal computation over runtime values
 eval/lamps.rs	7	field of runtime type Lamp, not part of a saved format (and 1 more kinds)
@@ -117,7 +117,7 @@ particles/spawn.rs	4	field of runtime type ?, not part of a saved format (and 1 
 particles/spread.rs	1	field of runtime type Spread, not part of a saved format
 particles/swarm.rs	3	runtime type, not serialized as a format
 particles/tether.rs	1	internal computation over runtime values
-particles/tune.rs	3	lookup or text computation over runtime values (and 1 more kinds)
+particles/tune.rs	4	lookup or text computation over runtime values (and 1 more kinds); a brightness that is absent multiplies by one, moved here from eval.rs
 particles/wall.rs	1	runtime type, not serialized as a format
 passage.rs	7	field of runtime type Passages, not part of a saved format (and 4 more kinds)
 patch.rs	5	partial-change message; absence means unchanged
@@ -262,7 +262,7 @@ render/scene/swarm/lamp.rs	1	renderer: runtime state, GPU resources, caches and 
 render/scene/swarm/looks.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/swarm/maps.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/swarm/mod.rs	16	renderer: runtime state, GPU resources, caches and computation over data already validated
-render/scene/swarm/paint.rs	1	renderer: runtime state, GPU resources, caches and computation over data already validated
+render/scene/swarm/paint.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated; a system left out of the list of its draw takes the brightness of the root
 render/scene/swarm/stage.rs	1	text of an error message
 render/scene/swarm/staging.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated
 render/scene/swarm/step.rs	2	renderer: runtime state, GPU resources, caches and computation over data already validated

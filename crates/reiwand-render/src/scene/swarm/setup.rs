@@ -158,6 +158,7 @@ impl Swarms {
             format,
             sampler: r.device.create_sampler(&sampler),
             looks: Vec::new(),
+            lamps: Vec::new(),
             kitted: Vec::new(),
             looked: None,
             bytes: Vec::new(),

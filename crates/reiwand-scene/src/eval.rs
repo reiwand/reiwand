@@ -141,8 +141,10 @@ fn emit<'a>(
     let painted = shown::painted(layer);
     let tint = set.color.map(Color).filter(|_| painted.is_some() || group).or(painted.map(|c| c.get(cx)));
     let tint = tint.unwrap_or(Color([1.0; 4]));
-    let brightness = match &content {
-        Content::Particles { shine, .. } if !shine.is_empty() => shine[0],
+    let brightness = match &mut content {
+        Content::Particles { flock, shine, .. } => {
+            crate::particles::shine(cx, layer, *flock, (shine, &mut frame.shine))
+        }
         _ => crate::particles::bounded(cx, layer.brightness.as_ref()),
     };
     let tuned = match &layer.kind {
