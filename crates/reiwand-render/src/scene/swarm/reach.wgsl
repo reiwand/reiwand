@@ -120,6 +120,18 @@ fn one_pixel(middle: vec2<f32>, corner: vec2<f32>) -> vec4<f32> {
     return vec4<f32>(2.0 * at.x - 1.0, 1.0 - 2.0 * at.y, 0.0, 1.0);
 }
 
+fn inner(first: vec2<f32>, row: f32, x: vec2<f32>, y: vec2<f32>, lo: vec4<f32>, hi: vec4<f32>) -> vec4<f32> {
+    let across = first.x + vec4<f32>(0.0, 1.0, 2.0, 3.0);
+    let down = first.y + row;
+    let area = x.x * y.y - x.y * y.x;
+    let u = (across * y.y - down * y.x) / area;
+    let v = (x.x * down - x.y * across) / area;
+    let box = min(min(u - lo.x, hi.x - u), min(v - lo.y, hi.y - v));
+    let sum = u + v;
+    let gap = u - v;
+    return min(box, min(min(sum - lo.z, hi.z - sum), min(gap - lo.w, hi.w - gap)));
+}
+
 fn missed(l: Laid) -> bool {
     let cut = look.hull[1].x > 0.0;
     let lo = select(vec4<f32>(0.0, 0.0, 0.0, -1.0), look.hull[0], cut);
@@ -133,15 +145,11 @@ fn missed(l: Laid) -> bool {
         return false;
     }
     let first = floor(at + 0.5 * (x * (lo.x + hi.x) + y * (lo.y + hi.y)) - 0.5) - 0.5 - at;
-    for (var k = 0u; k < 16u; k++) {
-        let c = first + vec2<f32>(f32(k & 3u), f32(k >> 2u));
-        let uv = vec2<f32>(c.x * y.y - c.y * y.x, x.x * c.y - x.y * c.x) / area;
-        let in = vec4<f32>(uv, uv.x + uv.y, uv.x - uv.y);
-        if all(in >= lo) && all(in <= hi) {
-            return false;
-        }
-    }
-    return true;
+    let inside = max(
+        max(inner(first, 0.0, x, y, lo, hi), inner(first, 1.0, x, y, lo, hi)),
+        max(inner(first, 2.0, x, y, lo, hi), inner(first, 3.0, x, y, lo, hi)),
+    );
+    return all(inside < vec4<f32>(0.0));
 }
 
 fn smallest(f: f32, uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>) -> vec4<f32> {

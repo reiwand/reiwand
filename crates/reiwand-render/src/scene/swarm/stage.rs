@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 const ENTRIES: [&str; 3] = ["reiwand_fs_particle", "reiwand_fs_lit_particle", "reiwand_fs_bend_particle"];
 
-const OWN: [&str; 46] = [
+const OWN: [&str; 47] = [
     "Look",
     "PIXELED",
     "look",
@@ -55,6 +55,7 @@ const OWN: [&str; 46] = [
     "in_pixels",
     "square",
     "one_pixel",
+    "inner",
     "missed",
     "smallest",
 ];
