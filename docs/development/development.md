@@ -121,6 +121,7 @@ rustup target add aarch64-linux-android x86_64-linux-android
 ANDROID_NDK_HOME=/path/to/ndk android/gradlew -p android assembleDebug
 adb install -r -d android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
 android/gradlew -p android assembleRelease -PtestSuffix=perf  # installs next to the normal app as "Reiwand perf", with the profileable manifest to measure with perfetto and simpleperf
+android/gradlew -p android testDebugUnitTest -x :app:cargo  # unit tests, with Java 21 or newer in JAVA_HOME
 android/gradlew -p android connectedDebugAndroidTest -Pabis=x86_64  # tests on an x86_64 emulator
 scripts/android-power.sh -o power.csv  # power use, fps and memory per scenario on the phone
 ANDROID_NDK_HOME=/path/to/ndk scripts/apk-check.sh android/app/build/outputs/apk/release/app-universal-release.apk

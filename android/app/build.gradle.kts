@@ -75,6 +75,11 @@ android {
 tasks.withType<Test>().configureEach {
     systemProperty("roborazzi.test.record", "true")
     providers.gradleProperty("shots").orNull?.let { systemProperty("reiwand.shots", it) }
+    doFirst {
+        check(JavaVersion.current() >= JavaVersion.VERSION_21) {
+            "The unit tests draw with Android SDK 36, which needs Java 21 or newer, and this is Java ${JavaVersion.current()}: set JAVA_HOME to a newer one"
+        }
+    }
 }
 
 dependencies {
