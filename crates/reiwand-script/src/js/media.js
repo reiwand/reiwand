@@ -90,10 +90,10 @@ export function sound(id) {
     need("sounds");
     id = String(id);
     if (!soundState[id]) dirty.add("sounds");
-    const own = (soundState[id] ??= { volume: 1, asked: null });
+    const own = (soundState[id] ??= { volume: 1, asked: null, turn: 0 });
     const send = (command) => {
         ((state.out.sounds[id] ??= {}).commands ??= []).push(command);
-        own.asked = command === "play";
+        [own.asked, own.turn] = [command === "play", state.turn ?? 0];
     };
     return Object.freeze({
         play: () => send("play"),

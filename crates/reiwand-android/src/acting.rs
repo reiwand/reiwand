@@ -116,6 +116,7 @@ impl Acting {
             reads: &self.reads,
             touches: &self.touches,
             sounds: &self.sounds,
+            turn: rt.script().turn,
             videos: &self.filmed,
             ended: &self.ended,
             folders: &self.keeping.text,

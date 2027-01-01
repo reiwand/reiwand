@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 
 const ON: Gate = Gate { silent: false, shown: true, running: true };
 
-fn wav() -> Vec<u8> {
+pub(super) fn wav() -> Vec<u8> {
     let samples: Vec<i16> = (0..24_000).map(|i| if i / 50 % 2 == 0 { 8000 } else { -8000 }).collect();
     let mut bytes = b"RIFF".to_vec();
     bytes.extend((36 + samples.len() as u32 * 2).to_le_bytes());

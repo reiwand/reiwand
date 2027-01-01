@@ -110,9 +110,10 @@ nothing. `docs/specs/scene.md` describes the full interface; the essentials:
   `play_on` the sound also starts with the scene, and with `play: false` no call is heard. For a
   sound that only the script plays, such as `hit` in the example below, see
   [A sound that waits for its script](scripts/interface-more.md#a-sound-that-waits-for-its-script).
-  The first call takes over the sound even if it had `play_on`. `play()` starts a
-  sound that has ended again, so a sound on a click is heard on every click. The phone plays scene
-  sounds and obeys these calls like the desktop.
+  The first call takes over the sound even if it had `play_on`. `play()` starts a sound that has
+  ended again, so a sound on a click is heard on every click. `playing` says what would be playing:
+  the mute and the volumes do not change it. The phone plays scene sounds and obeys these calls like
+  the desktop.
 - **Time and debugging**: `setTimeout` and `setInterval` follow the scene clock (at most 64, once
   per frame and never below 16 ms) and return a function to cancel them; `console.log` and its
   siblings write to the log and to the editor, at most 20 lines per second. `shared` holds values

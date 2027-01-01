@@ -181,9 +181,6 @@ impl Runtime {
             voices.push(voice);
             i += 1;
         });
-        let mut heard = self.played.heard.borrow_mut();
-        heard.clear();
-        heard.extend(voices.iter().map(|v| v.play));
         cx.wake.get().min(self.cue_wake())
     }
 }

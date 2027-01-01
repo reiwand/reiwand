@@ -10,6 +10,7 @@ pub struct ScriptOutputs {
     pub timelines: Vec<(String, TimelineCommand)>,
     pub particles: BTreeMap<String, ParticleControl>,
     pub sounds: BTreeMap<String, SoundControl>,
+    pub turn: u32,
     pub videos: BTreeMap<String, VideoControl>,
     pub effects: BTreeMap<String, Vec<crate::EffectControl>>,
     pub spawned: Vec<(String, String)>,

@@ -86,6 +86,7 @@ impl Scripted {
             fired: &self.fired,
             reads: &self.reads,
             sounds: &self.sounds,
+            turn: rt.script().turn,
             videos: &self.filmed,
             ended: &self.ended,
             touches: &touches,

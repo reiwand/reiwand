@@ -99,6 +99,7 @@ const made = {
     meshes: () => true,
     particles: () => Object.assign(now.out.particles, Object.fromEntries(Object.entries(particleState).map(([id, p]) => [id, { ...now.out.particles[id], instance: p.instance, points: p.points, sources: p.sources, walls: p.walls }]))),
     sounds: () => Object.assign(now.out.sounds, Object.fromEntries(Object.entries(soundState).map(([id, s]) => [id, { ...now.out.sounds[id], volume: s.volume }]))),
+    turn: () => state.turn,
     videos: () => now.out.videos,
     rigs: () => rigsOut(now.out),
     effects: () => Object.fromEntries(Object.entries(own.controls).map(([id, list]) => [id, Object.values(list)])),
@@ -116,7 +117,8 @@ state.tick = () => {
     const out = (state.out = { timelines: [], particles: {}, sounds: {}, videos: {}, open: [], rigs: {} });
     const [values, run] = [{}, { busy: false }];
     own.once = {};
-    for (const s of Object.values(soundState)) s.asked = null;
+    state.turn = Math.max(state.turn ?? 0, f.turn) + 1;
+    for (const s of Object.values(soundState)) if (s.turn <= f.turn) s.asked = null;
     if (f.time < lastTime) for (const t of timers.values()) t.due -= lastTime - f.time;
     lastTime = f.time;
     storageFrom(f.storage);
@@ -161,6 +163,7 @@ state.tick = () => {
     for (const id of [...last.once, ...Object.keys(own.once)]) touched.add(id);
     last.once = Object.keys(own.once);
     for (const k of Object.keys(loud)) if (loud[k] || last.loud[k]) dirty.add(k);
+    if (loud.sounds) dirty.add("turn");
     last.loud = loud;
     if (!dirty.size && !touched.size) return null;
     now.values = values;

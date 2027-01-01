@@ -177,6 +177,7 @@ pub(super) fn scenes() {
     cued::cued();
     acting::scripted();
     acting::shortcuts_open_only_after_a_press();
+    super::muted::a_muted_phone_tells_scripts_what_would_be_playing();
     calm::calmed();
     stopped::no_quality_mode_stops_heavy_scenes();
     flight::flown();

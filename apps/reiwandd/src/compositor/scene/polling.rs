@@ -124,6 +124,7 @@ impl SceneState {
             reads: &self.read_back,
             touches: &touches,
             sounds: &self.sounding,
+            turn: rt.script().turn,
             videos: &self.filmed,
             ended: &self.ended,
             folders: &self.listed.text,

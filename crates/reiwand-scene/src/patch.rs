@@ -40,6 +40,7 @@ patch!(
     timelines: Vec<(String, TimelineCommand)>,
     particles: BTreeMap<String, ParticleControl>,
     sounds: BTreeMap<String, SoundControl>,
+    turn: u32,
     videos: BTreeMap<String, VideoControl>,
     effects: BTreeMap<String, Vec<EffectControl>>,
     spawned: Vec<(String, String)>,

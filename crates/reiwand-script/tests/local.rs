@@ -160,3 +160,40 @@ fn a_layer_asked_for_at_load_has_its_values_on_the_first_update() {
     }
     panic!("the script never ran its update");
 }
+
+#[test]
+fn playing_keeps_the_answer_of_the_last_call_until_the_scene_has_taken_it_in() {
+    let source = r#"import { sound, scene } from "reiwand";
+        const bell = sound("bell");
+        export function update(f) {
+            if (f.time === 1) bell.play();
+            if (f.time === 5) { bell.play(); bell.pause(); }
+            if (f.time === 9) bell.play();
+            scene.layer("a").text = `${f.time} ${bell.playing}`;
+        }"#;
+    let setup = setup(sounding(), &[("main.js", source)]);
+    let run = |first: u32| {
+        let mut script = reiwand_script::Script::load(&setup, Limits::default()).unwrap();
+        let (mut asked, mut told) = (Vec::new(), Vec::new());
+        let bell = ["bell".to_string()];
+        for time in 0..13 {
+            let (turn, on) = match time {
+                0..=3 => (first, false),
+                4..=7 => (asked[0], true),
+                8 | 9 => (asked[1], false),
+                _ => (asked[2], false),
+            };
+            let sounds = if on { &bell[..] } else { &[] };
+            let out = script.update(&Frame { sounds, turn, ..Frame::at(f64::from(time)) }).unwrap();
+            if out.sounds.get("bell").is_some_and(|s| !s.commands.is_empty()) {
+                asked.push(out.turn);
+            }
+            told.push(text(&out, "a").ends_with("true"));
+        }
+        assert!(asked[0] > first && asked.is_sorted_by(|a, b| a < b), "{first}: {asked:?}");
+        told
+    };
+    let wanted = [0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0].map(|on| on == 1);
+    assert_eq!(run(0), wanted);
+    assert_eq!(run(57), wanted, "the scripts started again while the scene went on");
+}

@@ -45,6 +45,7 @@ pub struct Frame<'a> {
     pub reads: &'a [(String, LayerRead)],
     pub touches: &'a [Touch],
     pub sounds: &'a [String],
+    pub turn: u32,
     pub videos: &'a [Course],
     pub ended: &'a [String],
     pub folders: &'a str,
@@ -76,6 +77,7 @@ impl Frame<'static> {
             reads: &[],
             touches: &[],
             sounds: &[],
+            turn: 0,
             videos: &[],
             ended: &[],
             folders: "",
@@ -167,10 +169,8 @@ impl Encoder {
         for t in f.touches {
             w.str(&t.layer).u8(t.kind as u8).f32s(&t.local).f32s(&t.scene).opt(t.bone.as_deref());
         }
-        w.u16(f.sounds.len());
-        for id in f.sounds {
-            w.str(id);
-        }
+        w.u32(f.turn).u16(f.sounds.len());
+        f.sounds.iter().for_each(|id| _ = w.str(id));
         w.u16(f.videos.len());
         for c in f.videos {
             w.str(&c.id).f32(c.time).f32(c.duration).u8(u8::from(c.playing)).f32(c.speed);

@@ -29,6 +29,7 @@ mod kept;
 mod listed;
 mod lit;
 mod looks;
+mod muted;
 mod paced;
 mod pages;
 mod played;

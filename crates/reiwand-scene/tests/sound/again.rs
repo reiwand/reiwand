@@ -85,3 +85,20 @@ fn a_trigger_keeps_starting_a_sound_no_script_took_over() {
     assert!(!after(&mut rt, 1.0).0);
     assert_eq!(ask(&mut rt, &[PLAY]), (true, 0.0));
 }
+
+#[test]
+fn what_plays_is_counted_when_it_is_asked_for_even_if_nobody_mixes_it() {
+    let with = |extra: Json, lengths: &[(&str, f32)]| {
+        let mut rt = runtime(extra, lengths);
+        let control = SoundControl { commands: vec![PLAY], volume: None };
+        rt.set_script(ScriptOutputs { sounds: [("s".to_string(), control)].into(), ..Default::default() });
+        let first = rt.sounds_playing();
+        rt.advance(0.5);
+        let middle = rt.sounds_playing();
+        rt.advance(0.6);
+        [first, middle, rt.sounds_playing()].map(|ids| ids.len())
+    };
+    assert_eq!(with(json!({}), &[("a", 1.0)]), [1, 1, 0]);
+    assert_eq!(with(json!({ "play": false }), &[("a", 1.0)]), [0, 0, 0], "the play of the layer counts");
+    assert_eq!(with(json!({}), &[]), [0, 0, 0], "a sound that could not be read never plays");
+}

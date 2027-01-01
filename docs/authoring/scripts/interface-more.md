@@ -9,6 +9,10 @@ sound has ended, it starts again), `pause()`, `stop()` (goes back to the start),
 `volume` (0 to 1, multiplied by that of the layer and by the one the user sets). The first call
 takes control away from `play_on`. The mute the user sets still applies.
 
+`playing` says whether the sound would be heard with the volume up: it does not change with the
+mute, the volume or the setting for the sound of scenes, on the computer or on the phone. It is true
+from the `play()` until the sound ends, is paused or is stopped.
+
 ### A sound that waits for its script
 
 The `play` of the layer counts too:

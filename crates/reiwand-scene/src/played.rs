@@ -1,4 +1,4 @@
-use crate::{Kind, MAX_SOUNDS, Runtime, SoundCommand, SoundControl};
+use crate::{Kind, MAX_SOUNDS, Runtime, SoundCommand, SoundControl, Voice};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 
@@ -12,7 +12,7 @@ pub(crate) struct Taken {
 pub(crate) struct Played {
     taken: Vec<Option<Taken>>,
     volumes: Vec<f32>,
-    pub(crate) heard: RefCell<Vec<bool>>,
+    voices: RefCell<Vec<Voice>>,
 }
 
 impl Played {
@@ -38,7 +38,10 @@ impl Runtime {
         let n = ids.len();
         self.played.taken.resize(n, None);
         self.played.volumes.resize(n, 1.0);
-        let heard = self.played.heard.borrow().clone();
+        let heard = match found.iter().any(|(_, c)| !c.commands.is_empty()) {
+            true => self.voices().0,
+            false => Vec::new(),
+        };
         for (i, control) in found {
             if let Some(v) = control.volume.filter(|v| v.is_finite()) {
                 self.played.volumes[i] = v.clamp(0.0, 1.0);
@@ -48,7 +51,7 @@ impl Runtime {
             }
             let sound = self.scene.sounds().nth(i).filter(|s| s.play_on.is_some());
             let onset = if sound.is_some() { self.onsets[i] } else { self.gates.borrow()[i] };
-            let since = onset.filter(|_| heard.get(i) == Some(&true));
+            let since = onset.filter(|_| heard.get(i).is_some_and(|v| v.play));
             let taken = self.played.taken[i].get_or_insert(Taken { since, offset: 0.0 });
             for command in &control.commands {
                 match command {
@@ -75,13 +78,19 @@ impl Runtime {
     }
 
     pub fn fill_sounds(&self, out: &mut Vec<String>) {
-        let heard = self.played.heard.borrow();
-        if !heard.iter().any(|on| *on) {
+        if self.onsets.is_empty() {
             return out.clear();
         }
-        let ids = self.sound_ids().into_iter().zip(heard.iter()).filter(|(_, on)| **on);
+        let mut voices = self.played.voices.borrow_mut();
+        self.voices_into(&mut voices);
+        let known = |i: usize| self.lists.get(i).is_some_and(|l| l.lengths.iter().all(|s| *s > 0.0));
+        let on = |i: usize| voices.get(i).is_some_and(|v| v.play) && known(i);
+        if !(0..voices.len()).any(on) {
+            return out.clear();
+        }
+        let ids = self.sound_ids().into_iter().enumerate().filter(|(i, _)| on(*i)).map(|(_, id)| id);
         let mut n = 0;
-        for (id, _) in ids {
+        for id in ids {
             match out.get_mut(n) {
                 Some(kept) if kept == id => {}
                 Some(kept) => id.clone_into(kept),
