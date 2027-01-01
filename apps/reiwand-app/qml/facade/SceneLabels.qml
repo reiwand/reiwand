@@ -45,6 +45,7 @@ QtObject {
             "up": App.tr("Rising"),
             "uses": App.tr("Uses"),
             "uv_by": App.tr("Texture along the rope"),
+            "by_size": App.tr("By the size of each particle"),
             "uv_scale": App.tr("Texture scale"),
             "uv_scroll": App.tr("Texture scroll"),
             "val": App.tr("Brightness range"),

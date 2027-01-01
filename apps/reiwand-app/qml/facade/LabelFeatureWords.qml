@@ -107,6 +107,7 @@ QtObject {
             "text_grid": App.tr("lays the letters of a text on the pixel grid of the screen"),
             "text_hinting": App.tr("fits the letters of a text to the pixels of the screen"),
             "particle_ropes": App.tr("draws particles as ropes or long trails"),
+            "particle_rope_size": App.tr("widens its ropes with the size of their particles"),
             "particle_looks": App.tr("cuts out or turns its particles"),
             "particle_shaders": App.tr("draws particles with shaders of its own"),
             "script_layers": App.tr("lets its scripts add layers"),

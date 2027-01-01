@@ -102,7 +102,7 @@ pub use steer::{
     Base, Boids, Interval, KeepBetween, KeepDistance, NoiseField, Oscillate, Ring, SlowNear, Wobble,
 };
 pub use strand::{ROPE_POINTS, Strand, strung};
-pub use strokes::{Orient, Rope, RopeUv, Stretch, StretchMode, Trail, TrailLook};
+pub use strokes::{Orient, Rope, RopeUv, RopeWidth, Stretch, StretchMode, Trail, TrailLook};
 pub use swarm::{Play, STEP, SUBSTEPS, Swarm, WARM, WARM_WORK};
 pub use sweeps::{Around, Between, Bow, Sweep, Taper};
 pub use tilt::Tilt;

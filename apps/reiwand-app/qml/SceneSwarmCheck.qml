@@ -73,6 +73,17 @@ QtObject {
         if (shown.colliders[0]?.response !== "stick" || shown.keeps.length !== 1 || shown.boids?.radius !== 50 || shown.strands.rope?.width !== 5 || shown.strands.rope.uv_by !== "life" || shown.operators.length !== 1)
             throw new Error("particles: the handles do not show colliders, kept distances, flocks, operators and ropes");
         edit("strand", {
+            "strand": "rope",
+            "settings": {
+                "width": {
+                    "by_size": 1.5
+                }
+            }
+        });
+        const rope = ask().strands.rope;
+        if (rope?.width?.by_size !== 1.5 || rope.uv_by !== "life")
+            throw new Error("particles: a rope does not take its width by the size of its particles: " + JSON.stringify(rope));
+        edit("strand", {
             "strand": "trail",
             "settings": {
                 "look": "present"

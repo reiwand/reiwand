@@ -23,12 +23,23 @@ QtObject {
             "width": 296
         });
         tools.edit("strand", {
-            "what": "trail",
+            "strand": "trail",
             "settings": {
                 "length": 32
             }
         });
+        tools.edit("strand", {
+            "strand": "rope",
+            "settings": {
+                "width": 6
+            }
+        });
         tools.load();
+        const by = named(tools, "ropeWidthBy"), width = () => tools.info.strands.rope.width;
+        by.activated(1);
+        tools.load();
+        if (width()?.by_size !== 1 || by.currentIndex !== 1 || named(tools, "ropeWidth").to !== 4)
+            throw new Error("ropes: the selector did not count the width by the size of the particles: " + JSON.stringify(width()));
         const past = [];
         const settle = item => {
             item.ensurePolished();
@@ -49,7 +60,11 @@ QtObject {
             }
         };
         walk(tools);
-        page.run("undo");
+        by.activated(0);
+        tools.load();
+        if (width() !== 4 || by.currentIndex !== 0)
+            throw new Error("ropes: the selector did not go back to pixels: " + JSON.stringify(width()));
+        ["undo", "undo", "undo", "undo"].forEach(step => page.run(step));
         tools.destroy();
         dock.destroy();
         if (past.length > 0)

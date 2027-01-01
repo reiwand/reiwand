@@ -10,7 +10,10 @@ pub(super) fn strand(r: &Render) -> [f32; 4] {
 }
 
 pub(super) fn cord(r: &Render) -> [f32; 4] {
-    r.rope.map_or([0.0; 4], |c| [c.width, c.uv_scale, c.uv_scroll, flag(r.texture.is_some())])
+    r.rope.map_or([0.0; 4], |c| {
+        let drawn = flag(r.texture.is_some()) + 2.0 * flag(c.width.sized());
+        [c.width.amount(), c.uv_scale, c.uv_scroll, drawn]
+    })
 }
 
 pub(super) fn turn(r: &Render) -> [f32; 4] {

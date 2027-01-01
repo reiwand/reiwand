@@ -474,6 +474,7 @@ feature:particle_collisions
 feature:particle_depth
 feature:particle_layers
 feature:particle_push
+feature:particle_rope_size
 feature:particle_ropes
 feature:particle_shaders
 feature:particle_steering

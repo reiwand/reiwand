@@ -19,6 +19,7 @@ mod drawn;
 mod exact;
 mod families;
 mod fields;
+mod girth;
 mod lent;
 mod looks;
 mod minified;

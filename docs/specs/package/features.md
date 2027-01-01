@@ -132,6 +132,7 @@ own and plays the scene sound, runs `sound`, `scripts`, `script_sounds`, `script
 | `text_grid` | sets `grid` to `screen` on a text | runs | runs |
 | `text_hinting` | sets `hinting` to `auto` on a text | runs | runs |
 | `particle_ropes` | sets `render.rope` or trails longer than 16 steps or with `segments`, `subdivide`, `uv_scale`, `uv_scroll` or `textured` | runs | runs |
+| `particle_rope_size` | writes `width` of `render.rope` as `{ "by_size": f }` | runs | runs |
 | `particle_looks` | sets `render.cutout`, `render.orient` or `render.angle` | runs | runs |
 | `particle_shaders` | sets `render.shader` | runs | runs |
 | `script_layers` | has `templates` or scripts that use `layers` | runs | runs |

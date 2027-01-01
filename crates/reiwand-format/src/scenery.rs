@@ -78,6 +78,7 @@ pub const SCENE: &[(&str, &str, [Support; 2])] = &[
     ("text_grid", "lays the letters of a text on the pixel grid of the screen", [Yes, Yes]),
     ("text_hinting", "fits the letters of a text to the pixels of the screen", [Yes, Yes]),
     ("particle_ropes", "draws particles as ropes or long trails", [Yes, Yes]),
+    ("particle_rope_size", "widens its ropes with the size of their particles", [Yes, Yes]),
     ("particle_looks", "cuts out or turns its particles", [Yes, Yes]),
     ("particle_shaders", "draws particles with shaders of its own", [Yes, Yes]),
     ("script_layers", "lets its scripts add layers", [Yes, Yes]),

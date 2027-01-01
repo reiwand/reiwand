@@ -64,13 +64,19 @@ ColumnLayout {
         ]
     }
 
+    SceneSwarmRopeWidth {
+        Layout.fillWidth: true
+        visible: !!strands.info.rope
+        strands: strands
+    }
+
     SceneSwarmStrand {
         Layout.fillWidth: true
         visible: !!strands.info.rope
         strands: strands
         strand: "rope"
         value: strands.info.rope ?? ({})
-        fields: [["width", App.tr("Width"), 0, 64, 4, 0.5], ["subdivide", App.tr("Points between particles"), 0, 7, 2, 1], ["uv_scale", App.tr("Texture repeats"), 0, 10, 1, 0.1], ["uv_scroll", App.tr("Texture scroll"), -5, 5, 0, 0.1]]
+        fields: [["subdivide", App.tr("Points between particles"), 0, 7, 2, 1], ["uv_scale", App.tr("Texture repeats"), 0, 10, 1, 0.1], ["uv_scroll", App.tr("Texture scroll"), -5, 5, 0, 0.1]]
         toggles: [["smooth", App.tr("Smooth curve"), true]]
     }
 

@@ -14589,6 +14589,15 @@ msgstr "Como son ahora"
 msgid "Texture along the rope"
 msgstr "Textura a lo largo de la cuerda"
 
+#: apps/reiwand-app/qml/SceneSwarmRopeWidth.qml
+msgid "How the width is counted"
+msgstr "Cómo se cuenta la anchura"
+
+#: apps/reiwand-app/qml/facade/SceneLabels.qml
+#: apps/reiwand-app/qml/SceneSwarmRopeWidth.qml
+msgid "By the size of each particle"
+msgstr "Según el tamaño de cada partícula"
+
 #: apps/reiwand-app/qml/SceneSwarmStrands.qml
 msgid "By the order of the particles"
 msgstr "Según el orden de las partículas"
@@ -17836,6 +17845,10 @@ msgstr "deja espacio alrededor de una capa para sus efectos"
 #: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
 msgid "draws particles as ropes or long trails"
 msgstr "dibuja partículas como cuerdas o estelas largas"
+
+#: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
+msgid "widens its ropes with the size of their particles"
+msgstr "ensancha sus cuerdas según el tamaño de sus partículas"
 
 #: apps/reiwand-app/qml/facade/LabelFeatureWords.qml
 msgid "cuts out or turns its particles"

@@ -42,3 +42,19 @@ fn a_layer_render_is_started_shown_apart_and_given_back_to_the_system() {
 fn system_render(p: &Project) -> Value {
     system(p)["render"].clone()
 }
+
+#[test]
+fn a_rope_takes_its_width_in_pixels_or_by_the_size_of_its_particles() {
+    let root = tempfile::tempdir().unwrap();
+    let mut p = project(&root);
+    edit(&mut p, "strand", json!({ "strand": "rope", "settings": { "width": 6, "uv_by": "life" } })).unwrap();
+    for width in [json!({ "by_size": 1.5 }), json!(3)] {
+        edit(&mut p, "strand", json!({ "strand": "rope", "settings": { "width": width } })).unwrap();
+        let rope = seen(&p, None)["strands"]["rope"].clone();
+        assert_eq!((&rope["width"], &rope["uv_by"]), (&width, &json!("life")));
+    }
+    for bad in [json!({ "by_size": -1 }), json!({ "px": 3 }), json!("wide")] {
+        let asked = json!({ "strand": "rope", "settings": { "width": bad } });
+        assert!(edit(&mut p, "strand", asked).is_err(), "{bad}");
+    }
+}

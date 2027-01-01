@@ -50,11 +50,37 @@ pub enum RopeUv {
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
+pub struct BySize {
+    #[schemars(extend("x-range" = [0, 100]))]
+    pub by_size: f32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(untagged, expecting = "a rope width is a number of pixels or { \"by_size\": number }")]
+pub enum RopeWidth {
+    Pixels(f32),
+    Sized(BySize),
+}
+
+impl RopeWidth {
+    pub fn sized(&self) -> bool {
+        matches!(self, RopeWidth::Sized(_))
+    }
+
+    pub fn amount(&self) -> f32 {
+        match self {
+            RopeWidth::Pixels(v) | RopeWidth::Sized(BySize { by_size: v }) => *v,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct Rope {
     #[schemars(extend("x-range" = [0, 7]))]
     pub subdivide: u32,
     #[schemars(extend("x-unit" = "px"))]
-    pub width: f32,
+    pub width: RopeWidth,
     pub uv_scale: f32,
     pub uv_scroll: f32,
     pub smooth: bool,

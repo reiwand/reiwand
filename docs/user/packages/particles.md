@@ -120,7 +120,8 @@ so, with the color and size the particle has now along the whole trail.
 
 Ropes (`render.rope`) join the particles in the order they were born with a Catmull-Rom strip built
 in a compute shader. A rope has up to 4,096 segments, 1,024 and 2,048 on the more modest computers,
-and fewer subdivisions at low quality.
+and fewer subdivisions at low quality. Its width is a number of pixels, or follows the size of each
+particle (`{ "by_size": 1 }`), so a bolt or a branch can end in a point.
 
 ## Sound links
 

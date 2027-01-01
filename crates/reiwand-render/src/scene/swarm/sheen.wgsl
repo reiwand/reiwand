@@ -20,5 +20,5 @@ fn fs_bend_trail(in: Ribbon) -> @location(0) vec4<f32> {
 
 @fragment
 fn fs_bend_cord(in: Cord) -> @location(0) vec4<f32> {
-    return bent_across(corded(in).a, in.color.a, in.uv.y, in.bend);
+    return bent_across(corded(in).a, in.color.a * lane(in).y, lane(in).x, in.bend);
 }

@@ -30,6 +30,10 @@ fn steering_flocks_walls_and_strands_refuse_bad_values() {
         (json!({ "render": { "rope": { "subdivide": 8 } } }), range("/render/rope/subdivide", 8.0, 0.0, 7.0)),
         (json!({ "render": { "rope": { "width": -2 } } }), range("/render/rope/width", -2.0, 0.0, 1e3)),
         (
+            json!({ "render": { "rope": { "width": { "by_size": 101 } } } }),
+            range("/render/rope/width/by_size", 101.0, 0.0, 100.0),
+        ),
+        (
             json!({ "render": { "trail": { "length": 65, "width": 1 } } }),
             range("/render/trail/length", 65.0, 1.0, 64.0),
         ),
@@ -83,6 +87,7 @@ fn each_new_particle_field_names_its_feature() {
             "particle_ropes",
         ),
         (json!({ "render": { "rope": {} } }), "particle_ropes"),
+        (json!({ "render": { "rope": { "width": { "by_size": 1 } } } }), "particle_rope_size"),
     ];
     for (more, feature) in uses {
         let found =
@@ -96,4 +101,24 @@ fn each_new_particle_field_names_its_feature() {
             .features()
             .contains("particle_ropes")
     );
+}
+
+#[test]
+fn the_width_of_a_rope_is_written_back_as_it_was_read() {
+    for (width, sized) in [(json!(6.5), false), (json!({ "by_size": 1.5 }), true)] {
+        let more = json!({ "render": { "rope": { "width": width } } });
+        let found = Scene::from_json(&reiwand_fill::whole(&scene(with(sparks(), more), true))).unwrap();
+        let rope = found.particles["dots"].render.rope.unwrap();
+        assert_eq!(rope.width.sized(), sized);
+        assert_eq!(serde_json::to_value(rope).unwrap()["width"], width);
+        assert_eq!(found.features().contains("particle_rope_size"), sized);
+    }
+    for bad in [json!({}), json!({ "by_size": 1, "px": 2 }), json!("wide"), json!(null)] {
+        let more = json!({ "render": { "rope": { "width": 1 } } });
+        let whole = reiwand_fill::whole(&scene(with(sparks(), more), true));
+        let mut whole: serde_json::Value = serde_json::from_str(&whole.to_string()).unwrap();
+        *whole.pointer_mut("/particles/dots/render/rope/width").unwrap() = bad.clone();
+        let refused = Scene::from_json(&whole.to_string()).unwrap_err().to_string();
+        assert!(refused.contains("a number of pixels or"), "{bad}: {refused}");
+    }
 }

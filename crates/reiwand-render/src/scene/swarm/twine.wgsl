@@ -16,6 +16,7 @@ var<workgroup> sums: array<u32, 256>;
 struct Knot {
     pos: vec2<f32>,
     size: f32,
+    own: f32,
     life: f32,
     near: f32,
     age: f32,
@@ -39,7 +40,7 @@ fn knot(slot: u32) -> Knot {
         k = select(0.0, deep.x / f, f > deep.w);
         pos = deep.yz + (p.pos - deep.yz) * k;
     }
-    return Knot(pos, p.look.y * k * sim.hatch[1].x, min(p.age / p.life, 1.0), k, p.age, vec4<f32>(p.color.rgb, p.color.a * p.look.x));
+    return Knot(pos, p.look.y * k * sim.hatch[1].x, p.size * p.look.y * k, min(p.age / p.life, 1.0), k, p.age, vec4<f32>(p.color.rgb, p.color.a * p.look.x));
 }
 
 fn at(i: i32, n: u32) -> Knot {
@@ -113,9 +114,13 @@ fn twine(@builtin(local_invocation_index) t: u32) {
             tan = 0.5 * (b + c * (2.0 * tt) + d * (3.0 * t2));
         }
         let l = sqrt(dot(tan, tan));
-        let normal = select(vec2<f32>(0.0, 1.0), vec2<f32>(-tan.y, tan.x) / l, l > 1e-6);
+        var normal = select(vec2<f32>(0.0, 1.0), vec2<f32>(-tan.y, tan.x) / l, l > 1e-6);
         let color = k1.color + (k2.color - k1.color) * tt;
         let size = k1.size + (k2.size - k1.size) * tt;
+        if ((sim.rope.z >> 10u) & 1u) != 0u {
+            let own = k1.own + (k2.own - k1.own) * tt;
+            normal *= max(select(0.0, own / size, size > 0.0), 1e-6);
+        }
         let life = k1.life + (k2.life - k1.life) * tt;
         let near = max(k1.near + (k2.near - k1.near) * tt, 1e-6);
         var along = f32(seg) + tt;

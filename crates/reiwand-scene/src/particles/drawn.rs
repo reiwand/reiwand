@@ -1,4 +1,4 @@
-use super::{MAX_CURVE, MAX_SHIFT, Refract, Render, SystemBlend};
+use super::{MAX_CURVE, MAX_SHIFT, Refract, Render, RopeWidth, SystemBlend};
 use crate::effects::Stage;
 use crate::validate::{Check, Issue};
 
@@ -30,7 +30,11 @@ impl Check<'_> {
         if let Some(rope) = r.rope {
             self.uses(true, "particle_ropes");
             self.range(&format!("{p}/rope/subdivide"), rope.subdivide as f32, 0.0, 7.0);
-            self.range(&format!("{p}/rope/width"), rope.width, 0.0, 1e3);
+            self.uses(rope.width.sized(), "particle_rope_size");
+            match rope.width {
+                RopeWidth::Pixels(w) => self.range(&format!("{p}/rope/width"), w, 0.0, 1e3),
+                RopeWidth::Sized(w) => self.range(&format!("{p}/rope/width/by_size"), w.by_size, 0.0, 100.0),
+            }
             self.range(&format!("{p}/rope/uv_scale"), rope.uv_scale, 0.0, 100.0);
             self.range(&format!("{p}/rope/uv_scroll"), rope.uv_scroll, -100.0, 100.0);
         }

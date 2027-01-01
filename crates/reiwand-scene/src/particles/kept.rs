@@ -63,6 +63,10 @@ pub(super) fn roped(scene: &Scene, id: &str, s: &System) -> Option<Rope> {
     renders(scene, id, s).find_map(|r| r.rope)
 }
 
+pub(super) fn sized(scene: &Scene, id: &str, s: &System) -> bool {
+    renders(scene, id, s).filter_map(|r| r.rope).any(|r| r.width.sized())
+}
+
 pub(super) fn flocks(s: &System) -> bool {
     s.forces.iter().any(|f| matches!(f.force, Force::Boids(_)))
 }

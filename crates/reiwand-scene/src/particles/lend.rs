@@ -42,7 +42,8 @@ impl Bake {
         out.rope = match self.ropes[part].filter(|_| sim.mode[0] == 0) {
             Some(r) => {
                 let aged = u32::from(r.uv_by == super::RopeUv::Life) << 9;
-                let shape = q.subdivide(r.subdivide.min(7)) | u32::from(r.smooth) << 8 | aged;
+                let drawn = u32::from(r.smooth) << 8 | aged | u32::from(self.widths[part]) << 10;
+                let shape = q.subdivide(r.subdivide.min(7)) | drawn;
                 [alloc.min(MAX_ROPE), self.chains[part], shape, tier.rope()]
             }
             None => [0; 4],

@@ -1,5 +1,5 @@
 use super::budget::{CPU_BOIDS, MAX_ROPE, cells};
-use super::kept::{Kept, asked, flocks as boids, roped};
+use super::kept::{Kept, asked, flocks as boids, roped, sized};
 use super::pack::{EVENT, PARTICLE_EVENTS};
 use super::{Flock, MAX_EMITTERS, Moment, Rope, System, Wall, flocks};
 use crate::{Kind, Scene, Tier};
@@ -24,6 +24,7 @@ pub struct Bake {
     pub layers: Vec<[[u32; 2]; MAX_EMITTERS]>,
     pub walls: Vec<[Wall; super::MAX_COLLIDERS]>,
     pub ropes: Vec<Option<Rope>>,
+    pub widths: Vec<bool>,
     pub chains: Vec<u32>,
     pub grids: Vec<[u32; 3]>,
     pub tier: Option<Tier>,
@@ -98,6 +99,10 @@ impl Bake {
                 None => roped(scene, ids[part.system], s),
                 Some(Moment::Static) => s.render.rope,
                 Some(_) => None,
+            });
+            bake.widths.push(match part.on {
+                None => sized(scene, ids[part.system], s),
+                Some(_) => s.render.rope.is_some_and(|r| r.width.sized()),
             });
             bake.makes.push(
                 [Moment::Spawn, Moment::Death, Moment::Follow]

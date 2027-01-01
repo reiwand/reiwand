@@ -5776,6 +5776,10 @@ msgid "draws particles as ropes or long trails"
 msgstr "dibuja partículas como cuerdas o estelas largas"
 
 #: crates/reiwand-format/src/scenery.rs
+msgid "widens its ropes with the size of their particles"
+msgstr "ensancha sus cuerdas según el tamaño de sus partículas"
+
+#: crates/reiwand-format/src/scenery.rs
 msgid "cuts out or turns its particles"
 msgstr "recorta o gira sus partículas"
 

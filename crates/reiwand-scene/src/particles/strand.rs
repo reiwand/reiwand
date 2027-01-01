@@ -7,6 +7,7 @@ pub type Strand = [f32; 12];
 struct Knot {
     pos: [f32; 2],
     size: f32,
+    own: f32,
     life: f32,
     near: f32,
     age: f32,
@@ -19,6 +20,7 @@ fn knot(p: &Particle, s: &Sim) -> Knot {
     Knot {
         pos,
         size: p.look[1] * k * s.hatch[1][0],
+        own: p.size * p.look[1] * k,
         life: (p.age / p.life).min(1.0),
         near: k,
         age: p.age,
@@ -48,6 +50,7 @@ pub fn strung(particles: &[Particle], s: &Sim, order: &mut Vec<(u32, u32)>, out:
         return;
     }
     let (sub, smooth) = (shape & 255, shape >> 8 & 1 != 0);
+    let sized = shape >> 10 & 1 != 0;
     let whole = (shape >> 9 & 1 != 0).then(|| ((s.init[0][0] + s.init[0][1]) * 0.5).max(1e-6));
     let next = s.ids[1].wrapping_add(s.total());
     order.clear();
@@ -70,11 +73,15 @@ pub fn strung(particles: &[Particle], s: &Sim, order: &mut Vec<(u32, u32)>, out:
         let k = [pick(s0 - 1), pick(s0), pick(s0 + 1), pick(s0 + 2)];
         let (pos, tan) = curve([&k[0], &k[1], &k[2], &k[3]], t, smooth);
         let l = (tan[0] * tan[0] + tan[1] * tan[1]).sqrt();
-        let normal = if l > 1e-6 { [-tan[1] / l, tan[0] / l] } else { [0.0, 1.0] };
+        let mut normal = if l > 1e-6 { [-tan[1] / l, tan[0] / l] } else { [0.0, 1.0] };
         let mix = |a: f32, b: f32| a + (b - a) * t;
         let (a, b) = (&k[1], &k[2]);
         let c: [f32; 4] = std::array::from_fn(|i| mix(a.color[i], b.color[i]));
         let size = mix(a.size, b.size);
+        if sized {
+            let times = if size > 0.0 { mix(a.own, b.own) / size } else { 0.0 };
+            normal = normal.map(|v| v * times.max(1e-6));
+        }
         let (life, near) = (mix(a.life, b.life), mix(a.near, b.near).max(1e-6));
         let along = whole.map_or(seg as f32 + t, |w| mix(a.age, b.age) / w);
         out[q as usize] =

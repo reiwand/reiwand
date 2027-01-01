@@ -104,12 +104,12 @@ pub use crate::particles::{
     MAX_PALETTE, MAX_PARTS, MAX_POINTS, MAX_PREWARM, MAX_REMAPS, MAX_ROPE, MAX_SHIFT, MAX_STOPS, MAX_TRAIL,
     Moment, NoiseField, OffsetNoise, Operator, Orient, Oscillate, PARTICLE_EVENTS, Palette, Part, Particle,
     Periodic, Perspective, Placement, Play, REMAP_INPUTS, ROPE_POINTS, Refract, RefractColor, Refresh, Remap,
-    RemapOp, RemapOutput, Render, Ring, Rope, RopeUv, SIMPLEX_PERIOD, STEP, SUBSTEPS, Sim, SlowNear, Source,
-    Spread, Stack, Strand, Stretch, StretchMode, Surface, Swarm, Sweep, System, SystemBlend, Taper, Target,
-    Tilt, Trail, TrailLook, Tunable, Turbulent, WARM, WARM_WORK, Wall, Wave, Wobble, alive, bin, cells,
-    distance_field, fbm, flocks, fractal, gradient, hash, largest, lives, mark, noise1, particle_salt,
-    remap_input, remap_table, remapped, ring_point, seen, simplex, simplex_field, stacked, strung, swirl,
-    taper, toward_axis, turbulent_ray, turn,
+    RemapOp, RemapOutput, Render, Ring, Rope, RopeUv, RopeWidth, SIMPLEX_PERIOD, STEP, SUBSTEPS, Sim,
+    SlowNear, Source, Spread, Stack, Strand, Stretch, StretchMode, Surface, Swarm, Sweep, System,
+    SystemBlend, Taper, Target, Tilt, Trail, TrailLook, Tunable, Turbulent, WARM, WARM_WORK, Wall, Wave,
+    Wobble, alive, bin, cells, distance_field, fbm, flocks, fractal, gradient, hash, largest, lives, mark,
+    noise1, particle_salt, remap_input, remap_table, remapped, ring_point, seen, simplex, simplex_field,
+    stacked, strung, swirl, taper, toward_axis, turbulent_ray, turn,
 };
 pub use crate::passage::shader::{MAX_TRANSITION_UNITS, transition_shader};
 pub use crate::passage::{

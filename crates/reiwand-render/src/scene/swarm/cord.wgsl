@@ -5,6 +5,7 @@ struct Cord {
     @location(2) @interpolate(flat) textured: f32,
     @location(3) bend: vec3<f32>,
     @location(4) scale: f32,
+    @location(5) @interpolate(flat) least: f32,
 };
 
 fn toned(life: f32, c: vec4<f32>) -> vec4<f32> {
@@ -18,6 +19,12 @@ fn toned(life: f32, c: vec4<f32>) -> vec4<f32> {
 fn placed(at: vec2<f32>) -> vec4<f32> {
     let p = vec3<f32>(at, 1.0);
     return vec4<f32>(dot(look.m0.xyz, p), dot(look.m1.xyz, p), 0.0, 1.0);
+}
+
+fn slant(along: vec2<f32>, a: vec2<f32>, b: vec2<f32>) -> f32 {
+    let d = vec2<f32>(-along.y, along.x) / max(length(along), 1e-9);
+    let least = min(abs(dot(d, a)) / max(length(a), 1e-9), abs(dot(d, b)) / max(length(b), 1e-9));
+    return max(least, 0.25);
 }
 
 @vertex
@@ -39,12 +46,21 @@ fn vs_rope(
     let side = f32(v >> 1u) - 0.5;
     let p = select(a, b, far);
     let i = select(ai, bi, far);
-    let width = look.cord.x * curve(i.z) * i.y;
-    out.position = placed(p.xy + p.zw * side * width);
+    let sized = look.cord.w > 1.5;
+    let times = length(p.zw);
+    let normal = select(p.zw, p.zw / times, abs(times - 1.0) > 1e-4);
+    var width = look.cord.x * curve(i.z) * i.y;
+    var drawn = width;
+    if sized {
+        width *= times * look.tint.z;
+        out.least = 1.0 / slant(b.xy - a.xy, a.zw, b.zw);
+        drawn = max(width, out.least / max(look.light.w, 1e-6));
+    }
+    out.position = placed(p.xy + normal * side * drawn);
     out.color = toned(i.z, select(ac, bc, far));
-    out.uv = vec2<f32>(i.x * look.cord.y + look.cord.z, side + 0.5);
+    out.uv = vec2<f32>(i.x * look.cord.y + look.cord.z, select(side + 0.5, side * drawn * look.light.w, sized));
     out.textured = look.cord.w;
-    out.bend = across(p.zw, width);
+    out.bend = across(normal, width);
     out.scale = i.w;
     return out;
 }
@@ -104,17 +120,28 @@ fn vs_long(
     return out;
 }
 
+fn lane(in: Cord) -> vec3<f32> {
+    if in.textured < 1.5 {
+        return vec3<f32>(in.uv.y, 1.0, 0.0);
+    }
+    let wide = max(in.bend.z, in.least);
+    let at = select(in.uv.y / wide + 0.5, 0.5, in.bend.z < in.least);
+    let out = in.uv.y > 0.5 * wide || in.uv.y <= -0.5 * wide;
+    return vec3<f32>(at, min(in.bend.z / in.least, 1.0), select(0.0, 1.0, out));
+}
+
 fn corded(in: Cord) -> vec4<f32> {
-    if hidden(in.position.xy, in.scale) {
+    let lay = lane(in);
+    if lay.z > 0.0 || hidden(in.position.xy, in.scale) {
         discard;
     }
-    var s = textureSample(sprite, samp, vec2<f32>(fract(in.uv.x), in.uv.y));
+    var s = textureSample(sprite, samp, vec2<f32>(fract(in.uv.x), lay.x));
     if look.tint.y > 0.5 {
         s = vec4<f32>(encode(s.rgb), s.a);
     }
-    let soft = vec4<f32>(1.0, 1.0, 1.0, 1.0 - smoothstep(0.6, 1.0, abs(in.uv.y * 2.0 - 1.0)));
-    let c = select(soft, s, in.textured > 0.5 && look.tint.w > 0.5) * in.color;
-    return vec4<f32>(c.rgb * c.a, c.a);
+    let soft = vec4<f32>(1.0, 1.0, 1.0, 1.0 - smoothstep(0.6, 1.0, abs(lay.x * 2.0 - 1.0)));
+    let c = select(soft, s, fract(in.textured * 0.5) > 0.25 && look.tint.w > 0.5) * in.color;
+    return vec4<f32>(c.rgb * c.a, c.a) * lay.y;
 }
 
 @fragment

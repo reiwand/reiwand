@@ -67,9 +67,20 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
 
 - **Ropes.** `render.rope` joins the living particles of a system's own emitters into one strip in
   the order they were born, from the newest, with `subdivide` (0 to 7) points between two particles
-  on a Catmull-Rom curve (`smooth`, prefilled) or a straight line. It is `width` pixels wide, times
-  `size_over_life` and the size an `oscillate` force gives, and takes the color of the particles
-  with `color_over_life`. With a `texture`, the strip shows it along its length: `uv_scale` times per
+  on a Catmull-Rom curve (`smooth`, prefilled) or a straight line, and takes the color of the
+  particles with `color_over_life`. `width` says how wide it is, in one of two forms:
+  - A number: that many pixels, times `size_over_life`, the size an `oscillate` force gives and the
+    depth. The size of the particles does not count: `init.size`, the `taper` of a `between` shape, a remap to
+    `size` and the `size` of the layer's `instance` change the sprites and not the rope.
+  - `{ "by_size": f }`: at each particle, `f` times as wide as that particle is at that moment, the
+    size that sets the side of its sprite, with everything that changes it counted once (the above,
+    `size_over_life`, `oscillate`, the depth and the `scale` of a child); `aspect` and `stretch` do
+    not enter. Between two particles the width goes evenly from one to the other, and where the size
+    is 0 the rope closes to a point. A stretch under one pixel of the picture is drawn one pixel wide
+    with its alpha times the part of the pixel it covers, and samples the middle of its texture
+    across, as a small sprite does. The layers that draw the same system may each use either form.
+
+  With a `texture`, the strip shows it along its length: `uv_scale` times per
   particle, moving `uv_scroll` times a second. `uv_by` is always written with the rope: with
   `"order"` the place along the texture is the place of each particle in the order, as every rope
   did before, so the picture steps back by one particle at each birth; with `"life"` it is the age
@@ -82,7 +93,7 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   step of a frame (and the same way on the CPU), with at most 4 096 segments (1 024 and 2 048 on the
   two lower device tiers) and fewer points between particles at quality 1 (half) and 0 (none). A
   `static` child emits on its own, so it draws its strip as a root system does, placed and turned
-  with the child and its `width` times the `scale` of the child; it is one strip also below a
+  with the child and a `width` in pixels times the `scale` of the child; it is one strip also below a
   `follow` child, because a `static` child is one system and not one for each particle of its
   parent. Ropes are not drawn for `spawn`, `death` and `follow` children, whose particles are born
   from other particles. One particle emitted per step (`max_per_step: 1`) keeps the rope even.
