@@ -41,7 +41,7 @@ life of the particles (`init.life`): the snow starting point, with lives of 12 t
 | `forces` | | up to 16 | What moves them. |
 | `collide` | | up to 8 | What they collide with. |
 | `render` | soft discs | | How they are drawn. |
-| `children` | | up to 4 | Systems that are born from these particles. |
+| `children` | | up to 4 | Systems that go with this one: on their own (`static`) or born from its particles. |
 | `points` | | up to 8 | Control points, `p0` to `p7`. |
 | `perspective` | no depth | `focal` 1 to 100000 px | Gives depth to the particles. |
 | `lock` | | | Settings that layers and scripts cannot change with `instance`. |

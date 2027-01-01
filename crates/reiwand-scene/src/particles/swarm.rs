@@ -51,7 +51,7 @@ pub struct Swarm {
     pub(super) warm: usize,
     pub(super) seeked: Option<f64>,
     pub(super) late: Vec<f64>,
-    pub(super) places: Vec<crate::Affine>,
+    pub(super) places: Vec<super::points::Place>,
     pub(super) moves: Vec<[[f32; 6]; MAX_EMITTERS]>,
 }
 

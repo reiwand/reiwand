@@ -133,29 +133,25 @@ The fields behave as follows.
   parent (`spawn`, `death` or `follow`) cannot start particles from a `layer`. The systems of a flock are drawn
   in order, the root first and then its children, and each one with its own `render.blend` (`layer` is the blend
   of the layer that draws the flock): a smoke drawn `normal` can have sparks drawn `add`. Nothing is re-sorted.
-- **Control points of children.** Where the points of a child are depends on its `on`, and
-  `points_from` only changes whose list is read.
-  - A `static` child stands at the `at` written in `p0` of its parent ([0, 0] when `p0` has none or
-    follows the cursor), moved by `offset`, turned by `angle` and scaled by `scale`. Its points are
-    measured from there, its own and the ones it takes with `points_from`, in shapes and in forces:
-    with `p0` at (100, 60) and `p1` at (400, 60) in the parent, the child finds them at (200, 120)
-    and (500, 120). They fall on the points of the parent when its `p0` is at [0, 0], when `offset`
-    is minus that `p0`, or when the points have `space: world`, which nothing of this moves; a point
-    that follows the cursor is at the cursor.
-  - A `spawn`, `death` or `follow` child reads two lists. Its forces, the `distance:pN` of a remap and
-    `init.inherit` take the points of the parent with `points_from`, and they are where the forces of
-    the parent find them: `offset`, `angle` and `scale` do not move them. Its shapes always take its
-    own points, with or without `points_from`, as distances from the particle it is born at, turned
-    and scaled with the child.
+- **Control points of children.** `points_from` takes the control points of the parent: the child finds
+  them where the parent has them, and its own `offset`, `angle` and `scale` do not move them. With `p0`
+  at (100, 60) and `p1` at (400, 60) in the parent, a `between` shape of a `static` child goes from
+  (100, 60) to (400, 60), and a force towards `p1` of any child goes to (400, 60).
+  - A `static` child stands at the `p0` of its parent, moved by `offset`, turned by `angle` and scaled by
+    `scale`. What names no control point is measured from there, and so are its own points, without
+    `points_from`. With it, its shapes and its forces use the points of the parent; a shape at one of
+    them keeps the turn and the scale of the child.
+  - A `spawn`, `death` or `follow` child takes the points of the parent in its forces, in the
+    `distance:pN` of a remap and in `init.inherit`. Its shapes always use its own points, with or
+    without `points_from`, as distances from the particle it is born at, turned and scaled with the child.
   - A child of a child takes the points written in its direct parent, not the ones that parent takes
-    with `points_from`. When the direct parent is a child, its own `offset`, `angle` and `scale` move
-    the points that the forces of its children read.
+    with `points_from`.
   - A child may name only points of its own list, also with `points_from`: give it as many as it
-    names. One that the parent does not have is read as [0, 0].
+    names. One that the parent does not have is at [0, 0] of the parent.
   - The points that a layer moves, with the `points` of its `instance` or with `point()`, are those
-    of the system the layer draws. They do not reach its children: neither the points a child takes,
-    nor its own, nor the place of a `static` child. An `at` that follows a value does reach them. The
-    `speed`, `life` and `time_scale` of the `instance` act on the children too.
+    of the system the layer draws. Its children with `points_from` find them where that layer has
+    them, and a `static` child stands at the `p0` of that layer. The list of a child itself is not
+    moved by the layer. The `speed`, `life` and `time_scale` of the `instance` act on the children too.
 - **Children in depth.** A child of a system with `perspective` that has `perspective` of its own is
   born at the depth of its parent plus its own `init.depth`, and a `follow` child moves in depth
   with its parent; with `velocity` in `inherit` it also adds the speed in depth of its parent to its

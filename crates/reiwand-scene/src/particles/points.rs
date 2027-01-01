@@ -10,6 +10,20 @@ pub(super) struct Room {
     pub points: [[f32; 3]; MAX_CONTROL],
 }
 
+#[derive(Debug, Clone, Copy)]
+pub(super) struct Place {
+    pub frame: Affine,
+    pub points: [[f32; 3]; MAX_CONTROL],
+}
+
+pub(super) fn spot(cx: &Context, layer: Option<&Layer>, s: &System, k: usize) -> Option<[f32; 2]> {
+    let c = s.points.get(k);
+    if c.is_some_and(|c| c.follow.is_some()) {
+        return None;
+    }
+    moved(cx, layer, s, k).or_else(|| c.and_then(|c| c.at.as_ref()).map(|v| v.get(cx).0))
+}
+
 pub(super) fn turn(a: Affine) -> f32 {
     a.0[1].atan2(a.0[0]).to_degrees()
 }
@@ -34,9 +48,7 @@ impl Room {
             let at = if c.is_some_and(|c| c.follow.is_some()) {
                 if cursor[2] > 0.5 { [cursor[0], cursor[1]] } else { home }
             } else {
-                let at =
-                    moved(cx, layer, s, k).or_else(|| c.and_then(|c| c.at.as_ref()).map(|v| v.get(cx).0));
-                let at = at.unwrap_or_default();
+                let at = spot(cx, layer, s, k).unwrap_or_default();
                 match c.is_some_and(|c| c.space == Placement::World) {
                     true => to_sim.apply(at),
                     false => frame.apply(at),
@@ -45,6 +57,13 @@ impl Room {
             *out = [at[0], at[1], angle];
         }
         Room { frame, cursor, points }
+    }
+
+    pub(super) fn lend(&mut self, cx: &Context, s: &System, held: &[[f32; 3]; MAX_CONTROL]) {
+        for (k, (out, [x, y, _])) in self.points.iter_mut().zip(held).enumerate() {
+            let angle = s.points.get(k).map_or(0.0, |c| c.angle.get(cx));
+            *out = [*x, *y, angle + turn(self.frame)];
+        }
     }
 
     pub(super) fn aim(&self, t: &Target) -> [f32; 3] {

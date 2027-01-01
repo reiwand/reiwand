@@ -1,6 +1,6 @@
 use super::aim::Aim;
 use super::fit::{Fit, fit as fit_into};
-use super::points::{Room, bare};
+use super::points::{Place, Room, bare, spot};
 use super::tune::tuned;
 use super::{Flock, MAX_EMITTERS, MAX_PREWARM, Moment, Placement, Swarm, System, WARM};
 use crate::resolve::Context;
@@ -29,8 +29,8 @@ impl Swarm {
         let tune = tuned(cx, layer, root);
         let share = q.particles() * tune.count;
         self.scale = f64::from(tune.time_scale);
-        let mut frames = std::mem::take(&mut self.places);
-        frames.clear();
+        let mut places = std::mem::take(&mut self.places);
+        places.clear();
         let me = std::ptr::from_ref(self).addr();
         let dt = self.clock.map_or(0.0, |c| (now - c) as f32);
         self.moves.resize(flock.parts.len(), [[0.0; 6]; MAX_EMITTERS]);
@@ -38,26 +38,31 @@ impl Swarm {
             let s = &systems[part.system];
             let host = part.host.map(|h| (h, &systems[flock.parts[h].system]));
             let link = host.and_then(|(_, h)| h.children.get(part.link));
-            let frame = match (host, link) {
+            let own = layer.filter(|_| k == 0);
+            let (frame, anchor, held_at) = match (host, link) {
                 (Some((h, hs)), Some(c)) => {
                     let rel = Affine::translate(c.offset)
                         .then(Affine::rotate(c.angle))
                         .then(Affine::scale([c.scale; 2]));
-                    let origin =
-                        hs.points.first().and_then(|p| p.at.as_ref()).map_or([0.0; 2], |v| v.get(cx).0);
+                    let held: &Place = &places[h];
                     match c.on {
-                        Moment::Static => frames[h].then(Affine::translate(origin)).then(rel),
-                        _ => bare(frames[h]).then(rel),
+                        Moment::Static => {
+                            let origin = spot(cx, layer.filter(|_| h == 0), hs, 0).unwrap_or_default();
+                            let frame = held.frame.then(Affine::translate(origin)).then(rel);
+                            (frame, frame, frame)
+                        }
+                        _ => (bare(held.frame).then(rel), held.frame, held.frame.then(rel)),
                     }
                 }
-                _ => base,
+                _ => (base, base, base),
             };
-            frames.push(frame);
             let hatched = link.is_some_and(|c| c.on != Moment::Static);
-            let anchor = if hatched { frames[part.host.unwrap_or(0)] } else { frame };
-            let lent = link.filter(|c| c.points_from).and(host.map(|(_, h)| h));
             let ends = (cursor, home);
-            let room = Room::new(cx, lent.unwrap_or(s), (anchor, to_sim), ends, layer.filter(|_| k == 0));
+            let mut room = Room::new(cx, s, (anchor, to_sim), ends, own);
+            places.push(Place { frame: held_at, points: room.points });
+            if let Some((h, hs)) = host.filter(|_| link.is_some_and(|c| c.points_from)) {
+                room.lend(cx, hs, &places[h].points);
+            }
             let sim = &mut self.frames[k];
             *sim = self.bases[k];
             super::bound::bound(sim, s, cx);
@@ -88,7 +93,7 @@ impl Swarm {
             super::walls::layered(sim, s, all, to_sim);
             sim.flock[2] = q as u32 + 1;
         }
-        self.places = frames;
+        self.places = places;
         (self.beat, self.buttons) = (cx.audio.beat, p.buttons);
         let due = self.due(systems, flock);
         let (n, dt, warming) = match self.clock {

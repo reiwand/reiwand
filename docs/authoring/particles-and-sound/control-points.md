@@ -5,9 +5,9 @@
 the origin of the system unless `points` changes it. A point that follows the pointer returns to
 the center when the pointer leaves.
 
-`children` makes other systems be born from these particles: each child is `{ "system", "on",
+`children` adds other systems to this one, on their own or born from its particles: each child is `{ "system", "on",
 "probability", "max", "offset", "angle", "scale", "points_from", "inherit", "follow_inherit", "prewarm_each" }`.
-`on` is `static` (born around the origin of the parent), `spawn` or `death` (a burst where each
+`on` is `static` (emits on its own, around the origin of the parent), `spawn` or `death` (a burst where each
 particle of the parent is born or dies) or `follow` (born at their own rate on each live particle
 and go with it: with a `rate` that is a plain number the first one is born 1/`rate` seconds after the
 particle and the rest at that pace, on the same frames with any seed; a `rate` that follows a value
@@ -15,12 +15,12 @@ or the sound is drawn step by step; a burst of the child's emitter fires when th
 is born). `inherit` copies `color`, `size`, `alpha` or `velocity`. They can nest two levels
 and never loop back to themselves.
 
-`points_from` makes the child read the points of its parent instead of its own. To end a branch where
-a beam ends, put the ends of the beam in `p1` and `p2` of the parent and leave its `p0` at `[0, 0]`, give
-the child as many points, and set `points_from`: a `static` child can use them in its shapes and forces,
-and a `spawn`, `death` or `follow` child in its forces (its shapes keep its own points, measured from the
-particle). To move an end, make its `at` follow a value: points moved by a layer's `instance` or by a
-script's `point()` do not reach the children.
+`points_from` makes the child use the points of its parent, where the parent has them, instead of its own.
+To end a branch where a beam ends, put the ends of the beam in two points of the parent, give the child as
+many points and set `points_from`: a `static` child can use them in its shapes and forces, and a `spawn`,
+`death` or `follow` child in its forces (its shapes keep its own points, measured from the particle).
+When an end moves, by a value in its `at`, by the `instance` of a layer or by a script's `point()`, the
+branches go with it.
 
 `prewarm_each` is a number of seconds, always written (`0.0` leaves the child as it was): on a `follow`
 child it makes each particle of the parent be born with the trail its child would have grown in that many
