@@ -35,7 +35,9 @@ refusal=$(ctl set "$WORK/sandbox-missing.png" 2>&1 || true)
 grep -q 'flatpak override --user --filesystem=' <<<"$refusal" || fail "a missing file inside the sandbox gives no way to share its folder: $refusal"
 refusal=$(ctl input pointer 1 1 2>&1 || true)
 grep -q 'inside the Flatpak' <<<"$refusal" || fail "the pointer of reiwand-ctl was taken inside the sandbox: $refusal"
-ctl input status 2>&1 | grep -q 'clicks cannot reach the wallpaper here on: TEST-16' || fail "the sandbox does not say that clicks cannot reach TEST-16"
+clicks=$(ctl input status 2>&1 || true)
+grep -q 'clicks reach the wallpaper on: ' <<<"$clicks" || fail "no input status inside the sandbox: $clicks"
+if grep -q 'clicks cannot reach' <<<"$clicks"; then fail "the sandbox says that clicks cannot reach the wallpaper, and its service takes them: $clicks"; fi
 followed() { grep -q 'time zone changed.*Etc/GMT-5' "$WORK/sandboxed.log"; }
 wait_for 20 followed || fail "the sandboxed daemon did not follow the time zone of the host: $(grep -i 'time zone' "$WORK/sandboxed.log" | tail -n 3)"
 asked() { grep -q 'background portal' "$WORK/sandboxed.log"; }
