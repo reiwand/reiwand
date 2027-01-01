@@ -46,6 +46,15 @@ probe() {
     "$ui" "$2" "$3" >"$WORK/$1.qml"
 }
 qml() { QT_QPA_PLATFORM=offscreen timeout 60 /usr/lib/qt6/bin/qml "$WORK/$1.qml" >"$OUT/tray-$1.log" 2>&1; }
+tried() {
+  local status=0
+  echo "waiting up to 60 s for $2"
+  qml "$1" || status=$?
+  [ "$status" -ne 0 ] || return 0
+  if [ "$status" -eq 124 ]; then echo "60 s went by waiting for $2"; else echo "qml ended with $status waiting for $2"; fi
+  echo "the tray logged: $(tail -n 5 "$OUT/tray-$1.log")"
+  return 1
+}
 trap 'kill "${app:-}" "${monitor:-}" "${private:-}" 2>/dev/null || true' EXIT
 dbus-monitor --session "interface='io.github.reiwand.Library1',member='ListSources'" >"$OUT/app-monitor.log" 2>&1 &
 monitor=$!
@@ -85,15 +94,15 @@ wait_for 10 test -s "$WORK/bus.address" || fail "the private bus did not start"
 session=$DBUS_SESSION_BUS_ADDRESS
 DBUS_SESSION_BUS_ADDRESS=$(head -n 1 "$WORK/bus.address")
 probe flatpak true 'Qt.quit()'
-qml flatpak || fail "the tray offered the app where only the daemon is installed"
-printf 'import QtQuick\nimport "file://%s"\nDaemon {\n    onActionErrorChanged: Qt.quit()\n    Component.onCompleted: openApp("")\n}\n' "$ui" >"$WORK/unopened.qml"
-qml unopened || fail "the tray said nothing when the bus could not reload its services to open the app"
+tried flatpak "the tray to hide the app" || fail "the tray offered the app where only the daemon is installed"
+printf 'import QtQuick\nimport "file://%s"\nDaemon {\n    function i18n(text) { return text; }\n    onActionErrorChanged: Qt.exit(actionError === "Reiwand could not be opened" ? 0 : 1)\n    Component.onCompleted: openApp("")\n}\n' "$ui" >"$WORK/unopened.qml"
+tried unopened "the tray to say that Reiwand could not be opened" || fail "the tray said nothing when the bus could not reload its services to open the app"
 cp "$HOME/.local/share/dbus-1/services/io.github.reiwand.service" "$services/"
 wait_for 10 activatable io.github.reiwand || fail "the private bus did not list the app"
 probe installed false 'Qt.quit()'
-qml installed || fail "the tray did not find the installed app"
+tried installed "the tray to offer the app" || fail "the tray did not find the installed app"
 printf 'import QtQuick\nimport "file://%s"\nDaemon {\n    current: ({ "flatpak_commit": "c" })\n    probe: QtObject {\n        function refresh() { Qt.quit(); }\n    }\n    onActionErrorChanged: Qt.exit(1)\n    Component.onCompleted: restartPlasma()\n}\n' "$ui" >"$WORK/refreshed.qml"
-qml refreshed || fail "Restart Plasma did not refresh the copies of the Flatpak before restarting"
+tried refreshed "the tray to refresh the copies of the Flatpak" || fail "Restart Plasma did not refresh the copies of the Flatpak before restarting"
 DBUS_SESSION_BUS_ADDRESS=$session
 
 echo "===== the tray rows show the wallpaper and its actions, and the app blurs a mature thumbnail until it is clicked or keyed"
