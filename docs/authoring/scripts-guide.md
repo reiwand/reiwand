@@ -106,7 +106,11 @@ nothing. `docs/specs/scene.md` describes the full interface; the essentials:
   rebuilds it when the system reports that the folder changed. Scripts never see paths.
 - **Sound**: with `uses: ["sounds"]`, `sound("bell")` controls a sound layer with `play()`,
   `pause()`, `stop()`, `playing` and `volume`, from 0 to 1 and below the general volume, which also
-  silences it. The first call takes over the sound even if it had `play_on`. `play()` starts a
+  silences it. The layer decides what is heard before the first call: with `play: true` and no
+  `play_on` the sound also starts with the scene, and with `play: false` no call is heard. For a
+  sound that only the script plays, such as `hit` in the example below, see
+  [A sound that waits for its script](scripts/interface-more.md#a-sound-that-waits-for-its-script).
+  The first call takes over the sound even if it had `play_on`. `play()` starts a
   sound that has ended again, so a sound on a click is heard on every click. The phone plays scene
   sounds and obeys these calls like the desktop.
 - **Time and debugging**: `setTimeout` and `setInterval` follow the scene clock (at most 64, once

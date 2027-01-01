@@ -9,6 +9,42 @@ sound has ended, it starts again), `pause()`, `stop()` (goes back to the start),
 `volume` (0 to 1, multiplied by that of the layer and by the one the user sets). The first call
 takes control away from `play_on`. The mute the user sets still applies.
 
+### A sound that waits for its script
+
+The `play` of the layer counts too:
+
+- With `play: true` and no `play_on`, the sound also starts with the scene.
+- With `play: false`, it is silent and no call is heard.
+
+For a sound that only a script plays, write `play: true` and a `play_on` that names an event of a
+timeline that nothing plays. Both go in `scene.json`:
+
+<!-- docs-examples: examples/animation-and-interaction/scene.json -->
+```json
+"timelines": [
+  {
+    "id": "by_script", "duration": 1.0, "loop": "once", "autoplay": false, "delay": 0.0,
+    "fps": null, "frames": null, "speed": 1.0, "wrap": false,
+    "events": [{ "name": "by_script", "t": 0.5 }]
+  }
+],
+"layers": [
+  {
+    "id": "bell", "type": "sound", "sound": "tap", "loop": false, "play": true,
+    "play_on": "event:by_script", "volume": 0.6, "blend": "normal", "cache": false,
+    "depth_test": false, "effects": [], "fade_in": 0.0, "fade_out": 0.0, "mode": "sequence",
+    "opacity": 1.0, "pan": 0.0, "parallax": [0, 0], "solid": false, "sounds": [],
+    "stream": false,
+    "transform": { "origin": "anchor", "rotation": 0.0, "scale": [1.0, 1.0], "skew": [0.0, 0.0] },
+    "visible": true
+  }
+]
+```
+
+Now `sound("bell").play()` is the only thing that sounds it. It is silent from the first moment, and
+also if the script fails. One such timeline serves every sound of the scene, as long as no script
+plays it.
+
 ## `timeline(id)`: timelines
 
 `play()`, `pause()`, `reverse()`, `stop()`, `seek(t)`, `speed` (from −100 to 100; below zero it
