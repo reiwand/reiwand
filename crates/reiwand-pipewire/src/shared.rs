@@ -1,5 +1,6 @@
 use crate::dmabuf::Allocate;
 use crate::pool::Pool;
+use crate::settle::Settle;
 use crate::{StreamInfo, VideoFrame};
 use reiwand_core::{Ages, Region};
 use std::collections::HashMap;
@@ -19,6 +20,7 @@ pub struct Slot {
     pub started: Mutex<Option<Instant>>,
     pub pool: Mutex<Pool>,
     pub ages: Mutex<Ages>,
+    pub settle: Mutex<Settle>,
 }
 
 pub enum Due<'a> {

@@ -2,6 +2,7 @@ use crate::shared::{Shared, Slot, lock};
 use crate::stream::OutputStream;
 use crate::{Reply, StreamInfo};
 use pipewire as pw;
+use pw::spa::utils::result::AsyncSeq;
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::Ordering::SeqCst;
@@ -21,12 +22,20 @@ pub struct State {
     core: Option<pw::core::CoreRc>,
     streams: HashMap<String, OutputStream>,
     pub serials: HashMap<u32, u64>,
+    links: HashMap<u32, u32>,
     pending: Vec<Pending>,
 }
 
 impl State {
     pub fn new(shared: Arc<Shared>) -> Self {
-        Self { shared, core: None, streams: HashMap::new(), serials: HashMap::new(), pending: Vec::new() }
+        Self {
+            shared,
+            core: None,
+            streams: HashMap::new(),
+            serials: HashMap::new(),
+            links: HashMap::new(),
+            pending: Vec::new(),
+        }
     }
 
     pub fn ensure(&mut self, slot: Arc<Slot>, output: String, width: u32, height: u32, reply: Reply) {
@@ -61,14 +70,37 @@ impl State {
         self.streams.values_mut().filter(|s| s.slot.dirty.load(SeqCst)).for_each(OutputStream::trigger);
     }
 
-    pub fn linked(&mut self, node: u32) {
+    pub fn linked(&mut self, link: u32, node: u32) {
+        self.links.insert(link, node);
+        for (output, _) in self.streams.iter().filter(|(_, s)| s.is_node(node)) {
+            tracing::debug!(output, link, "a reader was linked to the stream");
+        }
         self.streams.values_mut().for_each(|s| s.linked(node));
+    }
+
+    pub fn unlinked(&mut self, link: u32) {
+        if let Some(node) = self.links.remove(&link) {
+            for (output, stream) in self.streams.iter().filter(|(_, s)| s.is_node(node)) {
+                tracing::debug!(output, link, "a reader left the stream");
+                lock(&stream.slot.settle).left(self.links.values().any(|n| *n == node));
+            }
+        }
+    }
+
+    pub fn answered(&mut self, seq: AsyncSeq) {
+        for (output, stream) in &mut self.streams {
+            let linked = self.links.values().any(|node| stream.is_node(*node));
+            stream.answered(seq, linked, &self.shared, output);
+        }
     }
 
     pub fn tick(&mut self) {
         self.resolve();
         for (output, stream) in &mut self.streams {
             stream.keep_alive();
+            if let Some(core) = &self.core {
+                lock(&stream.slot.settle).ask(|| core.sync(0).ok());
+            }
             if let Some(core) = &self.core
                 && stream.recover(core, &self.shared, output)
             {
@@ -96,6 +128,7 @@ impl State {
     pub fn disconnect(&mut self) {
         self.streams.values_mut().for_each(|s| s.disconnect(&self.shared));
         self.serials.clear();
+        self.links.clear();
         self.core = None;
     }
 

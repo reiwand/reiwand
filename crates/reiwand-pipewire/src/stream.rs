@@ -4,6 +4,7 @@ use crate::{StreamInfo, params};
 use pipewire as pw;
 use pw::core::CoreRc;
 use pw::spa;
+use spa::utils::result::AsyncSeq;
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::Ordering::SeqCst;
@@ -45,9 +46,7 @@ impl OutputStream {
         let stream = pw::stream::StreamRc::new(core.clone(), &name, props)?;
         let _listener =
             listen(&stream, shared.clone(), self.slot.clone(), output, (self.width, self.height))?;
-        let allowed = lock(&self.slot.pool).gpu();
-        let modifiers = shared.gpu.get().filter(|_| allowed).map_or(&[][..], |gpu| gpu.modifiers());
-        let formats = params::formats(self.width, self.height, modifiers, None);
+        let formats = self.formats(shared);
         let mut pods: Vec<&spa::pod::Pod> =
             formats.iter().filter_map(|b| spa::pod::Pod::from_bytes(b)).collect();
         let flags = pw::stream::StreamFlags::DRIVER | pw::stream::StreamFlags::ALLOC_BUFFERS;
@@ -55,6 +54,37 @@ impl OutputStream {
         let now = Instant::now();
         self.live = Some(Live { _listener, stream, since: now, last_trigger: now, announced: false });
         Ok(())
+    }
+
+    fn formats(&self, shared: &Shared) -> Vec<Vec<u8>> {
+        let allowed = lock(&self.slot.pool).gpu();
+        let modifiers = shared.gpu.get().filter(|_| allowed).map_or(&[][..], |gpu| gpu.modifiers());
+        params::formats(self.width, self.height, modifiers, None)
+    }
+
+    pub fn is_node(&self, node: u32) -> bool {
+        self.live.as_ref().is_some_and(|live| live.stream.node_id() == node)
+    }
+
+    pub fn answered(&mut self, seq: AsyncSeq, linked: bool, shared: &Shared, output: &str) {
+        let answer = lock(&self.slot.settle).answered(seq, linked);
+        match (answer, &self.live) {
+            (Some(true), Some(live)) => {
+                tracing::debug!(output, "a reader left before its buffers had memory, negotiating again");
+                let formats = self.formats(shared);
+                let mut pods: Vec<&spa::pod::Pod> =
+                    formats.iter().filter_map(|b| spa::pod::Pod::from_bytes(b)).collect();
+                if let Err(e) = live.stream.update_params(&mut pods) {
+                    tracing::warn!(
+                        output,
+                        "cannot offer the stream formats again, recreating the stream: {e}"
+                    );
+                    lock(&self.slot.pool).broken = true;
+                }
+            }
+            (Some(false), _) => self.trigger(),
+            _ => {}
+        }
     }
 
     pub fn recover(&mut self, core: &CoreRc, shared: &Arc<Shared>, output: &str) -> bool {
@@ -71,6 +101,7 @@ impl OutputStream {
             let _ = live.stream.disconnect();
         }
         lock(&self.slot.pool).clear();
+        *lock(&self.slot.settle) = Default::default();
         let had_info = lock(&self.slot.info).take().is_some();
         if self.slot.streaming.swap(false, SeqCst) || had_info {
             shared.changed.store(true, SeqCst);
@@ -113,7 +144,7 @@ impl OutputStream {
     }
 
     pub fn linked(&mut self, node: u32) {
-        if self.live.as_ref().is_some_and(|live| live.stream.node_id() == node) {
+        if self.is_node(node) {
             *lock(&self.slot.started) = Some(Instant::now());
         }
     }

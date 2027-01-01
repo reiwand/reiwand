@@ -16,6 +16,11 @@ example right after GPU memory was used, or when a stream is made again in share
 sent and the output renders at once. The picture kept for shared memory is freed while no consumer
 streams the output.
 
+Nothing is sent either until PipeWire has confirmed that it holds the memory of the buffers. When a
+consumer leaves before that, PipeWire would give the ones that remain buffers without memory, which
+they show as no picture at all; the daemon then announces its formats again, so that they get new
+buffers, and sends the picture in those.
+
 With GPU memory, each frame is drawn straight into one of the 4 to 8 stream buffers: the CPU
 neither reads it back nor copies it, and a video frame is uploaded to the GPU once and leaves in
 the exported buffer. A buffer is drawn into only after the consumer gave it back, the one sent

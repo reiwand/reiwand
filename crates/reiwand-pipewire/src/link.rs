@@ -18,9 +18,14 @@ impl Link {
     pub fn open(context: &pw::context::ContextRc, state: &Rc<RefCell<State>>) -> Result<Self, pw::Error> {
         let core = context.connect_rc(None)?;
         let broken = Rc::new(Cell::new(false));
-        let on_error = broken.clone();
+        let (on_error, on_done) = (broken.clone(), state.clone());
         let _core_listener = core
             .add_listener_local()
+            .done(move |_, seq| {
+                if let Ok(mut state) = on_done.try_borrow_mut() {
+                    state.answered(seq);
+                }
+            })
             .error(move |id, _, res, message| {
                 if id == pw::core::PW_ID_CORE && FATAL.iter().any(|e| -e.raw_os_error() == res) {
                     tracing::warn!("PipeWire connection lost: {message}");
@@ -44,7 +49,7 @@ impl Link {
                     }
                     pw::types::ObjectType::Link => {
                         if let Some(node) = value("link.output.node").and_then(|n| n.parse().ok()) {
-                            state.linked(node);
+                            state.linked(global.id, node);
                         }
                     }
                     _ => {}
@@ -53,6 +58,7 @@ impl Link {
             .global_remove(move |id| {
                 if let Ok(mut state) = on_global_remove.try_borrow_mut() {
                     state.serials.remove(&id);
+                    state.unlinked(id);
                 }
             })
             .register();

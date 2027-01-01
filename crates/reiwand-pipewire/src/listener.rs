@@ -75,6 +75,8 @@ pub fn listen(
             }
         })
         .add_buffer(move |_, _, buffer| {
+            lock(&on_add.settle).allocated();
+            tracing::debug!("allocating a stream buffer");
             let wanted =
                 chosen.get().zip(allocator.as_deref()).filter(|_| unsafe { dmabuf::offered(buffer) });
             let Some((modifier, gpu)) = wanted else {
@@ -110,6 +112,9 @@ pub fn listen(
             memfd::remove(buffer);
         })
         .process(move |stream, _| {
+            if !lock(&frames.settle).open() {
+                return;
+            }
             let size = (width, height);
             let starved = dmabuf::process(stream, &frames, size).unwrap_or_else(|| match frames.due() {
                 Due::Missing => true,

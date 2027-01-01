@@ -1,4 +1,5 @@
 mod kpipewire;
+mod slow;
 
 use pipewire as pw;
 use pw::spa;
@@ -24,6 +25,9 @@ fn main() -> Result<(), AnyError> {
     let mut args = std::env::args().skip(1);
     let usage = "usage: probe <object-serial | node:ID> [timeout-seconds] [--hold] [--late] [--dmabuf]";
     let target = args.next().ok_or(usage)?;
+    if target == "--slow-source" {
+        return slow::serve(args.next().ok_or("seconds")?.parse()?);
+    }
     let (serial, node_id) = match target.strip_prefix("node:") {
         Some(id) => (None, Some(id.parse::<u32>()?)),
         None => (Some(target.parse::<u64>()?), None),

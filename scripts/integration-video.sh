@@ -74,6 +74,7 @@ result=$("$BIN/probe" "$serial2" 5) || fail "a second consumer of a still pictur
 result=$("$BIN/probe" "$serial2" 5 --late) || fail "a second consumer that missed the first frame waited: $result"
 leave
 echo "late consumer checks passed"
+source "$(dirname "${BASH_SOURCE[0]}")"/integration-handover.sh
 
 ctl set "$ROOT/tests/fixtures/magenta-64x32.webm" --fit stretch
 expect "${output}['kind']" video

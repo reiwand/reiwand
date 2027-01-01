@@ -8,6 +8,7 @@ mod main_loop;
 mod memfd;
 mod params;
 mod pool;
+mod settle;
 mod shared;
 mod state;
 mod stream;
