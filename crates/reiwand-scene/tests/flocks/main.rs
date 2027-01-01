@@ -18,6 +18,7 @@ mod given;
 mod kin;
 mod looks;
 mod ramps;
+mod shine;
 mod slowed;
 mod spaces;
 mod timing;

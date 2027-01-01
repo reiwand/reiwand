@@ -85,7 +85,9 @@ pub(crate) fn content<'a>(
                 .particles
                 .get(system)
                 .map_or(1.0, |s| crate::particles::tuned(cx, Some(layer), s).size);
-            Content::Particles { system, flock, size, script: cx.script.particles.get(&layer.id), seen: None }
+            let (shine, script) =
+                (crate::particles::shine(cx, layer, flock), cx.script.particles.get(&layer.id));
+            Content::Particles { system, flock, size, shine, script, seen: None }
         }
         Kind::Mesh(m) => {
             let puppet = cx.puppets.iter().find(|p| p.layer == layer.id);

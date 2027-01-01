@@ -9,7 +9,9 @@ On this page: how particles look and where they are born.
   and `time_scale` the speed of its time. A layer whose `instance` sets `count`, `speed`, `life`,
   `time_scale` or `points` moves particles of its own; the others share them. A system may `lock`
   what layers and scripts may not change.
-- **Looks.** `render.brightness` multiplies the color with the brightness of the layer, `cycles`
+- **Looks.** `render.brightness` multiplies the color with the brightness of the layer: each system of
+  a flock has its own, so a child is not brightened or dimmed by its parent. The brightness of the layer and of its
+  `instance` multiply the whole flock, and a `render` in the layer replaces the one of the root only. `cycles`
   repeats the frames over the life and the `stretch` range limits how long a particle is drawn along
   its motion, in pixels.
 - **Frames.** A texture whose asset has `rects` draws each frame from its own rectangle, so frames

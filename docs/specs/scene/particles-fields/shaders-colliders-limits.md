@@ -17,8 +17,8 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   before the alpha. `Pixel` is `sample: vec4<f32>` (the texture, or the soft disc, after `cutout`),
   `color: vec4<f32>` (the color and alpha of the particle after `color_over_life`, the layer tint and
   the opacity, without the brightness and not multiplied by its alpha), `brightness: f32` (the layer
-  brightness times `render.brightness`), `alpha: f32` (`sample.a * color.a`), `uv: vec2<f32>`,
-  `age: f32` and `life: f32`. It returns the straight color and alpha; the engine multiplies the color by
+  brightness, with the one of its `instance`, times the `render.brightness` of this system),
+  `alpha: f32` (`sample.a * color.a`), `uv: vec2<f32>`, `age: f32` and `life: f32`. It returns the straight color and alpha; the engine multiplies the color by
   that alpha and blends as always. Without `fn pixel` the result is `sample * color`, with the
   brightness already in the color. With it, the brightness is not
   multiplied into the color of the sprite (a `fn particle` sees `color` without it), so the shader

@@ -133,7 +133,8 @@ The fields behave as follows.
   (*Control points of children* below). A child that is born from its
   parent (`spawn`, `death` or `follow`) cannot start particles from a `layer`. The systems of a flock are drawn
   in order, the root first and then its children, and each one with its own `render.blend` (`layer` is the blend
-  of the layer that draws the flock): a smoke drawn `normal` can have sparks drawn `add`. Nothing is re-sorted.
+  of the layer that draws the flock) and its own `render.brightness`: a smoke drawn `normal` can have sparks drawn
+  `add`, and brighter than it. Nothing is re-sorted.
 - **Control points of children.** `points_from` takes the control points of the parent: the child finds
   them where the parent has them, and its own `offset`, `angle` and `scale` do not move them. With `p0`
   at (100, 60) and `p1` at (400, 60) in the parent, a `between` shape of a `static` child goes from

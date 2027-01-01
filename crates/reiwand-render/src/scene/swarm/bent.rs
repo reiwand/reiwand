@@ -10,6 +10,15 @@ impl super::Swarms {
         self.kits.iter().filter(|k| k.bend.is_some()).map(|k| k.layer.as_deref().unwrap_or("particles"))
     }
 
+    pub(super) fn share(&mut self, lamps: &[(usize, f32)]) -> f32 {
+        let most = lamps.iter().map(|l| l.1).fold(0.0, f32::max);
+        for (at, bright) in lamps.iter().filter(|l| l.1 < most) {
+            let part = bright / most;
+            self.looks[*at].colors.iter_mut().for_each(|c| c[..3].iter_mut().for_each(|v| *v *= part));
+        }
+        most
+    }
+
     pub(super) fn unshrunk(&mut self, slot: u32) -> u32 {
         let (first, last) = ((u64::from(slot) / LOOK) as usize, self.looks.len());
         for at in first..last {

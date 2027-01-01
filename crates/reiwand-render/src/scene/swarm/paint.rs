@@ -17,7 +17,7 @@ impl Painter<'_, '_, '_> {
     ) {
         let frame = self.frame;
         let d = &frame.draws[i];
-        let Content::Particles { flock, size, .. } = d.content else { return };
+        let Content::Particles { flock, size, ref shine, .. } = d.content else { return };
         self.chart(flock);
         if mask.is_some() || !blend.fixed() || self.lean(i).is_some() {
             return self.apart(i, target, atop);
@@ -36,15 +36,14 @@ impl Painter<'_, '_, '_> {
             true => screen.then(frame.camera),
             false => screen.then(d.world).then(Affine::translate([-d.origin[0] * w, -d.origin[1] * h])),
         };
-        let tinted = d.tint != reiwand_scene::Color([1.0; 4]) || d.brightness != 1.0;
-        let [cr, cg, cb, _] = d.tint.0;
-        let toned =
-            crate::scene::item::toned(reiwand_scene::Color([cr, cg, cb, 1.0]), d.brightness, srgb, 1.0);
-        let tint = [toned[0], toned[1], toned[2], d.tint.0[3]];
-        let even = crate::scene::item::toned(reiwand_scene::Color([cr, cg, cb, 1.0]), 1.0, srgb, 1.0);
-        let even = [even[0], even[1], even[2], d.tint.0[3]];
+        let [cr, cg, cb, ca] = d.tint.0;
+        let toned = |brightness: f32| {
+            let c = reiwand_scene::Color([cr, cg, cb, 1.0]);
+            let [r, g, b, _] = crate::scene::item::toned(c, brightness, srgb, 1.0);
+            [r, g, b, ca]
+        };
         let slot = (swarms.looks.len() as u64 * super::LOOK) as u32;
-        let (mut timed, mut bent, mut tints) = (0, [false; 2], [false; 2]);
+        let (mut timed, mut bent, mut tints, mut lamps) = (0, [false; 2], [false; 2], Vec::new());
         let (strength, glow) = d.lit.map_or((1.0, 0.0), |l| (l.strength, l.emissive));
         let lit = f32::from(u8::from(d.lit.is_some()));
         for (p, system) in herd.bake.systems.iter().enumerate() {
@@ -67,12 +66,13 @@ impl Painter<'_, '_, '_> {
             }
             let mut look = kit.look;
             let pixeled = kit.pixeled && kit.stage.is_some();
-            if tinted {
-                let tint = if pixeled || kit.light { even } else { tint };
+            let bright = shine.get(p).copied().unwrap_or(d.brightness);
+            if d.tint != reiwand_scene::Color([1.0; 4]) || bright != 1.0 {
+                let tint = toned(if pixeled || kit.light { 1.0 } else { bright });
                 look.colors.iter_mut().for_each(|c| (0..4).for_each(|j| c[j] *= tint[j]));
             }
             if pixeled {
-                look.shade[0] = d.brightness;
+                look.shade[0] = bright;
             }
             (look.m0, look.m1) = ndc(target.rect, m);
             (look.m0[3], look.m1[3]) = (target.rect.w, target.rect.h);
@@ -100,10 +100,12 @@ impl Painter<'_, '_, '_> {
                 let shrink = swarms.kits[k].bend.as_ref().and(frame.quality.bend()).unwrap_or(1.0);
                 (look.seen, look.window) = (*rows, [window[0], window[1], window[2], 1.0 / shrink]);
             }
+            lamps.extend(kit.light.then_some((swarms.looks.len(), bright)));
             swarms.seen.push(seen.as_ref().map(|s| s.0.clone()));
             swarms.looks.push(look);
             swarms.kitted.push(k);
         }
+        let brightest = swarms.share(&lamps);
         let lights = [tints[0], tints[1] || bent[1]];
         TINTS.iter().zip(lights).filter(|(_, on)| *on).for_each(|(m, _)| swarms.pipeline(r, *m));
         let tinted = match (lights.contains(&true), seen.is_some()) {
@@ -115,7 +117,7 @@ impl Painter<'_, '_, '_> {
         let (to, system, pass) = (target.src, flock, Pass::Plain);
         self.ops.push(Op::Particles { target: to, system, slot, mode, timed, pass, cast });
         for light in [false, true].into_iter().filter(|l| bent[usize::from(*l)]) {
-            self.bend(target, flock, (slot, tinted), (tints, light), (cast, d.brightness));
+            self.bend(target, flock, (slot, tinted), (tints, light), (cast, brightest));
         }
     }
 }

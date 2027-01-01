@@ -106,7 +106,7 @@ pub use strokes::{Orient, Rope, RopeUv, RopeWidth, Stretch, StretchMode, Trail, 
 pub use swarm::{Play, STEP, SUBSTEPS, Swarm, WARM, WARM_WORK};
 pub use sweeps::{Around, Between, Bow, Sweep, Taper};
 pub use tilt::Tilt;
-pub(crate) use tune::tuned;
+pub(crate) use tune::{bounded, shine, tuned};
 pub use wall::Wall;
 
 use reiwand_core::explicit::block;

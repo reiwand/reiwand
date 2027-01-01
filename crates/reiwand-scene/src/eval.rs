@@ -141,22 +141,20 @@ fn emit<'a>(
     let painted = shown::painted(layer);
     let tint = set.color.map(Color).filter(|_| painted.is_some() || group).or(painted.map(|c| c.get(cx)));
     let tint = tint.unwrap_or(Color([1.0; 4]));
-    let brightness = layer.brightness.as_ref().map_or(1.0, |b| b.get(cx).clamp(0.0, 16.0));
+    let brightness = match &content {
+        Content::Particles { shine, .. } if !shine.is_empty() => shine[0],
+        _ => crate::particles::bounded(cx, layer.brightness.as_ref()),
+    };
     let tuned = match &layer.kind {
-        Kind::Particles { system, render, .. } => cx.scene.particles.get(system).map(|s| {
-            let glow = render.as_deref().unwrap_or(&s.render).brightness.as_ref();
-            (crate::particles::tuned(cx, Some(layer), s), glow.map_or(1.0, |b| b.get(cx).clamp(0.0, 16.0)))
-        }),
+        Kind::Particles { system, .. } => {
+            cx.scene.particles.get(system).map(|s| crate::particles::tuned(cx, Some(layer), s))
+        }
         _ => None,
     };
-    let (opacity, tint, brightness) = match tuned {
-        Some((t, glow)) => {
-            let c = t.color.unwrap_or([1.0; 4]);
-            let tint = Color(std::array::from_fn(|i| tint.0[i] * c[i]));
-            (opacity * t.alpha, tint, brightness * t.brightness * glow)
-        }
-        None => (opacity, tint, brightness),
-    };
+    let (opacity, tint) = tuned.map_or((opacity, tint), |t| {
+        let c = t.color.unwrap_or([1.0; 4]);
+        (opacity * t.alpha, Color(std::array::from_fn(|i| tint.0[i] * c[i])))
+    });
     let toned = tint != Color([1.0; 4]) || brightness != 1.0;
     let isolate = !effects.is_empty()
         || !layer.blend.fixed()
