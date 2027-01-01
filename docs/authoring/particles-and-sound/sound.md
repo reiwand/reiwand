@@ -38,7 +38,9 @@ A `sound` layer draws nothing and does not admit visual fields (`transform`, `op
 | `play_on` | | | A trigger that starts it: `start`, `beat`, `prop:<id>`, `event:<name>`, `click:<layer>`, `enter:<layer>`, `leave:<layer>` or `media:<what>`. It plays again each time it fires. |
 
 `play`, `volume` and `pan` can be a fixed value or follow a property or keyframes of the scene
-clock, but never the sound analysis, the pointer or a script: the scene cannot hear its own sound.
+clock, but never the sound analysis, the pointer or a script, so those three never follow what the
+scene hears. The analysis does hear the sounds of the scene while they play, as part of everything
+the computer or the phone plays, so a layer that follows the audio moves with them.
 
 Sound assets are OGG (Vorbis or Opus), OPUS, FLAC, WAV or MP3 (only if named `.mp3`), mono or
 stereo, from 8 to 192 kHz. Each weighs up to 8 MiB and lasts up to 60 s; all together, up to 180 s.

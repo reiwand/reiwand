@@ -106,8 +106,9 @@ nothing. `docs/specs/scene.md` describes the full interface; the essentials:
   rebuilds it when the system reports that the folder changed. Scripts never see paths.
 - **Sound**: with `uses: ["sounds"]`, `sound("bell")` controls a sound layer with `play()`,
   `pause()`, `stop()`, `playing` and `volume`, from 0 to 1 and below the general volume, which also
-  silences it. The first call takes over the sound even if it had `play_on`. The phone does not play
-  scene sounds, so there those calls do nothing.
+  silences it. The first call takes over the sound even if it had `play_on`. `play()` starts a
+  sound that has ended again, so a sound on a click is heard on every click. The phone plays scene
+  sounds and obeys these calls like the desktop.
 - **Time and debugging**: `setTimeout` and `setInterval` follow the scene clock (at most 64, once
   per frame and never below 16 ms) and return a function to cancel them; `console.log` and its
   siblings write to the log and to the editor, at most 20 lines per second. `shared` holds values

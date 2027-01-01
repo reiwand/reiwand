@@ -66,14 +66,12 @@ If a dependency could not be installed:
 The page of a package warns of everything the phone leaves out:
 
 - the color around the image and the spanning over several screens;
-- the new sounds;
-- what makes no sense on the phone (the sounds of scripts);
 - RGB lighting.
 
-If a package asks for compute shaders and the phone's graphics do not have them, its page says so.
+The sounds of a scene, also those its scripts start, play on the phone (see
+[Media, sound and touch](media-sound-touch.md)).
 
-The page warns of each part that does not work on the phone, from its sounds to its video settings
-and the new features it leaves out.
+If a package asks for compute shaders and the phone's graphics do not have them, its page says so.
 
 ## Language and system colors
 

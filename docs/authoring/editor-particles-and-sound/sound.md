@@ -76,7 +76,7 @@ The format has no trim of a sound's start and end: the fades shape the audible p
 - **Volume** (from 0 to 1) and **Balance** (from −1 left to 1 right).
 - **Fade in** and **Fade out**.
 
-**Volume**, **Balance** and **Play** admit timeline keys and user settings (each field's link button). They cannot follow the sound analysis, the pointer or a script: a scene cannot hear its own sound.
+**Volume**, **Balance** and **Play** admit timeline keys and user settings (each field's link button). They cannot follow the sound analysis, the pointer or a script. Other layers that follow the sound do hear the sounds of the scene while they play.
 
 Every scene with sound also has a volume user setting, a slider from 0 to 100 that is added by itself. The user can also mute wallpapers with sound.
 

@@ -39,8 +39,8 @@ A version 1 script that declares nothing uses sound or the pointer only if it im
 Everything has its name in `requires.features`. What the desktop or the phone cannot draw, it
 rejects with the notice that the package needs a newer version of Reiwand.
 
-> **Note:** The phone does not play scene sounds or have RGB lighting or several screens, so it
-> only omits those parts.
+> **Note:** The phone does not have RGB lighting or several screens, so it only omits those parts.
+> It does play scene sounds.
 
 ## Pointer on solid layers
 

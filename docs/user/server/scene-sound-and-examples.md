@@ -75,7 +75,8 @@ It is also *Let scenes play their sounds* in the app settings and the tray, or:
 reiwand-ctl config playback.scene_sound false
 ```
 
-> **Note:** The phone does not play the sound of scenes.
+> **Note:** The phone plays the sound of scenes too: see
+> [Media, sound and touch](../android/media-sound-touch.md).
 
 ## Timing
 
