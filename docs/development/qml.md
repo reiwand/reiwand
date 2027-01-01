@@ -43,3 +43,20 @@ Component {
 To check it by hand: `QV4_MM_AGGRESSIVE_GC=1 QT_QPA_PLATFORM=offscreen reiwand-app --check` must
 get through the load without dying (it is very slow: it serves to see the startup and the first
 units).
+
+## The model of a menu that goes away (`ObjectModel`)
+
+From Qt 6.9 to 6.11.3, and in 6.12.0, the collector of the script engine does not mark the class of the
+JavaScript wrapper of an `ObjectModel` whose object is already deleted (QTBUG-149512, corrected in
+Qt 6.12.1). If the wrapper is still in use at that moment, its class is freed before it, and the
+next collection reads a class that no longer exists: the process dies in `Chunk::sweep`, called
+from `GCStateMachine::transition`, with no code of our own in the stack. Every `Menu`, `TabBar` and
+`DialogButtonBox` has an `ObjectModel` (`contentModel`), so it can happen when one of them goes
+away while the collector works. It is rare. The Flatpak runtime 6.11 has the defect; the AppImage,
+with Qt 6.12.1, does not.
+
+All those wrappers share one class. Safe form: one `ObjectModel` that lives as long as the app
+keeps the class marked. `App.modelAnchor` (`qml/facade/App.qml`) is that one. The test
+`the_app_keeps_an_object_model_alive_for_the_script_memory_sweep` fails without it. Making the
+collector work in one go (`QV4_GC_TIMELIMIT=0`) does not avoid the defect. The anchor can go when
+the Flatpak runtime brings a Qt with the correction and older versions are no longer supported.

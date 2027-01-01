@@ -1,5 +1,6 @@
 pragma Singleton
 import QtQuick
+import QtQml.Models
 import io.github.reiwand.app
 
 QtObject {
@@ -24,6 +25,7 @@ QtObject {
     readonly property var jobs: JSON.parse(backend.jobs || "[]")
     readonly property var outputs: Object.keys(state.outputs ?? {})
     readonly property bool checking: backend.checking
+    readonly property var modelAnchor: ObjectModel {}
     property string media
     property var libraryFilter: ({})
     property string librarySort

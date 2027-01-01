@@ -116,3 +116,12 @@ fn no_page_fills_a_declared_list_of_components() {
         "list<Component> breaks the script memory sweep, see docs/development/qml.md: {filled:?}"
     );
 }
+
+#[test]
+fn the_app_keeps_an_object_model_alive_for_the_script_memory_sweep() {
+    let app = std::fs::read_to_string("qml/facade/App.qml").unwrap();
+    assert!(
+        app.contains("readonly property var modelAnchor: ObjectModel {"),
+        "without it a menu that goes away can end the app, see docs/development/qml.md"
+    );
+}
