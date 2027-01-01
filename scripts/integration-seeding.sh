@@ -29,7 +29,7 @@ for force in '{"noise": 30}' '{"cap": 200}' '{"torque": -90}' '{"spin_drag": 0.5
 done
 ctl scene act "$craft" layer '{"instance": {"layer": "dust", "values": {"points": [[10.0, 20.0], [30.0, -40.0]]}}}' || fail "the instance took no control points"
 ctl scene act "$craft" layer '{"instance": {"layer": "dust", "values": {"points": {"0": null, "2": [5.0, 6.0]}}}}' || fail "one control point of the instance was not moved"
-scene_doc "$craft" /scene/layers | tr -d ' \n' | grep -q '"points":\[null,\[30.0,-40.0\],\[5.0,6.0\]\]' || fail "moving one point of the instance changed the others"
+scene_doc "$craft" /scene/layers | tr -d ' \n' | finds '"points":\[null,\[30.0,-40.0\],\[5.0,6.0\]\]' || fail "moving one point of the instance changed the others"
 printf 'const system = "sparks";\nexport function update() { return system; }\n' >"$WORK/sparks.js"
 ctl scene act "$craft" import_script '{"file": "'"$WORK"'/sparks.js"}' >/dev/null || fail "the script that names the system was not imported"
 ctl scene act "$craft" particles '{"rename": {"system": "sparks", "to": "embers"}}' 2>"$WORK/renamed.err" || fail "the system was not renamed"

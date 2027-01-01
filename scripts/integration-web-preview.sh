@@ -34,7 +34,7 @@ printf '{"title": "Made-up song", "artist": "Nobody", "playing": true, "position
 read -r _ _ _ node < <(ctl stream preview:authored 320 180)
 ctl scene preview "$folder" -o preview:authored --media "$folder/track.json" || fail "the page folder was not previewed"
 seen "$node" "0, 0, 255"
-consoled() { field "'$1' in ' '.join(s['previews']['preview:authored']['console'])" | grep -q True; }
+consoled() { field "'$1' in ' '.join(s['previews']['preview:authored']['console'])" | finds True; }
 wait_for 20 consoled "page-console-line" || fail "console.log of the page did not reach the preview: $(field "s['previews']['preview:authored']['console']")"
 wait_for 20 consoled "page-error-line" || fail "the error of the page did not reach the preview: $(field "s['previews']['preview:authored']['console']")"
 wait_for 20 consoled '"title":"Made-up song","artist":"Nobody","position":12.0' ||

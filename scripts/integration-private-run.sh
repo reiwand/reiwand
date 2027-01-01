@@ -37,7 +37,7 @@ reached() { [ "$(hits)" -ge 1 ]; }
 
 start_daemon "$here/reiwandd.log"
 ctl private on >/dev/null
-ctl private status | grep -q 'private mode: on' || fail "the status does not say private mode is on: $(ctl private status)"
+ctl private status | finds 'private mode: on' || fail "the status does not say private mode is on: $(ctl private status)"
 before=$(sent)
 refused() {
   local name=$1
@@ -63,7 +63,7 @@ sleep 1
 echo "private: on, $(hits) connections reached the listener and $(($(sent) - before)) packets left"
 
 ctl private off >/dev/null
-ctl private status | grep -q 'private mode: off' || fail "the status does not say private mode is off"
+ctl private status | finds 'private mode: off' || fail "the status does not say private mode is off"
 ctl provider sync dav --wait >"$here/out" 2>&1 || true
 wait_for 10 reached || fail "a source did not reach its listener with private mode off: $(tail -n 3 "$here/out")"
 mark=$(sent)

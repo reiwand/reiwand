@@ -12,20 +12,20 @@ ctl scene asset "$packed/scene" meadow --ktx2 --dry-run --looks "$WORK/looks" --
 [ "$(ctl scene act "$packed/scene" asset '{"asset": "meadow", "ktx2": true}')" = assets/green-64x32.ktx2 ] || fail "the picture did not become KTX2"
 ctl scene act "$packed/scene" add_layer '{"kind": "image", "source": "meadow"}' >/dev/null
 ctl scene act "$packed/scene" normals '{"asset": "meadow", "id": "meadow_normals"}' >/dev/null || fail "no normal map of KTX2"
-scene_doc "$packed/scene" /scene/assets/meadow_normals/path | grep -q 'normals/meadow_normals-1\.ktx2' ||
+scene_doc "$packed/scene" /scene/assets/meadow_normals/path | finds 'normals/meadow_normals-1\.ktx2' ||
   fail "the normal map of a KTX2 picture is not KTX2"
 ctl scene import "$packed/scene" "$ROOT/tests/fixtures/blink-16x8.gif" --id blink >/dev/null
 ctl scene act "$packed/scene" set '{"pointer": "/scene/assets/blink/animated", "value": true}'
 [ "$(ctl scene act "$packed/scene" asset '{"asset": "blink", "ktx2": true}')" = assets/blink-16x8.ktx2 ] || fail "the animation did not become KTX2"
-ctl scene asset "$packed/scene" blink --json | grep -q '"frames":3' || fail "the KTX2 frames were not told"
+ctl scene asset "$packed/scene" blink --json | finds '"frames":3' || fail "the KTX2 frames were not told"
 said=$(ctl scene asset "$packed/scene" blink)
 grep -q "3 frames in a grid" <<<"$said" || fail "the KTX2 frames were not said: $said"
 ctl scene import "$packed/scene" "$ROOT/tests/fixtures/green-64x32.png" --id pano >/dev/null
-ctl scene asset "$packed/scene" pano --ktx2 --cube --dry-run --json | grep -q '"cube":true' || fail "no cube map trial"
-ctl scene asset "$packed/scene" pano --ktx2 --cube --dry-run --json | grep -q '"plain":true' ||
+ctl scene asset "$packed/scene" pano --ktx2 --cube --dry-run --json | finds '"cube":true' || fail "no cube map trial"
+ctl scene asset "$packed/scene" pano --ktx2 --cube --dry-run --json | finds '"plain":true' ||
   fail "the classes that keep a cube map uncompressed were not told"
 ctl scene act "$packed/scene" asset '{"asset": "pano", "cube": true, "ktx2": true}' >/dev/null || fail "the panorama did not become a cube map"
-ctl scene asset "$packed/scene" pano | grep -q "cube map shown as a panorama" || fail "the cube map was not said"
+ctl scene asset "$packed/scene" pano | finds "cube map shown as a panorama" || fail "the cube map was not said"
 faces() {
   python3 -c 'import struct, sys; print(struct.unpack_from("<I", open(sys.argv[1], "rb").read(), 36)[0])' \
     "$packed/scene/$(scene_doc "$packed/scene" "/scene/assets/$1/path" | tr -d '"')"
@@ -35,7 +35,7 @@ ctl scene import "$packed/scene" "$ROOT/tests/fixtures/blue-8x8.png" --id face >
 ctl scene act "$packed/scene" asset '{"asset": "face", "faces": ["face", "face", "face", "face", "face", "face"], "ktx2": true}' >/dev/null ||
   fail "six faces did not become a cube map"
 [ "$(faces face)" = 6 ] || fail "the faces were not one cube map"
-ctl scene asset "$packed/scene" face --json | grep -q '"cube":true' || fail "the faces were not one cube map"
+ctl scene asset "$packed/scene" face --json | finds '"cube":true' || fail "the faces were not one cube map"
 ctl scene import "$packed/scene" "$ROOT/tests/fixtures/blue-8x8.png" --id few >/dev/null
 ctl scene act "$packed/scene" asset '{"asset": "few", "faces": ["few", "few"], "ktx2": true}' 2>/dev/null && fail "two faces became a cube map"
 ctl pack build "$packed/scene" -o "$packed/scene.wpak" >/dev/null || fail "the KTX2 scene was not built"

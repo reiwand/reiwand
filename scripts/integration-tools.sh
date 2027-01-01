@@ -24,7 +24,7 @@ ctl edit depth fill-mask "$tools" "0.42,0.5" --refill --radius 0.05 >/dev/null
 ctl edit depth fill-mask "$tools" "0.9,0.9" --protect --radius 0.05 >/dev/null
 edited=$(ctl edit depth layers "$tools" --fill simple --layers 4) || fail "the edited depth has no layers"
 [ "$edited" != "$plain" ] || fail "strokes, cuts and marks did not change the layers"
-ctl edit depth layers "$tools" --list | grep -q "$(basename "$edited").*3 layers" || fail "the cuts did not make 3 layers: $(ctl edit depth layers "$tools" --list)"
+ctl edit depth layers "$tools" --list | finds "$(basename "$edited").*3 layers" || fail "the cuts did not make 3 layers: $(ctl edit depth layers "$tools" --list)"
 ctl edit depth show "$tools" --layer 1 --out "$WORK/tools-layer.png" --band "$WORK/tools-band.png" >/dev/null
 for file in tools-layer tools-band; do [ -s "$WORK/$file.png" ] || fail "$file was not saved"; done
 ctl edit depth show "$tools" --layer 0 --out "$WORK/tools-far.png" --fill simple >/dev/null
@@ -42,7 +42,7 @@ ctl edit depth join "$tools" "$first;$second" >/dev/null
 [ "$(count "$(ctl edit depth regions "$tools")")" -lt "$(count "$zones")" ] || fail "joining two regions did not merge them"
 ctl edit depth split "$tools" "0.0,0.5;1.0,0.5" --radius 0.02 >/dev/null
 ctl edit depth move "$tools" "$first" --by -0.3 >/dev/null
-ctl edit depth regions "$tools" --json | grep -q '"order":1' || fail "the regions of the moved picture cannot be listed"
+ctl edit depth regions "$tools" --json | finds '"order":1' || fail "the regions of the moved picture cannot be listed"
 for _ in 1 2 3; do ctl edit undo "$tools"; done
 [ "$(count "$(ctl edit depth regions "$tools")")" = "$(count "$zones")" ] || fail "undo did not bring the regions back"
 ctl edit depth layers "$tools" --clear >/dev/null

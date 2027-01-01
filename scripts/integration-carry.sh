@@ -105,7 +105,7 @@ x src export "$file" --own >/dev/null
 [ -s "$file" ] || fail "the export wrote no file"
 if x src export "$file" 2>/dev/null; then fail "an export replaced an existing file"; fi
 if grep -a -q carry-secret-value "$file"; then fail "a secret is in a file exported without secrets"; fi
-x src jobs --json | jq_ "[j['kind'] for j in r['jobs']].count('carry_export')" | grep -qx 1 ||
+x src jobs --json | jq_ "[j['kind'] for j in r['jobs']].count('carry_export')" | finds -x 1 ||
   fail "the export is not listed as a job: $(x src jobs)"
 preview=$(x dst import "$file" --list)
 grep -q "lists" <<<"$preview" || fail "the preview names no lists: $preview"

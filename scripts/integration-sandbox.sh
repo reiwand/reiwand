@@ -45,6 +45,6 @@ wait_for 20 asked || fail "the sandboxed daemon never asked the background porta
 kill "$claim" 2>/dev/null || true
 stop_daemon "$sandboxed" "$WORK/sandboxed.log"
 start_daemon "$WORK/restarted.log"
-! ctl input pointer 1 1 2>&1 | grep -q 'inside the Flatpak' || fail "the pointer of reiwand-ctl was refused outside the sandbox"
+! ctl input pointer 1 1 2>&1 | finds 'inside the Flatpak' || fail "the pointer of reiwand-ctl was refused outside the sandbox"
 [ "$(grep -c 'background portal' "$WORK/restarted.log" || true)" = "$portal_asks" ] || fail "a daemon outside the sandbox asked the background portal"
 echo "daemon inside the sandbox checks passed"

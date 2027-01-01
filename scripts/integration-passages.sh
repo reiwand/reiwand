@@ -15,7 +15,7 @@ expect "s['outputs']['TEST-31']['transition']['plays']" fade
 shown "$s31" 0 0 255
 looks "$s31" 255 0 255 && fail "the transition played with less motion"
 ctl config transition.kind.TEST-31 none
-ctl config transition.kind.TEST-31 | grep -qx "transition.kind.TEST-31 = none" || fail "the transition of one screen is not read back"
+ctl config transition.kind.TEST-31 | finds -x "transition.kind.TEST-31 = none" || fail "the transition of one screen is not read back"
 ctl lib apply "$leaves" -o TEST-31
 expect "s['outputs']['TEST-31']['transition']['plays']" none
 ctl config transition.kind.TEST-31 general

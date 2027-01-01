@@ -160,7 +160,7 @@ if printf 'hunter2\n' | ctl provider secret photos 2>"$WORK/secret.out"; then fa
 grep -q "no Secret Service is available" "$WORK/secret.out" || fail "secret message: $(cat "$WORK/secret.out")"
 plain() { [ "$(ctl provider ls --json | jq_ "[p['plain_http'] for p in r['providers'] if p['id'] == 'photos']")" = "[$1]" ] || fail "plain http flag is not $1: $(ctl provider ls --json)"; }
 ctl provider set photos url http://dav.example.org/files && plain True
-ctl provider ls | grep -q "photos uses plain http" || fail "plain http shows no notice: $(ctl provider ls)"
+ctl provider ls | finds "photos uses plain http" || fail "plain http shows no notice: $(ctl provider ls)"
 ctl provider set photos url http://127.0.0.1:9/files && plain False
 if ctl provider set photos url ftp://dav.example.org/files 2>/dev/null; then fail "an ftp address was accepted"; fi
 ctl provider set photos url https://dav.example.org/files && plain False

@@ -45,7 +45,7 @@ expect "$shown" "$cyan"
 opened() { [ -e "$WORK/preview-opened" ] && wc -l <"$WORK/preview-opened" || echo 0; }
 window() {
   dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus \
-    org.freedesktop.DBus.NameHasOwner string:io.github.reiwand.Switcher | grep -q "boolean $1"
+    org.freedesktop.DBus.NameHasOwner string:io.github.reiwand.Switcher | finds "boolean $1"
 }
 before=$(opened)
 ctl next -o TEST-31 --preview >/dev/null

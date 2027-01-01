@@ -2,8 +2,9 @@
 set -euo pipefail
 declare BIN log
 source "$(dirname "${BASH_SOURCE[0]}")"/discard.sh
+finds() { grep "$@" >/dev/null; }
 name_free() { ! dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus \
-  org.freedesktop.DBus.NameHasOwner string:io.github.reiwand.Daemon | grep -q "boolean true"; }
+  org.freedesktop.DBus.NameHasOwner string:io.github.reiwand.Daemon | finds "boolean true"; }
 daemon_exited() {
   local state
   state=$(sed -n 's/^State:[[:space:]]*\(.\).*/\1/p' "/proc/$1/status" 2>/dev/null)

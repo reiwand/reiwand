@@ -50,7 +50,7 @@ if ctl rgb place "Example keyboard" "0.5 0 0.6 1" 2>/dev/null; then fail "a plac
 before=$(wc -l <"$rgbs/painted")
 ctl rgb place "Example keyboard" "0 0 0.5 1 down" --zone 0
 ctl rgb place "Example keyboard" none
-again() { tail -n "+$((before + 1))" "$rgbs/painted" | grep -q '"device": 0'; }
+again() { tail -n "+$((before + 1))" "$rgbs/painted" | finds '"device": 0'; }
 wait_for 10 again || fail "the keyboard placed again got no colors"
 [ "$(ctl rgb place "Example keyboard" --zone 0)" = "Example keyboard#0: 0 0 0.5 1 down" ] ||
   fail "zone place: $(ctl rgb place "Example keyboard" --zone 0)"

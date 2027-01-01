@@ -48,7 +48,7 @@ repo=$(ctl remote add "http://127.0.0.1:$port/" --wait --json | jq_ "r['output']
   "[('org.example.dawn', '1.0.0', True, 'Example')]" ] || fail "browse: $(ctl pkg search sky --json)"
 ctl config library.hide_mature true
 [ "$(ctl pkg search org.example --json | jq_ "(r['total'], r['hidden'])")" = "(1, 1)" ] || fail "hidden count: $(ctl pkg search org.example)"
-ctl pkg search org.example | grep -q '^hidden = 1 ' || fail "the hidden count is not said: $(ctl pkg search org.example)"
+ctl pkg search org.example | finds '^hidden = 1 ' || fail "the hidden count is not said: $(ctl pkg search org.example)"
 ctl config library.hide_mature false
 preview=$(ctl pkg preview "${repo:0:8}/org.example.dawn")
 [ "$(head -c 3 "$preview" | od -An -tx1 | tr -d ' ')" = ffd8ff ] || fail "the preview is not a re-encoded JPEG"

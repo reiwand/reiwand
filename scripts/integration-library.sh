@@ -159,7 +159,7 @@ mark=$(wc -l <"$WORK/library-signals.log")
 ctl stream preview:card-check 160 90 >/dev/null
 bus Library1 Apply ssss "$harbour" preview:card-check "" "" >/dev/null
 sleep 1
-if tail -n "+$mark" "$WORK/library-signals.log" | grep -A1 "member=Changed" | grep -q 'string "library"'; then
+if tail -n "+$mark" "$WORK/library-signals.log" | grep -A1 "member=Changed" | finds 'string "library"'; then
   fail "showing a wallpaper on a library card announced a library change"
 fi
 ctl release preview:card-check

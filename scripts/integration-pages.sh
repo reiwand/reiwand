@@ -5,7 +5,7 @@ made=$WORK/made
 mkdir -p "$made"
 ctl scene new "$made/clock" --from web --title Clock --locale en >/dev/null || fail "no web page was started"
 { [ -f "$made/clock/index.html" ] && [ -f "$made/clock/app.js" ]; } || fail "the web starter wrote no page"
-ctl scene open "$made/clock" | grep -q "index.html: entry, page" || fail "the files of the page were not listed: $(ctl scene open "$made/clock")"
+ctl scene open "$made/clock" | finds "index.html: entry, page" || fail "the files of the page were not listed: $(ctl scene open "$made/clock")"
 echo "console.log('ready')" >"$made/extra.js"
 ctl scene act "$made/clock" manifest '{"add_file": {"file": "'"$made"'/extra.js", "to": "lib"}}' || fail "no file was added to the page"
 [ -f "$made/clock/lib/extra.js" ] || fail "the added file is not in the page"

@@ -40,7 +40,7 @@ mkdir -p "$keys"
 [ "$(h author-key list --json | jq_ "len(r['items'])")" = 0 ] || fail "an author key existed before registering"
 fingerprint=$(h author-key add "$keys/first.pub")
 [ "${#fingerprint}" = 64 ] || fail "adding an author key printed: $fingerprint"
-h author-key list | grep -q "^$fingerprint " || fail "the registered key is not listed"
+h author-key list | finds "^$fingerprint " || fail "the registered key is not listed"
 if h author-key add "$keys/first.key" 2>/dev/null; then fail "a secret key was sent as a public key"; fi
 noon=$WORK/noon
 mkdir -p "$noon"
@@ -63,22 +63,22 @@ grep -q "author key" <<<"$refused" || fail "the refusal does not name the signat
 h author-key remove "$fingerprint" >/dev/null
 [ "$(h author-key list --json | jq_ "len(r['items'])")" = 0 ] || fail "a removed key is still listed"
 a pack build "$noon" -o "$WORK/noon.wpak" >/dev/null
-h upload "$WORK/noon.wpak" --unlisted --wait --json | jq_ "r['output']['state']" | grep -qx pending_review || fail "the unlisted upload did not wait for review"
+h upload "$WORK/noon.wpak" --unlisted --wait --json | jq_ "r['output']['state']" | finds -x pending_review || fail "the unlisted upload did not wait for review"
 case_id=$(api home "$WORK/jar-home-mod" "${URL[home]}/api/v1/mod/queue" | jq_ "r['items'][0]['id']")
 api home "$WORK/jar-home-mod" -d '{"decision": "approve", "statement": "Looks fine to publish."}' "${URL[home]}/api/v1/mod/cases/$case_id/decision" >/dev/null
 api home "$WORK/jar-home-admin" -X POST "${URL[home]}/api/v1/admin/repo/publish" >/dev/null
-h packages | grep -q 'org.example.noon 1.0.0 published unlisted' || fail "own packages: $(h packages)"
+h packages | finds 'org.example.noon 1.0.0 published unlisted' || fail "own packages: $(h packages)"
 [ "$(curl -fsS --cacert "$tls/ca.pem" "${URL[home]}/api/v1/r/main/catalog?q=noon" | jq_ "len(r['items'])")" = 0 ] || fail "the catalog lists an unlisted package"
 h visibility org.example.noon public
 api home "$WORK/jar-home-admin" -X POST "${URL[home]}/api/v1/admin/repo/publish" >/dev/null
 a remote add "$(repo_url home main)" --wait >/dev/null || fail "the public repository was not added"
 a remote refresh --wait >/dev/null
-a remote vote org.example.noon up | grep -q '"up":1' || fail "the vote was not counted"
-a remote vote org.example.noon down | grep -q '"down":1,.*"up":0' || fail "a changed vote was counted twice"
+a remote vote org.example.noon up | finds '"up":1' || fail "the vote was not counted"
+a remote vote org.example.noon down | finds '"down":1,.*"up":0' || fail "a changed vote was counted twice"
 if a remote vote org.example.noon sideways 2>/dev/null; then fail "a vote other than up, down or none was sent"; fi
 if h withdraw org.example.noon </dev/null 2>/dev/null; then fail "a package was withdrawn without asking"; fi
 h withdraw org.example.noon --yes 2>/dev/null || fail "its author could not withdraw a package"
-h packages | grep -q 'org.example.noon 1.0.0 removed' || fail "a withdrawn package is not removed: $(h packages)"
+h packages | finds 'org.example.noon 1.0.0 removed' || fail "a withdrawn package is not removed: $(h packages)"
 [ "$(curl -s -o /dev/null -w '%{http_code}' --cacert "$tls/ca.pem" "${URL[home]}/api/v1/r/main/packages/org.example.noon")" = 404 ] || fail "a withdrawn package is still served"
 if h withdraw org.example.frost --yes 2>/dev/null; then fail "a package of nobody's account was withdrawn"; fi
 

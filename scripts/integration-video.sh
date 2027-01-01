@@ -108,7 +108,7 @@ sound=$WORK/sound.webm
 gst-launch-1.0 -q videotestsrc num-buffers=100 ! video/x-raw,width=64,height=32,framerate=5/1 ! vp8enc ! \
   webmmux name=mux ! filesink location="$sound" audiotestsrc num-buffers=600 samplesperbuffer=1600 volume=0.5 ! \
   audio/x-raw,rate=48000 ! audioconvert ! vorbisenc ! mux.
-linked() { pw-link -l | grep -q -- '|<- reiwand:output_'; }
+linked() { pw-link -l | finds -- '|<- reiwand:output_'; }
 level() {
   local l=-1
   for _ in 1 2 3; do

@@ -67,10 +67,10 @@ ctl scene act "$craft" add_layer '{"kind": "solid", "id": "generic"}' >/dev/null
 ctl scene act "$craft" set '{"pointer": "/scene/canvas/background", "value": "#204060"}' || fail "scene act set no value"
 [ "$(scene_doc "$craft" /scene/canvas/background)" = '"#204060"' ] || fail "scene act did not change the background"
 echo '[{"hide": {"id": "generic", "hidden": true}}, {"lock": {"id": "generic", "locked": true}}]' | ctl scene act "$craft" batch - || fail "scene act did not apply a list from the standard input"
-scene_doc "$craft" /scene/ext/editor | grep -q generic || fail "the batch did not lock the layer"
+scene_doc "$craft" /scene/ext/editor | finds generic || fail "the batch did not lock the layer"
 ctl scene act "$craft" undo || fail "a batch was not undone"
-if scene_doc "$craft" /scene/ext/editor 2>/dev/null | grep -q generic; then fail "a batch was not undone as one step"; fi
-ctl scene actions add_layer | grep -q "kind: string (required)" || fail "scene actions did not describe add_layer"
+if scene_doc "$craft" /scene/ext/editor 2>/dev/null | finds generic; then fail "a batch was not undone as one step"; fi
+ctl scene actions add_layer | finds "kind: string (required)" || fail "scene actions did not describe add_layer"
 looks_at "$craft" -o preview:1 --time 0.5 --quality q1 --battery --calm || fail "a preview on battery with reduced motion was refused"
 looks_at "$craft" -o preview:1 --time 0.5 --without-bloom || fail "a preview without the glow was refused"
 ctl scene preview "$craft" -o preview:1 --stop
@@ -95,11 +95,11 @@ mkdir -p "$scene/author-keys"
 if (cd "$scene/author-keys" && ctl repo keygen ana --no-password 2>/dev/null); then fail "a key pair was replaced unasked"; fi
 ctl pack sign "$lic" --key "$scene/author-keys/ana.key" >/dev/null || fail "the scene was not signed"
 ctl pack build "$lic" -o "$scene/licensed.wpak" >/dev/null || fail "the signed scene was not built"
-ctl pack validate "$lic" --key "$scene/author-keys/ana.pub" | grep -q "^ok scene org.example.licensed" || fail "the signature of the folder was not accepted"
-ctl pack validate "$scene/licensed.wpak" --key "$scene/author-keys/ana.pub" | grep -q "signer=" || fail "the signature of the package was not accepted"
+ctl pack validate "$lic" --key "$scene/author-keys/ana.pub" | finds "^ok scene org.example.licensed" || fail "the signature of the folder was not accepted"
+ctl pack validate "$scene/licensed.wpak" --key "$scene/author-keys/ana.pub" | finds "signer=" || fail "the signature of the package was not accepted"
 if ctl pack validate "$scene/licensed.wpak" --key "$scene/author-keys/bo.pub" 2>/dev/null; then fail "another key vouched for the package"; fi
-ctl pack check "$lic" --json | grep -q '"warnings"' || fail "pack check of the folder gave no report"
-ctl scene open "$scene/copy" --from "$scene/licensed.wpak" --facts | grep -q '"new_id":"org.example.licensed.copy"' || fail "the facts of the copy were not printed"
+ctl pack check "$lic" --json | finds '"warnings"' || fail "pack check of the folder gave no report"
+ctl scene open "$scene/copy" --from "$scene/licensed.wpak" --facts | finds '"new_id":"org.example.licensed.copy"' || fail "the facts of the copy were not printed"
 ctl scene open "$scene/copy" --from "$scene/licensed.wpak" --id org.example.mycopy >/dev/null || fail "a copy was not unpacked"
 [ "$(scene_doc "$scene/copy" /manifest/id)" = '"org.example.mycopy"' ] || fail "the copy kept the id of the original"
 [ "$(scene_doc "$scene/copy" /manifest/license)" = '"CC-BY-SA-4.0"' ] || fail "the copy lost the license of the original"

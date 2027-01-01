@@ -23,7 +23,7 @@ done
 still() { field "s['outputs']['$1'].get('still')"; }
 is() { [ "$(still "$1")" = "$2" ]; }
 jobs_of() { ctl jobs --json | python3 -c "import json, sys; print(sum(j['kind'] == 'layers' and j['target'].endswith(sys.argv[1]) for j in json.load(sys.stdin)['jobs']))" "$1"; }
-idle() { ! ctl jobs | grep -Eiq "queued|running"; }
+idle() { ! ctl jobs | finds -Ei "queued|running"; }
 job_of() { ctl jobs --json | python3 -c "import json, sys; print(*[j['id'] for j in json.load(sys.stdin)['jobs'] if j['target'].endswith(sys.argv[1]) and j['state'] in ('queued', 'running')])" "$1"; }
 shows 0 && ctl set "$WORK/strata-0.png" -o TEST-20 --fit fill
 wait_for 60 is TEST-20 None || fail "the daemon did not build the layers: $(ctl jobs)"

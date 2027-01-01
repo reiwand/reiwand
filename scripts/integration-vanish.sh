@@ -11,7 +11,7 @@ ctl lib import "$vanish/solids.wpak" --wait >/dev/null
 solids=$(ctl lib search "" --json | from "[i['uid'] for i in r['items'] if (i['package'] or {}).get('id') == 'io.github.reiwand.example.solids'][0]")
 ctl stream TEST-V 160 90 >/dev/null
 answers() { timeout 10 "$BIN/reiwand-ctl" state >/dev/null; }
-said() { field "s['outputs']['TEST-V']['error'] or ''" | grep -q "$want"; }
+said() { field "s['outputs']['TEST-V']['error'] or ''" | finds "$want"; }
 for case in "clip.webm|not an existing local file" "solids|cannot be shown" "bands.png|cannot be shown"; do
   shown=${case%%|*} want=${case#*|}
   if [ "$shown" = solids ]; then

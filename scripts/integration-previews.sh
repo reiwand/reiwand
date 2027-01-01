@@ -4,7 +4,7 @@ snow=$(example snowfall)
 sound=$WORK/sound.webm
 ctl unmute && ctl volume 100
 hash_of() { "$BIN/probe" "$1" 3 | sed -n 's/.* hash \([0-9a-f]*\)$/\1/p'; }
-framed() { "$BIN/probe" "$1" 3 | grep -q "frame 160x90"; }
+framed() { "$BIN/probe" "$1" 3 | finds "frame 160x90"; }
 moves() { local a b; a=$(hash_of "$1") && sleep 0.5 && b=$(hash_of "$1") && [ -n "$a" ] && [ "$a" != "$b" ]; }
 read -r _ _ _ card < <(ctl stream preview:card-live 160 90)
 for round in 1 2 3; do

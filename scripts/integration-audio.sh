@@ -68,7 +68,7 @@ denied "only the app, the tray and reiwand-ctl give wallpapers the network or li
 [ "$(inputs "r['grants']")" = "{}" ] || fail "another program granted an input: $(ctl input status --json)"
 ctl input grant "$sea" audio && ctl input grant "$sea" pointer && ctl input grant "$sea" audio
 ctl input grant "$sea" audio_network
-ctl input status | grep -q "^TEST-12 shows .* (allowed: audio, pointer, audio_network)" ||
+ctl input status | finds "^TEST-12 shows .* (allowed: audio, pointer, audio_network)" ||
   fail "the second confirmation of the sound was not kept: $(ctl input status)"
 ctl input revoke "$sea" audio_network
 [ "$(inputs "r['grants'], r['shown']['TEST-12']['granted']")" = "({'$sea': ['audio', 'pointer']}, ['audio', 'pointer'])" ] ||

@@ -140,7 +140,7 @@ case $(field "s['adapter']") in
 esac
 ctl config playback.software_parallax true
 consume "$deep"
-shown_layers() { ctl edit depth layers "$WORK/relief.png" --list | grep -q "fill simple, .* moves$"; }
+shown_layers() { ctl edit depth layers "$WORK/relief.png" --list | finds "fill simple, .* moves$"; }
 wait_for 60 shown_layers || fail "the daemon did not build the depth layers: $(ctl jobs)"
 expect "s['outputs']['TEST-11']['parallax']" True
 frames() { field "s['outputs']['TEST-11']['frames']"; }
@@ -193,7 +193,7 @@ if ctl config parallax.layers 9 2>/dev/null; then fail "9 layers were accepted";
 ctl config parallax.fill simple && expect "s['options']['parallax.fill']" simple
 if [ -n "${REIWAND_LAMA_MODEL:-}" ] && [ -n "${ORT_DYLIB_PATH:-}" ]; then
   ctl models install lama-big-fp32 --file "$REIWAND_LAMA_MODEL" >/dev/null
-  ctl edit depth layers "$WORK/relief.png" --fill lama --device cpu --force | grep -q layers.png || fail "LaMa did not build layers"
+  ctl edit depth layers "$WORK/relief.png" --fill lama --device cpu --force | finds layers.png || fail "LaMa did not build layers"
 fi
 ctl edit depth layers "$WORK/relief.png" --clear >/dev/null
 [ -z "$(ctl edit depth layers "$WORK/relief.png" --list)" ] || fail "the layers were not deleted"

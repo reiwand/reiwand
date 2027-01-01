@@ -83,7 +83,7 @@ if ctl remote refresh "${repo_id:0:8}" --wait >"$WORK/trust.out" 2>&1; then fail
 grep -q "changed" "$WORK/trust.out" || fail "a changed certificate: $(cat "$WORK/trust.out")"
 [ "$(listed "[(x['warnings'], x['packages']) for x in r['repos']]")" = "[(['certificate_changed'], 4)]" ] ||
   fail "the changed certificate is not warned: $(ctl remote ls --json)"
-ctl remote ls | grep -q certificate_changed || fail "remote ls does not show the changed certificate"
+ctl remote ls | finds certificate_changed || fail "remote ls does not show the changed certificate"
 kill "$homed"; wait "$homed" 2>/dev/null || true
 python3 "$tls/serve.py" "$home" "$tls" "$tls/home.pem" "$tls/home.key" >"$WORK/tls-home2.log" 2>&1 & pids+=($!)
 wait_for 10 serving "https://127.0.0.1:$home/r/wallpapers/entry/latest" "$tls/home.pem" || fail "the first certificate did not return"

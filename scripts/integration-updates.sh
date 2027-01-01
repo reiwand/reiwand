@@ -37,7 +37,7 @@ held() { [ "$(ctl pkg ls --json | jq_ "any(p.get('asks') for p in r['packages'])
 wait_for 20 held || fail "no note for the new permission: $(ctl pkg ls --json)"
 [ "$(ctl pkg ls --json | jq_ "[(p['version'], p['update'], p['asks']) for p in r['packages'] if p['update']]")" = \
   "[('$third', '$fourth', ['audio'])]" ] || fail "the held update: $(ctl pkg ls --json)"
-ctl pkg ls | grep -q "asks for new permissions (audio)" || fail "the listing does not say what the update asks for"
+ctl pkg ls | finds "asks for new permissions (audio)" || fail "the listing does not say what the update asks for"
 ctl pkg upgrade >/dev/null
 newest "$third" || fail "an update with a new permission was installed by the bulk action: $(versions)"
 ctl pkg install "$dusk" --wait >/dev/null
