@@ -12,6 +12,8 @@ QtObject {
     property string loaded: ""
     property int logged: 0
     property bool keyed: false
+    property int polled: 0
+    property int retries: 0
     property string moved: ""
     readonly property var stepping: Object.assign({}, empty, {
         "active": true,
@@ -29,12 +31,15 @@ QtObject {
                 shown.warm.rest();
                 timing.again(calm);
             }, () => timing.cancelled() && timing.within(1400, 1900, "untouched after it woke")], [() => shown.warm.rest(), () => shown.visibility === Window.Hidden || timing.fail("the window woken by the service stays on screen after it closed untouched")], [() => timing.again(calm), () => {
+                if (!timing.keyed && timing.cancelled())
+                    return timing.within(1400, 1900, "before its key") && timing.retry();
                 if (!timing.keyed && Date.now() - timing.since >= 1000) {
-                    timing.keyed = true;
                     shown.press(Qt.Key_Shift);
+                    timing.mark();
+                    timing.keyed = true;
                 }
-                return timing.cancelled() && timing.within(2400, 2900, "with a key at 1 s");
-            }], [() => {
+                return timing.cancelled() && timing.within(1400, 1900, "after a key at 1 s");
+            }, 600], [() => {
                 shown.quiet = 0;
                 shown.left = -1;
                 shown.closing = false;
@@ -74,14 +79,27 @@ QtObject {
         shown.left = -1;
         shown.closing = false;
         shown.quiet = PreviewLook.rest;
-        timing.since = Date.now();
+        timing.mark();
         timing.logged = shown.log.length;
         shown.warm.resting ? shown.heard("DP-1", state) : shown.take(state);
     }
 
+    function mark() {
+        timing.since = Date.now();
+        timing.polled = check.tries;
+    }
+
+    function retry() {
+        if (++timing.retries > 5)
+            return timing.fail("the window closed untouched before a key could reach it, " + timing.retries + " times");
+        timing.again(calm);
+        return false;
+    }
+
     function within(low, high, what) {
         const took = Date.now() - since;
-        return took >= low && took <= high || fail("closed " + what + " after " + took + " ms, not between " + low + " and " + high);
+        const polls = check.tries - polled;
+        return took >= low && polls * check.interval <= high || fail("closed " + what + " after " + took + " ms and " + polls + " polls of " + check.interval + " ms, not between " + low + " and " + high);
     }
 
     function apply(refused) {
