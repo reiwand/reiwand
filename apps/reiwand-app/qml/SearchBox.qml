@@ -14,9 +14,12 @@ FocusScope {
 
     signal accepted
 
+    function begin(reason) {
+        input.forceActiveFocus(reason);
+    }
+
     implicitWidth: Look.searchWidth
     implicitHeight: Look.buttonHeight
-    activeFocusOnTab: true
     Accessible.role: Accessible.EditableText
     Accessible.name: placeholder
 
@@ -55,6 +58,7 @@ FocusScope {
         anchors.rightMargin: Look.searchSide + search.endRoom
         anchors.verticalCenter: parent.verticalCenter
         focus: true
+        activeFocusOnTab: true
         clip: true
         font.family: Look.textFont
         font.pixelSize: Look.tBody
@@ -75,7 +79,7 @@ FocusScope {
     }
 
     TapHandler {
-        onTapped: search.forceActiveFocus()
+        onTapped: search.begin(Qt.MouseFocusReason)
     }
 
     Row {

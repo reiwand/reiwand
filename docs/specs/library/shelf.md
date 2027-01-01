@@ -91,8 +91,9 @@
   filters" and "37 of 58". The chips make plain search terms (`tag:`, `kind:`, `rating:>=4`,
   `orient:`, `res:4k`), the same as `reiwand-ctl lib search`, built by the shared FilterChips
   component that the lists use too. The chosen word and chips are kept when going to another page
-  and coming back. The answers of a search never
-  take focus away from the search box. The search box accepts `tag:`, `kind:`, `fav:`, `provider:`
+  and coming back. The answers of a search never take focus away from the search box. Ctrl+F or a
+  letter goes to the text of the box also when its Filters button has the focus, and Shift+Tab goes
+  back from that button to the text. The search box accepts `tag:`, `kind:`, `fav:`, `provider:`
   and `sort:` (also `reiwand-ctl lib search`).
 - Marking a favorite (on the card, in its options or on the wallpaper in use) shows "Added to your
   favorites." with "See favorites", which opens the library with that filter. The filter shows

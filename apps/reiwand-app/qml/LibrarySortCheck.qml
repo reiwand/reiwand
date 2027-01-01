@@ -89,7 +89,7 @@ QtObject {
     function keys() {
         const at = () => sort.Window.activeFocusItem;
         sort.pick(0);
-        bar.find.forceActiveFocus(Qt.TabFocusReason);
+        bar.find.begin(Qt.TabFocusReason);
         const passed = [];
         for (let tabs = 0; tabs < 2 && !sort.activeFocus; tabs++) {
             App.backend.press(Qt.Key_Tab, 0);

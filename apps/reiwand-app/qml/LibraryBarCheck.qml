@@ -17,6 +17,7 @@ QtObject {
     function exercise() {
         wheel();
         typing();
+        returning();
         filters();
         order();
         refill();
@@ -34,16 +35,17 @@ QtObject {
             },
             "bar": bar
         });
-        bar.find.forceActiveFocus(Qt.TabFocusReason);
+        bar.find.begin(Qt.TabFocusReason);
         bar.find.text = "zzq";
+        const before = bar.Window.activeFocusItem;
         found.total = 0;
         App.backend.press(Qt.Key_Backspace, 0);
-        const kept = [bar.find.text, bar.find.activeFocus];
+        const kept = [bar.find.text, bar.find.activeFocus, bar.Window.activeFocusItem === before];
         state.destroy();
         found.destroy();
         bar.clear();
         covers.view.view.forceActiveFocus(Qt.TabFocusReason);
-        must(kept.join() === "zz,true", "a search with no match takes the focus away from the search box: " + kept.join());
+        must(kept.join() === "zz,true,true", "a search with no match takes the focus away from the search box: " + kept.join());
     }
 
     function filters() {
@@ -129,7 +131,7 @@ QtObject {
 
     function typing() {
         const bar = page.bar;
-        bar.find.forceActiveFocus(Qt.TabFocusReason);
+        bar.find.begin(Qt.TabFocusReason);
         bar.find.text = "a";
         library.reloaded();
         covers.keep();
@@ -137,6 +139,21 @@ QtObject {
         bar.clear();
         covers.view.view.forceActiveFocus(Qt.TabFocusReason);
         must(kept, "a reply of the search takes the focus away from the search box");
+    }
+
+    function returning() {
+        const bar = page.bar;
+        const erased = enter => {
+            bar.find.text = "sea";
+            bar.filters.forceActiveFocus(Qt.TabFocusReason);
+            enter();
+            App.backend.press(Qt.Key_Backspace, 0);
+            return bar.find.text;
+        };
+        const found = [erased(() => bar.seek("")), erased(() => bar.seek("s")), erased(() => App.backend.press(Qt.Key_Backtab, Qt.ShiftModifier))];
+        bar.clear();
+        covers.view.view.forceActiveFocus(Qt.TabFocusReason);
+        must(found.join() === "se,sea,se", "after the filters button has the focus, Ctrl+F, a letter or Shift+Tab does not go back to the text of the search box: " + found.join());
     }
 
     function shelf() {

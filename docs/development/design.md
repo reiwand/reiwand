@@ -227,6 +227,8 @@ margin equal to the field's own left padding: its icon sits as far from the righ
 leading icon sits from the left (`Look.searchSide`), and its background never touches the border
 (at least `Look.e1` on every side). In the app, put such parts in `SearchBox.ends`, which places
 them and keeps the text clear of them; the check `library.search` fails when one touches the edge.
+Give the box the focus with `SearchBox.begin`, never with `forceActiveFocus`, which goes back to the
+last of those parts that had it.
 On the server the same holds for anything drawn inside a field.
 
 **The One-Window Rule.** One click opens one window. A button that needs a file opens the file

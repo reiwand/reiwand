@@ -109,8 +109,8 @@ with *Remove from the library*.
 
 ### Filters and search
 
-Ctrl+F, or simply typing a letter while the shelf or the words of the bar have the focus, goes to
-the search box. A click on **Library** while you are in it closes the panel of a wallpaper and goes
+Ctrl+F, or simply typing a letter while the shelf or the bar has the focus, goes to the
+search box. A click on **Library** while you are in it closes the panel of a wallpaper and goes
 back to the shelf.
 
 The words of the bar are All, Scenes, Images, Videos, Web, From sources and Favorites, each with

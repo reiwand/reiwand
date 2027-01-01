@@ -61,7 +61,7 @@ Flow {
     }
 
     function seek(typed) {
-        find.forceActiveFocus(Qt.ShortcutFocusReason);
+        find.begin(Qt.ShortcutFocusReason);
         find.text += typed;
     }
 
