@@ -15,6 +15,7 @@ pub(crate) mod size;
 mod steady;
 #[cfg(test)]
 mod stitched;
+mod targets;
 mod wave;
 #[cfg(test)]
 mod waved;

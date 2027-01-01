@@ -23,11 +23,12 @@ impl Renderer {
                 continue;
             };
             let Some(p) = runtime.puppet(layer) else { continue };
-            let edge = self.max_edge();
+            let (edge, looks) = (self.max_edge(), u8::from(view.srgb && !sheet) << 1);
             let atlased = texture.is_none() && (p.rig.pictures.len() > 1 || super::atlas::repeated(&p.rig));
             if view.skins.get(*layer).is_none_or(|s| s.digest != p.rig.digest || s.atlased != atlased) {
                 let big = expanded(*size, extent(&p.rig));
-                let made = self.fresh_skin(&p.rig, sized(big, scale, frame.quality, edge), atlased)?;
+                let made =
+                    self.fresh_skin(&p.rig, (sized(big, scale, frame.quality, edge), looks), atlased)?;
                 view.skins.insert(layer.to_string(), made);
             }
             let skin = view.skins.get_mut(*layer).expect("made above");
@@ -61,12 +62,11 @@ impl Renderer {
             let white = &view.pool.white;
             let picture = found.map_or((white.id, white.view.clone()), |p| (p.id, p.view.clone()));
             let padded = found.filter(|p| p.crop != [1.0; 2]).cloned();
-            let looks = u8::from(view.srgb && !sheet) << 1;
             if (skin.placed, skin.looks) != (grid, looks) {
                 (skin.placed, skin.looks, skin.generation) = (grid, looks, u64::MAX);
             }
-            if skin.image.size() != fits {
-                (skin.image, skin.raw, skin.depth) = self.skin_targets(fits);
+            if (skin.image.size(), skin.image.format) != (fits, self.skin_format(looks)) {
+                (skin.image, skin.raw, skin.depth) = self.skin_targets(fits, looks);
                 skin.generation = u64::MAX;
             }
             if skin.generation == *pose

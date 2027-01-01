@@ -1,7 +1,7 @@
 use super::super::Src;
 use super::super::item::{Item, toned};
 use super::super::paint::Painter;
-use super::super::skins::size::margins;
+use super::super::skins::{RAW, size::margins};
 use reiwand_scene::Content;
 
 impl Painter<'_, '_, '_> {
@@ -23,7 +23,7 @@ impl Painter<'_, '_, '_> {
         let room = margins(size, skin.extent);
         let shown = &skin.image;
         item.size[2] = 0.0;
-        item.size[3] = f32::from(u8::from(srgb && !*sheet));
+        item.size[3] = f32::from(u8::from(srgb && !*sheet && shown.format != RAW));
         (item.color, item.shape) = (toned(d.tint, d.brightness, srgb, opacity), [1.0, 0.0, 1.0, 1.0]);
         if let Some(uv) = skin.placed.and_then(|_| self.pinned_uv(i)) {
             return Some(("fs_texture", Item { uv, ..item }, self.ext(shown)));
