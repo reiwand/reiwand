@@ -11,6 +11,7 @@ reiwand-core.workspace = true
 reiwand-format.workspace = true
 reiwand-schedule.workspace = true
 rusqlite.workspace = true
+icu_normalizer.workspace = true
 ulid.workspace = true
 sha2.workspace = true
 serde.workspace = true

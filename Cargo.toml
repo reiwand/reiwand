@@ -92,7 +92,8 @@ rustix = { version = "1", features = ["event", "fs", "mm"] }
 futures-util = { version = "0.3", default-features = false }
 zip = { version = "9", default-features = false, features = ["deflate"] }
 sha2 = "0.11"
-rusqlite = { version = "0.40", features = ["bundled"] }
+rusqlite = { version = "0.40", features = ["bundled", "functions"] }
+icu_normalizer = { version = "2.3", default-features = false, features = ["compiled_data"] }
 ulid = "3"
 base64 = "0.23"
 minisign-verify = "0.3"

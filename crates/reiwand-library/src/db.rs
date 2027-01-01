@@ -34,6 +34,7 @@ impl Library {
     pub fn open_read_only(path: impl AsRef<Path>) -> Result<Self> {
         let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX;
         let db = Connection::open_with_flags(path, flags)?;
+        crate::ordering::install(&db)?;
         match version(&db)? {
             SCHEMA_VERSION => Ok(Self { db }),
             other => Err(Error::Foreign(other)),
@@ -53,6 +54,7 @@ impl Library {
             Ok(())
         })?;
         patient(|| create(&mut db))?;
+        crate::ordering::install(&db)?;
         Ok(Self { db })
     }
 }

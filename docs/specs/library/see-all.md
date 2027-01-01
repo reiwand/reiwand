@@ -25,6 +25,8 @@ order in use, or shows only its icon, with the words when pointed at, where the 
 | Random | `sort:random:<seed>` |
 
 - Every order but the default is strict: what is in use does not lead.
+- By name, capitals and accents do not count and the ñ goes after the n; the photos shown as "Photo from
+  <source>" go last in both directions, together by source.
 - The app picks the seed when Random is chosen, so a search, a filter or a change of the library does
   not shuffle again; choosing Random again does.
 - The order is not a filter: it is not counted in "Filters", does not show the "Searching in" line, and

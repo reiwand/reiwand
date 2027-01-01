@@ -96,11 +96,17 @@ commas, which lets a client ask again for the items a `library` change names. `l
 `0..=500`; `0` returns only `total`.
 
 `first:<uid>,<uid>…` (up to 500) is no filter: the named items come first, in that order, ahead of
-the rest in the usual order (the app's «See all» leads with what is in use and the list in use).
+the rest in the order asked for (the app's «See all» leads with what is in use and the list in use).
 `provider:yes` keeps the photos a photo source brought, `provider:no` everything else; a source
 counts as a photo source when its folder lies in the service's provider cache.
 `ItemSummary.provider` names the photo source of a source photo whose title is still its file name,
 so clients can call it «Photo from <source>».
+
+`sort:title` ignores case and accents («Árbol» goes with the A) and puts the ñ after the n. The photos
+`ItemSummary.provider` names, whose title is only a file name, go after the titled items in both
+directions, together by source. `sort:random:<seed>` is a full shuffle for any seed from 0 to
+4294967295; the same seed always gives the same order, and `-` turns it around. A playlist whose
+query has one of these follows the same order.
 
 `unread:yes` keeps the packages this version of Reiwand cannot read at all (their entry keeps the id and
 version of the manifest next to the reason), `unread:no` everything else; a package it reads but this

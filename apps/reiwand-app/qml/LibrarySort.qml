@@ -50,7 +50,7 @@ QQC2.Button {
 
     function pick(index) {
         const term = orders[index].term;
-        const next = term === "sort:random" ? term + ":" + Math.floor(322122547 + Math.random() * 1503238552) : term;
+        const next = term === "sort:random" ? term + ":" + (1 + Math.floor(Math.random() * 4294967295)) : term;
         if (next === App.librarySort)
             return;
         App.librarySort = next;

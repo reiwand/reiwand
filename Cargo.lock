@@ -4713,6 +4713,7 @@ name = "reiwand-library"
 version = "1.0.0"
 dependencies = [
  "chrono",
+ "icu_normalizer",
  "reiwand-core",
  "reiwand-fill",
  "reiwand-format",

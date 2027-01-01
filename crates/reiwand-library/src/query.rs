@@ -1,6 +1,7 @@
 use crate::db::{ensure, rows};
 use crate::filter::{MAX_UIDS, condition, invalid};
 use crate::items::{SELECT_ITEMS, item_row};
+use crate::ordering::sort;
 use crate::{Error, Item, Library, Result};
 use reiwand_core::message::said;
 use rusqlite::params_from_iter;
@@ -115,17 +116,4 @@ pub(crate) fn terms(query: &str) -> Vec<Term> {
         terms.push(term);
     }
     terms
-}
-
-fn sort(value: &str) -> Option<String> {
-    let (name, descending) = value.strip_suffix('-').map_or((value, false), |name| (name, true));
-    let column = match name {
-        "added" => "i.added_at".into(),
-        "title" => "i.title COLLATE NOCASE".into(),
-        "rating" => "i.rating".into(),
-        "used" => "i.used_at".into(),
-        "random" => "random()".into(),
-        _ => format!("(i.id * {} + 7) % 2147483647", name.strip_prefix("random:")?.parse::<u32>().ok()?),
-    };
-    Some(format!("{column} {}, i.id", if descending { "DESC" } else { "ASC" }))
 }

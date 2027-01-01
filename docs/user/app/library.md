@@ -147,7 +147,7 @@ the bar has no room for the words:
 |-------|------------------|
 | **Newest first** | The wallpapers set now and the rest of their list, then the last ones added. It is the order the grid starts with. |
 | **Oldest first** | The first ones added. |
-| **Name A to Z**, **Name Z to A** | By name. |
+| **Name A to Z**, **Name Z to A** | By name, with no regard to capitals or accents; the ñ goes after the n. Photos from a source that have no name of their own ("Photo from …") go last in both, together by source. |
 | **Best rated** | The ones with more stars; the ones without a rating go last. |
 | **Last used** | The last ones set; the ones never set go last. |
 | **Random** | A shuffle that stays the same while you search, filter or add wallpapers. Choose it again to shuffle again. |
