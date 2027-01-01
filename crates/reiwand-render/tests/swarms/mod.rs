@@ -28,6 +28,7 @@ mod nearplane;
 mod noised;
 mod outside;
 mod pixels;
+mod planes;
 mod present;
 mod repeat;
 mod rested;

@@ -130,7 +130,7 @@ fn vs_particle(
     let lead = select(0.0, 0.5 * tail, spanned && !stood);
     let laid = Laid(s.position, turn, s.size, tail, lead, sides, squash, grow.xy, mid, tall, stood, upright);
     let p = vec3<f32>(lay(laid, s.corner, f), 1.0);
-    out.position = vec4<f32>(dot(look.m0.xyz, p), dot(look.m1.xyz, p), 0.0, 1.0);
+    out.position = vec4<f32>(dot(look.m0.xyz, p), dot(look.m1.xyz, p), 0.0, 1.0) / f;
     let lost = missed(laid);
     let least = select(grow.xy > vec2<f32>(1.0), vec2<bool>(true), lost);
     out.uv = select(s.uv, vec2<f32>(0.5), least);
@@ -139,7 +139,7 @@ fn vs_particle(
         out.across = square(v);
         out.position = one_pixel(lay(laid, vec2<f32>(0.5), 1.0), out.across);
     }
-    out.color = vec4<f32>(s.color.rgb, s.color.a * grow.z);
+    out.color = vec4<f32>(s.color.rgb, s.color.a * grow.z) * out.position.w;
     out.scale = k;
     out.span = vec3<f32>(s.age, s.life, select(0.0, 1.0, any(least)));
     let spun = look.turn.z + look.bend.w * (radians(s.rotation) + select(0.0, 1.5707964, upright));
@@ -180,17 +180,17 @@ fn painted(in: Corner) -> vec4<f32> {
         discard;
     }
     var s = mix(cell(in.frames.x, in.uv), cell(in.frames.y, in.uv), in.frames.z);
-    let dx = dpdx(in.across);
-    let dy = dpdy(in.across);
+    let d = vec4<f32>(dpdx(in.across), dpdy(in.across));
     if in.span.z > 0.5 {
-        s = mix(smallest(in.frames.x, in.uv, dx, dy), smallest(in.frames.y, in.uv, dx, dy), in.frames.z);
+        s = mix(smallest(in.frames.x, in.uv, d.xy, d.zw), smallest(in.frames.y, in.uv, d.xy, d.zw), in.frames.z);
     }
     s = select(s, vec4<f32>(encode(s.rgb), s.a), look.tint.y > 0.5);
     var c = select(vec4<f32>(1.0, 1.0, 1.0, 1.0 - smoothstep(0.5, 1.0, length(in.uv * 2.0 - 1.0))), s, look.tint.w > 0.5);
     if look.cut.w > 0.5 {
         c.a = clamp((c.a - look.cut.x) / (look.cut.y - look.cut.x), 0.0, 1.0) * look.cut.z;
     }
-    let q = pixel(Pixel(c, in.color, look.shade.x, c.a * in.color.a, in.uv, in.span.x, in.span.y));
+    let color = in.color * in.position.w;
+    let q = pixel(Pixel(c, color, look.shade.x, c.a * color.a, in.uv, in.span.x, in.span.y));
     return vec4<f32>(q.rgb * q.a, q.a);
 }
 
