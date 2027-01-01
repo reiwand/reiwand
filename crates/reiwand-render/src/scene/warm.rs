@@ -28,6 +28,9 @@ fn walk(layers: &[Layer], atop: bool, pairs: &mut BTreeSet<(&'static str, Mode)>
         }
         if !layer.effects.is_empty() {
             pairs.insert(("fs_kept", m));
+            if matches!(layer.kind, Kind::Image { .. } | Kind::Video { .. }) {
+                pairs.extend([("fs_cut", m), ("fs_cut", Mode::Replace)]);
+            }
         }
         if layer.lighting.is_some() {
             let lit = [

@@ -7,8 +7,11 @@ const LOOSE: f32 = 1.5;
 const WHOLE: f32 = 0.995;
 pub(crate) const FEWEST: f32 = 4.0;
 const SHRUNK: f32 = 2.5;
+const WITHIN: f32 = 1.0;
+const NEAREST: f32 = 2.0;
+const SHRINKS: f32 = 3.0;
 
-type Read = Option<(Option<Rect>, bool)>;
+type Read = Option<(Rect, f32)>;
 type Kept = (f32, f32, Option<f32>, Option<(Rect, Rect)>, Read);
 
 impl Painter<'_, '_, '_> {
@@ -88,19 +91,17 @@ impl Painter<'_, '_, '_> {
         ((dense.max(high) > 1.0 || larger) && !self.own_plane(i) && !hinted).then_some(1.0)
     }
 
-    fn photo(&self, i: usize) -> bool {
-        matches!(self.frame.draws[i].content, Content::Image { .. } | Content::Video { .. })
-    }
-
     pub(crate) fn read_as(&self, i: usize, [dense, high]: [f32; 2]) -> Read {
         let d = &self.frame.draws[i];
-        let (size, _) = self.geometry(i).filter(|_| dense.max(high) < 1.0)?;
+        if dense.max(high) >= 1.0 {
+            return self.upright(i).map(|own| (own, SHRINKS));
+        }
+        let (size, _) = self.geometry(i)?;
         let m = self.local(i, size);
-        let near = self.blocky(i);
         let flat = m.0[1].abs() < 1e-4 && m.0[2].abs() < 1e-4;
         let bare = d.layer.margin.is_none() && self.reach(i) == 0.0;
-        let quad = Rect::around([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0]].map(|p| m.apply(p)));
-        Some((quad.filter(|_| flat && bare && !near), near))
+        let own = Rect::around([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0]].map(|p| m.apply(p)))?;
+        if self.blocky(i) { Some((own, NEAREST)) } else { (flat && bare).then_some((own, WITHIN)) }
     }
 
     pub(crate) fn sharp(&self, j: usize, m: Affine, (w, h): (u32, u32)) -> (u32, u32) {

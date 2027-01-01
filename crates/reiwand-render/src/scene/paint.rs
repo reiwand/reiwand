@@ -12,6 +12,7 @@ use std::ops::Range;
 
 mod air;
 mod density;
+mod edge;
 mod far;
 mod geometry;
 mod kept;
@@ -66,7 +67,7 @@ pub(crate) struct Painter<'a, 'p, 'f> {
     pub(crate) tall: f32,
     pub(crate) close: (Option<f32>, bool),
     pub(crate) snap: (Option<(Rect, Rect)>, bool),
-    pub(crate) own: Option<(Option<Rect>, bool)>,
+    pub(crate) own: Option<(Rect, f32)>,
     pub(crate) virt: Option<super::straight::Virtual>,
     pub(crate) sheets: &'p mut Vec<(String, Src)>,
     pub(crate) taps: &'p mut super::tap::Taps,

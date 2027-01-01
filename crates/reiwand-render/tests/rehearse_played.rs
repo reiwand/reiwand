@@ -44,6 +44,28 @@ fn renders_draw_the_frame_of_a_video_where_its_clock_is_and_name_the_layer_they_
 }
 
 #[test]
+fn a_video_with_an_effect_ends_at_the_pixels_whose_centres_it_covers() {
+    let Some(r) = renderer() else { return };
+    let neutral = json!({ "exposure": 0, "contrast": 1, "saturation": 1, "hue": 0 });
+    let effect = json!([{ "effect": "color_adjust", "params": neutral }]);
+    let shot = |size: [f32; 2], at: [f32; 2], effects: &Value| {
+        let film = json!({ "id": "film", "type": "video", "video": "film", "size": size,
+            "transform": { "position": at }, "effects": effects });
+        let scene = scene(json!([film]), json!([]));
+        let assets = SceneAssets { films: Some(Arc::new(Halves)), ..Default::default() };
+        let wanted = Rehearsal { edge: 160, time: 0.2, ..Rehearsal::default() };
+        r.rehearse(&scene, &assets, &Default::default(), &wanted).unwrap().frames.remove(0)
+    };
+    for size in [[8.0, 4.5], [10.0, 7.0], [16.0, 9.0], [90.0, 50.0]] {
+        for at in [[80.0, 45.0], [79.72, 44.72], [80.3, 45.3]] {
+            let (with, without) = (shot(size, at, &effect), shot(size, at, &json!([])));
+            let most = with.iter().zip(without.iter()).map(|(a, b)| a.abs_diff(*b)).max();
+            assert!(most <= Some(1), "a film of {size:?} at {at:?} differs by {most:?}");
+        }
+    }
+}
+
+#[test]
 fn a_made_up_click_on_a_layer_fires_its_click_trigger() {
     let Some(r) = renderer() else { return };
     let button = json!({ "id": "button", "type": "solid", "color": "#2040c0", "size": [40, 20], "solid": true, "transform": { "position": [80, 45] } });

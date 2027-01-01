@@ -75,6 +75,20 @@ fn fs_kept(in: Out) -> @location(0) vec4<f32> {
 }
 
 @fragment
+fn fs_cut(in: Out) -> @location(0) vec4<f32> {
+    if any(in.position.xy < item.grad.xy) || any(in.position.xy > item.grad.zw) {
+        discard;
+    }
+    let size = vec2<f32>(textureDimensions(src_tex));
+    let room = 0.5 / size;
+    var at = clamp(in.uv, item.uv.xy + room, item.uv.zw - room);
+    if item.shape.y > 0.5 {
+        at = (floor(at * size) + 0.5) / size;
+    }
+    return finish(styled(textureSampleLevel(src_tex, samp, at, 0.0)) * item.color, in);
+}
+
+@fragment
 fn fs_sheet(in: Out) -> @location(0) vec4<f32> {
     let at = item.uv.xy + in.uv * item.uv.zw;
     let t = textureSample(src_tex, samp, at);

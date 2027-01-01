@@ -61,14 +61,11 @@ impl Painter<'_, '_, '_> {
         if let Some((f, r)) = snap {
             fx.span = [(r.x - f.x) / f.w, (r.y - f.y) / f.h, r.w / f.w - 1.0, r.h / f.h - 1.0];
         }
-        if let Some((quad, near)) = self.own.filter(|_| self.snap.1) {
+        if let Some((q, read)) = self.own.filter(|_| self.snap.1) {
             let at = |v: f32, from: f32, span: f32| (v - from) / span.max(1e-6);
-            let edge = |q: Rect| {
-                let (x1, y1) = (at(q.x + q.w, rect.x, rect.w), at(q.y + q.h, rect.y, rect.h));
-                [at(q.x, rect.x, rect.w), at(q.y, rect.y, rect.h), x1, y1]
-            };
-            fx.view[1][3] = if near { 2.0 } else { f32::from(u8::from(quad.is_some())) };
-            quad.into_iter().for_each(|q| fx.view[2] = edge(q));
+            let (x1, y1) = (at(q.x + q.w, rect.x, rect.w), at(q.y + q.h, rect.y, rect.h));
+            fx.view[1][3] = read;
+            fx.view[2] = [at(q.x, rect.x, rect.w), at(q.y, rect.y, rect.h), x1, y1];
         }
         if let Some((_, _, view)) = self.virt.filter(|v| v.0 == first) {
             fx.view = view;

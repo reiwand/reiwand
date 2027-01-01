@@ -21,7 +21,7 @@ impl Painter<'_, '_, '_> {
         let color = if group { toned(d.tint, d.brightness, self.srgb, d.opacity) } else { [d.opacity; 4] };
         let mut item =
             Item { quad: self.trimmed(i, rect), uv: [0.0, 0.0, 1.0, 1.0], color, ..Item::default() };
-        let entry = match (self.grows(src, rect), self.blocky(i)) {
+        let mut entry = match (self.grows(src, rect), self.blocky(i)) {
             (true, true) => {
                 item.shape = [1.0; 4];
                 "fs_picture"
@@ -29,6 +29,9 @@ impl Painter<'_, '_, '_> {
             (true, false) => "fs_kept",
             _ => "fs_texture",
         };
+        if let Some(cut) = self.cut_out(i, rect, self.size_of(src), target) {
+            (item.grad, item.uv, entry) = (cut.pixels, cut.read, "fs_cut");
+        }
         quad.place(&mut item, target.rect);
         let (m, size) = self
             .geometry(i)
