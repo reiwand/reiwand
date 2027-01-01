@@ -134,11 +134,11 @@ class FirstRunTest {
     }
 
     @Test
-    fun aFolderWithoutPicturesSaysWhichFolderWorksAndOffersAnother() {
+    fun aFolderWithoutPicturesSaysSoAndOffersAnother() {
         opened()
         shows("explore")
         instrumentation.runOnMainSync { emptyFolder.value = true }
-        compose.onNodeWithText(context.getString(R.string.folder_empty_hint)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.folder_empty)).assertIsDisplayed()
         shows("choose_other")
         compose.onNodeWithText(context.getString(R.string.cancel)).performClick()
         compose.waitUntil(TIMEOUT_MS) { compose.onAllNodes(hasTestTag("choose_other")).fetchSemanticsNodes().isEmpty() }
