@@ -32,6 +32,12 @@ mean difference exceeds 1.5. It then writes `NAME-got.png` (what was drawn), `NA
 (the reference) and `NAME-difference.png` (the difference times four) in `target/tmp/net/`, or in
 the folder of `REIWAND_NET_OUT`.
 
+`scripts/regression-names.sh` says which scene of `scenes/` has no reference picture or no stored
+numbers, and which picture has lost its scene. It compares names only and draws nothing, so the
+*Checks* of every pull request run it: a new scene brings its references. It cannot tell that a
+picture has grown old. A change that moves particles or alters what a scene draws runs
+`scripts/regression.sh` before it is merged.
+
 ## Frame times
 
 The same test stores in `apps/reiwand-ctl/tests/net/counters.json`, per case:

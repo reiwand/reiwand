@@ -117,6 +117,9 @@ jobs:
       - name: Every workspace package is in a test shard
         run: scripts/test-shards.sh check
 
+      - name: Every scene is in the regression net
+        run: scripts/regression-names.sh
+
       - name: Shell scripts
         run: shellcheck apps/reiwand-server/skeleton.sh packaging/*/*.sh scripts/*.sh
 
