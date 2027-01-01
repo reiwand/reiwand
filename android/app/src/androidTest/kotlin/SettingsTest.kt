@@ -54,6 +54,12 @@ class SettingsTest {
 
     private fun row(label: Int) = compose.onNode(hasText(text(label)) and hasClickAction() and !hasTestTag("finder"))
 
+    private fun named(line: Line) = if (line.label == R.string.app_version_name) {
+        context.getString(R.string.app_version, AppUpdate.installed(context).orEmpty().substringBefore('+'))
+    } else {
+        text(line.label)
+    }
+
     private fun top(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
 
     @Test
@@ -77,7 +83,7 @@ class SettingsTest {
             search(text(line.label))
             compose.onNodeWithTag("nothing_found").assertDoesNotExist()
             val list = compose.onNodeWithTag("settings")
-            list.performScrollToNode(hasText(text(line.label)) and !hasTestTag("finder"))
+            list.performScrollToNode(hasText(named(line)) and !hasTestTag("finder"))
             list.performScrollToNode(hasTestTag("block_${line.block.name}"))
         }
     }

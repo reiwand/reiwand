@@ -134,7 +134,7 @@ class ListsTest {
         compose.onAllNodes(hasSetTextAction()).onLast().performTextReplacement("45")
         compose.onNodeWithText(words(R.string.save)).performClick()
         assertTrue(runBlocking { playlists().first { it.uid == uid }.rules.optString("interval") }, waitFor { runBlocking { playlists().first { it.uid == uid }.rules.optString("interval") == "45m" } })
-        shown(words(R.string.every_custom_value, "45m"))
+        shown(words(R.string.every_custom_value, words(R.string.unit_minutes, 45)))
     }
 
     private companion object {
