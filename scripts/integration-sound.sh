@@ -3,8 +3,7 @@ set -euo pipefail
 examples=$WORK/packed-examples
 mkdir -p "$examples"
 for dir in "$ROOT"/scenes/*/; do ctl pack build "$dir" -o "$examples/$(basename "$dir").wpak" >/dev/null; done
-packed=$(cat "$examples"/*.wpak | wc -c) && count=$(grep -l '"kind": "scene"' "$ROOT"/scenes/*/manifest.json | wc -l)
-((packed < 409600 && count >= 5)) || fail "$count example scenes take $packed bytes"
+source "$(dirname "${BASH_SOURCE[0]}")"/integration-sizes.sh
 rescanned() {
   local job
   job=$(bus Library1 Rescan s "" | out "d[0]")
