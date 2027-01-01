@@ -80,7 +80,8 @@ impl Painter<'_, '_, '_> {
             (look.m0[3], look.m1[3]) = (target.rect.w, target.rect.h);
             look.turn[2] = m.0[1].atan2(m.0[0]);
             look.bend[3] = (m.0[0] * m.0[3] - m.0[1] * m.0[2]).signum();
-            (look.light[0], look.light[3]) = (look.light[0].max(lit), crate::scene::item::scale_of(m));
+            (look.light[0], look.light[2]) = (look.light[0].max(lit), 1.0);
+            look.light[3] = crate::scene::item::scale_of(m);
             look.place = [target.rect.x, target.rect.y, strength, glow];
             look.bend[2] = crate::scene::item::scale_of(screen);
             bent = [bent[0] || (kit.bend.is_some() && !kit.light), bent[1] || kit.light];
@@ -102,7 +103,7 @@ impl Painter<'_, '_, '_> {
                 let shrink = swarms.kits[k].bend.as_ref().and(frame.quality.bend()).unwrap_or(1.0);
                 (look.seen, look.window) = (*rows, [window[0], window[1], window[2], 1.0 / shrink]);
             }
-            swarms.lamps.extend(kit.light.then_some((swarms.looks.len(), bright)));
+            swarms.lamps.extend(kit.light.then_some((swarms.looks.len(), bright, pixeled)));
             swarms.seen.push(seen.as_ref().map(|s| s.0.clone()));
             swarms.looks.push(look);
             swarms.kitted.push(k);

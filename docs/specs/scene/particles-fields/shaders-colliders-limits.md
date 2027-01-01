@@ -28,8 +28,9 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   halo reaches the same level in all three channels. The function is checked and limited with the
   package shader (its signature, its work and its build time), may use the same helpers and `frame`, and
   reads no textures. If it does not compile the whole effect is left out. Every system that names the
-  effect uses it; `lit` lights the result of `fn pixel`, `refract` only reads its alpha, and trails,
-  long trails and ropes do not call it: they take the brightness unclipped.
+  effect uses it; `lit` lights the result of `fn pixel`; with `refract` the bend reads only
+  its alpha, and the color that `multiply`, `add` and `light` paint is the one it returns, with the brightness it gave it
+  and no more. Trails, long trails and ropes do not call it: they take the brightness unclipped.
 - **Keeping distance.** `keep_distance` pulls each particle toward its target or pushes it away, as
   a spring that rests `distance` pixels from it: the acceleration is `strength · (d − distance)` along
   the line to the target, in pixels a second squared for each pixel. `keep_between` pulls each particle

@@ -2,14 +2,14 @@ use super::drawn::{dot, seen_all};
 use super::*;
 use image::{Rgba, RgbaImage};
 
-const SHOW: &str = "fn particle(p: Sprite) -> Sprite {\n    return p;\n}\nfn pixel(p: Pixel) -> vec4<f32> {\n    return vec4<f32>(vec3<f32>(p.brightness / 4.0), 1.0);\n}\n";
+pub(super) const SHOW: &str = "fn particle(p: Sprite) -> Sprite {\n    return p;\n}\nfn pixel(p: Pixel) -> vec4<f32> {\n    return vec4<f32>(vec3<f32>(p.brightness / 4.0), 1.0);\n}\n";
 
 const FILES: [(&str, &str); 2] = [
     ("effects/show.json", r#"{ "id": "show", "stage": "particle", "cost": {} }"#),
     ("effects/show.wgsl", SHOW),
 ];
 
-fn disc(at: [f32; 2], brightness: Value, more: Value) -> Value {
+pub(super) fn disc(at: [f32; 2], brightness: Value, more: Value) -> Value {
     let init =
         json!({ "life": [30, 30], "speed": [0, 0], "size": [30, 30], "color": ["#402010", "#402010"] });
     let mut s = dot(at, json!({ "init": init, "render": { "brightness": brightness } }));
@@ -19,7 +19,7 @@ fn disc(at: [f32; 2], brightness: Value, more: Value) -> Value {
     s
 }
 
-fn kid(on: &str) -> Value {
+pub(super) fn kid(on: &str) -> Value {
     json!({ "children": [{ "system": "kid", "on": on, "offset": [45, 0] }] })
 }
 
@@ -31,7 +31,7 @@ fn drawn(r: &Renderer, systems: Value, layer: Value, gpu: bool) -> Option<Vec<u8
     Some(pixels)
 }
 
-fn close(got: u8, wanted: u8, what: &str) {
+pub(super) fn close(got: u8, wanted: u8, what: &str) {
     assert!(got.abs_diff(wanted) <= 1, "{what}: {got}, not {wanted}");
 }
 
@@ -100,7 +100,7 @@ fn a_pixel_function_reads_the_brightness_of_its_own_system() {
     }
 }
 
-fn strand(render: Value, brightness: f32) -> Value {
+pub(super) fn strand(render: Value, brightness: f32) -> Value {
     let init = json!({ "life": [4, 4], "speed": [40, 40], "angle": [0, 0], "size": [12, 12], "color": ["#402010", "#402010"] });
     let more = json!({ "init": init, "capacity": 100, "render": render,
         "emitters": [{ "shape": { "point": [20, 40] }, "rate": 30, "max_per_step": 1 }] });

@@ -191,7 +191,7 @@ fn painted(in: Corner) -> vec4<f32> {
     }
     let color = in.color * in.position.w;
     let q = pixel(Pixel(c, color, look.shade.x, c.a * color.a, in.uv, in.span.x, in.span.y));
-    return vec4<f32>(q.rgb * q.a, q.a);
+    return vec4<f32>(q.rgb * q.a * look.light.z, q.a);
 }
 
 @fragment

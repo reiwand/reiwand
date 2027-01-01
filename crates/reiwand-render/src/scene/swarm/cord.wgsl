@@ -14,7 +14,7 @@ fn toned(life: f32, c: vec4<f32>) -> vec4<f32> {
     let i = min(u32(x), 62u);
     let tone = mix(look.colors[i], look.colors[i + 1u], x - f32(i));
     let base = select(vec4<f32>(decode(c.rgb), c.a), c, look.tint.y > 0.5);
-    return base * tone * vec4<f32>(vec3<f32>(look.shade.x), look.tint.x);
+    return base * tone * vec4<f32>(vec3<f32>(look.shade.x * look.light.z), look.tint.x);
 }
 
 fn placed(at: vec2<f32>) -> vec4<f32> {

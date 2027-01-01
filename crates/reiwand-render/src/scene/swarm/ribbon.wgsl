@@ -50,7 +50,7 @@ fn vs_trail(
     let tone = mix(look.colors[i], look.colors[i + 1u], x - f32(i));
     let base = select(vec4<f32>(decode(c.rgb), c.a), c, look.tint.y > 0.5);
     let fade = 1.0 - (f32(j) + corner.x) / max(look.extra.y - 1.0, 1.0);
-    out.color = base * tone * vec4<f32>(vec3<f32>(look.shade.x), look.tint.x * fade);
+    out.color = base * tone * vec4<f32>(vec3<f32>(look.shade.x * look.light.z), look.tint.x * fade);
     out.across = corner.y;
     out.bend = across(vec2<f32>(-d.y, d.x) / l, width);
     out.scale = select(ka, kb, far);

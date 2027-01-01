@@ -11,10 +11,10 @@ impl super::Swarms {
     }
 
     pub(super) fn share(&mut self) -> f32 {
-        let most = self.lamps.iter().map(|l| l.1).fold(0.0, f32::max);
-        for (at, bright) in self.lamps.iter().filter(|l| l.1 < most) {
-            let part = bright / most;
-            self.looks[*at].colors.iter_mut().for_each(|c| c[..3].iter_mut().for_each(|v| *v *= part));
+        let most = self.lamps.iter().map(|&(_, b, pixeled)| if pixeled { b.max(1.0) } else { b });
+        let most = most.fold(0.0, f32::max);
+        for &(at, bright, pixeled) in self.lamps.iter().filter(|_| most > 0.0) {
+            self.looks[at].light[2] = if pixeled { 1.0 } else { bright } / most;
         }
         most
     }

@@ -123,7 +123,7 @@ pub(crate) struct Swarms {
     format: wgpu::TextureFormat,
     sampler: wgpu::Sampler,
     looks: Vec<Look>,
-    lamps: Vec<(usize, f32)>,
+    lamps: Vec<(usize, f32, bool)>,
     kitted: Vec<usize>,
     looked: Option<(Buffer, BindGroup)>,
     bytes: Vec<u8>,
