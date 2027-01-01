@@ -14,6 +14,7 @@ QtObject {
     readonly property string term: lead.length > 0 ? "first:" + lead.join(",") : ""
     property string landing
     property bool arrived: false
+    property bool start: false
     readonly property Connections watch: Connections {
         target: App.backend
 
@@ -54,6 +55,12 @@ QtObject {
         page.search();
     }
 
+    function begin() {
+        start = true;
+        landing = "";
+        page.search();
+    }
+
     function reloaded() {
         const view = page.covers.view;
         const fresh = !arrived || view.currentIndex < 0 || view.currentIndex >= view.view.count;
@@ -61,6 +68,11 @@ QtObject {
         page.sync();
         if (page.library.total > 0 && (landing !== "" || fresh))
             view.currentIndex = Math.max(0, at);
+        if (start) {
+            view.currentIndex = Math.min(0, page.library.total - 1);
+            view.view.positionViewAtBeginning();
+        }
+        start = false;
         arrived = arrived || page.library.total > 0 && Object.keys(outputs).length > 0;
         landing = "";
         Qt.callLater(page.covers.keep);
@@ -83,6 +95,6 @@ QtObject {
 
     onKeyChanged: load()
     onUsingChanged: !arrived && page.library.total > 0 && reloaded()
-    onTermChanged: page.all && page.search()
+    onTermChanged: page.all && !page.bar.sort.strict && page.search()
     Component.onCompleted: load()
 }

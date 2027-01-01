@@ -10,7 +10,6 @@ Item {
     readonly property alias find: find
     readonly property alias filters: filters
 
-    signal typed
     signal sent
 
     implicitWidth: find.implicitWidth
@@ -21,8 +20,18 @@ Item {
 
         anchors.fill: parent
         placeholder: search.bar.worded && search.bar.word > 0 ? App.tr("Search in %1", search.bar.names[search.bar.word]) : App.trc("action", "Search")
-        onTextChanged: search.typed()
-        onAccepted: search.sent()
+        onTextChanged: wait.restart()
+        onAccepted: {
+            wait.stop();
+            search.sent();
+        }
+    }
+
+    Timer {
+        id: wait
+
+        interval: 250
+        onTriggered: search.sent()
     }
 
     Row {

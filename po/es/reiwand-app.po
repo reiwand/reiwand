@@ -3715,6 +3715,48 @@ msgstr "Valen para todas las escenas"
 msgid "Tags, lists, rating, credits, details, remove"
 msgstr "Etiquetas, listas, valoración, créditos, detalles, quitar"
 
+#: apps/reiwand-app/qml/LibrarySort.qml
+#: apps/reiwand-app/qml/LibrarySortCheck.qml
+msgid "Newest first"
+msgstr "Más nuevos primero"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+msgid "What is in use comes first"
+msgstr "Lo que está en uso va delante"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+msgid "Oldest first"
+msgstr "Más antiguos primero"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+#: apps/reiwand-app/qml/LibrarySortCheck.qml
+msgid "Name A to Z"
+msgstr "Nombre de la A a la Z"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+msgid "Name Z to A"
+msgstr "Nombre de la Z a la A"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+msgid "Best rated"
+msgstr "Mejor valorados"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+msgid "Last used"
+msgstr "Últimos usados"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+msgid "Sorted by: %1"
+msgstr "Orden: %1"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: apps/reiwand-app/qml/LibrarySort.qml
+msgid "“%1” in the search box decides the order"
+msgstr "«%1», en el buscador, decide el orden"
+
 #: apps/reiwand-app/qml/LibraryState.qml
 msgid "No favorites yet"
 msgstr "Aún no tienes favoritos"
@@ -20827,6 +20869,7 @@ msgstr "Píxeles"
 msgid "Main color"
 msgstr "Color principal"
 
+#: apps/reiwand-app/qml/LibrarySort.qml
 #: apps/reiwand-app/qml/facade/SceneValues.qml
 #: apps/reiwand-app/qml/facade/WallhavenWords.qml
 msgid "Random"

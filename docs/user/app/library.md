@@ -140,6 +140,23 @@ copy of the file it points to. `.wpak` packages are imported as they are.
 when there is more than fits. The wallpapers set now come first. "Show shelf", at the
 end of the grid, goes back.
 
+The button beside the search box sorts the grid. It shows the order in use, or only its icon when
+the bar has no room for the words:
+
+| Order | What comes first |
+|-------|------------------|
+| **Newest first** | The wallpapers set now and the rest of their list, then the last ones added. It is the order the grid starts with. |
+| **Oldest first** | The first ones added. |
+| **Name A to Z**, **Name Z to A** | By name. |
+| **Best rated** | The ones with more stars; the ones without a rating go last. |
+| **Last used** | The last ones set; the ones never set go last. |
+| **Random** | A shuffle that stays the same while you search, filter or add wallpapers. Choose it again to shuffle again. |
+
+- A new order takes the grid to its start and keeps the wallpapers you had chosen.
+- The order is not a filter: "Clear the filters" leaves it as it is. It lasts until you close the app.
+- The shelf keeps its own order.
+- A `sort:` typed in the search box wins over the button, which then shows what you typed.
+
 ### Several wallpapers
 
 | To | Do |

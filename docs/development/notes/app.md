@@ -103,6 +103,10 @@
 
 - `Timer {`: Types a word on the shelf of All, adds a letter that leaves few or no results and deletes it again: the covers of the word must come back without moving the shelf.
 
+### `apps/reiwand-app/qml/LibrarySort.qml`
+
+- `Math.floor(322122547 + Math.random() * 1503238552)`: The library orders by the id times the seed, modulo 2^31 - 1. A seed near either end leaves a small library almost in the order it was added, so the seed comes from the middle 70 %.
+
 ### `apps/reiwand-app/qml/Note.qml`
 
 - `Text {`: Wrapping, the words take the width the note is given: in whole pixels, so that on a fractional scale the width the row reports back stays the one it got.

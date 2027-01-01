@@ -27,6 +27,8 @@ Flow {
     readonly property alias words: words
     readonly property alias filters: search.filters
     readonly property alias model: model
+    readonly property alias sort: sort
+    readonly property real spare: width - words.implicitWidth - Look.searchWidth * 0.6 - adder.implicitWidth - 3 * spacing - 1
 
     signal changed
     signal flipped
@@ -52,6 +54,10 @@ Flow {
 
     function countFavorites() {
         queries.forEach((query, index) => App.query("Search", [query, 0, 0], "Library1", reply => bar && (bar.counts = bar.counts.map((count, at) => at === index ? reply.total : count))));
+    }
+
+    function asked(whole, first) {
+        return [whole ? sort.lead(first) : "", term, chips, text].join(" ");
     }
 
     function seek(typed) {
@@ -121,16 +127,19 @@ Flow {
     LibrarySearch {
         id: search
 
-        readonly property real spare: bar.width - words.implicitWidth - adder.implicitWidth - 2 * bar.spacing - 1
+        readonly property real spare: bar.width - words.implicitWidth - adder.implicitWidth - 2 * bar.spacing - 1 - (sort.visible ? sort.implicitWidth + bar.spacing : 0)
 
         width: spare < Look.searchWidth * 0.6 ? Look.searchWidth : Math.min(Look.searchWidth, spare)
         bar: bar
         panel: panel
-        onTyped: wait.restart()
-        onSent: {
-            wait.stop();
-            bar.changed();
-        }
+        onSent: bar.changed()
+    }
+
+    LibrarySort {
+        id: sort
+
+        visible: bar.all
+        bar: bar
     }
 
     Keys.onPressed: event => bar.typed(event)
@@ -145,13 +154,6 @@ Flow {
         target: null
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onWheel: event => bar.turned(event.angleDelta.x, event.angleDelta.y)
-    }
-
-    Timer {
-        id: wait
-
-        interval: 250
-        onTriggered: bar.changed()
     }
 
     TextMetrics {

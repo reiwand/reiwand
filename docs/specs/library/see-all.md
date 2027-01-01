@@ -12,6 +12,27 @@ between the groups. A filter or a search keeps that rule inside its results. The
 focus on the wallpaper in use. The shelf keeps its order. In the terminal, `reiwand-ctl lib search
 'first:<uid>,<uid>'` gives the same order. Esc or "Show shelf" goes back to the shelf.
 
+A button of the bar, beside the search and its filters and only here, chooses the order. It says the
+order in use, or shows only its icon, with the words when pointed at, where the bar has no room.
+
+| Order | Query |
+|-------|-------|
+| Newest first (the default) | `first:<uid>,<uid>`: the rule above |
+| Oldest first | `sort:added` |
+| Name A to Z, Name Z to A | `sort:title`, `sort:title-` |
+| Best rated | `sort:rating-` |
+| Last used | `sort:used-` |
+| Random | `sort:random:<seed>` |
+
+- Every order but the default is strict: what is in use does not lead.
+- The app picks the seed when Random is chosen, so a search, a filter or a change of the library does
+  not shuffle again; choosing Random again does.
+- The order is not a filter: it is not counted in "Filters", does not show the "Searching in" line, and
+  "Clear the filters" leaves it. It lasts until the app closes.
+- A `sort:` typed in the search box wins; the button and its menu say so. That order is strict too.
+- A new order goes to the start of the grid and keeps the wallpapers chosen, also the ones it sends
+  past the part already loaded.
+
 ## Several chosen
 
 Ctrl+click, the circle that appears when passing over a cover or Space choose wallpapers. "Choose

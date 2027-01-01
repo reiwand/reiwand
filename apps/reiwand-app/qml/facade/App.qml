@@ -26,6 +26,7 @@ QtObject {
     readonly property bool checking: backend.checking
     property string media
     property var libraryFilter: ({})
+    property string librarySort
 
     function fill(row) {
         return prefills[row];

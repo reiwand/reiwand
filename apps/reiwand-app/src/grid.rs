@@ -119,6 +119,7 @@ impl Grid {
     pub fn count(&self, offset: u32, fresh: Option<bool>) -> u32 {
         match (offset, fresh) {
             (0, Some(false)) => PAGE,
+            (0, _) if self.selected().next().is_some() => self.total.max(self.rows.len() as u32).max(PAGE),
             (0, _) => (self.rows.len() as u32).max(PAGE),
             _ => offset + PAGE,
         }

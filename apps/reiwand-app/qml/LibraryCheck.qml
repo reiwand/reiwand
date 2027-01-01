@@ -30,6 +30,9 @@ QtObject {
     property LibraryScrollCheck scrolls: LibraryScrollCheck {
         page: check.page
     }
+    property LibrarySortCheck sorts: LibrarySortCheck {
+        page: check.page
+    }
 
     function must(ok, text) {
         if (!ok)
@@ -56,6 +59,7 @@ QtObject {
         must(Names.authors(["Reiwand contributors", "Ana"], true) === App.tr("Reiwand team") + ", Ana" && Names.authors(["Reiwand contributors"], false) === "Reiwand contributors", "the bundled examples do not name their authors in the language of the app");
         tabs();
         scrolls.exercise();
+        sorts.exercise();
         bars.exercise();
     }
 

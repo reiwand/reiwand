@@ -52,7 +52,7 @@ SmallPanel {
         for (const option of options.filter(o => !o.separator && !o.heading)) {
             words.text = option.text ?? "";
             notes.text = (option.off ?? false) && (option.reason ?? "") !== "" ? option.reason : option.note ?? "";
-            const marks = (option.icon ? Look.icon + Look.e3 : 0) + (option.plan ? DeskLook.planMenuWidth + Look.e3 : 0);
+            const marks = (option.icon ? Look.icon + Look.e3 : 0) + (option.plan ? DeskLook.planMenuWidth + Look.e3 : 0) + (choosing ? Look.icon + Look.e3 : 0);
             most = Math.max(most, words.advanceWidth + marks + (notes.text !== "" ? notes.advanceWidth + Look.e3 : 0));
         }
         return Math.ceil(most) + 2 * Look.e3 + 2 * Look.listGap;

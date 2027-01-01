@@ -151,6 +151,19 @@ mod tests {
     }
 
     #[test]
+    fn a_new_order_asks_for_every_row_while_something_is_chosen() {
+        let named = |range: std::ops::Range<u32>| range.map(|i| summary(&format!("U{i:04}")));
+        let mut grid = Grid { size: 256, total: 900, ..Grid::default() };
+        grid.apply(&Edit::Insert(0, named(0..200).collect()));
+        assert_eq!(grid.count(0, Some(true)), 200);
+        grid.toggle(3, true);
+        let asked = [Some(true), None, Some(false)].map(|fresh| grid.count(0, fresh));
+        assert_eq!(asked, [900, 900, 200]);
+        grid.reset(named(0..900).rev().collect(), true);
+        assert_eq!(grid.selected().map(|i| i.uid.as_str()).collect::<Vec<_>>(), ["U0003"]);
+    }
+
+    #[test]
     fn a_patch_removes_front_to_back_in_runs() {
         let mut grid = Grid { size: 256, ..Grid::default() };
         let all = ["Pond", "Kabe", "Cover", "Lights", "Orbits", "Dusk"];
