@@ -1,0 +1,43 @@
+{
+  "authors": [],
+  "changes": null,
+  "content": {
+    "descriptors": [],
+    "rating": "general"
+  },
+  "credits": [],
+  "default_locale": "en",
+  "description": "A portal in a nebula: twirl, spin, displacement, radial blur, sway, perspective, transform and a lens.",
+  "entry": "scene.json",
+  "id": "org.example.effects-distort",
+  "inputs": [],
+  "kind": "scene",
+  "license": "CC0-1.0",
+  "origin": {
+    "derived_from": [],
+    "kind": "original",
+    "provider": null,
+    "source_url": null
+  },
+  "photosensitive": false,
+  "platforms": [],
+  "presets": [],
+  "properties": {},
+  "requires": {
+    "engine": null,
+    "features": [
+      "capture",
+      "effect_masks",
+      "parent",
+      "texture_options",
+      "timeline_wrap"
+    ],
+    "gpu": null,
+    "packages": []
+  },
+  "schema": "reiwand.wpak/1",
+  "strings": {},
+  "tags": [],
+  "title": "Distortion effects",
+  "version": "1.0.0"
+}

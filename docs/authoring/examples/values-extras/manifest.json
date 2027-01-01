@@ -1,0 +1,54 @@
+{
+  "authors": [],
+  "changes": null,
+  "content": {
+    "descriptors": [],
+    "rating": "general"
+  },
+  "credits": [],
+  "default_locale": "en",
+  "description": "A dashboard of values: hands driven by the day, the minute and the second, meters of each channel in absolute level, a peak lamp on bass surges, a song card from the media player, a reticle that follows the pointer and its speed, Bézier curves, color parts and a layer fed into an effect.",
+  "entry": "scene.json",
+  "id": "org.example.values-extras",
+  "inputs": [
+    "audio",
+    "pointer",
+    "media"
+  ],
+  "kind": "scene",
+  "license": "CC0-1.0",
+  "origin": {
+    "derived_from": [],
+    "kind": "original",
+    "provider": null,
+    "source_url": null
+  },
+  "photosensitive": false,
+  "platforms": [],
+  "presets": [],
+  "properties": {},
+  "requires": {
+    "engine": null,
+    "features": [
+      "clock_dates",
+      "clock_values",
+      "inputs.audio",
+      "inputs.media",
+      "inputs.pointer",
+      "layer_textures",
+      "media_info",
+      "shaping",
+      "tangents",
+      "text_layout",
+      "text_styles",
+      "tracks"
+    ],
+    "gpu": null,
+    "packages": []
+  },
+  "schema": "reiwand.wpak/1",
+  "strings": {},
+  "tags": [],
+  "title": "More values",
+  "version": "1.0.0"
+}
