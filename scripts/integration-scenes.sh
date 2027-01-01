@@ -23,6 +23,7 @@ ctl release TEST-9
 evening() { [ "$(field "s['profile']")" = "$profile" ]; }
 wait_for 30 evening || fail "the profile of the outputs was not activated: $(ctl state)"
 ctl release TEST-8 && expect "list(s['outputs'])" "[]"
+ctl profile off && ctl profile rm "$morning" && ctl profile rm "$profile"
 echo "manual profile choice kept across a restart"
 scene=$WORK/scene
 mkdir -p "$scene"

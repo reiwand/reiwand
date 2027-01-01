@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-declare BIN ROOT WORK
+declare BIN ROOT WORK daemon_log
 crossing=$WORK/crossing
 mkdir -p "$crossing"
 passage() {
@@ -45,7 +45,7 @@ own=$(imported "$crossing/own.wpak")
 ctl lib apply "$own" -o TEST-31
 shown "$s31" 255 0 255
 expect "s['outputs']['TEST-31']['transition']['plays']" own
-timed() { grep -Eq "wallpaper changed: output=TEST-31 item=$1 kind=$2 total_ms=[0-9]+ .* transition_ms=$3 frame_ms=[0-9]+$" "$WORK/reiwandd.log"; }
+timed() { grep -Eq "wallpaper changed: output=TEST-31 item=$1 kind=$2 total_ms=[0-9]+ .* transition_ms=$3 frame_ms=[0-9]+$" "$daemon_log"; }
 wait_for 5 timed "[^ ]+" picture "[^ ]+" || fail "a picture did not report the time of its change"
 wait_for 5 timed "$own" scene "[0-9]+" || fail "a scene that comes in with its transition did not report the time of its change"
 wait_for 20 looks "$s31" 0 0 255 || fail "the scene did not settle after its transition: $("$BIN/probe" "$s31" 3)"

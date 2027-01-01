@@ -41,6 +41,7 @@ await_daemon() {
 start_daemon() {
   local out=$1
   shift
+  daemon_log=$out
   wait_for 10 name_free || fail "io.github.reiwand.Daemon is still owned on the private session bus"
   RUST_LOG=$log "$BIN/reiwandd" "$@" >>"$out" 2>&1 & daemon=$!
   pids+=("$daemon")

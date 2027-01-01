@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+declare daemon_log
 site=$WORK/site
 mkdir -p "$site/src"
 cp "$ROOT/tests/fixtures/green-64x32.png" "$site/src/image.png"
@@ -115,12 +116,12 @@ ctl edit set "$pic" ev=-2
 shown "$edited" 0 137 0
 ctl edit preview "$pic" ev=0
 shown "$edited" 0 255 0
-decoded=$(grep -c "decoded a picture" "$WORK/reiwandd.log")
+decoded=$(grep -c "decoded a picture" "$daemon_log")
 ctl edit preview "$pic" ev=-1
 shown "$edited" 0 188 0
 ctl edit preview "$pic" ev=0
 shown "$edited" 0 255 0
-[ "$(grep -c "decoded a picture" "$WORK/reiwandd.log")" = "$decoded" ] || fail "a preview decoded the picture again"
+[ "$(grep -c "decoded a picture" "$daemon_log")" = "$decoded" ] || fail "a preview decoded the picture again"
 ctl edit preview "$pic" --stop
 shown "$edited" 0 137 0
 ctl edit fit "$pic" center
