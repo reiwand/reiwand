@@ -109,7 +109,8 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   64 positions, 32 or 16 on the middle device tiers and none on the lowest, spacing them further
   apart when it keeps fewer; quality 2, 1 and 0 draw half, a quarter or none of them, and quality 1
   and 0 fewer points between them. With `textured` and a texture, the ribbon shows it along its
-  length, `uv_scale` times from head to tail, moving `uv_scroll` times a second.
+  length, `uv_scale` times from head to tail, moving `uv_scroll` times a second. Between two kept positions
+  at one place nothing is drawn, so a particle at rest has no trail.
 - **Limits.** A scene simulates at most 64 systems, counting children and layers with particles of
   their own, and their capacities share the 200 000 particles. A system and its children warm
   together for the longest `prewarm` among them, each starting its emitters once the longest minus

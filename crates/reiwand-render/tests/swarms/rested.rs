@@ -27,6 +27,7 @@ fn shown(r: &Renderer, system: Value, frames: usize, gpu: bool) -> Option<Vec<u8
     let shift = json!({ "position": [80.0 - FAR[0], 40.0 - FAR[1]] });
     let layer = json!({ "id": "p", "type": "particles", "system": "s", "transform": shift });
     let mut run = Run::new(r, json!({ "s": system }), json!([layer]), gpu)?;
+    run.view.set_particle_trails(r, reiwand_scene::Tier::T3);
     (0..frames).map(|_| run.frame(r, 1.0 / 30.0)).last()
 }
 
@@ -71,6 +72,28 @@ fn a_rope_ends_cleanly_where_its_point_stops_on_both_paths() {
             assert!((119..=123).contains(&last), "gpu {gpu} {more}: the end is folded, up to {last}");
             let gone = shown(r, rope(path.clone(), more.clone()), 75, gpu).unwrap();
             assert_eq!(lit(&gone), [], "gpu {gpu} {more}");
+        }
+    }
+}
+
+#[test]
+fn a_long_trail_at_rest_paints_nothing_on_both_paths() {
+    let Some(r) = renderer() else { return };
+    let trailed = |place: [f64; 2], speed: f64, width: f64| {
+        let trail = json!({ "length": 40, "width": width, "segments": 8, "subdivide": 3 });
+        let init = json!({ "life": [9, 9], "speed": [speed, speed], "angle": [0, 0], "size": [12, 12] });
+        let render = json!({ "trail": trail, "cutout": [0, 1, 0] });
+        let mut s = system(json!({ "point": place }), init, json!({ "render": render }));
+        s["emitters"] = json!([{ "shape": { "point": place }, "rate": 0, "bursts": [{ "count": 1 }] }]);
+        s
+    };
+    for gpu in [false, true] {
+        let Some(moving) = shown(r, trailed(far([20.3, 40.7]), 40.0, 1.0), 50, gpu) else { return };
+        assert!(lit(&moving).len() > 200, "gpu {gpu}: a trail is drawn: {}", lit(&moving).len());
+        for i in 0..8 {
+            let place = [7.31 + 18.519 * f64::from(i), 11.17 + 8.157 * f64::from(i)];
+            let rest = shown(r, trailed(far(place), 0.0, 1.0), 50, gpu).unwrap();
+            assert_eq!(lit(&rest), [], "gpu {gpu} {place:?}");
         }
     }
 }

@@ -95,27 +95,24 @@ fn vs_long(
     out.position = vec4<f32>(2.0, 2.0, 2.0, 1.0);
     let k = max(u32(look.extra.z), 1u);
     let j = n % k;
-    if f32(j + 1u) >= look.extra.y || sa.x <= 0.0 || sb.x <= 0.0 {
+    if f32(j + 1u) >= look.extra.y || sa.x <= 0.0 || sb.x <= 0.0 || all(a == b) {
         return out;
     }
     let p0 = select(a, p, j > 0u && sp.x > 0.0);
     let p3 = select(b, q, f32(j + 2u) < look.extra.y && sq.x > 0.0);
     let t = f32(v >> 1u) / (look.strand.x + 1.0);
     let c = catmull(p0, a, b, p3, t);
-    let l = length(c[1]);
-    if l <= 1e-4 {
-        return out;
-    }
+    let way = normalize(select(b - a, c[1], length(c[1]) > 1e-4));
     let side = f32(v & 1u) - 0.5;
     let now = look.turn.w > 0.5;
     let s = select(mix(sa, sb, t), vec2<f32>(sn.x * mix(ka, kb, t), sn.y), now);
     let width = s.x * curve(s.y) * look.tint.z * look.extra.w;
-    out.position = placed(c[0] + vec2<f32>(-c[1].y, c[1].x) / l * side * width);
+    out.position = placed(c[0] + vec2<f32>(-way.y, way.x) * side * width);
     let fade = 1.0 - (f32(j) + t) / max(look.extra.y - 1.0, 1.0);
     out.color = toned(s.y, select(mix(ca, cb, t), cn, now)) * vec4<f32>(1.0, 1.0, 1.0, fade);
     out.uv = vec2<f32>((f32(j) + t) / max(look.extra.y - 1.0, 1.0) * look.strand.y + look.strand.z, side + 0.5);
     out.textured = look.strand.w;
-    out.bend = across(vec2<f32>(-c[1].y, c[1].x) / l, width);
+    out.bend = across(vec2<f32>(-way.y, way.x), width);
     out.scale = mix(ka, kb, t);
     return out;
 }
