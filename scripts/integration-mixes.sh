@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-declare red blue green rot
+declare rot
+mix_source=$(ctl lib add "$rot" --wait | sed -n 1p)
+read -r red blue green < <(ctl lib search "sort:title source:$mix_source" --json | js "' '.join(i['uid'] for i in r['items'])")
 ctl playlist new Mix >/dev/null
 ctl playlist add Mix "$red"
 [ "$(ctl playlist source add Mix library "uid:$blue")" = 1 ] || fail "the new source is not the second one"
@@ -39,4 +41,5 @@ ctl playlist add Mix "$blue"
 ctl playlist source add Mix hand >/dev/null
 [ "$(hand)" = "[0]" ] || fail "forgotten entries came back"
 ctl release TEST-32 && ctl playlist rm Mix
+ctl lib unsource "$mix_source"
 echo "mixed playlist checks passed"

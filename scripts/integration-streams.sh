@@ -56,7 +56,7 @@ data = chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(rows, 1)) + chunk(b
 open(sys.argv[1], "wb").write(b"\x89PNG\r\n\x1a\n" + data)
 NOISE
 ctl set "$WORK/noise.png" -o TEST-3
-python3 - "$WORK/seen" <<'WATCH' & pids+=($!)
+python3 - "$WORK/seen" <<'WATCH' & fit_watch=$!; pids+=("$fit_watch")
 import json, subprocess, sys
 def call(member, *args):
     command = ["busctl", "--user", "--json=short", "call", "io.github.reiwand.Daemon", "/io/github/reiwand/Daemon"]
@@ -73,6 +73,7 @@ for fit in stretch fit stretch fit; do
   ctl fit "$fit" -o TEST-3
   wait_for 5 grep -qx "$fit" "$WORK/seen" || fail "a client that follows the changes saw $(cat "$WORK/seen") for $fit"
 done
+kill "$fit_watch" && { wait "$fit_watch" 2>/dev/null || true; }
 ctl release TEST-3 && expect "list(s['outputs'])" "[]"
 echo "fit, background and file URI checks passed"
 
