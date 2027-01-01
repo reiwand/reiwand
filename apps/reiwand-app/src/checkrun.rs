@@ -96,9 +96,16 @@ pub fn run(args: &[String]) -> ExitCode {
     let state = std::env::temp_dir().join(format!("reiwand-app-check-state-{}", std::process::id()));
     let font_file = std::env::var_os("FONTCONFIG_FILE").is_none().then(|| fonts(&state)).flatten();
     let shards = shards::count();
-    std::fs::create_dir_all(state.join("claims")).ok();
-    let spawned = (0..shards).map(|n| spawn(&state, n, shards, font_file.as_deref(), only.as_deref()));
-    let Ok(mut children) = spawned.collect::<Result<Vec<_>, _>>() else { return ExitCode::FAILURE };
+    let spawned = std::fs::create_dir_all(state.join("claims")).and_then(|()| {
+        (0..shards).map(|n| spawn(&state, n, shards, font_file.as_deref(), only.as_deref())).collect()
+    });
+    let mut children: Vec<Child> = match spawned {
+        Ok(children) => children,
+        Err(error) => {
+            eprintln!("reiwand-app: the QML check could not start from {}: {error}", state.display());
+            return ExitCode::FAILURE;
+        }
+    };
     let ids: Vec<u32> = children.iter().map(Child::id).collect();
     let census = Arc::new(Mutex::new(Census::default()));
     let problems = Arc::new(Mutex::new(0usize));
