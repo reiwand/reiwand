@@ -78,7 +78,10 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
     not enter. Between two particles the width goes evenly from one to the other, and where the size
     is 0 the rope closes to a point. A stretch under one pixel of the picture is drawn one pixel wide
     with its alpha times the part of the pixel it covers, and samples the middle of its texture
-    across, as a small sprite does. The layers that draw the same system may each use either form.
+    across, as a small sprite does, in the copy of the texture that a width of exactly one pixel
+    reads (its mean across, for a built copy; see `mipmaps`), so its light goes down evenly with its
+    width and is never more than at one pixel. With `mipmaps: false` there is no smaller copy and
+    the middle is read at full size. The layers that draw the same system may each use either form.
 
   With a `texture`, the strip shows it along its length: `uv_scale` times per
   particle, moving `uv_scroll` times a second. `uv_by` is always written with the rope: with

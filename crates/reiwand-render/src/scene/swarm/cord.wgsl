@@ -6,6 +6,7 @@ struct Cord {
     @location(3) bend: vec3<f32>,
     @location(4) scale: f32,
     @location(5) @interpolate(flat) least: f32,
+    @location(6) @interpolate(flat) edge: f32,
 };
 
 fn toned(life: f32, c: vec4<f32>) -> vec4<f32> {
@@ -25,6 +26,10 @@ fn slant(along: vec2<f32>, a: vec2<f32>, b: vec2<f32>) -> f32 {
     let d = vec2<f32>(-along.y, along.x) / max(length(along), 1e-9);
     let least = min(abs(dot(d, a)) / max(length(a), 1e-9), abs(dot(d, b)) / max(length(b), 1e-9));
     return max(least, 0.25);
+}
+
+fn girth(p: vec4<f32>, i: vec4<f32>) -> f32 {
+    return look.cord.x * curve(i.z) * i.y * length(p.zw) * look.tint.z * look.light.w;
 }
 
 @vertex
@@ -54,7 +59,10 @@ fn vs_rope(
     if sized {
         width *= times * look.tint.z;
         out.least = 1.0 / slant(b.xy - a.xy, a.zw, b.zw);
-        drawn = max(width, out.least / max(look.light.w, 1e-6));
+        let ends = vec2<f32>(girth(a, ai), girth(b, bi));
+        let thin = ends < vec2<f32>(out.least);
+        out.edge = select(0.0, 1.0, thin.x != thin.y && abs(ends.x - ends.y) > 1e-3);
+        drawn = max(width, (1.0 + 0.03 * out.edge) * out.least / max(look.light.w, 1e-6));
     }
     out.position = placed(p.xy + normal * side * drawn);
     out.color = toned(i.z, select(ac, bc, far));
@@ -123,16 +131,22 @@ fn lane(in: Cord) -> vec3<f32> {
     }
     let wide = max(in.bend.z, in.least);
     let at = select(in.uv.y / wide + 0.5, 0.5, in.bend.z < in.least);
-    let out = in.uv.y > 0.5 * wide || in.uv.y <= -0.5 * wide;
+    let y = in.uv.y - select(0.0, 0.008 * in.least * in.edge, in.bend.z < 1.01 * in.least);
+    let out = y > 0.5 * wide || y <= -0.5 * wide;
     return vec3<f32>(at, min(in.bend.z / in.least, 1.0), select(0.0, 1.0, out));
 }
 
 fn corded(in: Cord) -> vec4<f32> {
     let lay = lane(in);
+    let q = vec2<f32>(in.uv.x, in.uv.y / max(in.least, 1.0));
+    let d = vec4<f32>(dpdx(q), dpdy(q));
     if lay.z > 0.0 || hidden(in.position.xy, in.scale) {
         discard;
     }
     var s = textureSample(sprite, samp, vec2<f32>(fract(in.uv.x), lay.x));
+    if in.textured > 1.5 && in.bend.z < 1.01 * in.least {
+        s = textureSampleGrad(sprite, samp, vec2<f32>(fract(in.uv.x), clamp(lay.x, 0.0, 1.0)), d.xy, d.zw);
+    }
     if look.tint.y > 0.5 {
         s = vec4<f32>(encode(s.rgb), s.a);
     }

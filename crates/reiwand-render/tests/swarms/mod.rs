@@ -44,6 +44,7 @@ mod strokes;
 mod strung;
 mod subpixel;
 mod swings;
+mod threads;
 mod tilts;
 mod timed;
 mod volume;
