@@ -138,7 +138,8 @@ The fields behave as follows.
   at (100, 60) and `p1` at (400, 60) in the parent, a `between` shape of a `static` child goes from
   (100, 60) to (400, 60), and a force towards `p1` of any child goes to (400, 60).
   - A `static` child stands at the `p0` of its parent, moved by `offset`, turned by `angle` and scaled by
-    `scale`. What names no control point is measured from there, and so are its own points, without
+    `scale`, wherever the parent has that `p0`: also when it follows the cursor or has `space: world`.
+    What names no control point is measured from there, and so are its own points, without
     `points_from`. With it, its shapes and its forces use the points of the parent; a shape at one of
     them keeps the turn and the scale of the child.
   - A `spawn`, `death` or `follow` child takes the points of the parent in its forces, in the

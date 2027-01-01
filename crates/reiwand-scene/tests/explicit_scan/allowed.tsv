@@ -108,7 +108,6 @@ particles/lend.rs	1	internal computation over runtime values
 particles/pack.rs	3	runtime type, not serialized as a format (and 1 more kinds); an absent sphere `push` is the documented no push
 particles/paths.rs	1	lookup or text computation over runtime values
 particles/place.rs	1	lookup or text computation over runtime values
-particles/plan.rs	1	internal computation over runtime values
 particles/points.rs	2	field of runtime type Room, not part of a saved format (and 1 more kinds)
 particles/pulls.rs	2	lookup or text computation over runtime values
 particles/school.rs	1	runtime type, not serialized as a format

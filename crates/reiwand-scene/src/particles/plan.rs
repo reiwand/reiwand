@@ -1,6 +1,6 @@
 use super::aim::Aim;
 use super::fit::{Fit, fit as fit_into};
-use super::points::{Place, Room, bare, spot};
+use super::points::{Place, Room, bare};
 use super::tune::tuned;
 use super::{Flock, MAX_EMITTERS, MAX_PREWARM, Moment, Placement, Swarm, System, WARM};
 use crate::resolve::Context;
@@ -40,15 +40,15 @@ impl Swarm {
             let link = host.and_then(|(_, h)| h.children.get(part.link));
             let own = layer.filter(|_| k == 0);
             let (frame, anchor, held_at) = match (host, link) {
-                (Some((h, hs)), Some(c)) => {
+                (Some((h, _)), Some(c)) => {
                     let rel = Affine::translate(c.offset)
                         .then(Affine::rotate(c.angle))
                         .then(Affine::scale([c.scale; 2]));
                     let held: &Place = &places[h];
                     match c.on {
                         Moment::Static => {
-                            let origin = spot(cx, layer.filter(|_| h == 0), hs, 0).unwrap_or_default();
-                            let frame = held.frame.then(Affine::translate(origin)).then(rel);
+                            let [x, y, _] = held.points[0];
+                            let frame = Affine::translate([x, y]).then(bare(held.frame)).then(rel);
                             (frame, frame, frame)
                         }
                         _ => (bare(held.frame).then(rel), held.frame, held.frame.then(rel)),

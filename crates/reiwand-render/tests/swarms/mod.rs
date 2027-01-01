@@ -35,6 +35,7 @@ mod sheets;
 mod shone;
 mod sources;
 mod steered;
+mod stood;
 mod strokes;
 mod strung;
 mod subpixel;
