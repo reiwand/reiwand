@@ -131,3 +131,38 @@ fn ropes_flocks_and_walls_settle_once_their_particles_are_gone() {
     }
     assert_eq!(wake, Wake::Idle);
 }
+
+#[test]
+fn a_rope_leaves_out_the_spans_between_particles_at_one_place() {
+    let quads = |places: &[[f32; 2]], shape: u32| -> Vec<[[f32; 4]; 2]> {
+        let count = places.len() as u32;
+        let mut sim = Sim { rope: [64, 0, shape, 4096], ..Sim::default() };
+        sim.ids[1] = count;
+        let newest = |(i, pos): (usize, &[f32; 2])| Particle {
+            pos: *pos,
+            life: 9.0,
+            id: count - 1 - i as u32,
+            look: [1.0; 2],
+            ..Particle::default()
+        };
+        let particles: Vec<Particle> = places.iter().enumerate().map(newest).collect();
+        let (mut order, mut out) = (Vec::new(), Vec::new());
+        strung(&particles, &sim, &mut order, &mut out);
+        let drawn = out.windows(2).filter(|w| w[0][7] > 0.0 && w[1][7] != 0.0);
+        drawn.map(|w| [0, 1].map(|i| [w[i][0], w[i][1], w[i][2], w[i][3]])).collect()
+    };
+    let [a, b, c, d] = [[1999.7349, 1154.7286], [1950.3, 1170.1], [1920.7, 1120.9], [1870.2, 1133.3]];
+    for shape in [0, 4, 7, 1 << 8, 4 | 1 << 8, 7 | 1 << 8] {
+        assert_eq!(quads(&[a; 9], shape), Vec::<[[f32; 4]; 2]>::new(), "{shape}: all at one place");
+        let apart = quads(&[a, b, c, d], shape);
+        assert_eq!(apart.len(), 3 * ((shape & 255) as usize + 1));
+        for doubled in [vec![a, a, a, b, c, d], vec![a, b, c, d, d, d], vec![a, b, b, b, c, c, d]] {
+            let found = quads(&doubled, shape);
+            assert_eq!(found.len(), apart.len(), "{shape} {doubled:?}");
+            let off = found.iter().flatten().flatten().zip(apart.iter().flatten().flatten());
+            assert!(off.clone().all(|(x, y)| (x - y).abs() < 2e-3), "{shape} {doubled:?}: {found:?}");
+        }
+    }
+    let close = quads(&[a, [a[0] + 0.01, a[1]], [a[0] + 0.02, a[1]]], 0);
+    assert_eq!(close.len(), 2, "a short span is a span");
+}

@@ -97,6 +97,11 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   `follow` child, because a `static` child is one system and not one for each particle of its
   parent. Ropes are not drawn for `spawn`, `death` and `follow` children, whose particles are born
   from other particles. One particle emitted per step (`max_per_step: 1`) keeps the rope even.
+  Between two particles at one place there is nothing to join, so nothing is drawn there: a rope
+  whose particles all share a place, as those born at a pointer at rest, is not seen, and where only
+  some do, the strip goes on from that place to the next particle elsewhere, and each side of it
+  takes its direction from the particles that are elsewhere. Only the same place counts, to the last
+  digit: particles that are apart are joined however close they are.
 - **Long trails.** A trail longer than 16 steps, or with `segments`, `subdivide`, `uv_scale`,
   `uv_scroll` or `textured`, keeps `segments + 1` positions (`length` without `segments`), one every
   `(length − 1) / segments` steps, so it covers `length` steps with fewer points, and draws a smooth

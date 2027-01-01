@@ -28,9 +28,9 @@ fn knot(p: &Particle, s: &Sim) -> Knot {
     }
 }
 
-fn curve(k: [&Knot; 4], t: f32, smooth: bool) -> ([f32; 2], [f32; 2]) {
+fn curve(k: [[f32; 2]; 4], t: f32, smooth: bool) -> ([f32; 2], [f32; 2]) {
     let (t2, t3) = (t * t, t * t * t);
-    let at = |i: usize| [k[0].pos[i], k[1].pos[i], k[2].pos[i], k[3].pos[i]];
+    let at = |i: usize| k.map(|p| p[i]);
     let one = |[p0, p1, p2, p3]: [f32; 4]| {
         if !smooth {
             return (p1 + (p2 - p1) * t, p2 - p1);
@@ -40,6 +40,32 @@ fn curve(k: [&Knot; 4], t: f32, smooth: bool) -> ([f32; 2], [f32; 2]) {
     };
     let ((x, dx), (y, dy)) = (one(at(0)), one(at(1)));
     ([x, y], [dx, dy])
+}
+
+fn past(at: &impl Fn(u32) -> [f32; 2], i: u32, n: u32, up: bool) -> u32 {
+    let (from, mut j) = (at(i), i);
+    while if up { j + 1 < n } else { j > 0 } {
+        j = if up { j + 1 } else { j - 1 };
+        if at(j) != from {
+            return j;
+        }
+    }
+    i
+}
+
+fn linked(at: &impl Fn(u32) -> [f32; 2], seg: u32, n: u32, t: f32) -> ([[f32; 2]; 4], f32, bool) {
+    let (a, b) = (at(seg), at(seg + 1));
+    if a != b {
+        return ([at(past(at, seg, n, false)), a, b, at(past(at, seg + 1, n, true))], t, false);
+    }
+    if t > 0.0 || seg == 0 || at(seg - 1) == a {
+        return ([a; 4], 0.0, true);
+    }
+    let (before, after) = (at(seg - 1), at(past(at, seg + 1, n, true)));
+    if after != a {
+        return ([before, a, after, after], 0.0, true);
+    }
+    ([at(past(at, seg - 1, n, false)), before, a, a], 1.0, true)
 }
 
 pub fn strung(particles: &[Particle], s: &Sim, order: &mut Vec<(u32, u32)>, out: &mut Vec<Strand>) {
@@ -68,14 +94,14 @@ pub fn strung(particles: &[Particle], s: &Sim, order: &mut Vec<(u32, u32)>, out:
     for q in 0..(n - 1) * per + 1 {
         let seg = (q / per).min(n - 2);
         let t = (q - seg * per) as f32 / per as f32;
-        let pick = |i: i64| knot(&particles[order[i.clamp(0, n as i64 - 1) as usize].1 as usize], s);
-        let s0 = i64::from(seg);
-        let k = [pick(s0 - 1), pick(s0), pick(s0 + 1), pick(s0 + 2)];
-        let (pos, tan) = curve([&k[0], &k[1], &k[2], &k[3]], t, smooth);
+        let pick = |i: u32| &particles[order[i as usize].1 as usize];
+        let (a, b) = (&knot(pick(seg), s), &knot(pick(seg + 1), s));
+        let (k, turn, still) = linked(&|i| seen(pick(i), s.depth[2]).0, seg, n, t);
+        let (pos, tan) = curve(k, turn, smooth);
+        let pos = if still { a.pos } else { pos };
         let l = (tan[0] * tan[0] + tan[1] * tan[1]).sqrt();
         let mut normal = if l > 1e-6 { [-tan[1] / l, tan[0] / l] } else { [0.0, 1.0] };
         let mix = |a: f32, b: f32| a + (b - a) * t;
-        let (a, b) = (&k[1], &k[2]);
         let c: [f32; 4] = std::array::from_fn(|i| mix(a.color[i], b.color[i]));
         let size = mix(a.size, b.size);
         if sized {
@@ -83,6 +109,7 @@ pub fn strung(particles: &[Particle], s: &Sim, order: &mut Vec<(u32, u32)>, out:
             normal = normal.map(|v| v * times.max(1e-6));
         }
         let (life, near) = (mix(a.life, b.life), mix(a.near, b.near).max(1e-6));
+        let near = if still { -near } else { near };
         let along = whole.map_or(seg as f32 + t, |w| mix(a.age, b.age) / w);
         out[q as usize] =
             [pos[0], pos[1], normal[0], normal[1], along, size, life, near, c[0], c[1], c[2], c[3]];

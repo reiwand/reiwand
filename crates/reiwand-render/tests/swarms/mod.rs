@@ -30,6 +30,7 @@ mod outside;
 mod pixels;
 mod present;
 mod repeat;
+mod rested;
 mod seen_strokes;
 mod segments;
 mod sheets;

@@ -39,7 +39,7 @@ fn vs_rope(
 ) -> Cord {
     var out: Cord;
     out.position = vec4<f32>(2.0, 2.0, 2.0, 1.0);
-    if ai.w <= 0.0 || bi.w <= 0.0 {
+    if ai.w <= 0.0 || bi.w == 0.0 {
         return out;
     }
     let far = (v & 1u) == 1u;
@@ -61,7 +61,7 @@ fn vs_rope(
     out.uv = vec2<f32>(i.x * look.cord.y + look.cord.z, select(side + 0.5, side * drawn * look.light.w, sized));
     out.textured = look.cord.w;
     out.bend = across(normal, width);
-    out.scale = i.w;
+    out.scale = abs(i.w);
     return out;
 }
 
