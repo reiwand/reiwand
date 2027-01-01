@@ -44,6 +44,7 @@ pub(crate) struct Audio {
     delay: Duration,
     restart: Option<gst::ClockTime>,
     fresh: bool,
+    heard: bool,
     aim: Option<gst::ClockTime>,
     hold: Option<Instant>,
 }
@@ -128,8 +129,12 @@ impl Audio {
 
     pub(crate) fn tick(&mut self, playbin: &gst::Element, bus: &gst::Bus) {
         if self.outputs.take_if(|o| o.ready(Instant::now())).is_some() {
+            let sink = pipewire::sink(self.shared.latency);
+            if sink.is_none() && self.heard {
+                return self.watch(bus);
+            }
             tracing::info!("trying the audio output again");
-            self.rebuild(playbin, bus, pipewire::sink(self.shared.latency));
+            self.rebuild(playbin, bus, sink);
         }
     }
 
@@ -137,18 +142,22 @@ impl Audio {
         tracing::debug!(details = err.debug().as_deref(), "audio output error");
         let piped = playbin.property::<Option<gst::Element>>("audio-sink").is_some_and(|s| s.name() == SINK);
         let reached = err.error().message().starts_with("stream error");
-        if piped && !reached && std::env::var_os("FLATPAK_ID").is_none() {
+        if piped && !reached && !self.heard && std::env::var_os("FLATPAK_ID").is_none() {
             tracing::info!("cannot reach PipeWire, using the default audio output");
             return self.rebuild(playbin, bus, None);
         }
         tracing::info!("no audio output, the picture goes on without sound until one appears");
-        self.delay = (self.delay * 2).clamp(RETRY, RETRY_MAX);
-        self.outputs = Some(Outputs::watch(bus, Instant::now() + self.delay));
+        self.watch(bus);
         let silent = reiwand_core::loader::serialised(|| {
             gst::ElementFactory::make("fakesink").property("sync", true).build()
         })
         .ok();
         self.rebuild(playbin, bus, silent);
+    }
+
+    fn watch(&mut self, bus: &gst::Bus) {
+        self.delay = (self.delay * 2).clamp(RETRY, RETRY_MAX);
+        self.outputs = Some(Outputs::watch(bus, Instant::now() + self.delay));
     }
 
     pub(crate) fn settled(&mut self, playbin: &gst::Element) {
@@ -163,6 +172,7 @@ impl Audio {
             None => {}
         }
         if fresh && piped {
+            self.heard = true;
             self.hold = Some(Instant::now() + GRACE);
         }
     }

@@ -41,3 +41,24 @@ fn a_stuck_pause_ends_on_the_exact_frame_after_its_key_frame_seek() {
     assert_eq!((early, exact), (Some(gst::ClockTime::ZERO), Some(at)), "only key frame 0 is before it");
     assert_eq!(audio.shared.seeks.load(Ordering::Relaxed), 2);
 }
+
+#[test]
+fn a_sound_server_that_goes_away_after_playing_is_waited_for() {
+    if let Err(e) = crate::init() {
+        return assert!(std::env::var_os("REIWAND_REQUIRE_VIDEO").is_none(), "video playback required: {e}");
+    }
+    let waits = |heard: bool| {
+        let (playbin, sink) = (crate::make("playbin").unwrap(), crate::make("fakesink").unwrap());
+        sink.set_property("name", SINK);
+        playbin.set_property("audio-sink", &sink);
+        let (bus, mut audio) = (playbin.bus().unwrap(), Audio { heard, ..Audio::default() });
+        let lost = gst::message::Error::new(gst::ResourceError::Failed, "Disconnected");
+        let gst::MessageView::Error(lost) = lost.view() else { unreachable!("it is an error") };
+        audio.failed(&playbin, &bus, lost);
+        playbin.set_state(gst::State::Null).unwrap();
+        let silent = playbin.property::<Option<gst::Element>>("audio-sink").is_some();
+        (audio.outputs.is_some(), silent)
+    };
+    assert_eq!(waits(true), (true, true), "the picture goes on in silence until the server is back");
+    assert_eq!(waits(false).0, std::env::var_os("FLATPAK_ID").is_some(), "never reached: default output");
+}
