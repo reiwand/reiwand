@@ -10,6 +10,25 @@ locked() { lock_bus GetActive | grep -q "boolean true"; }
 requested() { grep -A 1 "member=RequestStream" "$OUT/dbus-monitor.log" | grep -c "string \"$1" || true; }
 greeter() { pgrep -f kscreenlocker_greet >/dev/null; }
 asked() { [ "$(requested "$1")" -gt "$2" ]; }
+colors() { magick "$1" -alpha off -depth 8 -format %c histogram:info:- | sort -rn; }
+share() {
+  colors "$1" | awk -F '[:(,)]+' -v want="$2" '
+    { all += $1; for (c = 1; c <= 3; c++) if (c == want ? $(c + 2) < 128 : $(c + 2) > 64) next; hit += $1 }
+    END { printf "%.4f\n", all ? hit / all : 0 }'
+}
+enough() { awk -v s="$1" 'BEGIN { exit !(s > 0.2) }'; }
+explain() {
+  magick "$1" -format "lock screenshot %wx%h, main colors:\n" info:
+  colors "$1" | sed -n 1,8p
+  echo "what the lock screen logged:"
+  grep -hiE "kscreenlocker|reiwand|PAM |kpipewire_logging: (state|error)" "$OUT"/kwin*.log | tail -n 15 || true
+  echo "what the daemon says of the screens: $(ctl state | jq -c .outputs)"
+  sleep 12
+  spectacle --background --nonotify --fullscreen --output "${1%.png}-later.png" >>"$OUT/spectacle-lock.log" 2>&1 || true
+  wait_for 20 test -s "${1%.png}-later.png" || return 0
+  echo "main colors 12 s later, once the password view hides by itself:"
+  colors "${1%.png}-later.png" | sed -n 1,8p
+}
 
 echo "===== the lock screen follows the desktop on its stream, then shows its own wallpaper"
 mkdir -p "$HOME/.config"
@@ -25,11 +44,12 @@ wait_for 60 asked "$screen" "$desktop" || fail "the lock screen did not ask for 
 sleep 5
 [ "$(requested lock:)" = "$own" ] || fail "the lock screen asked for a stream of its own while following the desktop"
 spectacle --background --nonotify --fullscreen --output "$OUT/lock-desktop.png" >"$OUT/spectacle-lock.log" 2>&1 || true
-share() { magick "$1" -fuzz 10% -fill white -opaque "$2" -fill black +opaque white -format "%[fx:mean]" info:; }
 if wait_for 20 test -s "$OUT/lock-desktop.png"; then
-  green=$(share "$OUT/lock-desktop.png" "#00ff00")
+  green=$(share "$OUT/lock-desktop.png" 2)
   echo "share of the desktop's green on the lock screen: $green"
-  awk -v g="$green" 'BEGIN { exit !(g > 0.2) }' || fail "the lock screen does not show the desktop's wallpaper"
+  enough "$green" || { explain "$OUT/lock-desktop.png"; fail "the lock screen does not show the desktop's wallpaper"; }
+else
+  echo "no screenshot while locked: $(tail -n 3 "$OUT/spectacle-lock.log")"
 fi
 
 magick -size 64x32 xc:"#ff0000" "$WORK/lock-red.png"
@@ -41,11 +61,9 @@ sleep 5
 spectacle --background --nonotify --fullscreen --output "$OUT/lock.png" >>"$OUT/spectacle-lock.log" 2>&1 || true
 wait_for 20 test -s "$OUT/lock.png" || true
 if [ -s "$OUT/lock.png" ]; then
-  magick "$OUT/lock.png" -format "lock screenshot %wx%h\n" info:
-  magick "$OUT/lock.png" -format %c histogram:info:- | sort -rn | sed -n 1,5p
-  red=$(share "$OUT/lock.png" "#ff0000")
+  red=$(share "$OUT/lock.png" 1)
   echo "share of the lock wallpaper's red: $red"
-  awk -v r="$red" 'BEGIN { exit !(r > 0.2) }' || fail "the lock screenshot does not show the lock wallpaper"
+  enough "$red" || { explain "$OUT/lock.png"; fail "the lock screenshot does not show the lock wallpaper"; }
 else
   echo "no screenshot while locked: $(tail -n 3 "$OUT/spectacle-lock.log")"
 fi
