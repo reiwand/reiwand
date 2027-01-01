@@ -6,11 +6,11 @@ use reiwand_scene::{
 use serde_json::{Value, json};
 use std::sync::Arc;
 
-const SIZE: (u32, u32) = (160, 90);
+pub(crate) const SIZE: (u32, u32) = (160, 90);
 
 use crate::gpu::renderer;
 
-fn scene(extra: Value) -> Scene {
+pub(crate) fn scene(extra: Value) -> Scene {
     let mut doc = json!({ "schema": SCHEMA, "canvas": { "size": [160, 90], "background": "#102030" } });
     doc.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
     Scene::load(&crate::gpu::whole(&doc.to_string()), &Default::default()).unwrap()
@@ -46,7 +46,7 @@ fn near(a: [u8; 3], b: [u8; 3]) -> bool {
     a.iter().zip(b).all(|(x, y)| x.abs_diff(y) <= 3)
 }
 
-fn quad(x0: f32, y0: f32, x1: f32, y1: f32, c: [f32; 4]) -> (Vec<f32>, Vec<u32>) {
+pub(crate) fn quad(x0: f32, y0: f32, x1: f32, y1: f32, c: [f32; 4]) -> (Vec<f32>, Vec<u32>) {
     let v = |x, y| [x, y, 0.0, 0.0, c[0], c[1], c[2], c[3]];
     ([v(x0, y0), v(x1, y0), v(x1, y1), v(x0, y1)].concat(), vec![0, 1, 2, 0, 2, 3])
 }

@@ -17,6 +17,7 @@ mod loader;
 mod memory;
 mod models;
 mod molds;
+mod molds_shown;
 mod particles;
 mod platform;
 mod pointed;

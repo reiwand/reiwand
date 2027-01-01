@@ -63,8 +63,7 @@ impl Painter<'_, '_, '_> {
         let frame = self.frame;
         let end = frame.draws[j].end;
         let (fed, moving) = self.feeding(j..end);
-        let video = |d: &reiwand_scene::Draw<'_>| matches!(d.content, reiwand_scene::Content::Video { .. });
-        let moving = moving || frame.draws[j..end].iter().any(|d| d.dynamic || video(d));
+        let moving = moving || frame.draws[j..end].iter().any(|d| d.dynamic || self.plays(d));
         let found = (self.digest(j..end, (fed, if moving { self.moment } else { 0 })), moving);
         self.chains[j] = Some(found);
         found

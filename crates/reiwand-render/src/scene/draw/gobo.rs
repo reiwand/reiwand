@@ -46,7 +46,10 @@ impl Painter<'_, '_, '_> {
         let frame = self.frame;
         for k in 0..self.pool.glow.pictures() {
             match frame.lamps.get(self.pool.glow.slots[k]).and_then(|l| l.picture.as_ref()) {
-                Some(Picture::Asset(id)) => live |= self.videos.iter().any(|(n, _)| n == id),
+                Some(Picture::Asset(id)) => {
+                    live |= self.videos.iter().any(|(n, _)| n == id);
+                    self.molds.get(id.as_ref()).iter().for_each(|m| m.generation.hash(&mut h));
+                }
                 Some(Picture::Layer(id)) => {
                     let Some(j) = self.drawn_at(id) else { continue };
                     let (key, moving) = self.upstream(j);

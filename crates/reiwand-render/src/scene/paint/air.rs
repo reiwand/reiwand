@@ -19,8 +19,7 @@ impl Painter<'_, '_, '_> {
 
     pub(crate) fn restless(&self, k: usize) -> bool {
         let draws = &self.frame.draws[..self.slot(k).min(self.frame.draws.len())];
-        let video = |d: &reiwand_scene::Draw<'_>| matches!(d.content, Content::Video { .. });
-        let moving = draws.iter().any(|d| !d.hidden && (d.dynamic || video(d)));
+        let moving = draws.iter().any(|d| !d.hidden && (d.dynamic || self.plays(d)));
         moving || ((self.pool.glow.moved || self.pool.glow.live) && draws.iter().any(|d| d.lit.is_some()))
     }
 

@@ -12,7 +12,8 @@ pub(crate) struct Molder {
 }
 
 pub(crate) struct Mold {
-    generation: u64,
+    pub(crate) generation: u64,
+    pub(crate) fresh: bool,
     pub(crate) image: GpuImage,
     group: wgpu::BindGroup,
     buffers: Option<(wgpu::Buffer, wgpu::Buffer)>,
@@ -103,7 +104,7 @@ impl Renderer {
             layout: &self.molder().layout,
             entries: &entries,
         });
-        Mold { generation: u64::MAX, image, group, buffers: None }
+        Mold { generation: u64::MAX, fresh: false, image, group, buffers: None }
     }
 
     pub(crate) fn molds(&self, view: &mut SceneView, runtime: &Runtime) -> Result<(), RenderError> {
@@ -111,7 +112,8 @@ impl Renderer {
         for (id, pool) in &scene.pools {
             let mesh = runtime.mesh(id);
             let generation = mesh.map_or(0, |m| m.generation);
-            if view.molds.get(id).is_some_and(|m| m.generation == generation) {
+            if let Some(m) = view.molds.get_mut(id).filter(|m| m.generation == generation) {
+                m.fresh = false;
                 continue;
             }
             let [w, h] = pool.size.unwrap_or(scene.canvas.size).map(|v| v.clamp(1, self.max_edge()));
@@ -122,7 +124,7 @@ impl Renderer {
             let mold = view.molds.get_mut(id).expect("made above");
             let done = self.scoped(|| self.cast(mold, mesh))?;
             view.pool.defer(done);
-            mold.generation = generation;
+            (mold.generation, mold.fresh) = (generation, true);
         }
         Ok(())
     }

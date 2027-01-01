@@ -11,6 +11,7 @@ use std::hash::{DefaultHasher, Hasher};
 use std::ops::Range;
 
 mod air;
+mod cast;
 mod density;
 mod edge;
 mod far;
@@ -163,6 +164,7 @@ impl<'a> Painter<'a, '_, '_> {
             let fields = (d.end, d.world, d.origin, d.opacity, d.blend, &d.content, d.mask, d.hidden);
             let looks = (d.tint, d.brightness, d.mask_strength, d.isolate, d.lean, d.lit);
             let _ = write!(h, "{:p}{fields:?}{looks:?}{:?}", d.layer, d.mask_texture);
+            h.0.write_u64(self.cast_of(d));
             for e in effects {
                 let (id, slots, scale, mask) =
                     (&e.descriptor.id, e.slots, e.scale, (e.mask, &e.mask_texture));

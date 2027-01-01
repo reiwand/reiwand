@@ -52,7 +52,7 @@ impl Painter<'_, '_, '_> {
                     _ => Reach::Own,
                 };
                 let video = self.frame.draws[i..d.end].iter().any(|d| match &d.content {
-                    Content::Video { .. } => true,
+                    Content::Video { .. } => self.plays(d),
                     Content::Mesh { texture: Some(t), .. } => self.videos.iter().any(|(n, _)| n == t),
                     _ => false,
                 });
@@ -100,7 +100,9 @@ impl Painter<'_, '_, '_> {
         let marks = marks.filter(|(_, (_, b))| lit || b.air[0] > 0.0);
         let shafts = |k: usize, b: &super::lamps::Bulb| b.air[0] > 0.0 && b.air[3] > 0.0 && self.restless(k);
         let live = |k, b: &super::lamps::Bulb| (glow.live && b.air[2] > 0.0) || shafts(k, b);
+        let seen = |b: &super::lamps::Bulb| if b.air[2] > 0.0 { glow.seen } else { 0 };
         new.extend(marks.map(|(k, (&(id, key, rect), b))| {
+            let key = key.rotate_left(7) ^ seen(b);
             (id, if live(k, b) { MOVING } else { key }, Some(rect), Reach::Own)
         }));
         if fresh || old.is_empty() {

@@ -20,7 +20,7 @@ impl<'a> Painter<'a, '_, '_> {
             && !self.shifting(i..draws[i].end)
         {
             let (key, moving) = self.feeding(i..draws[i].end);
-            if moving {
+            if moving || self.recast(i..draws[i].end) {
                 break;
             }
             (i, fed) = (draws[i].end, fed.rotate_left(7) ^ key);
@@ -120,7 +120,8 @@ impl<'a> Painter<'a, '_, '_> {
         let id = d.layer as *const Layer as usize;
         let (fed, moving) = self.feeding(i..d.end);
         let still = !d.dynamic && self.backdrop.is_none() && !moving && !self.shifting(i..d.end);
-        let still = still && !may && !self.holds_air(i..d.end) && !self.taps_in(i..d.end);
+        let still =
+            still && !may && !self.recast(i..d.end) && !self.holds_air(i..d.end) && !self.taps_in(i..d.end);
         let key = still
             .then(|| self.digest(i..d.end, (rect, self.srgb, fed, [dense, high].map(f32::to_bits), size)));
         if key.is_some() && self.caches.get(&id).map(|c| c.key) == key {
