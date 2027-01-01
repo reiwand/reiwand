@@ -27,11 +27,11 @@ pub(crate) fn frame(cx: &Context, id: &str, playback: Option<&Playback>, quality
     let rate = p.rate.get(cx).clamp(0.0, 16.0);
     let span = end - start;
     let runs = quality > Quality::Q0 && p.playing.get(cx) && rate > 0.0 && span > 0.0;
-    let ran = cx.t * rate;
+    let ran = cx.t * f64::from(rate);
     let at = match (runs, p.repeat) {
         (false, _) => start,
-        (true, true) => start + ran.rem_euclid(span),
-        (true, false) => (start + ran).min(end),
+        (true, true) => start + ran.rem_euclid(f64::from(span)) as f32,
+        (true, false) => (f64::from(start) + ran).min(f64::from(end)) as f32,
     };
     let (mut index, mut edge) = (0, 0.0);
     for (i, d) in durations.enumerate() {

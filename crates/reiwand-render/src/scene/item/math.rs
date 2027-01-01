@@ -96,7 +96,7 @@ pub(crate) fn frame_data(
     let (audio, pointer) = (runtime.audio(), runtime.pointer());
     let bands: [[f32; 4]; 16] = std::array::from_fn(|i| std::array::from_fn(|j| audio.average[i * 4 + j]));
     FrameData {
-        time: frame.time,
+        time: frame.time as f32,
         dt: runtime.dt(),
         resolution: [size.0 as f32, size.1 as f32],
         cursor: pointer.smooth,

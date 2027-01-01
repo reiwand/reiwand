@@ -56,7 +56,7 @@ pub fn seal<'a>(cx: &Context<'a>, frame: &mut Frame<'a>) {
             sways |= looks.iter().any(|l| l.shade == Shade::Foliage && l.extra[0] > 0.0);
             let lively = |k: u64| cx.scene.loaded.values().any(|d| d.key == k && d.animates());
             if looks.iter().any(|l| l.shade == Shade::Package && lively(l.package)) {
-                h.write_u32(cx.t.to_bits());
+                h.write_u32((cx.t as f32).to_bits());
                 cx.note(crate::Wake::Frame);
             }
             let _ = std::fmt::Write::write_fmt(&mut Writer(&mut h), format_args!("{looks:?}"));

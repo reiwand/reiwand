@@ -75,7 +75,7 @@ fn random_order_plays_every_path_once_per_round_and_fades_between_them() {
     );
     let cam = fading("black");
     let paths = [a.clone(), b.clone()];
-    let fade = |t: f32| play_paths(&paths, &cam, t, 60.0).unwrap().fade;
+    let fade = |t: f64| play_paths(&paths, &cam, t, 60.0).unwrap().fade;
     assert!(fade(1.0) < 1e-4 && fade(2.0) > 0.99 && fade(1.75) > 0.4 && fade(2.25) > 0.4);
     let cam = fading("cross");
     let crossed = play_paths(&paths, &cam, 1.5, 60.0).unwrap();
@@ -83,6 +83,19 @@ fn random_order_plays_every_path_once_per_round_and_fades_between_them() {
     assert!((k - 0.5).abs() < 1e-4 && gap(eye.at, [3.0, 0.0, 5.0]) < 1e-4);
     let once = play_paths(&[a], &cam, 5.0, 60.0).unwrap();
     assert!(!once.moving, "a single open path holds its last key");
+}
+
+#[test]
+fn a_looping_path_takes_the_same_step_every_frame_after_days() {
+    let keys = json!([{ "t": 0, "eye": [0, 0, 5], "center": [0, 0, 0] }, { "t": 8, "eye": [8, 0, 5], "center": [0, 0, 0] }]);
+    let (paths, cam) = ([path(keys.clone(), false), path(keys, false)], fading("black"));
+    let at = |t: f64| play_paths(&paths, &cam, t, 60.0).unwrap().eye.at[0];
+    let lap = |start: f64| (0..60).map(|k| at(start + 1.0 + f64::from(k) / 60.0)).collect::<Vec<_>>();
+    let first = lap(0.0);
+    for laps in [5_400.0, 70_000.0] {
+        let far = lap(laps * 16.0).iter().zip(&first).map(|(a, b)| (a - b).abs()).fold(0.0, f32::max);
+        assert!(far < 1e-4, "{far} away from the first lap after {laps} laps");
+    }
 }
 
 #[test]

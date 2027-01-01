@@ -46,7 +46,7 @@ pub fn paths(dir: &Path, doc: &Value, t: f64) -> Value {
                 "spline": line, "aims": aims })
         })
         .collect();
-    let now = play_paths(&cam.paths, &cam, t as f32, fov);
+    let now = play_paths(&cam.paths, &cam, t, fov);
     let playing = now.map(|f| {
         json!({ "eye": f.eye.at.map(round), "center": f.eye.center.map(round), "fov": round(f.eye.fov),
         "fade": round(f.fade), "cross": f.cross.map(|c| round(c.1)), "moving": f.moving, "at": at(f.eye.at) })

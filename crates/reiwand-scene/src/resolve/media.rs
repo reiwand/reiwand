@@ -49,7 +49,7 @@ impl<'a> Context<'a> {
     }
 
     fn position(&self) -> f32 {
-        position_at(self.media_state(), self.now - self.media.1)
+        position_at(self.media_state(), self.t - self.media.1)
     }
 
     fn ticking(&self, text: bool) {

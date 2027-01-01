@@ -35,7 +35,7 @@ pub(crate) fn flight(cx: &Context, cam: &Camera3d) -> Option<Flight> {
     play(&cam.paths, cam, cx.t, cam.fov.get(cx))
 }
 
-pub fn play(paths: &[CameraPath], cam: &Camera3d, t: f32, fov: f32) -> Option<Flight> {
+pub fn play(paths: &[CameraPath], cam: &Camera3d, t: f64, fov: f32) -> Option<Flight> {
     let count = paths.len().min(crate::lens::MAX_PATHS);
     if count == 0 {
         return None;
@@ -46,12 +46,13 @@ pub fn play(paths: &[CameraPath], cam: &Camera3d, t: f32, fov: f32) -> Option<Fl
     if count == 1 && !paths[0].closed {
         let p = &paths[0];
         let end = p.keys.last().map_or(0.0, |k| k.t);
-        return Some(Flight { eye: pose(p, t.min(end)), fade: 0.0, cross: None, moving: t < end });
+        let moving = t < f64::from(end);
+        return Some(Flight { eye: pose(p, t.min(f64::from(end)) as f32), fade: 0.0, cross: None, moving });
     }
     let lengths: [f32; crate::lens::MAX_PATHS] = std::array::from_fn(|i| paths.get(i).map_or(0.0, period));
     let total: f32 = lengths[..count].iter().sum::<f32>().max(1e-3);
-    let round = (t / total).floor().max(0.0);
-    let mut left = t - round * total;
+    let round = (t / f64::from(total)).floor().max(0.0);
+    let mut left = (t - round * f64::from(total)) as f32;
     let mut order = [0usize; crate::lens::MAX_PATHS];
     sequence(count, cam.order, round as u64, &mut order[..count]);
     let mut k = 0;

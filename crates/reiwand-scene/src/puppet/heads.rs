@@ -145,7 +145,7 @@ impl Puppet {
             let (clip, length) = (&m.rig.clips[h.clip], self.clips[h.clip].length);
             out.push(Course {
                 id: format!("{}#{}", self.layer, clip.id),
-                time: crate::local(h.t as f32, length, clip.repeat),
+                time: crate::local(h.t, length, clip.repeat),
                 duration: length,
                 playing: h.held.unwrap_or(true) && !h.ended && h.fade > 0.0,
                 speed: h.speed,

@@ -29,7 +29,7 @@ pub(crate) struct Sim {
     pub h: f32,
     pub wind: [f32; 2],
     pub gust: [f32; 2],
-    pub t: f32,
+    pub t: f64,
     pub unit: f32,
     pub colliders: usize,
 }

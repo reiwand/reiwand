@@ -46,7 +46,7 @@ impl Puppet {
                     continue;
                 }
                 let (clip, map) = (&m.rig.clips[h.clip], &clips[h.clip]);
-                let t = crate::local(h.t as f32, map.length, clip.repeat) + clip.from;
+                let t = crate::local(h.t, map.length, clip.repeat) + clip.from;
                 let open = |n: usize| h.mask.is_empty() || h.mask[n];
                 for ch in map.motion.map_or(&[][..], |i| &rig.motions[i].channels[..]) {
                     let n = ch.node as usize;

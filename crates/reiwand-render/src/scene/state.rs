@@ -13,7 +13,7 @@ pub(crate) struct Sim {
     pub(crate) tex: [Tex; 2],
     pub(crate) front: usize,
     pub(crate) used: u64,
-    pub(crate) clock: Option<f32>,
+    pub(crate) clock: Option<f64>,
     pub(crate) owed: f32,
     pub(crate) reset: u32,
 }

@@ -17,7 +17,7 @@ pub(crate) struct Map {
     pub(super) read: String,
     pub(super) refresh: Refresh,
     pub(super) key: Option<u64>,
-    pub(super) at: f32,
+    pub(super) at: f64,
     pub(super) buffer: wgpu::Buffer,
     pub(super) state: Arc<AtomicU8>,
     pub(super) asked: Option<Asked>,
@@ -60,7 +60,7 @@ impl Swarms {
                         read: String::new(),
                         refresh,
                         key: None,
-                        at: f32::NEG_INFINITY,
+                        at: f64::NEG_INFINITY,
                         buffer: buffer(r, u64::from(ROW * SIDE), B::MAP_READ | B::COPY_DST),
                         state: Arc::new(AtomicU8::new(0)),
                         asked: None,
@@ -76,7 +76,7 @@ impl Swarms {
         out
     }
 
-    pub(crate) fn due(&self, i: usize, (key, source): (u64, &str), time: f32) -> bool {
+    pub(crate) fn due(&self, i: usize, (key, source): (u64, &str), time: f64) -> bool {
         let Some(m) = self.maps.get(i).filter(|m| m.asked.is_none()) else { return false };
         match (m.key, m.refresh) {
             _ if m.read != source => true,

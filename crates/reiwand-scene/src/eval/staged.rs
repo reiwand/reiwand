@@ -161,7 +161,7 @@ pub(crate) fn lone<'a>(cx: &Context<'a>, frame: &mut Frame<'a>, p: usize) {
     let (eye, cross) = camera(cx, size[0] / size[1].max(1e-3), frame.quality);
     let (world, origin) = (d.world, d.origin);
     let planes = [0.0; MAX_PLANES];
-    let (wind, time) = ([0.0; 2], cx.t);
+    let (wind, time) = ([0.0; 2], cx.t as f32);
     let models = p..p + 1;
     let slices = 1;
     frame.stages.push(Stage3d {

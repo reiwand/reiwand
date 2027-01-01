@@ -34,7 +34,7 @@ impl Runtime {
 
     pub(crate) fn context(&self) -> Context<'_> {
         Context {
-            t: self.t as f32,
+            t: self.t,
             dt: self.dt,
             calm: self.stirred.map(|s| (self.t - s) as f32),
             beat: self.since_beat(),
@@ -61,7 +61,6 @@ impl Runtime {
             },
             motion: &self.motion,
             usual: &self.usual,
-            now: self.t,
             view: [0.0; 4],
             canvas: self.scene.canvas.size.map(|v| v as f32),
             camera: Affine::IDENTITY,
@@ -90,7 +89,7 @@ impl Runtime {
         effects.reserve(self.sizes.get().1);
         let set = self.script.stage.and_then(|s| s.background).map(crate::Color);
         let background = set.unwrap_or(self.scene.canvas.background);
-        let (time, wake) = (self.t as f32, Wake::Idle);
+        let (time, wake) = (self.t, Wake::Idle);
         let camera = cx.camera;
         let keep = !self.scene.canvas.clear;
         let stage = self.script.stage.unwrap_or_default();

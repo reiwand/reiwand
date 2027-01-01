@@ -69,7 +69,7 @@ impl Runtime {
             let frozen = self.level == Quality::Q0;
             let colliders =
                 if self.level == Quality::Q1 { crate::LOW_BONE_COLLIDERS } else { crate::MAX_BONE_COLLIDERS };
-            let sim = Sim { frozen, h: 0.0, wind: [x, -y], gust, t: self.t as f32, unit: 1.0, colliders };
+            let sim = Sim { frozen, h: 0.0, wind: [x, -y], gust, t: self.t, unit: 1.0, colliders };
             let pointer = self.pointer.pos.filter(|_| self.uses().cursor);
             for (i, p) in puppets.iter_mut().enumerate() {
                 let shown = i >= 64 || seen & (1 << i) != 0;

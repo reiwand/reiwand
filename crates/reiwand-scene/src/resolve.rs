@@ -11,7 +11,7 @@ mod heard;
 pub(crate) mod media;
 
 pub(crate) struct Context<'a> {
-    pub(crate) t: f32,
+    pub(crate) t: f64,
     pub(crate) dt: f32,
     pub(crate) calm: [f32; 2],
     pub(crate) beat: f32,
@@ -35,7 +35,6 @@ pub(crate) struct Context<'a> {
     pub(crate) places: &'a RefCell<HashMap<usize, Place>>,
     pub(crate) motion: &'a RefCell<HashMap<usize, Motion>>,
     pub(crate) usual: &'a RefCell<HashMap<crate::input::UsualKey, crate::input::Usual>>,
-    pub(crate) now: f64,
     pub(crate) view: [f32; 4],
     pub(crate) canvas: [f32; 2],
     pub(crate) camera: crate::Affine,
@@ -54,23 +53,23 @@ pub(crate) type Motion = ([f32; 2], f64, [f32; 2]);
 impl Context<'_> {
     pub(crate) fn velocity(&self, key: usize, at: [f32; 2]) -> [f32; 2] {
         let mut motion = self.motion.borrow_mut();
-        let (last, then, v) = motion.get(&key).copied().unwrap_or((at, self.now, [0.0; 2]));
-        let dt = (self.now - then) as f32;
+        let (last, then, v) = motion.get(&key).copied().unwrap_or((at, self.t, [0.0; 2]));
+        let dt = (self.t - then) as f32;
         let v = match dt {
             dt if dt.abs() < 1e-4 => v,
             dt if (0.0..1.0).contains(&dt) => [(at[0] - last[0]) / dt, (at[1] - last[1]) / dt],
             _ => [0.0; 2],
         };
-        motion.insert(key, (at, self.now, v));
+        motion.insert(key, (at, self.t, v));
         v
     }
 
     pub(crate) fn stirred(&self, key: usize, stirring: bool, settle: f32) -> Wake {
         let mut motion = self.motion.borrow_mut();
         if stirring {
-            motion.insert(key + 1, ([0.0; 2], f64::from(self.t), [0.0; 2]));
+            motion.insert(key + 1, ([0.0; 2], self.t, [0.0; 2]));
         }
-        let calm = motion.get(&(key + 1)).map_or(f32::INFINITY, |m| self.t - m.1 as f32);
+        let calm = motion.get(&(key + 1)).map_or(f32::INFINITY, |m| (self.t - m.1) as f32);
         if (0.0..settle).contains(&calm) { Wake::Frame } else { Wake::Idle }
     }
 
@@ -129,7 +128,7 @@ impl Context<'_> {
             return tl.position(head);
         }
         let Some(repeat) = b.repeat else { return 0.0 };
-        if repeat != Loop::Once || self.t < end {
+        if repeat != Loop::Once || self.t < f64::from(end) {
             self.note(Wake::Frame);
         }
         local(self.t, end, repeat)

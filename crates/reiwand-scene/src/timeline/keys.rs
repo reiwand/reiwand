@@ -13,16 +13,17 @@ pub struct Key<T> {
     pub handles: Option<Handles>,
 }
 
-pub fn local(t: f32, d: f32, mode: Loop) -> f32 {
+pub fn local(t: impl Into<f64>, d: f32, mode: Loop) -> f32 {
     if d <= 0.0 {
         return 0.0;
     }
+    let (t, whole) = (t.into(), f64::from(d));
     match mode {
-        Loop::Once => t.clamp(0.0, d),
-        Loop::Repeat => t.rem_euclid(d),
+        Loop::Once => t.clamp(0.0, whole) as f32,
+        Loop::Repeat => (t.rem_euclid(whole) as f32).min(d.next_down()),
         Loop::Pingpong => {
-            let u = t.rem_euclid(2.0 * d);
-            if u > d { 2.0 * d - u } else { u }
+            let u = t.rem_euclid(2.0 * whole);
+            (if u > whole { 2.0 * whole - u } else { u }) as f32
         }
     }
 }

@@ -38,7 +38,7 @@ pub(crate) fn wakes(d: &Descriptor, slots: &[[f32; 4]; MAX_PARAMS], cx: &Context
 
 fn pace(d: &Descriptor, slots: &[[f32; 4]; MAX_PARAMS], cx: &Context, q: Quality) -> Wake {
     let at = |id: &String| f64::from(d.param(id).map_or(0.0, |i| slots[i][0]));
-    let t = f64::from(cx.t);
+    let t = f64::from(cx.t as f32);
     match &d.pace {
         Some(Pace::Outside) if cx.pointer.inside => Wake::Idle,
         Some(Pace::Rate(id)) if at(id) > 0.0 => Wake::At(((t * at(id)).floor() + 1.0) / at(id) - t),

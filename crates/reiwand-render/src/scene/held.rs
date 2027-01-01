@@ -55,9 +55,9 @@ impl Painter<'_, '_, '_> {
         self.states.get(&key).map_or(0, |s| s.front)
     }
 
-    fn ticks(&mut self, key: usize, time: f32) -> u32 {
+    fn ticks(&mut self, key: usize, time: f64) -> u32 {
         let Some(sim) = self.states.get_mut(&key) else { return 0 };
-        let owed = sim.clock.map_or(1.0, |c| sim.owed + (time - c).max(0.0) * 60.0);
+        let owed = sim.clock.map_or(1.0, |c| sim.owed + ((time - c).max(0.0) * 60.0) as f32);
         let n = (owed + 1e-3).floor().min(TICKS);
         (sim.clock, sim.owed) = (Some(time), if owed > TICKS { 0.0 } else { (owed - n).max(0.0) });
         n as u32

@@ -33,7 +33,7 @@ fn advance(b: &mut Solid, e: &BonePhysics, sim: &Sim, (f0, f1): (f32, f32), hit:
     let drop = -e.gravity * 98.0 * sim.unit;
     let pull = |at: P3, was: P3, target: P3, i: usize| -> P3 {
         let v = sub(was, at).map(|v| v * decay * scale);
-        let gust = sim.gust[0] + sim.gust[1] * crate::camera::noise(sim.t * 0.9 + i as f32 * 0.37, 7);
+        let gust = sim.gust[0] + sim.gust[1] * crate::camera::noise(sim.t * 0.9 + i as f64 * 0.37, 7);
         let wind = [sim.wind[0], sim.wind[1], 0.0];
         std::array::from_fn(|c| {
             let air = (wind[c] * gust - v[c] / h) * 4.0 * e.wind;
@@ -99,7 +99,7 @@ impl Puppet {
             let windy = e.wind > 0.0 && sim.wind != [0.0; 2];
             if windy || body.quiet < QUIET_TIME {
                 for s in 0..steps {
-                    let t = sim.t - (steps - 1 - s) as f32 * sim.h;
+                    let t = sim.t - f64::from((steps - 1 - s) as f32 * sim.h);
                     advance(body, e, &Sim { t, ..*sim }, (at(s), at(s + 1)), &self.shapes);
                 }
             }

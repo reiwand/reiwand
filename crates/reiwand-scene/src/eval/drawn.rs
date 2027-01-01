@@ -128,7 +128,7 @@ pub struct Draw<'a> {
 pub struct Frame<'a> {
     pub draws: Vec<Draw<'a>>,
     pub effects: Vec<EffectDraw<'a>>,
-    pub time: f32,
+    pub time: f64,
     pub view: [f32; 4],
     pub background: Color,
     pub camera: Affine,

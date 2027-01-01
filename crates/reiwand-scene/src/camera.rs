@@ -34,7 +34,7 @@ impl Context<'_> {
         }
         self.note(Wake::Frame);
         let rough = set.roughness.unwrap_or_else(|| s.roughness.get(self)).clamp(0.0, 1.0);
-        [0, 1].map(|axis| amplitude * fbm(self.t * speed, axis, rough))
+        [0, 1].map(|axis| amplitude * fbm(self.t * f64::from(speed), axis, rough))
     }
 
     pub(crate) fn leaning(&self, layer: &Layer) -> Option<([f32; 2], f32)> {
@@ -77,7 +77,7 @@ impl Plane {
     }
 }
 
-fn fbm(t: f32, axis: u32, rough: f32) -> f32 {
+fn fbm(t: f64, axis: u32, rough: f32) -> f32 {
     let (mut sum, mut weight, mut total, mut f) = (0.0, 1.0, 0.0, 1.0);
     for octave in 0..OCTAVES {
         sum += weight * noise(t * f, axis * OCTAVES + octave);
@@ -87,12 +87,12 @@ fn fbm(t: f32, axis: u32, rough: f32) -> f32 {
     sum / total
 }
 
-pub(crate) fn noise(x: f32, seed: u32) -> f32 {
-    let hash = |n: f32| {
+pub(crate) fn noise(x: f64, seed: u32) -> f32 {
+    let hash = |n: f64| {
         let v = (n as i64 as u32).wrapping_mul(0x9e37_79b1) ^ seed.wrapping_mul(0x85eb_ca77);
         let v = (v ^ (v >> 15)).wrapping_mul(0x2c1b_3c6d);
         (v ^ (v >> 12)) as f32 / u32::MAX as f32 * 2.0 - 1.0
     };
-    let (i, k) = (x.floor(), x - x.floor());
+    let (i, k) = (x.floor(), (x - x.floor()) as f32);
     hash(i) + (hash(i + 1.0) - hash(i)) * k * k * (3.0 - 2.0 * k)
 }
