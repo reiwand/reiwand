@@ -51,7 +51,7 @@ modules:
       - /lib/*/cmake
     sources:
       - type: git
-        url: https://invent.kde.org/plasma/kpipewire.git
+        url: https://github.com/KDE/kpipewire.git
         commit: f30b39c53092673d136660c8deaf24d3935723eb
   - name: reiwand
     buildsystem: simple
