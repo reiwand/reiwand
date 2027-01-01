@@ -8,21 +8,9 @@ Row {
     readonly property var layout: page?.layout ?? null
     property bool tight: false
     readonly property var shown: layout ? layout.layouts.filter(entry => entry.own < 0 || entry === layout.current) : []
-    readonly property real names: shown.filter(entry => entry !== layout.current).reduce((sum, entry) => sum + wide(entry.name) + DeskLook.gap, 0)
-
-    function wide(name) {
-        return metrics.advanceWidth(name);
-    }
+    readonly property real names: Array.from(children).filter(word => word.spoken !== undefined && !word.lit).reduce((sum, word) => sum + word.spoken, 0)
 
     spacing: 0
-
-    FontMetrics {
-        id: metrics
-
-        font.family: Look.titleFont
-        font.pixelSize: DeskLook.tLayout
-        font.weight: Font.Medium
-    }
 
     Repeater {
         model: words.shown

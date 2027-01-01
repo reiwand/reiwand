@@ -8,6 +8,7 @@ QQC2.ToolButton {
     required property var entry
     required property var layout
     property bool named: true
+    readonly property real spoken: label.implicitWidth + DeskLook.gap
     readonly property bool lit: entry.chosen && JSON.stringify(entry.chosen) === JSON.stringify(layout.parsed.chosen)
     readonly property color ink: lit || hovered || visualFocus ? Look.frost : Look.mist
 
@@ -43,6 +44,8 @@ QQC2.ToolButton {
         }
 
         Text {
+            id: label
+
             anchors.verticalCenter: parent.verticalCenter
             visible: word.named
             text: word.text

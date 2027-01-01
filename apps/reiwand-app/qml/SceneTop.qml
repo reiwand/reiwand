@@ -11,7 +11,7 @@ RowLayout {
     readonly property bool dirty: page.editor.dirty
     readonly property bool filled: (page.view.layers ?? []).length > 0
     property real roomy: 0
-    readonly property real saving: saveNow.visible ? saveNow.implicitWidth + spacing : 0
+    readonly property real saving: status.implicitWidth + (saveNow.visible ? saveNow.implicitWidth + spacing : 0)
     readonly property real undoWords: folded ? 0 : undoText.advanceWidth + redoText.advanceWidth + 2 * DeskLook.gap
     readonly property real layoutWords: layouts.item?.names ?? 0
     readonly property real free: width - saving
@@ -41,6 +41,8 @@ RowLayout {
     }
 
     StatusLine {
+        id: status
+
         text: top.dirty ? App.tr("Unsaved ·") : App.tr("Saved")
         tone: top.dirty ? "" : "sprout"
         icon: top.dirty ? "circle-half" : top.bench ? "check-circle-fill" : "check-circle"

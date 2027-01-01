@@ -469,7 +469,9 @@ in focus and a panel can go to a window of its own.
   their names wrap and their check boxes and drop-down lists narrow, down to a floor, before a
   control is pushed past the panel's edge.
 - **Bars** give up words in turn when short of room: the top bar's Undo and Redo, then the layout
-  names, then the words of its buttons; the canvas bar's Test the pointer and Capture.
+  names, then the words of its buttons; the canvas bar's Test the pointer and Capture. The top bar
+  measures its own pieces, the saved or unsaved state included, so that *Publish…* never reaches the
+  edge of the window; the check `keys.editor` narrows it through every width.
 - **Focus**: the item chosen is lit only in the group that has the keyboard, or had
   it last (`SceneFocus.group`); the other groups keep it marked in High night with a line
   (`marked` of the style's `ItemDelegate`, lit through `SceneFocus.lit`). The accent under the

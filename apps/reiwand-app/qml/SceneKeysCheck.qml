@@ -12,6 +12,9 @@ Timer {
     property int kit: -1
     property string was: ""
     readonly property SceneEditor helper: SceneEditor {}
+    readonly property SceneTopRoomCheck room: SceneTopRoomCheck {
+        keys: keys
+    }
     readonly property var regions: ["SceneGroup", "SceneLayers", "SceneCanvasBar", "SceneOverlays", "SceneFields", "SceneProblems", "SceneFoot"]
 
     function begin() {
@@ -94,7 +97,9 @@ Timer {
             return layouts();
         if (!page.editor.ready || (page.gizmos ?? []).length === 0)
             return ++waited < 40;
+        room.sweep();
         page.change("/manifest/title", "");
+        room.sweep();
         if ((page.view.problems ?? []).length === 0)
             throw new Error("the editor's keyboard walk found no problem to reach");
         for (let at = 1; at >= 0; at--) {
