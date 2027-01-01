@@ -4,10 +4,10 @@ On this page: sounds, timelines, particles, storage, folders, media, shared data
 
 ## `sound(id)`: a sound of the scene
 
-Declare `sounds`. `sound(id)` has `play()` (continues where `pause()` left it, or starts),
-`pause()`, `stop()` (goes back to the start), `playing` and `volume` (0 to 1, multiplied by that of
-the layer and by the one the user sets). The first call takes control away from `play_on`. The
-mute the user sets still applies.
+Declare `sounds`. `sound(id)` has `play()` (continues where `pause()` left it, or starts; once the
+sound has ended, it starts again), `pause()`, `stop()` (goes back to the start), `playing` and
+`volume` (0 to 1, multiplied by that of the layer and by the one the user sets). The first call
+takes control away from `play_on`. The mute the user sets still applies.
 
 ## `timeline(id)`: timelines
 

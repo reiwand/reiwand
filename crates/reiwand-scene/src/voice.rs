@@ -54,6 +54,14 @@ impl Playlist {
         (clip, self.pause[0] + (self.pause[1] - self.pause[0]) * u)
     }
 
+    fn ends(&self) -> bool {
+        !self.repeat && self.lengths.iter().all(|l| *l > 0.0)
+    }
+
+    pub(crate) fn ended(&self, at: f64) -> bool {
+        self.ends() && self.spot(at.max(0.0), &mut Walk::default()) == Spot::End
+    }
+
     pub fn spot(&self, at: f64, walk: &mut Walk) -> Spot {
         let n = self.lengths.len() as u64;
         if n == 0 || at < 0.0 || self.lengths.iter().any(|l| *l <= 0.0) {
@@ -163,7 +171,7 @@ impl Runtime {
             voice.volume *= self.played.volume(i);
             voice.at = onset.map_or(0.0, |o| (t - o).max(0.0));
             let list = &lists[i];
-            if voice.play && !list.repeat && list.lengths.iter().all(|l| *l > 0.0) {
+            if voice.play && list.ends() {
                 match finish(list, voice.at) {
                     Some(left) => cx.note(Wake::At(left)),
                     None => voice.play = false,

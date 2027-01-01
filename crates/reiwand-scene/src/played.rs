@@ -52,7 +52,11 @@ impl Runtime {
             let taken = self.played.taken[i].get_or_insert(Taken { since, offset: 0.0 });
             for command in &control.commands {
                 match command {
-                    SoundCommand::Play => taken.since = taken.since.or(Some(t - taken.offset)),
+                    SoundCommand::Play => {
+                        let at = taken.since.map_or(taken.offset, |s| t - s);
+                        let over = self.lists.get(i).is_some_and(|list| list.ended(at));
+                        taken.since = if over { Some(t) } else { taken.since.or(Some(t - taken.offset)) };
+                    }
                     SoundCommand::Pause => {
                         if let Some(s) = taken.since.take() {
                             taken.offset = t - s;
