@@ -13,10 +13,17 @@ struct Knot {
     color: [f32; 4],
 }
 
-fn knot(p: &Particle, deep: [f32; 4]) -> Knot {
-    let (pos, k) = seen(p, deep);
+fn knot(p: &Particle, s: &Sim) -> Knot {
+    let (pos, k) = seen(p, s.depth[2]);
     let color = [p.color[0], p.color[1], p.color[2], p.color[3] * p.look[0]];
-    Knot { pos, size: p.look[1] * k, life: (p.age / p.life).min(1.0), near: k, age: p.age, color }
+    Knot {
+        pos,
+        size: p.look[1] * k * s.hatch[1][0],
+        life: (p.age / p.life).min(1.0),
+        near: k,
+        age: p.age,
+        color,
+    }
 }
 
 fn curve(k: [&Knot; 4], t: f32, smooth: bool) -> ([f32; 2], [f32; 2]) {
@@ -58,7 +65,7 @@ pub fn strung(particles: &[Particle], s: &Sim, order: &mut Vec<(u32, u32)>, out:
     for q in 0..(n - 1) * per + 1 {
         let seg = (q / per).min(n - 2);
         let t = (q - seg * per) as f32 / per as f32;
-        let pick = |i: i64| knot(&particles[order[i.clamp(0, n as i64 - 1) as usize].1 as usize], s.depth[2]);
+        let pick = |i: i64| knot(&particles[order[i.clamp(0, n as i64 - 1) as usize].1 as usize], s);
         let s0 = i64::from(seg);
         let k = [pick(s0 - 1), pick(s0), pick(s0 + 1), pick(s0 + 2)];
         let (pos, tan) = curve([&k[0], &k[1], &k[2], &k[3]], t, smooth);

@@ -94,7 +94,11 @@ impl Bake {
             bake.ons.push(part.on);
             bake.systems.push(part.system);
             bake.asked.push(asked(scene, ids[part.system], s));
-            bake.ropes.push(roped(scene, ids[part.system], s).filter(|_| part.host.is_none()));
+            bake.ropes.push(match part.on {
+                None => roped(scene, ids[part.system], s),
+                Some(Moment::Static) => s.render.rope,
+                Some(_) => None,
+            });
             bake.makes.push(
                 [Moment::Spawn, Moment::Death, Moment::Follow]
                     .iter()

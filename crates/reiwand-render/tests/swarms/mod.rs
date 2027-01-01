@@ -12,6 +12,7 @@ mod aspects;
 mod axis;
 mod blended;
 mod born;
+mod corded;
 mod covered;
 mod deep;
 mod drawn;

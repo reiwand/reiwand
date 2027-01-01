@@ -80,9 +80,12 @@ On this page: particle shaders, keeping distance, flocks, colliders, ropes, long
   strip takes `subdivide`, `smooth` and `uv_by` from the first rope among the render of the system
   and those of its layers. The strip is built by a compute shader after the last
   step of a frame (and the same way on the CPU), with at most 4 096 segments (1 024 and 2 048 on the
-  two lower device tiers) and fewer points between particles at quality 1 (half) and 0 (none). Ropes
-  are not drawn for systems born from other particles. One particle emitted per step
-  (`max_per_step: 1`) keeps the rope even.
+  two lower device tiers) and fewer points between particles at quality 1 (half) and 0 (none). A
+  `static` child emits on its own, so it draws its strip as a root system does, placed and turned
+  with the child and its `width` times the `scale` of the child; it is one strip also below a
+  `follow` child, because a `static` child is one system and not one for each particle of its
+  parent. Ropes are not drawn for `spawn`, `death` and `follow` children, whose particles are born
+  from other particles. One particle emitted per step (`max_per_step: 1`) keeps the rope even.
 - **Long trails.** A trail longer than 16 steps, or with `segments`, `subdivide`, `uv_scale`,
   `uv_scroll` or `textured`, keeps `segments + 1` positions (`length` without `segments`), one every
   `(length − 1) / segments` steps, so it covers `length` steps with fewer points, and draws a smooth

@@ -39,7 +39,7 @@ fn knot(slot: u32) -> Knot {
         k = select(0.0, deep.x / f, f > deep.w);
         pos = deep.yz + (p.pos - deep.yz) * k;
     }
-    return Knot(pos, p.look.y * k, min(p.age / p.life, 1.0), k, p.age, vec4<f32>(p.color.rgb, p.color.a * p.look.x));
+    return Knot(pos, p.look.y * k * sim.hatch[1].x, min(p.age / p.life, 1.0), k, p.age, vec4<f32>(p.color.rgb, p.color.a * p.look.x));
 }
 
 fn at(i: i32, n: u32) -> Knot {
