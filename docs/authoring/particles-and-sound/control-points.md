@@ -15,6 +15,13 @@ or the sound is drawn step by step; a burst of the child's emitter fires when th
 is born). `inherit` copies `color`, `size`, `alpha` or `velocity`. They can nest two levels
 and never loop back to themselves.
 
+`points_from` makes the child read the points of its parent instead of its own. To end a branch where
+a beam ends, put the ends of the beam in `p1` and `p2` of the parent and leave its `p0` at `[0, 0]`, give
+the child as many points, and set `points_from`: a `static` child can use them in its shapes and forces,
+and a `spawn`, `death` or `follow` child in its forces (its shapes keep its own points, measured from the
+particle). To move an end, make its `at` follow a value: points moved by a layer's `instance` or by a
+script's `point()` do not reach the children.
+
 `prewarm_each` is a number of seconds, always written (`0.0` leaves the child as it was): on a `follow`
 child it makes each particle of the parent be born with the trail its child would have grown in that many
 seconds. The child emitter must have a plain-number `rate` and no `audio_gate`; at most 10 seconds,
