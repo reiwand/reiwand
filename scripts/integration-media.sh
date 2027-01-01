@@ -125,7 +125,7 @@ ctl scene act "$tuning" undo
 ctl scene import "$tuning" "$WORK/tune/red.png" --id previous_cover >/dev/null
 ctl scene act "$tuning" asset '{"asset": "previous_cover", "cover": "previous", "field": "/scene/layers/2/image", "placeholder": "red"}'
 doc() { python3 -c "import json, sys; d = json.load(open(sys.argv[2])); print(eval(sys.argv[1]))" "$1" "$tuning/scene.json"; }
-[ "$(doc "d['layers'][1]['text']['placeholder']")" = "{'en': 'Nothing plays', 'de': 'Nichts läuft'}" ] ||
+[ "$(doc "d['layers'][1]['text']['placeholder'] == {'en': 'Nothing plays', 'de': 'Nichts läuft'}")" = True ] ||
   fail "the text while nothing plays: $(doc "d['layers'][1]['text']")"
 [ "$(doc "d['assets']['previous_cover'].get('media'), d['assets'][d['layers'][2]['image']]['media']")" = "(None, 'previous')" ] ||
   fail "choosing the previous cover for a field: $(doc "d['assets'], d['layers'][2]")"
