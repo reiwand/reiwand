@@ -33,7 +33,7 @@ pub async fn run(command: Command) -> Result<()> {
         Command::Config { key: Some(key), value: Some(value), .. } => {
             daemon.set_option(&key, &value).await?;
             crate::gpus::notice(client, &key).await?;
-            crate::levels::notice(client, &key).await?
+            crate::levels::notice(client, &key, &value).await?
         }
         Command::Config { key, json, .. } => options(&daemon.get_state().await?, key.as_deref(), json)?,
         Command::Gpu(args) => crate::gpus::run(client, args).await?,

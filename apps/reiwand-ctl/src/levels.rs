@@ -7,8 +7,11 @@ use reiwand_client::Client;
 use reiwand_core::model::{OutputState, State};
 use reiwand_core::{HdrChoice, QualityChoice, TransitionKind};
 use serde_json::json;
+use std::collections::BTreeMap;
+use std::time::{Duration, Instant};
 
-const SETTLE: std::time::Duration = std::time::Duration::from_millis(300);
+const SETTLE: Duration = Duration::from_millis(300);
+const LATEST: Duration = Duration::from_secs(5);
 
 #[derive(Args, Debug)]
 pub struct QualityArgs {
@@ -56,7 +59,7 @@ pub async fn run(client: &Client, args: QualityArgs) -> Result<()> {
             format!("{}{output}", QualityChoice::OWN)
         };
         client.daemon.set_option(&key, level).await?;
-        tokio::time::sleep(SETTLE).await;
+        drawn(client, &key, level).await?;
     }
     if let Some(choice) = &args.hdr {
         let key =
@@ -115,13 +118,37 @@ pub fn own(state: &serde_json::Value, key: &str, json: bool) -> bool {
     true
 }
 
-pub async fn notice(client: &Client, key: &str) -> Result<()> {
+type Outputs = BTreeMap<String, OutputState>;
+
+fn pending(outputs: &Outputs, first: &Outputs, key: &str, level: &str) -> bool {
+    let own = key.strip_prefix(QualityChoice::OWN);
+    let follows = |name: &str, o: &OutputState| own.map_or(o.quality_choice.is_none(), |own| own == name);
+    let moves = |o: &OutputState| o.playing && o.still_reason.is_none() && !o.quality.is_empty();
+    let drew = |name: &str, o: &OutputState| first.get(name).is_none_or(|f| o.frames >= f.frames + 2);
+    let taken = |o: &OutputState| o.quality_reason == "user" && o.quality == level;
+    !["auto", "none"].contains(&level)
+        && outputs.iter().any(|(n, o)| follows(n, o) && moves(o) && !taken(o) && !drew(n, o))
+}
+
+async fn drawn(client: &Client, key: &str, level: &str) -> Result<State> {
+    let ends = Instant::now() + LATEST;
+    tokio::time::sleep(SETTLE).await;
+    let first: State = serde_json::from_str(&client.daemon.get_state().await?)?;
+    let mut state = first.clone();
+    while !state.paused && pending(&state.outputs, &first.outputs, key, level.trim()) && Instant::now() < ends
+    {
+        tokio::time::sleep(SETTLE / 3).await;
+        state = serde_json::from_str(&client.daemon.get_state().await?)?;
+    }
+    Ok(state)
+}
+
+pub async fn notice(client: &Client, key: &str, level: &str) -> Result<()> {
     if !key.starts_with(QualityChoice::KEY) {
         return Ok(());
     }
-    tokio::time::sleep(SETTLE).await;
-    let state: State = serde_json::from_str(&client.daemon.get_state().await?)?;
-    state
+    drawn(client, key, level)
+        .await?
         .outputs
         .iter()
         .filter_map(|(name, o)| Some((name, note(o)?)))

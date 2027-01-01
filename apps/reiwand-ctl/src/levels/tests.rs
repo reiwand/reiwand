@@ -1,5 +1,5 @@
-use super::hdr;
 use super::notes::{measured, note, off, page_notes, sandbox_lines, sandbox_note};
+use super::{hdr, pending};
 use crate::fixture;
 use reiwand_core::model::OutputState;
 use serde_json::json;
@@ -117,4 +117,27 @@ fn only_effects_left_out_are_counted_as_staying_out_at_every_level() {
     o.left_out.remove(0);
     let told = note(&o).unwrap();
     assert!(told.ends_with("battery use rise at every level"), "{told}");
+}
+
+#[test]
+fn a_new_level_is_waited_for_only_where_it_can_be_drawn() {
+    let state = |quality: &str, reason: &str, frames: u64, more: serde_json::Value| {
+        let mut output = json!({ "width": 64, "height": 32, "kind": "scene", "playing": true, "quality": quality,
+            "quality_reason": reason, "frames": frames });
+        output.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        std::collections::BTreeMap::from([("DP-1".to_owned(), fixture::output(output))])
+    };
+    let before = state("q2", "battery", 7, json!({}));
+    let waits = |now: &super::Outputs, key: &str, level: &str| pending(now, &before, key, level);
+    let (all, own, other) = ("playback.quality", "playback.quality.DP-1", "playback.quality.DP-2");
+    assert!(waits(&before, all, "q0") && waits(&before, own, "q0"), "a slow frame still shows the old level");
+    assert!(!waits(&state("q0", "user", 7, json!({})), all, "q0"), "the level is taken");
+    assert!(!waits(&state("q1", "user", 9, json!({})), all, "q3"), "a scene with a cap drew and stays below");
+    assert!(!waits(&before, other, "q0") && !waits(&before, all, "auto") && !waits(&before, own, "none"));
+    for idle in [json!({ "playing": false }), json!({ "still_reason": "covered" }), json!({ "quality": "" })]
+    {
+        assert!(!waits(&state("q2", "battery", 7, idle.clone()), all, "q0"), "{idle}");
+    }
+    let chosen = state("q1", "user", 7, json!({ "quality_choice": "q1" }));
+    assert!(!waits(&chosen, all, "q0"), "a screen with its own level does not follow the general one");
 }
